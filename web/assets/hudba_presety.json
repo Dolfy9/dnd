@@ -1,9 +1,69 @@
 [
-  {
-    "id": "taverna",
-    "nazev": "Fantezní taverna",
-    "videoId": "vyg5jJrZ42s",
-    "list": "RDvyg5jJrZ42s",
-    "popis": "Medieval Fantasy Tavern – D&D Fantasy Music and Ambience (YouTube mix)"
-  }
+ {
+  "id": "taverna",
+  "nazev": "Fantezní taverna",
+  "videoId": "vyg5jJrZ42s",
+  "list": "RDvyg5jJrZ42s",
+  "popis": "Medieval Fantasy Tavern – D&D Fantasy Music and Ambience (YouTube mix)"
+ },
+ {
+  "id": "bard",
+  "nazev": "Bardovská hudba",
+  "videoId": "wLlovxa3VJ0",
+  "popis": "Fantasy Bard/Tavern Music Compilation (Celestial Draconis)"
+ },
+ {
+  "id": "krb",
+  "nazev": "Taverna u krbu",
+  "videoId": "rv3Nl-Od9YU",
+  "popis": "Fireplace Sounds – Medieval Tavern, praskání ohně a šum hostince (Guild of Ambience)"
+ },
+ {
+  "id": "les",
+  "nazev": "Tajemný les",
+  "videoId": "4Y6n-1XQSfE",
+  "popis": "Mysterious Forest – D&D/TTRPG Music (Bardify)"
+ },
+ {
+  "id": "elfi",
+  "nazev": "Elfské království",
+  "videoId": "fQe8ND-C1NQ",
+  "popis": "Moon Elf Kingdom – celtic fantasy, klidná atmosféra (hodí se k Nölienu)"
+ },
+ {
+  "id": "podzemi",
+  "nazev": "Katakomby",
+  "videoId": "12cVnM6pf8Q",
+  "popis": "Catacombs – D&D/TTRPG ambient music se zvuky podzemí"
+ },
+ {
+  "id": "jeskyne",
+  "nazev": "Jeskyně",
+  "videoId": "TZSs8Z4nBv4",
+  "popis": "Cragmaw Hideout – průzkum jeskyně, strašidelná hudba"
+ },
+ {
+  "id": "prepadi",
+  "nazev": "Boj – přepadení",
+  "videoId": "8Q7cioftmKs",
+  "popis": "Ambush! – rychlá bojová hudba (Bardify)"
+ },
+ {
+  "id": "bitva",
+  "nazev": "Epická bitva",
+  "videoId": "Fe0F__36SO0",
+  "popis": "Epic & Intense Combat Music Mix – přes hodinu bojové hudby"
+ },
+ {
+  "id": "boss",
+  "nazev": "Boss – démon",
+  "videoId": "9fTtjqz9KE4",
+  "popis": "Wrath of Izzakar – démonický boss battle, instrumental"
+ },
+ {
+  "id": "tma",
+  "nazev": "Temná atmosféra",
+  "videoId": "a0Av2XNPd_g",
+  "popis": "Obscura – dark ambient fantasy, dungeon ambience (ASKII)"
+ }
 ]

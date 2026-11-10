@@ -540,7 +540,7 @@
 
   // ---------- stav ----------
   function fresh(mapIdx) { return { map: mapIdx || 0, tok: [], ord: [], turn: -1, round: 0, log: [], moved: 0, dash: false, disengage: false, sel: null, zoom: 1, paint: null, groups: true, tab: "pomocnik", eco: { a: 0, b: 0, spell: 0, baSpell: 0 }, oa: [], meta: freshMeta() }; }
-  function freshMeta(o) { return Object.assign({ id: null, nazev: "", stav: "priprava", kampan: "", quest: "", sezeni: "", poznamky: "", vysledek: "", auto: true }, o || {}); }
+  function freshMeta(o) { return Object.assign({ id: null, nazev: "", stav: "priprava", kampan: "", quest: "", sezeni: "", poznamky: "", vysledek: "", auto: true, hudba: [] }, o || {}); }
   function save() { try { localStorage.setItem("boj-stav", JSON.stringify(S)); } catch (e) { } autoSave(); }
   function load2() { S.eco = S.eco || { a: 0, b: 0, spell: 0, baSpell: 0 }; S.oa = S.oa || []; S.log = S.log || []; S.meta = freshMeta(S.meta); }
   function load() { try { S = JSON.parse(localStorage.getItem("boj-stav")) || fresh(); } catch (e) { S = fresh(); } if (S.map >= A.M.mapy.length) S.map = 0; S.eco = S.eco || { a: 0, b: 0, spell: 0, baSpell: 0 }; S.oa = S.oa || []; S.meta = freshMeta(S.meta); }
@@ -801,6 +801,9 @@
         bexpall() { Promise.all((A.lib || []).map(x => Store.get(x.id))).then(all => { const blob = new Blob([JSON.stringify({ boje: all }, null, 1)], { type: "application/json" }), u = document.createElement("a"); u.href = URL.createObjectURL(blob); u.download = "boje_montelien.json"; u.click(); }); },
         bimp() { const i = document.createElement("input"); i.type = "file"; i.accept = ".json"; i.onchange = () => i.files[0].text().then(t2 => { const j = JSON.parse(t2), arr = j.boje || (j.stav_boje ? [j] : [{ id: newId("import"), nazev: "Importovaný boj", stav: "probiha", stav_boje: j }]); return Promise.all(arr.map(x => { x.id = x.id && !(A.lib || []).some(y => y.id === x.id) ? x.id : newId(x.nazev || "import"); return Store.put(x); })); }).then(refreshList); i.click(); },
         bnewpage() { newPage(b.dataset.k); },
+        hplay() { const t = (S.meta.hudba || [])[Number(b.dataset.i)]; if (t && window.MontelienHudba) window.MontelienHudba.play(t); },
+        hdel() { const t = (S.meta.hudba || []).splice(Number(b.dataset.i), 1)[0]; if (t) log("Hudba boje: odebrána fáze „" + esc(t.nazev) + "“.", { pj: true }); save(); draw(); },
+        hadd() { addHudbaStage(); },
         dlmd() { dlMd(); },
         mapimg() { const v = prompt("Obrázek mapy – cesta relativně k 11_Mapy (např. bojove/moje.jpg), prázdné = bez obrázku", map().obrazek || ""); if (v == null) return; snap("Obrázek mapy"); if (v.trim()) map().obrazek = v.trim(); else delete map().obrazek; log("PJ změnil obrázek mapy.", { pj: true }); save(); draw(); },
         del() { if (confirm("Odebrat " + t.nazev + "?")) { removeTok(t.id); log(esc(t.nazev) + " odebrán z boje."); save(); draw(); } },
@@ -910,7 +913,7 @@
     if (!m.nazev) m.nazev = map().nazev + " – " + now.slice(0, 10);
     if (m.stav === "priprava" && S.round > 0) m.stav = "probiha";
     const st = JSON.parse(JSON.stringify(S)); delete st.meta; st.sel = null; st.paint = null;
-    return { id: m.id, nazev: m.nazev, stav: m.stav, kampan: m.kampan, quest: m.quest, sezeni: m.sezeni, poznamky: m.poznamky, vysledek: m.vysledek, vytvoreno: m.vytvoreno || now, upraveno: now, mapa: map().id, stav_boje: st };
+    return { id: m.id, nazev: m.nazev, stav: m.stav, kampan: m.kampan, quest: m.quest, sezeni: m.sezeni, poznamky: m.poznamky, vysledek: m.vysledek, vytvoreno: m.vytvoreno || now, upraveno: now, mapa: map().id, hudba: m.hudba || [], stav_boje: st };
   }
   function storePut(loud) {
     clearTimeout(A.autoT); const r = record();
@@ -922,8 +925,8 @@
     return Store.get(id).then(x => {
       if (S.meta.id && S.meta.auto && S.meta.id !== id) storePut(false);
       snap("Načtení boje"); S = Object.assign(fresh(), x.stav_boje || {}); const mi = mapById(x.mapa); if (mi >= 0) S.map = mi;
-      S.meta = freshMeta({ id: x.id, nazev: x.nazev, stav: x.stav, kampan: x.kampan, quest: x.quest, sezeni: x.sezeni, poznamky: x.poznamky, vysledek: x.vysledek, vytvoreno: x.vytvoreno });
-      load2(); S.tab = "boje"; log("Načten uložený boj: " + esc(x.nazev) + ".", { pj: true }); try { localStorage.setItem("boj-stav", JSON.stringify(S)); } catch (e) { } draw();
+      S.meta = freshMeta({ id: x.id, nazev: x.nazev, stav: x.stav, kampan: x.kampan, quest: x.quest, sezeni: x.sezeni, poznamky: x.poznamky, vysledek: x.vysledek, vytvoreno: x.vytvoreno, hudba: x.hudba || [] });
+      load2(); S.tab = "boje"; log("Načten uložený boj: " + esc(x.nazev) + "." + ((x.hudba || []).length ? " Má přiřazenou hudbu – viz záložka Boje." : ""), { pj: true }); try { localStorage.setItem("boj-stav", JSON.stringify(S)); } catch (e) { } draw();
     }).catch(er => alert("Boj se nenačetl: " + er.message));
   }
   function refreshList() { return Store.index().then(ix => { A.ix = ix; A.lib = ix.boje || []; if (S.tab === "boje") { const l = A.host.querySelector(".bj-blist"); if (l) l.innerHTML = bojeList(); else draw(); } }).catch(() => { }); }
@@ -945,14 +948,30 @@
     }
     return Promise.resolve();
   }
-  function newPage(k) {
-    const E = window.MontelienEditor, n = prompt(k === "kampan" ? "Název nové kampaně" : "Název nového questu"); if (!n) return;
-    const dir = k === "kampan" ? "07_Kampane/Kampan_" : "08_Questy/Quest_", p = dir + slug(n).replace(/-/g, "_").replace(/^./, c => c.toUpperCase()) + ".md";
-    const obsah = k === "kampan" ? "# Kampaň: " + n + "\n\n> **Stav:** návrh\n\n- **Úrovně postav:**\n- **Hlavní region:**\n- **Hlavní antagonista:**\n- **Témata a tón:**\n\n## Premisa (pro hráče)\n## Pozadí (pro DM)\n## Struktura (akty / kapitoly)\n## Klíčová NPC\n## Questy\n## Možné konce\n## Pro DM (tajné)\n"
-      : "# Quest: " + n + "\n\n> **Stav:** návrh\n\n- **Typ:** vedlejší\n- **Doporučená úroveň:**\n- **Kampaň:** " + (S.meta.kampan ? "[" + pgName(S.meta.kampan) + "](../" + S.meta.kampan + ")" : "") + "\n- **Zadavatel:**\n- **Lokace:**" + (map().misto ? " [" + pgName(map().misto) + "](../" + map().misto + ")" : "") + "\n\n## Háček (jak se k tomu hráči dostanou)\n## Pozadí (co se doopravdy děje)\n## Průběh / scény\n## Setkání a nepřátelé (CR, statbloky)\n## Odměny (zlato, předměty, XP / milníky, informace)\n## Důsledky (úspěch / neúspěch)\n## Pro DM (tajné)\n";
+  function newPage(k, onDone) {
+    const E = window.MontelienEditor;
     if (!E || !E.api) { alert("Nové stránky jde zakládat jen přes lokální editační server (režim úprav)."); return; }
-    E.api("POST", "soubor", { cesta: p, obsah }).then(() => { A.ix = A.ix || {}; const arr = k === "kampan" ? (A.ix.kampane = A.ix.kampane || []) : (A.ix.questy = A.ix.questy || []); arr.push({ cesta: p, nazev: n, kampan: k === "quest" ? S.meta.kampan : undefined }); S.meta[k] = p; log("Založena stránka " + esc(p) + "."); save(); draw(); })
-      .catch(er => alert("Založení selhalo: " + er.message));
+    const co = k === "kampan" ? "kampaň" : "quest";
+    const inp = E.el("input", { placeholder: k === "kampan" ? "např. Pád řádu, Dědictví Stavitelů…" : "např. Ztracená karavana…" });
+    const body = E.el("div", { class: "ed-form" });
+    body.appendChild(E.el("label", {}, "Název " + (k === "kampan" ? "kampaně" : "questu"))).appendChild(inp);
+    const m = E.modal("＋ Nová " + co, body, [{ text: "Vytvořit " + co, primary: true, click(close) {
+      const n = inp.value.trim(); if (!n) return alert("Zadej název.");
+      const dir = k === "kampan" ? "07_Kampane/Kampan_" : "08_Questy/Quest_", p = dir + slug(n).replace(/-/g, "_").replace(/^./, c => c.toUpperCase()) + ".md";
+      const obsah = k === "kampan" ? "# Kampaň: " + n + "\n\n> **Stav:** návrh\n\n- **Úrovně postav:**\n- **Hlavní region:**\n- **Hlavní antagonista:**\n- **Témata a tón:**\n\n## Premisa (pro hráče)\n## Pozadí (pro DM)\n## Struktura (akty / kapitoly)\n## Klíčová NPC\n## Questy\n## Možné konce\n## Pro DM (tajné)\n"
+        : "# Quest: " + n + "\n\n> **Stav:** návrh\n\n- **Typ:** vedlejší\n- **Doporučená úroveň:**\n- **Kampaň:** " + (S && S.meta.kampan ? "[" + pgName(S.meta.kampan) + "](../" + S.meta.kampan + ")" : "") + "\n- **Zadavatel:**\n- **Lokace:**" + (S && map().misto ? " [" + pgName(map().misto) + "](../" + map().misto + ")" : "") + "\n\n## Háček (jak se k tomu hráči dostanou)\n## Pozadí (co se doopravdy děje)\n## Průběh / scény\n## Setkání a nepřátelé (CR, statbloky)\n## Odměny (zlato, předměty, XP / milníky, informace)\n## Důsledky (úspěch / neúspěch)\n## Pro DM (tajné)\n";
+      E.api("POST", "soubor", { cesta: p, obsah }).then(() => {
+        if (S) {
+          A.ix = A.ix || {}; const arr = k === "kampan" ? (A.ix.kampane = A.ix.kampane || []) : (A.ix.questy = A.ix.questy || []);
+          arr.push({ cesta: p, nazev: n, kampan: k === "quest" ? S.meta.kampan : undefined });
+          S.meta[k] = p; log("Založena stránka " + esc(p) + "."); save(); draw();
+        }
+        close();
+        if (onDone) onDone(p);
+      }).catch(er => alert("Založení selhalo: " + er.message));
+    } }]);
+    setTimeout(() => inp.focus(), 30);
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") m.box.querySelector(".ed-primary").click(); });
   }
   function opt(list, v, empty) { return '<option value="">' + empty + "</option>" + list.map(x => '<option value="' + esc(x.cesta) + '"' + (x.cesta === v ? " selected" : "") + ">" + esc(x.nazev) + "</option>").join(""); }
   function bojeHtml() {
@@ -966,17 +985,66 @@
       + '<label class="bj-wide">Poznámky PJ (příprava, taktika nepřátel, odměny)<textarea data-meta="poznamky" rows="3">' + esc(m.poznamky) + "</textarea></label>"
       + '<label class="bj-wide">Výsledek boje<textarea data-meta="vysledek" rows="2">' + esc(m.vysledek) + "</textarea></label>"
       + '<label class="bj-chk"><input type="checkbox" data-meta="auto"' + (m.auto ? " checked" : "") + "> ukládat automaticky po každém kroku</label></div>"
+      + hudbaHtml(ed)
       + '<p><button data-act="bsave" class="ed-primary">Uložit</button> <button data-act="bsaveas">Uložit jako nový</button> <button data-act="bnew">+ Připravit nový boj</button> <button data-act="savelog">Deník → záznam sezení</button></p>'
       + (Store.srv === false ? '<p class="bj-tip">Bez lokálního serveru se boje ukládají jen v tomto prohlížeči. Export je přenese jinam.</p>' : "")
       + '<h4>Uložené boje <small>(' + (A.lib || []).length + ')</small> <a href="' + base() + 'boje/">správa bojů →</a></h4>'
       + '<div class="bj-row"><input data-bq placeholder="Hledat…" value="' + esc(bf.q || "") + '"><select data-bf="kampan">' + opt(ix.kampane || [], bf.kampan, "všechny kampaně") + '</select><select data-bf="stav"><option value="">všechny stavy</option>' + Object.keys(STAV).map(k => '<option value="' + k + '"' + (bf.stav === k ? " selected" : "") + ">" + STAV[k] + "</option>").join("") + "</select></div>"
       + '<div class="bj-blist">' + bojeList() + '</div><p><button data-act="bexpall">Export všech bojů</button> <button data-act="bimp">Import bojů</button></p></div>';
   }
+  function hudbaHtml(ed) {
+    const stopy = S.meta.hudba || [];
+    let h = '<div class="bj-hudba"><h4>♪ Hudba boje</h4><div class="bj-hlist">';
+    if (stopy.length) h += stopy.map((t, i) => '<span class="bj-hchip"><button data-act="hplay" data-i="' + i + '" title="Přehrát: ' + esc(t.videoId || t.list || "") + '">▶ ' + esc(t.nazev || ("stopa " + (i + 1))) + "</button>" + (ed ? '<button data-act="hdel" data-i="' + i + '" class="bj-hdel" title="Odebrat stopu">×</button>' : "") + "</span>").join("");
+    else if (!ed) h += '<small class="bj-tip">k boju není přiřazená hudba</small>';
+    if (ed) h += '<button data-act="hadd" class="ed-primary">+ Přidat stopu / fázi</button>';
+    return h + "</div>" + (stopy.length ? '<small class="bj-tip">Klik na fázi pustí stopu v přehrávači (vpravo dole). Fáze přidávej v pořadí průběhu boje – úvod, střet, boss, dohrávka…</small>' : "") + "</div>";
+  }
+  function parseYt(v) {
+    v = String(v || "").trim();
+    const out = {};
+    const m = v.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+    if (m) out.videoId = m[1];
+    else if (/^[A-Za-z0-9_-]{6,}$/.test(v)) out.videoId = v;
+    const pl = v.match(/[?&]list=([A-Za-z0-9_-]+)/);
+    if (pl) out.list = pl[1];
+    return (out.videoId || out.list) ? out : null;
+  }
+  function addHudbaStage() {
+    const E = window.MontelienEditor;
+    if (!E || !E.modal) return;
+    const body = E.el("div", { class: "ed-form" });
+    const nazev = E.el("input", { placeholder: "úvod, přepadení, střet, boss, dohrávka…" });
+    const odkaz = E.el("input", { placeholder: "YouTube odkaz nebo ID videa/playlistu" });
+    const preset = E.el("select");
+    preset.appendChild(E.el("option", { value: "" }, "— nebo vybrat z presetů —"));
+    body.appendChild(E.el("label", {}, "Název fáze")).appendChild(nazev);
+    body.appendChild(E.el("label", {}, "YouTube odkaz")).appendChild(odkaz);
+    body.appendChild(E.el("label", {}, "Preset")).appendChild(preset);
+    fetch(base() + "assets/hudba_presety.json").then(r => r.ok ? r.json() : []).then(d => {
+      d.forEach(p => preset.appendChild(E.el("option", { value: p.id }, p.nazev)));
+      preset._data = d;
+    }).catch(() => { });
+    E.modal("Hudba boje – nová fáze", body, [{ text: "Přidat", primary: true, click(close) {
+      let t = null;
+      const pid = preset.value, pd = (preset._data || []).find(x => x.id === pid);
+      if (odkaz.value.trim()) {
+        const y = parseYt(odkaz.value);
+        if (!y) return alert("YouTube odkaz nepoznávám – vlož odkaz na video/playlist nebo samotné ID.");
+        t = y;
+      } else if (pd) t = { videoId: pd.videoId, list: pd.list };
+      if (!t) return alert("Zadej YouTube odkaz nebo vyber preset.");
+      t.nazev = nazev.value.trim() || (pd ? pd.nazev : "fáze " + ((S.meta.hudba || []).length + 1));
+      S.meta.hudba = (S.meta.hudba || []).concat([t]);
+      log("Hudba boje: přidána fáze „" + esc(t.nazev) + "“.", { pj: true });
+      save(); draw(); close();
+    } }]);
+  }
   function bojeList() {
     const bf = A.bf || {}, q = (bf.q || "").toLowerCase();
     const L = (A.lib || []).filter(x => (!bf.kampan || x.kampan === bf.kampan) && (!bf.stav || x.stav === bf.stav) && (!q || (x.nazev + " " + pgName(x.kampan) + " " + pgName(x.quest)).toLowerCase().indexOf(q) >= 0));
     if (!L.length) return '<p class="bj-tip">Žádné uložené boje.</p>';
-    return L.map(x => { const mm = A.M.mapy[mapById(x.mapa)]; return '<div class="bj-bitem' + (x.id === S.meta.id ? " on" : "") + '"><b>' + esc(x.nazev) + '</b> <span class="bj-bst st-' + esc(x.stav) + '">' + (STAV[x.stav] || x.stav) + "</span><br><small>" + esc(mm ? mm.nazev : x.mapa) + " · kolo " + (x.kola || 0) + " · " + (x.ucastnici || []).length + " žetonů" + (x.kampan ? " · " + esc(pgName(x.kampan)) : "") + (x.quest ? " › " + esc(pgName(x.quest)) : "") + " · " + esc(String(x.upraveno || "").slice(0, 16).replace("T", " ")) + (x.repo ? " · z repa" : "") + "</small><br>"
+    return L.map(x => { const mm = A.M.mapy[mapById(x.mapa)]; return '<div class="bj-bitem' + (x.id === S.meta.id ? " on" : "") + '"><b>' + esc(x.nazev) + '</b> <span class="bj-bst st-' + esc(x.stav) + '">' + (STAV[x.stav] || x.stav) + "</span><br><small>" + esc(mm ? mm.nazev : x.mapa) + " · kolo " + (x.kola || 0) + " · " + (x.ucastnici || []).length + " žetonů" + (x.kampan ? " · " + esc(pgName(x.kampan)) : "") + (x.quest ? " › " + esc(pgName(x.quest)) : "") + ((x.hudba || []).length ? " · ♪" + x.hudba.length : "") + " · " + esc(String(x.upraveno || "").slice(0, 16).replace("T", " ")) + (x.repo ? " · z repa" : "") + "</small><br>"
       + '<button data-act="bload" data-id="' + esc(x.id) + '">Načíst</button> <button data-act="bdup" data-id="' + esc(x.id) + '">Duplikovat</button> ' + (x.stav !== "dokonceno" ? '<button data-act="bstav" data-v="dokonceno" data-id="' + esc(x.id) + '">✓ Dokončeno</button> ' : "") + '<button data-act="bdel" data-id="' + esc(x.id) + '">Smazat</button></div>'; }).join("");
   }
 
@@ -995,7 +1063,8 @@
     function draw2() {
       const q = f.q.toLowerCase(), B = (ix.boje || []).filter(x => (!f.stav || x.stav === f.stav) && (!q || JSON.stringify(x).toLowerCase().indexOf(q) >= 0));
       const cnt = k => (ix.boje || []).filter(x => x.stav === k).length;
-      let h = '<div class="bm-top"><input data-mq placeholder="Hledat boj, postavu, quest…" value="' + esc(f.q) + '"><select data-ms><option value="">všechny stavy (' + (ix.boje || []).length + ")</option>" + Object.keys(STAV).map(k => '<option value="' + k + '"' + (f.stav === k ? " selected" : "") + ">" + STAV[k] + " (" + cnt(k) + ")</option>").join("") + '</select> <a class="md-button md-button--primary" href="' + base() + 'boj/?novy=1">+ Nový boj</a></div>';
+      const ed = document.body.classList.contains("ed-on");
+      let h = '<div class="bm-top"><input data-mq placeholder="Hledat boj, postavu, quest…" value="' + esc(f.q) + '"><select data-ms><option value="">všechny stavy (' + (ix.boje || []).length + ")</option>" + Object.keys(STAV).map(k => '<option value="' + k + '"' + (f.stav === k ? " selected" : "") + ">" + STAV[k] + " (" + cnt(k) + ")</option>").join("") + '</select> <a class="md-button md-button--primary" href="' + base() + 'boj/?novy=1">+ Nový boj</a>' + (ed ? ' <button data-nk="kampan" class="bm-newpg">＋ Nová kampaň</button> <button data-nk="quest" class="bm-newpg">＋ Nový quest</button>' : "") + "</div>";
       const groups = {}; B.forEach(x => { const k = x.kampan || ""; (groups[k] = groups[k] || {}); const qk = x.quest || ""; (groups[k][qk] = groups[k][qk] || []).push(x); });
       const ks = Object.keys(groups).sort((a, b) => (a ? 0 : 1) - (b ? 0 : 1) || nm(a, ix.kampane).localeCompare(nm(b, ix.kampane)));
       if (!ks.length) h += "<p>Zatím žádné uložené boje. Boj uložíš v bojovém modulu v záložce Boje.</p>";
@@ -1012,9 +1081,10 @@
     host.addEventListener("input", e => { if (e.target.dataset.mq != null) { f.q = e.target.value; draw2(); const i = host.querySelector("[data-mq]"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); } });
     host.addEventListener("change", e => { if (e.target.dataset.ms != null) { f.stav = e.target.value; draw2(); } });
     host.addEventListener("click", e => {
-      const st = e.target.closest("[data-st]"), del = e.target.closest("[data-del]");
+      const st = e.target.closest("[data-st]"), del = e.target.closest("[data-del]"), nk = e.target.closest("[data-nk]");
       if (st) Store.get(st.dataset.id).then(x => { x.stav = st.dataset.st; x.upraveno = new Date().toISOString(); return Store.put(x); }).then(go);
       if (del && confirm("Smazat uložený boj?")) Store.del(del.dataset.id).then(go);
+      if (nk) newPage(nk.dataset.nk, go);
     });
     function go() { return Promise.all([Store.index(), fetch(base() + "11_Mapy/bojove_mapy.json").then(r => r.json())]).then(([i, M]) => { ix = i; mapy = M.mapy; draw2(); }).catch(er => { host.innerHTML = '<p class="bj-warn">Správa bojů se nenačetla: ' + esc(er.message) + "</p>"; }); }
     host.innerHTML = "<p>Načítám…</p>"; go();

@@ -118,3 +118,12 @@ body.ed-on .bj-pal { cursor: pointer; }
 .bm-new { font-size: .7em; font-weight: normal; margin-left: 6px; }
 .boje-box { border: 1px solid rgba(128,128,128,.4); border-left: 4px solid #8b2c1c; border-radius: 6px; padding: .5rem .8rem; margin: 1rem 0; font-size: .8rem; }
 @media (max-width: 700px) { .bm-card { flex-direction: column; } .bm-card img { width: 100%; height: 160px; } .bj-bform { grid-template-columns: 1fr; } }
+.bj-hudba { margin: 8px 0 4px; }
+.bj-hudba h4 { margin: 0 0 4px; }
+.bj-hlist { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.bj-hchip { display: inline-flex; align-items: stretch; border: 1px solid var(--bj-line); border-radius: 12px; overflow: hidden; background: rgba(150,110,220,.12); }
+.bj-hchip button { border: 0; background: transparent; color: inherit; font: inherit; font-size: .85em; padding: 2px 9px; cursor: pointer; }
+.bj-hchip button:hover { background: rgba(150,110,220,.25); }
+.bj-hchip .bj-hdel { border-left: 1px solid var(--bj-line); color: #c66; padding: 2px 7px; }
+.bm-newpg { padding: 4px 10px; border: 1px solid #b59a6a; border-radius: 4px; background: transparent; color: inherit; cursor: pointer; }
+.bm-newpg:hover { background: rgba(181,154,106,.2); }

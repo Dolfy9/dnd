@@ -76,7 +76,7 @@
   volEl.value = state.vol;
 
   // --- YouTube IFrame API (lazy) ---
-  var player = null, ytReady = false, ytLoading = false, presets = null;
+  var player = null, ytReady = false, ytLoading = false, presets = null, customTrack = null, loadedTrack = false;
   function loadYT(cb) {
     if (ytReady) return cb();
     if (!ytLoading) {
@@ -90,35 +90,36 @@
   function preset() {
     return (presets || []).find(function (p) { return p.id === state.preset; }) || (presets || [])[0];
   }
+  function playTrackNow() {
+    if (!player) return;
+    var t = customTrack || preset();
+    if (!t) return;
+    try {
+      if (t.list) player.loadPlaylist({ list: t.list, listType: "playlist", index: 0, suggestedQuality: "small" });
+      else player.loadVideoById(t.videoId);
+      player.setVolume(state.vol);
+      player.playVideo();
+      loadedTrack = true;
+    } catch (e) {
+      try { player.loadVideoById(t.videoId); loadedTrack = true; } catch (e2) {}
+    }
+    subEl.textContent = t.nazev;
+  }
   function startPlayback() {
-    var p = preset();
-    if (!p) return;
+    if (!customTrack && !preset()) return;
     if (!player) {
       player = new YT.Player("hudba-yt", {
         width: 1, height: 1,
         playerVars: { autoplay: 0, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, modestbranding: 1, playsinline: 1, rel: 0 },
         events: {
-          onReady: function (e) { e.target.setVolume(state.vol); playPreset(); },
+          onReady: function (e) { e.target.setVolume(state.vol); playTrackNow(); },
           onStateChange: onState,
           onError: function () { subEl.textContent = "skladbu nelze přehrát, zkouším další…"; if (player && player.nextVideo) player.nextVideo(); }
         }
       });
     } else {
-      playPreset();
+      playTrackNow();
     }
-  }
-  function playPreset() {
-    var p = preset();
-    if (!p) return;
-    try {
-      if (p.list) player.loadPlaylist({ list: p.list, listType: "playlist", index: 0, suggestedQuality: "small" });
-      else player.loadVideoById(p.videoId);
-      player.setVolume(state.vol);
-      player.playVideo();
-    } catch (e) {
-      try { player.loadVideoById(p.videoId); } catch (e2) {}
-    }
-    subEl.textContent = p.nazev;
   }
   function onState(e) {
     var YS = YT.PlayerState;
@@ -153,7 +154,9 @@
     }
   });
   document.getElementById("hudba-close").addEventListener("click", function () { setOpen(false); });
-  document.getElementById("hudba-play").addEventListener("click", function () { loadYT(function () { startPlayback(); if (player) togglePlay(); }); });
+  document.getElementById("hudba-play").addEventListener("click", function () {
+    loadYT(function () { if (!player || !loadedTrack) { startPlayback(); return; } togglePlay(); });
+  });
   document.getElementById("hudba-next").addEventListener("click", function () { if (player && player.nextVideo) player.nextVideo(); });
   document.getElementById("hudba-prev").addEventListener("click", function () { if (player && player.previousVideo) player.previousVideo(); });
   volEl.addEventListener("input", function () {
@@ -171,13 +174,29 @@
       b.title = p.popis || p.nazev;
       b.addEventListener("click", function () {
         state.preset = p.id; save();
+        customTrack = null;
         presetsEl.querySelectorAll(".hudba-chip").forEach(function (c) { c.classList.toggle("aktivni", c === b); });
         subEl.textContent = p.nazev;
-        if (player) { playPreset(); }
+        if (player) { playTrackNow(); }
       });
       presetsEl.appendChild(b);
     });
   }
+
+  // API pro ostatní moduly (boj.js – hudba přiřazená k bojům a jejich fázím)
+  window.MontelienHudba = {
+    play: function (track) {
+      if (!track || (!track.videoId && !track.list)) return;
+      customTrack = { videoId: track.videoId, list: track.list, nazev: track.nazev || "stopa boje" };
+      presetsEl.querySelectorAll(".hudba-chip").forEach(function (c) { c.classList.remove("aktivni"); });
+      setOpen(true);
+      loadYT(function () { startPlayback(); });
+    },
+    stop: function () { try { if (player) player.pauseVideo(); } catch (e) {} },
+    playing: function () {
+      try { return !!(player && player.getPlayerState() === YT.PlayerState.PLAYING); } catch (e) { return false; }
+    }
+  };
 
   // Obnova stavu po plném načtení stránky (při instant navigaci player trvá dál).
   if (state.open) setOpen(true);
