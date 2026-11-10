@@ -642,14 +642,14 @@ def main():
         {"Mapy": section_items("Mapy")},
     ])
     game = [
+        {"Bojový modul": "boj.md"},
+        {"Správa bojů": "boje.md"},
         {"Kampaně": section_items("Kampaně")},
         {"Questy": section_items("Questy")},
         {"Hádanky": section_items("Hádanky")},
         {"Sezení": section_items("Sezení")},
     ]
-    game[0]["Kampaně"].insert(0, {"Správa bojů": "boje.md"})
     NAV_INDEX["/boje/"] = "Správa bojů"
-    game[0]["Kampaně"].insert(0, {"Bojový modul": "boj.md"})
     NAV_INDEX["/boj/"] = "Bojový modul"
     rules = P
     player_nav = {list(item)[0]: next(iter(item.values())) for item in rules[0]["Příručka hráče"]}
