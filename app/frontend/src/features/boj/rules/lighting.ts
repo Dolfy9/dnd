@@ -4,7 +4,7 @@
 import type { BattleMapData, LightSource, StavBoje, Token, Zone } from "../types";
 import { cellsOf, gapFt } from "./grid";
 import { coverOf } from "./los";
-import { edgeBlocksSight, wallIndex, crossedFreeWalls, wallBlocksSight } from "../model/mapV2";
+import { edgeBlocksSight, wallIndex, crossedFreeWalls, wallBlocksSight, nearbyWalls } from "../model/mapV2";
 import { mapWalls } from "../model/mapRoutes";
 import { hasCond, isIncap } from "./conditions";
 import { normalizeLight } from "../model/mapV2";
@@ -57,7 +57,7 @@ export const obscuredAt = (S: StavBoje, x: number, y: number): boolean =>
 
 function lightRayOrigin(wIdx: ReturnType<typeof wallIndex>, x: number, y: number, direction: number, doors?: Record<string, boolean>): [number, number] {
   let ox = x, oy = y;
-  for (const w of wIdx.values()) {
+  for (const w of nearbyWalls(wIdx,[x,y])) {
     if (!wallBlocksSight(w, doors)) continue;
     const dx = w.b[0] - w.a[0], dy = w.b[1] - w.a[1], len = Math.hypot(dx, dy);
     if (!len) continue;
@@ -73,23 +73,33 @@ function lightRayOrigin(wIdx: ReturnType<typeof wallIndex>, x: number, y: number
 
 /** Úroveň světla na buňce: Darkness/obscured zóny > zdroje > globální. */
 export function lightAt(S: StavBoje, map: BattleMapData, x: number, y: number): LightLevel {
+  return createLightingSampler(S,map)(x,y);
+}
+
+export function createLightingSampler(S: StavBoje, map: BattleMapData) {
+  const wIdx=wallIndex(mapWalls(map));
+  const prepared=mechanicalLights(S,map).flatMap(L=>{
+    const src=L.tokenId?S.tok.find(t=>t.id===L.tokenId):undefined;
+    const ax=src?src.x:L.anchor?.[0],ay=src?src.y:L.anchor?.[1];
+    if(ax==null || ay==null || ![ax,ay].every(Number.isFinite))return [];
+    const shape=normalizeLight({...L,x:ax,y:ay}),shaped=shape.tvar!=="bod",exact=!src && L.anchorExact,offset=shaped && src?(src.s || 1)/2:0;
+    return [{L,ax,ay,shape,shaped,exact,ox:ax+offset,oy:ay+offset,radians:shape.smer*Math.PI/180,origin:undefined as [number,number]|undefined}];
+  });
+  const cells=new Map<string,LightLevel>();
+  return (x:number,y:number):LightLevel=>{
+  const cell=`${x},${y}`,cached=cells.get(cell);if(cached)return cached;
+  const value=sample(x,y);cells.set(cell,value);return value;
+  };
+  function sample(x:number,y:number):LightLevel {
   const playerLevel = S.playerLightCells?.[`${x},${y}`];
   if (playerLevel === "bright" || playerLevel === "dim" || playerLevel === "dark") return playerLevel;
   if (obscuredAt(S, x, y)) return "dark";
   const global = S.lightLevel || parseLightLevel(map.osvetleni);
   let lvl: LightLevel = global;
   const rank = { dark: 0, dim: 1, bright: 2 };
-  const wIdx = wallIndex(mapWalls(map));
-  for (const L of mechanicalLights(S,map)) {
-    const src = L.tokenId ? S.tok.find((t) => t.id === L.tokenId) : undefined;
-    const ax = src ? src.x! : L.anchor?.[0];
-    const ay = src ? src.y! : L.anchor?.[1];
-    if (ax == null || ay == null) continue;
-    if (![ax,ay].every(Number.isFinite)) continue;
-    const shape=normalizeLight({...L,x:ax,y:ay});
-    const shaped=shape.tvar!=="bod",exact=!src && L.anchorExact,offset=shaped && src ? (src.s || 1)/2 : 0;
-    const ox=ax+offset,oy=ay+offset;
-    const dx=x+(shaped || exact ? .5 : 0)-ox,dy=y+(shaped || exact ? .5 : 0)-oy,radians=shape.smer*Math.PI/180;
+  for (const light of prepared) {
+    const {L,ax,ay,shape,shaped,exact,ox,oy,radians}=light;
+    const dx=x+(shaped || exact ? .5 : 0)-ox,dy=y+(shaped || exact ? .5 : 0)-oy;
     const along=dx*Math.cos(radians)+dy*Math.sin(radians);
     const across=-dx*Math.sin(radians)+dy*Math.cos(radians);
     if(shape.tvar==="kuzel" && Math.hypot(dx,dy)>1e-9 && Math.abs((Math.atan2(dy,dx)*180/Math.PI-shape.smer+540)%360-180)>shape.sirka/2+1e-9) continue;
@@ -99,12 +109,13 @@ export function lightAt(S: StavBoje, map: BattleMapData, x: number, y: number): 
     const inDark = obscuredAt(S, ax, ay); // světlo ve tmě nesvítí (Darkness 2024)
     if (inDark) continue;
     const rayOrigin: [number, number] = [ox + (shaped || exact ? 0 : .5), oy + (shaped || exact ? 0 : .5)];
-    const [rx, ry] = shaped || !wIdx.size ? rayOrigin : lightRayOrigin(wIdx, ...rayOrigin, radians, S.dvere);
+    const [rx, ry] = light.origin ||= shaped || !wIdx.size ? rayOrigin : lightRayOrigin(wIdx, ...rayOrigin, radians, S.dvere);
     if (wIdx.size && sightBlocked(idxOr(wIdx), rx, ry, x + .5, y + .5, S.dvere)) continue; // světlo skrz zeď nesvítí
     if (d <= L.bright) return "bright";
     if (d <= L.bright + L.dim && rank[lvl] < 1) lvl = "dim";
   }
   return lvl;
+  }
 }
 
 const idxOr = (i: Map<string, any>) => i;

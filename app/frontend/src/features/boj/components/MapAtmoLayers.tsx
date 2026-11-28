@@ -140,7 +140,7 @@ export const MapAtmosphereLayer = memo(function MapAtmosphereLayer({ map, doors,
     window.addEventListener("resize", resize);
     return () => window.removeEventListener("resize", resize);
   }, []);
-  const key = JSON.stringify([W, H, lights, lightBlockers(mapWalls(map), doors), map.objekty?.map(o=>[o.id,o.asset,o.x,o.y,o.w,o.h,o.v,o.rot,o.flip,o.stin,o.dmOnly,o.zap,o.opacity,objectHeight(o,assets[o.asset])]), ambient, map.atmosfera?.barva, map.atmosfera?.vineta, animated, dpr]);
+  const key = JSON.stringify([W, H, lights, lightBlockers(mapWalls(map), doors), map.objekty?.map(o=>[o.id,o.asset,o.x,o.y,o.w,o.h,o.v,o.rot,o.flip,o.stin,o.dmOnly,o.zap,o.opacity,objectHeight(o,assets[o.asset])]), ambient, map.atmosfera?.barva, map.atmosfera?.vineta, dpr]);
   const [bitmaps, setBitmaps] = useState<{ dark: string; glow: string;key:string }>();
   const [previous,setPrevious]=useState<typeof bitmaps>();
   const current=useRef<typeof bitmaps>(),urls=useRef(new Set<string>());
@@ -159,7 +159,7 @@ export const MapAtmosphereLayer = memo(function MapAtmosphereLayer({ map, doors,
       try {
         const dark = renderToStaticMarkup(<MapAtmosphereArtwork map={map} doors={doors} animated={animated} layer="darkness" />);
         const glow = renderToStaticMarkup(<MapAtmosphereArtwork map={map} doors={doors} animated={animated} layer="glow" />);
-        const result = await bakeAtmosphere(dark, glow, W, H, dpr, !animated, JSON.stringify([key,map.objekty?.map(o=>assets[o.asset])]));
+        const result = await bakeAtmosphere(dark, glow, W, H, dpr, false, JSON.stringify([key,map.objekty?.map(o=>assets[o.asset])]));
         if (active) {
           urls.current.add(result.dark);urls.current.add(result.glow);
           setPrevious(current.current);current.current={...result,key};setBitmaps(current.current);setFailed(false);

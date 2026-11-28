@@ -215,7 +215,28 @@ export function unitWallSegs(w: Pick<MapWall, "a" | "b"> & Partial<Pick<MapWall,
 /* ---------- geometrie stěn ---------- */
 
 const key2 = (x: number, y: number) => `${x},${y}`;
-const freeWallCache = new WeakMap<Map<string, MapWall>, MapWall[]>();
+const spatialWallCache = new WeakMap<Map<string, MapWall>, Map<string, MapWall[]>>();
+
+export function nearbyWalls(idx: Map<string, MapWall>, a: [number,number], b = a): MapWall[] {
+  if(![...a,...b].every(Number.isFinite))return [];
+  let buckets = spatialWallCache.get(idx);
+  if (!buckets) {
+    buckets = new Map();
+    for (const w of idx.values()) {
+      if(![...w.a,...w.b].every(Number.isFinite))continue;
+      for (let x=Math.floor(Math.min(w.a[0],w.b[0])/4);x<=Math.floor(Math.max(w.a[0],w.b[0])/4);x++)
+        for (let y=Math.floor(Math.min(w.a[1],w.b[1])/4);y<=Math.floor(Math.max(w.a[1],w.b[1])/4);y++) {
+          const key=`${x},${y}`, list=buckets.get(key) || [];list.push(w);buckets.set(key,list);
+        }
+    }
+    spatialWallCache.set(idx,buckets);
+  }
+  const found=new Set<MapWall>();
+  for(let x=Math.floor((Math.min(a[0],b[0])-1e-9)/4);x<=Math.floor((Math.max(a[0],b[0])+1e-9)/4);x++)
+    for(let y=Math.floor((Math.min(a[1],b[1])-1e-9)/4);y<=Math.floor((Math.max(a[1],b[1])+1e-9)/4);y++)
+      for(const w of buckets.get(`${x},${y}`) || [])found.add(w);
+  return [...found];
+}
 const isGridWall = (w: MapWall) => [...w.a, ...w.b].every(Number.isInteger) &&
   Math.abs(w.a[0]-w.b[0]) + Math.abs(w.a[1]-w.b[1]) === 1;
 
@@ -229,7 +250,7 @@ export function segmentsIntersect(a: [number, number], b: [number, number], c: [
 }
 
 export function crossedFreeWalls(idx: Map<string, MapWall>, a: [number, number], b: [number, number]): MapWall[] {
-  const walls = freeWallCache.get(idx) || [...idx.values()].filter(w => !isGridWall(w));
+  const walls = nearbyWalls(idx,a,b).filter(w => !isGridWall(w));
   return walls.filter(w => segmentsIntersect(a, b, w.a, w.b));
 }
 
@@ -237,7 +258,6 @@ export function crossedFreeWalls(idx: Map<string, MapWall>, a: [number, number],
 export function wallIndex(steny?: MapWall[]): Map<string, MapWall> {
   const m = new Map<string, MapWall>();
   for (const w of steny || []) m.set(edgeKey(w.a, w.b), w);
-  freeWallCache.set(m, (steny || []).filter(w => !isGridWall(w)));
   return m;
 }
 export const edgeKey = (a: [number, number], b: [number, number]) =>

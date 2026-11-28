@@ -68,8 +68,8 @@ export async function bakeAtmosphere(dark: string, glow: string, width: number, 
   let pending=key===undefined?undefined:bakedImages.get(key);
   if(!pending){
     pending=Promise.all([
-      rasterizeAtmosphereBlob(dark,width,height,dpr,1024),
-      rasterizeAtmosphereBlob(glow,width,height,dpr,preview?512:768),
+      rasterizeAtmosphereBlob(dark,width,height,dpr,768),
+      rasterizeAtmosphereBlob(glow,width,height,dpr,preview?384:512),
     ]).then(([dark,glow])=>({dark,glow})).catch(()=>{if(key!==undefined)bakedImages.delete(key);throw new Error("Atmosphere bake failed");});
     if(key!==undefined){bakedImages.set(key,pending);if(bakedImages.size>4)bakedImages.delete(bakedImages.keys().next().value!);}
   }

@@ -1,7 +1,15 @@
 import { expect, it } from "vitest";
-import { lightAt, sightBlocked } from "./lighting";
+import { lightAt, sightBlocked, createLightingSampler } from "./lighting";
 import { wallIndex, type MapV2, type MapWall } from "../model/mapV2";
 import type { StavBoje } from "../types";
+
+it("samples each state independently and caches cells without retaining old door or token positions",()=>{
+ const map:MapV2={id:"sampler",nazev:"Světlo",podklad:"krypta",mrizka:["....."],steny:[{id:"door",a:[2,0],b:[2,1],typ:"door"}]};
+ const S={tok:[],zones:[],lightLevel:"dark",lights:[{id:"l",anchor:[0,0],bright:20,dim:0}],dvere:{door:false}} as unknown as StavBoje;
+ const a=createLightingSampler(S,map);expect(a(3,0)).toBe("dark");expect(a(3,0)).toBe("dark");
+ const b=createLightingSampler({...S,dvere:{door:true}},map);expect(b(3,0)).toBe("bright");
+ const c=createLightingSampler({...S,lights:[]},map);expect(c(3,0)).toBe("dark");
+});
 
 it("rejects out-of-range sources before checking walls while preserving inclusive range edges",()=>{
  const map:MapV2={id:"range",nazev:"Dosah",podklad:"krypta",mrizka:[".........."],steny:[{id:"w",a:[5,0],b:[5,1],typ:"wall"}]};

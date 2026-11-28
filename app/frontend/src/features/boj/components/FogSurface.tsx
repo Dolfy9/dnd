@@ -4,9 +4,10 @@ import type { StavBoje } from "../types";
 import { fogMemoryMap, type Fog } from "../model/fog";
 import { FogRaster } from "../model/fogRaster";
 import { TerenLayer } from "./MapLayers";
-import { MapObjectLayer, MapTextureLayer, MapElevationLayer, MapGridLayer, MapDrawingLayer, MapWallLayer } from "./MapV2Layers";
+import { MapObjectLayer, MapTextureLayer, MapElevationLayer, MapGridLayer, MapDrawingLayer, MapWallLayer, useMapManifests } from "./MapV2Layers";
 import { MapPaintLayer } from "./MapAtmoLayers";
 import { MapRouteLayer } from "./MapRouteLayer";
+import { StaticMapSurface } from "./StaticMapSurface";
 import "./fog.css";
 
 export function useFogRaster(fog: Fog | undefined, width: number, height: number) {
@@ -23,8 +24,10 @@ export const FogMemory = memo(function FogMemory({ map, S, image, base }: {
   map: MapV2; S: Pick<StavBoje, "teren" | "dvere">; image?: string; base: string;
 }) {
   const memory = useMemo(() => fogMemoryMap(map), [map]);
+  const manifests=useMapManifests();
   const W = (map.mrizka[0]?.length || 1) * 24, H = map.mrizka.length * 24;
   return <svg className="battle-fog-memory" width={W} height={H} data-fog-memory>
+    <StaticMapSurface name="fog-memory" revision={JSON.stringify([memory,S.teren,S.dvere,image,base,manifests])} width={W} height={H}>
     <rect width={W} height={H} fill={base} />
     {image && <image href={image} width={W} height={H} preserveAspectRatio="none" />}
     <TerenLayer map={memory} px={24} illustration={!!image} />
@@ -33,5 +36,6 @@ export const FogMemory = memo(function FogMemory({ map, S, image, base }: {
     <MapElevationLayer map={memory} /><MapGridLayer map={memory} W={W / 24} H={H / 24} />
     <MapDrawingLayer map={memory} /><MapRouteLayer map={memory} />
     <MapWallLayer map={memory} doors={S.dvere} /><MapObjectLayer map={memory} />
+    </StaticMapSurface>
   </svg>;
 });

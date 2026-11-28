@@ -19,7 +19,7 @@ def runs(values):
         yield group[0][1], group[-1][1]+1
 
 
-def generate():
+def generate(audit=None):
     s = Scene(MAP_ID, "Katakomby Bezejmenných", "krypta", "",
               "Stav: návrh. Rozsáhlé kostnicové podzemí: úzké chodby, pohřební komory, "
               "zatopená krypta, zával a nekromantův oltář. Smyčky umožňují obchvat; "
@@ -71,11 +71,17 @@ def generate():
     polygons=[]
     for (ax,ay),(bx,by),width in diagonals:
         length=math.hypot(bx-ax,by-ay);nx=-(by-ay)/length*width/2;ny=(bx-ax)/length*width/2
+        tx,ty=(bx-ax)/length,(by-ay)/length
+        ax-=tx;ay-=ty;bx+=tx;by+=ty
         polygons.append([(ax+nx,ay+ny),(bx+nx,by+ny),(bx-nx,by-ny),(ax-nx,ay-ny)])
     crypts=[]
     for cx,cy,r in [(37,29,4.3),(37,45,4),(29,21,3.7),(45,5,3.5)]:
         p=[(cx+math.cos(math.pi/8+i*math.tau/8)*r,cy+math.sin(math.pi/8+i*math.tau/8)*r) for i in range(8)]
         polygons.append(p);crypts.append(p)
+    if audit is not None:
+        audit.extend({"name":title,"x":x+w//2,"y":y+h//2} for x,y,w,h,title in HALLS)
+        audit.extend({"name":f"Pohřební komora {i+1}","x":x,"y":y} for i,(x,y) in enumerate(chambers))
+        audit.extend({"name":f"Osmiboká krypta {i+1}","x":round(sum(x for x,y in p)/8),"y":round(sum(y for x,y in p)/8)} for i,p in enumerate(crypts))
     for poly in polygons:
         for yy in range(s.h):
             for xx in range(s.w):

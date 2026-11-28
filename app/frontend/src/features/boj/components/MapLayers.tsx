@@ -2,13 +2,13 @@
    osvětlení (darkness overlay + světelné díry), fog of war. */
 import type { StavBoje, Zone, Token } from "../types";
 import { tileAt, tileDef } from "../rules/grid";
-import { lightAt, parseLightLevel } from "../rules/lighting";
+import { createLightingSampler, parseLightLevel } from "../rules/lighting";
 import type { BattleMapData } from "../types";
 import { assetUrl } from "../../mapeditor/assets/manifest";
 import { useMapManifests } from "./MapV2Layers";
 import { terrainTexture, terrainProp, interiorWall } from "../model/terrainArt";
 import { resolveAnimation } from "./MapMotion";
-import { memo, useId } from "react";
+import { memo, useId, useMemo } from "react";
 
 export const ZONES_STYLE: Record<string, { fill: string; stroke: string; tint?: string; op?: number }> = {
   fire: { fill: "url(#zp-fire)", stroke: "#f97316", tint: "#7c2d12", op: 0.42 },
@@ -242,6 +242,7 @@ export function LightingLayer({ S, map, px, W, H, dm, region }: {
   S: StavBoje; map: BattleMapData; px: number; W: number; H: number; dm: boolean; region?:{x:number;y:number;width:number;height:number};
 }) {
   const globalLvl = S.lightLevel || parseLightLevel(map.osvetleni);
+  const lightAt=useMemo(()=>createLightingSampler(S,map),[S,map]);
   if(region && (region.width<=0 || region.height<=0))return null;
   const anyDarkZones = (S.zones || []).some((z) => z.blocksLos);
   if (globalLvl === "bright" && !(S.lights || []).length && !S.playerLightCells && !anyDarkZones) return null;
@@ -250,7 +251,7 @@ export function LightingLayer({ S, map, px, W, H, dm, region }: {
   const x0=region?Math.max(0,Math.floor(region.x/px)):0,y0=region?Math.max(0,Math.floor(region.y/px)):0;
   const x1=region?Math.min(W,Math.ceil((region.x+region.width)/px)):W,y1=region?Math.min(H,Math.ceil((region.y+region.height)/px)):H;
   for (let x = x0; x < x1; x++) for (let y = y0; y < y1; y++) {
-    const lvl = lightAt(S, map, x, y);
+    const lvl = lightAt(x, y);
     const a = lvl === "dark" ? Math.max(alphaBase, anyDarkZones ? 0.55 : alphaBase) : lvl === "dim" ? alphaBase * 0.55 : 0;
     if (a > 0.01) cells.push(<rect key={`${x},${y}`} x={x * px} y={y * px} width={px} height={px} fill="#030712" opacity={a} />);
   }

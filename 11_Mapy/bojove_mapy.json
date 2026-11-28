@@ -30006,11 +30006,11 @@
     {
      "id": "objekty0",
      "asset": "kat-ossuary-wall",
-     "x": 52.6,
-     "y": 53.76,
+     "x": 4.24,
+     "y": 52.6,
      "w": 3.1,
      "h": 0.95,
-     "rot": 180,
+     "rot": 90,
      "blocks": false,
      "stin": false,
      "v": 1
@@ -30018,11 +30018,11 @@
     {
      "id": "objekty1",
      "asset": "kat-ossuary-wall",
-     "x": 48.24,
-     "y": 48.6,
+     "x": 46.76,
+     "y": 12.6,
      "w": 3.1,
      "h": 0.95,
-     "rot": 90,
+     "rot": -90,
      "blocks": false,
      "stin": false,
      "v": 2
@@ -30030,8 +30030,8 @@
     {
      "id": "objekty2",
      "asset": "kat-ossuary-wall",
-     "x": 4.24,
-     "y": 28.6,
+     "x": 3.24,
+     "y": 44.6,
      "w": 3.1,
      "h": 0.95,
      "rot": 90,
@@ -30042,8 +30042,8 @@
     {
      "id": "objekty3",
      "asset": "kat-ossuary-wall",
-     "x": 63.6,
-     "y": 38.24,
+     "x": 56.6,
+     "y": 36.24,
      "w": 3.1,
      "h": 0.95,
      "rot": 0,
@@ -30078,11 +30078,11 @@
     {
      "id": "objekty6",
      "asset": "kat-ossuary-wall",
-     "x": 9.24,
-     "y": 48.6,
+     "x": 8.6,
+     "y": 36.24,
      "w": 3.1,
      "h": 0.95,
-     "rot": 90,
+     "rot": 0,
      "blocks": false,
      "stin": false,
      "v": 2
@@ -30090,11 +30090,11 @@
     {
      "id": "objekty7",
      "asset": "kat-ossuary-wall",
-     "x": 40.6,
-     "y": 52.24,
+     "x": 4.24,
+     "y": 32.6,
      "w": 3.1,
      "h": 0.95,
-     "rot": 0,
+     "rot": 90,
      "blocks": false,
      "stin": false,
      "v": 1
@@ -30102,11 +30102,11 @@
     {
      "id": "objekty8",
      "asset": "kat-ossuary-wall",
-     "x": 29.76,
-     "y": 8.6,
+     "x": 9.24,
+     "y": 15.6,
      "w": 3.1,
      "h": 0.95,
-     "rot": -90,
+     "rot": 90,
      "blocks": false,
      "stin": false,
      "v": 0
@@ -30114,11 +30114,11 @@
     {
      "id": "objekty9",
      "asset": "kat-ossuary-wall",
-     "x": 61.76,
-     "y": 31.6,
+     "x": 36.6,
+     "y": 54.76,
      "w": 3.1,
      "h": 0.95,
-     "rot": -90,
+     "rot": 180,
      "blocks": false,
      "stin": false,
      "v": 2
@@ -30126,20 +30126,8 @@
     {
      "id": "objekty10",
      "asset": "kat-ossuary-wall",
-     "x": 49.24,
-     "y": 13.6,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 90,
-     "blocks": false,
-     "stin": false,
-     "v": 1
-    },
-    {
-     "id": "objekty11",
-     "asset": "kat-ossuary-wall",
-     "x": 46.6,
-     "y": 44.24,
+     "x": 16.6,
+     "y": 28.24,
      "w": 3.1,
      "h": 0.95,
      "rot": 0,
@@ -30148,13 +30136,25 @@
      "v": 1
     },
     {
-     "id": "objekty12",
+     "id": "objekty11",
      "asset": "kat-ossuary-wall",
-     "x": 28.24,
-     "y": 8.6,
+     "x": 53.76,
+     "y": 23.6,
      "w": 3.1,
      "h": 0.95,
-     "rot": 90,
+     "rot": -90,
+     "blocks": false,
+     "stin": false,
+     "v": 1
+    },
+    {
+     "id": "objekty12",
+     "asset": "kat-ossuary-wall",
+     "x": 26.76,
+     "y": 49.6,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": -90,
      "blocks": false,
      "stin": false,
      "v": 0
@@ -30162,8 +30162,8 @@
     {
      "id": "objekty13",
      "asset": "kat-ossuary-wall",
-     "x": 6.76,
-     "y": 44.6,
+     "x": 5.76,
+     "y": 32.6,
      "w": 3.1,
      "h": 0.95,
      "rot": -90,
@@ -30174,20 +30174,8 @@
     {
      "id": "objekty14",
      "asset": "kat-ossuary-wall",
-     "x": 20.6,
-     "y": 35.24,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 0,
-     "blocks": false,
-     "stin": false,
-     "v": 2
-    },
-    {
-     "id": "objekty15",
-     "asset": "kat-ossuary-wall",
-     "x": 29.6,
-     "y": 53.76,
+     "x": 12.6,
+     "y": 37.76,
      "w": 3.1,
      "h": 0.95,
      "rot": 180,
@@ -30196,46 +30184,22 @@
      "v": 2
     },
     {
-     "id": "objekty16",
+     "id": "objekty15",
      "asset": "kat-ossuary-wall",
-     "x": 69.76,
-     "y": 24.6,
+     "x": 9.24,
+     "y": 40.6,
      "w": 3.1,
      "h": 0.95,
-     "rot": -90,
-     "blocks": false,
-     "stin": false,
-     "v": 1
-    },
-    {
-     "id": "objekty17",
-     "asset": "kat-ossuary-wall",
-     "x": 12.6,
-     "y": 4.24,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 0,
+     "rot": 90,
      "blocks": false,
      "stin": false,
      "v": 2
     },
     {
-     "id": "objekty18",
-     "asset": "kat-ossuary-wall",
-     "x": 46.76,
-     "y": 12.6,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": -90,
-     "blocks": false,
-     "stin": false,
-     "v": 1
-    },
-    {
-     "id": "objekty19",
+     "id": "objekty16",
      "asset": "kat-ossuary-wall",
      "x": 4.24,
-     "y": 52.6,
+     "y": 40.6,
      "w": 3.1,
      "h": 0.95,
      "rot": 90,
@@ -30244,10 +30208,46 @@
      "v": 1
     },
     {
+     "id": "objekty17",
+     "asset": "kat-ossuary-wall",
+     "x": 9.24,
+     "y": 48.6,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 90,
+     "blocks": false,
+     "stin": false,
+     "v": 2
+    },
+    {
+     "id": "objekty18",
+     "asset": "kat-ossuary-wall",
+     "x": 9.6,
+     "y": 53.76,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 180,
+     "blocks": false,
+     "stin": false,
+     "v": 1
+    },
+    {
+     "id": "objekty19",
+     "asset": "kat-ossuary-wall",
+     "x": 33.6,
+     "y": 53.76,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 180,
+     "blocks": false,
+     "stin": false,
+     "v": 1
+    },
+    {
      "id": "objekty20",
      "asset": "kat-ossuary-wall",
-     "x": 29.76,
-     "y": 16.6,
+     "x": 30.76,
+     "y": 4.6,
      "w": 3.1,
      "h": 0.95,
      "rot": -90,
@@ -30258,89 +30258,17 @@
     {
      "id": "objekty21",
      "asset": "kat-ossuary-wall",
-     "x": 44.24,
-     "y": 31.6,
+     "x": 5.76,
+     "y": 40.6,
      "w": 3.1,
      "h": 0.95,
-     "rot": 90,
+     "rot": -90,
      "blocks": false,
      "stin": false,
      "v": 2
     },
     {
      "id": "objekty22",
-     "asset": "kat-ossuary-wall",
-     "x": 52.6,
-     "y": 30.76,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 180,
-     "blocks": false,
-     "stin": false,
-     "v": 2
-    },
-    {
-     "id": "objekty23",
-     "asset": "kat-ossuary-wall",
-     "x": 7.6,
-     "y": 52.24,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 0,
-     "blocks": false,
-     "stin": false,
-     "v": 1
-    },
-    {
-     "id": "objekty24",
-     "asset": "kat-ossuary-wall",
-     "x": 3.24,
-     "y": 12.6,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 90,
-     "blocks": false,
-     "stin": false,
-     "v": 2
-    },
-    {
-     "id": "objekty25",
-     "asset": "kat-ossuary-wall",
-     "x": 33.6,
-     "y": 21.76,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 180,
-     "blocks": false,
-     "stin": false,
-     "v": 1
-    },
-    {
-     "id": "objekty26",
-     "asset": "kat-ossuary-wall",
-     "x": 28.6,
-     "y": 27.24,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 0,
-     "blocks": false,
-     "stin": false,
-     "v": 0
-    },
-    {
-     "id": "objekty27",
-     "asset": "kat-ossuary-wall",
-     "x": 26.76,
-     "y": 13.6,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": -90,
-     "blocks": false,
-     "stin": false,
-     "v": 0
-    },
-    {
-     "id": "objekty28",
      "asset": "kat-ossuary-wall",
      "x": 41.6,
      "y": 46.76,
@@ -30352,13 +30280,85 @@
      "v": 2
     },
     {
-     "id": "objekty29",
+     "id": "objekty23",
      "asset": "kat-ossuary-wall",
-     "x": 25.6,
+     "x": 29.6,
+     "y": 45.76,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 180,
+     "blocks": false,
+     "stin": false,
+     "v": 1
+    },
+    {
+     "id": "objekty24",
+     "asset": "kat-ossuary-wall",
+     "x": 23.6,
+     "y": 28.24,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 0,
+     "blocks": false,
+     "stin": false,
+     "v": 2
+    },
+    {
+     "id": "objekty25",
+     "asset": "kat-ossuary-wall",
+     "x": 68.24,
+     "y": 23.6,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 90,
+     "blocks": false,
+     "stin": false,
+     "v": 1
+    },
+    {
+     "id": "objekty26",
+     "asset": "kat-ossuary-wall",
+     "x": 68.6,
      "y": 53.76,
      "w": 3.1,
      "h": 0.95,
      "rot": 180,
+     "blocks": false,
+     "stin": false,
+     "v": 0
+    },
+    {
+     "id": "objekty27",
+     "asset": "kat-ossuary-wall",
+     "x": 61.76,
+     "y": 31.6,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": -90,
+     "blocks": false,
+     "stin": false,
+     "v": 0
+    },
+    {
+     "id": "objekty28",
+     "asset": "kat-ossuary-wall",
+     "x": 29.76,
+     "y": 12.6,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": -90,
+     "blocks": false,
+     "stin": false,
+     "v": 2
+    },
+    {
+     "id": "objekty29",
+     "asset": "kat-ossuary-wall",
+     "x": 69.76,
+     "y": 24.6,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": -90,
      "blocks": false,
      "stin": false,
      "v": 0
@@ -30379,7 +30379,7 @@
      "id": "objekty31",
      "asset": "kat-ossuary-wall",
      "x": 4.24,
-     "y": 40.6,
+     "y": 24.6,
      "w": 3.1,
      "h": 0.95,
      "rot": 90,
@@ -30390,8 +30390,8 @@
     {
      "id": "objekty32",
      "asset": "kat-ossuary-wall",
-     "x": 35.24,
-     "y": 4.6,
+     "x": 43.24,
+     "y": 20.6,
      "w": 3.1,
      "h": 0.95,
      "rot": 90,
@@ -30414,8 +30414,8 @@
     {
      "id": "objekty34",
      "asset": "kat-ossuary-wall",
-     "x": 43.24,
-     "y": 20.6,
+     "x": 35.24,
+     "y": 36.6,
      "w": 3.1,
      "h": 0.95,
      "rot": 90,
@@ -30425,6 +30425,18 @@
     },
     {
      "id": "objekty35",
+     "asset": "kat-ossuary-wall",
+     "x": 45.76,
+     "y": 16.6,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": -90,
+     "blocks": false,
+     "stin": false,
+     "v": 0
+    },
+    {
+     "id": "objekty36",
      "asset": "kat-ossuary-wall",
      "x": 60.6,
      "y": 53.76,
@@ -30436,25 +30448,13 @@
      "v": 0
     },
     {
-     "id": "objekty36",
-     "asset": "kat-ossuary-wall",
-     "x": 20.6,
-     "y": 29.76,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 180,
-     "blocks": false,
-     "stin": false,
-     "v": 0
-    },
-    {
      "id": "objekty37",
      "asset": "kat-ossuary-wall",
-     "x": 5.76,
-     "y": 28.6,
+     "x": 12.24,
+     "y": 23.6,
      "w": 3.1,
      "h": 0.95,
-     "rot": -90,
+     "rot": 90,
      "blocks": false,
      "stin": false,
      "v": 1
@@ -30462,41 +30462,17 @@
     {
      "id": "objekty38",
      "asset": "kat-ossuary-wall",
-     "x": 11.24,
-     "y": 28.6,
+     "x": 12.6,
+     "y": 36.24,
      "w": 3.1,
      "h": 0.95,
-     "rot": 90,
+     "rot": 0,
      "blocks": false,
      "stin": false,
      "v": 0
     },
     {
      "id": "objekty39",
-     "asset": "kat-ossuary-wall",
-     "x": 69.76,
-     "y": 16.6,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": -90,
-     "blocks": false,
-     "stin": false,
-     "v": 0
-    },
-    {
-     "id": "objekty40",
-     "asset": "kat-ossuary-wall",
-     "x": 17.6,
-     "y": 53.76,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 180,
-     "blocks": false,
-     "stin": false,
-     "v": 2
-    },
-    {
-     "id": "objekty41",
      "asset": "kat-ossuary-wall",
      "x": 14.6,
      "y": 8.24,
@@ -30508,13 +30484,37 @@
      "v": 0
     },
     {
-     "id": "objekty42",
+     "id": "objekty40",
      "asset": "kat-ossuary-wall",
-     "x": 61.76,
-     "y": 35.6,
+     "x": 36.6,
+     "y": 25.24,
      "w": 3.1,
      "h": 0.95,
-     "rot": -90,
+     "rot": 0,
+     "blocks": false,
+     "stin": false,
+     "v": 2
+    },
+    {
+     "id": "objekty41",
+     "asset": "kat-ossuary-wall",
+     "x": 33.6,
+     "y": 21.76,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 180,
+     "blocks": false,
+     "stin": false,
+     "v": 0
+    },
+    {
+     "id": "objekty42",
+     "asset": "kat-ossuary-wall",
+     "x": 56.6,
+     "y": 29.76,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 180,
      "blocks": false,
      "stin": false,
      "v": 1
@@ -30522,11 +30522,11 @@
     {
      "id": "objekty43",
      "asset": "kat-ossuary-wall",
-     "x": 68.24,
-     "y": 32.6,
+     "x": 32.6,
+     "y": 52.24,
      "w": 3.1,
      "h": 0.95,
-     "rot": 90,
+     "rot": 0,
      "blocks": false,
      "stin": false,
      "v": 1
@@ -30534,8 +30534,8 @@
     {
      "id": "objekty44",
      "asset": "kat-ossuary-wall",
-     "x": 9.24,
-     "y": 9.6,
+     "x": 3.24,
+     "y": 12.6,
      "w": 3.1,
      "h": 0.95,
      "rot": 90,
@@ -30546,53 +30546,17 @@
     {
      "id": "objekty45",
      "asset": "kat-ossuary-wall",
-     "x": 26.76,
-     "y": 40.6,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": -90,
-     "blocks": false,
-     "stin": false,
-     "v": 0
-    },
-    {
-     "id": "objekty46",
-     "asset": "kat-ossuary-wall",
-     "x": 52.6,
+     "x": 48.6,
      "y": 36.24,
      "w": 3.1,
      "h": 0.95,
      "rot": 0,
      "blocks": false,
      "stin": false,
-     "v": 1
-    },
-    {
-     "id": "objekty47",
-     "asset": "kat-ossuary-wall",
-     "x": 48.6,
-     "y": 53.76,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 180,
-     "blocks": false,
-     "stin": false,
      "v": 0
     },
     {
-     "id": "objekty48",
-     "asset": "kat-ossuary-wall",
-     "x": 16.6,
-     "y": 28.24,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 0,
-     "blocks": false,
-     "stin": false,
-     "v": 2
-    },
-    {
-     "id": "objekty49",
+     "id": "objekty46",
      "asset": "kat-ossuary-wall",
      "x": 69.76,
      "y": 20.6,
@@ -30601,58 +30565,46 @@
      "rot": -90,
      "blocks": false,
      "stin": false,
-     "v": 2
-    },
-    {
-     "id": "objekty50",
-     "asset": "kat-ossuary-wall",
-     "x": 36.6,
-     "y": 11.24,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 0,
-     "blocks": false,
-     "stin": false,
      "v": 1
     },
     {
-     "id": "objekty51",
+     "id": "objekty47",
      "asset": "kat-ossuary-wall",
-     "x": 12.6,
-     "y": 37.76,
+     "x": 69.76,
+     "y": 12.6,
      "w": 3.1,
      "h": 0.95,
-     "rot": 180,
+     "rot": -90,
      "blocks": false,
      "stin": false,
      "v": 0
     },
     {
-     "id": "objekty52",
+     "id": "objekty48",
      "asset": "kat-ossuary-wall",
-     "x": 28.6,
-     "y": 23.76,
+     "x": 68.24,
+     "y": 32.6,
      "w": 3.1,
      "h": 0.95,
-     "rot": 180,
+     "rot": 90,
      "blocks": false,
      "stin": false,
-     "v": 0
+     "v": 2
     },
     {
-     "id": "objekty53",
+     "id": "objekty49",
      "asset": "kat-ossuary-wall",
-     "x": 48.6,
+     "x": 16.6,
      "y": 36.24,
      "w": 3.1,
      "h": 0.95,
      "rot": 0,
      "blocks": false,
      "stin": false,
-     "v": 0
+     "v": 2
     },
     {
-     "id": "objekty54",
+     "id": "objekty50",
      "asset": "kat-ossuary-wall",
      "x": 18.6,
      "y": 8.24,
@@ -30664,21 +30616,21 @@
      "v": 1
     },
     {
-     "id": "objekty55",
+     "id": "objekty51",
      "asset": "kat-ossuary-wall",
-     "x": 3.24,
-     "y": 36.6,
+     "x": 49.24,
+     "y": 13.6,
      "w": 3.1,
      "h": 0.95,
      "rot": 90,
      "blocks": false,
      "stin": false,
-     "v": 2
+     "v": 0
     },
     {
-     "id": "objekty56",
+     "id": "objekty52",
      "asset": "kat-ossuary-wall",
-     "x": 40.6,
+     "x": 25.6,
      "y": 53.76,
      "w": 3.1,
      "h": 0.95,
@@ -30688,46 +30640,22 @@
      "v": 0
     },
     {
-     "id": "objekty57",
+     "id": "objekty53",
      "asset": "kat-ossuary-wall",
      "x": 28.24,
-     "y": 40.6,
+     "y": 16.6,
      "w": 3.1,
      "h": 0.95,
      "rot": 90,
      "blocks": false,
      "stin": false,
-     "v": 2
+     "v": 0
     },
     {
-     "id": "objekty58",
-     "asset": "kat-ossuary-wall",
-     "x": 3.24,
-     "y": 44.6,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 90,
-     "blocks": false,
-     "stin": false,
-     "v": 1
-    },
-    {
-     "id": "objekty59",
-     "asset": "kat-ossuary-wall",
-     "x": 8.6,
-     "y": 36.24,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 0,
-     "blocks": false,
-     "stin": false,
-     "v": 2
-    },
-    {
-     "id": "objekty60",
+     "id": "objekty54",
      "asset": "kat-ossuary-wall",
      "x": 4.24,
-     "y": 8.6,
+     "y": 28.6,
      "w": 3.1,
      "h": 0.95,
      "rot": 90,
@@ -30736,7 +30664,7 @@
      "v": 1
     },
     {
-     "id": "objekty61",
+     "id": "objekty55",
      "asset": "kat-ossuary-wall",
      "x": 60.24,
      "y": 31.6,
@@ -30748,7 +30676,7 @@
      "v": 2
     },
     {
-     "id": "objekty62",
+     "id": "objekty56",
      "asset": "kat-ossuary-wall",
      "x": 68.6,
      "y": 3.24,
@@ -30757,46 +30685,82 @@
      "rot": 0,
      "blocks": false,
      "stin": false,
-     "v": 1
-    },
-    {
-     "id": "objekty63",
-     "asset": "kat-ossuary-wall",
-     "x": 30.76,
-     "y": 4.6,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": -90,
-     "blocks": false,
-     "stin": false,
      "v": 0
     },
     {
-     "id": "objekty64",
+     "id": "objekty57",
      "asset": "kat-ossuary-wall",
-     "x": 44.24,
-     "y": 16.6,
+     "x": 44.6,
+     "y": 38.76,
      "w": 3.1,
      "h": 0.95,
-     "rot": 90,
-     "blocks": false,
-     "stin": false,
-     "v": 0
-    },
-    {
-     "id": "objekty65",
-     "asset": "kat-ossuary-wall",
-     "x": 4.24,
-     "y": 48.6,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 90,
+     "rot": 180,
      "blocks": false,
      "stin": false,
      "v": 2
     },
     {
-     "id": "objekty66",
+     "id": "objekty58",
+     "asset": "kat-ossuary-wall",
+     "x": 63.6,
+     "y": 38.24,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 0,
+     "blocks": false,
+     "stin": false,
+     "v": 1
+    },
+    {
+     "id": "objekty59",
+     "asset": "kat-ossuary-wall",
+     "x": 28.6,
+     "y": 52.24,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 0,
+     "blocks": false,
+     "stin": false,
+     "v": 2
+    },
+    {
+     "id": "objekty60",
+     "asset": "kat-ossuary-wall",
+     "x": 26.76,
+     "y": 13.6,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": -90,
+     "blocks": false,
+     "stin": false,
+     "v": 1
+    },
+    {
+     "id": "objekty61",
+     "asset": "kat-ossuary-wall",
+     "x": 36.6,
+     "y": 11.24,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 0,
+     "blocks": false,
+     "stin": false,
+     "v": 2
+    },
+    {
+     "id": "objekty62",
+     "asset": "kat-ossuary-wall",
+     "x": 44.24,
+     "y": 31.6,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 90,
+     "blocks": false,
+     "stin": false,
+     "v": 1
+    },
+    {
+     "id": "objekty63",
      "asset": "kat-ossuary-wall",
      "x": 36.6,
      "y": 6.76,
@@ -30805,61 +30769,13 @@
      "rot": 180,
      "blocks": false,
      "stin": false,
-     "v": 2
-    },
-    {
-     "id": "objekty67",
-     "asset": "kat-ossuary-wall",
-     "x": 26.76,
-     "y": 44.6,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": -90,
-     "blocks": false,
-     "stin": false,
      "v": 0
     },
     {
-     "id": "objekty68",
+     "id": "objekty64",
      "asset": "kat-ossuary-wall",
-     "x": 10.6,
-     "y": 8.24,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 0,
-     "blocks": false,
-     "stin": false,
-     "v": 0
-    },
-    {
-     "id": "objekty69",
-     "asset": "kat-ossuary-wall",
-     "x": 28.24,
-     "y": 16.6,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 90,
-     "blocks": false,
-     "stin": false,
-     "v": 1
-    },
-    {
-     "id": "objekty70",
-     "asset": "kat-ossuary-wall",
-     "x": 42.6,
-     "y": 44.24,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 0,
-     "blocks": false,
-     "stin": false,
-     "v": 1
-    },
-    {
-     "id": "objekty71",
-     "asset": "kat-ossuary-wall",
-     "x": 44.6,
-     "y": 54.76,
+     "x": 56.6,
+     "y": 53.76,
      "w": 3.1,
      "h": 0.95,
      "rot": 180,
@@ -30868,7 +30784,55 @@
      "v": 0
     },
     {
-     "id": "objekty72",
+     "id": "objekty65",
+     "asset": "kat-ossuary-wall",
+     "x": 10.6,
+     "y": 8.24,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 0,
+     "blocks": false,
+     "stin": false,
+     "v": 2
+    },
+    {
+     "id": "objekty66",
+     "asset": "kat-ossuary-wall",
+     "x": 28.24,
+     "y": 12.6,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 90,
+     "blocks": false,
+     "stin": false,
+     "v": 2
+    },
+    {
+     "id": "objekty67",
+     "asset": "kat-ossuary-wall",
+     "x": 10.6,
+     "y": 39.24,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 0,
+     "blocks": false,
+     "stin": false,
+     "v": 0
+    },
+    {
+     "id": "objekty68",
+     "asset": "kat-ossuary-wall",
+     "x": 4.24,
+     "y": 48.6,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 90,
+     "blocks": false,
+     "stin": false,
+     "v": 0
+    },
+    {
+     "id": "objekty69",
      "asset": "kat-ossuary-wall",
      "x": 23.6,
      "y": 21.76,
@@ -30880,19 +30844,19 @@
      "v": 1
     },
     {
-     "id": "objekty73",
+     "id": "objekty70",
      "asset": "kat-ossuary-wall",
-     "x": 64.6,
+     "x": 52.6,
      "y": 53.76,
      "w": 3.1,
      "h": 0.95,
      "rot": 180,
      "blocks": false,
      "stin": false,
-     "v": 0
+     "v": 1
     },
     {
-     "id": "objekty74",
+     "id": "objekty71",
      "asset": "kat-ossuary-wall",
      "x": 8.6,
      "y": 4.24,
@@ -30904,31 +30868,31 @@
      "v": 0
     },
     {
-     "id": "objekty75",
+     "id": "objekty72",
      "asset": "kat-ossuary-wall",
-     "x": 24.6,
-     "y": 39.24,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 0,
-     "blocks": false,
-     "stin": false,
-     "v": 2
-    },
-    {
-     "id": "objekty76",
-     "asset": "kat-ossuary-wall",
-     "x": 9.24,
-     "y": 15.6,
+     "x": 44.24,
+     "y": 16.6,
      "w": 3.1,
      "h": 0.95,
      "rot": 90,
      "blocks": false,
      "stin": false,
+     "v": 1
+    },
+    {
+     "id": "objekty73",
+     "asset": "kat-ossuary-wall",
+     "x": 42.6,
+     "y": 44.24,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 0,
+     "blocks": false,
+     "stin": false,
      "v": 0
     },
     {
-     "id": "objekty77",
+     "id": "objekty74",
      "asset": "kat-ossuary-wall",
      "x": 15.6,
      "y": 21.76,
@@ -30937,34 +30901,22 @@
      "rot": 180,
      "blocks": false,
      "stin": false,
-     "v": 1
+     "v": 0
     },
     {
-     "id": "objekty78",
+     "id": "objekty75",
      "asset": "kat-ossuary-wall",
-     "x": 55.6,
+     "x": 59.6,
      "y": 21.76,
      "w": 3.1,
      "h": 0.95,
      "rot": 180,
      "blocks": false,
      "stin": false,
-     "v": 0
+     "v": 2
     },
     {
-     "id": "objekty79",
-     "asset": "kat-ossuary-wall",
-     "x": 14.6,
-     "y": 39.24,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 0,
-     "blocks": false,
-     "stin": false,
-     "v": 0
-    },
-    {
-     "id": "objekty80",
+     "id": "objekty76",
      "asset": "kat-ossuary-wall",
      "x": 49.24,
      "y": 17.6,
@@ -30976,46 +30928,10 @@
      "v": 0
     },
     {
-     "id": "objekty81",
+     "id": "objekty77",
      "asset": "kat-ossuary-wall",
-     "x": 12.24,
-     "y": 23.6,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 90,
-     "blocks": false,
-     "stin": false,
-     "v": 2
-    },
-    {
-     "id": "objekty82",
-     "asset": "kat-ossuary-wall",
-     "x": 27.24,
-     "y": 35.6,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 90,
-     "blocks": false,
-     "stin": false,
-     "v": 2
-    },
-    {
-     "id": "objekty83",
-     "asset": "kat-ossuary-wall",
-     "x": 26.76,
-     "y": 9.6,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": -90,
-     "blocks": false,
-     "stin": false,
-     "v": 0
-    },
-    {
-     "id": "objekty84",
-     "asset": "kat-ossuary-wall",
-     "x": 63.6,
-     "y": 8.24,
+     "x": 65.6,
+     "y": 4.24,
      "w": 3.1,
      "h": 0.95,
      "rot": 0,
@@ -31024,19 +30940,55 @@
      "v": 1
     },
     {
-     "id": "objekty85",
+     "id": "objekty78",
      "asset": "kat-ossuary-wall",
-     "x": 70.76,
-     "y": 51.6,
+     "x": 22.76,
+     "y": 36.6,
      "w": 3.1,
      "h": 0.95,
      "rot": -90,
      "blocks": false,
      "stin": false,
-     "v": 1
+     "v": 0
     },
     {
-     "id": "objekty86",
+     "id": "objekty79",
+     "asset": "kat-ossuary-wall",
+     "x": 29.76,
+     "y": 8.6,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": -90,
+     "blocks": false,
+     "stin": false,
+     "v": 0
+    },
+    {
+     "id": "objekty80",
+     "asset": "kat-ossuary-wall",
+     "x": 9.24,
+     "y": 9.6,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 90,
+     "blocks": false,
+     "stin": false,
+     "v": 0
+    },
+    {
+     "id": "objekty81",
+     "asset": "kat-ossuary-wall",
+     "x": 45.76,
+     "y": 9.6,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": -90,
+     "blocks": false,
+     "stin": false,
+     "v": 2
+    },
+    {
+     "id": "objekty82",
      "asset": "kat-ossuary-wall",
      "x": 69.76,
      "y": 32.6,
@@ -31045,58 +30997,46 @@
      "rot": -90,
      "blocks": false,
      "stin": false,
-     "v": 1
-    },
-    {
-     "id": "objekty87",
-     "asset": "kat-ossuary-wall",
-     "x": 43.24,
-     "y": 36.6,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 90,
-     "blocks": false,
-     "stin": false,
-     "v": 0
-    },
-    {
-     "id": "objekty88",
-     "asset": "kat-ossuary-wall",
-     "x": 28.24,
-     "y": 44.6,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 90,
-     "blocks": false,
-     "stin": false,
      "v": 2
     },
     {
-     "id": "objekty89",
+     "id": "objekty83",
      "asset": "kat-ossuary-wall",
-     "x": 5.76,
-     "y": 24.6,
+     "x": 28.24,
+     "y": 41.6,
      "w": 3.1,
      "h": 0.95,
-     "rot": -90,
+     "rot": 90,
      "blocks": false,
      "stin": false,
      "v": 0
     },
     {
-     "id": "objekty90",
+     "id": "objekty84",
      "asset": "kat-ossuary-wall",
-     "x": 16.6,
+     "x": 40.6,
+     "y": 53.76,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 180,
+     "blocks": false,
+     "stin": false,
+     "v": 1
+    },
+    {
+     "id": "objekty85",
+     "asset": "kat-ossuary-wall",
+     "x": 52.6,
      "y": 36.24,
      "w": 3.1,
      "h": 0.95,
      "rot": 0,
      "blocks": false,
      "stin": false,
-     "v": 0
+     "v": 1
     },
     {
-     "id": "objekty91",
+     "id": "objekty86",
      "asset": "kat-ossuary-wall",
      "x": 4.6,
      "y": 14.76,
@@ -31108,10 +31048,70 @@
      "v": 1
     },
     {
+     "id": "objekty87",
+     "asset": "kat-ossuary-wall",
+     "x": 29.76,
+     "y": 16.6,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": -90,
+     "blocks": false,
+     "stin": false,
+     "v": 0
+    },
+    {
+     "id": "objekty88",
+     "asset": "kat-ossuary-wall",
+     "x": 70.76,
+     "y": 4.6,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": -90,
+     "blocks": false,
+     "stin": false,
+     "v": 2
+    },
+    {
+     "id": "objekty89",
+     "asset": "kat-ossuary-wall",
+     "x": 70.76,
+     "y": 47.6,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": -90,
+     "blocks": false,
+     "stin": false,
+     "v": 0
+    },
+    {
+     "id": "objekty90",
+     "asset": "kat-ossuary-wall",
+     "x": 40.6,
+     "y": 13.76,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 180,
+     "blocks": false,
+     "stin": false,
+     "v": 0
+    },
+    {
+     "id": "objekty91",
+     "asset": "kat-ossuary-wall",
+     "x": 26.76,
+     "y": 41.6,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": -90,
+     "blocks": false,
+     "stin": false,
+     "v": 1
+    },
+    {
      "id": "objekty92",
      "asset": "kat-ossuary-wall",
-     "x": 53.76,
-     "y": 23.6,
+     "x": 5.76,
+     "y": 24.6,
      "w": 3.1,
      "h": 0.95,
      "rot": -90,
@@ -31121,66 +31121,6 @@
     },
     {
      "id": "objekty93",
-     "asset": "kat-ossuary-wall",
-     "x": 70.76,
-     "y": 4.6,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": -90,
-     "blocks": false,
-     "stin": false,
-     "v": 0
-    },
-    {
-     "id": "objekty94",
-     "asset": "kat-ossuary-wall",
-     "x": 70.76,
-     "y": 47.6,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": -90,
-     "blocks": false,
-     "stin": false,
-     "v": 2
-    },
-    {
-     "id": "objekty95",
-     "asset": "kat-ossuary-wall",
-     "x": 40.6,
-     "y": 13.76,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 180,
-     "blocks": false,
-     "stin": false,
-     "v": 1
-    },
-    {
-     "id": "objekty96",
-     "asset": "kat-ossuary-wall",
-     "x": 3.24,
-     "y": 20.6,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 90,
-     "blocks": false,
-     "stin": false,
-     "v": 1
-    },
-    {
-     "id": "objekty97",
-     "asset": "kat-ossuary-wall",
-     "x": 51.24,
-     "y": 28.6,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 90,
-     "blocks": false,
-     "stin": false,
-     "v": 2
-    },
-    {
-     "id": "objekty98",
      "asset": "kat-ossuary-wall",
      "x": 37.76,
      "y": 16.6,
@@ -31192,7 +31132,7 @@
      "v": 0
     },
     {
-     "id": "objekty99",
+     "id": "objekty94",
      "asset": "kat-ossuary-wall",
      "x": 57.6,
      "y": 4.24,
@@ -31201,13 +31141,13 @@
      "rot": 0,
      "blocks": false,
      "stin": false,
-     "v": 1
+     "v": 2
     },
     {
-     "id": "objekty100",
+     "id": "objekty95",
      "asset": "kat-ossuary-wall",
      "x": 4.24,
-     "y": 32.6,
+     "y": 8.6,
      "w": 3.1,
      "h": 0.95,
      "rot": 90,
@@ -31216,10 +31156,10 @@
      "v": 1
     },
     {
-     "id": "objekty101",
+     "id": "objekty96",
      "asset": "kat-ossuary-wall",
      "x": 28.24,
-     "y": 12.6,
+     "y": 8.6,
      "w": 3.1,
      "h": 0.95,
      "rot": 90,
@@ -31228,7 +31168,7 @@
      "v": 1
     },
     {
-     "id": "objekty102",
+     "id": "objekty97",
      "asset": "kat-ossuary-wall",
      "x": 48.24,
      "y": 39.6,
@@ -31237,10 +31177,10 @@
      "rot": 90,
      "blocks": false,
      "stin": false,
-     "v": 1
+     "v": 2
     },
     {
-     "id": "objekty103",
+     "id": "objekty98",
      "asset": "kat-ossuary-wall",
      "x": 58.6,
      "y": 8.24,
@@ -31252,34 +31192,22 @@
      "v": 0
     },
     {
-     "id": "objekty104",
+     "id": "objekty99",
      "asset": "kat-ossuary-wall",
-     "x": 56.6,
-     "y": 29.76,
+     "x": 12.6,
+     "y": 30.76,
      "w": 3.1,
      "h": 0.95,
      "rot": 180,
      "blocks": false,
      "stin": false,
-     "v": 2
+     "v": 1
     },
     {
-     "id": "objekty105",
+     "id": "objekty100",
      "asset": "kat-ossuary-wall",
-     "x": 4.24,
-     "y": 24.6,
-     "w": 3.1,
-     "h": 0.95,
-     "rot": 90,
-     "blocks": false,
-     "stin": false,
-     "v": 2
-    },
-    {
-     "id": "objekty106",
-     "asset": "kat-ossuary-wall",
-     "x": 9.24,
-     "y": 40.6,
+     "x": 3.24,
+     "y": 36.6,
      "w": 3.1,
      "h": 0.95,
      "rot": 90,
@@ -31288,7 +31216,19 @@
      "v": 1
     },
     {
-     "id": "objekty107",
+     "id": "objekty101",
+     "asset": "kat-ossuary-wall",
+     "x": 5.76,
+     "y": 48.6,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": -90,
+     "blocks": false,
+     "stin": false,
+     "v": 1
+    },
+    {
+     "id": "objekty102",
      "asset": "kat-ossuary-wall",
      "x": 69.76,
      "y": 36.6,
@@ -31297,13 +31237,61 @@
      "rot": -90,
      "blocks": false,
      "stin": false,
+     "v": 1
+    },
+    {
+     "id": "objekty103",
+     "asset": "kat-ossuary-wall",
+     "x": 16.6,
+     "y": 29.76,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 180,
+     "blocks": false,
+     "stin": false,
+     "v": 0
+    },
+    {
+     "id": "objekty104",
+     "asset": "kat-ossuary-wall",
+     "x": 3.24,
+     "y": 20.6,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 90,
+     "blocks": false,
+     "stin": false,
      "v": 2
     },
     {
-     "id": "objekty108",
+     "id": "objekty105",
      "asset": "kat-ossuary-wall",
-     "x": 64.6,
-     "y": 28.24,
+     "x": 69.76,
+     "y": 8.6,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": -90,
+     "blocks": false,
+     "stin": false,
+     "v": 2
+    },
+    {
+     "id": "objekty106",
+     "asset": "kat-ossuary-wall",
+     "x": 12.6,
+     "y": 5.76,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 180,
+     "blocks": false,
+     "stin": false,
+     "v": 1
+    },
+    {
+     "id": "objekty107",
+     "asset": "kat-ossuary-wall",
+     "x": 53.6,
+     "y": 4.24,
      "w": 3.1,
      "h": 0.95,
      "rot": 0,
@@ -31312,13 +31300,25 @@
      "v": 2
     },
     {
-     "id": "objekty109",
+     "id": "objekty108",
      "asset": "kat-ossuary-wall",
-     "x": 3.24,
-     "y": 4.6,
+     "x": 40.6,
+     "y": 5.76,
      "w": 3.1,
      "h": 0.95,
-     "rot": 90,
+     "rot": 180,
+     "blocks": false,
+     "stin": false,
+     "v": 2
+    },
+    {
+     "id": "objekty109",
+     "asset": "kat-ossuary-wall",
+     "x": 54.6,
+     "y": 8.24,
+     "w": 3.1,
+     "h": 0.95,
+     "rot": 0,
      "blocks": false,
      "stin": false,
      "v": 1
@@ -31326,11 +31326,11 @@
     {
      "id": "objekty110",
      "asset": "kat-skull-candles",
-     "x": 52.6,
-     "y": 53.76,
+     "x": 4.24,
+     "y": 52.6,
      "w": 0.45,
      "h": 0.45,
-     "rot": 180,
+     "rot": 90,
      "blocks": false,
      "stin": false,
      "anim": false,
@@ -31339,11 +31339,11 @@
     {
      "id": "objekty111",
      "asset": "pavouk-web",
-     "x": 52.6,
-     "y": 53.76,
+     "x": 4.24,
+     "y": 52.6,
      "w": 1.2,
      "h": 1.2,
-     "rot": 180,
+     "rot": 90,
      "blocks": false,
      "stin": false,
      "opacity": 0.5,
@@ -31352,8 +31352,8 @@
     {
      "id": "objekty112",
      "asset": "kosti-hromada",
-     "x": 4.24,
-     "y": 28.6,
+     "x": 3.24,
+     "y": 44.6,
      "w": 0.45,
      "h": 0.45,
      "rot": 90,
@@ -31378,11 +31378,11 @@
     {
      "id": "objekty114",
      "asset": "kat-skull-candles",
-     "x": 9.24,
-     "y": 48.6,
+     "x": 8.6,
+     "y": 36.24,
      "w": 0.45,
      "h": 0.45,
-     "rot": 90,
+     "rot": 0,
      "blocks": false,
      "stin": false,
      "anim": false,
@@ -31391,11 +31391,11 @@
     {
      "id": "objekty115",
      "asset": "kosti-hromada",
-     "x": 29.76,
-     "y": 8.6,
+     "x": 9.24,
+     "y": 15.6,
      "w": 0.45,
      "h": 0.45,
-     "rot": -90,
+     "rot": 90,
      "blocks": false,
      "stin": false,
      "anim": false,
@@ -31404,11 +31404,11 @@
     {
      "id": "objekty116",
      "asset": "pavouk-web",
-     "x": 29.76,
-     "y": 8.6,
+     "x": 9.24,
+     "y": 15.6,
      "w": 1.2,
      "h": 1.2,
-     "rot": -90,
+     "rot": 90,
      "blocks": false,
      "stin": false,
      "opacity": 0.5,
@@ -31417,11 +31417,11 @@
     {
      "id": "objekty117",
      "asset": "kosti-hromada",
-     "x": 49.24,
-     "y": 13.6,
+     "x": 16.6,
+     "y": 28.24,
      "w": 0.45,
      "h": 0.45,
-     "rot": 90,
+     "rot": 0,
      "blocks": false,
      "stin": false,
      "anim": false,
@@ -31430,11 +31430,11 @@
     {
      "id": "objekty118",
      "asset": "kat-skull-candles",
-     "x": 28.24,
-     "y": 8.6,
+     "x": 26.76,
+     "y": 49.6,
      "w": 0.45,
      "h": 0.45,
-     "rot": 90,
+     "rot": -90,
      "blocks": false,
      "stin": false,
      "anim": false,
@@ -31443,11 +31443,11 @@
     {
      "id": "objekty119",
      "asset": "kosti-hromada",
-     "x": 20.6,
-     "y": 35.24,
+     "x": 12.6,
+     "y": 37.76,
      "w": 0.45,
      "h": 0.45,
-     "rot": 0,
+     "rot": 180,
      "blocks": false,
      "stin": false,
      "anim": false,
@@ -31456,11 +31456,11 @@
     {
      "id": "objekty120",
      "asset": "kosti-hromada",
-     "x": 69.76,
-     "y": 24.6,
+     "x": 4.24,
+     "y": 40.6,
      "w": 0.45,
      "h": 0.45,
-     "rot": -90,
+     "rot": 90,
      "blocks": false,
      "stin": false,
      "anim": false,
@@ -31469,11 +31469,11 @@
     {
      "id": "objekty121",
      "asset": "pavouk-web",
-     "x": 69.76,
-     "y": 24.6,
+     "x": 4.24,
+     "y": 40.6,
      "w": 1.2,
      "h": 1.2,
-     "rot": -90,
+     "rot": 90,
      "blocks": false,
      "stin": false,
      "opacity": 0.5,
@@ -31482,11 +31482,11 @@
     {
      "id": "objekty122",
      "asset": "kat-skull-candles",
-     "x": 46.76,
-     "y": 12.6,
+     "x": 9.6,
+     "y": 53.76,
      "w": 0.45,
      "h": 0.45,
-     "rot": -90,
+     "rot": 180,
      "blocks": false,
      "stin": false,
      "anim": false,
@@ -31495,8 +31495,8 @@
     {
      "id": "objekty123",
      "asset": "kosti-hromada",
-     "x": 29.76,
-     "y": 16.6,
+     "x": 30.76,
+     "y": 4.6,
      "w": 0.45,
      "h": 0.45,
      "rot": -90,
@@ -31508,8 +31508,8 @@
     {
      "id": "objekty124",
      "asset": "kosti-hromada",
-     "x": 52.6,
-     "y": 30.76,
+     "x": 41.6,
+     "y": 46.76,
      "w": 0.45,
      "h": 0.45,
      "rot": 180,
@@ -31521,11 +31521,11 @@
     {
      "id": "objekty125",
      "asset": "kat-skull-candles",
-     "x": 3.24,
-     "y": 12.6,
+     "x": 23.6,
+     "y": 28.24,
      "w": 0.45,
      "h": 0.45,
-     "rot": 90,
+     "rot": 0,
      "blocks": false,
      "stin": false,
      "anim": false,
@@ -31534,11 +31534,11 @@
     {
      "id": "objekty126",
      "asset": "pavouk-web",
-     "x": 3.24,
-     "y": 12.6,
+     "x": 23.6,
+     "y": 28.24,
      "w": 1.2,
      "h": 1.2,
-     "rot": 90,
+     "rot": 0,
      "blocks": false,
      "stin": false,
      "opacity": 0.5,
@@ -31547,11 +31547,11 @@
     {
      "id": "objekty127",
      "asset": "kosti-hromada",
-     "x": 28.6,
-     "y": 27.24,
+     "x": 68.6,
+     "y": 53.76,
      "w": 0.45,
      "h": 0.45,
-     "rot": 0,
+     "rot": 180,
      "blocks": false,
      "stin": false,
      "anim": false,
@@ -31560,11 +31560,11 @@
     {
      "id": "objekty128",
      "asset": "kosti-hromada",
-     "x": 41.6,
-     "y": 46.76,
+     "x": 29.76,
+     "y": 12.6,
      "w": 0.45,
      "h": 0.45,
-     "rot": 180,
+     "rot": -90,
      "blocks": false,
      "stin": false,
      "anim": false,
@@ -31586,32 +31586,6 @@
     {
      "id": "objekty130",
      "asset": "kosti-hromada",
-     "x": 35.24,
-     "y": 4.6,
-     "w": 0.45,
-     "h": 0.45,
-     "rot": 90,
-     "blocks": false,
-     "stin": false,
-     "anim": false,
-     "v": 4
-    },
-    {
-     "id": "objekty131",
-     "asset": "pavouk-web",
-     "x": 35.24,
-     "y": 4.6,
-     "w": 1.2,
-     "h": 1.2,
-     "rot": 90,
-     "blocks": false,
-     "stin": false,
-     "opacity": 0.5,
-     "v": 4
-    },
-    {
-     "id": "objekty132",
-     "asset": "kosti-hromada",
      "x": 43.24,
      "y": 20.6,
      "w": 0.45,
@@ -31623,10 +31597,36 @@
      "v": 4
     },
     {
+     "id": "objekty131",
+     "asset": "pavouk-web",
+     "x": 43.24,
+     "y": 20.6,
+     "w": 1.2,
+     "h": 1.2,
+     "rot": 90,
+     "blocks": false,
+     "stin": false,
+     "opacity": 0.5,
+     "v": 4
+    },
+    {
+     "id": "objekty132",
+     "asset": "kosti-hromada",
+     "x": 35.24,
+     "y": 36.6,
+     "w": 0.45,
+     "h": 0.45,
+     "rot": 90,
+     "blocks": false,
+     "stin": false,
+     "anim": false,
+     "v": 4
+    },
+    {
      "id": "objekty133",
      "asset": "kat-skull-candles",
-     "x": 20.6,
-     "y": 29.76,
+     "x": 60.6,
+     "y": 53.76,
      "w": 0.45,
      "h": 0.45,
      "rot": 180,
@@ -31638,11 +31638,11 @@
     {
      "id": "objekty134",
      "asset": "kosti-hromada",
-     "x": 11.24,
-     "y": 28.6,
+     "x": 12.6,
+     "y": 36.24,
      "w": 0.45,
      "h": 0.45,
-     "rot": 90,
+     "rot": 0,
      "blocks": false,
      "stin": false,
      "anim": false,
@@ -33057,8 +33057,8 @@
     {
      "id": "objekty259",
      "asset": "d-kaluz",
-     "x": 30.5,
-     "y": 24.5,
+     "x": 70.5,
+     "y": 28.5,
      "w": 0.91,
      "h": 0.91,
      "rot": 238.44,
@@ -33072,8 +33072,8 @@
     {
      "id": "objekty260",
      "asset": "pavouk-web",
-     "x": 5.5,
-     "y": 25.5,
+     "x": 29.5,
+     "y": 22.5,
      "w": 0.747,
      "h": 0.747,
      "rot": 148.77,
@@ -33086,8 +33086,8 @@
     {
      "id": "objekty261",
      "asset": "d-prasklina",
-     "x": 29.5,
-     "y": 22.5,
+     "x": 51.5,
+     "y": 10.5,
      "w": 0.654,
      "h": 0.654,
      "rot": 8.09,
@@ -33101,8 +33101,8 @@
     {
      "id": "objekty262",
      "asset": "d-kaluz",
-     "x": 30.5,
-     "y": 40.5,
+     "x": 69.5,
+     "y": 14.5,
      "w": 0.424,
      "h": 0.424,
      "rot": 179.02,
@@ -33116,8 +33116,8 @@
     {
      "id": "objekty263",
      "asset": "d-sut",
-     "x": 51.5,
-     "y": 10.5,
+     "x": 34.5,
+     "y": 33.5,
      "w": 1.054,
      "h": 1.054,
      "rot": 346.79,
@@ -33131,8 +33131,8 @@
     {
      "id": "objekty264",
      "asset": "d-kaluz",
-     "x": 69.5,
-     "y": 14.5,
+     "x": 31.5,
+     "y": 19.5,
      "w": 0.728,
      "h": 0.728,
      "rot": 57.54,
@@ -33146,8 +33146,8 @@
     {
      "id": "objekty265",
      "asset": "d-kaluz",
-     "x": 37.5,
-     "y": 33.5,
+     "x": 66.5,
+     "y": 14.5,
      "w": 0.947,
      "h": 0.947,
      "rot": 317.1,
@@ -33161,7 +33161,7 @@
     {
      "id": "objekty266",
      "asset": "pavouk-web",
-     "x": 31.5,
+     "x": 50.5,
      "y": 19.5,
      "w": 0.778,
      "h": 0.778,
@@ -33175,8 +33175,8 @@
     {
      "id": "objekty267",
      "asset": "d-sut",
-     "x": 66.5,
-     "y": 14.5,
+     "x": 29.5,
+     "y": 53.5,
      "w": 0.94,
      "h": 0.94,
      "rot": 122.1,
@@ -33190,8 +33190,8 @@
     {
      "id": "objekty268",
      "asset": "pavouk-web",
-     "x": 50.5,
-     "y": 19.5,
+     "x": 64.5,
+     "y": 44.5,
      "w": 1.007,
      "h": 1.007,
      "rot": 346.38,
@@ -33204,8 +33204,8 @@
     {
      "id": "objekty269",
      "asset": "pavouk-web",
-     "x": 65.5,
-     "y": 44.5,
+     "x": 18.5,
+     "y": 11.5,
      "w": 1.051,
      "h": 1.051,
      "rot": 166.23,
@@ -33218,8 +33218,8 @@
     {
      "id": "objekty270",
      "asset": "kosti-hromada",
-     "x": 18.5,
-     "y": 11.5,
+     "x": 10.5,
+     "y": 44.5,
      "w": 0.697,
      "h": 0.697,
      "rot": 146.04,
@@ -33232,8 +33232,8 @@
     {
      "id": "objekty271",
      "asset": "d-mech",
-     "x": 53.5,
-     "y": 40.5,
+     "x": 42.5,
+     "y": 26.5,
      "w": 0.599,
      "h": 0.599,
      "rot": 293.97,
@@ -33247,8 +33247,8 @@
     {
      "id": "objekty272",
      "asset": "pavouk-web",
-     "x": 39.5,
-     "y": 30.5,
+     "x": 69.5,
+     "y": 37.5,
      "w": 0.658,
      "h": 0.658,
      "rot": 180.33,
@@ -33261,8 +33261,8 @@
     {
      "id": "objekty273",
      "asset": "d-prasklina",
-     "x": 4.5,
-     "y": 38.5,
+     "x": 18.5,
+     "y": 5.5,
      "w": 0.808,
      "h": 0.808,
      "rot": 168.84,
@@ -33276,8 +33276,8 @@
     {
      "id": "objekty274",
      "asset": "d-mech",
-     "x": 18.5,
-     "y": 5.5,
+     "x": 39.5,
+     "y": 26.5,
      "w": 0.789,
      "h": 0.789,
      "rot": 158.61,
@@ -33291,8 +33291,8 @@
     {
      "id": "objekty275",
      "asset": "kosti-hromada",
-     "x": 59.5,
-     "y": 42.5,
+     "x": 20.5,
+     "y": 8.5,
      "w": 0.563,
      "h": 0.563,
      "rot": 161.35,
@@ -33305,8 +33305,8 @@
     {
      "id": "objekty276",
      "asset": "d-prasklina",
-     "x": 52.5,
-     "y": 43.5,
+     "x": 65.5,
+     "y": 53.5,
      "w": 0.78,
      "h": 0.78,
      "rot": 110.31,
@@ -33320,8 +33320,8 @@
     {
      "id": "objekty277",
      "asset": "d-sut",
-     "x": 20.5,
-     "y": 8.5,
+     "x": 45.5,
+     "y": 34.5,
      "w": 0.455,
      "h": 0.455,
      "rot": 277.27,
@@ -33335,8 +33335,8 @@
     {
      "id": "objekty278",
      "asset": "kosti-hromada",
-     "x": 65.5,
-     "y": 53.5,
+     "x": 38.5,
+     "y": 31.5,
      "w": 1.075,
      "h": 1.075,
      "rot": 234.69,
@@ -33349,7 +33349,7 @@
     {
      "id": "objekty279",
      "asset": "d-mech",
-     "x": 11.5,
+     "x": 55.5,
      "y": 44.5,
      "w": 0.683,
      "h": 0.683,
@@ -33364,8 +33364,8 @@
     {
      "id": "objekty280",
      "asset": "d-kaluz",
-     "x": 11.5,
-     "y": 29.5,
+     "x": 54.5,
+     "y": 12.5,
      "w": 0.827,
      "h": 0.827,
      "rot": 39.31,
@@ -33379,8 +33379,8 @@
     {
      "id": "objekty281",
      "asset": "kosti-hromada",
-     "x": 56.5,
-     "y": 44.5,
+     "x": 49.5,
+     "y": 20.5,
      "w": 0.602,
      "h": 0.602,
      "rot": 318.97,
@@ -33393,8 +33393,8 @@
     {
      "id": "objekty282",
      "asset": "d-sut",
-     "x": 54.5,
-     "y": 12.5,
+     "x": 28.5,
+     "y": 9.5,
      "w": 0.491,
      "h": 0.491,
      "rot": 262.82,
@@ -33408,8 +33408,8 @@
     {
      "id": "objekty283",
      "asset": "d-sut",
-     "x": 37.5,
-     "y": 41.5,
+     "x": 50.5,
+     "y": 37.5,
      "w": 0.574,
      "h": 0.574,
      "rot": 174.95,
@@ -33423,8 +33423,8 @@
     {
      "id": "objekty284",
      "asset": "d-sut",
-     "x": 28.5,
-     "y": 9.5,
+     "x": 46.5,
+     "y": 11.5,
      "w": 0.701,
      "h": 0.701,
      "rot": 226.79,
@@ -33438,8 +33438,8 @@
     {
      "id": "objekty285",
      "asset": "pavouk-web",
-     "x": 44.5,
-     "y": 45.5,
+     "x": 19.5,
+     "y": 29.5,
      "w": 1.083,
      "h": 1.083,
      "rot": 174.89,
@@ -33452,8 +33452,8 @@
     {
      "id": "objekty286",
      "asset": "kosti-hromada",
-     "x": 46.5,
-     "y": 11.5,
+     "x": 36.5,
+     "y": 14.5,
      "w": 0.469,
      "h": 0.469,
      "rot": 159.25,
@@ -33466,8 +33466,8 @@
     {
      "id": "objekty287",
      "asset": "d-sut",
-     "x": 36.5,
-     "y": 14.5,
+     "x": 45.5,
+     "y": 48.5,
      "w": 0.727,
      "h": 0.727,
      "rot": 65.12,
@@ -33481,8 +33481,8 @@
     {
      "id": "objekty288",
      "asset": "d-prasklina",
-     "x": 45.5,
-     "y": 48.5,
+     "x": 58.5,
+     "y": 51.5,
      "w": 0.434,
      "h": 0.434,
      "rot": 92.95,
@@ -33496,8 +33496,8 @@
     {
      "id": "objekty289",
      "asset": "pavouk-web",
-     "x": 59.5,
-     "y": 51.5,
+     "x": 36.5,
+     "y": 31.5,
      "w": 0.558,
      "h": 0.558,
      "rot": 276.21,
@@ -33510,8 +33510,8 @@
     {
      "id": "objekty290",
      "asset": "d-kaluz",
-     "x": 3.5,
-     "y": 37.5,
+     "x": 63.5,
+     "y": 10.5,
      "w": 0.877,
      "h": 0.877,
      "rot": 209.84,
@@ -33525,8 +33525,8 @@
     {
      "id": "objekty291",
      "asset": "d-prasklina",
-     "x": 18.5,
-     "y": 50.5,
+     "x": 68.5,
+     "y": 41.5,
      "w": 0.524,
      "h": 0.524,
      "rot": 274.05,
@@ -33540,8 +33540,8 @@
     {
      "id": "objekty292",
      "asset": "d-kaluz",
-     "x": 63.5,
-     "y": 10.5,
+     "x": 29.5,
+     "y": 41.5,
      "w": 0.67,
      "h": 0.67,
      "rot": 3.05,
@@ -33555,8 +33555,8 @@
     {
      "id": "objekty293",
      "asset": "kosti-hromada",
-     "x": 61.5,
-     "y": 41.5,
+     "x": 23.5,
+     "y": 14.5,
      "w": 0.784,
      "h": 0.784,
      "rot": 242.92,
@@ -33569,8 +33569,8 @@
     {
      "id": "objekty294",
      "asset": "pavouk-web",
-     "x": 41.5,
-     "y": 44.5,
+     "x": 37.5,
+     "y": 46.5,
      "w": 0.943,
      "h": 0.943,
      "rot": 95.64,
@@ -33583,8 +33583,8 @@
     {
      "id": "objekty295",
      "asset": "pavouk-web",
-     "x": 23.5,
-     "y": 14.5,
+     "x": 41.5,
+     "y": 27.5,
      "w": 0.573,
      "h": 0.573,
      "rot": 159.59,
@@ -33597,8 +33597,8 @@
     {
      "id": "objekty296",
      "asset": "kosti-hromada",
-     "x": 37.5,
-     "y": 46.5,
+     "x": 19.5,
+     "y": 37.5,
      "w": 1.079,
      "h": 1.079,
      "rot": 186.17,
@@ -33611,8 +33611,8 @@
     {
      "id": "objekty297",
      "asset": "d-prasklina",
-     "x": 42.5,
-     "y": 27.5,
+     "x": 58.5,
+     "y": 38.5,
      "w": 0.469,
      "h": 0.469,
      "rot": 119.61,
@@ -33626,8 +33626,8 @@
     {
      "id": "objekty298",
      "asset": "pavouk-web",
-     "x": 60.5,
-     "y": 38.5,
+     "x": 65.5,
+     "y": 29.5,
      "w": 1.035,
      "h": 1.035,
      "rot": 269.47,
@@ -33640,8 +33640,8 @@
     {
      "id": "objekty299",
      "asset": "kosti-hromada",
-     "x": 66.5,
-     "y": 29.5,
+     "x": 18.5,
+     "y": 44.5,
      "w": 0.874,
      "h": 0.874,
      "rot": 38.64,
@@ -33654,8 +33654,8 @@
     {
      "id": "objekty300",
      "asset": "pavouk-web",
-     "x": 30.5,
-     "y": 53.5,
+     "x": 62.5,
+     "y": 43.5,
      "w": 0.921,
      "h": 0.921,
      "rot": 45.26,
@@ -33668,8 +33668,8 @@
     {
      "id": "objekty301",
      "asset": "d-sut",
-     "x": 65.5,
-     "y": 45.5,
+     "x": 70.5,
+     "y": 52.5,
      "w": 0.512,
      "h": 0.512,
      "rot": 240.84,
@@ -33683,7 +33683,7 @@
     {
      "id": "objekty302",
      "asset": "d-mech",
-     "x": 31.5,
+     "x": 28.5,
      "y": 39.5,
      "w": 0.451,
      "h": 0.451,
@@ -33698,8 +33698,8 @@
     {
      "id": "objekty303",
      "asset": "d-prasklina",
-     "x": 66.5,
-     "y": 46.5,
+     "x": 19.5,
+     "y": 48.5,
      "w": 1.011,
      "h": 1.011,
      "rot": 148.05,
@@ -33713,8 +33713,8 @@
     {
      "id": "objekty304",
      "asset": "d-sut",
-     "x": 64.5,
-     "y": 44.5,
+     "x": 13.5,
+     "y": 36.5,
      "w": 0.942,
      "h": 0.942,
      "rot": 308.82,
@@ -33728,8 +33728,8 @@
     {
      "id": "objekty305",
      "asset": "d-kaluz",
-     "x": 30.5,
-     "y": 23.5,
+     "x": 65.5,
+     "y": 21.5,
      "w": 0.753,
      "h": 0.753,
      "rot": 72.79,
@@ -33743,8 +33743,8 @@
     {
      "id": "objekty306",
      "asset": "d-mech",
-     "x": 61.5,
-     "y": 47.5,
+     "x": 39.5,
+     "y": 44.5,
      "w": 0.583,
      "h": 0.583,
      "rot": 281.15,
@@ -33758,8 +33758,8 @@
     {
      "id": "objekty307",
      "asset": "d-mech",
-     "x": 26.5,
-     "y": 48.5,
+     "x": 52.5,
+     "y": 46.5,
      "w": 0.459,
      "h": 0.459,
      "rot": 339.21,
@@ -33773,7 +33773,7 @@
     {
      "id": "objekty308",
      "asset": "d-sut",
-     "x": 32.5,
+     "x": 29.5,
      "y": 43.5,
      "w": 0.762,
      "h": 0.762,
@@ -33788,8 +33788,8 @@
     {
      "id": "objekty309",
      "asset": "pavouk-web",
-     "x": 35.5,
-     "y": 30.5,
+     "x": 56.5,
+     "y": 45.5,
      "w": 0.847,
      "h": 0.847,
      "rot": 146.95,
@@ -33802,8 +33802,8 @@
     {
      "id": "objekty310",
      "asset": "d-prasklina",
-     "x": 40.5,
-     "y": 43.5,
+     "x": 24.5,
+     "y": 52.5,
      "w": 0.593,
      "h": 0.593,
      "rot": 152.03,
@@ -33831,8 +33831,8 @@
     {
      "id": "objekty312",
      "asset": "kosti-hromada",
-     "x": 18.5,
-     "y": 43.5,
+     "x": 37.5,
+     "y": 48.5,
      "w": 1.096,
      "h": 1.096,
      "rot": 143.83,
@@ -33875,8 +33875,8 @@
     {
      "id": "objekty315",
      "asset": "d-mech",
-     "x": 34.5,
-     "y": 29.5,
+     "x": 55.5,
+     "y": 21.5,
      "w": 0.635,
      "h": 0.635,
      "rot": 163.13,
@@ -33890,8 +33890,8 @@
     {
      "id": "objekty316",
      "asset": "pavouk-web",
-     "x": 4.5,
-     "y": 22.5,
+     "x": 67.5,
+     "y": 41.5,
      "w": 0.68,
      "h": 0.68,
      "rot": 297.44,
@@ -33904,7 +33904,7 @@
     {
      "id": "objekty317",
      "asset": "d-sut",
-     "x": 49.5,
+     "x": 46.5,
      "y": 38.5,
      "w": 0.532,
      "h": 0.532,
@@ -33919,8 +33919,8 @@
     {
      "id": "objekty318",
      "asset": "kosti-hromada",
-     "x": 18.5,
-     "y": 41.5,
+     "x": 70.5,
+     "y": 45.5,
      "w": 0.851,
      "h": 0.851,
      "rot": 127.52,
@@ -33933,8 +33933,8 @@
     {
      "id": "objekty319",
      "asset": "kosti-hromada",
-     "x": 70.5,
-     "y": 48.5,
+     "x": 34.5,
+     "y": 24.5,
      "w": 0.529,
      "h": 0.529,
      "rot": 136.66,
@@ -33947,8 +33947,8 @@
     {
      "id": "objekty320",
      "asset": "pavouk-web",
-     "x": 47.5,
-     "y": 4.5,
+     "x": 70.5,
+     "y": 48.5,
      "w": 0.582,
      "h": 0.582,
      "rot": 164.16,
@@ -33961,8 +33961,8 @@
     {
      "id": "objekty321",
      "asset": "pavouk-web",
-     "x": 16.5,
-     "y": 50.5,
+     "x": 47.5,
+     "y": 4.5,
      "w": 0.528,
      "h": 0.528,
      "rot": 88.37,
@@ -33975,8 +33975,8 @@
     {
      "id": "objekty322",
      "asset": "kosti-hromada",
-     "x": 63.5,
-     "y": 52.5,
+     "x": 42.5,
+     "y": 24.5,
      "w": 0.411,
      "h": 0.411,
      "rot": 195.01,
@@ -33989,8 +33989,8 @@
     {
      "id": "objekty323",
      "asset": "d-sut",
-     "x": 18.5,
-     "y": 40.5,
+     "x": 62.5,
+     "y": 52.5,
      "w": 0.791,
      "h": 0.791,
      "rot": 107.21,
@@ -34004,8 +34004,8 @@
     {
      "id": "objekty324",
      "asset": "pavouk-web",
-     "x": 11.5,
-     "y": 49.5,
+     "x": 63.5,
+     "y": 29.5,
      "w": 0.919,
      "h": 0.919,
      "rot": 253.56,
@@ -34018,8 +34018,8 @@
     {
      "id": "objekty325",
      "asset": "d-mech",
-     "x": 70.5,
-     "y": 40.5,
+     "x": 20.5,
+     "y": 39.5,
      "w": 0.737,
      "h": 0.737,
      "rot": 262.11,
@@ -34033,8 +34033,8 @@
     {
      "id": "objekty326",
      "asset": "d-sut",
-     "x": 55.5,
-     "y": 11.5,
+     "x": 67.5,
+     "y": 40.5,
      "w": 0.666,
      "h": 0.666,
      "rot": 253.11,
@@ -34048,8 +34048,8 @@
     {
      "id": "objekty327",
      "asset": "d-prasklina",
-     "x": 69.5,
-     "y": 53.5,
+     "x": 55.5,
+     "y": 11.5,
      "w": 0.99,
      "h": 0.99,
      "rot": 83.13,
@@ -34063,8 +34063,8 @@
     {
      "id": "objekty328",
      "asset": "pavouk-web",
-     "x": 20.5,
-     "y": 25.5,
+     "x": 46.5,
+     "y": 53.5,
      "w": 0.533,
      "h": 0.533,
      "rot": 149.85,
@@ -34077,8 +34077,8 @@
     {
      "id": "objekty329",
      "asset": "d-sut",
-     "x": 50.5,
-     "y": 48.5,
+     "x": 70.5,
+     "y": 38.5,
      "w": 0.809,
      "h": 0.809,
      "rot": 275.53,
@@ -34092,8 +34092,8 @@
     {
      "id": "objekty330",
      "asset": "d-prasklina",
-     "x": 68.5,
-     "y": 18.5,
+     "x": 13.5,
+     "y": 41.5,
      "w": 0.467,
      "h": 0.467,
      "rot": 23.02,
@@ -34107,8 +34107,8 @@
     {
      "id": "objekty331",
      "asset": "d-sut",
-     "x": 49.5,
-     "y": 48.5,
+     "x": 68.5,
+     "y": 18.5,
      "w": 0.967,
      "h": 0.967,
      "rot": 264.13,
@@ -34122,8 +34122,8 @@
     {
      "id": "objekty332",
      "asset": "d-mech",
-     "x": 62.5,
-     "y": 42.5,
+     "x": 4.5,
+     "y": 53.5,
      "w": 0.684,
      "h": 0.684,
      "rot": 278.88,
@@ -34137,8 +34137,8 @@
     {
      "id": "objekty333",
      "asset": "d-mech",
-     "x": 21.5,
-     "y": 40.5,
+     "x": 20.5,
+     "y": 51.5,
      "w": 0.998,
      "h": 0.998,
      "rot": 323.33,
@@ -34152,8 +34152,8 @@
     {
      "id": "objekty334",
      "asset": "d-sut",
-     "x": 67.5,
-     "y": 53.5,
+     "x": 19.5,
+     "y": 46.5,
      "w": 1.092,
      "h": 1.092,
      "rot": 357.22,
@@ -34167,8 +34167,8 @@
     {
      "id": "objekty335",
      "asset": "d-mech",
-     "x": 19.5,
-     "y": 52.5,
+     "x": 16.5,
+     "y": 45.5,
      "w": 0.443,
      "h": 0.443,
      "rot": 80.37,
@@ -34182,8 +34182,8 @@
     {
      "id": "objekty336",
      "asset": "kosti-hromada",
-     "x": 23.5,
-     "y": 51.5,
+     "x": 15.5,
+     "y": 20.5,
      "w": 0.45,
      "h": 0.45,
      "rot": 359.29,
@@ -34197,7 +34197,7 @@
      "id": "objekty337",
      "asset": "pavouk-web",
      "x": 15.5,
-     "y": 20.5,
+     "y": 41.5,
      "w": 0.8,
      "h": 0.8,
      "rot": 13.87,
@@ -34210,8 +34210,8 @@
     {
      "id": "objekty338",
      "asset": "pavouk-web",
-     "x": 34.5,
-     "y": 24.5,
+     "x": 5.5,
+     "y": 6.5,
      "w": 0.929,
      "h": 0.929,
      "rot": 214.13,
@@ -34224,8 +34224,8 @@
     {
      "id": "objekty339",
      "asset": "d-mech",
-     "x": 7.5,
-     "y": 36.5,
+     "x": 28.5,
+     "y": 22.5,
      "w": 1.06,
      "h": 1.06,
      "rot": 247.0,
@@ -34239,8 +34239,8 @@
     {
      "id": "objekty340",
      "asset": "d-kaluz",
-     "x": 5.5,
-     "y": 6.5,
+     "x": 12.5,
+     "y": 40.5,
      "w": 1.058,
      "h": 1.058,
      "rot": 358.56,
@@ -34254,8 +34254,8 @@
     {
      "id": "objekty341",
      "asset": "d-mech",
-     "x": 28.5,
-     "y": 22.5,
+     "x": 17.5,
+     "y": 53.5,
      "w": 0.611,
      "h": 0.611,
      "rot": 110.22,
@@ -34269,8 +34269,8 @@
     {
      "id": "objekty342",
      "asset": "pavouk-web",
-     "x": 19.5,
-     "y": 48.5,
+     "x": 56.5,
+     "y": 52.5,
      "w": 0.777,
      "h": 0.777,
      "rot": 24.35,
@@ -34283,8 +34283,8 @@
     {
      "id": "objekty343",
      "asset": "d-kaluz",
-     "x": 34.5,
-     "y": 31.5,
+     "x": 33.5,
+     "y": 28.5,
      "w": 1.027,
      "h": 1.027,
      "rot": 60.37,
@@ -34298,8 +34298,8 @@
     {
      "id": "objekty344",
      "asset": "d-kaluz",
-     "x": 61.5,
-     "y": 49.5,
+     "x": 46.5,
+     "y": 21.5,
      "w": 0.465,
      "h": 0.465,
      "rot": 100.81,
@@ -34313,8 +34313,8 @@
     {
      "id": "objekty345",
      "asset": "d-sut",
-     "x": 14.5,
-     "y": 44.5,
+     "x": 59.5,
+     "y": 20.5,
      "w": 0.657,
      "h": 0.657,
      "rot": 305.78,
@@ -34328,8 +34328,8 @@
     {
      "id": "objekty346",
      "asset": "d-kaluz",
-     "x": 59.5,
-     "y": 44.5,
+     "x": 27.5,
+     "y": 29.5,
      "w": 0.696,
      "h": 0.696,
      "rot": 221.84,
@@ -34343,8 +34343,8 @@
     {
      "id": "objekty347",
      "asset": "pavouk-web",
-     "x": 57.5,
-     "y": 45.5,
+     "x": 31.5,
+     "y": 41.5,
      "w": 1.096,
      "h": 1.096,
      "rot": 33.64,
@@ -34357,8 +34357,8 @@
     {
      "id": "objekty348",
      "asset": "d-prasklina",
-     "x": 56.5,
-     "y": 46.5,
+     "x": 58.5,
+     "y": 44.5,
      "w": 1.035,
      "h": 1.035,
      "rot": 127.17,
@@ -34372,8 +34372,8 @@
     {
      "id": "objekty349",
      "asset": "d-sut",
-     "x": 35.5,
-     "y": 25.5,
+     "x": 62.5,
+     "y": 39.5,
      "w": 0.641,
      "h": 0.641,
      "rot": 22.08,
@@ -34387,8 +34387,8 @@
     {
      "id": "objekty350",
      "asset": "kosti-hromada",
-     "x": 24.5,
-     "y": 11.5,
+     "x": 23.5,
+     "y": 31.5,
      "w": 1.06,
      "h": 1.06,
      "rot": 2.42,
@@ -34401,8 +34401,8 @@
     {
      "id": "objekty351",
      "asset": "d-sut",
-     "x": 20.5,
-     "y": 7.5,
+     "x": 15.5,
+     "y": 49.5,
      "w": 0.615,
      "h": 0.615,
      "rot": 117.55,
@@ -34416,8 +34416,8 @@
     {
      "id": "objekty352",
      "asset": "d-mech",
-     "x": 14.5,
-     "y": 4.5,
+     "x": 60.5,
+     "y": 21.5,
      "w": 0.489,
      "h": 0.489,
      "rot": 273.83,
@@ -34431,7 +34431,7 @@
     {
      "id": "objekty353",
      "asset": "d-kaluz",
-     "x": 65.5,
+     "x": 24.5,
      "y": 11.5,
      "w": 1.075,
      "h": 1.075,
@@ -34446,8 +34446,8 @@
     {
      "id": "objekty354",
      "asset": "d-mech",
-     "x": 16.5,
-     "y": 8.5,
+     "x": 20.5,
+     "y": 7.5,
      "w": 1.014,
      "h": 1.014,
      "rot": 244.71,
@@ -34461,8 +34461,8 @@
     {
      "id": "objekty355",
      "asset": "kosti-hromada",
-     "x": 50.5,
-     "y": 47.5,
+     "x": 14.5,
+     "y": 4.5,
      "w": 0.563,
      "h": 0.563,
      "rot": 49.89,
@@ -34475,7 +34475,7 @@
     {
      "id": "objekty356",
      "asset": "d-kaluz",
-     "x": 28.5,
+     "x": 65.5,
      "y": 11.5,
      "w": 0.717,
      "h": 0.717,
@@ -34490,8 +34490,8 @@
     {
      "id": "objekty357",
      "asset": "d-mech",
-     "x": 23.5,
-     "y": 11.5,
+     "x": 16.5,
+     "y": 8.5,
      "w": 0.407,
      "h": 0.407,
      "rot": 63.61,
@@ -34505,8 +34505,8 @@
     {
      "id": "objekty358",
      "asset": "kosti-hromada",
-     "x": 56.5,
-     "y": 19.5,
+     "x": 50.5,
+     "y": 5.5,
      "w": 0.412,
      "h": 0.412,
      "rot": 98.14,
@@ -34519,8 +34519,8 @@
     {
      "id": "objekty359",
      "asset": "d-kaluz",
-     "x": 15.5,
-     "y": 41.5,
+     "x": 28.5,
+     "y": 11.5,
      "w": 0.991,
      "h": 0.991,
      "rot": 190.86,
@@ -34534,8 +34534,8 @@
     {
      "id": "objekty360",
      "asset": "d-sut",
-     "x": 20.5,
-     "y": 26.5,
+     "x": 23.5,
+     "y": 11.5,
      "w": 0.784,
      "h": 0.784,
      "rot": 37.52,
@@ -34549,8 +34549,8 @@
     {
      "id": "objekty361",
      "asset": "d-prasklina",
-     "x": 17.5,
-     "y": 46.5,
+     "x": 56.5,
+     "y": 19.5,
      "w": 0.621,
      "h": 0.621,
      "rot": 78.06,
@@ -34564,8 +34564,8 @@
     {
      "id": "objekty362",
      "asset": "pavouk-web",
-     "x": 23.5,
-     "y": 41.5,
+     "x": 25.5,
+     "y": 30.5,
      "w": 0.586,
      "h": 0.586,
      "rot": 143.93,
@@ -34578,8 +34578,8 @@
     {
      "id": "objekty363",
      "asset": "d-mech",
-     "x": 19.5,
-     "y": 11.5,
+     "x": 50.5,
+     "y": 47.5,
      "w": 1.01,
      "h": 1.01,
      "rot": 196.23,
@@ -34593,8 +34593,8 @@
     {
      "id": "objekty364",
      "asset": "kosti-hromada",
-     "x": 4.5,
-     "y": 7.5,
+     "x": 5.5,
+     "y": 43.5,
      "w": 0.598,
      "h": 0.598,
      "rot": 340.54,
@@ -34607,8 +34607,8 @@
     {
      "id": "objekty365",
      "asset": "d-prasklina",
-     "x": 63.5,
-     "y": 16.5,
+     "x": 19.5,
+     "y": 11.5,
      "w": 0.754,
      "h": 0.754,
      "rot": 188.37,
@@ -34622,8 +34622,8 @@
     {
      "id": "objekty366",
      "asset": "pavouk-web",
-     "x": 44.5,
-     "y": 30.5,
+     "x": 4.5,
+     "y": 7.5,
      "w": 0.479,
      "h": 0.479,
      "rot": 110.61,
@@ -34636,8 +34636,8 @@
     {
      "id": "objekty367",
      "asset": "d-kaluz",
-     "x": 45.5,
-     "y": 18.5,
+     "x": 63.5,
+     "y": 16.5,
      "w": 0.514,
      "h": 0.514,
      "rot": 198.55,
@@ -34651,8 +34651,8 @@
     {
      "id": "objekty368",
      "asset": "d-sut",
-     "x": 21.5,
-     "y": 14.5,
+     "x": 39.5,
+     "y": 30.5,
      "w": 0.618,
      "h": 0.618,
      "rot": 3.83,
@@ -34666,8 +34666,8 @@
     {
      "id": "objekty369",
      "asset": "d-mech",
-     "x": 42.5,
-     "y": 12.5,
+     "x": 45.5,
+     "y": 18.5,
      "w": 0.626,
      "h": 0.626,
      "rot": 333.46,
@@ -35259,6 +35259,18 @@
     {
      "id": "steny48",
      "a": [
+      48,
+      20
+     ],
+     "b": [
+      49,
+      20
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny49",
+     "a": [
       7,
       22
      ],
@@ -35269,7 +35281,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny49",
+     "id": "steny50",
      "a": [
       14,
       22
@@ -35281,7 +35293,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny50",
+     "id": "steny51",
      "a": [
       22,
       22
@@ -35293,7 +35305,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny51",
+     "id": "steny52",
      "a": [
       32,
       22
@@ -35305,9 +35317,9 @@
      "typ": "wall"
     },
     {
-     "id": "steny52",
+     "id": "steny53",
      "a": [
-      49,
+      50,
       22
      ],
      "b": [
@@ -35317,7 +35329,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny53",
+     "id": "steny54",
      "a": [
       54,
       22
@@ -35329,7 +35341,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny54",
+     "id": "steny55",
      "a": [
       3,
       23
@@ -35341,7 +35353,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny55",
+     "id": "steny56",
      "a": [
       6,
       23
@@ -35353,7 +35365,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny56",
+     "id": "steny57",
      "a": [
       35,
       23
@@ -35365,7 +35377,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny57",
+     "id": "steny58",
      "a": [
       33,
       24
@@ -35377,7 +35389,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny58",
+     "id": "steny59",
      "a": [
       35,
       25
@@ -35389,7 +35401,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny59",
+     "id": "steny60",
      "a": [
       47,
       25
@@ -35401,7 +35413,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny60",
+     "id": "steny61",
      "a": [
       46,
       26
@@ -35413,7 +35425,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny61",
+     "id": "steny62",
      "a": [
       11,
       27
@@ -35425,7 +35437,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny62",
+     "id": "steny63",
      "a": [
       14,
       27
@@ -35437,7 +35449,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny63",
+     "id": "steny64",
      "a": [
       27,
       27
@@ -35449,7 +35461,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny64",
+     "id": "steny65",
      "a": [
       51,
       27
@@ -35461,7 +35473,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny65",
+     "id": "steny66",
      "a": [
       54,
       27
@@ -35473,7 +35485,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny66",
+     "id": "steny67",
      "a": [
       67,
       27
@@ -35485,7 +35497,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny67",
+     "id": "steny68",
      "a": [
       70,
       27
@@ -35497,7 +35509,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny68",
+     "id": "steny69",
      "a": [
       32,
       27
@@ -35509,7 +35521,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny69",
+     "id": "steny70",
      "a": [
       15,
       28
@@ -35521,7 +35533,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny70",
+     "id": "steny71",
      "a": [
       22,
       28
@@ -35533,7 +35545,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny71",
+     "id": "steny72",
      "a": [
       31,
       28
@@ -35545,7 +35557,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny72",
+     "id": "steny73",
      "a": [
       43,
       28
@@ -35557,7 +35569,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny73",
+     "id": "steny74",
      "a": [
       55,
       28
@@ -35569,19 +35581,19 @@
      "typ": "wall"
     },
     {
-     "id": "steny74",
+     "id": "steny75",
      "a": [
       15,
       30
      ],
      "b": [
-      22,
+      21,
       30
      ],
      "typ": "wall"
     },
     {
-     "id": "steny75",
+     "id": "steny76",
      "a": [
       26,
       30
@@ -35593,7 +35605,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny76",
+     "id": "steny77",
      "a": [
       31,
       30
@@ -35605,7 +35617,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny77",
+     "id": "steny78",
      "a": [
       41,
       30
@@ -35617,7 +35629,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny78",
+     "id": "steny79",
      "a": [
       55,
       30
@@ -35629,7 +35641,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny79",
+     "id": "steny80",
      "a": [
       62,
       30
@@ -35641,7 +35653,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny80",
+     "id": "steny81",
      "a": [
       26,
       31
@@ -35653,7 +35665,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny81",
+     "id": "steny82",
      "a": [
       11,
       31
@@ -35665,7 +35677,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny82",
+     "id": "steny83",
      "a": [
       27,
       31
@@ -35677,7 +35689,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny83",
+     "id": "steny84",
      "a": [
       30,
       31
@@ -35689,7 +35701,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny84",
+     "id": "steny85",
      "a": [
       51,
       31
@@ -35701,7 +35713,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny85",
+     "id": "steny86",
      "a": [
       67,
       31
@@ -35713,7 +35725,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny86",
+     "id": "steny87",
      "a": [
       70,
       31
@@ -35725,7 +35737,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny87",
+     "id": "steny88",
      "a": [
       32,
       32
@@ -35737,7 +35749,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny88",
+     "id": "steny89",
      "a": [
       30,
       33
@@ -35749,7 +35761,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny89",
+     "id": "steny90",
      "a": [
       35,
       33
@@ -35761,7 +35773,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny90",
+     "id": "steny91",
      "a": [
       38,
       33
@@ -35773,7 +35785,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny91",
+     "id": "steny92",
      "a": [
       26,
       34
@@ -35785,7 +35797,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny92",
+     "id": "steny93",
      "a": [
       3,
       35
@@ -35797,7 +35809,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny93",
+     "id": "steny94",
      "a": [
       6,
       35
@@ -35809,7 +35821,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny94",
+     "id": "steny95",
      "a": [
       19,
       35
@@ -35821,7 +35833,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny95",
+     "id": "steny96",
      "a": [
       35,
       35
@@ -35833,7 +35845,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny96",
+     "id": "steny97",
      "a": [
       38,
       35
@@ -35845,7 +35857,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny97",
+     "id": "steny98",
      "a": [
       43,
       35
@@ -35857,7 +35869,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny98",
+     "id": "steny99",
      "a": [
       46,
       35
@@ -35869,7 +35881,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny99",
+     "id": "steny100",
      "a": [
       7,
       36
@@ -35881,7 +35893,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny100",
+     "id": "steny101",
      "a": [
       47,
       36
@@ -35893,7 +35905,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny101",
+     "id": "steny102",
      "a": [
       33,
       36
@@ -35905,7 +35917,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny102",
+     "id": "steny103",
      "a": [
       32,
       37
@@ -35917,7 +35929,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny103",
+     "id": "steny104",
      "a": [
       62,
       38
@@ -35929,7 +35941,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny104",
+     "id": "steny105",
      "a": [
       70,
       38
@@ -35941,7 +35953,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny105",
+     "id": "steny106",
      "a": [
       7,
       38
@@ -35953,7 +35965,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny106",
+     "id": "steny107",
      "a": [
       47,
       38
@@ -35965,7 +35977,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny107",
+     "id": "steny108",
      "a": [
       9,
       39
@@ -35977,7 +35989,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny108",
+     "id": "steny109",
      "a": [
       23,
       39
@@ -35989,7 +36001,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny109",
+     "id": "steny110",
      "a": [
       3,
       39
@@ -36001,25 +36013,13 @@
      "typ": "wall"
     },
     {
-     "id": "steny110",
+     "id": "steny111",
      "a": [
       6,
       39
      ],
      "b": [
       7,
-      39
-     ],
-     "typ": "wall"
-    },
-    {
-     "id": "steny111",
-     "a": [
-      27,
-      39
-     ],
-     "b": [
-      28,
       39
      ],
      "typ": "wall"
@@ -36063,6 +36063,18 @@
     {
      "id": "steny115",
      "a": [
+      27,
+      40
+     ],
+     "b": [
+      28,
+      40
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny116",
+     "a": [
       34,
       41
      ],
@@ -36073,7 +36085,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny116",
+     "id": "steny117",
      "a": [
       38,
       41
@@ -36085,7 +36097,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny117",
+     "id": "steny118",
      "a": [
       39,
       42
@@ -36097,7 +36109,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny118",
+     "id": "steny119",
      "a": [
       3,
       43
@@ -36109,7 +36121,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny119",
+     "id": "steny120",
      "a": [
       6,
       43
@@ -36121,7 +36133,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny120",
+     "id": "steny121",
      "a": [
       40,
       43
@@ -36133,7 +36145,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny121",
+     "id": "steny122",
      "a": [
       30,
       44
@@ -36145,7 +36157,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny122",
+     "id": "steny123",
      "a": [
       28,
       46
@@ -36157,7 +36169,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny123",
+     "id": "steny124",
      "a": [
       3,
       47
@@ -36169,7 +36181,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny124",
+     "id": "steny125",
      "a": [
       6,
       47
@@ -36181,7 +36193,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny125",
+     "id": "steny126",
      "a": [
       33,
       47
@@ -36193,7 +36205,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny126",
+     "id": "steny127",
      "a": [
       46,
       47
@@ -36205,7 +36217,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny127",
+     "id": "steny128",
      "a": [
       34,
       48
@@ -36217,7 +36229,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny128",
+     "id": "steny129",
      "a": [
       39,
       48
@@ -36229,25 +36241,13 @@
      "typ": "wall"
     },
     {
-     "id": "steny129",
+     "id": "steny130",
      "a": [
       35,
       49
      ],
      "b": [
       36,
-      49
-     ],
-     "typ": "wall"
-    },
-    {
-     "id": "steny130",
-     "a": [
-      38,
-      49
-     ],
-     "b": [
-      39,
       49
      ],
      "typ": "wall"
@@ -36255,6 +36255,18 @@
     {
      "id": "steny131",
      "a": [
+      38,
+      49
+     ],
+     "b": [
+      39,
+      49
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny132",
+     "a": [
       35,
       51
      ],
@@ -36265,7 +36277,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny132",
+     "id": "steny133",
      "a": [
       38,
       51
@@ -36277,7 +36289,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny133",
+     "id": "steny134",
      "a": [
       43,
       51
@@ -36289,7 +36301,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny134",
+     "id": "steny135",
      "a": [
       46,
       51
@@ -36301,7 +36313,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny135",
+     "id": "steny136",
      "a": [
       6,
       52
@@ -36313,7 +36325,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny136",
+     "id": "steny137",
      "a": [
       27,
       52
@@ -36325,7 +36337,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny137",
+     "id": "steny138",
      "a": [
       39,
       52
@@ -36337,7 +36349,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny138",
+     "id": "steny139",
      "a": [
       47,
       52
@@ -36349,7 +36361,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny139",
+     "id": "steny140",
      "a": [
       4,
       54
@@ -36361,7 +36373,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny140",
+     "id": "steny141",
      "a": [
       39,
       54
@@ -36373,7 +36385,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny141",
+     "id": "steny142",
      "a": [
       47,
       54
@@ -36385,7 +36397,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny142",
+     "id": "steny143",
      "a": [
       35,
       55
@@ -36397,7 +36409,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny143",
+     "id": "steny144",
      "a": [
       43,
       55
@@ -36409,7 +36421,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny144",
+     "id": "steny145",
      "a": [
       3,
       3
@@ -36421,7 +36433,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny145",
+     "id": "steny146",
      "a": [
       3,
       11
@@ -36433,7 +36445,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny146",
+     "id": "steny147",
      "a": [
       3,
       19
@@ -36445,7 +36457,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny147",
+     "id": "steny148",
      "a": [
       3,
       35
@@ -36457,7 +36469,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny148",
+     "id": "steny149",
      "a": [
       3,
       43
@@ -36469,7 +36481,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny149",
+     "id": "steny150",
      "a": [
       4,
       7
@@ -36481,7 +36493,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny150",
+     "id": "steny151",
      "a": [
       4,
       23
@@ -36493,7 +36505,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny151",
+     "id": "steny152",
      "a": [
       4,
       39
@@ -36505,7 +36517,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny152",
+     "id": "steny153",
      "a": [
       4,
       47
@@ -36517,7 +36529,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny153",
+     "id": "steny154",
      "a": [
       6,
       7
@@ -36529,7 +36541,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny154",
+     "id": "steny155",
      "a": [
       6,
       23
@@ -36541,7 +36553,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny155",
+     "id": "steny156",
      "a": [
       6,
       39
@@ -36553,7 +36565,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny156",
+     "id": "steny157",
      "a": [
       6,
       47
@@ -36565,7 +36577,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny157",
+     "id": "steny158",
      "a": [
       7,
       3
@@ -36577,7 +36589,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny158",
+     "id": "steny159",
      "a": [
       7,
       6
@@ -36589,7 +36601,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny159",
+     "id": "steny160",
      "a": [
       7,
       11
@@ -36601,7 +36613,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny160",
+     "id": "steny161",
      "a": [
       7,
       14
@@ -36613,7 +36625,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny161",
+     "id": "steny162",
      "a": [
       7,
       19
@@ -36625,7 +36637,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny162",
+     "id": "steny163",
      "a": [
       7,
       22
@@ -36637,7 +36649,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny163",
+     "id": "steny164",
      "a": [
       7,
       35
@@ -36649,7 +36661,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny164",
+     "id": "steny165",
      "a": [
       7,
       38
@@ -36661,7 +36673,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny165",
+     "id": "steny166",
      "a": [
       7,
       43
@@ -36673,7 +36685,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny166",
+     "id": "steny167",
      "a": [
       9,
       8
@@ -36685,7 +36697,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny167",
+     "id": "steny168",
      "a": [
       9,
       14
@@ -36697,7 +36709,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny168",
+     "id": "steny169",
      "a": [
       9,
       39
@@ -36709,7 +36721,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny169",
+     "id": "steny170",
      "a": [
       11,
       27
@@ -36721,31 +36733,31 @@
      "typ": "wall"
     },
     {
-     "id": "steny170",
-     "a": [
-      12,
-      22
-     ],
-     "b": [
-      12,
-      27
-     ],
-     "typ": "wall"
-    },
-    {
      "id": "steny171",
      "a": [
-      14,
+      12,
       22
      ],
      "b": [
-      14,
+      12,
       27
      ],
      "typ": "wall"
     },
     {
      "id": "steny172",
+     "a": [
+      14,
+      22
+     ],
+     "b": [
+      14,
+      27
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny173",
      "a": [
       15,
       27
@@ -36757,7 +36769,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny173",
+     "id": "steny174",
      "a": [
       15,
       30
@@ -36769,7 +36781,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny174",
+     "id": "steny175",
      "a": [
       19,
       3
@@ -36781,7 +36793,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny175",
+     "id": "steny176",
      "a": [
       19,
       6
@@ -36793,7 +36805,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny176",
+     "id": "steny177",
      "a": [
       19,
       35
@@ -36805,7 +36817,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny177",
+     "id": "steny178",
      "a": [
       19,
       38
@@ -36817,7 +36829,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny178",
+     "id": "steny179",
      "a": [
       20,
       7
@@ -36829,7 +36841,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny179",
+     "id": "steny180",
      "a": [
       20,
       22
@@ -36837,18 +36849,6 @@
      "b": [
       20,
       28
-     ],
-     "typ": "wall"
-    },
-    {
-     "id": "steny180",
-     "a": [
-      22,
-      7
-     ],
-     "b": [
-      22,
-      8
      ],
      "typ": "wall"
     },
@@ -36856,6 +36856,30 @@
      "id": "steny181",
      "a": [
       22,
+      31
+     ],
+     "b": [
+      22,
+      32
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny182",
+     "a": [
+      22,
+      7
+     ],
+     "b": [
+      22,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny183",
+     "a": [
+      22,
       22
      ],
      "b": [
@@ -36865,7 +36889,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny182",
+     "id": "steny184",
      "a": [
       23,
       3
@@ -36877,7 +36901,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny183",
+     "id": "steny185",
      "a": [
       23,
       6
@@ -36889,7 +36913,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny184",
+     "id": "steny186",
      "a": [
       23,
       35
@@ -36901,7 +36925,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny185",
+     "id": "steny187",
      "a": [
       26,
       30
@@ -36913,7 +36937,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny186",
+     "id": "steny188",
      "a": [
       27,
       3
@@ -36925,7 +36949,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny187",
+     "id": "steny189",
      "a": [
       27,
       6
@@ -36937,7 +36961,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny188",
+     "id": "steny190",
      "a": [
       27,
       27
@@ -36949,7 +36973,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny189",
+     "id": "steny191",
      "a": [
       27,
       30
@@ -36961,7 +36985,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny190",
+     "id": "steny192",
      "a": [
       27,
       34
@@ -36973,7 +36997,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny191",
+     "id": "steny193",
      "a": [
       27,
       8
@@ -36985,10 +37009,10 @@
      "typ": "wall"
     },
     {
-     "id": "steny192",
+     "id": "steny194",
      "a": [
       27,
-      39
+      40
      ],
      "b": [
       27,
@@ -36997,7 +37021,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny193",
+     "id": "steny195",
      "a": [
       28,
       7
@@ -37009,7 +37033,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny194",
+     "id": "steny196",
      "a": [
       28,
       31
@@ -37021,10 +37045,10 @@
      "typ": "wall"
     },
     {
-     "id": "steny195",
+     "id": "steny197",
      "a": [
       28,
-      39
+      40
      ],
      "b": [
       28,
@@ -37033,7 +37057,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny196",
+     "id": "steny198",
      "a": [
       30,
       7
@@ -37045,7 +37069,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny197",
+     "id": "steny199",
      "a": [
       30,
       31
@@ -37057,7 +37081,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny198",
+     "id": "steny200",
      "a": [
       30,
       42
@@ -37069,7 +37093,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny199",
+     "id": "steny201",
      "a": [
       31,
       3
@@ -37081,7 +37105,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny200",
+     "id": "steny202",
      "a": [
       31,
       27
@@ -37093,7 +37117,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny201",
+     "id": "steny203",
      "a": [
       31,
       30
@@ -37105,7 +37129,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny202",
+     "id": "steny204",
      "a": [
       31,
       33
@@ -37117,7 +37141,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny203",
+     "id": "steny205",
      "a": [
       32,
       43
@@ -37129,7 +37153,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny204",
+     "id": "steny206",
      "a": [
       33,
       27
@@ -37141,7 +37165,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny205",
+     "id": "steny207",
      "a": [
       33,
       30
@@ -37153,7 +37177,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny206",
+     "id": "steny208",
      "a": [
       33,
       46
@@ -37165,7 +37189,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny207",
+     "id": "steny209",
      "a": [
       33,
       36
@@ -37177,7 +37201,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny208",
+     "id": "steny210",
      "a": [
       34,
       47
@@ -37189,7 +37213,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny209",
+     "id": "steny211",
      "a": [
       34,
       34
@@ -37201,7 +37225,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny210",
+     "id": "steny212",
      "a": [
       34,
       40
@@ -37213,7 +37237,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny211",
+     "id": "steny213",
      "a": [
       35,
       3
@@ -37225,7 +37249,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny212",
+     "id": "steny214",
      "a": [
       35,
       11
@@ -37237,7 +37261,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny213",
+     "id": "steny215",
      "a": [
       35,
       19
@@ -37249,7 +37273,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny214",
+     "id": "steny216",
      "a": [
       35,
       22
@@ -37257,30 +37281,6 @@
      "b": [
       35,
       23
-     ],
-     "typ": "wall"
-    },
-    {
-     "id": "steny215",
-     "a": [
-      35,
-      35
-     ],
-     "b": [
-      35,
-      39
-     ],
-     "typ": "wall"
-    },
-    {
-     "id": "steny216",
-     "a": [
-      35,
-      48
-     ],
-     "b": [
-      35,
-      49
      ],
      "typ": "wall"
     },
@@ -37288,11 +37288,11 @@
      "id": "steny217",
      "a": [
       35,
-      51
+      35
      ],
      "b": [
       35,
-      52
+      39
      ],
      "typ": "wall"
     },
@@ -37300,11 +37300,11 @@
      "id": "steny218",
      "a": [
       35,
-      54
+      48
      ],
      "b": [
       35,
-      55
+      49
      ],
      "typ": "wall"
     },
@@ -37312,6 +37312,30 @@
      "id": "steny219",
      "a": [
       35,
+      51
+     ],
+     "b": [
+      35,
+      52
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny220",
+     "a": [
+      35,
+      54
+     ],
+     "b": [
+      35,
+      55
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny221",
+     "a": [
+      35,
       24
      ],
      "b": [
@@ -37321,7 +37345,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny220",
+     "id": "steny222",
      "a": [
       36,
       15
@@ -37329,30 +37353,6 @@
      "b": [
       36,
       19
-     ],
-     "typ": "wall"
-    },
-    {
-     "id": "steny221",
-     "a": [
-      36,
-      33
-     ],
-     "b": [
-      36,
-      35
-     ],
-     "typ": "wall"
-    },
-    {
-     "id": "steny222",
-     "a": [
-      36,
-      39
-     ],
-     "b": [
-      36,
-      41
      ],
      "typ": "wall"
     },
@@ -37360,6 +37360,30 @@
      "id": "steny223",
      "a": [
       36,
+      33
+     ],
+     "b": [
+      36,
+      35
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny224",
+     "a": [
+      36,
+      39
+     ],
+     "b": [
+      36,
+      41
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny225",
+     "a": [
+      36,
       49
      ],
      "b": [
@@ -37369,7 +37393,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny224",
+     "id": "steny226",
      "a": [
       38,
       15
@@ -37381,7 +37405,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny225",
+     "id": "steny227",
      "a": [
       38,
       33
@@ -37393,7 +37417,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny226",
+     "id": "steny228",
      "a": [
       38,
       39
@@ -37405,7 +37429,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny227",
+     "id": "steny229",
      "a": [
       38,
       49
@@ -37413,30 +37437,6 @@
      "b": [
       38,
       51
-     ],
-     "typ": "wall"
-    },
-    {
-     "id": "steny228",
-     "a": [
-      39,
-      3
-     ],
-     "b": [
-      39,
-      4
-     ],
-     "typ": "wall"
-    },
-    {
-     "id": "steny229",
-     "a": [
-      39,
-      6
-     ],
-     "b": [
-      39,
-      7
      ],
      "typ": "wall"
     },
@@ -37444,6 +37444,30 @@
      "id": "steny230",
      "a": [
       39,
+      3
+     ],
+     "b": [
+      39,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny231",
+     "a": [
+      39,
+      6
+     ],
+     "b": [
+      39,
+      7
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny232",
+     "a": [
+      39,
       11
      ],
      "b": [
@@ -37453,7 +37477,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny231",
+     "id": "steny233",
      "a": [
       39,
       14
@@ -37465,7 +37489,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny232",
+     "id": "steny234",
      "a": [
       39,
       19
@@ -37477,7 +37501,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny233",
+     "id": "steny235",
      "a": [
       39,
       35
@@ -37489,7 +37513,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny234",
+     "id": "steny236",
      "a": [
       39,
       41
@@ -37501,7 +37525,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny235",
+     "id": "steny237",
      "a": [
       39,
       48
@@ -37513,7 +37537,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny236",
+     "id": "steny238",
      "a": [
       39,
       51
@@ -37525,7 +37549,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny237",
+     "id": "steny239",
      "a": [
       39,
       54
@@ -37537,7 +37561,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny238",
+     "id": "steny240",
      "a": [
       40,
       42
@@ -37549,7 +37573,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny239",
+     "id": "steny241",
      "a": [
       40,
       47
@@ -37561,7 +37585,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny240",
+     "id": "steny242",
      "a": [
       41,
       24
@@ -37573,7 +37597,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny241",
+     "id": "steny243",
      "a": [
       41,
       30
@@ -37585,7 +37609,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny242",
+     "id": "steny244",
      "a": [
       41,
       43
@@ -37597,7 +37621,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny243",
+     "id": "steny245",
      "a": [
       43,
       11
@@ -37609,7 +37633,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny244",
+     "id": "steny246",
      "a": [
       43,
       14
@@ -37621,7 +37645,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny245",
+     "id": "steny247",
      "a": [
       43,
       19
@@ -37633,7 +37657,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny246",
+     "id": "steny248",
      "a": [
       43,
       35
@@ -37645,7 +37669,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny247",
+     "id": "steny249",
      "a": [
       43,
       51
@@ -37657,7 +37681,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny248",
+     "id": "steny250",
      "a": [
       43,
       54
@@ -37669,7 +37693,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny249",
+     "id": "steny251",
      "a": [
       44,
       8
@@ -37681,7 +37705,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny250",
+     "id": "steny252",
      "a": [
       44,
       15
@@ -37693,7 +37717,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny251",
+     "id": "steny253",
      "a": [
       44,
       27
@@ -37705,7 +37729,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny252",
+     "id": "steny254",
      "a": [
       44,
       30
@@ -37717,7 +37741,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny253",
+     "id": "steny255",
      "a": [
       44,
       47
@@ -37729,7 +37753,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny254",
+     "id": "steny256",
      "a": [
       46,
       8
@@ -37741,7 +37765,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny255",
+     "id": "steny257",
      "a": [
       46,
       15
@@ -37753,7 +37777,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny256",
+     "id": "steny258",
      "a": [
       46,
       26
@@ -37765,7 +37789,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny257",
+     "id": "steny259",
      "a": [
       46,
       47
@@ -37777,7 +37801,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny258",
+     "id": "steny260",
      "a": [
       47,
       11
@@ -37789,7 +37813,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny259",
+     "id": "steny261",
      "a": [
       47,
       19
@@ -37801,7 +37825,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny260",
+     "id": "steny262",
      "a": [
       47,
       25
@@ -37813,7 +37837,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny261",
+     "id": "steny263",
      "a": [
       47,
       35
@@ -37825,7 +37849,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny262",
+     "id": "steny264",
      "a": [
       47,
       38
@@ -37837,7 +37861,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny263",
+     "id": "steny265",
      "a": [
       47,
       51
@@ -37849,7 +37873,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny264",
+     "id": "steny266",
      "a": [
       47,
       54
@@ -37861,7 +37885,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny265",
+     "id": "steny267",
      "a": [
       48,
       38
@@ -37873,7 +37897,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny266",
+     "id": "steny268",
      "a": [
       48,
       47
@@ -37885,31 +37909,19 @@
      "typ": "wall"
     },
     {
-     "id": "steny267",
+     "id": "steny269",
      "a": [
       49,
       8
      ],
      "b": [
       49,
-      21
+      20
      ],
      "typ": "wall"
     },
     {
-     "id": "steny268",
-     "a": [
-      50,
-      23
-     ],
-     "b": [
-      50,
-      24
-     ],
-     "typ": "wall"
-    },
-    {
-     "id": "steny269",
+     "id": "steny270",
      "a": [
       51,
       27
@@ -37921,31 +37933,31 @@
      "typ": "wall"
     },
     {
-     "id": "steny270",
-     "a": [
-      52,
-      22
-     ],
-     "b": [
-      52,
-      27
-     ],
-     "typ": "wall"
-    },
-    {
      "id": "steny271",
      "a": [
-      54,
+      52,
       22
      ],
      "b": [
-      54,
+      52,
       27
      ],
      "typ": "wall"
     },
     {
      "id": "steny272",
+     "a": [
+      54,
+      22
+     ],
+     "b": [
+      54,
+      27
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny273",
      "a": [
       55,
       27
@@ -37957,7 +37969,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny273",
+     "id": "steny274",
      "a": [
       55,
       30
@@ -37969,7 +37981,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny274",
+     "id": "steny275",
      "a": [
       60,
       6
@@ -37981,7 +37993,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny275",
+     "id": "steny276",
      "a": [
       60,
       30
@@ -37993,7 +38005,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny276",
+     "id": "steny277",
      "a": [
       62,
       6
@@ -38005,7 +38017,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny277",
+     "id": "steny278",
      "a": [
       62,
       30
@@ -38017,7 +38029,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny278",
+     "id": "steny279",
      "a": [
       67,
       3
@@ -38029,7 +38041,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny279",
+     "id": "steny280",
      "a": [
       67,
       6
@@ -38041,7 +38053,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny280",
+     "id": "steny281",
      "a": [
       67,
       27
@@ -38053,7 +38065,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny281",
+     "id": "steny282",
      "a": [
       67,
       30
@@ -38065,7 +38077,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny282",
+     "id": "steny283",
      "a": [
       68,
       7
@@ -38077,7 +38089,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny283",
+     "id": "steny284",
      "a": [
       68,
       22
@@ -38089,7 +38101,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny284",
+     "id": "steny285",
      "a": [
       68,
       31
@@ -38101,7 +38113,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny285",
+     "id": "steny286",
      "a": [
       70,
       7
@@ -38113,7 +38125,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny286",
+     "id": "steny287",
      "a": [
       70,
       31
@@ -38125,7 +38137,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny287",
+     "id": "steny288",
      "a": [
       71,
       3
@@ -38137,7 +38149,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny288",
+     "id": "steny289",
      "a": [
       71,
       27
@@ -38149,7 +38161,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny289",
+     "id": "steny290",
      "a": [
       71,
       38
@@ -38161,262 +38173,262 @@
      "typ": "wall"
     },
     {
-     "id": "steny290",
+     "id": "steny291",
      "a": [
       29.4237235296059,
       24.18390411743351
      ],
      "b": [
-      29.79039019627257,
-      24.517237450766842
-     ],
-     "typ": "wall"
-    },
-    {
-     "id": "steny291",
-     "a": [
-      29.79039019627257,
-      24.517237450766842
-     ],
-     "b": [
-      30.157056862939235,
-      24.850570784100178
+      29.790778828040956,
+      24.51759075237447
      ],
      "typ": "wall"
     },
     {
      "id": "steny292",
      "a": [
-      30.157056862939235,
-      24.850570784100178
+      29.790778828040956,
+      24.51759075237447
      ],
      "b": [
-      30.523723529605903,
-      25.18390411743351
+      30.15783412647601,
+      24.851277387315427
      ],
      "typ": "wall"
     },
     {
      "id": "steny293",
      "a": [
-      30.523723529605903,
-      25.18390411743351
+      30.15783412647601,
+      24.851277387315427
      ],
      "b": [
-      30.89039019627257,
-      25.517237450766842
+      30.524889424911066,
+      25.184964022256388
      ],
      "typ": "wall"
     },
     {
      "id": "steny294",
      "a": [
-      30.89039019627257,
-      25.517237450766842
+      30.524889424911066,
+      25.184964022256388
      ],
      "b": [
-      31.257056862939233,
-      25.850570784100178
+      30.89194472334612,
+      25.518650657197348
      ],
      "typ": "wall"
     },
     {
      "id": "steny295",
      "a": [
-      31.257056862939233,
-      25.850570784100178
+      30.89194472334612,
+      25.518650657197348
      ],
      "b": [
-      31.6237235296059,
-      26.18390411743351
+      31.259000021781176,
+      25.85233729213831
      ],
      "typ": "wall"
     },
     {
      "id": "steny296",
      "a": [
-      31.6237235296059,
-      26.18390411743351
+      31.259000021781176,
+      25.85233729213831
      ],
      "b": [
-      31.990390196272568,
-      26.517237450766842
+      31.626055320216235,
+      26.18602392707927
      ],
      "typ": "wall"
     },
     {
      "id": "steny297",
      "a": [
-      31.990390196272568,
-      26.517237450766842
+      31.626055320216235,
+      26.18602392707927
      ],
      "b": [
-      32.35705686293923,
-      26.850570784100178
+      31.99311061865129,
+      26.51971056202023
      ],
      "typ": "wall"
     },
     {
      "id": "steny298",
      "a": [
-      32.35705686293923,
-      26.850570784100178
+      31.99311061865129,
+      26.51971056202023
      ],
      "b": [
-      32.723723529605905,
-      27.18390411743351
+      32.36016591708634,
+      26.853397196961186
      ],
      "typ": "wall"
     },
     {
      "id": "steny299",
      "a": [
-      32.723723529605905,
-      27.18390411743351
+      32.36016591708634,
+      26.853397196961186
      ],
      "b": [
-      33.090390196272566,
-      27.517237450766842
+      32.727221215521396,
+      27.187083831902147
      ],
      "typ": "wall"
     },
     {
      "id": "steny300",
      "a": [
-      35.24294313706076,
-      25.149429215899822
+      32.727221215521396,
+      27.187083831902147
      ],
      "b": [
-      34.876276470394096,
-      24.81609588256649
+      33.09427651395646,
+      27.520770466843107
      ],
      "typ": "wall"
     },
     {
      "id": "steny301",
      "a": [
-      34.876276470394096,
-      24.81609588256649
+      35.246829454744656,
+      25.152962231976087
      ],
      "b": [
-      34.50960980372743,
-      24.482762549233158
+      34.879774156309594,
+      24.819275597035126
      ],
      "typ": "wall"
     },
     {
      "id": "steny302",
      "a": [
-      34.50960980372743,
-      24.482762549233158
+      34.879774156309594,
+      24.819275597035126
      ],
      "b": [
-      34.14294313706077,
-      24.149429215899822
+      34.512718857874546,
+      24.485588962094166
      ],
      "typ": "wall"
     },
     {
      "id": "steny303",
      "a": [
-      34.14294313706077,
-      24.149429215899822
+      34.512718857874546,
+      24.485588962094166
      ],
      "b": [
-      33.7762764703941,
-      23.81609588256649
+      34.145663559439484,
+      24.151902327153206
      ],
      "typ": "wall"
     },
     {
      "id": "steny304",
      "a": [
-      33.7762764703941,
-      23.81609588256649
+      34.145663559439484,
+      24.151902327153206
      ],
      "b": [
-      33.409609803727434,
-      23.482762549233158
+      33.77860826100443,
+      23.81821569221225
      ],
      "typ": "wall"
     },
     {
      "id": "steny305",
      "a": [
-      33.409609803727434,
-      23.482762549233158
+      33.77860826100443,
+      23.81821569221225
      ],
      "b": [
-      33.04294313706077,
-      23.149429215899822
+      33.411552962569374,
+      23.48452905727129
      ],
      "typ": "wall"
     },
     {
      "id": "steny306",
      "a": [
-      33.04294313706077,
-      23.149429215899822
+      33.411552962569374,
+      23.48452905727129
      ],
      "b": [
-      32.6762764703941,
-      22.81609588256649
+      33.04449766413432,
+      23.150842422330328
      ],
      "typ": "wall"
     },
     {
      "id": "steny307",
      "a": [
-      32.6762764703941,
-      22.81609588256649
+      33.04449766413432,
+      23.150842422330328
      ],
      "b": [
-      32.30960980372743,
-      22.482762549233158
+      32.677442365699264,
+      22.817155787389368
      ],
      "typ": "wall"
     },
     {
      "id": "steny308",
      "a": [
-      27.1762764703941,
-      17.81609588256649
+      32.677442365699264,
+      22.817155787389368
      ],
      "b": [
-      26.809609803727433,
-      17.482762549233158
+      32.31038706726421,
+      22.483469152448407
      ],
      "typ": "wall"
     },
     {
      "id": "steny309",
      "a": [
-      42.62125356022907,
-      27.80480202161718
+      27.171612889173435,
+      17.811856263274976
      ],
      "b": [
-      43.0498249888005,
-      27.55480202161718
+      26.804557590738376,
+      17.478169628334015
      ],
      "typ": "wall"
     },
     {
      "id": "steny310",
      "a": [
-      43.0498249888005,
-      27.55480202161718
+      42.6200093020249,
+      27.805527838902947
      ],
      "b": [
-      43.478396417371926,
-      27.30480202161718
+      43.048995483331055,
+      27.555285899807693
      ],
      "typ": "wall"
     },
     {
      "id": "steny311",
      "a": [
-      43.478396417371926,
-      27.30480202161718
+      43.048995483331055,
+      27.555285899807693
+     ],
+     "b": [
+      43.477981664637205,
+      27.30504396071244
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny312",
+     "a": [
+      43.477981664637205,
+      27.30504396071244
      ],
      "b": [
       43.906967845943356,
@@ -38425,262 +38437,250 @@
      "typ": "wall"
     },
     {
-     "id": "steny312",
-     "a": [
-      46.049824988800495,
-      25.80480202161718
-     ],
-     "b": [
-      46.478396417371926,
-      25.55480202161718
-     ],
-     "typ": "wall"
-    },
-    {
      "id": "steny313",
      "a": [
-      46.478396417371926,
-      25.55480202161718
+      46.051898752474116,
+      25.803592326140905
      ],
      "b": [
-      46.906967845943356,
-      25.30480202161718
+      46.48088493378027,
+      25.553350387045647
      ],
      "typ": "wall"
     },
     {
      "id": "steny314",
      "a": [
-      46.906967845943356,
-      25.30480202161718
+      46.48088493378027,
+      25.553350387045647
      ],
      "b": [
-      47.33553927451479,
-      25.05480202161718
+      46.90987111508642,
+      25.303108447950393
      ],
      "typ": "wall"
     },
     {
      "id": "steny315",
      "a": [
-      47.33553927451479,
-      25.05480202161718
+      46.90987111508642,
+      25.303108447950393
      ],
      "b": [
-      47.76411070308622,
-      24.80480202161718
+      47.338857296392575,
+      25.05286650885514
      ],
      "typ": "wall"
     },
     {
      "id": "steny316",
      "a": [
-      47.76411070308622,
-      24.80480202161718
+      47.338857296392575,
+      25.05286650885514
      ],
      "b": [
-      48.19268213165764,
-      24.55480202161718
+      47.767843477698726,
+      24.80262456975988
      ],
      "typ": "wall"
     },
     {
      "id": "steny317",
      "a": [
-      48.19268213165764,
-      24.55480202161718
+      47.767843477698726,
+      24.80262456975988
      ],
      "b": [
-      48.62125356022907,
-      24.30480202161718
+      48.19682965900488,
+      24.552382630664624
      ],
      "typ": "wall"
     },
     {
      "id": "steny318",
      "a": [
-      48.62125356022907,
-      24.30480202161718
+      48.19682965900488,
+      24.552382630664624
      ],
      "b": [
-      49.049824988800495,
-      24.05480202161718
+      48.62581584031103,
+      24.30214069156937
      ],
      "typ": "wall"
     },
     {
      "id": "steny319",
      "a": [
-      49.049824988800495,
-      24.05480202161718
+      48.62581584031103,
+      24.30214069156937
      ],
      "b": [
-      49.478396417371926,
-      23.80480202161718
+      49.05480202161718,
+      24.051898752474116
      ],
      "typ": "wall"
     },
     {
      "id": "steny320",
      "a": [
-      49.478396417371926,
-      23.80480202161718
+      49.05480202161718,
+      24.051898752474116
      ],
      "b": [
-      49.906967845943356,
-      23.55480202161718
+      49.483788202923336,
+      23.80165681337886
      ],
      "typ": "wall"
     },
     {
      "id": "steny321",
      "a": [
-      49.906967845943356,
-      23.55480202161718
+      49.483788202923336,
+      23.80165681337886
      ],
      "b": [
-      49.68022588445751,
-      23.166101516212887
+      49.91277438422948,
+      23.551414874283605
      ],
      "typ": "wall"
     },
     {
      "id": "steny322",
      "a": [
-      49.68022588445751,
-      23.166101516212887
+      49.91277438422948,
+      23.551414874283605
      ],
      "b": [
-      49.45348392297168,
-      22.77740101080859
+      50.34176056553564,
+      23.301172935188347
      ],
      "typ": "wall"
     },
     {
      "id": "steny323",
      "a": [
-      49.45348392297168,
-      22.77740101080859
+      50.34176056553564,
+      23.301172935188347
      ],
      "b": [
-      49.22674196148584,
-      22.388700505404294
+      50.77074674684179,
+      23.050930996093093
      ],
      "typ": "wall"
     },
     {
      "id": "steny324",
      "a": [
-      49.22674196148584,
-      22.388700505404294
+      50.77074674684179,
+      23.050930996093093
      ],
      "b": [
-      49.0,
-      22.0
+      50.54400478535595,
+      22.6622304906888
      ],
      "typ": "wall"
     },
     {
      "id": "steny325",
      "a": [
-      49.0,
-      22.0
+      50.54400478535595,
+      22.6622304906888
      ],
      "b": [
-      48.77325803851416,
-      21.611299494595706
+      50.31726282387011,
+      22.273529985284505
      ],
      "typ": "wall"
     },
     {
      "id": "steny326",
      "a": [
-      48.77325803851416,
-      21.611299494595706
+      50.31726282387011,
+      22.273529985284505
      ],
      "b": [
-      48.54651607702832,
-      21.22259898919141
+      50.09052086238427,
+      21.884829479880207
      ],
      "typ": "wall"
     },
     {
      "id": "steny327",
      "a": [
-      48.54651607702832,
-      21.22259898919141
+      48.956811054955075,
+      19.94132695285873
      ],
      "b": [
-      48.31977411554249,
-      20.833898483787113
+      48.527824873648925,
+      20.191568891953985
      ],
      "typ": "wall"
     },
     {
      "id": "steny328",
      "a": [
-      48.31977411554249,
-      20.833898483787113
+      48.527824873648925,
+      20.191568891953985
      ],
      "b": [
-      48.093032154056644,
-      20.44519797838282
+      48.098838692342774,
+      20.441810831049242
      ],
      "typ": "wall"
     },
     {
      "id": "steny329",
      "a": [
-      48.093032154056644,
-      20.44519797838282
+      48.098838692342774,
+      20.441810831049242
      ],
      "b": [
-      47.66446072548521,
-      20.69519797838282
+      47.669852511036616,
+      20.692052770144496
      ],
      "typ": "wall"
     },
     {
      "id": "steny330",
      "a": [
-      47.66446072548521,
-      20.69519797838282
+      47.669852511036616,
+      20.692052770144496
      ],
      "b": [
-      47.23588929691379,
-      20.94519797838282
+      47.240866329730466,
+      20.942294709239754
      ],
      "typ": "wall"
     },
     {
      "id": "steny331",
      "a": [
-      43.37874643977093,
-      23.19519797838282
+      43.3799906979751,
+      23.194472161097053
      ],
      "b": [
-      42.9501750111995,
-      23.44519797838282
+      42.951004516668945,
+      23.444714100192307
      ],
      "typ": "wall"
     },
     {
      "id": "steny332",
      "a": [
-      42.9501750111995,
-      23.44519797838282
+      42.951004516668945,
+      23.444714100192307
      ],
      "b": [
-      42.521603582628074,
-      23.69519797838282
+      42.522018335362795,
+      23.69495603928756
      ],
      "typ": "wall"
     },
     {
      "id": "steny333",
      "a": [
-      42.521603582628074,
-      23.69519797838282
+      42.522018335362795,
+      23.69495603928756
      ],
      "b": [
       42.093032154056644,
@@ -38695,80 +38695,80 @@
       23.94519797838282
      ],
      "b": [
-      41.66446072548521,
-      24.19519797838282
+      41.66404597275049,
+      24.195439917478076
      ],
      "typ": "wall"
     },
     {
      "id": "steny335",
      "a": [
-      41.66446072548521,
-      24.19519797838282
+      41.66404597275049,
+      24.195439917478076
      ],
      "b": [
-      41.23588929691379,
-      24.44519797838282
+      41.23505979144434,
+      24.44568185657333
      ],
      "typ": "wall"
     },
     {
      "id": "steny336",
      "a": [
-      41.23588929691379,
-      24.44519797838282
+      41.23505979144434,
+      24.44568185657333
      ],
      "b": [
-      40.80731786834236,
-      24.69519797838282
+      40.806073610138185,
+      24.695923795668584
      ],
      "typ": "wall"
     },
     {
      "id": "steny337",
      "a": [
-      40.80731786834236,
-      24.69519797838282
+      40.806073610138185,
+      24.695923795668584
      ],
      "b": [
-      40.37874643977093,
-      24.94519797838282
+      40.377087428832034,
+      24.94616573476384
      ],
      "typ": "wall"
     },
     {
      "id": "steny338",
      "a": [
-      40.37874643977093,
-      24.94519797838282
+      40.377087428832034,
+      24.94616573476384
      ],
      "b": [
-      39.950175011199505,
-      25.19519797838282
+      39.948101247525884,
+      25.196407673859095
      ],
      "typ": "wall"
     },
     {
      "id": "steny339",
      "a": [
-      39.950175011199505,
-      25.19519797838282
+      39.948101247525884,
+      25.196407673859095
      ],
      "b": [
-      39.521603582628074,
-      25.44519797838282
+      39.51911506621973,
+      25.446649612954353
      ],
      "typ": "wall"
     },
     {
      "id": "steny340",
      "a": [
-      39.521603582628074,
-      25.44519797838282
+      39.51911506621973,
+      25.446649612954353
      ],
      "b": [
-      39.093032154056644,
-      25.69519797838282
+      39.09012888491358,
+      25.696891552049607
      ],
      "typ": "wall"
     },
@@ -38776,7 +38776,7 @@
      "id": "steny341",
      "a": [
       33.38,
-      31.16
+      31.159999999999997
      ],
      "b": [
       33.08,
@@ -38852,19 +38852,19 @@
      ],
      "b": [
       31.28,
-      33.96
+      33.959999999999994
      ],
      "typ": "wall"
     },
     {
      "id": "steny348",
      "a": [
-      31.42,
-      38.440000000000005
+      31.419999999999998,
+      38.44
      ],
      "b": [
       31.72,
-      38.040000000000006
+      38.04
      ],
      "typ": "wall"
     },
@@ -38872,10 +38872,10 @@
      "id": "steny349",
      "a": [
       31.72,
-      38.040000000000006
+      38.04
      ],
      "b": [
-      32.02,
+      32.019999999999996,
       37.64
      ],
      "typ": "wall"
@@ -38883,7 +38883,7 @@
     {
      "id": "steny350",
      "a": [
-      32.02,
+      32.019999999999996,
       37.64
      ],
      "b": [
@@ -38912,7 +38912,7 @@
      ],
      "b": [
       32.92,
-      36.440000000000005
+      36.44
      ],
      "typ": "wall"
     },
@@ -38920,7 +38920,7 @@
      "id": "steny353",
      "a": [
       32.92,
-      36.440000000000005
+      36.44
      ],
      "b": [
       33.22,
@@ -39027,881 +39027,941 @@
     {
      "id": "steny362",
      "a": [
-      29.912822696155068,
-      41.863637899974535
+      27.16694873964831,
+      39.72795815602483
      ],
      "b": [
-      30.304127043981158,
-      42.167985726061495
+      27.55875260760211,
+      40.03269449776668
      ],
      "typ": "wall"
     },
     {
      "id": "steny363",
      "a": [
-      30.304127043981158,
-      42.167985726061495
+      27.55875260760211,
+      40.03269449776668
      ],
      "b": [
-      30.695431391807244,
-      42.47233355214845
+      27.950556475555913,
+      40.33743083950853
      ],
      "typ": "wall"
     },
     {
      "id": "steny364",
      "a": [
-      30.695431391807244,
-      42.47233355214845
+      29.909575815324924,
+      41.861112548217754
      ],
      "b": [
-      31.08673573963333,
-      42.77668137823541
+      30.301379683278725,
+      42.1658488899596
      ],
      "typ": "wall"
     },
     {
      "id": "steny365",
      "a": [
-      31.08673573963333,
-      42.77668137823541
+      30.301379683278725,
+      42.1658488899596
      ],
      "b": [
-      31.47804008745942,
-      43.08102920432236
+      30.693183551232526,
+      42.47058523170145
      ],
      "typ": "wall"
     },
     {
      "id": "steny366",
      "a": [
-      31.47804008745942,
-      43.08102920432236
+      30.693183551232526,
+      42.47058523170145
      ],
      "b": [
-      31.869344435285505,
-      43.385377030409316
+      31.08498741918633,
+      42.77532157344329
      ],
      "typ": "wall"
     },
     {
      "id": "steny367",
      "a": [
-      31.869344435285505,
-      43.385377030409316
+      31.08498741918633,
+      42.77532157344329
      ],
      "b": [
-      32.26064878311159,
-      43.68972485649628
+      31.47679128714013,
+      43.08005791518514
      ],
      "typ": "wall"
     },
     {
      "id": "steny368",
      "a": [
-      32.26064878311159,
-      43.68972485649628
+      31.47679128714013,
+      43.08005791518514
      ],
      "b": [
-      32.65195313093768,
-      43.99407268258323
+      31.868595155093935,
+      43.38479425692699
      ],
      "typ": "wall"
     },
     {
      "id": "steny369",
      "a": [
-      35.130655564714495,
-      41.614622969590684
+      31.868595155093935,
+      43.38479425692699
      ],
      "b": [
-      34.73935121688841,
-      41.31027514350372
+      32.26039902304773,
+      43.68953059866883
      ],
      "typ": "wall"
     },
     {
      "id": "steny370",
      "a": [
-      34.73935121688841,
-      41.31027514350372
+      32.26039902304773,
+      43.68953059866883
      ],
      "b": [
-      34.34804686906232,
-      41.00592731741677
+      32.65220289100154,
+      43.994266940410675
      ],
      "typ": "wall"
     },
     {
      "id": "steny371",
      "a": [
-      34.34804686906232,
-      41.00592731741677
+      35.131404844906065,
+      41.61520574307301
      ],
      "b": [
-      33.95674252123624,
-      40.70157949132981
+      34.73960097695226,
+      41.31046940133117
      ],
      "typ": "wall"
     },
     {
      "id": "steny372",
      "a": [
-      33.95674252123624,
-      40.70157949132981
+      34.73960097695226,
+      41.31046940133117
      ],
      "b": [
-      33.56543817341014,
-      40.397231665242856
+      34.34779710899846,
+      41.005733059589325
      ],
      "typ": "wall"
     },
     {
      "id": "steny373",
      "a": [
-      33.56543817341014,
-      40.397231665242856
+      34.34779710899846,
+      41.005733059589325
      ],
      "b": [
-      33.17413382558406,
-      40.0928838391559
+      33.95599324104466,
+      40.700996717847474
      ],
      "typ": "wall"
     },
     {
      "id": "steny374",
      "a": [
-      33.17413382558406,
-      40.0928838391559
+      33.95599324104466,
+      40.700996717847474
      ],
      "b": [
-      32.78282947775797,
-      39.78853601306894
+      33.56418937309086,
+      40.39626037610563
      ],
      "typ": "wall"
     },
     {
      "id": "steny375",
      "a": [
-      32.78282947775797,
-      39.78853601306894
+      33.56418937309086,
+      40.39626037610563
      ],
      "b": [
-      32.391525129931885,
-      39.48418818698199
+      33.17238550513706,
+      40.091524034363786
      ],
      "typ": "wall"
     },
     {
      "id": "steny376",
      "a": [
-      32.391525129931885,
-      39.48418818698199
+      33.17238550513706,
+      40.091524034363786
      ],
      "b": [
-      32.0002207821058,
-      39.17984036089503
+      32.78058163718325,
+      39.78678769262194
      ],
      "typ": "wall"
     },
     {
      "id": "steny377",
      "a": [
-      32.0002207821058,
-      39.17984036089503
+      32.78058163718325,
+      39.78678769262194
      ],
      "b": [
-      31.608916434279713,
-      38.875492534808075
+      32.388777769229456,
+      39.4820513508801
      ],
      "typ": "wall"
     },
     {
      "id": "steny378",
      "a": [
-      31.608916434279713,
-      38.875492534808075
+      32.388777769229456,
+      39.4820513508801
      ],
      "b": [
-      31.217612086453627,
-      38.571144708721114
+      31.996973901275652,
+      39.17731500913825
      ],
      "typ": "wall"
     },
     {
      "id": "steny379",
      "a": [
-      39.57058622775943,
-      47.36340502709286
+      31.996973901275652,
+      39.17731500913825
      ],
      "b": [
-      40.048847097324646,
-      47.3199267662233
+      31.605170033321848,
+      38.872578667396404
      ],
      "typ": "wall"
     },
     {
      "id": "steny380",
      "a": [
-      40.048847097324646,
-      47.3199267662233
+      31.605170033321848,
+      38.872578667396404
      ],
      "b": [
-      40.527107966889865,
-      47.27644850535373
+      31.21336616536805,
+      38.56784232565455
      ],
      "typ": "wall"
     },
     {
      "id": "steny381",
      "a": [
-      40.527107966889865,
-      47.27644850535373
+      27.763348192777087,
+      38.96115885914497
      ],
      "b": [
-      41.005368836455084,
-      47.232970244484164
+      27.4651484662127,
+      39.34455850758491
      ],
      "typ": "wall"
     },
     {
      "id": "steny382",
      "a": [
-      41.005368836455084,
-      47.232970244484164
+      27.4651484662127,
+      39.34455850758491
      ],
      "b": [
-      41.4836297060203,
-      47.1894919836146
+      27.16694873964831,
+      39.72795815602483
      ],
      "typ": "wall"
     },
     {
      "id": "steny383",
      "a": [
-      41.4836297060203,
-      47.1894919836146
+      39.54579678536189,
+      47.365658612765365
      ],
      "b": [
-      41.96189057558552,
-      47.14601372274503
+      40.026974059915055,
+      47.32191522416962
      ],
      "typ": "wall"
     },
     {
      "id": "steny384",
      "a": [
-      41.96189057558552,
-      47.14601372274503
+      40.026974059915055,
+      47.32191522416962
      ],
      "b": [
-      42.44015144515073,
-      47.10253546187547
+      40.50815133446822,
+      47.27817183557388
      ],
      "typ": "wall"
     },
     {
      "id": "steny385",
      "a": [
-      42.44015144515073,
-      47.10253546187547
+      40.50815133446822,
+      47.27817183557388
      ],
      "b": [
-      42.91841231471595,
-      47.059057201005906
+      40.98932860902138,
+      47.234428446978136
      ],
      "typ": "wall"
     },
     {
      "id": "steny386",
      "a": [
-      42.91841231471595,
-      47.059057201005906
+      40.98932860902138,
+      47.234428446978136
      ],
      "b": [
-      43.39667318428117,
-      47.015578940136336
+      41.470505883574546,
+      47.19068505838239
      ],
      "typ": "wall"
     },
     {
      "id": "steny387",
      "a": [
-      43.39667318428117,
-      47.015578940136336
+      41.470505883574546,
+      47.19068505838239
      ],
      "b": [
-      43.87493405384639,
-      46.972100679266774
+      41.95168315812771,
+      47.14694166978665
      ],
      "typ": "wall"
     },
     {
      "id": "steny388",
      "a": [
-      45.787977532107256,
-      46.79818763578851
+      41.95168315812771,
+      47.14694166978665
      ],
      "b": [
-      46.266238401672474,
-      46.754709374918946
+      42.43286043268087,
+      47.10319828119091
      ],
      "typ": "wall"
     },
     {
      "id": "steny389",
      "a": [
-      46.266238401672474,
-      46.754709374918946
+      42.43286043268087,
+      47.10319828119091
      ],
      "b": [
-      46.74449927123769,
-      46.71123111404938
+      42.91403770723403,
+      47.05945489259517
      ],
      "typ": "wall"
     },
     {
      "id": "steny390",
      "a": [
-      46.74449927123769,
-      46.71123111404938
+      42.91403770723403,
+      47.05945489259517
      ],
      "b": [
-      47.22276014080291,
-      46.66775285317981
+      43.3952149817872,
+      47.01571150399943
      ],
      "typ": "wall"
     },
     {
      "id": "steny391",
      "a": [
-      47.22276014080291,
-      46.66775285317981
+      43.3952149817872,
+      47.01571150399943
      ],
      "b": [
-      47.70102101036812,
-      46.62427459231025
+      43.87639225634036,
+      46.97196811540368
      ],
      "typ": "wall"
     },
     {
      "id": "steny392",
      "a": [
-      47.70102101036812,
-      46.62427459231025
+      45.80110135455301,
+      46.79699456102072
      ],
      "b": [
-      48.17928187993334,
-      46.58079633144069
+      46.28227862910617,
+      46.753251172424974
      ],
      "typ": "wall"
     },
     {
      "id": "steny393",
      "a": [
-      47.907674641805784,
-      43.59311671203758
+      46.28227862910617,
+      46.753251172424974
      ],
      "b": [
-      47.42941377224057,
-      43.63659497290714
+      46.76345590365934,
+      46.70950778382923
      ],
      "typ": "wall"
     },
     {
      "id": "steny394",
      "a": [
-      47.42941377224057,
-      43.63659497290714
+      46.76345590365934,
+      46.70950778382923
      ],
      "b": [
-      46.951152902675354,
-      43.6800732337767
+      47.2446331782125,
+      46.66576439523349
      ],
      "typ": "wall"
     },
     {
      "id": "steny395",
      "a": [
-      46.951152902675354,
-      43.6800732337767
+      47.2446331782125,
+      46.66576439523349
      ],
      "b": [
-      46.472892033110135,
-      43.72355149464627
+      47.725810452765664,
+      46.622021006637745
      ],
      "typ": "wall"
     },
     {
      "id": "steny396",
      "a": [
-      46.472892033110135,
-      43.72355149464627
+      47.725810452765664,
+      46.622021006637745
      ],
      "b": [
-      45.994631163544916,
-      43.767029755515836
+      48.20698772731883,
+      46.578277618042
      ],
      "typ": "wall"
     },
     {
      "id": "steny397",
      "a": [
-      45.994631163544916,
-      43.767029755515836
+      47.935380489191274,
+      43.59059799863889
      ],
      "b": [
-      45.5163702939797,
-      43.8105080163854
+      47.45420321463811,
+      43.634341387234635
      ],
      "typ": "wall"
     },
     {
      "id": "steny398",
      "a": [
-      45.5163702939797,
-      43.8105080163854
+      47.45420321463811,
+      43.634341387234635
      ],
      "b": [
-      45.03810942441448,
-      43.85398627725497
+      46.973025940084945,
+      43.67808477583038
      ],
      "typ": "wall"
     },
     {
      "id": "steny399",
      "a": [
-      45.03810942441448,
-      43.85398627725497
+      46.973025940084945,
+      43.67808477583038
      ],
      "b": [
-      44.55984855484927,
-      43.89746453812453
+      46.49184866553178,
+      43.72182816442612
      ],
      "typ": "wall"
     },
     {
      "id": "steny400",
      "a": [
-      44.55984855484927,
-      43.89746453812453
+      46.49184866553178,
+      43.72182816442612
      ],
      "b": [
-      44.08158768528405,
-      43.940942798994094
+      46.01067139097862,
+      43.765571553021864
      ],
      "typ": "wall"
     },
     {
      "id": "steny401",
      "a": [
-      44.08158768528405,
-      43.940942798994094
+      46.01067139097862,
+      43.765571553021864
      ],
      "b": [
-      43.60332681571883,
-      43.984421059863664
+      45.529494116425454,
+      43.80931494161761
      ],
      "typ": "wall"
     },
     {
      "id": "steny402",
      "a": [
-      43.60332681571883,
-      43.984421059863664
+      45.529494116425454,
+      43.80931494161761
      ],
      "b": [
-      43.12506594615361,
-      44.027899320733226
+      45.04831684187229,
+      43.85305833021335
      ],
      "typ": "wall"
     },
     {
      "id": "steny403",
      "a": [
-      43.12506594615361,
-      44.027899320733226
+      45.04831684187229,
+      43.85305833021335
      ],
      "b": [
-      42.64680507658839,
-      44.071377581602796
+      44.56713956731913,
+      43.89680171880909
      ],
      "typ": "wall"
     },
     {
      "id": "steny404",
      "a": [
-      42.64680507658839,
-      44.071377581602796
+      44.56713956731913,
+      43.89680171880909
      ],
      "b": [
-      42.168544207023174,
-      44.11485584247236
+      44.08596229276597,
+      43.94054510740483
      ],
      "typ": "wall"
     },
     {
      "id": "steny405",
      "a": [
-      21.36866418946778,
-      31.136404458957998
+      44.08596229276597,
+      43.94054510740483
      ],
      "b": [
-      21.797235618039206,
-      31.374499697053235
+      43.6047850182128,
+      43.98428849600057
      ],
      "typ": "wall"
     },
     {
      "id": "steny406",
      "a": [
-      21.797235618039206,
-      31.374499697053235
+      43.6047850182128,
+      43.98428849600057
      ],
      "b": [
-      22.225807046610637,
-      31.612594935148472
+      43.12360774365964,
+      44.02803188459632
      ],
      "typ": "wall"
     },
     {
      "id": "steny407",
      "a": [
-      22.225807046610637,
-      31.612594935148472
+      43.12360774365964,
+      44.02803188459632
      ],
      "b": [
-      22.654378475182064,
-      31.850690173243713
+      42.64243046910648,
+      44.07177527319206
      ],
      "typ": "wall"
     },
     {
      "id": "steny408",
      "a": [
-      22.654378475182064,
-      31.850690173243713
+      42.64243046910648,
+      44.07177527319206
      ],
      "b": [
-      23.082949903753494,
-      32.08878541133895
+      42.16125319455331,
+      44.1155186617878
      ],
      "typ": "wall"
     },
     {
      "id": "steny409",
      "a": [
-      23.082949903753494,
-      32.08878541133895
+      20.494506913346243,
+      30.650761527779366
      ],
      "b": [
-      23.51152133232492,
-      32.32688064943419
+      20.924439495435966,
+      30.889612962273656
      ],
      "typ": "wall"
     },
     {
      "id": "steny410",
      "a": [
-      23.51152133232492,
-      32.32688064943419
+      20.924439495435966,
+      30.889612962273656
      ],
      "b": [
-      23.940092760896352,
-      32.56497588752943
+      21.35437207752569,
+      31.128464396767946
      ],
      "typ": "wall"
     },
     {
      "id": "steny411",
      "a": [
-      23.940092760896352,
-      32.56497588752943
+      21.35437207752569,
+      31.128464396767946
      ],
      "b": [
-      24.36866418946778,
-      32.80307112562466
+      21.78430465961541,
+      31.36731583126224
      ],
      "typ": "wall"
     },
     {
      "id": "steny412",
      "a": [
-      24.36866418946778,
-      32.80307112562466
+      21.78430465961541,
+      31.36731583126224
      ],
      "b": [
-      24.797235618039206,
-      33.0411663637199
+      22.214237241705135,
+      31.60616726575653
      ],
      "typ": "wall"
     },
     {
      "id": "steny413",
      "a": [
-      24.797235618039206,
-      33.0411663637199
+      22.214237241705135,
+      31.60616726575653
      ],
      "b": [
-      25.225807046610637,
-      33.27926160181514
+      22.644169823794858,
+      31.84501870025082
      ],
      "typ": "wall"
     },
     {
      "id": "steny414",
      "a": [
-      25.225807046610637,
-      33.27926160181514
+      22.644169823794858,
+      31.84501870025082
      ],
      "b": [
-      25.654378475182064,
-      33.51735683991038
+      23.07410240588458,
+      32.08387013474511
      ],
      "typ": "wall"
     },
     {
      "id": "steny415",
      "a": [
-      25.654378475182064,
-      33.51735683991038
+      23.07410240588458,
+      32.08387013474511
      ],
      "b": [
-      26.082949903753494,
-      33.75545207800562
+      23.504034987974304,
+      32.3227215692394
      ],
      "typ": "wall"
     },
     {
      "id": "steny416",
      "a": [
-      26.082949903753494,
-      33.75545207800562
+      23.504034987974304,
+      32.3227215692394
      ],
      "b": [
-      26.51152133232492,
-      33.99354731610085
+      23.933967570064027,
+      32.56157300373369
      ],
      "typ": "wall"
     },
     {
      "id": "steny417",
      "a": [
-      26.51152133232492,
-      33.99354731610085
+      23.933967570064027,
+      32.56157300373369
      ],
      "b": [
-      26.94009276089635,
-      34.23164255419609
+      24.36390015215375,
+      32.80042443822798
      ],
      "typ": "wall"
     },
     {
      "id": "steny418",
      "a": [
-      26.94009276089635,
-      34.23164255419609
+      24.36390015215375,
+      32.80042443822798
      ],
      "b": [
-      27.36866418946778,
-      34.46973779229133
+      24.793832734243473,
+      33.03927587272227
      ],
      "typ": "wall"
     },
     {
      "id": "steny419",
      "a": [
-      27.36866418946778,
-      34.46973779229133
+      24.793832734243473,
+      33.03927587272227
      ],
      "b": [
-      27.79723561803921,
-      34.70783303038657
+      25.223765316333193,
+      33.278127307216565
      ],
      "typ": "wall"
     },
     {
      "id": "steny420",
      "a": [
-      27.79723561803921,
-      34.70783303038657
+      25.223765316333193,
+      33.278127307216565
      ],
      "b": [
-      28.225807046610637,
-      34.94592826848181
+      25.65369789842292,
+      33.51697874171085
      ],
      "typ": "wall"
     },
     {
      "id": "steny421",
      "a": [
-      31.63133581053222,
-      33.863595541042
+      25.65369789842292,
+      33.51697874171085
      ],
      "b": [
-      31.202764381960794,
-      33.62550030294676
+      26.08363048051264,
+      33.755830176205144
      ],
      "typ": "wall"
     },
     {
      "id": "steny422",
      "a": [
-      31.202764381960794,
-      33.62550030294676
+      26.08363048051264,
+      33.755830176205144
      ],
      "b": [
-      30.774192953389363,
-      33.38740506485153
+      26.513563062602366,
+      33.99468161069943
      ],
      "typ": "wall"
     },
     {
      "id": "steny423",
      "a": [
-      30.774192953389363,
-      33.38740506485153
+      26.513563062602366,
+      33.99468161069943
      ],
      "b": [
-      30.345621524817936,
-      33.14930982675629
+      26.943495644692085,
+      34.233533045193724
      ],
      "typ": "wall"
     },
     {
      "id": "steny424",
      "a": [
-      30.345621524817936,
-      33.14930982675629
+      26.943495644692085,
+      34.233533045193724
      ],
      "b": [
-      29.917050096246506,
-      32.91121458866105
+      27.373428226781808,
+      34.47238447968802
      ],
      "typ": "wall"
     },
     {
      "id": "steny425",
      "a": [
-      27.774192953389363,
-      31.72073839818486
+      27.373428226781808,
+      34.47238447968802
      ],
      "b": [
-      27.345621524817936,
-      31.482643160089623
+      27.80336080887153,
+      34.7112359141823
      ],
      "typ": "wall"
     },
     {
      "id": "steny426",
      "a": [
-      27.345621524817936,
-      31.482643160089623
+      27.80336080887153,
+      34.7112359141823
      ],
      "b": [
-      26.917050096246506,
-      31.244547921994382
+      28.233293390961254,
+      34.9500873486766
      ],
      "typ": "wall"
     },
     {
      "id": "steny427",
      "a": [
-      26.917050096246506,
-      31.244547921994382
+      31.64562792247431,
+      33.871535603232054
      ],
      "b": [
-      26.48847866767508,
-      31.006452683899145
+      31.21569534038459,
+      33.63268416873776
      ],
      "typ": "wall"
     },
     {
      "id": "steny428",
      "a": [
-      26.48847866767508,
-      31.006452683899145
+      31.21569534038459,
+      33.63268416873776
      ],
      "b": [
-      26.05990723910365,
-      30.768357445803908
+      30.785762758294865,
+      33.393832734243475
      ],
      "typ": "wall"
     },
     {
      "id": "steny429",
      "a": [
-      26.05990723910365,
-      30.768357445803908
+      30.785762758294865,
+      33.393832734243475
      ],
      "b": [
-      25.63133581053222,
-      30.53026220770867
+      30.355830176205142,
+      33.15498129974918
      ],
      "typ": "wall"
     },
     {
      "id": "steny430",
      "a": [
-      25.63133581053222,
-      30.53026220770867
+      30.355830176205142,
+      33.15498129974918
      ],
      "b": [
-      25.20276438196079,
-      30.29216696961343
+      29.92589759411542,
+      32.91612986525489
      ],
      "typ": "wall"
     },
     {
      "id": "steny431",
      "a": [
-      25.20276438196079,
-      30.29216696961343
+      27.776234683666807,
+      31.72187269278344
      ],
      "b": [
-      24.774192953389363,
-      30.054071731518192
+      27.34630210157708,
+      31.48302125828915
      ],
      "typ": "wall"
     },
     {
      "id": "steny432",
      "a": [
-      22.0,
-      30.0
+      27.34630210157708,
+      31.48302125828915
      ],
      "b": [
-      21.789554729822594,
-      30.378801486319333
+      26.91636951948736,
+      31.244169823794856
      ],
      "typ": "wall"
     },
     {
      "id": "steny433",
      "a": [
-      21.789554729822594,
-      30.378801486319333
+      26.91636951948736,
+      31.244169823794856
      ],
      "b": [
-      21.579109459645185,
-      30.757602972638665
+      26.486436937397634,
+      31.005318389300566
      ],
      "typ": "wall"
     },
     {
      "id": "steny434",
      "a": [
-      21.579109459645185,
-      30.757602972638665
+      26.486436937397634,
+      31.005318389300566
      ],
      "b": [
-      21.36866418946778,
-      31.136404458957998
+      26.056504355307915,
+      30.766466954806276
      ],
      "typ": "wall"
     },
     {
      "id": "steny435",
+     "a": [
+      26.056504355307915,
+      30.766466954806276
+     ],
+     "b": [
+      25.626571773218192,
+      30.527615520311986
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny436",
+     "a": [
+      25.626571773218192,
+      30.527615520311986
+     ],
+     "b": [
+      25.19663919112847,
+      30.288764085817697
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny437",
+     "a": [
+      25.19663919112847,
+      30.288764085817697
+     ],
+     "b": [
+      24.766706609038746,
+      30.049912651323403
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny438",
+     "a": [
+      20.915397453701058,
+      29.8931585551407
+     ],
+     "b": [
+      20.70495218352365,
+      30.271960041460034
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny439",
+     "a": [
+      20.70495218352365,
+      30.271960041460034
+     ],
+     "b": [
+      20.494506913346243,
+      30.650761527779366
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny440",
      "a": [
       40.97268198979853,
       30.645538759169884
@@ -39913,7 +39973,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny436",
+     "id": "steny441",
      "a": [
       40.640232956851584,
       30.977987792116835
@@ -39925,7 +39985,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny437",
+     "id": "steny442",
      "a": [
       40.30778392390463,
       31.310436825063782
@@ -39937,7 +39997,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny438",
+     "id": "steny443",
      "a": [
       39.97533489095768,
       31.642885858010732
@@ -39949,7 +40009,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny439",
+     "id": "steny444",
      "a": [
       39.642885858010736,
       31.975334890957683
@@ -39961,7 +40021,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny440",
+     "id": "steny445",
      "a": [
       39.31043682506379,
       32.30778392390463
@@ -39973,7 +40033,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny441",
+     "id": "steny446",
      "a": [
       38.977987792116835,
       32.640232956851584
@@ -39985,7 +40045,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny442",
+     "id": "steny447",
      "a": [
       38.64553875916989,
       32.97268198979853
@@ -39997,7 +40057,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny443",
+     "id": "steny448",
      "a": [
       35.82461517202151,
       32.97268198979853
@@ -40009,7 +40069,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny444",
+     "id": "steny449",
      "a": [
       33.359767043148416,
       30.97798779211684
@@ -40021,7 +40081,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny445",
+     "id": "steny450",
      "a": [
       33.02731801020147,
       30.645538759169888
@@ -40033,7 +40093,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny446",
+     "id": "steny451",
      "a": [
       33.02731801020147,
       27.824615172021513
@@ -40045,7 +40105,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny447",
+     "id": "steny452",
      "a": [
       35.35446124083011,
       25.02731801020147
@@ -40057,7 +40117,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny448",
+     "id": "steny453",
      "a": [
       35.82461517202151,
       25.02731801020147
@@ -40069,7 +40129,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny449",
+     "id": "steny454",
      "a": [
       36.29476910321291,
       25.02731801020147
@@ -40081,7 +40141,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny450",
+     "id": "steny455",
      "a": [
       36.764923034404305,
       25.02731801020147
@@ -40093,7 +40153,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny451",
+     "id": "steny456",
      "a": [
       37.235076965595695,
       25.02731801020147
@@ -40105,7 +40165,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny452",
+     "id": "steny457",
      "a": [
       37.70523089678709,
       25.02731801020147
@@ -40117,7 +40177,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny453",
+     "id": "steny458",
      "a": [
       38.17538482797849,
       25.02731801020147
@@ -40129,7 +40189,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny454",
+     "id": "steny459",
      "a": [
       38.64553875916989,
       25.02731801020147
@@ -40141,7 +40201,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny455",
+     "id": "steny460",
      "a": [
       38.977987792116835,
       25.35976704314842
@@ -40153,7 +40213,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny456",
+     "id": "steny461",
      "a": [
       40.97268198979853,
       30.175384827978487
@@ -40165,7 +40225,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny457",
+     "id": "steny462",
      "a": [
       40.077008301306634,
       47.14924355819887
@@ -40177,7 +40237,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny458",
+     "id": "steny463",
      "a": [
       39.76775338693738,
       47.458498472568124
@@ -40189,7 +40249,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny459",
+     "id": "steny464",
      "a": [
       39.458498472568124,
       47.76775338693738
@@ -40201,7 +40261,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny460",
+     "id": "steny465",
      "a": [
       39.14924355819887,
       48.077008301306634
@@ -40213,7 +40273,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny461",
+     "id": "steny466",
      "a": [
       38.839988643829614,
       48.38626321567589
@@ -40225,7 +40285,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny462",
+     "id": "steny467",
      "a": [
       38.53073372946036,
       48.695518130045144
@@ -40237,7 +40297,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny463",
+     "id": "steny468",
      "a": [
       35.90661876467117,
       48.695518130045144
@@ -40249,7 +40309,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny464",
+     "id": "steny469",
      "a": [
       35.46926627053964,
       48.695518130045144
@@ -40261,7 +40321,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny465",
+     "id": "steny470",
      "a": [
       35.160011356170386,
       48.38626321567589
@@ -40273,7 +40333,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny466",
+     "id": "steny471",
      "a": [
       34.85075644180113,
       48.077008301306634
@@ -40285,7 +40345,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny467",
+     "id": "steny472",
      "a": [
       34.541501527431876,
       47.76775338693738
@@ -40297,7 +40357,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny468",
+     "id": "steny473",
      "a": [
       34.23224661306262,
       47.458498472568124
@@ -40309,7 +40369,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny469",
+     "id": "steny474",
      "a": [
       33.922991698693366,
       47.14924355819887
@@ -40321,7 +40381,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny470",
+     "id": "steny475",
      "a": [
       33.61373678432411,
       46.839988643829614
@@ -40333,7 +40393,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny471",
+     "id": "steny476",
      "a": [
       33.304481869954856,
       46.53073372946036
@@ -40345,7 +40405,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny472",
+     "id": "steny477",
      "a": [
       35.160011356170386,
       41.61373678432411
@@ -40357,7 +40417,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny473",
+     "id": "steny478",
      "a": [
       35.46926627053964,
       41.304481869954856
@@ -40369,7 +40429,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny474",
+     "id": "steny479",
      "a": [
       38.09338123532883,
       41.304481869954856
@@ -40381,7 +40441,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny475",
+     "id": "steny480",
      "a": [
       38.53073372946036,
       41.304481869954856
@@ -40393,7 +40453,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny476",
+     "id": "steny481",
      "a": [
       38.839988643829614,
       41.61373678432411
@@ -40405,7 +40465,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny477",
+     "id": "steny482",
      "a": [
       39.14924355819887,
       41.922991698693366
@@ -40417,7 +40477,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny478",
+     "id": "steny483",
      "a": [
       39.458498472568124,
       42.23224661306262
@@ -40429,7 +40489,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny479",
+     "id": "steny484",
      "a": [
       39.76775338693738,
       42.541501527431876
@@ -40441,7 +40501,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny480",
+     "id": "steny485",
      "a": [
       40.077008301306634,
       42.85075644180113
@@ -40453,7 +40513,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny481",
+     "id": "steny486",
      "a": [
       40.38626321567589,
       43.160011356170386
@@ -40465,7 +40525,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny482",
+     "id": "steny487",
      "a": [
       40.695518130045144,
       43.46926627053964
@@ -40477,7 +40537,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny483",
+     "id": "steny488",
      "a": [
       29.943952466500555,
       24.41835427029176
@@ -40489,7 +40549,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny484",
+     "id": "steny489",
      "a": [
       29.471976233250277,
       24.41835427029176
@@ -40501,7 +40561,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny485",
+     "id": "steny490",
      "a": [
       29.0,
       24.41835427029176
@@ -40513,7 +40573,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny486",
+     "id": "steny491",
      "a": [
       28.528023766749723,
       24.41835427029176
@@ -40525,7 +40585,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny487",
+     "id": "steny492",
      "a": [
       28.056047533499445,
       24.41835427029176
@@ -40537,7 +40597,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny488",
+     "id": "steny493",
      "a": [
       27.584071300249168,
       24.41835427029176
@@ -40549,7 +40609,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny489",
+     "id": "steny494",
      "a": [
       27.25033370515901,
       24.084616675201605
@@ -40561,7 +40621,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny490",
+     "id": "steny495",
      "a": [
       26.91659611006886,
       23.750879080111453
@@ -40573,7 +40633,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny491",
+     "id": "steny496",
      "a": [
       26.582858514978703,
       23.417141485021297
@@ -40585,7 +40645,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny492",
+     "id": "steny497",
      "a": [
       26.249120919888547,
       23.08340388993114
@@ -40597,7 +40657,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny493",
+     "id": "steny498",
      "a": [
       25.915383324798395,
       22.74966629484099
@@ -40609,7 +40669,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny494",
+     "id": "steny499",
      "a": [
       25.58164572970824,
       22.415928699750832
@@ -40621,7 +40681,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny495",
+     "id": "steny500",
      "a": [
       27.250333705159008,
       17.915383324798395
@@ -40633,7 +40693,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny496",
+     "id": "steny501",
      "a": [
       27.584071300249164,
       17.58164572970824
@@ -40645,7 +40705,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny497",
+     "id": "steny502",
      "a": [
       29.943952466500555,
       17.58164572970824
@@ -40657,7 +40717,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny498",
+     "id": "steny503",
      "a": [
       30.415928699750832,
       17.58164572970824
@@ -40669,7 +40729,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny499",
+     "id": "steny504",
      "a": [
       30.749666294840985,
       17.91538332479839
@@ -40681,7 +40741,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny500",
+     "id": "steny505",
      "a": [
       31.08340388993114,
       18.249120919888547
@@ -40693,7 +40753,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny501",
+     "id": "steny506",
      "a": [
       31.417141485021297,
       18.582858514978703
@@ -40705,7 +40765,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny502",
+     "id": "steny507",
      "a": [
       31.75087908011145,
       18.916596110068856
@@ -40717,7 +40777,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny503",
+     "id": "steny508",
      "a": [
       32.0846166752016,
       19.250333705159008
@@ -40729,7 +40789,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny504",
+     "id": "steny509",
      "a": [
       32.41835427029176,
       19.584071300249164
@@ -40741,7 +40801,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny505",
+     "id": "steny510",
      "a": [
       32.41835427029176,
       21.943952466500555
@@ -40753,7 +40813,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny506",
+     "id": "steny511",
      "a": [
       48.233578363789505,
       6.3393920132778145
@@ -40765,7 +40825,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny507",
+     "id": "steny512",
      "a": [
       47.917880638704226,
       6.655089738363096
@@ -40777,7 +40837,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny508",
+     "id": "steny513",
      "a": [
       47.60218291361894,
       6.970787463448377
@@ -40789,7 +40849,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny509",
+     "id": "steny514",
      "a": [
       47.28648518853366,
       7.286485188533659
@@ -40801,7 +40861,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny510",
+     "id": "steny515",
      "a": [
       46.97078746344838,
       7.6021829136189405
@@ -40813,7 +40873,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny511",
+     "id": "steny516",
      "a": [
       46.655089738363095,
       7.917880638704221
@@ -40825,7 +40885,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny512",
+     "id": "steny517",
      "a": [
       46.339392013277816,
       8.233578363789503
@@ -40837,7 +40897,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny513",
+     "id": "steny518",
      "a": [
       44.107071991148125,
       8.233578363789503
@@ -40849,7 +40909,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny514",
+     "id": "steny519",
      "a": [
       43.660607986722184,
       8.233578363789503
@@ -40861,7 +40921,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny515",
+     "id": "steny520",
      "a": [
       43.344910261636905,
       7.917880638704221
@@ -40873,7 +40933,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny516",
+     "id": "steny521",
      "a": [
       43.02921253655162,
       7.6021829136189405
@@ -40885,7 +40945,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny517",
+     "id": "steny522",
      "a": [
       42.71351481146634,
       7.286485188533659
@@ -40897,7 +40957,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny518",
+     "id": "steny523",
      "a": [
       42.39781708638106,
       6.970787463448377
@@ -40909,7 +40969,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny519",
+     "id": "steny524",
      "a": [
       42.082119361295774,
       6.655089738363096
@@ -40921,7 +40981,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny520",
+     "id": "steny525",
      "a": [
       41.766421636210495,
       6.3393920132778145
@@ -40933,7 +40993,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny521",
+     "id": "steny526",
      "a": [
       41.766421636210495,
       4.107071991148125
@@ -40945,7 +41005,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny522",
+     "id": "steny527",
      "a": [
       41.766421636210495,
       3.6606079867221863
@@ -40957,7 +41017,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny523",
+     "id": "steny528",
      "a": [
       42.082119361295774,
       3.3449102616369046
@@ -40969,7 +41029,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny524",
+     "id": "steny529",
      "a": [
       42.39781708638106,
       3.0292125365516234
@@ -40981,7 +41041,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny525",
+     "id": "steny530",
      "a": [
       42.71351481146634,
       2.7135148114663417
@@ -40993,7 +41053,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny526",
+     "id": "steny531",
      "a": [
       43.02921253655162,
       2.3978170863810604
@@ -41005,7 +41065,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny527",
+     "id": "steny532",
      "a": [
       43.344910261636905,
       2.0821193612957787
@@ -41017,7 +41077,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny528",
+     "id": "steny533",
      "a": [
       43.660607986722184,
       1.766421636210497
@@ -41029,7 +41089,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny529",
+     "id": "steny534",
      "a": [
       44.107071991148125,
       1.766421636210497
@@ -41041,7 +41101,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny530",
+     "id": "steny535",
      "a": [
       44.55353599557406,
       1.766421636210497
@@ -41053,7 +41113,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny531",
+     "id": "steny536",
      "a": [
       45.0,
       1.766421636210497
@@ -41065,7 +41125,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny532",
+     "id": "steny537",
      "a": [
       45.44646400442594,
       1.766421636210497
@@ -41077,7 +41137,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny533",
+     "id": "steny538",
      "a": [
       45.892928008851875,
       1.766421636210497
@@ -41089,7 +41149,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny534",
+     "id": "steny539",
      "a": [
       46.339392013277816,
       1.766421636210497
@@ -41101,7 +41161,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny535",
+     "id": "steny540",
      "a": [
       46.655089738363095,
       2.0821193612957782
@@ -41113,7 +41173,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny536",
+     "id": "steny541",
      "a": [
       46.97078746344838,
       2.397817086381059
@@ -41125,7 +41185,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny537",
+     "id": "steny542",
      "a": [
       47.28648518853366,
       2.7135148114663403
@@ -41137,7 +41197,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny538",
+     "id": "steny543",
      "a": [
       47.60218291361894,
       3.029212536551621
@@ -41149,7 +41209,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny539",
+     "id": "steny544",
      "a": [
       47.917880638704226,
       3.344910261636903
@@ -41161,7 +41221,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny540",
+     "id": "steny545",
      "a": [
       48.233578363789505,
       3.6606079867221837
@@ -41173,7 +41233,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny541",
+     "id": "steny546",
      "a": [
       48.233578363789505,
       5.892928008851876
@@ -41185,7 +41245,7 @@
      "typ": "wall"
     },
     {
-     "id": "steny542",
+     "id": "steny547",
      "a": [
       12,
       25
@@ -41199,7 +41259,7 @@
      "open": true
     },
     {
-     "id": "steny543",
+     "id": "steny548",
      "a": [
       44,
       17
@@ -41213,7 +41273,7 @@
      "open": false
     },
     {
-     "id": "steny544",
+     "id": "steny549",
      "a": [
       41,
       12
@@ -41227,7 +41287,7 @@
      "open": false
     },
     {
-     "id": "steny545",
+     "id": "steny550",
      "a": [
       65,
       28
@@ -41241,7 +41301,7 @@
      "open": false
     },
     {
-     "id": "steny546",
+     "id": "steny551",
      "a": [
       4,
       49
@@ -41255,7 +41315,7 @@
      "open": true
     },
     {
-     "id": "steny547",
+     "id": "steny552",
      "a": [
       4,
       25
@@ -41269,7 +41329,7 @@
      "open": false
     },
     {
-     "id": "steny548",
+     "id": "steny553",
      "a": [
       44,
       49
@@ -41283,7 +41343,7 @@
      "open": false
     },
     {
-     "id": "steny549",
+     "id": "steny554",
      "a": [
       36,
       41
@@ -41297,7 +41357,7 @@
      "open": false
     },
     {
-     "id": "steny550",
+     "id": "steny555",
      "a": [
       20,
       25
@@ -41311,7 +41371,7 @@
      "open": true
     },
     {
-     "id": "steny551",
+     "id": "steny556",
      "a": [
       28,
       17
@@ -41325,7 +41385,7 @@
      "open": false
     },
     {
-     "id": "steny552",
+     "id": "steny557",
      "a": [
       44,
       33
@@ -41339,7 +41399,7 @@
      "open": false
     },
     {
-     "id": "steny553",
+     "id": "steny558",
      "a": [
       57,
       4
@@ -41353,7 +41413,7 @@
      "open": false
     },
     {
-     "id": "steny554",
+     "id": "steny559",
      "a": [
       41,
       4
@@ -41367,7 +41427,7 @@
      "open": true
     },
     {
-     "id": "steny555",
+     "id": "steny560",
      "a": [
       36,
       49
@@ -41381,7 +41441,7 @@
      "open": false
     },
     {
-     "id": "steny556",
+     "id": "steny561",
      "a": [
       68,
       25
@@ -41393,7 +41453,7 @@
      "typ": "secret"
     },
     {
-     "id": "steny557",
+     "id": "steny562",
      "a": [
       68,
       33
@@ -43738,7 +43798,7 @@
      "poly": true,
      "p": [
       [
-       49,
+       48,
        20
       ],
       [
@@ -43750,7 +43810,7 @@
        21
       ],
       [
-       49,
+       48,
        21
       ]
      ]
@@ -43958,11 +44018,11 @@
        22
       ],
       [
-       49,
+       50,
        22
       ],
       [
-       49,
+       50,
        23
       ],
       [
@@ -45169,7 +45229,7 @@
      "poly": true,
      "p": [
       [
-       22,
+       21,
        30
       ],
       [
@@ -45181,7 +45241,7 @@
        31
       ],
       [
-       22,
+       21,
        31
       ]
      ]
@@ -46712,11 +46772,11 @@
        39
       ],
       [
-       27,
+       32,
        39
       ],
       [
-       27,
+       32,
        40
       ],
       [
@@ -46735,19 +46795,19 @@
      "poly": true,
      "p": [
       [
-       28,
+       36,
        39
       ],
       [
-       32,
+       38,
        39
       ],
       [
-       32,
+       38,
        40
       ],
       [
-       28,
+       36,
        40
       ]
      ]
@@ -46762,19 +46822,19 @@
      "poly": true,
      "p": [
       [
-       36,
+       48,
        39
       ],
       [
-       38,
+       71,
        39
       ],
       [
-       38,
+       71,
        40
       ],
       [
-       36,
+       48,
        40
       ]
      ]
@@ -46789,33 +46849,6 @@
      "poly": true,
      "p": [
       [
-       48,
-       39
-      ],
-      [
-       71,
-       39
-      ],
-      [
-       71,
-       40
-      ],
-      [
-       48,
-       40
-      ]
-     ]
-    },
-    {
-     "id": "malba200",
-     "t": "kat-ossuary-floor",
-     "b": 1,
-     "o": 1,
-     "h": 1,
-     "r": 0,
-     "poly": true,
-     "p": [
-      [
        4,
        40
       ],
@@ -46829,6 +46862,33 @@
       ],
       [
        4,
+       41
+      ]
+     ]
+    },
+    {
+     "id": "malba200",
+     "t": "kat-ossuary-floor",
+     "b": 1,
+     "o": 1,
+     "h": 1,
+     "r": 0,
+     "poly": true,
+     "p": [
+      [
+       9,
+       40
+      ],
+      [
+       27,
+       40
+      ],
+      [
+       27,
+       41
+      ],
+      [
+       9,
        41
       ]
      ]
@@ -46843,19 +46903,19 @@
      "poly": true,
      "p": [
       [
-       9,
+       28,
        40
       ],
       [
-       27,
+       34,
        40
       ],
       [
-       27,
+       34,
        41
       ],
       [
-       9,
+       28,
        41
       ]
      ]
@@ -46870,19 +46930,19 @@
      "poly": true,
      "p": [
       [
-       28,
+       36,
        40
       ],
       [
-       34,
+       38,
        40
       ],
       [
-       34,
+       38,
        41
       ],
       [
-       28,
+       36,
        41
       ]
      ]
@@ -46897,19 +46957,19 @@
      "poly": true,
      "p": [
       [
-       36,
+       48,
        40
       ],
       [
-       38,
+       71,
        40
       ],
       [
-       38,
+       71,
        41
       ],
       [
-       36,
+       48,
        41
       ]
      ]
@@ -46924,33 +46984,6 @@
      "poly": true,
      "p": [
       [
-       48,
-       40
-      ],
-      [
-       71,
-       40
-      ],
-      [
-       71,
-       41
-      ],
-      [
-       48,
-       41
-      ]
-     ]
-    },
-    {
-     "id": "malba205",
-     "t": "kat-ossuary-floor",
-     "b": 1,
-     "o": 1,
-     "h": 1,
-     "r": 0,
-     "poly": true,
-     "p": [
-      [
        4,
        41
       ],
@@ -46964,6 +46997,33 @@
       ],
       [
        4,
+       42
+      ]
+     ]
+    },
+    {
+     "id": "malba205",
+     "t": "kat-ossuary-floor",
+     "b": 1,
+     "o": 1,
+     "h": 1,
+     "r": 0,
+     "poly": true,
+     "p": [
+      [
+       9,
+       41
+      ],
+      [
+       27,
+       41
+      ],
+      [
+       27,
+       42
+      ],
+      [
+       9,
        42
       ]
      ]
@@ -46978,19 +47038,19 @@
      "poly": true,
      "p": [
       [
-       9,
+       28,
        41
       ],
       [
-       27,
+       39,
        41
       ],
       [
-       27,
+       39,
        42
       ],
       [
-       9,
+       28,
        42
       ]
      ]
@@ -47005,19 +47065,19 @@
      "poly": true,
      "p": [
       [
-       28,
+       48,
        41
       ],
       [
-       39,
+       71,
        41
       ],
       [
-       39,
+       71,
        42
       ],
       [
-       28,
+       48,
        42
       ]
      ]
@@ -47032,33 +47092,6 @@
      "poly": true,
      "p": [
       [
-       48,
-       41
-      ],
-      [
-       71,
-       41
-      ],
-      [
-       71,
-       42
-      ],
-      [
-       48,
-       42
-      ]
-     ]
-    },
-    {
-     "id": "malba209",
-     "t": "kat-ossuary-floor",
-     "b": 1,
-     "o": 1,
-     "h": 1,
-     "r": 0,
-     "poly": true,
-     "p": [
-      [
        4,
        42
       ],
@@ -47072,6 +47105,33 @@
       ],
       [
        4,
+       43
+      ]
+     ]
+    },
+    {
+     "id": "malba209",
+     "t": "kat-ossuary-floor",
+     "b": 1,
+     "o": 1,
+     "h": 1,
+     "r": 0,
+     "poly": true,
+     "p": [
+      [
+       9,
+       42
+      ],
+      [
+       27,
+       42
+      ],
+      [
+       27,
+       43
+      ],
+      [
+       9,
        43
       ]
      ]
@@ -47086,19 +47146,19 @@
      "poly": true,
      "p": [
       [
-       9,
+       28,
        42
       ],
       [
-       27,
+       30,
        42
       ],
       [
-       27,
+       30,
        43
       ],
       [
-       9,
+       28,
        43
       ]
      ]
@@ -47113,19 +47173,19 @@
      "poly": true,
      "p": [
       [
-       28,
+       31,
        42
       ],
       [
-       30,
+       40,
        42
       ],
       [
-       30,
+       40,
        43
       ],
       [
-       28,
+       31,
        43
       ]
      ]
@@ -47140,19 +47200,19 @@
      "poly": true,
      "p": [
       [
-       31,
+       48,
        42
       ],
       [
-       40,
+       71,
        42
       ],
       [
-       40,
+       71,
        43
       ],
       [
-       31,
+       48,
        43
       ]
      ]
@@ -47167,33 +47227,6 @@
      "poly": true,
      "p": [
       [
-       48,
-       42
-      ],
-      [
-       71,
-       42
-      ],
-      [
-       71,
-       43
-      ],
-      [
-       48,
-       43
-      ]
-     ]
-    },
-    {
-     "id": "malba214",
-     "t": "kat-ossuary-floor",
-     "b": 1,
-     "o": 1,
-     "h": 1,
-     "r": 0,
-     "poly": true,
-     "p": [
-      [
        3,
        43
       ],
@@ -47207,6 +47240,33 @@
       ],
       [
        3,
+       44
+      ]
+     ]
+    },
+    {
+     "id": "malba214",
+     "t": "kat-ossuary-floor",
+     "b": 1,
+     "o": 1,
+     "h": 1,
+     "r": 0,
+     "poly": true,
+     "p": [
+      [
+       9,
+       43
+      ],
+      [
+       27,
+       43
+      ],
+      [
+       27,
+       44
+      ],
+      [
+       9,
        44
       ]
      ]
@@ -47221,19 +47281,19 @@
      "poly": true,
      "p": [
       [
-       9,
+       28,
        43
       ],
       [
-       27,
+       30,
        43
       ],
       [
-       27,
+       30,
        44
       ],
       [
-       9,
+       28,
        44
       ]
      ]
@@ -47248,19 +47308,19 @@
      "poly": true,
      "p": [
       [
-       28,
+       32,
        43
       ],
       [
-       30,
+       41,
        43
       ],
       [
-       30,
+       41,
        44
       ],
       [
-       28,
+       32,
        44
       ]
      ]
@@ -47275,19 +47335,19 @@
      "poly": true,
      "p": [
       [
-       32,
+       48,
        43
       ],
       [
-       41,
+       71,
        43
       ],
       [
-       41,
+       71,
        44
       ],
       [
-       32,
+       48,
        44
       ]
      ]
@@ -47302,33 +47362,6 @@
      "poly": true,
      "p": [
       [
-       48,
-       43
-      ],
-      [
-       71,
-       43
-      ],
-      [
-       71,
-       44
-      ],
-      [
-       48,
-       44
-      ]
-     ]
-    },
-    {
-     "id": "malba219",
-     "t": "kat-ossuary-floor",
-     "b": 1,
-     "o": 1,
-     "h": 1,
-     "r": 0,
-     "poly": true,
-     "p": [
-      [
        3,
        44
       ],
@@ -47342,6 +47375,33 @@
       ],
       [
        3,
+       45
+      ]
+     ]
+    },
+    {
+     "id": "malba219",
+     "t": "kat-ossuary-floor",
+     "b": 1,
+     "o": 1,
+     "h": 1,
+     "r": 0,
+     "poly": true,
+     "p": [
+      [
+       9,
+       44
+      ],
+      [
+       27,
+       44
+      ],
+      [
+       27,
+       45
+      ],
+      [
+       9,
        45
       ]
      ]
@@ -47356,19 +47416,19 @@
      "poly": true,
      "p": [
       [
-       9,
+       28,
        44
       ],
       [
-       27,
+       71,
        44
       ],
       [
-       27,
+       71,
        45
       ],
       [
-       9,
+       28,
        45
       ]
      ]
@@ -47383,33 +47443,6 @@
      "poly": true,
      "p": [
       [
-       28,
-       44
-      ],
-      [
-       71,
-       44
-      ],
-      [
-       71,
-       45
-      ],
-      [
-       28,
-       45
-      ]
-     ]
-    },
-    {
-     "id": "malba222",
-     "t": "kat-ossuary-floor",
-     "b": 1,
-     "o": 1,
-     "h": 1,
-     "r": 0,
-     "poly": true,
-     "p": [
-      [
        3,
        45
       ],
@@ -47423,6 +47456,33 @@
       ],
       [
        3,
+       46
+      ]
+     ]
+    },
+    {
+     "id": "malba222",
+     "t": "kat-ossuary-floor",
+     "b": 1,
+     "o": 1,
+     "h": 1,
+     "r": 0,
+     "poly": true,
+     "p": [
+      [
+       9,
+       45
+      ],
+      [
+       27,
+       45
+      ],
+      [
+       27,
+       46
+      ],
+      [
+       9,
        46
       ]
      ]
@@ -47437,19 +47497,19 @@
      "poly": true,
      "p": [
       [
-       9,
+       28,
        45
       ],
       [
-       27,
+       71,
        45
       ],
       [
-       27,
+       71,
        46
       ],
       [
-       9,
+       28,
        46
       ]
      ]
@@ -47464,33 +47524,6 @@
      "poly": true,
      "p": [
       [
-       28,
-       45
-      ],
-      [
-       71,
-       45
-      ],
-      [
-       71,
-       46
-      ],
-      [
-       28,
-       46
-      ]
-     ]
-    },
-    {
-     "id": "malba225",
-     "t": "kat-ossuary-floor",
-     "b": 1,
-     "o": 1,
-     "h": 1,
-     "r": 0,
-     "poly": true,
-     "p": [
-      [
        3,
        46
       ],
@@ -47504,6 +47537,33 @@
       ],
       [
        3,
+       47
+      ]
+     ]
+    },
+    {
+     "id": "malba225",
+     "t": "kat-ossuary-floor",
+     "b": 1,
+     "o": 1,
+     "h": 1,
+     "r": 0,
+     "poly": true,
+     "p": [
+      [
+       9,
+       46
+      ],
+      [
+       27,
+       46
+      ],
+      [
+       27,
+       47
+      ],
+      [
+       9,
        47
       ]
      ]
@@ -47518,19 +47578,19 @@
      "poly": true,
      "p": [
       [
-       9,
+       33,
        46
       ],
       [
-       27,
+       71,
        46
       ],
       [
-       27,
+       71,
        47
       ],
       [
-       9,
+       33,
        47
       ]
      ]
@@ -47545,33 +47605,6 @@
      "poly": true,
      "p": [
       [
-       33,
-       46
-      ],
-      [
-       71,
-       46
-      ],
-      [
-       71,
-       47
-      ],
-      [
-       33,
-       47
-      ]
-     ]
-    },
-    {
-     "id": "malba228",
-     "t": "kat-ossuary-floor",
-     "b": 1,
-     "o": 1,
-     "h": 1,
-     "r": 0,
-     "poly": true,
-     "p": [
-      [
        4,
        47
       ],
@@ -47585,6 +47618,33 @@
       ],
       [
        4,
+       48
+      ]
+     ]
+    },
+    {
+     "id": "malba228",
+     "t": "kat-ossuary-floor",
+     "b": 1,
+     "o": 1,
+     "h": 1,
+     "r": 0,
+     "poly": true,
+     "p": [
+      [
+       9,
+       47
+      ],
+      [
+       27,
+       47
+      ],
+      [
+       27,
+       48
+      ],
+      [
+       9,
        48
       ]
      ]
@@ -47599,19 +47659,19 @@
      "poly": true,
      "p": [
       [
-       9,
+       34,
        47
       ],
       [
-       27,
+       40,
        47
       ],
       [
-       27,
+       40,
        48
       ],
       [
-       9,
+       34,
        48
       ]
      ]
@@ -47626,19 +47686,19 @@
      "poly": true,
      "p": [
       [
-       34,
+       44,
        47
       ],
       [
-       40,
+       46,
        47
       ],
       [
-       40,
+       46,
        48
       ],
       [
-       34,
+       44,
        48
       ]
      ]
@@ -47653,19 +47713,19 @@
      "poly": true,
      "p": [
       [
-       44,
+       48,
        47
       ],
       [
-       46,
+       71,
        47
       ],
       [
-       46,
+       71,
        48
       ],
       [
-       44,
+       48,
        48
       ]
      ]
@@ -47680,33 +47740,6 @@
      "poly": true,
      "p": [
       [
-       48,
-       47
-      ],
-      [
-       71,
-       47
-      ],
-      [
-       71,
-       48
-      ],
-      [
-       48,
-       48
-      ]
-     ]
-    },
-    {
-     "id": "malba233",
-     "t": "kat-ossuary-floor",
-     "b": 1,
-     "o": 1,
-     "h": 1,
-     "r": 0,
-     "poly": true,
-     "p": [
-      [
        4,
        48
       ],
@@ -47720,6 +47753,33 @@
       ],
       [
        4,
+       49
+      ]
+     ]
+    },
+    {
+     "id": "malba233",
+     "t": "kat-ossuary-floor",
+     "b": 1,
+     "o": 1,
+     "h": 1,
+     "r": 0,
+     "poly": true,
+     "p": [
+      [
+       9,
+       48
+      ],
+      [
+       27,
+       48
+      ],
+      [
+       27,
+       49
+      ],
+      [
+       9,
        49
       ]
      ]
@@ -47734,19 +47794,19 @@
      "poly": true,
      "p": [
       [
-       9,
+       35,
        48
       ],
       [
-       27,
+       39,
        48
       ],
       [
-       27,
+       39,
        49
       ],
       [
-       9,
+       35,
        49
       ]
      ]
@@ -47761,19 +47821,19 @@
      "poly": true,
      "p": [
       [
-       35,
+       44,
        48
       ],
       [
-       39,
+       46,
        48
       ],
       [
-       39,
+       46,
        49
       ],
       [
-       35,
+       44,
        49
       ]
      ]
@@ -47788,19 +47848,19 @@
      "poly": true,
      "p": [
       [
-       44,
+       48,
        48
       ],
       [
-       46,
+       71,
        48
       ],
       [
-       46,
+       71,
        49
       ],
       [
-       44,
+       48,
        49
       ]
      ]
@@ -47815,33 +47875,6 @@
      "poly": true,
      "p": [
       [
-       48,
-       48
-      ],
-      [
-       71,
-       48
-      ],
-      [
-       71,
-       49
-      ],
-      [
-       48,
-       49
-      ]
-     ]
-    },
-    {
-     "id": "malba238",
-     "t": "kat-ossuary-floor",
-     "b": 1,
-     "o": 1,
-     "h": 1,
-     "r": 0,
-     "poly": true,
-     "p": [
-      [
        4,
        49
       ],
@@ -47855,6 +47888,33 @@
       ],
       [
        4,
+       50
+      ]
+     ]
+    },
+    {
+     "id": "malba238",
+     "t": "kat-ossuary-floor",
+     "b": 1,
+     "o": 1,
+     "h": 1,
+     "r": 0,
+     "poly": true,
+     "p": [
+      [
+       9,
+       49
+      ],
+      [
+       27,
+       49
+      ],
+      [
+       27,
+       50
+      ],
+      [
+       9,
        50
       ]
      ]
@@ -47869,19 +47929,19 @@
      "poly": true,
      "p": [
       [
-       9,
+       36,
        49
       ],
       [
-       27,
+       38,
        49
       ],
       [
-       27,
+       38,
        50
       ],
       [
-       9,
+       36,
        50
       ]
      ]
@@ -47896,19 +47956,19 @@
      "poly": true,
      "p": [
       [
-       36,
+       44,
        49
       ],
       [
-       38,
+       46,
        49
       ],
       [
-       38,
+       46,
        50
       ],
       [
-       36,
+       44,
        50
       ]
      ]
@@ -47923,19 +47983,19 @@
      "poly": true,
      "p": [
       [
-       44,
+       48,
        49
       ],
       [
-       46,
+       71,
        49
       ],
       [
-       46,
+       71,
        50
       ],
       [
-       44,
+       48,
        50
       ]
      ]
@@ -47950,33 +48010,6 @@
      "poly": true,
      "p": [
       [
-       48,
-       49
-      ],
-      [
-       71,
-       49
-      ],
-      [
-       71,
-       50
-      ],
-      [
-       48,
-       50
-      ]
-     ]
-    },
-    {
-     "id": "malba243",
-     "t": "kat-ossuary-floor",
-     "b": 1,
-     "o": 1,
-     "h": 1,
-     "r": 0,
-     "poly": true,
-     "p": [
-      [
        4,
        50
       ],
@@ -47990,6 +48023,33 @@
       ],
       [
        4,
+       51
+      ]
+     ]
+    },
+    {
+     "id": "malba243",
+     "t": "kat-ossuary-floor",
+     "b": 1,
+     "o": 1,
+     "h": 1,
+     "r": 0,
+     "poly": true,
+     "p": [
+      [
+       9,
+       50
+      ],
+      [
+       27,
+       50
+      ],
+      [
+       27,
+       51
+      ],
+      [
+       9,
        51
       ]
      ]
@@ -48004,19 +48064,19 @@
      "poly": true,
      "p": [
       [
-       9,
+       36,
        50
       ],
       [
-       27,
+       38,
        50
       ],
       [
-       27,
+       38,
        51
       ],
       [
-       9,
+       36,
        51
       ]
      ]
@@ -48031,19 +48091,19 @@
      "poly": true,
      "p": [
       [
-       36,
+       44,
        50
       ],
       [
-       38,
+       46,
        50
       ],
       [
-       38,
+       46,
        51
       ],
       [
-       36,
+       44,
        51
       ]
      ]
@@ -48058,19 +48118,19 @@
      "poly": true,
      "p": [
       [
-       44,
+       48,
        50
       ],
       [
-       46,
+       71,
        50
       ],
       [
-       46,
+       71,
        51
       ],
       [
-       44,
+       48,
        51
       ]
      ]
@@ -48085,33 +48145,6 @@
      "poly": true,
      "p": [
       [
-       48,
-       50
-      ],
-      [
-       71,
-       50
-      ],
-      [
-       71,
-       51
-      ],
-      [
-       48,
-       51
-      ]
-     ]
-    },
-    {
-     "id": "malba248",
-     "t": "kat-ossuary-floor",
-     "b": 1,
-     "o": 1,
-     "h": 1,
-     "r": 0,
-     "poly": true,
-     "p": [
-      [
        4,
        51
       ],
@@ -48125,6 +48158,33 @@
       ],
       [
        4,
+       52
+      ]
+     ]
+    },
+    {
+     "id": "malba248",
+     "t": "kat-ossuary-floor",
+     "b": 1,
+     "o": 1,
+     "h": 1,
+     "r": 0,
+     "poly": true,
+     "p": [
+      [
+       9,
+       51
+      ],
+      [
+       27,
+       51
+      ],
+      [
+       27,
+       52
+      ],
+      [
+       9,
        52
       ]
      ]
@@ -48139,19 +48199,19 @@
      "poly": true,
      "p": [
       [
-       9,
+       35,
        51
       ],
       [
-       27,
+       39,
        51
       ],
       [
-       27,
+       39,
        52
       ],
       [
-       9,
+       35,
        52
       ]
      ]
@@ -48166,19 +48226,19 @@
      "poly": true,
      "p": [
       [
-       35,
+       43,
        51
       ],
       [
-       39,
+       47,
        51
       ],
       [
-       39,
+       47,
        52
       ],
       [
-       35,
+       43,
        52
       ]
      ]
@@ -48193,19 +48253,19 @@
      "poly": true,
      "p": [
       [
-       43,
+       48,
        51
       ],
       [
-       47,
+       71,
        51
       ],
       [
-       47,
+       71,
        52
       ],
       [
-       43,
+       48,
        52
       ]
      ]
@@ -48220,20 +48280,20 @@
      "poly": true,
      "p": [
       [
-       48,
-       51
-      ],
-      [
-       71,
-       51
+       4,
+       52
       ],
       [
        71,
        52
       ],
       [
-       48,
-       52
+       71,
+       53
+      ],
+      [
+       4,
+       53
       ]
      ]
     },
@@ -48248,19 +48308,19 @@
      "p": [
       [
        4,
-       52
-      ],
-      [
-       71,
-       52
+       53
       ],
       [
        71,
        53
+      ],
+      [
+       71,
+       54
       ],
       [
        4,
-       53
+       54
       ]
      ]
     },
@@ -48274,20 +48334,20 @@
      "poly": true,
      "p": [
       [
-       4,
-       53
-      ],
-      [
-       71,
-       53
-      ],
-      [
-       71,
+       35,
        54
       ],
       [
-       4,
+       39,
        54
+      ],
+      [
+       39,
+       55
+      ],
+      [
+       35,
+       55
       ]
      ]
     },
@@ -48301,26 +48361,26 @@
      "poly": true,
      "p": [
       [
-       35,
+       43,
        54
       ],
       [
-       39,
+       47,
        54
       ],
       [
-       39,
+       47,
        55
       ],
       [
-       35,
+       43,
        55
       ]
      ]
     },
     {
      "id": "malba256",
-     "t": "kat-ossuary-floor",
+     "t": "teren-krypta",
      "b": 1,
      "o": 1,
      "h": 1,
@@ -48328,20 +48388,20 @@
      "poly": true,
      "p": [
       [
-       43,
-       54
+       23.18378345620996,
+       18.511231323437197
       ],
       [
-       47,
-       54
+       35.663663603001844,
+       29.856576911429823
       ],
       [
-       47,
-       55
+       37.81621654379004,
+       27.488768676562803
       ],
       [
-       43,
-       55
+       25.336336396998156,
+       16.143423088570177
       ]
      ]
     },
@@ -48355,20 +48415,20 @@
      "poly": true,
      "p": [
       [
-       23.9237235296059,
-       19.18390411743351
+       37.043188945044925,
+       31.05867304714127
       ],
       [
-       34.9237235296059,
-       29.18390411743351
+       50.77074674684179,
+       23.050930996093093
       ],
       [
-       37.0762764703941,
-       26.81609588256649
+       48.956811054955075,
+       19.94132695285873
       ],
       [
-       26.0762764703941,
-       16.81609588256649
+       35.22925325315821,
+       27.949069003906907
       ]
      ]
     },
@@ -48382,20 +48442,20 @@
      "poly": true,
      "p": [
       [
-       37.906967845943356,
-       30.55480202161718
+       35.480000000000004,
+       28.36
       ],
       [
-       49.906967845943356,
-       23.55480202161718
+       28.279999999999998,
+       37.959999999999994
       ],
       [
-       48.093032154056644,
-       20.44519797838282
+       30.52,
+       39.64
       ],
       [
-       36.093032154056644,
-       27.44519797838282
+       37.72,
+       30.04
       ]
      ]
     },
@@ -48409,20 +48469,20 @@
      "poly": true,
      "p": [
       [
-       34.88,
-       29.16
+       27.16694873964831,
+       39.72795815602483
       ],
       [
-       28.88,
-       37.16
+       37.745653174400964,
+       47.95583938305467
       ],
       [
-       31.12,
-       38.84
+       39.83305126035169,
+       45.27204184397517
       ],
       [
-       37.12,
-       30.84
+       29.25434682559904,
+       37.04416061694533
       ]
      ]
     },
@@ -48436,20 +48496,20 @@
      "poly": true,
      "p": [
       [
-       27.956300957024634,
-       40.34189876953975
+       37.13991041259607,
+       47.584375555744074
       ],
       [
-       36.95630095702464,
-       47.34189876953975
+       50.131696825531485,
+       46.403304063659036
       ],
       [
-       39.04369904297536,
-       44.65810123046025
+       49.86008958740393,
+       43.415624444255926
       ],
       [
-       30.043699042975366,
-       37.65810123046025
+       36.868303174468515,
+       44.596695936340964
       ]
      ]
     },
@@ -48463,52 +48523,25 @@
      "poly": true,
      "p": [
       [
-       38.13580361906378,
-       47.493839809701555
+       20.494506913346243,
+       30.650761527779366
       ],
       [
-       49.13580361906378,
-       46.493839809701555
+       31.242821465589316,
+       36.62204739013663
       ],
       [
-       48.86419638093622,
-       43.506160190298445
+       32.50549308665376,
+       34.349238472220634
       ],
       [
-       37.86419638093622,
-       44.506160190298445
+       21.757178534410684,
+       28.37795260986337
       ]
      ]
     },
     {
      "id": "malba262",
-     "t": "teren-krypta",
-     "b": 1,
-     "o": 1,
-     "h": 1,
-     "r": 0,
-     "poly": true,
-     "p": [
-      [
-       21.36866418946778,
-       31.136404458957998
-      ],
-      [
-       30.36866418946778,
-       36.136404458958
-      ],
-      [
-       31.63133581053222,
-       33.863595541042
-      ],
-      [
-       22.63133581053222,
-       28.863595541042002
-      ]
-     ]
-    },
-    {
-     "id": "malba263",
      "t": "teren-krypta",
      "b": 1,
      "o": 1,
@@ -48551,7 +48584,7 @@
      ]
     },
     {
-     "id": "malba264",
+     "id": "malba263",
      "t": "teren-krypta",
      "b": 1,
      "o": 1,
@@ -48594,7 +48627,7 @@
      ]
     },
     {
-     "id": "malba265",
+     "id": "malba264",
      "t": "teren-krypta",
      "b": 1,
      "o": 1,
@@ -48637,7 +48670,7 @@
      ]
     },
     {
-     "id": "malba266",
+     "id": "malba265",
      "t": "teren-krypta",
      "b": 1,
      "o": 1,
@@ -48680,7 +48713,7 @@
      ]
     },
     {
-     "id": "malba267",
+     "id": "malba266",
      "t": "kat-catacomb-masonry",
      "b": 1,
      "o": 0.4,
@@ -48707,7 +48740,7 @@
      ]
     },
     {
-     "id": "malba268",
+     "id": "malba267",
      "t": "teren-ruiny",
      "b": 1,
      "o": 0.4,
@@ -48734,7 +48767,7 @@
      ]
     },
     {
-     "id": "malba269",
+     "id": "malba268",
      "t": "kat-catacomb-masonry",
      "b": 1,
      "o": 0.4,
@@ -48761,7 +48794,7 @@
      ]
     },
     {
-     "id": "malba270",
+     "id": "malba269",
      "t": "teren-ruiny",
      "b": 1,
      "o": 0.4,
@@ -48788,7 +48821,7 @@
      ]
     },
     {
-     "id": "malba271",
+     "id": "malba270",
      "t": "kat-catacomb-masonry",
      "b": 1,
      "o": 0.4,
@@ -48815,7 +48848,7 @@
      ]
     },
     {
-     "id": "malba272",
+     "id": "malba271",
      "t": "teren-ruiny",
      "b": 1,
      "o": 0.4,
@@ -48842,7 +48875,7 @@
      ]
     },
     {
-     "id": "malba273",
+     "id": "malba272",
      "t": "kat-catacomb-masonry",
      "b": 1,
      "o": 0.4,
@@ -48864,39 +48897,39 @@
       ],
       [
        3.5,
+       14.4
+      ]
+     ]
+    },
+    {
+     "id": "malba273",
+     "t": "teren-ruiny",
+     "b": 1,
+     "o": 0.4,
+     "h": 0.45,
+     "r": 0,
+     "poly": true,
+     "p": [
+      [
+       35.3,
+       11.4
+      ],
+      [
+       38.4,
+       11.6
+      ],
+      [
+       38.6,
+       14.3
+      ],
+      [
+       35.5,
        14.4
       ]
      ]
     },
     {
      "id": "malba274",
-     "t": "teren-ruiny",
-     "b": 1,
-     "o": 0.4,
-     "h": 0.45,
-     "r": 0,
-     "poly": true,
-     "p": [
-      [
-       35.3,
-       11.4
-      ],
-      [
-       38.4,
-       11.6
-      ],
-      [
-       38.6,
-       14.3
-      ],
-      [
-       35.5,
-       14.4
-      ]
-     ]
-    },
-    {
-     "id": "malba275",
      "t": "kat-catacomb-masonry",
      "b": 1,
      "o": 0.4,
@@ -48923,7 +48956,7 @@
      ]
     },
     {
-     "id": "malba276",
+     "id": "malba275",
      "t": "teren-ruiny",
      "b": 1,
      "o": 0.4,
@@ -48950,7 +48983,7 @@
      ]
     },
     {
-     "id": "malba277",
+     "id": "malba276",
      "t": "kat-catacomb-masonry",
      "b": 1,
      "o": 0.4,
@@ -48977,7 +49010,7 @@
      ]
     },
     {
-     "id": "malba278",
+     "id": "malba277",
      "t": "teren-ruiny",
      "b": 1,
      "o": 0.4,
@@ -49004,7 +49037,7 @@
      ]
     },
     {
-     "id": "malba279",
+     "id": "malba278",
      "t": "kat-catacomb-masonry",
      "b": 1,
      "o": 0.4,
@@ -49031,7 +49064,7 @@
      ]
     },
     {
-     "id": "malba280",
+     "id": "malba279",
      "t": "teren-ruiny",
      "b": 1,
      "o": 0.4,
@@ -49058,7 +49091,7 @@
      ]
     },
     {
-     "id": "malba281",
+     "id": "malba280",
      "t": "kat-catacomb-masonry",
      "b": 1,
      "o": 0.4,
@@ -49085,7 +49118,7 @@
      ]
     },
     {
-     "id": "malba282",
+     "id": "malba281",
      "t": "teren-ruiny",
      "b": 1,
      "o": 0.4,
@@ -49112,7 +49145,7 @@
      ]
     },
     {
-     "id": "malba283",
+     "id": "malba282",
      "t": "kat-catacomb-masonry",
      "b": 1,
      "o": 0.4,
@@ -49139,7 +49172,7 @@
      ]
     },
     {
-     "id": "malba284",
+     "id": "malba283",
      "t": "teren-ruiny",
      "b": 1,
      "o": 0.4,
@@ -49166,7 +49199,7 @@
      ]
     },
     {
-     "id": "malba285",
+     "id": "malba284",
      "t": "kat-catacomb-masonry",
      "b": 1,
      "o": 0.4,
@@ -49193,7 +49226,7 @@
      ]
     },
     {
-     "id": "malba286",
+     "id": "malba285",
      "t": "teren-ruiny",
      "b": 1,
      "o": 0.4,
@@ -49220,7 +49253,7 @@
      ]
     },
     {
-     "id": "malba287",
+     "id": "malba286",
      "t": "kat-catacomb-masonry",
      "b": 1,
      "o": 0.4,
@@ -49247,7 +49280,7 @@
      ]
     },
     {
-     "id": "malba288",
+     "id": "malba287",
      "t": "teren-ruiny",
      "b": 1,
      "o": 0.4,
@@ -49274,7 +49307,7 @@
      ]
     },
     {
-     "id": "malba289",
+     "id": "malba288",
      "t": "kat-catacomb-masonry",
      "b": 1,
      "o": 0.4,
@@ -49301,7 +49334,7 @@
      ]
     },
     {
-     "id": "malba290",
+     "id": "malba289",
      "t": "teren-ruiny",
      "b": 1,
      "o": 0.4,
@@ -49328,7 +49361,7 @@
      ]
     },
     {
-     "id": "malba291",
+     "id": "malba290",
      "t": "kat-catacomb-masonry",
      "b": 1,
      "o": 0.4,
@@ -49355,7 +49388,7 @@
      ]
     },
     {
-     "id": "malba292",
+     "id": "malba291",
      "t": "teren-ruiny",
      "b": 1,
      "o": 0.4,
@@ -49382,7 +49415,7 @@
      ]
     },
     {
-     "id": "malba293",
+     "id": "malba292",
      "t": "teren-krypta",
      "b": 1,
      "o": 0.6,
@@ -49409,7 +49442,7 @@
      ]
     },
     {
-     "id": "malba294",
+     "id": "malba293",
      "t": "teren-ruiny",
      "b": 2.7,
      "o": 0.35,
@@ -49428,7 +49461,7 @@
      ]
     },
     {
-     "id": "malba295",
+     "id": "malba294",
      "t": "teren-rubble",
      "b": 2.7,
      "o": 0.35,
@@ -49447,7 +49480,7 @@
      ]
     },
     {
-     "id": "malba296",
+     "id": "malba295",
      "t": "kat-ossuary-floor",
      "b": 2.7,
      "o": 0.35,
@@ -49466,7 +49499,7 @@
      ]
     },
     {
-     "id": "malba297",
+     "id": "malba296",
      "t": "teren-rubble",
      "b": 2.7,
      "o": 0.35,
@@ -49485,7 +49518,7 @@
      ]
     },
     {
-     "id": "malba298",
+     "id": "malba297",
      "t": "teren-krypta",
      "b": 1,
      "o": 0.6,
@@ -49512,7 +49545,7 @@
      ]
     },
     {
-     "id": "malba299",
+     "id": "malba298",
      "t": "teren-rubble",
      "b": 2.7,
      "o": 0.35,
@@ -49531,7 +49564,7 @@
      ]
     },
     {
-     "id": "malba300",
+     "id": "malba299",
      "t": "kat-ossuary-floor",
      "b": 2.7,
      "o": 0.35,
@@ -49550,7 +49583,7 @@
      ]
     },
     {
-     "id": "malba301",
+     "id": "malba300",
      "t": "teren-rubble",
      "b": 2.7,
      "o": 0.35,
@@ -49569,7 +49602,7 @@
      ]
     },
     {
-     "id": "malba302",
+     "id": "malba301",
      "t": "teren-rubble",
      "b": 2.7,
      "o": 0.35,
@@ -49588,7 +49621,7 @@
      ]
     },
     {
-     "id": "malba303",
+     "id": "malba302",
      "t": "teren-krypta",
      "b": 1,
      "o": 0.6,
@@ -49615,7 +49648,7 @@
      ]
     },
     {
-     "id": "malba304",
+     "id": "malba303",
      "t": "kat-ossuary-floor",
      "b": 2.7,
      "o": 0.35,
@@ -49634,7 +49667,7 @@
      ]
     },
     {
-     "id": "malba305",
+     "id": "malba304",
      "t": "kat-ossuary-floor",
      "b": 2.7,
      "o": 0.35,
@@ -49653,7 +49686,7 @@
      ]
     },
     {
-     "id": "malba306",
+     "id": "malba305",
      "t": "kat-ossuary-floor",
      "b": 2.7,
      "o": 0.35,
@@ -49672,7 +49705,7 @@
      ]
     },
     {
-     "id": "malba307",
+     "id": "malba306",
      "t": "teren-rubble",
      "b": 2.7,
      "o": 0.35,
@@ -49691,7 +49724,7 @@
      ]
     },
     {
-     "id": "malba308",
+     "id": "malba307",
      "t": "teren-krypta",
      "b": 1,
      "o": 0.6,
@@ -49718,7 +49751,7 @@
      ]
     },
     {
-     "id": "malba309",
+     "id": "malba308",
      "t": "teren-rubble",
      "b": 2.7,
      "o": 0.35,
@@ -49737,7 +49770,7 @@
      ]
     },
     {
-     "id": "malba310",
+     "id": "malba309",
      "t": "teren-rubble",
      "b": 2.7,
      "o": 0.35,
@@ -49756,7 +49789,7 @@
      ]
     },
     {
-     "id": "malba311",
+     "id": "malba310",
      "t": "kat-ossuary-floor",
      "b": 2.7,
      "o": 0.35,
@@ -49775,7 +49808,7 @@
      ]
     },
     {
-     "id": "malba312",
+     "id": "malba311",
      "t": "teren-ruiny",
      "b": 2.7,
      "o": 0.35,
@@ -49794,7 +49827,7 @@
      ]
     },
     {
-     "id": "malba313",
+     "id": "malba312",
      "t": "melka-voda",
      "b": 2.8,
      "o": 0.7,
@@ -49821,7 +49854,7 @@
      ]
     },
     {
-     "id": "malba314",
+     "id": "malba313",
      "t": "hluboka-voda",
      "b": 2.6,
      "o": 0.75,
@@ -49848,7 +49881,7 @@
      ]
     },
     {
-     "id": "malba315",
+     "id": "malba314",
      "t": "mramor",
      "b": 3.5,
      "o": 0.33,
@@ -49875,7 +49908,7 @@
      ]
     },
     {
-     "id": "malba316",
+     "id": "malba315",
      "t": "teren-rubble",
      "b": 1,
      "o": 0.6,
@@ -50228,9 +50261,9 @@
     "#########..................#..######..######..###...,,,,~~~~~~~,,,,...##########",
     "#########......................#####..######..###...,,,,,,,,,,,,,,,...##########",
     "###....##.......................###....####....##...,,,,,,,,,,,,,,,...##########",
-    "###....................................####....##.....................##########",
+    "###....................................####....#......................##########",
     "###....................................####...........................##########",
-    "###....#####..######..####......###....####......###..##############..##########",
+    "###....#####..######..####......###....####.......##..##############..##########",
     "####..######..######..#####......##########.......##..##############..##########",
     "####..######..######..########.....######.......####..##############..##########",
     "####..######..######..#########................#####..##############..##########",
@@ -50238,7 +50271,7 @@
     "####..#####....#####..#####....##..........#..#####....############....#########",
     "####..#####...................................#####....................#########",
     "####..#####...................................#####....................#########",
-    "####..#####....#######....#....##........###..#####....#####..#####....#########",
+    "####..#####....######.....#....##........###..#####....#####..#####....#########",
     "####..################.....#..###.......####..##############..######..##########",
     "####..##################......##.......#####..##############..######..##########",
     "####..####################.....#...#..######..##############..######..##########",
@@ -50247,7 +50280,7 @@
     "###....................####......##....####...................######..##########",
     "###....................####.....###....####...................######..##########",
     "###....############....####....####....####....#.......................#########",
-    "####..###..................#....####..##########.......................#########",
+    "####..###.......................####..##########.......................#########",
     "####..###..................#......##..##########.......................#########",
     "####..###.uuuuuuuuuuuuuuu..#...........#########.......................#########",
     "####..###.uuuuuuuuuuuuuuu..#..#.........########.......................#########",

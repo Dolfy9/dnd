@@ -37,7 +37,7 @@ describe("atmosphere bitmap baking", () => {
     const result = await bakeAtmosphere("<svg>dark</svg>", "<svg>glow</svg>", 8000, 4000, 2);
     expect(result).toEqual({dark:"blob:test-3",glow:"blob:test-4"});
     expect(create).toHaveBeenCalledTimes(4);
-    expect(draw.mock.calls.map(call=>call.slice(1))).toEqual([[0,0,1024,512],[0,0,768,384]]);
+    expect(draw.mock.calls.map(call=>call.slice(1))).toEqual([[0,0,768,384],[0,0,512,256]]);
     expect(revoke.mock.calls.flat()).toEqual(["blob:test-1","blob:test-2"]);
   });
 

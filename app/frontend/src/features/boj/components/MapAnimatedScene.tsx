@@ -12,6 +12,7 @@ import {castsShadow} from "../model/objectShadows";
 import {toggleable} from "../model/sourceState";
 import type {MapObject} from "../model/mapV2";
 import {SourceArtwork} from "./SourceArtwork";
+import {StaticMapSurface} from "./StaticMapSurface";
 
 const water = (id: string) => /voda|melcina|more|vlny/.test(id);
 export function sceneObjectVisible(x:number,y:number,w:number,h:number,view:{x:number;y:number;k:number},px:number,viewport?:{width:number;height:number}) {
@@ -45,9 +46,9 @@ export function waterMask(map: MapV2, bounds?:{left:number;top:number;width:numb
   return "url(\"data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${left} ${top} ${width} ${height}"><mask id="m" maskUnits="userSpaceOnUse" x="${left}" y="${top}" width="${width}" height="${height}"><rect x="${left}" y="${top}" width="${width}" height="${height}" fill="black"/>${shapes.join("")}</mask><rect x="${left}" y="${top}" width="${width}" height="${height}" fill="white" mask="url(#m)"/></svg>`) + "\")";
 }
 
-export const MapAnimatedScene = memo(function MapAnimatedScene({ map, view, px = 24, children, details, dm, terrain = true, objects = true, lights = true, routes = true, illustration = false, overrides, doors, visibilityMask }: {
+export const MapAnimatedScene = memo(function MapAnimatedScene({ map, view, px = 24, children, details, dm, terrain = true, objects = true, lights = true, routes = true, illustration = false, overrides, doors, visibilityMask, raster = false }: {
   map: MapV2; view: {x:number;y:number;k:number}; px?: number; children: ReactNode; details?: ReactNode; dm?: boolean;
-  terrain?: boolean; objects?: boolean; lights?: boolean; routes?:boolean; illustration?: boolean; overrides?: StavBoje["teren"]; doors?:Record<string,boolean>; visibilityMask?: string;
+  terrain?: boolean; objects?: boolean; lights?: boolean; routes?:boolean; illustration?: boolean; overrides?: StavBoje["teren"]; doors?:Record<string,boolean>; visibilityMask?: string; raster?: boolean;
 }) {
   const { assets } = useMapManifests();
   const sceneRef=useRef<HTMLDivElement>(null);
@@ -56,6 +57,7 @@ export const MapAnimatedScene = memo(function MapAnimatedScene({ map, view, px =
   const waterBox=useMemo(()=>waterBounds(map),[map.mrizka,map.textury,map.malba,map.podklad]);
   const mask = useMemo(() => waterMask(map,waterBox), [map.mrizka,map.textury,map.malba,map.podklad,waterBox]);
   const W = (map.mrizka[0]?.length || 1)*24, H = map.mrizka.length*24;
+  const staticRevision=JSON.stringify([map,overrides,doors,illustration,dm,assets]);
   const contactPlan=contactShadowPlan(map,assets,doors),directional=new Set(contactPlan.map(s=>s.id));
   const visible = (x:number,y:number,w:number,h:number) => sceneObjectVisible(x,y,w,h,view,px,viewport);
   const sprite = (id: string, src: string, anim: string, x: number, y: number, w: number, h: number, rot = 0, flip = false, opacity = 1, blend?: AssetEntry["blend"],source?:MapObject) =>
@@ -66,7 +68,7 @@ export const MapAnimatedScene = memo(function MapAnimatedScene({ map, view, px =
   return <div ref={sceneRef} className="map-animated-scene" aria-hidden="true" style={viewportMaskStyle(visibilityMask,view,W,H,px)}><div className="map-scene-board" style={{
     width:W,height:H,transform:`translate(${view.x}px,${view.y}px) scale(${view.k*px/24})`,
   }}>
-    <svg className="map-scene-static" width={W} height={H}>{children}</svg>
+    <svg className="map-scene-static" width={W} height={H}>{raster?<StaticMapSurface name="terrain" revision={staticRevision} width={W} height={H}>{children}</StaticMapSurface>:children}</svg>
     {mask && waterBox && visible((waterBox.left+waterBox.width/2)/24,(waterBox.top+waterBox.height/2)/24,waterBox.width/24,waterBox.height/24) && <div className="map-dom-water" style={{inset:"auto",...waterBox,maskImage:mask,maskSize:"100% 100%"}} data-map-water><div style={{backgroundImage:`url(${FX}vlny-tiche.webp)`}} className="map-water-drift" /></div>}
     {terrain && map.mrizka.flatMap((row,y) => [...row].map((c,x) => {
       const override = overrides?.[x+","+y];
@@ -81,7 +83,7 @@ export const MapAnimatedScene = memo(function MapAnimatedScene({ map, view, px =
     }))}
     {routes && <svg className="map-scene-static" width={W} height={H}><MapRouteLayer map={map}/></svg>}
     {objects && <svg className="map-scene-static" width={W} height={H}><MapContactShadows plan={contactPlan} width={W} height={H}/></svg>}
-    {details && <svg className="map-scene-static" width={W} height={H}>{details}</svg>}
+    {details && <svg className="map-scene-static" width={W} height={H}>{raster?<StaticMapSurface name="grid-details" revision={staticRevision} width={W} height={H}>{details}</StaticMapSurface>:details}</svg>}
     {objects && [...(map.objekty || [])].sort((a,b) => (a.z ?? assets[a.asset]?.z ?? 0)-(b.z ?? assets[b.asset]?.z ?? 0)).map(o => {
       if ((o.dmOnly && !dm) || !visible(o.x,o.y,o.w,o.h)) return null;
       const asset = assets[o.asset], anim = resolveAnimation(o,asset);

@@ -31,6 +31,7 @@ import {sourceAt,sourceMap,sourceOn} from "../model/sourceState";
 import {doorAt} from "../model/doorHit";
 import { fogPlayerState } from "../model/fog";
 import { FogMemory, useFogRaster } from "./FogSurface";
+import { StaticMapSurface } from "./StaticMapSurface";
 
 export type Tool = "select" | "measure" | "zone" | "paint" | "fog" | "fog-room" | "light" | "kresba";
 
@@ -535,10 +536,10 @@ export default function BattleMap(p: Props) {
 
   return (
     <div className="boj-maparea">
-      {restricted && <div className="battle-fog-memory-board" style={{ width: W * 24, height: H * 24, transform: `translate(${V.x}px,${V.y}px) scale(${V.k * PX / 24})`, maskImage: fogRaster?.memory ? `url("${fogRaster.memory}")` : "linear-gradient(transparent,transparent)", maskSize: "100% 100%" }}>
+      {restricted && <div data-tactical-surface="memory" style={{position:"absolute",inset:0,overflow:"hidden",contain:"strict",willChange:"transform",pointerEvents:"none"}}><div className="battle-fog-memory-board" style={{ width: W * 24, height: H * 24, transform: `translate(${V.x}px,${V.y}px) scale(${V.k * PX / 24})`, maskImage: fogRaster?.memory ? `url("${fogRaster.memory}")` : "linear-gradient(transparent,transparent)", maskSize: "100% 100%" }}>
         <FogMemory map={map as MapV2} S={S} image={img || undefined} base={base} />
-      </div>}
-      <MapAnimatedScene map={map as MapV2} view={V} px={PX} dm={p.dm} visibilityMask={liveMask} illustration={!!img} overrides={S.teren} doors={S.dvere} details={<>
+      </div></div>}
+      <MapAnimatedScene raster map={map as MapV2} view={V} px={PX} dm={p.dm} visibilityMask={liveMask} illustration={!!img} overrides={S.teren} doors={S.dvere} details={<>
         <MapElevationLayer map={map as MapV2} />
         <MapGridLayer map={map as MapV2} W={W} H={H} />
         <MapDrawingLayer map={map as MapV2} dm={p.dm} />
@@ -548,8 +549,9 @@ export default function BattleMap(p: Props) {
         {img && <image href={img} width={W*24} height={H*24} preserveAspectRatio="none" opacity={.92} />}
         <BattleTerrain S={S} map={map as MapV2} illustration={!!img} />
       </MapAnimatedScene>
-      <svg ref={svgRef} tabIndex={-1} className={`boj-map ${cursorCls}`} onWheel={onWheel} onPointerDown={down} onPointerMove={move}
-           onPointerUp={up} onDoubleClick={dbl} onPointerLeave={leave} onContextMenu={ctx} style={{ touchAction: "none" }}>
+      <div style={{position:"absolute",inset:0,touchAction:"none"}} className={cursorCls} onWheel={onWheel} onPointerDown={down} onPointerMove={move}
+           onPointerUp={up} onDoubleClick={dbl} onPointerLeave={leave} onContextMenu={ctx}>
+      <svg ref={svgRef} tabIndex={-1} className={`boj-map ${cursorCls}`} data-tactical-surface="areas">
         <CoinDefs />
         <ZonePatterns />
         {restricted && <defs><mask id={fogId + "live"} maskUnits="userSpaceOnUse" {...surface} style={{ maskType: "alpha" }}>
@@ -652,10 +654,16 @@ export default function BattleMap(p: Props) {
             const w = Math.abs(bx - ax) * PX, h = Math.abs(by - ay) * PX;
             return <rect x={x} y={y} width={w} height={h} fill="#3b82f6" opacity={0.15} stroke="#60a5fa" strokeWidth={1.5} strokeDasharray="6 4" />;
           })()}
-          <g mask={liveSvgMask} pointerEvents="none">
+        </g>
+      </svg>
+      <svg className="boj-map" data-tactical-surface="lighting" style={{pointerEvents:"none",contain:"strict",willChange:"transform"}}>
+        <g transform={`translate(${V.x},${V.y}) scale(${V.k})`} mask={liveSvgMask} pointerEvents="none">
             <g transform={`scale(${PX / 24})`}><MapAtmosphereLayer map={map as MapV2} doors={S.dvere} illumination={S.playerLightCells} /></g>
-            <LightingLayer S={S} map={map} px={PX} W={W} H={H} dm={p.dm} region={surface} />
-          </g>
+            <StaticMapSurface name="lighting" revision={JSON.stringify([map,S.lightLevel,S.lights,S.playerLightCells,S.zones,S.tok,S.dvere,p.dm])} width={W*PX} height={H*PX}><LightingLayer S={S} map={map} px={PX} W={W} H={H} dm={p.dm} /></StaticMapSurface>
+        </g>
+      </svg>
+      <svg className={`boj-map ${cursorCls}`} data-tactical-surface="tokens" style={{pointerEvents:"none"}}>
+        <g transform={`translate(${V.x},${V.y}) scale(${V.k})`} pointerEvents="auto">
           {[...S.tok].sort((a2, b2) => Number(a2.dead) - Number(b2.dead)).map((t) => {
             if (t.x == null) return null;
             const isTarget = p.targeting && !p.targeting.area && t.id !== p.targeting.srcId && !t.dead;
@@ -714,11 +722,16 @@ export default function BattleMap(p: Props) {
             </g>
           )}
           <g mask={liveSvgMask}><FxLayer events={p.fx} px={PX} k={V.k} onDone={p.onFxDone} shakingIds={new Set()} /></g>
-          <FogLayer S={S} px={PX} W={W} H={H} dm={p.dm} overlay={p.fogOverlay} mask={p.dm ? fogRaster?.invisible : fogRaster?.unknown} region={surface} />
+        </g>
+      </svg>
+      <svg className="boj-map" data-tactical-surface="fog" style={{pointerEvents:"none",contain:"strict",willChange:"transform"}}>
+        <g transform={`translate(${V.x},${V.y}) scale(${V.k})`}>
+          <StaticMapSurface name="fog" revision={JSON.stringify([S.fog,p.dm,p.fogOverlay])} width={W*PX} height={H*PX}><FogLayer S={S} px={PX} W={W} H={H} dm={p.dm} overlay={p.fogOverlay} mask={p.dm ? fogRaster?.invisible : fogRaster?.unknown} /></StaticMapSurface>
           {p.dm && p.tool === "fog-room" && (map as MapV2).interiery?.map(room => <polygon key={room.id} points={room.poly.map(([x,y]) => `${x*PX},${y*PX}`).join(" ")} fill={p.fogRoom === room.id ? "#fbbf2433" : "#c4b5fd11"} stroke={p.fogRoom === room.id ? "#fbbf24" : "#c4b5fd"} strokeWidth={2} strokeDasharray="6 4" pointerEvents="none" />)}
           {p.dm && hoverSource && (()=>{const source=map.objekty?.find(o=>o.id===hoverSource) || map.svetla?.find(l=>l.id===hoverSource);return source?<g className="source-marker" data-source-hover={source.id} pointerEvents="none" transform={`translate(${source.x*PX},${source.y*PX}) scale(${1/V.k})`}><circle r={12}/><text y={3}>{sourceOn(source)?"◉":"○"}</text></g>:null;})()}
         </g>
       </svg>
+      </div>
       {p.children}
       <div className="battle-tactical-controls" role="group" aria-label="Taktické vrstvy">
         <button aria-pressed={showMovement} onClick={() => setShowMovement(v => !v)} title="Zeleně: zbývající pohyb · modře: Dash (Action)">Pohyb</button>
