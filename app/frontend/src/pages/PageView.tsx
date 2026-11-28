@@ -9,6 +9,7 @@ import { pushRecent } from "../layout/Sidebar";
 import EntityForm from "../components/EntityForm";
 import CharSheet from "../components/CharSheet";
 import NewEntityDialog, { DIR_TYPE } from "../components/NewEntityDialog";
+import SpeciesGallery from "../components/SpeciesGallery";
 
 /* typ entity → kind v /api/postava/obsah (stránky s editovatelnou mechanikou) */
 const MECH_KIND: Record<string, string> = {
@@ -225,6 +226,7 @@ export default function PageView() {
                 editor={editor} edit={editData} onEditToggle={setEditData}
                 pagePath={d.path} playerMode={!editor} />
             )}
+            {d.entity?.type === "druh" && <SpeciesGallery key={d.path} name={d.entity.name} obrazky={d.entity.obrazky} nahledy={d.entity.nahledy} />}
             <Markdown html={d.html} cols={!!d.entity?.sheet} />
           </>
         )}

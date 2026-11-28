@@ -10,6 +10,7 @@ from fastapi import APIRouter, Depends
 
 from .. import db, render, security
 from ..config import ROOT
+from ..species_images import species_images
 from .listing import paginate
 
 router = APIRouter(prefix="/api/catalog", tags=["catalog"])
@@ -120,6 +121,7 @@ def druhy(q: str = "", sort: str = "name", order: str = "asc",
             "velikost": d.get("velikost", ""), "rychlost": d.get("rychlost", ""),
             "typ": d.get("typ", ""), "status": e["status"],
             "obrazek": (ROOT / "13_Druhy" / "obrazky" / (stem + ".webp")).is_file(),
+            **species_images(e["path"]),
         })
     return paginate(items, q=q, q_fields=("name", "zdroj", "typ", "velikost"),
                     sort=sort, order=order, page=page, size=size)

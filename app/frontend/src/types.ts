@@ -59,6 +59,8 @@ export interface EntityCard {
   vazby_in: RelLink[];
   sheet?: any;
   sheet_error?: string;
+  obrazky?: string[];
+  nahledy?: string[];
 }
 
 export interface PageData {

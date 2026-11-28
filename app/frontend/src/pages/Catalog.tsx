@@ -5,6 +5,7 @@ import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight } from "lucide-react";
 import { get } from "../api";
 import { BookA } from "lucide-react";
 import { PageHeader } from "../components/ui";
+import { SpeciesCard } from "../components/SpeciesGallery";
 
 type Row = Record<string, unknown>;
 type Col = { label: string; sort?: string; fn: (r: Row) => unknown };
@@ -136,6 +137,11 @@ export default function Catalog() {
   const [sort, setSort] = useState("name");
   const [order, setOrder] = useState<"asc" | "desc">("asc");
   const [page, setPage] = useState(1);
+  const [view, setView] = useState<"cards" | "table">(() => {
+    try { return localStorage.getItem("druhy-view") === "table" ? "table" : "cards"; }
+    catch { return "cards"; }
+  });
+  useEffect(() => { try { localStorage.setItem("druhy-view", view); } catch { /* soukromé prohlížení */ } }, [view]);
   const size = 50;
 
   useEffect(() => { setSort("name"); setOrder("asc"); setPage(1); setQ(""); setQInput(""); }, [kind]);
@@ -183,7 +189,25 @@ export default function Catalog() {
           </Link>
         ))}
       </div>
-      <div className="card overflow-x-auto">
+      {kind === "druhy" && <div className="druh-view-toolbar font-ui">
+        <div className="seg" aria-label="Zobrazení druhů">
+          <button type="button" className={view === "cards" ? "on" : ""} aria-pressed={view === "cards"} onClick={() => setView("cards")}>Karty</button>
+          <button type="button" className={view === "table" ? "on" : ""} aria-pressed={view === "table"} onClick={() => setView("table")}>Tabulka</button>
+        </div>
+        <label>Řadit podle <select className="input !w-auto" value={sort} onChange={e => { setSort(e.target.value); setPage(1); }}>
+          {def.cols.filter(c => c.sort).map(c => <option key={c.sort} value={c.sort}>{c.label}</option>)}
+        </select></label>
+        <button type="button" className="btn" onClick={() => { setOrder(order === "asc" ? "desc" : "asc"); setPage(1); }}>{order === "asc" ? "Vzestupně ↑" : "Sestupně ↓"}</button>
+      </div>}
+      {kind === "druhy" && view === "cards" ? <>
+        <div className="druh-card-grid">{items.map(it => <SpeciesCard key={String(it.id)} species={{
+          name: String(it.name), url: String(it.url), velikost: String(it.velikost || ""), rychlost: String(it.rychlost || ""), zdroj: String(it.zdroj || ""),
+          obrazky: it.obrazky as string[] | undefined, nahledy: it.nahledy as string[] | undefined,
+        }} />)}</div>
+        {!items.length && !data.isLoading && !data.error && <p className="p-4">Nic nenalezeno.</p>}
+        {data.isLoading && <p className="p-4" role="status">Načítám…</p>}
+        {data.error && <p className="p-4 text-red-400" role="alert">{data.error.message}</p>}
+      </> : <div className="card overflow-x-auto">
         <table className="w-full text-sm font-ui">
           <thead>
             <tr className="border-b border-[var(--line)] text-left">
@@ -219,7 +243,7 @@ export default function Catalog() {
         )}
         {data.isLoading && <div className="p-4 text-sm text-[var(--ink-3)]">Načítám…</div>}
         {data.error && <div className="p-4 text-sm text-red-400">{data.error.message}</div>}
-      </div>
+      </div>}
       {pages > 1 && (
         <div className="flex items-center gap-2 mt-3 font-ui text-sm justify-center">
           <button className="btn !py-1 !px-2" disabled={page <= 1} onClick={() => setPage(page - 1)}>
