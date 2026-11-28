@@ -610,11 +610,14 @@ body.boj-max .app-topbar, body.boj-max .sb-wrap { display: none !important }
 .encounter-order article { display:flex;gap:4px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #334155;padding:8px 0; }.encounter-order article>span { flex:1;min-width:90px; }.encounter-order article small { color:#94a3b8; }.encounter-order button { font-size:10px;padding:4px; }.encounter-order>small { color:#94a3b8;font-size:10px; }
 .encounter-effects article { display:grid;gap:4px;background:#142030;border:1px solid #334155;border-radius:8px;padding:10px;margin:6px 0; }.encounter-effects article span,.encounter-effects article small { color:#a6b8c6; }.encounter-effects article button { justify-self:start; }
 .battle-turn-ring { transform-box:fill-box;transform-origin:center;animation:battleTurnRing 2.4s ease-in-out infinite;filter:drop-shadow(0 0 3px #f8d477); }
-.boj-init-item.on { animation:battleTurnChip 2.4s ease-in-out infinite; }
+.boj-init-item.on { position:relative; }
+.boj-init-item.on::after { content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 12px #f8d47730;animation:battleTurnChip 2.4s ease-in-out infinite;will-change:opacity; }
+.battle-preparing * { animation-play-state:paused!important; }
+.battle-preparing .map-animated-scene,.battle-preparing .boj-map,.battle-preparing [data-tactical-surface="tokens"] { visibility:hidden; }
 @keyframes battleTurnRing { 50% { opacity:.6;transform:scale(1.08); } }
-@keyframes battleTurnChip { 50% { box-shadow:inset 0 0 12px #f8d47730; } }
-html[data-map-animations="off"] .battle-turn-ring,html[data-map-animations="off"] .boj-init-item.on { animation:none; }
-@media(prefers-reduced-motion:reduce) { .battle-turn-ring,.boj-init-item.on { animation:none!important; } }
+@keyframes battleTurnChip { 0%,100% { opacity:0; } 50% { opacity:1; } }
+html[data-map-animations="off"] .battle-turn-ring,html[data-map-animations="off"] .boj-init-item.on::after { animation:none; }
+@media(prefers-reduced-motion:reduce) { .battle-turn-ring,.boj-init-item.on::after { animation:none!important; } }
 @media(max-width:600px) { .battle-tactical-controls { left:48px;top:8px;max-width:220px;padding:5px;gap:3px; }.battle-tactical-controls button { min-height:34px;padding:4px 7px; }.battle-hover-odds { top:auto;bottom:164px;right:8px;width:200px; }.boj-page .combat-target-hud { top:120px;width:164px;padding:8px; }.boj-page .map-live-controls { top:76px;right:8px; } }
 .combat-pending { position:absolute;z-index:24;left:64px;top:94px;width:262px;max-height:42%;overflow:auto;border:1px solid #475569aa;border-radius:12px;background:#0b1422f2;color:#e2e8f0;box-shadow:0 8px 30px #0006;font:12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
 .combat-pending>header { display:flex;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #334155;letter-spacing:.03em; }

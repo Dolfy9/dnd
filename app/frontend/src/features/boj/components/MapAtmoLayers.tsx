@@ -127,7 +127,7 @@ export function PublicIlluminationMask({id,illumination,width,height}:{id:string
   </mask>;
 }
 
-export const MapAtmosphereLayer = memo(function MapAtmosphereLayer({ map, doors, animated=true, illumination }: { map: MapV2; doors?: Record<string, boolean>; animated?:boolean; illumination?:Record<string,string> }) {
+export const MapAtmosphereLayer = memo(function MapAtmosphereLayer({ map, doors, animated=true, illumination, onBaked }: { map: MapV2; doors?: Record<string, boolean>; animated?:boolean; illumination?:Record<string,string>; onBaked?:(ready:boolean)=>void }) {
   const { assets } = useMapManifests();
   const uid = useId().replace(/:/g, "");
   const darknessMask = illumination ? `url(#${uid}public)` : undefined;
@@ -146,6 +146,7 @@ export const MapAtmosphereLayer = memo(function MapAtmosphereLayer({ map, doors,
   const current=useRef<typeof bitmaps>(),urls=useRef(new Set<string>());
   const [failed, setFailed] = useState(false);
   const empty = ambient === 1 && !lights.length && !map.atmosfera?.vineta;
+  useEffect(() => { onBaked?.(empty || bitmaps?.key===key || failed); }, [empty,bitmaps?.key,key,failed,onBaked]);
   useEffect(()=>()=>{urls.current.forEach(url=>URL.revokeObjectURL(url));urls.current.clear();},[]);
   useEffect(()=>{
     if(!previous)return;

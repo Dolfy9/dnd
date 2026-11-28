@@ -2,7 +2,7 @@
    drag&drop s live path preview + OA, zóny, terén painting, osvětlení, fog,
    multi-select, kontextové menu, move&attack preview, metr, FX.
    Všechny mapové popisky jsou counter-scaled → konstantní on-screen velikost. */
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { BattleMapData, StavBoje, Token, AttackDef, FxEvent, EffectPreset } from "../types";
 import TokenCoin, { CoinDefs } from "./TokenCoin";
 import FxLayer from "./FxLayer";
@@ -20,7 +20,7 @@ import { layoutLabels, movementOverlay, provokingPathCells, reachCells, threatCe
 import { hpDescription } from "./combatHudModel";
 import { isInteractiveTarget } from "./shortcuts";
 import { dmgStyle } from "./visual";
-import { ZoneShape, ZonePatterns, LightingLayer, FogLayer, viewportRegion } from "./MapLayers";
+import { ZoneShape, ZonePatterns, LightingLayer, FogLayer } from "./MapLayers";
 import { MapAtmosphereLayer } from "./MapAtmoLayers";
 import { BattleTerrain } from "./BattleTerrain";
 import { AnimationButton, WeatherPicker, MapWeatherOverlay } from "./MapMotion";
@@ -30,8 +30,9 @@ import { ZoomIn, ZoomOut, Maximize2, Crosshair, X } from "lucide-react";
 import {sourceAt,sourceMap,sourceOn} from "../model/sourceState";
 import {doorAt} from "../model/doorHit";
 import { fogPlayerState } from "../model/fog";
-import { FogMemory, useFogRaster } from "./FogSurface";
-import { StaticMapSurface } from "./StaticMapSurface";
+import { useFogRaster } from "./FogSurface";
+import { StaticMapSurface, StaticRasterReady } from "./StaticMapSurface";
+import { PlayerFogCanvas } from "./PlayerFogCanvas";
 
 export type Tool = "select" | "measure" | "zone" | "paint" | "fog" | "fog-room" | "light" | "kresba";
 
@@ -106,19 +107,13 @@ export default function BattleMap(p: Props) {
   const [sourceMenu,setSourceMenu]=useState<{id:string;x:number;y:number}|null>(null);
   const weatherMap = useMemo(() => ({ ...map, pocasi: S.pocasi ?? (map as MapV2).pocasi } as MapV2), [map,S.pocasi]);
   const { W, H } = mapSize(map);
-  const fogRaster = useFogRaster(S.fog, W, H), fogId = useId().replace(/:/g, "");
+  const fogRaster = useFogRaster(S.fog, W, H);
+  const [atmosphereReady,setAtmosphereReady] = useState(false);
   const restricted = !p.dm && !!S.fog?.on;
-  const liveMask = restricted ? fogRaster?.visible : undefined;
-  const liveSvgMask = restricted ? `url(#${fogId}live)` : undefined;
+  const liveSvgMask = undefined;
   const PX = 48;
   const svgRef = useRef<SVGSVGElement>(null);
   const [view, setView] = useState<{ x: number; y: number; k: number } | null>(null);
-  const [viewport,setViewport]=useState<{width:number;height:number}>();
-  useEffect(()=>{
-    const node=svgRef.current;if(!node)return;
-    const observer=new ResizeObserver(()=>{const r=node.getBoundingClientRect();setViewport({width:r.width,height:r.height});});
-    observer.observe(node);return()=>observer.disconnect();
-  },[]);
   const [hoverCell, setHoverCell] = useState<[number, number] | null>(null);
   const [hoverTok, setHoverTok] = useState<string | null>(null);
   const [showMovement, setShowMovement] = useState(true);
@@ -269,7 +264,6 @@ export default function BattleMap(p: Props) {
   const cs = clamp(1 / V.k, 0.55, 2.4);          // counter-scale pro popisky
   const zoomPct = Math.round(V.k / Math.max(0.01, kCover()) * 100);
   const rNow = svgRef.current?.getBoundingClientRect();
-  const surface=viewportRegion(V,viewport || {width:typeof window==="undefined"?W*PX:window.innerWidth,height:typeof window==="undefined"?H*PX:window.innerHeight},W*PX,H*PX,PX);
   const plateClamp: [number, number] | undefined = rNow
     ? [-V.x / V.k + 8, (rNow.width - V.x) / V.k - 8]
     : undefined;
@@ -535,11 +529,8 @@ export default function BattleMap(p: Props) {
   const cursorCls = p.targeting ? "cur-pointer" : p.tool === "measure" || p.tool === "zone" ? "cur-cell" : p.tool !== "select" ? "cur-copy" : "";
 
   return (
-    <div className="boj-maparea">
-      {restricted && <div data-tactical-surface="memory" style={{position:"absolute",inset:0,overflow:"hidden",contain:"strict",willChange:"transform",pointerEvents:"none"}}><div className="battle-fog-memory-board" style={{ width: W * 24, height: H * 24, transform: `translate(${V.x}px,${V.y}px) scale(${V.k * PX / 24})`, maskImage: fogRaster?.memory ? `url("${fogRaster.memory}")` : "linear-gradient(transparent,transparent)", maskSize: "100% 100%" }}>
-        <FogMemory map={map as MapV2} S={S} image={img || undefined} base={base} />
-      </div></div>}
-      <MapAnimatedScene raster map={map as MapV2} view={V} px={PX} dm={p.dm} visibilityMask={liveMask} illustration={!!img} overrides={S.teren} doors={S.dvere} details={<>
+    <StaticRasterReady.Provider value={atmosphereReady}><div className={`boj-maparea${atmosphereReady?"":" battle-preparing"}`}>
+      <MapAnimatedScene raster map={map as MapV2} view={V} px={PX} dm={p.dm} illustration={!!img} overrides={S.teren} doors={S.dvere} details={<>
         <MapElevationLayer map={map as MapV2} />
         <MapGridLayer map={map as MapV2} W={W} H={H} />
         <MapDrawingLayer map={map as MapV2} dm={p.dm} />
@@ -554,9 +545,6 @@ export default function BattleMap(p: Props) {
       <svg ref={svgRef} tabIndex={-1} className={`boj-map ${cursorCls}`} data-tactical-surface="areas">
         <CoinDefs />
         <ZonePatterns />
-        {restricted && <defs><mask id={fogId + "live"} maskUnits="userSpaceOnUse" {...surface} style={{ maskType: "alpha" }}>
-          {liveMask && <image href={liveMask} width={W * PX} height={H * PX} preserveAspectRatio="none" />}
-        </mask></defs>}
         <g transform={`translate(${V.x},${V.y}) scale(${V.k})`}>
           {/* v2 vrstvy jsou v jednotkách 24 px/buňka → škálovaná skupina na bitevní PX */}
           <g transform={`scale(${PX / 24})`}>
@@ -658,18 +646,18 @@ export default function BattleMap(p: Props) {
       </svg>
       <svg className="boj-map" data-tactical-surface="lighting" style={{pointerEvents:"none",contain:"strict",willChange:"transform"}}>
         <g transform={`translate(${V.x},${V.y}) scale(${V.k})`} mask={liveSvgMask} pointerEvents="none">
-            <g transform={`scale(${PX / 24})`}><MapAtmosphereLayer map={map as MapV2} doors={S.dvere} illumination={S.playerLightCells} /></g>
+            <g transform={`scale(${PX / 24})`}><MapAtmosphereLayer map={map as MapV2} doors={S.dvere} illumination={S.playerLightCells} onBaked={setAtmosphereReady} /></g>
             <StaticMapSurface name="lighting" revision={JSON.stringify([map,S.lightLevel,S.lights,S.playerLightCells,S.zones,S.tok,S.dvere,p.dm])} width={W*PX} height={H*PX}><LightingLayer S={S} map={map} px={PX} W={W} H={H} dm={p.dm} /></StaticMapSurface>
         </g>
       </svg>
-      <svg className={`boj-map ${cursorCls}`} data-tactical-surface="tokens" style={{pointerEvents:"none"}}>
-        <g transform={`translate(${V.x},${V.y}) scale(${V.k})`} pointerEvents="auto">
+      <div data-tactical-surface="tokens" style={{position:"absolute",inset:0,pointerEvents:"none"}}>
           {[...S.tok].sort((a2, b2) => Number(a2.dead) - Number(b2.dead)).map((t) => {
             if (t.x == null) return null;
             const isTarget = p.targeting && !p.targeting.area && t.id !== p.targeting.srcId && !t.dead;
             const ev = isTarget && srcTok ? targetStatus(S, map, srcTok, t, p.targeting!.atk) : null;
             return (
-              <g key={t.id} className={isTarget ? (ev?.highlighted ? "boj-targetable" : "boj-untargetable") : caught.some(c => c.id === t.id) ? "boj-area-caught" : ""}
+              <svg key={t.id} className={cursorCls} viewBox={`${t.x*PX-PX*2.5} ${(t.y??0)*PX-PX*2.5} ${(t.s+5)*PX} ${(t.s+5)*PX}`} style={{position:"absolute",left:V.x+(t.x*PX-PX*2.5)*V.k,top:V.y+((t.y??0)*PX-PX*2.5)*V.k,width:(t.s+5)*PX*V.k,height:(t.s+5)*PX*V.k,contain:"strict",willChange:"transform",pointerEvents:"none"}}>
+              <g pointerEvents="auto" className={isTarget ? (ev?.highlighted ? "boj-targetable" : "boj-untargetable") : caught.some(c => c.id === t.id) ? "boj-area-caught" : ""}
                 onDragOver={(e) => { if (e.dataTransfer.types.includes("text/preset")) { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; } }}
                 onDrop={(e) => { const pid = e.dataTransfer.getData("text/preset"); if (pid) { e.preventDefault(); e.stopPropagation(); p.onPresetDrop?.(t.id, pid); } }}>
                 {ev && <title>{ev.reason || (ev.longRange ? "Dlouhý dostřel · nevýhoda" : "Legální cíl")} · {ev.dist} ft · {ev.coverText}</title>}
@@ -684,9 +672,12 @@ export default function BattleMap(p: Props) {
                     <text textAnchor="middle" y={9} fontSize={10} fill="#cbd5e1">{ev.coverText} · {ev.dist} ft</text>
                   </Pill>
                 )}
-              </g>
+              </g></svg>
             );
           })}
+      </div>
+      <svg className={`boj-map ${cursorCls}`} data-tactical-surface="labels" style={{pointerEvents:"none"}}>
+        <g transform={`translate(${V.x},${V.y}) scale(${V.k})`}>
           <g className="intent-ghosts" pointerEvents="none" mask={liveSvgMask}>
             {(p.intentPreview || []).map((ghost, i) => {
               const actor = byId(S, ghost.tokenId);
@@ -726,7 +717,7 @@ export default function BattleMap(p: Props) {
       </svg>
       <svg className="boj-map" data-tactical-surface="fog" style={{pointerEvents:"none",contain:"strict",willChange:"transform"}}>
         <g transform={`translate(${V.x},${V.y}) scale(${V.k})`}>
-          <StaticMapSurface name="fog" revision={JSON.stringify([S.fog,p.dm,p.fogOverlay])} width={W*PX} height={H*PX}><FogLayer S={S} px={PX} W={W} H={H} dm={p.dm} overlay={p.fogOverlay} mask={p.dm ? fogRaster?.invisible : fogRaster?.unknown} /></StaticMapSurface>
+          {p.dm && <StaticMapSurface name="fog" revision={JSON.stringify([S.fog,p.dm,p.fogOverlay])} width={W*PX} height={H*PX}><FogLayer S={S} px={PX} W={W} H={H} dm={p.dm} overlay={p.fogOverlay} mask={fogRaster?.invisible} /></StaticMapSurface>}
           {p.dm && p.tool === "fog-room" && (map as MapV2).interiery?.map(room => <polygon key={room.id} points={room.poly.map(([x,y]) => `${x*PX},${y*PX}`).join(" ")} fill={p.fogRoom === room.id ? "#fbbf2433" : "#c4b5fd11"} stroke={p.fogRoom === room.id ? "#fbbf24" : "#c4b5fd"} strokeWidth={2} strokeDasharray="6 4" pointerEvents="none" />)}
           {p.dm && hoverSource && (()=>{const source=map.objekty?.find(o=>o.id===hoverSource) || map.svetla?.find(l=>l.id===hoverSource);return source?<g className="source-marker" data-source-hover={source.id} pointerEvents="none" transform={`translate(${source.x*PX},${source.y*PX}) scale(${1/V.k})`}><circle r={12}/><text y={3}>{sourceOn(source)?"◉":"○"}</text></g>:null;})()}
         </g>
@@ -743,7 +734,8 @@ export default function BattleMap(p: Props) {
         <b>{infoTarget!.nazev}</b><span>{infoAttack.nazev} · {hoverEval.dist} ft · {hoverEval.coverText}</span>
         <strong>{hoverEval.highlighted ? p.dm ? `${Math.round(hoverEval.hitChance * 100)} % zásah${hoverEval.longRange ? " · nevýhoda" : ""}` : "Odhad zásahu určuje PJ" : hoverEval.reason}</strong>
       </aside>}
-      <MapWeatherOverlay map={weatherMap} view={V} px={PX} visibilityMask={liveMask} />
+      <MapWeatherOverlay map={weatherMap} view={V} px={PX} />
+      {restricted && <PlayerFogCanvas map={map as MapV2} S={S} image={img || undefined} base={base} view={V} px={PX} visible={fogRaster?.visible} memory={fogRaster?.memory}/>}
       {p.dm && sourceMenu && <><div style={{position:"fixed",inset:0,zIndex:100}} onPointerDown={()=>setSourceMenu(null)}/><div role="menu" aria-label="Stav zdroje" className="boj-ctx" style={{position:"fixed",left:Math.min(sourceMenu.x,window.innerWidth-240),top:Math.min(sourceMenu.y,window.innerHeight-80),zIndex:101}} onKeyDown={e=>{if(e.key==="Escape")setSourceMenu(null);}}><button role="menuitem" autoFocus onClick={()=>{p.onSource?.(sourceMenu.id);setSourceMenu(null);}}>Zapnout / vypnout zdroj</button></div></>}
       <div className="map-live-controls"><AnimationButton />{p.dm && p.onWeather && <WeatherPicker compact map={map as MapV2} value={weatherMap.pocasi} onChange={p.onWeather} />}</div>
 
@@ -771,6 +763,6 @@ export default function BattleMap(p: Props) {
       {drag?.id && drag.moved && (
         <div className="boj-draghint">Alt = teleport · Shift = nucený přesun · W / pravé tlačítko = bod trasy · Esc = zrušit</div>
       )}
-    </div>
+    </div></StaticRasterReady.Provider>
   );
 }

@@ -1,10 +1,21 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { act, create } from "react-test-renderer";
-import { StaticMapSurface } from "../components/StaticMapSurface";
+import { StaticMapSurface, StaticRasterReady } from "../components/StaticMapSurface";
 import { rasterizeAtmosphere } from "./atmosphereRaster";
 
 vi.mock("./atmosphereRaster", () => ({ rasterizeAtmosphere: vi.fn() }));
 afterEach(() => { vi.restoreAllMocks(); vi.mocked(rasterizeAtmosphere).mockReset(); });
+
+it("defers background surface raster work until the atmosphere bake finishes",async()=>{
+  const bake=vi.mocked(rasterizeAtmosphere).mockResolvedValue("blob:ready");
+  vi.spyOn(URL,"revokeObjectURL").mockImplementation(()=>{});
+  const surface=<StaticMapSurface revision="gate" width={2} height={2} name="grid"><rect/></StaticMapSurface>;
+  let tree:ReturnType<typeof create>;
+  await act(async()=>{tree=create(<StaticRasterReady.Provider value={false}>{surface}</StaticRasterReady.Provider>);});
+  expect(bake).not.toHaveBeenCalled();
+  await act(async()=>tree!.update(<StaticRasterReady.Provider value>{surface}</StaticRasterReady.Provider>));
+  expect(bake).toHaveBeenCalledTimes(1);act(()=>tree!.unmount());
+});
 
 it("reuses a static surface across hover/camera renders and replaces it only for a new revision", async () => {
   const bake=vi.mocked(rasterizeAtmosphere).mockResolvedValue("blob:first");
