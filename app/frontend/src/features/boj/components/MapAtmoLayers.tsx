@@ -53,8 +53,8 @@ export const MapPaintLayer = memo(function MapPaintLayer({ map, preview }: { map
 export function visualLights(map: MapV2, assets: Record<string, AssetEntry> = {}) {
   return [...(map.svetla || []), ...objectLights(map,assets).map(o => ({
     id: "object-" + o.id, x: o.x, y: o.y, bright: o.bright, dim: o.dim, zap:o.zap,
-    color: resolveAnimation({...o,zap:true},assets[o.asset])==="portal"?"#789bff":"#ffac52", intenzita: 1, blikani: o.anim!==false,
-    efekt: o.anim===false?"zadny" as const:resolveAnimation(o,assets[o.asset])==="ohen"?"plamen" as const:"mihot" as const,
+    color: o.color ?? (resolveAnimation({...o,zap:true},assets[o.asset])==="portal"?"#789bff":"#ffac52"), intenzita: o.intenzita ?? 1, blikani: o.anim!==false, stiny: o.stiny,
+    efekt: o.efekt ?? (o.anim===false?"zadny" as const:resolveAnimation(o,assets[o.asset])==="ohen"?"plamen" as const:"mihot" as const),
   }))].filter(l => l.zap!==false && Number.isFinite(l.x) && Number.isFinite(l.y)).map(normalizeLight).map(l => ({ ...l, color: color(l.color), intenzita: clamp(l.intenzita ?? 1, 1),
     bright: clamp(l.bright, 0, 500) / 5 * PX,
     radius: (clamp(l.bright, 0, 500) + clamp(l.dim, 0, 500)) / 5 * PX }));

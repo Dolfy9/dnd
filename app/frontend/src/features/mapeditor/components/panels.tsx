@@ -121,6 +121,10 @@ export function PropertiesPanel({ map, selObj, push, onDelete, objects, assets, 
         <>
           <h4>Zeď</h4>
           <WallPicker value={selWall.typ} onChange={typ => push(m => { m.steny!.find(w => w.id === selObj.id)!.typ = typ; })} />
+          {selWall.typ === "door" && <label>Vzhled dveří<select aria-label="Vzhled dveří" value={selWall.art || ""} onChange={e => push(m => { m.steny!.find(w => w.id === selObj.id)!.art = e.target.value || undefined; })}>
+            <option value="">Výchozí dveře</option>
+            {Object.values(assets).filter(a => /dver|mriz|portcullis/.test(a.id) || a.id === selWall.art).map(a => <option key={a.id} value={a.id}>{a.nazev}</option>)}
+          </select></label>}
           <label className="me-ctx-chk"><input type="checkbox" checked={!!selWall.open} onChange={(e) => push((m) => { m.steny!.find((w) => w.id === selObj.id)!.open = e.target.checked; })} /> otevřené</label>
           <label className="me-ctx-chk"><input type="checkbox" checked={!!selWall.locked} onChange={(e) => push((m) => { m.steny!.find((w) => w.id === selObj.id)!.locked = e.target.checked; })} /> zamčené</label>
         </>

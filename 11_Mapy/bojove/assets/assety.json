@@ -3836,6 +3836,253 @@
     "gen11"
    ],
    "cover": 3
+  },
+  {
+   "id": "kat-ossuary-wall",
+   "nazev": "Kostnicová stěna s nikami",
+   "kategorie": "Katakomby",
+   "src": "bojove/assets/Katakomby/kat-ossuary-wall.webp",
+   "varianty": [
+    "bojove/assets/Katakomby/varianty/kat-ossuary-wall-v1.webp",
+    "bojove/assets/Katakomby/varianty/kat-ossuary-wall-v2.webp"
+   ],
+   "w": 4,
+   "h": 1.2,
+   "vyska": 2.8,
+   "tags": [
+    "Katakomby",
+    "gen12"
+   ],
+   "custom": false
+  },
+  {
+   "id": "kat-sarcophagus-open",
+   "nazev": "Otevřený sarkofág",
+   "kategorie": "Katakomby",
+   "src": "bojove/assets/Katakomby/kat-sarcophagus-open.webp",
+   "varianty": [
+    "bojove/assets/Katakomby/varianty/kat-sarcophagus-open-v1.webp",
+    "bojove/assets/Katakomby/varianty/kat-sarcophagus-open-v2.webp"
+   ],
+   "w": 1.6,
+   "h": 3,
+   "vyska": 1,
+   "tags": [
+    "Katakomby",
+    "gen12"
+   ],
+   "custom": false,
+   "cover": 2,
+   "difficult": true
+  },
+  {
+   "id": "kat-sarcophagus-lid-broken",
+   "nazev": "Rozlomené víko sarkofágu",
+   "kategorie": "Katakomby",
+   "src": "bojove/assets/Katakomby/kat-sarcophagus-lid-broken.webp",
+   "varianty": [
+    "bojove/assets/Katakomby/varianty/kat-sarcophagus-lid-broken-v1.webp",
+    "bojove/assets/Katakomby/varianty/kat-sarcophagus-lid-broken-v2.webp"
+   ],
+   "w": 2,
+   "h": 2.5,
+   "vyska": 0.25,
+   "tags": [
+    "Katakomby",
+    "gen12"
+   ],
+   "custom": false,
+   "cover": 2,
+   "difficult": true
+  },
+  {
+   "id": "kat-burial-alcove-coffin",
+   "nazev": "Pohřební výklenek s rakví",
+   "kategorie": "Katakomby",
+   "src": "bojove/assets/Katakomby/kat-burial-alcove-coffin.webp",
+   "varianty": [
+    "bojove/assets/Katakomby/varianty/kat-burial-alcove-coffin-v1.webp",
+    "bojove/assets/Katakomby/varianty/kat-burial-alcove-coffin-v2.webp"
+   ],
+   "w": 2,
+   "h": 3,
+   "vyska": 2.4,
+   "tags": [
+    "Katakomby",
+    "gen12"
+   ],
+   "custom": false
+  },
+  {
+   "id": "kat-skull-candles",
+   "nazev": "Lebky se stékajícím voskem",
+   "kategorie": "Katakomby",
+   "src": "bojove/assets/Katakomby/kat-skull-candles.webp",
+   "varianty": [
+    "bojove/assets/Katakomby/varianty/kat-skull-candles-v1.webp",
+    "bojove/assets/Katakomby/varianty/kat-skull-candles-v2.webp"
+   ],
+   "w": 1,
+   "h": 1,
+   "vyska": 0.4,
+   "tags": [
+    "Katakomby",
+    "gen12"
+   ],
+   "custom": false,
+   "srcVyp": "bojove/assets/Katakomby/kat-skull-candles-vyp.webp",
+   "prepinatelny": true,
+   "anim": "ohen",
+   "light": {
+    "bright": 5,
+    "dim": 10,
+    "color": "#ffba70",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false
+   }
+  },
+  {
+   "id": "kat-cave-in-rubble",
+   "nazev": "Zával pohřební síně",
+   "kategorie": "Katakomby",
+   "src": "bojove/assets/Katakomby/kat-cave-in-rubble.webp",
+   "varianty": [
+    "bojove/assets/Katakomby/varianty/kat-cave-in-rubble-v1.webp",
+    "bojove/assets/Katakomby/varianty/kat-cave-in-rubble-v2.webp"
+   ],
+   "w": 5,
+   "h": 4,
+   "vyska": 2,
+   "tags": [
+    "Katakomby",
+    "gen12"
+   ],
+   "custom": false,
+   "cover": 2,
+   "difficult": true
+  },
+  {
+   "id": "kat-brazier-green",
+   "nazev": "Zelená spektrální žárovnice",
+   "kategorie": "Katakomby",
+   "src": "bojove/assets/Katakomby/kat-brazier-green.webp",
+   "varianty": [
+    "bojove/assets/Katakomby/varianty/kat-brazier-green-v1.webp",
+    "bojove/assets/Katakomby/varianty/kat-brazier-green-v2.webp"
+   ],
+   "w": 1.1,
+   "h": 1.1,
+   "vyska": 1,
+   "tags": [
+    "Katakomby",
+    "gen12"
+   ],
+   "custom": false,
+   "srcVyp": "bojove/assets/Katakomby/kat-brazier-green-vyp.webp",
+   "prepinatelny": true,
+   "anim": "ohen",
+   "light": {
+    "bright": 5,
+    "dim": 10,
+    "color": "#91ff82",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false
+   }
+  },
+  {
+   "id": "kat-portcullis",
+   "nazev": "Železná padací mříž",
+   "kategorie": "Katakomby",
+   "src": "bojove/assets/Katakomby/kat-portcullis.webp",
+   "varianty": [
+    "bojove/assets/Katakomby/varianty/kat-portcullis-v1.webp",
+    "bojove/assets/Katakomby/varianty/kat-portcullis-v2.webp"
+   ],
+   "w": 2,
+   "h": 0.8,
+   "vyska": 2.5,
+   "tags": [
+    "Katakomby",
+    "gen12"
+   ],
+   "custom": false
+  },
+  {
+   "id": "kat-necro-altar",
+   "nazev": "Nekromantův oltář",
+   "kategorie": "Katakomby",
+   "src": "bojove/assets/Katakomby/kat-necro-altar.webp",
+   "varianty": [
+    "bojove/assets/Katakomby/varianty/kat-necro-altar-v1.webp",
+    "bojove/assets/Katakomby/varianty/kat-necro-altar-v2.webp"
+   ],
+   "w": 3,
+   "h": 3,
+   "vyska": 1.2,
+   "tags": [
+    "Katakomby",
+    "gen12"
+   ],
+   "custom": false
+  },
+  {
+   "id": "kat-spirit-wisps",
+   "nazev": "Bloudící duše",
+   "kategorie": "Katakomby",
+   "src": "bojove/assets/Katakomby/kat-spirit-wisps.webp",
+   "w": 4,
+   "h": 3,
+   "vyska": 0,
+   "blocks": false,
+   "z": 12,
+   "blend": "screen",
+   "anim": "duse",
+   "prepinatelny": true,
+   "tags": [
+    "Katakomby",
+    "gen12"
+   ],
+   "custom": false
+  },
+  {
+   "id": "kat-ground-mist",
+   "nazev": "Přízemní kryptová mlha",
+   "kategorie": "Katakomby",
+   "src": "bojove/assets/Katakomby/kat-ground-mist.webp",
+   "w": 7,
+   "h": 4,
+   "vyska": 0,
+   "blocks": false,
+   "z": 12,
+   "blend": "screen",
+   "anim": "mlha",
+   "prepinatelny": true,
+   "tags": [
+    "Katakomby",
+    "gen12"
+   ],
+   "custom": false
+  },
+  {
+   "id": "kat-dust-shaft",
+   "nazev": "Prach v paprsku",
+   "kategorie": "Katakomby",
+   "src": "bojove/assets/Katakomby/kat-dust-shaft.webp",
+   "w": 4,
+   "h": 6,
+   "vyska": 0,
+   "blocks": false,
+   "z": 12,
+   "blend": "screen",
+   "anim": "prach",
+   "prepinatelny": true,
+   "tags": [
+    "Katakomby",
+    "gen12"
+   ],
+   "custom": false
   }
  ]
 }

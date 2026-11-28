@@ -18,6 +18,7 @@ export interface MapWall {
   typ: WallTyp;
   open?: boolean;            // výchozí stav dveří
   locked?: boolean;
+  art?: string;
 }
 
 /** Objekt na mapě (stamp / vlastní obrázek). x,y = střed v buňkách (float). */
@@ -39,7 +40,7 @@ export interface MapObject {
   stin?: boolean;
   vyska?: number;
   difficult?: boolean;       // těžký terén
-  light?: { bright: number; dim: number };
+  light?: Pick<MapLightV2, "bright" | "dim" | "color" | "intenzita" | "efekt" | "stiny">;
   dmOnly?: boolean;
 }
 

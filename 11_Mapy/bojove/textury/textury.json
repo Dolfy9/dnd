@@ -305,6 +305,18 @@
    "nazev": "Zahrada – zastíněný jetel a květy",
    "src": "bojove/textury/t-zahrada-trava-stin.webp",
    "cells": 4
+  },
+  {
+   "id": "kat-ossuary-floor",
+   "nazev": "Zaprášené kostnicové desky",
+   "src": "bojove/textury/kat-ossuary-floor.webp",
+   "cells": 4
+  },
+  {
+   "id": "kat-catacomb-masonry",
+   "nazev": "Staré katakombové zdivo",
+   "src": "bojove/textury/kat-catacomb-masonry.webp",
+   "cells": 4
   }
  ]
 }

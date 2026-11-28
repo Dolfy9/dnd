@@ -1,0 +1,31 @@
+import {expect,it} from "vitest";
+import {renderToStaticMarkup} from "react-dom/server";
+import {MapAnimatedScene,sceneObjectVisible,waterBounds,waterMask} from "../components/MapAnimatedScene";
+import {setManifests} from "../components/MapV2Layers";
+import type {MapV2} from "./mapV2";
+
+const map:MapV2={id:"large",nazev:"Test",podklad:"krypta",mrizka:Array(60).fill(".".repeat(80))};
+it("bounds water compositing to the wet region rather than the full map",()=>{
+ expect(waterBounds(map)).toBeUndefined();
+ const wet={...map,malba:[{id:"pool",t:"melka-voda",p:[[20,10],[25,15]] as [number,number][],poly:true,b:1,o:1,h:1}]};
+ expect(waterBounds(wet)).toEqual({left:480,top:240,width:120,height:120});
+ const html=renderToStaticMarkup(<MapAnimatedScene map={wet} view={{x:0,y:0,k:1}} lights={false}>{null}</MapAnimatedScene>);
+ expect(decodeURIComponent(waterMask(wet,waterBounds(wet)))).toContain('width="120" height="120" viewBox="480 240 120 120"');
+ expect(html).toContain("mask-size:100% 100%");
+ expect(waterBounds({...map,mrizka:["..~.","...."]})).toEqual({left:48,top:0,width:24,height:24});
+});
+it("culls only sprites wholly outside the viewport, including rotation and glow margins",()=>{
+ const view={x:0,y:0,k:1},viewport={width:400,height:300};
+ expect(sceneObjectVisible(4,4,1,1,view,24,viewport)).toBe(true);
+ expect(sceneObjectVisible(60,50,1,1,view,24,viewport)).toBe(false);
+ expect(sceneObjectVisible(-1,4,2,3,view,24,viewport)).toBe(true);
+ expect(sceneObjectVisible(60,50,1,1,{x:-1400,y:-1100,k:1},24,viewport)).toBe(true);
+ expect(sceneObjectVisible(60,50,1,1,view,24)).toBe(true);
+});
+it("uses bounded SVG viewports for static screen overlays and retains missing-art fallback",()=>{
+ setManifests({fx:{id:"fx",nazev:"FX",src:"fx.webp",blend:"screen"}},{});
+ const m={...map,objekty:[{id:"fx1",asset:"fx",x:20,y:20,w:3,h:2},{id:"missing",asset:"unknown",x:2,y:2,w:1,h:1}]};
+ const html=renderToStaticMarkup(<MapAnimatedScene map={m} view={{x:0,y:0,k:1}} lights={false}>{null}</MapAnimatedScene>);
+ expect(html).toContain("viewBox=");expect(html).toContain("mix-blend-mode:screen");expect(html).toContain('fill="#8a6a44"');
+ expect(html).not.toContain('width="1920" height="1440" style="mix-blend-mode:screen"');
+});

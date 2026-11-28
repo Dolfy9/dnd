@@ -25,6 +25,12 @@
 .map-anim-portal { transform-box: fill-box; transform-origin: center; animation: map-portal 32s linear infinite; }
 .map-anim-ohen { transform-box: fill-box; transform-origin: center; animation: map-fire 2.7s ease-in-out infinite; }
 .map-anim-zare { animation: map-glow 5s ease-in-out infinite; }
+.map-anim-mlha { animation: crypt-mist 37s ease-in-out infinite alternate; }
+.map-anim-duse { animation: crypt-wisps 23s ease-in-out infinite alternate; }
+.map-anim-prach { animation: crypt-dust 31s ease-in-out infinite alternate; }
+@keyframes crypt-mist { from { transform:translate(-4%,1%);opacity:.6; } to { transform:translate(4%,-2%);opacity:.9; } }
+@keyframes crypt-wisps { 0% { transform:translate(-3%,2%);opacity:.5; } 55% { opacity:1; } 100% { transform:translate(3%,-3%);opacity:.65; } }
+@keyframes crypt-dust { from { transform:translateY(-1%);opacity:.45; } to { transform:translateY(2%);opacity:.75; } }
 .map-anim-voda, .map-water-drift { animation: map-water 18s linear infinite alternate; }
 @keyframes map-sway { 0%,100% { transform: rotate(-1.4deg) scale(1); } 50% { transform: rotate(1.4deg) scale(1.015); } }
 @keyframes map-portal { from { transform: rotate(0deg); opacity: .82; } 50% { opacity: 1; } to { transform: rotate(360deg); opacity: .82; } }
@@ -63,7 +69,8 @@
 .me-canvas.tool-interier { cursor: crosshair; }
 .map-scene-static { position: absolute; inset: 0; overflow: visible; }
 .me-canvas, .boj-map { position: relative; }
-.map-dom-sprite { position: absolute; pointer-events: none; }
+.map-dom-sprite { position: absolute; pointer-events: none; will-change:transform; }
+.map-dom-sprite [class*="map-anim-"] { will-change:transform,opacity; }
 .map-dom-sprite > img:not(.map-dom-glow) { filter: drop-shadow(0px 1px 1px #000a) drop-shadow(0px 2px 3px #0005); }
 .map-dom-sprite > img { position: absolute; width: 100%; height: 100%; object-fit: contain; }
 .map-dom-sprite > .map-dom-glow { left: -30%; top: -30%; width: 160%; height: 160%; opacity: .35; }

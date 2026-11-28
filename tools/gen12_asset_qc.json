@@ -1,0 +1,150 @@
+{
+ "source": "gen12",
+ "sprites": {
+  "kat-ossuary-wall": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.92081,
+   "source_sha256": "615dd34a949970840218d399b10090a30011b59bf046ca2d748e2fefc10d3a20"
+  },
+  "kat-ossuary-wall-v1": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.92081,
+   "source_sha256": "615dd34a949970840218d399b10090a30011b59bf046ca2d748e2fefc10d3a20"
+  },
+  "kat-ossuary-wall-v2": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.92081,
+   "source_sha256": "615dd34a949970840218d399b10090a30011b59bf046ca2d748e2fefc10d3a20"
+  },
+  "kat-sarcophagus-open": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.71018,
+   "source_sha256": "fd1f5ea12e3fb6eacf98a791837c4d64aa56f261196e8675b3ef680d9a24ebd6"
+  },
+  "kat-sarcophagus-open-v1": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.71018,
+   "source_sha256": "fd1f5ea12e3fb6eacf98a791837c4d64aa56f261196e8675b3ef680d9a24ebd6"
+  },
+  "kat-sarcophagus-open-v2": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.71018,
+   "source_sha256": "fd1f5ea12e3fb6eacf98a791837c4d64aa56f261196e8675b3ef680d9a24ebd6"
+  },
+  "kat-sarcophagus-lid-broken": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.78181,
+   "source_sha256": "55cfc159d3e29eb674e2984762ee2fa4c34a90d8946035dbcb1b22c8dfa11e58"
+  },
+  "kat-sarcophagus-lid-broken-v1": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.78181,
+   "source_sha256": "55cfc159d3e29eb674e2984762ee2fa4c34a90d8946035dbcb1b22c8dfa11e58"
+  },
+  "kat-sarcophagus-lid-broken-v2": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.78181,
+   "source_sha256": "55cfc159d3e29eb674e2984762ee2fa4c34a90d8946035dbcb1b22c8dfa11e58"
+  },
+  "kat-burial-alcove-coffin": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.94749,
+   "source_sha256": "b5706628f0d062d5bc83f53308e048da2805b34b013e98f071612d7101631dac"
+  },
+  "kat-burial-alcove-coffin-v1": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.94749,
+   "source_sha256": "b5706628f0d062d5bc83f53308e048da2805b34b013e98f071612d7101631dac"
+  },
+  "kat-burial-alcove-coffin-v2": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.94749,
+   "source_sha256": "b5706628f0d062d5bc83f53308e048da2805b34b013e98f071612d7101631dac"
+  },
+  "kat-skull-candles": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.671,
+   "source_sha256": "fb3e1840489bd83dc482d35280c34ced6408e5381ebf010f666d0e4b83ab23a1"
+  },
+  "kat-skull-candles-v1": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.671,
+   "source_sha256": "fb3e1840489bd83dc482d35280c34ced6408e5381ebf010f666d0e4b83ab23a1"
+  },
+  "kat-skull-candles-v2": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.671,
+   "source_sha256": "fb3e1840489bd83dc482d35280c34ced6408e5381ebf010f666d0e4b83ab23a1"
+  },
+  "kat-cave-in-rubble": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.73357,
+   "source_sha256": "9ab200fb22c45c44592a1172f7cbda2cd1e27c7cece9f3030f4a9957dc456ca4"
+  },
+  "kat-cave-in-rubble-v1": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.73357,
+   "source_sha256": "9ab200fb22c45c44592a1172f7cbda2cd1e27c7cece9f3030f4a9957dc456ca4"
+  },
+  "kat-cave-in-rubble-v2": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.73357,
+   "source_sha256": "9ab200fb22c45c44592a1172f7cbda2cd1e27c7cece9f3030f4a9957dc456ca4"
+  },
+  "kat-brazier-green": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.47391,
+   "source_sha256": "85065e075647c20e5e4dfbcacb0755b9ee53007463d1c77970650b4991bb0900"
+  },
+  "kat-brazier-green-v1": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.47391,
+   "source_sha256": "85065e075647c20e5e4dfbcacb0755b9ee53007463d1c77970650b4991bb0900"
+  },
+  "kat-brazier-green-v2": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.47391,
+   "source_sha256": "85065e075647c20e5e4dfbcacb0755b9ee53007463d1c77970650b4991bb0900"
+  },
+  "kat-portcullis": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.54745,
+   "source_sha256": "4813f09f968e6dcfc15221bd960bf83bf8765f976400c9d18be2620015dbc340"
+  },
+  "kat-portcullis-v1": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.54745,
+   "source_sha256": "4813f09f968e6dcfc15221bd960bf83bf8765f976400c9d18be2620015dbc340"
+  },
+  "kat-portcullis-v2": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.54745,
+   "source_sha256": "4813f09f968e6dcfc15221bd960bf83bf8765f976400c9d18be2620015dbc340"
+  },
+  "kat-necro-altar": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.70501,
+   "source_sha256": "02206e1b758a7f62e2566a5430f547739238d13c7a4247cf10b37454744d5821"
+  },
+  "kat-necro-altar-v1": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.70501,
+   "source_sha256": "02206e1b758a7f62e2566a5430f547739238d13c7a4247cf10b37454744d5821"
+  },
+  "kat-necro-altar-v2": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.70501,
+   "source_sha256": "02206e1b758a7f62e2566a5430f547739238d13c7a4247cf10b37454744d5821"
+  }
+ },
+ "textures": {
+  "kat-ossuary-floor": {
+   "seam_x": 0.0,
+   "seam_y": 0.0
+  },
+  "kat-catacomb-masonry": {
+   "seam_x": 0.0,
+   "seam_y": 0.0
+  }
+ }
+}

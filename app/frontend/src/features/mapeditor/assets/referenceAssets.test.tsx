@@ -44,7 +44,7 @@ it("screens effects against terrain in static previews and the live scene, leavi
  setManifests(assets,{});
  const map={id:"m",nazev:"M",podklad:"dungeon" as const,mrizka:["........"],objekty:[{id:"effect",asset:"ov-svetlusky",x:2,y:2,w:3,h:3,z:-1}]};
  expect(renderToStaticMarkup(<svg><MapObjectLayer map={map}/></svg>)).toContain("mix-blend-mode:screen");
- expect(renderToStaticMarkup(<MapAnimatedScene map={map} view={{x:0,y:0,k:1}} lights={false}>{null}</MapAnimatedScene>)).toMatch(/class="map-scene-static"[^>]*style="mix-blend-mode:screen"/);
+ expect(renderToStaticMarkup(<MapAnimatedScene map={map} view={{x:0,y:0,k:1}} lights={false}>{null}</MapAnimatedScene>)).toMatch(/class="map-scene-static"[^>]*viewBox="[^"]+"[^>]*style="[^"]*mix-blend-mode:screen/);
  const ordinary={...map,objekty:[{...map.objekty[0],asset:"p-lodka"}]};
  expect(renderToStaticMarkup(<svg><MapObjectLayer map={ordinary}/></svg>)).not.toContain("mix-blend-mode:screen");
  expect(renderToStaticMarkup(<VariantStrip entry={assets["ov-svetlusky"]} onChange={()=>{}}/>).match(/mix-blend-mode:screen/g)).toHaveLength(4);

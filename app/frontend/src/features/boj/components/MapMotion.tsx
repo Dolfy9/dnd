@@ -6,7 +6,7 @@ import { terrainTexture } from "../model/terrainArt";
 import "./mapAtmo.css";
 
 export const FX = "/repo/11_Mapy/bojove/fx/";
-const animationTypes = new Set(["voda", "portal", "vitr", "ohen", "zare"]);
+const animationTypes = new Set(["voda", "portal", "vitr", "ohen", "zare", "mlha", "duse", "prach"]);
 export function resolveAnimation(object: Pick<MapObject, "anim" | "zap">, asset?: AssetEntry): string {
   if(object.zap===false)return "";
   const value = object.anim !== undefined ? object.anim : asset?.anim ||

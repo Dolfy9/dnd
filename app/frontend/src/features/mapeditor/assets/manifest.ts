@@ -13,9 +13,9 @@ export interface AssetEntry {
   blend?: "screen";
   vyska?: number;
   blocks?: boolean; cover?: 2 | 3; difficult?: boolean;
-  light?: { bright: number; dim: number };
+  light?: { bright: number; dim: number; color?: string; intenzita?: number; efekt?: "zadny"; stiny?: boolean };
   tags?: string[]; custom?: boolean;
-  anim?: "voda" | "portal" | "vitr" | "ohen" | "zare";
+  anim?: "voda" | "portal" | "vitr" | "ohen" | "zare" | "mlha" | "duse" | "prach";
 }
 export interface TextureEntry { id: string; nazev: string; src: string; cells: number }
 

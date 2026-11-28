@@ -30,7 +30,7 @@ it("defaults legacy sources on and round-trips explicit map and battle source st
 
 it("classifies all manifest lights/animations and supplied off artwork as toggleable",()=>{
  const imported=Object.values(sourceAssets).filter(a=>a.srcVyp);
- expect(imported).toHaveLength(20);
+ expect(imported).toHaveLength(22);
  for(const a of Object.values(sourceAssets))if(a.light || a.anim || a.srcVyp)expect(a.prepinatelny).toBe(true);
  for(const a of imported){expect(toggleable({...torch,asset:a.id},a)).toBe(true);expect(a.srcVyp).toMatch(/-vyp\.webp$/);}
  expect(toggleable({...torch,asset:"bedna"},sourceAssets.bedna)).toBe(false);
@@ -112,4 +112,26 @@ it("swings straight and angled door leaves about their first endpoint, using bat
   expect(open).toContain('translate(72,72) rotate(');expect(open).toContain('transform:rotate(-85deg);transform-origin:0px 0px');
  }
  expect(renderToStaticMarkup(<MapWallLayer map={{...map,steny:[]}}/>)).not.toContain('source-door-leaf');
+});
+
+it("keeps selected door artwork, uses legacy fallback for missing artwork and handles no doors",()=>{
+ setManifests(sourceAssets,{});
+ const m:MapV2={...map,steny:[{id:"gate",a:[3,3],b:[5,3],typ:"door",art:"kat-portcullis"}]};
+ expect(renderToStaticMarkup(<MapWallLayer map={m}/>)).toContain(sourceAssets["kat-portcullis"].src);
+ expect(migrateMap(m).steny![0].art).toBe("kat-portcullis");
+ m.steny![0].art="missing";
+ expect(renderToStaticMarkup(<MapWallLayer map={m}/>)).toContain(sourceAssets["gen2-dvere"].src);
+ expect(renderToStaticMarkup(<MapWallLayer map={{...m,steny:[]}}/>)).toBe("");
+});
+
+it("retains spectral colors and static light budgets while sources still switch off",()=>{
+ const m:MapV2={...map,objekty:[{...torch,id:"green",asset:"kat-brazier-green"},{...torch,id:"warm",asset:"kat-skull-candles"}],svetla:[]};
+ expect(visualLights(m,sourceAssets)).toEqual(expect.arrayContaining([expect.objectContaining({color:"#91ff82",efekt:"zadny",stiny:false}),expect.objectContaining({color:"#ffba70"})]));
+ toggleSources(m,new Set(["green"]),sourceAssets);
+ expect(visualLights(m,sourceAssets)).toHaveLength(1);
+ expect(mechanicalLights(state(),m)).toHaveLength(1);
+ expect(resolveAnimation({},sourceAssets["kat-ground-mist"])).toBe("mlha");
+ expect(resolveAnimation({},sourceAssets["kat-spirit-wisps"])).toBe("duse");
+ expect(resolveAnimation({anim:false},sourceAssets["kat-spirit-wisps"])).toBe("");
+ expect(resolveAnimation({zap:false},sourceAssets["kat-ground-mist"])).toBe("");
 });

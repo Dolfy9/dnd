@@ -103,6 +103,7 @@ export const MapWallLayer = memo(function MapWallLayer({ map, doors, onDoor, dm,
         <image href={assetUrl(texture.src)} width={PX * 2} height={PX * 2} />
       </pattern></defs>}
       {steny.map((w) => {
+        const artwork = (w.art && assets[w.art]) || door;
         if (w.typ === "secret" && !dm && !(revealedSecrets && revealedSecrets[w.id])) return null;
         const st = WALL_STYLE[w.typ] || WALL_STYLE.wall;
         const open = w.typ === "door" && (doors?.[w.id] ?? w.open);
@@ -127,7 +128,7 @@ export const MapWallLayer = memo(function MapWallLayer({ map, doors, onDoor, dm,
               <g transform={`translate(${x1},${y1}) rotate(${angle})`}>
                 <g className="source-door-leaf" data-door-open={!!open} style={{transform:`rotate(${open?DOOR_OPEN_ANGLE:0}deg)`,transformOrigin:"0px 0px"}}>
                   <rect x={0} y={-2} width={length} height={4} rx={1} fill="#6b4f30" stroke="#292524" strokeWidth={.8}/>
-                  {door && <image data-door-art href={assetUrl(door.src)} x={0} y={-5} width={length} height={10} preserveAspectRatio="none"/>}
+                  {artwork && <image data-door-art href={assetUrl(artwork.src)} x={0} y={-5} width={length} height={10} preserveAspectRatio="none"/>}
                   <circle cx={Math.max(0,length-3)} cy={0} r={1.3} fill={w.locked?"#fbbf24":"#d6bd7d"}/>
                 </g>
                 <circle r={2.1} fill="#252328" stroke="#b19a70" strokeWidth={.6}/>
