@@ -1,4 +1,5 @@
 const embeddedImages = new Map<string, Promise<string>>();
+const bakedImages = new Map<string, Promise<{dark:Blob;glow:Blob}>>();
 
 export function atmosphereBitmapSize(width: number, height: number, dpr: number, cap: number) {
   const w = Number.isFinite(width) ? Math.max(1, width) : 1;
@@ -32,9 +33,11 @@ export async function embedSvgImages(svg:string) {
   return svg.replace(href,(_,prefix:string,url:string)=>prefix+data.get(url)+'"');
 }
 
-export async function rasterizeAtmosphere(svg: string, width: number, height: number, dpr: number, cap: number) {
+async function rasterizeAtmosphereBlob(svg: string, width: number, height: number, dpr: number, cap: number) {
   const size = atmosphereBitmapSize(width, height, dpr, cap);
-  const source = await embedSvgImages(svg);
+  const source = (await embedSvgImages(svg)).replace(/<svg\b[^>]*>/,root=>root
+    .replace(/\s(?:width|height)="[^"]*"/g,"")
+    .replace(/>$/,` width="${size.width}" height="${size.height}">`));
   const url = URL.createObjectURL(new Blob([source], { type: "image/svg+xml" }));
   try {
     const image = new Image();
@@ -50,19 +53,26 @@ export async function rasterizeAtmosphere(svg: string, width: number, height: nu
     context.drawImage(image, 0, 0, size.width, size.height);
     const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(
       result => result ? resolve(result) : reject(new Error("Atmosphere bitmap unavailable")), "image/png"));
-    return URL.createObjectURL(blob);
+    return blob;
   } finally {
     URL.revokeObjectURL(url);
   }
 }
 
-export async function bakeAtmosphere(dark: string, glow: string, width: number, height: number, dpr: number, preview = false) {
-  const results = await Promise.allSettled([
-    rasterizeAtmosphere(dark, width, height, dpr, preview ? 1024 : 4096),
-    rasterizeAtmosphere(glow, width, height, dpr, preview ? 512 : 2048),
-  ]);
-  if (results[0].status === "fulfilled" && results[1].status === "fulfilled")
-    return { dark: results[0].value, glow: results[1].value };
-  for (const result of results) if (result.status === "fulfilled") URL.revokeObjectURL(result.value);
-  throw new Error("Atmosphere bake failed");
+export async function rasterizeAtmosphere(svg: string, width: number, height: number, dpr: number, cap: number) {
+  return URL.createObjectURL(await rasterizeAtmosphereBlob(svg,width,height,dpr,cap));
+}
+
+export async function bakeAtmosphere(dark: string, glow: string, width: number, height: number, dpr: number, preview = false, cacheKey?:string) {
+  const key=cacheKey===undefined?undefined:JSON.stringify([cacheKey,width,height,dpr,preview]);
+  let pending=key===undefined?undefined:bakedImages.get(key);
+  if(!pending){
+    pending=Promise.all([
+      rasterizeAtmosphereBlob(dark,width,height,dpr,1024),
+      rasterizeAtmosphereBlob(glow,width,height,dpr,preview?512:768),
+    ]).then(([dark,glow])=>({dark,glow})).catch(()=>{if(key!==undefined)bakedImages.delete(key);throw new Error("Atmosphere bake failed");});
+    if(key!==undefined){bakedImages.set(key,pending);if(bakedImages.size>4)bakedImages.delete(bakedImages.keys().next().value!);}
+  }
+  const result=await pending;
+  return {dark:URL.createObjectURL(result.dark),glow:URL.createObjectURL(result.glow)};
 }

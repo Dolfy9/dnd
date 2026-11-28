@@ -3,6 +3,7 @@ import {renderToStaticMarkup} from "react-dom/server";
 import {MapAnimatedScene,sceneObjectVisible,waterBounds,waterMask} from "../components/MapAnimatedScene";
 import {setManifests} from "../components/MapV2Layers";
 import type {MapV2} from "./mapV2";
+import {viewportMaskStyle} from "../components/MapMotion";
 
 const map:MapV2={id:"large",nazev:"Test",podklad:"krypta",mrizka:Array(60).fill(".".repeat(80))};
 it("bounds water compositing to the wet region rather than the full map",()=>{
@@ -21,6 +22,13 @@ it("culls only sprites wholly outside the viewport, including rotation and glow 
  expect(sceneObjectVisible(-1,4,2,3,view,24,viewport)).toBe(true);
  expect(sceneObjectVisible(60,50,1,1,{x:-1400,y:-1100,k:1},24,viewport)).toBe(true);
  expect(sceneObjectVisible(60,50,1,1,view,24)).toBe(true);
+});
+it("masks the viewport once with map-aligned non-repeating fog while panning and zooming",()=>{
+ expect(viewportMaskStyle(undefined,{x:0,y:0,k:1},1920,1440)).toEqual({});
+ expect(viewportMaskStyle("fog.png",{x:-230,y:80,k:.9},1920,1440,48)).toEqual({maskImage:'url("fog.png")',maskSize:"3456px 2592px",maskPosition:"-230px 80px",maskRepeat:"no-repeat"});
+ const html=renderToStaticMarkup(<MapAnimatedScene map={map} view={{x:-230,y:80,k:.9}} visibilityMask="fog.png" lights={false}>{null}</MapAnimatedScene>);
+ expect(html).toMatch(/class="map-animated-scene"[^>]*mask-image/);
+ expect(html).not.toMatch(/class="map-scene-board"[^>]*mask-image/);
 });
 it("uses bounded SVG viewports for static screen overlays and retains missing-art fallback",()=>{
  setManifests({fx:{id:"fx",nazev:"FX",src:"fx.webp",blend:"screen"}},{});

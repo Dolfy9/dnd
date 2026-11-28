@@ -36,6 +36,10 @@ class CatacombTest(unittest.TestCase):
         self.assertTrue(any(w["typ"]=="secret" for w in m["steny"]))
         self.assertGreater(sum(w["a"][0]!=w["b"][0] and w["a"][1]!=w["b"][1] for w in m["steny"]),30)
         self.assertGreater(sum(p["h"]<.5 for p in m["malba"]),10)
+        for texture in ["melka-voda","hluboka-voda","mramor"]:
+            patches=[p for p in m["malba"] if p["t"]==texture]
+            self.assertTrue(patches)
+            self.assertTrue(all(p["h"]<=.2 and p["b"]>=2.6 for p in patches))
         self.assertTrue(all(l.get("efekt")=="zadny" for l in m["svetla"]))
 
     def test_all_halls_and_corridors_connect_with_open_doors(self):

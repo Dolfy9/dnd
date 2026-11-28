@@ -4,7 +4,7 @@ import type { StavBoje } from "../types";
 import { assetUrl, assetSrc, type AssetEntry } from "../../mapeditor/assets/manifest";
 import { terrainProp, terrainTexture } from "../model/terrainArt";
 import { MapObjectLayer, useMapManifests } from "./MapV2Layers";
-import { animationPhase, FX, resolveAnimation } from "./MapMotion";
+import { animationPhase, FX, resolveAnimation, viewportMaskStyle } from "./MapMotion";
 import { MapAnimatedLights } from "./MapAnimatedLights";
 import {contactShadowPlan,MapContactShadows} from "./MapContactShadows";
 import {MapRouteLayer} from "./MapRouteLayer";
@@ -63,8 +63,8 @@ export const MapAnimatedScene = memo(function MapAnimatedScene({ map, view, px =
       {["portal","ohen","zare"].includes(source?resolveAnimation({...source,zap:true},assets[source.asset]):anim) && <img className={`map-dom-glow map-anim-${anim === "ohen" ? "ohen" : "zare"}`} src="/repo/11_Mapy/bojove/ovl/zar.webp" alt="" />}
       {source?<SourceArtwork object={source} asset={assets[source.asset]} src={src} className={`map-anim-${anim}`} style={{animationDelay:`${animationPhase(id)}s`,filter:directional.has(id)||!castsShadow(source,assets[source.asset])?"none":undefined}}/>:<img src={src} alt="" className={`map-anim-${anim}`} style={{animationDelay:`${animationPhase(id)}s`,filter:directional.has(id)||map.objekty?.some(o=>o.id===id&&!castsShadow(o,assets[o.asset]))?"none":undefined}} />}
     </div>;
-  return <div ref={sceneRef} className="map-animated-scene" aria-hidden="true"><div className="map-scene-board" style={{
-    width:W,height:H,transform:`translate(${view.x}px,${view.y}px) scale(${view.k*px/24})`,maskImage:visibilityMask ? `url("${visibilityMask}")` : undefined,maskSize:"100% 100%",
+  return <div ref={sceneRef} className="map-animated-scene" aria-hidden="true" style={viewportMaskStyle(visibilityMask,view,W,H,px)}><div className="map-scene-board" style={{
+    width:W,height:H,transform:`translate(${view.x}px,${view.y}px) scale(${view.k*px/24})`,
   }}>
     <svg className="map-scene-static" width={W} height={H}>{children}</svg>
     {mask && waterBox && visible((waterBox.left+waterBox.width/2)/24,(waterBox.top+waterBox.height/2)/24,waterBox.width/24,waterBox.height/24) && <div className="map-dom-water" style={{inset:"auto",...waterBox,maskImage:mask,maskSize:"100% 100%"}} data-map-water><div style={{backgroundImage:`url(${FX}vlny-tiche.webp)`}} className="map-water-drift" /></div>}

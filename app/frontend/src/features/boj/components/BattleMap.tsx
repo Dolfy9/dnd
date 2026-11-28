@@ -20,7 +20,7 @@ import { layoutLabels, movementOverlay, provokingPathCells, reachCells, threatCe
 import { hpDescription } from "./combatHudModel";
 import { isInteractiveTarget } from "./shortcuts";
 import { dmgStyle } from "./visual";
-import { ZoneShape, ZonePatterns, LightingLayer, FogLayer } from "./MapLayers";
+import { ZoneShape, ZonePatterns, LightingLayer, FogLayer, viewportRegion } from "./MapLayers";
 import { MapAtmosphereLayer } from "./MapAtmoLayers";
 import { BattleTerrain } from "./BattleTerrain";
 import { AnimationButton, WeatherPicker, MapWeatherOverlay } from "./MapMotion";
@@ -112,6 +112,12 @@ export default function BattleMap(p: Props) {
   const PX = 48;
   const svgRef = useRef<SVGSVGElement>(null);
   const [view, setView] = useState<{ x: number; y: number; k: number } | null>(null);
+  const [viewport,setViewport]=useState<{width:number;height:number}>();
+  useEffect(()=>{
+    const node=svgRef.current;if(!node)return;
+    const observer=new ResizeObserver(()=>{const r=node.getBoundingClientRect();setViewport({width:r.width,height:r.height});});
+    observer.observe(node);return()=>observer.disconnect();
+  },[]);
   const [hoverCell, setHoverCell] = useState<[number, number] | null>(null);
   const [hoverTok, setHoverTok] = useState<string | null>(null);
   const [showMovement, setShowMovement] = useState(true);
@@ -262,6 +268,7 @@ export default function BattleMap(p: Props) {
   const cs = clamp(1 / V.k, 0.55, 2.4);          // counter-scale pro popisky
   const zoomPct = Math.round(V.k / Math.max(0.01, kCover()) * 100);
   const rNow = svgRef.current?.getBoundingClientRect();
+  const surface=viewportRegion(V,viewport || {width:typeof window==="undefined"?W*PX:window.innerWidth,height:typeof window==="undefined"?H*PX:window.innerHeight},W*PX,H*PX,PX);
   const plateClamp: [number, number] | undefined = rNow
     ? [-V.x / V.k + 8, (rNow.width - V.x) / V.k - 8]
     : undefined;
@@ -545,7 +552,7 @@ export default function BattleMap(p: Props) {
            onPointerUp={up} onDoubleClick={dbl} onPointerLeave={leave} onContextMenu={ctx} style={{ touchAction: "none" }}>
         <CoinDefs />
         <ZonePatterns />
-        {restricted && <defs><mask id={fogId + "live"} maskUnits="userSpaceOnUse" x={0} y={0} width={W * PX} height={H * PX} style={{ maskType: "alpha" }}>
+        {restricted && <defs><mask id={fogId + "live"} maskUnits="userSpaceOnUse" {...surface} style={{ maskType: "alpha" }}>
           {liveMask && <image href={liveMask} width={W * PX} height={H * PX} preserveAspectRatio="none" />}
         </mask></defs>}
         <g transform={`translate(${V.x},${V.y}) scale(${V.k})`}>
@@ -647,7 +654,7 @@ export default function BattleMap(p: Props) {
           })()}
           <g mask={liveSvgMask} pointerEvents="none">
             <g transform={`scale(${PX / 24})`}><MapAtmosphereLayer map={map as MapV2} doors={S.dvere} illumination={S.playerLightCells} /></g>
-            <LightingLayer S={S} map={map} px={PX} W={W} H={H} dm={p.dm} />
+            <LightingLayer S={S} map={map} px={PX} W={W} H={H} dm={p.dm} region={surface} />
           </g>
           {[...S.tok].sort((a2, b2) => Number(a2.dead) - Number(b2.dead)).map((t) => {
             if (t.x == null) return null;
@@ -707,7 +714,7 @@ export default function BattleMap(p: Props) {
             </g>
           )}
           <g mask={liveSvgMask}><FxLayer events={p.fx} px={PX} k={V.k} onDone={p.onFxDone} shakingIds={new Set()} /></g>
-          <FogLayer S={S} px={PX} W={W} H={H} dm={p.dm} overlay={p.fogOverlay} mask={p.dm ? fogRaster?.invisible : fogRaster?.unknown} />
+          <FogLayer S={S} px={PX} W={W} H={H} dm={p.dm} overlay={p.fogOverlay} mask={p.dm ? fogRaster?.invisible : fogRaster?.unknown} region={surface} />
           {p.dm && p.tool === "fog-room" && (map as MapV2).interiery?.map(room => <polygon key={room.id} points={room.poly.map(([x,y]) => `${x*PX},${y*PX}`).join(" ")} fill={p.fogRoom === room.id ? "#fbbf2433" : "#c4b5fd11"} stroke={p.fogRoom === room.id ? "#fbbf24" : "#c4b5fd"} strokeWidth={2} strokeDasharray="6 4" pointerEvents="none" />)}
           {p.dm && hoverSource && (()=>{const source=map.objekty?.find(o=>o.id===hoverSource) || map.svetla?.find(l=>l.id===hoverSource);return source?<g className="source-marker" data-source-hover={source.id} pointerEvents="none" transform={`translate(${source.x*PX},${source.y*PX}) scale(${1/V.k})`}><circle r={12}/><text y={3}>{sourceOn(source)?"◉":"○"}</text></g>:null;})()}
         </g>

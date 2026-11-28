@@ -95,6 +95,7 @@ export function lightAt(S: StavBoje, map: BattleMapData, x: number, y: number): 
     if(shape.tvar==="kuzel" && Math.hypot(dx,dy)>1e-9 && Math.abs((Math.atan2(dy,dx)*180/Math.PI-shape.smer+540)%360-180)>shape.sirka/2+1e-9) continue;
     const d = (shape.tvar==="pruh" ? Math.hypot(Math.max(0,Math.abs(along)-shape.delka/2),across)
       : shape.tvar==="kuzel" ? Math.hypot(dx,dy) : Math.max(Math.abs(dx),Math.abs(dy))) * 5;
+    if(d>Math.max(L.bright,L.bright+L.dim))continue;
     const inDark = obscuredAt(S, ax, ay); // světlo ve tmě nesvítí (Darkness 2024)
     if (inDark) continue;
     const rayOrigin: [number, number] = [ox + (shaped || exact ? 0 : .5), oy + (shaped || exact ? 0 : .5)];

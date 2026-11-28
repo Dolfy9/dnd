@@ -3,6 +3,18 @@ import { lightAt, sightBlocked } from "./lighting";
 import { wallIndex, type MapV2, type MapWall } from "../model/mapV2";
 import type { StavBoje } from "../types";
 
+it("rejects out-of-range sources before checking walls while preserving inclusive range edges",()=>{
+ const map:MapV2={id:"range",nazev:"Dosah",podklad:"krypta",mrizka:[".........."],steny:[{id:"w",a:[5,0],b:[5,1],typ:"wall"}]};
+ let wallReads=0;
+ const state={tok:[],zones:[],lightLevel:"dark",lights:[{id:"l",anchor:[0,0],bright:5,dim:5}],get dvere(){wallReads++;return {};}} as unknown as StavBoje;
+ expect(lightAt(state,map,9,0)).toBe("dark");
+ expect(wallReads).toBe(0);
+ const near=state;
+ expect(lightAt(near,map,1,0)).toBe("bright");
+ expect(lightAt(near,map,2,0)).toBe("dim");
+ expect(lightAt({...near,lights:[]},map,2,0)).toBe("dark");
+});
+
 it("checks every edge at diagonal corners and only crossed edges away from corners", () => {
   const walls: MapWall[] = [
     {id:"e",a:[1,0],b:[1,1],typ:"wall"},

@@ -3,8 +3,9 @@ import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { migrateMap, normalizeLight, type MapV2, type MapPaintStroke } from "./mapV2";
 import { appendPaintPoint, paintStroke } from "../../mapeditor/tools/ops";
-import { MapPaintLayer, MapAtmosphereArtwork, MapAtmosphereLayer, BakedAtmosphere, visualLights, GLOW } from "../components/MapAtmoLayers";
-import { TerenLayer } from "../components/MapLayers";
+import { MapPaintLayer, MapAtmosphereArtwork, MapAtmosphereLayer, BakedAtmosphere, visualLights, GLOW, paintBounds } from "../components/MapAtmoLayers";
+import { TerenLayer, LightingLayer, FogLayer, viewportRegion } from "../components/MapLayers";
+import type {StavBoje} from "../types";
 import { setManifests } from "../components/MapV2Layers";
 
 const base = (): MapV2 => ({ id: "test", nazev: "Les", podklad: "les", mrizka: ["ggg", "g~g", "grg"] });
@@ -75,6 +76,37 @@ describe("free texture stroke operations", () => {
 });
 
 describe("shared image compositing", () => {
+  it("bounds tactical lighting and fog to the viewport without shifting map-space sampling",()=>{
+    const region=viewportRegion({x:-230,y:-210,k:.9},{width:1200,height:800},3840,2880,48);
+    expect(region.x).toBeCloseTo(207.5555556);expect(region.y).toBeCloseTo(185.3333333);
+    expect(region.width).toBeCloseTo(1429.3333333);expect(region.height).toBeCloseTo(984.8888889);
+    expect(viewportRegion({x:10000,y:0,k:1},{width:100,height:100},3840,2880).width).toBe(0);
+    expect(viewportRegion({x:0,y:0,k:NaN},{width:100,height:100},3840,2880)).toEqual({x:0,y:0,width:3840,height:2880});
+    const S={tok:[],zones:[],lights:[],lightLevel:"dark",playerLightCells:{'1,0':'bright'},fog:{on:true,revealed:{}}} as unknown as StavBoje;
+    const m={...base(),mrizka:Array(60).fill('.'.repeat(80))};
+    const html=renderToStaticMarkup(<LightingLayer S={S} map={m} px={48} W={80} H={60} dm={false} region={{x:48,y:0,width:96,height:48}}/>);
+    expect(html.match(/<rect/g)).toHaveLength(1);expect(html).toContain('x="96"');expect(html).not.toContain('x="48"');
+    expect(renderToStaticMarkup(<LightingLayer S={S} map={m} px={48} W={80} H={60} dm={false} region={{x:0,y:0,width:0,height:0}}/>)).toBe('');
+    const fog=renderToStaticMarkup(<FogLayer S={S} px={48} W={80} H={60} dm={false} mask="fog.png" region={{x:48,y:96,width:960,height:720}}/>);
+    expect(fog).toContain('filterUnits="userSpaceOnUse" x="48" y="96" width="960" height="720"');
+    expect(fog).toContain('href="fog.png" width="3840" height="2880"');
+  });
+  it("bounds soft patches including the brush radius and four blur deviations",()=>{
+    const patch={...stroke([[20,20],[22,23]]),b:2,h:.25};
+    const bounds=paintBounds(patch,1920,1440)!;
+    expect(bounds.x).toBeCloseTo(430.08);expect(bounds.y).toBeCloseTo(430.08);
+    expect(bounds.width).toBeCloseTo(147.84);expect(bounds.height).toBeCloseTo(171.84);
+    expect(paintBounds({...patch,p:[]},1920,1440)).toBeUndefined();
+    expect(paintBounds({...patch,p:[[NaN,0]]},1920,1440)).toBeUndefined();
+    expect(paintBounds({...patch,p:[[-100,-100]]},1920,1440)).toBeUndefined();
+    const edge=paintBounds({...patch,p:[[0,0]]},1920,1440)!;
+    expect(edge.x).toBe(0);expect(edge.y).toBe(0);
+    expect(edge.width).toBeCloseTo(49.92);
+    setManifests({},{hlina:{id:"hlina",nazev:"Hlína",src:"hlina.webp",cells:4}});
+    const html=renderToStaticMarkup(<MapPaintLayer map={{...base(),mrizka:Array(60).fill('.'.repeat(80)),malba:[patch]}}/>);
+    expect(html).toContain('filterUnits="userSpaceOnUse" x="430.08"');
+    expect(html).not.toMatch(/<(?:filter|mask|rect)[^>]*width="1920"/);
+  });
   it("renders soft texture strokes, dots and missing image fallbacks safely", () => {
     setManifests({}, { hlina: { id: "hlina", nazev: "Hlína", src: "hlina.webp", cells: 4 } });
     const m = { ...base(), malba: [stroke([[1, 1]]), { ...stroke(), id: "missing", t: "missing" }] };

@@ -37,7 +37,7 @@ describe("atmosphere bitmap baking", () => {
     const result = await bakeAtmosphere("<svg>dark</svg>", "<svg>glow</svg>", 8000, 4000, 2);
     expect(result).toEqual({dark:"blob:test-3",glow:"blob:test-4"});
     expect(create).toHaveBeenCalledTimes(4);
-    expect(draw.mock.calls.map(call=>call.slice(1))).toEqual([[0,0,4096,2048],[0,0,2048,1024]]);
+    expect(draw.mock.calls.map(call=>call.slice(1))).toEqual([[0,0,1024,512],[0,0,768,384]]);
     expect(revoke.mock.calls.flat()).toEqual(["blob:test-1","blob:test-2"]);
   });
 
@@ -50,12 +50,38 @@ describe("atmosphere bitmap baking", () => {
     expect(revoke.mock.calls.flat()).toEqual(["blob:test-1","blob:test-2"]);
   });
 
-  it("releases a successful sibling when either bitmap fails", async () => {
+  it("releases SVGs without allocating output URLs when either bitmap fails", async () => {
     const {revoke,canvas} = setup();
     let count=0;
     canvas.toBlob = callback => callback(++count === 1 ? new Blob(["png"]) : null);
     await expect(bakeAtmosphere("dark", "glow", 10, 10, 1)).rejects.toThrow("bake failed");
-    expect(revoke.mock.calls.flat()).toContain("blob:test-3");
+    expect(revoke.mock.calls.flat()).toEqual(["blob:test-1","blob:test-2"]);
+  });
+
+  it("sizes the SVG raster itself while preserving its map-space viewBox",async()=>{
+    const {create}=setup();
+    await rasterizeAtmosphere('<svg width="8000" height="4000" viewBox="0 0 8000 4000"><rect width="8000" height="4000"/></svg>',8000,4000,2,1024);
+    const source=await (create.mock.calls[0][0] as Blob).text();
+    expect(source).toContain('viewBox="0 0 8000 4000" width="1024" height="512"');
+    expect(source).toContain('<rect width="8000" height="4000"/>');
+  });
+
+  it("shares in-flight bakes while giving each consumer independently owned URLs",async()=>{
+    const {create,draw}=setup();
+    const [a,b]=await Promise.all([bakeAtmosphere('<svg/>','<svg/>',100,100,1,false,'shared'),bakeAtmosphere('<svg/>','<svg/>',100,100,1,false,'shared')]);
+    expect(draw).toHaveBeenCalledTimes(2);
+    expect(a.dark).not.toBe(b.dark);expect(a.glow).not.toBe(b.glow);
+    await bakeAtmosphere('<svg/>','<svg/>',100,100,1,false,'changed');
+    expect(draw).toHaveBeenCalledTimes(4);
+    expect(create).toHaveBeenCalledTimes(10);
+  });
+
+  it("does not retain rejected bakes in the shared cache",async()=>{
+    const {fail}=setup();fail();
+    await expect(bakeAtmosphere('<svg/>','<svg/>',10,10,1,false,'retry')).rejects.toThrow('bake failed');
+    const {draw}=setup();
+    await bakeAtmosphere('<svg/>','<svg/>',10,10,1,false,'retry');
+    expect(draw).toHaveBeenCalledTimes(2);
   });
 
   it("retries unavailable glow images and embeds them before rasterizing", async () => {

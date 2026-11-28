@@ -18,6 +18,15 @@ export { GLOW } from "./MapLightProjection";
 const color = (value?: string) => value && /^#[0-9a-f]{6}$/i.test(value) ? value : "#ffb85c";
 const clamp = (n: number, fallback: number, max = 1) => Number.isFinite(n) ? Math.max(0, Math.min(max, n)) : fallback;
 
+export function paintBounds(s:MapPaintStroke,width:number,height:number) {
+  if(!s.p.length || s.p.some(p=>!p.every(Number.isFinite)))return;
+  const blur=(1-s.h)*s.b*PX*.18,pad=(s.poly?0:s.b*PX/2)+Math.max(1,blur*4);
+  const x=Math.max(0,Math.min(...s.p.map(p=>p[0]*PX))-pad),y=Math.max(0,Math.min(...s.p.map(p=>p[1]*PX))-pad);
+  const right=Math.min(width,Math.max(...s.p.map(p=>p[0]*PX))+pad),bottom=Math.min(height,Math.max(...s.p.map(p=>p[1]*PX))+pad);
+  if(right<=x || bottom<=y)return;
+  return {x,y,width:right-x,height:bottom-y};
+}
+
 export const MapPaintLayer = memo(function MapPaintLayer({ map, preview }: { map: MapV2; preview?: MapPaintStroke }) {
   const { textures } = useMapManifests();
   const uid = useId().replace(/:/g, "");
@@ -26,6 +35,8 @@ export const MapPaintLayer = memo(function MapPaintLayer({ map, preview }: { map
     {(preview ? [...(map.malba || []), preview] : map.malba || []).map((s, i) => {
       const t = textures[s.t];
       if (!t || !s.p.length) return null;
+      const bounds=paintBounds(s,W,H);
+      if(!bounds)return null;
       const id = uid + "-" + i, blur = (1 - s.h) * s.b * PX * .18;
       const d = s.p.map(([x, y], j) => `${j ? "L" : "M"}${x * PX},${y * PX}`).join(" ")
         + (s.poly ? "Z" : s.p.length === 1 ? "l.001,0" : "");
@@ -34,17 +45,17 @@ export const MapPaintLayer = memo(function MapPaintLayer({ map, preview }: { map
           <pattern id={id + "tex"} width={t.cells * PX} height={t.cells * PX} patternUnits="userSpaceOnUse" patternTransform={s.r ? `rotate(${s.r})` : undefined}>
             <image href={assetUrl(t.src)} width={t.cells * PX} height={t.cells * PX} />
           </pattern>
-          <filter id={id + "blur"} filterUnits="userSpaceOnUse" x={-PX * 8} y={-PX * 8} width={W + PX * 16} height={H + PX * 16} colorInterpolationFilters="sRGB">
+          <filter id={id + "blur"} filterUnits="userSpaceOnUse" {...bounds} colorInterpolationFilters="sRGB">
             <feGaussianBlur stdDeviation={blur} />
           </filter>
-          <mask id={id + "mask"} maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" style={{ maskType: "alpha" }} x={0} y={0} width={W} height={H}>
+          <mask id={id + "mask"} maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" style={{ maskType: "alpha" }} {...bounds}>
             <path d={d} fill={s.poly ? "white" : "none"} stroke={s.poly ? "none" : "white"} strokeWidth={s.b * PX} strokeLinecap="round" strokeLinejoin="round"
               filter={blur ? `url(#${id}blur)` : undefined} />
           </mask>
         </defs>
         {s.poly && !blur
           ? <path d={d} fill={`url(#${id}tex)`} opacity={s.o} />
-          : <rect width={W} height={H} fill={`url(#${id}tex)`} mask={`url(#${id}mask)`} opacity={s.o} />}
+          : <rect {...bounds} fill={`url(#${id}tex)`} mask={`url(#${id}mask)`} opacity={s.o} />}
       </g>;
     })}
   </svg>;
@@ -148,7 +159,7 @@ export const MapAtmosphereLayer = memo(function MapAtmosphereLayer({ map, doors,
       try {
         const dark = renderToStaticMarkup(<MapAtmosphereArtwork map={map} doors={doors} animated={animated} layer="darkness" />);
         const glow = renderToStaticMarkup(<MapAtmosphereArtwork map={map} doors={doors} animated={animated} layer="glow" />);
-        const result = await bakeAtmosphere(dark, glow, W, H, dpr, !animated);
+        const result = await bakeAtmosphere(dark, glow, W, H, dpr, !animated, JSON.stringify([key,map.objekty?.map(o=>assets[o.asset])]));
         if (active) {
           urls.current.add(result.dark);urls.current.add(result.glow);
           setPrevious(current.current);current.current={...result,key};setBitmaps(current.current);setFailed(false);

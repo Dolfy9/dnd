@@ -231,15 +231,25 @@ export const TerenLayer = memo(function TerenLayer({ S, map, px, illustration = 
 });
 
 /** Darkness overlay s dírami od světel — pro DM slabší, pro hráče silnější. */
-export function LightingLayer({ S, map, px, W, H, dm }: {
-  S: StavBoje; map: BattleMapData; px: number; W: number; H: number; dm: boolean;
+export function viewportRegion(view:{x:number;y:number;k:number},viewport:{width:number;height:number},width:number,height:number,pad=0) {
+  if(![view.x,view.y,view.k,viewport.width,viewport.height].every(Number.isFinite) || view.k<=0)return {x:0,y:0,width,height};
+  const x=Math.min(width,Math.max(0,-view.x/view.k-pad)),y=Math.min(height,Math.max(0,-view.y/view.k-pad));
+  const right=Math.min(width,(viewport.width-view.x)/view.k+pad),bottom=Math.min(height,(viewport.height-view.y)/view.k+pad);
+  return {x,y,width:Math.max(0,right-x),height:Math.max(0,bottom-y)};
+}
+
+export function LightingLayer({ S, map, px, W, H, dm, region }: {
+  S: StavBoje; map: BattleMapData; px: number; W: number; H: number; dm: boolean; region?:{x:number;y:number;width:number;height:number};
 }) {
   const globalLvl = S.lightLevel || parseLightLevel(map.osvetleni);
+  if(region && (region.width<=0 || region.height<=0))return null;
   const anyDarkZones = (S.zones || []).some((z) => z.blocksLos);
   if (globalLvl === "bright" && !(S.lights || []).length && !S.playerLightCells && !anyDarkZones) return null;
   const alphaBase = globalLvl === "dark" ? (dm ? 0.5 : 0.78) : globalLvl === "dim" ? (dm ? 0.22 : 0.4) : 0;
   const cells: JSX.Element[] = [];
-  for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) {
+  const x0=region?Math.max(0,Math.floor(region.x/px)):0,y0=region?Math.max(0,Math.floor(region.y/px)):0;
+  const x1=region?Math.min(W,Math.ceil((region.x+region.width)/px)):W,y1=region?Math.min(H,Math.ceil((region.y+region.height)/px)):H;
+  for (let x = x0; x < x1; x++) for (let y = y0; y < y1; y++) {
     const lvl = lightAt(S, map, x, y);
     const a = lvl === "dark" ? Math.max(alphaBase, anyDarkZones ? 0.55 : alphaBase) : lvl === "dim" ? alphaBase * 0.55 : 0;
     if (a > 0.01) cells.push(<rect key={`${x},${y}`} x={x * px} y={y * px} width={px} height={px} fill="#030712" opacity={a} />);
@@ -248,14 +258,15 @@ export function LightingLayer({ S, map, px, W, H, dm }: {
 }
 
 /** Fog of war: odhalené buňky průhledné, neodhalené černé (hráči) / tmavé (DM). */
-export function FogLayer({ S, px, W, H, dm, mask, overlay }: { S: StavBoje; px: number; W: number; H: number; dm: boolean; mask?: string; overlay?: boolean }) {
+export function FogLayer({ S, px, W, H, dm, mask, overlay, region }: { S: StavBoje; px: number; W: number; H: number; dm: boolean; mask?: string; overlay?: boolean; region?:{x:number;y:number;width:number;height:number} }) {
   const id = useId().replace(/:/g, "");
   if (!S.fog?.on || (dm && !overlay)) return null;
   const width = W * px, height = H * px;
+  const bounds=region || {x:0,y:0,width,height};
   return <g pointerEvents="none" data-fog-surface={dm ? "gm-overlay" : "player"}>
     <defs>
-      <filter id={id + "soft"}><feGaussianBlur stdDeviation={px * .035} /></filter>
-      <mask id={id + "mask"} maskUnits="userSpaceOnUse" x={0} y={0} width={width} height={height} style={{ maskType: "alpha" }}>
+      <filter id={id + "soft"} filterUnits="userSpaceOnUse" {...bounds}><feGaussianBlur stdDeviation={px * .035} /></filter>
+      <mask id={id + "mask"} maskUnits="userSpaceOnUse" {...bounds} style={{ maskType: "alpha" }}>
         {mask ? <><image href={mask} width={width} height={height} preserveAspectRatio="none" filter={`url(#${id}soft)`} />
           <image href={mask} width={width} height={height} preserveAspectRatio="none" /></> : <rect width={width} height={height} fill="white" />}
       </mask>

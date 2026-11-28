@@ -6,6 +6,10 @@ import { terrainTexture } from "../model/terrainArt";
 import "./mapAtmo.css";
 
 export const FX = "/repo/11_Mapy/bojove/fx/";
+export function viewportMaskStyle(mask:string|undefined,view:{x:number;y:number;k:number},width:number,height:number,px=24):CSSProperties {
+  const scale=view.k*px/24;
+  return mask?{maskImage:`url("${mask}")`,maskSize:`${width*scale}px ${height*scale}px`,maskPosition:`${view.x}px ${view.y}px`,maskRepeat:"no-repeat"}:{};
+}
 const animationTypes = new Set(["voda", "portal", "vitr", "ohen", "zare", "mlha", "duse", "prach"]);
 export function resolveAnimation(object: Pick<MapObject, "anim" | "zap">, asset?: AssetEntry): string {
   if(object.zap===false)return "";
@@ -106,9 +110,9 @@ export const MapWeatherLayer = memo(function MapWeatherLayer({ map }: { map: Map
 export const MapWeatherOverlay = memo(function MapWeatherOverlay({ map, view, px = 24, visibilityMask }: {
   map: MapV2; view: { x: number; y: number; k: number }; px?: number; visibilityMask?: string;
 }) {
-  return <div className="map-weather-overlay" aria-hidden="true"><div style={{
+  return <div className="map-weather-overlay" aria-hidden="true" style={viewportMaskStyle(visibilityMask,view,(map.mrizka[0]?.length || 1)*24,map.mrizka.length*24,px)}><div style={{
     width: (map.mrizka[0]?.length || 1)*24, height: map.mrizka.length*24,
-    transform: `translate(${view.x}px,${view.y}px) scale(${view.k * px / 24})`, transformOrigin: "0 0", maskImage: visibilityMask ? `url("${visibilityMask}")` : undefined, maskSize: "100% 100%",
+    transform: `translate(${view.x}px,${view.y}px) scale(${view.k * px / 24})`, transformOrigin: "0 0",
   }}><MapWeatherLayer map={map} /></div></div>;
 });
 

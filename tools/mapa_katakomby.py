@@ -93,11 +93,14 @@ def generate():
             px,py=s.rng.uniform(x+1,x+w-1),s.rng.uniform(y+1,y+h-1)
             s.paint(s.rng.choice(["teren-rubble","teren-ruiny","kat-ossuary-floor"]),[(px,py),(px+s.rng.uniform(-2,2),py+1.3)],b=2.7,o=.35,h=.2)
     s.rect(52,10,15,10,"melka-voda",",",o=.7)
+    s.m["malba"][-1].update(h=.2,b=2.8)
     s.rect(56,12,7,6,"hluboka-voda","~",o=.75)
+    s.m["malba"][-1].update(h=.15,b=2.6)
     for y in range(10,20):
         for x in range(52,67):
             s.m["vyska"][f"{x},{y}"] = -5
     s.rect(49,40,21,12,"mramor",o=.33)
+    s.m["malba"][-1].update(h=.15,b=3.5)
     s.rect(10,41,15,11,"teren-rubble","u",o=.6)
     boundaries = []
     for horizontal in [True,False]:
