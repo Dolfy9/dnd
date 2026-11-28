@@ -4,6 +4,20 @@ import { atmosphereBitmapSize, bakeAtmosphere, embedSvgImages, rasterizeAtmosphe
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 describe("atmosphere bitmap baking", () => {
+  it("embeds repeated sized artwork once while preserving instance geometry and aspect ratios",async()=>{
+    vi.stubGlobal("fetch",vi.fn(async()=>({ok:true,blob:async()=>new Blob(["deduplicated"])})));
+    vi.stubGlobal("FileReader",class {result="data:image/webp;base64,once";onload=()=>{};readAsDataURL(){queueMicrotask(()=>this.onload());}});
+    vi.stubGlobal("Image",class {naturalWidth=200;naturalHeight=100;onload=()=>{};set src(_:string){queueMicrotask(()=>this.onload());}});
+    const source='<svg><image href="/repo/repeated.webp" x="-10" width="20" height="30" transform="rotate(20)"></image><image href="/repo/repeated.webp" width="80" height="50"/></svg>';
+    const result=await embedSvgImages(source);
+    expect(result.match(/data:image\/webp;base64,once/g)).toHaveLength(1);
+    expect(result).toContain('viewBox="0 0 200 100" preserveAspectRatio="xMidYMid meet"');
+    expect(result).toContain('<use href="#embedded-artwork-0" x="-10" width="20" height="30" transform="rotate(20)"></use>');
+    expect(result).toContain('<use href="#embedded-artwork-0" width="80" height="50"/>');
+    expect(await embedSvgImages('<svg/>')).toBe('<svg/>');
+    vi.stubGlobal("Image",class {onerror=()=>{};set src(_:string){queueMicrotask(()=>this.onerror());}});
+    await expect(embedSvgImages(source)).rejects.toThrow("Artwork image unavailable");
+  });
   it("embeds overlapping image URLs independently without rewriting unrelated SVG text",async()=>{
     vi.stubGlobal("fetch",vi.fn(async(url:string)=>({ok:true,blob:async()=>new Blob([url])})));
     vi.stubGlobal("FileReader",class {result="";onload=()=>{};readAsDataURL(blob:Blob){blob.text().then(t=>{this.result="data:"+t;this.onload();});}});

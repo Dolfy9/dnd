@@ -14,7 +14,7 @@ export const StaticMapSurface = memo(function StaticMapSurface({ revision, width
   useEffect(() => {
     if (!ready) return;
     let active = true, owned: string | undefined;
-    const task=queue.then(()=>active?rasterizeAtmosphere(source, width, height, 1, name==="grid-details"?2048:1024):undefined);
+    const task=queue.then(()=>active?rasterizeAtmosphere(source, width, height, 1, ["grid-details","flat-props"].includes(name)?2048:1024):undefined);
     queue=task.catch(()=>{});
     task.then(url => {
       if(!url)return;

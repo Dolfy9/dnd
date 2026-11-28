@@ -24,7 +24,7 @@ def generate(audit=None):
               "Stav: návrh. Rozsáhlé kostnicové podzemí: úzké chodby, pohřební komory, "
               "zatopená krypta, zával a nekromantův oltář. Smyčky umožňují obchvat; "
               "výklenky poskytují kryt, širší síně prostor pro střetnutí. Připraveno pro fog of war.",
-              1202601, "zadne", .3, "#080e18")
+              1202601, "zadne", .36, "#080e18")
     s.w, s.h = 80, 60
     s.grid = [["#"]*s.w for _ in range(s.h)]
     s.m["atmosfera"]["vineta"] = .2
@@ -209,6 +209,59 @@ def generate(audit=None):
             continue
         size=s.rng.uniform(.4,1.1)
         s.obj(s.rng.choice(accents),x,y,size,size,s.rng.uniform(0,360),blocks=False,stin=False,anim=False,opacity=.65)
+    def flat(asset, x, y, w, h=None, rot=None):
+        options = dict(blocks=False, stin=False, anim=False, difficult=False, z=-12)
+        if asset in ("kat-skull-candles", "svicka"):
+            options["light"] = dict(bright=0, dim=0, intenzita=0, efekt="zadny", stiny=False)
+        return s.obj(asset,x,y,w,h,s.rng.uniform(0,360) if rot is None else rot,**options)
+
+    themes = [
+        ("Kostnice", ["gen2-kosti", "kosti-hromada", "kat-ossuary-wall"]),
+        ("Rodová hrobka", ["gen2-sarkofag", "kat-sarcophagus-lid-broken", "z-urna-kamen"]),
+        ("Kořenová krypta", ["koreny", "d-mech", "pavouk-web"]),
+        ("Síň uren", ["z-urna-kamen", "z-urna-kamen", "d-prasklina"]),
+        ("Zavalený hrob", ["d-sut", "kat-sarcophagus-lid-broken", "kamen"]),
+        ("Svíčková kaple", ["kat-skull-candles", "svicka", "z-socha-kral"]),
+        ("Vlhký výklenek", ["d-kaluz", "d-mech", "gen2-kosti"]),
+        ("Zapomenuté rakve", ["kat-burial-alcove-coffin", "pavouk-web", "z-urna-kamen"]),
+    ]
+    for i,(x,y) in enumerate(chambers):
+        title,props=themes[i%len(themes)]
+        s.note(x,y,f"{title} {i+1}: návrh pohřební kompozice.")
+        for j in range(8):
+            angle=j*math.tau/8
+            asset=props[j%len(props)]
+            size=1.1 if asset in ("kat-burial-alcove-coffin","gen2-sarkofag","koreny","z-socha-kral") else .65
+            flat(asset,x+math.cos(angle)*1.25,y+math.sin(angle)*1.25,size,size*1.25)
+    for x,y,rot in niche_slots[110:]:
+        flat("kat-ossuary-wall",x,y,2.7,.85,rot)
+    wall_dressing=["kat-burial-alcove-coffin","z-urna-kamen","kat-skull-candles","pavouk-web","gen2-kosti","koreny"]
+    for horizontal,n,a,b,inward in boundaries:
+        for k in range(a,b,2):
+            along,side=k+.65,n+(.42 if inward else -.42)
+            x,y=(along,side) if horizontal else (side,along)
+            if not (0<x<80 and 0<y<60):continue
+            asset=s.rng.choice(wall_dressing)
+            flat(asset,x,y,.8,1.1,(0 if inward else 180) if horizontal else (90 if inward else -90))
+    for x,y in [(x,y) for y in (10.5,19.5) for x in (14,16,18,20,22,24)]:
+        flat("gen2-sarkofag",x,y,.8,1.5,90)
+        flat("kat-skull-candles",x+.5,y+.35,.4)
+    # Krátké statické světelné kapsy, nikoli další animované zdroje.
+    for i,(ix,iy) in enumerate(nodes):
+        x,y=5+ix*8,5+iy*8
+        if i%2 or any(hx<x<hx+hw and hy<y<hy+hh for hx,hy,hw,hh,_ in HALLS):continue
+        flat("kat-skull-candles",x-.55,y-.55,.65)
+        s.light(x-.55,y-.55,"#ffc582",5,13,.65,False)
+        s.m["svetla"][-1].update(efekt="zadny",stiny=False)
+    # Rozptýlené ploché detaily ponechávají průchodnost i krytí beze změny.
+    ordered=sorted(free_cells,key=lambda p:min(p[0]%4, p[1]%4))
+    for x,y in ordered:
+        if len(s.m["objekty"])>=1600:break
+        asset=s.rng.choice(["gen2-kosti","kosti-hromada","d-prasklina","d-sut","d-kaluz","d-mech","pavouk-web"])
+        flat(asset,x+s.rng.uniform(-.25,.25),y+s.rng.uniform(-.25,.25),s.rng.uniform(.45,1.15))
+    for x,y in free_cells:
+        if not any(abs(o["x"]-x)<=2 and abs(o["y"]-y)<=2 for o in s.m["objekty"]):
+            flat("d-prasklina",x,y,1.2)
     animated = {"kat-brazier-green": 1, "kat-skull-candles": 1, "kat-ground-mist": 1, "kat-spirit-wisps": 1}
     for o in s.m["objekty"]:
         if o["asset"] in animated:

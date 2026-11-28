@@ -1,11 +1,24 @@
 import {expect,it} from "vitest";
 import {renderToStaticMarkup} from "react-dom/server";
-import {MapAnimatedScene,sceneObjectVisible,waterBounds,waterMask} from "../components/MapAnimatedScene";
+import {MapAnimatedScene,sceneObjectVisible,waterBounds,waterMask,flatSceneObject} from "../components/MapAnimatedScene";
 import {setManifests} from "../components/MapV2Layers";
 import type {MapV2} from "./mapV2";
 import {viewportMaskStyle} from "../components/MapMotion";
 
 const map:MapV2={id:"large",nazev:"Test",podklad:"krypta",mrizka:Array(60).fill(".".repeat(80))};
+it("batches only flat non-shadowing non-light props without duplicating artwork",()=>{
+ const o={id:"decal",asset:"bones",x:4,y:4,w:1,h:1,z:-12,stin:false,anim:false as const};
+ const a={id:"bones",nazev:"Kosti",src:"bones.webp"};
+ expect(flatSceneObject(o,a)).toBe(true);
+ expect(flatSceneObject({...o,stin:true},a)).toBe(false);
+ expect(flatSceneObject(o,{...a,blend:"screen"})).toBe(false);
+ expect(flatSceneObject(o,{...a,light:{bright:1,dim:1}})).toBe(false);
+ expect(flatSceneObject({...o,anim:"ohen"},a)).toBe(false);
+ setManifests({bones:a},{});
+ const html=renderToStaticMarkup(<MapAnimatedScene map={{...map,objekty:[o]}} view={{x:0,y:0,k:1}} lights={false}>{null}</MapAnimatedScene>);
+ expect(html).toContain("data-flat-props");expect(html.match(/href="\/repo\/11_Mapy\/bones.webp"/g)).toHaveLength(1);
+ expect(renderToStaticMarkup(<MapAnimatedScene map={map} view={{x:0,y:0,k:1}} lights={false}>{null}</MapAnimatedScene>)).not.toContain("data-flat-props");
+});
 it("bounds water compositing to the wet region rather than the full map",()=>{
  expect(waterBounds(map)).toBeUndefined();
  const wet={...map,malba:[{id:"pool",t:"melka-voda",p:[[20,10],[25,15]] as [number,number][],poly:true,b:1,o:1,h:1}]};

@@ -30,7 +30,29 @@ export async function embedSvgImages(svg:string) {
   const href=/(\s(?:xlink:)?href=")(\/repo\/[^"]+)"/g;
   const urls=[...new Set([...svg.matchAll(href)].map(match=>match[2]))];
   const data=new Map(await Promise.all(urls.map(async url=>[url,await embeddedImage(url.replace(/&amp;/g,"&"))] as const)));
-  return svg.replace(href,(_,prefix:string,url:string)=>prefix+data.get(url)+'"');
+  const images=/<image\b[^>]*(?:\/>|>\s*<\/image>)/g;
+  const sized=new Set([...svg.matchAll(images)].map(m=>m[0]).filter(tag=>/\bwidth="[\d.]+"/.test(tag)&&/\bheight="[\d.]+"/.test(tag)));
+  const reusable=[...new Set([...sized].flatMap(tag=>[...tag.matchAll(href)].map(m=>m[2])))];
+  const dimensions=new Map(await Promise.all(reusable.map(async url=>{
+    const image=new Image();
+    await new Promise<void>((resolve,reject)=>{image.onload=()=>resolve();image.onerror=()=>reject(new Error("Artwork image unavailable"));image.src=data.get(url)!;});
+    return [url,{width:image.naturalWidth,height:image.naturalHeight}] as const;
+  })));
+  let prefix="embedded-artwork-";
+  while(svg.includes(prefix))prefix="_"+prefix;
+  const symbols=new Map<string,{id:string;markup:string}>();
+  const result=svg.replace(images,tag=>{
+    if(!sized.has(tag))return tag;
+    const url=[...tag.matchAll(href)][0]?.[2],size=dimensions.get(url);
+    if(!size?.width || !size.height)return tag;
+    const aspect=tag.match(/\bpreserveAspectRatio="([^"]+)"/)?.[1] || "xMidYMid meet",key=JSON.stringify([url,aspect]);
+    if(!symbols.has(key)){
+      const id=prefix+symbols.size;
+      symbols.set(key,{id,markup:'<symbol id="'+id+'" viewBox="0 0 '+size.width+' '+size.height+'" preserveAspectRatio="'+aspect+'"><image href="'+data.get(url)+'" width="'+size.width+'" height="'+size.height+'"/></symbol>'});
+    }
+    return tag.replace(/^<image\b/,"<use").replace(/<\/image>$/,"</use>").replace(href,' href="#'+symbols.get(key)!.id+'"');
+  }).replace(href,(_,prefix:string,url:string)=>prefix+data.get(url)+'"');
+  return symbols.size?result.replace(/<svg\b[^>]*>/,root=>root+"<defs>"+[...symbols.values()].map(s=>s.markup).join("")+"</defs>"):result;
 }
 
 async function rasterizeAtmosphereBlob(svg: string, width: number, height: number, dpr: number, cap: number) {

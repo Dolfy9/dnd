@@ -12,6 +12,17 @@ spec.loader.exec_module(assets)
 
 
 class AssetImportTests(unittest.TestCase):
+    def test_preserve_imported_catalog_entries(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root/"11_Mapy").mkdir()
+            (root/"11_Mapy/import.webp").touch()
+            old = [{"id":"import", "src":"import.webp", "anim":"mlha"},
+                   {"id":"missing", "src":"missing.webp"}, {"id":"upload", "custom":True}]
+            with patch.object(assets,"ROOT",root):
+                self.assertEqual(assets.preserve_imported([],old),[old[0],old[2]])
+                self.assertEqual(assets.preserve_imported([],[]),[])
+                self.assertEqual(assets.preserve_imported([old[0]],old),[old[0],old[2]])
     def test_animation_metadata(self):
         for key, anim in [("gen2-strom", "vitr"), ("keř", "vitr"), ("pochodeň", "ohen"),
                           ("portal", "portal"), ("rune-kamen", "zare"), ("i-krb","ohen"),

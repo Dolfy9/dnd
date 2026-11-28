@@ -16,8 +16,16 @@ class CatacombTest(unittest.TestCase):
         self.assertEqual(len(m["mrizka"]),60)
         self.assertTrue(all(len(r)==80 for r in m["mrizka"]))
         self.assertNotIn("obrazek",m)
-        self.assertGreaterEqual(len(m["objekty"]),300)
-        self.assertLessEqual(len(m["objekty"]),450)
+        self.assertGreaterEqual(len(m["objekty"]),1200)
+        self.assertLessEqual(len(m["objekty"]),2000)
+        flat=[o for o in m["objekty"] if o.get("z")==-12]
+        self.assertGreater(len(flat),800)
+        self.assertTrue(all(o["stin"] is False and o["anim"] is False and o["blocks"] is False for o in flat))
+        self.assertGreaterEqual(len(m["svetla"]),20)
+        for y,row in enumerate(m["mrizka"]):
+            for x,c in enumerate(row):
+                if c not in "#~":
+                    self.assertTrue(any(abs(o["x"]-x-.5)<=2 and abs(o["y"]-y-.5)<=2 for o in m["objekty"]),(x,y))
         assets={a["id"]:a for a in json.loads((ROOT/"11_Mapy/bojove/assets/assety.json").read_text())["assety"]}
         textures={t["id"] for t in json.loads((ROOT/"11_Mapy/bojove/textury/textury.json").read_text())["textury"]}
         for o in m["objekty"]:

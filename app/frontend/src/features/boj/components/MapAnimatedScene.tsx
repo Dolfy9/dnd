@@ -15,6 +15,7 @@ import {SourceArtwork} from "./SourceArtwork";
 import {StaticMapSurface} from "./StaticMapSurface";
 
 const water = (id: string) => /voda|melcina|more|vlny/.test(id);
+export const flatSceneObject = (o:MapObject,a?:AssetEntry) => (o.z ?? a?.z ?? 0)<0 && o.stin===false && o.anim===false && !a?.blend && !(o.light ?? a?.light)?.intenzita && !(o.light ?? a?.light)?.bright && !(o.light ?? a?.light)?.dim;
 export function sceneObjectVisible(x:number,y:number,w:number,h:number,view:{x:number;y:number;k:number},px:number,viewport?:{width:number;height:number}) {
   if(!viewport)return true;
   const scale=view.k*px/24,r=Math.hypot(w,h)*24*.8+48;
@@ -58,6 +59,7 @@ export const MapAnimatedScene = memo(function MapAnimatedScene({ map, view, px =
   const mask = useMemo(() => waterMask(map,waterBox), [map.mrizka,map.textury,map.malba,map.podklad,waterBox]);
   const W = (map.mrizka[0]?.length || 1)*24, H = map.mrizka.length*24;
   const staticRevision=JSON.stringify([map,overrides,doors,illustration,dm,assets]);
+  const flatObjects=useMemo(()=>map.objekty?.filter(o=>flatSceneObject(o,assets[o.asset])) || [],[map.objekty,assets]);
   const contactPlan=contactShadowPlan(map,assets,doors),directional=new Set(contactPlan.map(s=>s.id));
   const visible = (x:number,y:number,w:number,h:number) => sceneObjectVisible(x,y,w,h,view,px,viewport);
   const sprite = (id: string, src: string, anim: string, x: number, y: number, w: number, h: number, rot = 0, flip = false, opacity = 1, blend?: AssetEntry["blend"],source?:MapObject) =>
@@ -81,11 +83,14 @@ export const MapAnimatedScene = memo(function MapAnimatedScene({ map, view, px =
       if(!visible(x+.5,y+.5,size,size))return null;
       return sprite(x+","+y,assetUrl(asset.src),anim,x+.5,y+.5,size,size);
     }))}
+    {objects && flatObjects.length>0 && <svg className="map-scene-static" width={W} height={H} data-flat-props>
+      {raster?<StaticMapSurface name="flat-props" revision={staticRevision} width={W} height={H}><MapObjectLayer map={{...map,objekty:flatObjects}} dm={dm} contactShadows={false}/></StaticMapSurface>:<MapObjectLayer map={{...map,objekty:flatObjects}} dm={dm} contactShadows={false}/>}
+    </svg>}
     {routes && <svg className="map-scene-static" width={W} height={H}><MapRouteLayer map={map}/></svg>}
     {objects && <svg className="map-scene-static" width={W} height={H}><MapContactShadows plan={contactPlan} width={W} height={H}/></svg>}
     {details && <svg className="map-scene-static" width={W} height={H}>{raster?<StaticMapSurface name="grid-details" revision={staticRevision} width={W} height={H}>{details}</StaticMapSurface>:details}</svg>}
     {objects && [...(map.objekty || [])].sort((a,b) => (a.z ?? assets[a.asset]?.z ?? 0)-(b.z ?? assets[b.asset]?.z ?? 0)).map(o => {
-      if ((o.dmOnly && !dm) || !visible(o.x,o.y,o.w,o.h)) return null;
+      if (flatSceneObject(o,assets[o.asset]) || (o.dmOnly && !dm) || !visible(o.x,o.y,o.w,o.h)) return null;
       const asset = assets[o.asset], anim = resolveAnimation(o,asset);
       const src = asset ? assetUrl(assetSrc(asset, o.v)) : o.asset.startsWith("img:") ? "/repo/11_Mapy/bojove/"+o.asset.slice(4) : "";
       const opacity=(o.opacity ?? 1)*(o.dmOnly ? .55 : 1);

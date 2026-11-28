@@ -1,6 +1,8 @@
 /* Manifest assetů a textur — načítá se z /repo/11_Mapy/bojove/assets|textury.
    Obrázky mají přednost; vestavěné SVG stamps/textury jsou fallback. */
 import { useQuery } from "@tanstack/react-query";
+import bundledAssets from "../../../../../../11_Mapy/bojove/assets/assety.json";
+import bundledTextures from "../../../../../../11_Mapy/bojove/textury/textury.json";
 export { assetSrc, normalizeVariant, placementVariant, nextVariant } from "../../boj/model/assetVariants";
 
 export interface AssetEntry {
@@ -28,7 +30,7 @@ async function fetchJson(url: string): Promise<any> {
 export async function fetchAssetManifest(): Promise<Record<string, AssetEntry>> {
   const a = await fetchJson("/repo/11_Mapy/bojove/assets/assety.json");
   const map: Record<string, AssetEntry> = {};
-  for (const e of a.assety || []) map[e.id] = e;
+  for (const e of [...bundledAssets.assety, ...(a.assety || [])]) map[e.id] = e as AssetEntry;
   return map;
 }
 
@@ -43,14 +45,16 @@ export function useAssetManifest() {
 export function useTextureManifest() {
   return useQuery({
     queryKey: ["boj-textury-manifest"],
-    queryFn: async () => {
-      const t = await fetchJson("/repo/11_Mapy/bojove/textury/textury.json");
-      const map: Record<string, TextureEntry> = {};
-      for (const e of t.textury || []) map[e.id] = e;
-      return map;
-    },
+    queryFn: fetchTextureManifest,
     staleTime: 30_000,
   });
+}
+
+export async function fetchTextureManifest(): Promise<Record<string, TextureEntry>> {
+  const t = await fetchJson("/repo/11_Mapy/bojove/textury/textury.json");
+  const map: Record<string, TextureEntry> = {};
+  for (const e of [...bundledTextures.textury, ...(t.textury || [])]) map[e.id] = e;
+  return map;
 }
 
 export const assetUrl = (src: string) => `/repo/11_Mapy/${src}`;

@@ -75,6 +75,8 @@ it("removes glow by sprite alpha without excluding objects from ambient darkness
  expect(empty).not.toContain('<image');
  const hidden=renderToStaticMarkup(<ObjectArtworkMask id="e" objects={[{...object,dmOnly:true}]} assets={assets} width={24} height={24}/>);
  expect(hidden).not.toContain('<image');
+ const flat=renderToStaticMarkup(<ObjectArtworkMask id="e" objects={[{...object,z:-12,stin:false}]} assets={assets} width={24} height={24}/>);
+ expect(flat).not.toContain('<image');
  const html=renderToStaticMarkup(<ObjectInspector objects={[object]} assets={assets} push={()=>{}} onVariant={()=>{}} onAction={()=>{}} onDelete={()=>{}}/>);
  expect(html).toContain('aria-label="Výška pro stíny"');expect(html).toContain('Nízké · krátký měkký stín');
  expect(migrateMap(JSON.parse(JSON.stringify({...map,objekty:[{...object,vyska:3}]}))).objekty![0].vyska).toBe(3);

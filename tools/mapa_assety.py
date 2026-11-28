@@ -193,6 +193,12 @@ def animation_metadata(entry: dict) -> dict:
     return {}
 
 
+def preserve_imported(entries, old):
+    have = {e["id"] for e in entries}
+    return entries + [e for e in old if e.get("id") not in have and
+                      (e.get("custom") or (ROOT / "11_Mapy" / e.get("src", "")).is_file())]
+
+
 def index_assets(prompts: dict) -> tuple[list[dict], list[dict]]:
     """Přeindexuj složku assets → manifest entries + seznam chybějících."""
     entries, missing = [], []
@@ -371,14 +377,12 @@ def main() -> int:
             still.append(t)
         missing_t = still
 
-    # zachovat custom položky manifestu (uploady z editoru)
-    if MANIFEST_A.is_file():
-        try:
-            old = json.loads(MANIFEST_A.read_text(encoding="utf-8")).get("assety", [])
-            have = {e["id"] for e in entries_a}
-            entries_a += [e for e in old if e.get("id") not in have and e.get("custom")]
-        except ValueError:
-            pass
+    for path, key, entries in [(MANIFEST_A, "assety", entries_a), (MANIFEST_T, "textury", entries_t)]:
+        if path.is_file():
+            try:
+                entries[:] = preserve_imported(entries, json.loads(path.read_text(encoding="utf-8")).get(key, []))
+            except ValueError:
+                pass
     index_variants(entries_a)
     MANIFEST_A.write_text(json.dumps({"assety": entries_a}, ensure_ascii=False, indent=1), encoding="utf-8")
     MANIFEST_T.write_text(json.dumps({"textury": entries_t}, ensure_ascii=False, indent=1), encoding="utf-8")
