@@ -134,3 +134,19 @@ def test_rejected_upload_preserves_species_thumbnail(species, monkeypatch):
             dir="13_Druhy/obrazky", u={"login": "test"}))
     assert exc.value.status_code == 400
     assert thumb.read_bytes() == b"preview"
+
+
+@pytest.mark.parametrize("extension", [".png", ".jpg", ".jpeg", ".WEBP"])
+def test_upload_of_different_file_preserves_webp_thumbnail(species, monkeypatch, extension):
+    path, base, _ = species
+    monkeypatch.setattr(media, "ROOT", base.parents[1])
+    image = base / "Druh_Test.webp"
+    thumb = image.with_suffix(".thumb.webp")
+    image.write_bytes(b"unchanged webp")
+    thumb.write_bytes(b"valid preview")
+    asyncio.run(media.upload(
+        UploadFile(filename="Druh_Test" + extension, file=BytesIO(b"different image")),
+        dir="13_Druhy/obrazky", u={"login": "test"}))
+    assert image.read_bytes() == b"unchanged webp"
+    assert thumb.read_bytes() == b"valid preview"
+    assert species_images.species_images(path)["nahledy"][0].endswith(".thumb.webp")

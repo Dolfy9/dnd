@@ -35,7 +35,8 @@ async def upload(file: UploadFile, dir: str = "04_Postavy/obrazky",
         raise HTTPException(400, "neplatný název souboru")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(data)
-    if target.is_relative_to(ROOT / "13_Druhy" / "obrazky") and not target.name.endswith(".thumb.webp"):
+    if (target.is_relative_to(ROOT / "13_Druhy" / "obrazky")
+            and target.suffix == ".webp" and not target.name.endswith(".thumb.webp")):
         target.with_suffix(".thumb.webp").unlink(missing_ok=True)
     rel = target.relative_to(ROOT).as_posix()
     db.audit(u["login"], "media.upload", rel, str(len(data)))
