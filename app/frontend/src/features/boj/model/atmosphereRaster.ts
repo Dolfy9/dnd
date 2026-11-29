@@ -5,7 +5,7 @@ export function atmosphereBitmapSize(width: number, height: number, dpr: number,
   const w = Number.isFinite(width) ? Math.max(1, width) : 1;
   const h = Number.isFinite(height) ? Math.max(1, height) : 1;
   const limit = Number.isFinite(cap) ? Math.max(1, cap) : 4096;
-  const scale = Math.min(Number.isFinite(dpr) ? Math.max(1, dpr) : 1, limit / Math.max(w, h));
+  const scale = Math.min(Number.isFinite(dpr) && dpr>0 ? dpr : 1, limit / Math.max(w, h));
   return { width: Math.max(1, Math.round(w * scale)), height: Math.max(1, Math.round(h * scale)) };
 }
 
@@ -68,6 +68,12 @@ async function rasterizeAtmosphereBlob(svg: string, width: number, height: numbe
       image.onerror = () => reject(new Error("Atmosphere image unavailable"));
       image.src = url;
     });
+    if(typeof OffscreenCanvas!=="undefined"){
+      try{
+        const canvas=new OffscreenCanvas(size.width,size.height),context=canvas.getContext("2d");
+        if(context){context.drawImage(image,0,0,size.width,size.height);return await canvas.convertToBlob({type:"image/png"});}
+      }catch{}
+    }
     const canvas = document.createElement("canvas");
     canvas.width = size.width; canvas.height = size.height;
     const context = canvas.getContext("2d");

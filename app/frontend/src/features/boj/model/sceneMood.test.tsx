@@ -27,7 +27,7 @@ it("uses object opacity in static export and animated scene artwork, including G
  expect(html).toContain('mix-blend-mode:screen');
  setManifests({mist:{...assets.mist,anim:"vitr"}},{});
  const animated=renderToStaticMarkup(<MapAnimatedScene map={map} view={{x:0,y:0,k:1}}><g/></MapAnimatedScene>);
- expect(animated).toContain('opacity:0.2');
+ expect(animated).toContain('opacity="0.2"');
  const ghost=renderToStaticMarkup(<MapObjectLayer map={{...map,objekty:[{...map.objekty![0],dmOnly:true}]}} dm/>);
  expect(ghost).toContain('opacity="0.11000000000000001"');
  const inspector=renderToStaticMarkup(<ObjectInspector objects={map.objekty!} assets={assets} push={()=>{}} onVariant={()=>{}} onAction={()=>{}} onDelete={()=>{}}/>);

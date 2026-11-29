@@ -107,8 +107,9 @@ describe("variant imagery across render surfaces", () => {
     expect(svg).toContain("rotate(37)");
     expect(svg).toContain('width="48"');
     const scene = renderToStaticMarkup(<MapAnimatedScene map={map} view={{x:0,y:0,k:1}}><rect /></MapAnimatedScene>);
-    expect(scene).toContain('src="/repo/11_Mapy/tree-v2.webp"');
-    expect(scene).toContain("rotate(37deg) scaleX(-1)");
+    expect(scene).toContain('href="/repo/11_Mapy/tree-v2.webp"');
+    expect(scene).toContain("rotate(37) scale(-1,1)");
+    expect(scene).toContain("data-animated-fx-canvas");
     expect(renderToStaticMarkup(<MapPreview map={map} />)).toContain("tree-v2.webp");
     expect(map.objekty[0]).toEqual(object);
   });

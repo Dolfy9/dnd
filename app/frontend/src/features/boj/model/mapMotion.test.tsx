@@ -3,7 +3,7 @@ import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { migrateMap, normalizeWeather, WEATHER, type MapV2 } from "./mapV2";
 import { resolveAnimation, animationPhase, MapWeatherLayer, MapWaterLayer, WeatherPicker } from "../components/MapMotion";
-import { MapAnimatedScene, waterMask } from "../components/MapAnimatedScene";
+import { MapAnimatedScene, waterMask, waterPatches } from "../components/MapAnimatedScene";
 import { setManifests } from "../components/MapV2Layers";
 
 const base = (): MapV2 => ({id:"t",nazev:"Test",podklad:"les",mrizka:["gg~~","gggg"]});
@@ -23,7 +23,15 @@ describe("weather migration", () => {
   });
 });
 describe("image motion", () => {
-  it("keeps animated imagery in HTML, static objects in SVG, and preserves visibility and transforms", () => {
+  it("bounds water motion to small masked patches, including edge patches and dry maps",()=>{
+    expect(waterPatches({...base(),mrizka:["gggg"]})).toEqual([]);
+    const map={...base(),mrizka:Array(20).fill("~".repeat(23))};
+    const patches=waterPatches(map);
+    expect(patches).toHaveLength(9);
+    expect(patches.every(p=>p.width<=192&&p.height<=192&&p.width>0&&p.height>0)).toBe(true);
+    expect(patches[patches.length-1]).toEqual({left:384,top:384,width:168,height:96});
+  });
+  it("bakes base imagery in SVG and uses one canvas without per-object animated DOM", () => {
     setManifests({portal:{id:"portal",nazev:"Portál",src:"portal.webp",anim:"portal"}},{});
     const map = {...base(),objekty:[
       {id:"p",asset:"portal",x:1,y:1,w:2,h:2,rot:37,flip:true},
@@ -32,9 +40,10 @@ describe("image motion", () => {
     ]};
     const html = renderToStaticMarkup(<MapAnimatedScene map={map} view={{x:12,y:8,k:2}}><rect /></MapAnimatedScene>);
     expect(html).toContain("translate(12px,8px) scale(2)");
-    expect(html).toContain("rotate(37deg) scaleX(-1)");
-    expect(html.match(/class="map-dom-sprite"/g)).toHaveLength(1);
-    expect(html).toContain('class="map-anim-portal"');
+    expect(html).toContain("rotate(37)");
+    expect(html.match(/data-animated-fx-canvas/g)).toHaveLength(1);
+    expect(html).not.toContain('class="map-anim-portal"');
+    expect(html).not.toContain("map-dom-sprite");
     expect(html).toContain("<image");
     expect(renderToStaticMarkup(<MapAnimatedScene map={base()} view={{x:0,y:0,k:1}}>{null}</MapAnimatedScene>)).not.toContain("map-dom-sprite");
     expect(waterMask({...base(),mrizka:["gg"]})).toBe("");

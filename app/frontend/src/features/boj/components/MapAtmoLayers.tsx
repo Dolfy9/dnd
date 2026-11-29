@@ -1,4 +1,6 @@
-import { memo, useEffect, useId, useMemo, useRef, useState } from "react";
+import { memo, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
+import {RasterViewport} from "./MapCamera";
+import {StaticMapSurface} from "./StaticMapSurface";
 import { renderToStaticMarkup } from "react-dom/server";
 import { mapWalls } from "../model/mapRoutes";
 import type { MapV2, MapPaintStroke } from "../model/mapV2";
@@ -117,17 +119,37 @@ export function BakedAtmosphere({dark,glow,width,height,darknessMask}:{dark:stri
 
 export function PublicIlluminationMask({id,illumination,width,height}:{id:string;illumination:Record<string,string>;width:number;height:number}) {
   return <mask id={id} maskUnits="userSpaceOnUse" x={0} y={0} width={width} height={height} data-public-illumination>
+    <defs><filter id={id+"soft"} filterUnits="userSpaceOnUse" x={-PX*3} y={-PX*3} width={width+PX*6} height={height+PX*6}><feGaussianBlur stdDeviation={PX*.8}/></filter></defs>
     <rect width={width} height={height} fill="white" />
-    {Object.entries(illumination).map(([cell,level])=>{
+    <g filter={`url(#${id}soft)`}>{Object.entries(illumination).map(([cell,level])=>{
       if (!/^\d+,\d+$/.test(cell) || (level!=="bright" && level!=="dim")) return null;
       const [x,y]=cell.split(",").map(Number);
       if (x*PX>=width || y*PX>=height) return null;
       return <rect key={cell} x={x*PX} y={y*PX} width={PX} height={PX} fill="#000" opacity={level==="bright"?1:.55}/>;
-    })}
+    })}</g>
   </mask>;
 }
 
-export const MapAtmosphereLayer = memo(function MapAtmosphereLayer({ map, doors, animated=true, illumination, onBaked }: { map: MapV2; doors?: Record<string, boolean>; animated?:boolean; illumination?:Record<string,string>; onBaked?:(ready:boolean)=>void }) {
+type AtmosphereProps={map:MapV2;doors?:Record<string,boolean>;animated?:boolean;illumination?:Record<string,string>;onBaked?:(ready:boolean)=>void};
+
+export const MapAtmosphereLayer=memo(function MapAtmosphereLayer(props:AtmosphereProps){
+  const viewport=useContext(RasterViewport);
+  return viewport?<ZoomAtmosphereLayer {...props}/>:<LegacyAtmosphereLayer {...props}/>;
+});
+
+function ZoomAtmosphereLayer({map,doors,illumination,onBaked}:AtmosphereProps){
+  const W=(map.mrizka[0]?.length || 1)*PX,H=map.mrizka.length*PX,uid=useId().replace(/:/g,"");
+  const [darkReady,setDarkReady]=useState(false),[glowReady,setGlowReady]=useState(false);
+  useEffect(()=>{onBaked?.(darkReady&&glowReady);},[darkReady,glowReady,onBaked]);
+  const revision=JSON.stringify([map,doors]);
+  return <g data-map-atmosphere data-atmosphere-baked={darkReady&&glowReady} pointerEvents="none">
+    {illumination&&<defs><PublicIlluminationMask id={uid} illumination={illumination} width={W} height={H}/></defs>}
+    <g mask={illumination?`url(#${uid})`:undefined}><StaticMapSurface priority quality={.5} name="atmosphere-dark" revision={revision} width={W} height={H} onReady={setDarkReady}><MapAtmosphereArtwork map={map} doors={doors} animated={false} layer="darkness"/></StaticMapSurface></g>
+    <g style={{mixBlendMode:"screen"}}><StaticMapSurface priority quality={.5} name="atmosphere-glow" revision={revision} width={W} height={H} onReady={setGlowReady}><MapAtmosphereArtwork map={map} doors={doors} animated={false} layer="glow"/></StaticMapSurface></g>
+  </g>;
+}
+
+const LegacyAtmosphereLayer = memo(function LegacyAtmosphereLayer({ map, doors, animated=true, illumination, onBaked }: AtmosphereProps) {
   const { assets } = useMapManifests();
   const uid = useId().replace(/:/g, "");
   const darknessMask = illumination ? `url(#${uid}public)` : undefined;

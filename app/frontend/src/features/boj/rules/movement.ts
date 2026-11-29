@@ -1,5 +1,5 @@
 /* Movement planner — čistý modul pro drag&drop i klávesnici.
-   Režimy: pravidla (Dijkstra bez capu → overFt), dash, prekrocit (DM),
+   Režimy: pravidla, dash, prekrocit (DM),
    nuceny (forced move — bez pohybu, bez OA, ne projde zdí), teleport.
    Úhlopříčky 5 ft (2024) nebo střídavě 5/10 ft (DMG varianta). */
 import type { StavBoje, Token, BattleMapData, BattleSettings, MoveMode, Zone } from "../types";
@@ -169,6 +169,7 @@ export function planMovement(
   S: StavBoje, map: BattleMapData, t: Token,
   waypoints: [number, number][], target: [number, number],
   mode: MoveMode, settings: BattleSettings,
+  searchLimit = Math.max(0, moveLeft(S,t)) + Math.max(0,spd(t)),
 ): MovementPlan {
   const { W, H } = mapSize(map);
   const set = settings.pohyb;
@@ -198,7 +199,8 @@ export function planMovement(
   // segmentová Dijkstra přes waypointy
   let cur: [number, number] = [t.x ?? 0, t.y ?? 0];
   for (const pt of pts) {
-    const r = dijkstra(t, cur, map, S, set.uhlopricky, passHostile, forced);
+    let r = dijkstra(t, cur, map, S, set.uhlopricky, passHostile, forced, Math.max(0,searchLimit-ft));
+    if (!bestKey(r,pt[0],pt[1]) && Number.isFinite(searchLimit)) r = dijkstra(t,cur,map,S,set.uhlopricky,passHostile,forced);
     const k = bestKey(r, pt[0], pt[1]);
     if (!k) {
       // cíl nedosažitelný → rozhodni důvod

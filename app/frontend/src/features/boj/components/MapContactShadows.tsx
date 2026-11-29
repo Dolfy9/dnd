@@ -1,4 +1,6 @@
-import {useEffect,useId,useState} from "react";
+import {useContext,useEffect,useId,useState} from "react";
+import {RasterViewport} from "./MapCamera";
+import {StaticMapSurface} from "./StaticMapSurface";
 import {renderToStaticMarkup} from "react-dom/server";
 import type {MapV2} from "../model/mapV2";
 import {castsShadow,convexHull,directionalShadow,objectFootprint,objectHeight} from "../model/objectShadows";
@@ -17,7 +19,7 @@ export function contactShadowPlan(map:MapV2,assets:Record<string,AssetEntry>,doo
   const plan=objects.map(o=>{
     const shadow=directionalShadow(o,lights,walls,assets[o.asset]),outline=objectFootprint(o,assets[o.asset]);
     const dx=shadow?.x ?? .035,dy=shadow?.y ?? .065;
-    return {id:o.id,x:o.x,y:o.y,angle:shadow?Math.atan2(dy,dx)*180/Math.PI:o.rot || 0,outline,polygon:convexHull([...outline,...outline.map(([x,y]):Point=>[x+dx,y+dy])]),to:[o.x+dx,o.y+dy] as Point,opacity:shadow?.strength ? .18+Math.min(.2,objectHeight(o,assets[o.asset])*.08)*shadow.strength : .25};
+    return {id:o.id,x:o.x,y:o.y,angle:shadow?Math.atan2(dy,dx)*180/Math.PI:o.rot || 0,outline,polygon:convexHull([...outline,...outline.map(([x,y]):Point=>[x+dx,y+dy])]),to:[o.x+dx,o.y+dy] as Point,opacity:shadow?.strength ? .38+.45*Math.min(1,shadow.strength*1.8) : .3};
   });
   plans.set(key,plan);if(plans.size>32)plans.delete(plans.keys().next().value!);
   return plan;
@@ -35,6 +37,11 @@ export function ContactShadowArtwork({plan,width,height}:{plan:ContactShadowPlan
   </svg>;
 }
 export function MapContactShadows({plan,width,height}:{plan:ContactShadowPlan;width:number;height:number}) {
+  const viewport=useContext(RasterViewport);
+  if(viewport)return plan.length?<StaticMapSurface name="shadows" revision={JSON.stringify(plan)} width={width} height={height}><ContactShadowArtwork plan={plan} width={width} height={height}/></StaticMapSurface>:null;
+  return <LegacyContactShadows plan={plan} width={width} height={height}/>;
+}
+function LegacyContactShadows({plan,width,height}:{plan:ContactShadowPlan;width:number;height:number}) {
   const key=JSON.stringify([plan,width,height]),[bitmap,setBitmap]=useState<string>();
   useEffect(()=>()=>{if(bitmap)URL.revokeObjectURL(bitmap);},[bitmap]);
   useEffect(()=>{

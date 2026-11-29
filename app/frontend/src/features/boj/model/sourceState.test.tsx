@@ -30,7 +30,8 @@ it("defaults legacy sources on and round-trips explicit map and battle source st
 
 it("classifies all manifest lights/animations and supplied off artwork as toggleable",()=>{
  const imported=Object.values(sourceAssets).filter(a=>a.srcVyp);
- expect(imported).toHaveLength(22);
+ expect(imported).toHaveLength(24);
+ expect(imported.map(a=>a.id)).toEqual(expect.arrayContaining(["kat-skull-candles-top","kat-muted-brazier"]));
  for(const a of Object.values(sourceAssets))if(a.light || a.anim || a.srcVyp)expect(a.prepinatelny).toBe(true);
  for(const a of imported){expect(toggleable({...torch,asset:a.id},a)).toBe(true);expect(a.srcVyp).toMatch(/-vyp\.webp$/);}
  expect(toggleable({...torch,asset:"bedna"},sourceAssets.bedna)).toBe(false);
