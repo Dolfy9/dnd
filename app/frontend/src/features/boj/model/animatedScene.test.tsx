@@ -1,10 +1,12 @@
-import {expect,it} from "vitest";
+import {expect,it,vi} from "vitest";
 import {renderToStaticMarkup} from "react-dom/server";
 import {act,create} from "react-test-renderer";
 import {MapAnimatedScene,sceneObjectVisible,waterBounds,waterMask,flatSceneObject} from "../components/MapAnimatedScene";
 import {setManifests} from "../components/MapV2Layers";
 import type {MapV2} from "./mapV2";
 import {viewportMaskStyle} from "../components/MapMotion";
+import {MapPaintLayer} from "../components/MapAtmoLayers";
+import * as raster from "./atmosphereRaster";
 
 const map:MapV2={id:"large",nazev:"Test",podklad:"krypta",mrizka:Array(60).fill(".".repeat(80))};
 it("batches only flat non-shadowing non-light props without duplicating artwork",()=>{
@@ -60,4 +62,18 @@ it("bakes the complete raster scene once, including base art and floor blends",a
  expect(tree!.root.findAllByProps({"data-animated-fx-canvas":true})).toHaveLength(1);
  expect(JSON.stringify(tree!.toJSON())).toContain('multiply');
  expect(JSON.stringify(tree!.toJSON())).not.toContain('map-dom-sprite');act(()=>tree!.unmount());
+});
+it("rebakes the floor when textures arrive after the asset manifest without changing the map",async()=>{
+ const assets={},m={...map,malba:[{id:"floor",t:"late-floor",p:[[0,0],[3,0],[3,3]] as [number,number][],poly:true,b:1,o:1,h:1}]};
+ const sources:string[]=[],bake=vi.spyOn(raster,"rasterizeAtmosphere").mockImplementation(async source=>{sources.push(source);return "blob:late-floor";});
+ let tree:ReturnType<typeof create>|undefined;
+ try{
+  setManifests(assets,{});
+  await act(async()=>{tree=create(<MapAnimatedScene raster map={m} view={{x:0,y:0,k:1}} lights={false}><MapPaintLayer map={m}/></MapAnimatedScene>);});
+  expect(sources.length).toBeGreaterThan(0);expect(sources[sources.length-1]).not.toContain("late-floor.webp");
+  await act(async()=>{setManifests(assets,{"late-floor":{id:"late-floor",nazev:"Pozdní dlažba",src:"late-floor.webp",cells:6}});});
+  expect(sources[sources.length-1]).toContain('href="/repo/11_Mapy/late-floor.webp"');
+  await act(async()=>{setManifests(assets,{});});
+  expect(sources[sources.length-1]).not.toContain("late-floor.webp");
+ }finally{act(()=>tree?.unmount());bake.mockRestore();setManifests({},{});}
 });

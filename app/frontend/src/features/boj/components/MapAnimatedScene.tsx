@@ -64,7 +64,7 @@ export const MapAnimatedScene = memo(function MapAnimatedScene({ map, view, px =
   map: MapV2; view: {x:number;y:number;k:number}; px?: number; children: ReactNode; details?: ReactNode; dm?: boolean;
   terrain?: boolean; objects?: boolean; lights?: boolean; routes?:boolean; illustration?: boolean; overrides?: StavBoje["teren"]; doors?:Record<string,boolean>; visibilityMask?: string; raster?: boolean;
 }) {
-  const { assets } = useMapManifests();
+  const { assets, textures } = useMapManifests();
   const camera=useContext(CameraContext);
   const sceneRef=useRef<HTMLDivElement>(null);
   const [viewport,setViewport]=useState<{width:number;height:number}>();
@@ -90,7 +90,7 @@ export const MapAnimatedScene = memo(function MapAnimatedScene({ map, view, px =
     return result;
   },[map,assets,objects,terrainObjects,dm,lights,doors]);
   const W = (map.mrizka[0]?.length || 1)*24, H = map.mrizka.length*24;
-  const staticRevision=useMemo(()=>JSON.stringify([map,overrides,doors,illustration,dm,assets]),[map,overrides,doors,illustration,dm,assets]);
+  const staticRevision=useMemo(()=>JSON.stringify([map,overrides,doors,illustration,dm,assets,textures]),[map,overrides,doors,illustration,dm,assets,textures]);
   const animatedBases=useMemo(()=>bases.filter((_,i)=>!!resolveAnimation({...map.objekty![i],zap:true},assets[map.objekty![i].asset])),[bases,map.objekty,assets]);
   const baseIds=useMemo(()=>new Set(animatedBases.map(o=>o.id)),[animatedBases]);
   const flatObjects=useMemo(()=>bases.filter(o=>!baseIds.has(o.id)&&flatSceneObject(o,assets[o.asset])),[bases,assets,baseIds]);
