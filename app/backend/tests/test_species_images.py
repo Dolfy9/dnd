@@ -1,10 +1,13 @@
+import asyncio
 import os
+from io import BytesIO
 
 import pytest
+from fastapi import HTTPException, UploadFile
 from fastapi.testclient import TestClient
 
 from app import db, species_images
-from app.api import catalogs, pages
+from app.api import catalogs, media, pages
 from app.ingest import importer
 from app.main import app
 
@@ -76,7 +79,7 @@ def test_catalog_search_excludes_image_urls(species):
 
 @pytest.mark.parametrize("name", ["Druh_Test.webp", "sada/Druh_Test_1.webp"])
 @pytest.mark.parametrize("thumb_offset", [-1, 0, 1])
-def test_thumbnail_must_be_at_least_as_new_as_original(species, name, thumb_offset):
+def test_thumbnail_preference_is_independent_of_checkout_mtimes(species, name, thumb_offset):
     path, base, _ = species
     image = base / name
     thumb = image.with_suffix(".thumb.webp")
@@ -85,7 +88,49 @@ def test_thumbnail_must_be_at_least_as_new_as_original(species, name, thumb_offs
     timestamp = 1_700_000_000_000_000_000
     os.utime(image, ns=(timestamp, timestamp))
     os.utime(thumb, ns=(timestamp + thumb_offset, timestamp + thumb_offset))
-    expected = thumb if thumb_offset >= 0 else image
     urls = species_images.species_images(path)
     assert urls["obrazky"] == ["/repo/13_Druhy/obrazky/" + name]
-    assert urls["nahledy"] == ["/repo/13_Druhy/obrazky/" + expected.relative_to(base).as_posix()]
+    assert urls["nahledy"] == ["/repo/13_Druhy/obrazky/" + thumb.relative_to(base).as_posix()]
+
+
+@pytest.mark.parametrize("with_thumbnail", [False, True])
+def test_upload_invalidates_species_thumbnail(species, monkeypatch, with_thumbnail):
+    path, base, _ = species
+    monkeypatch.setattr(media, "ROOT", base.parents[1])
+    image = base / "Druh_Test.webp"
+    thumb = image.with_suffix(".thumb.webp")
+    image.write_bytes(b"old original")
+    if with_thumbnail:
+        thumb.write_bytes(b"old preview")
+    result = asyncio.run(media.upload(
+        UploadFile(filename=image.name, file=BytesIO(b"new original")),
+        dir="13_Druhy/obrazky", u={"login": "test"}))
+    assert result["ok"]
+    assert image.read_bytes() == b"new original"
+    assert not thumb.exists()
+    urls = species_images.species_images(path)
+    assert urls["nahledy"] == urls["obrazky"]
+
+
+def test_thumbnail_upload_does_not_delete_itself(species, monkeypatch):
+    path, base, _ = species
+    monkeypatch.setattr(media, "ROOT", base.parents[1])
+    (base / "Druh_Test.webp").write_bytes(b"original")
+    asyncio.run(media.upload(
+        UploadFile(filename="Druh_Test.thumb.webp", file=BytesIO(b"new preview")),
+        dir="13_Druhy/obrazky", u={"login": "test"}))
+    assert (base / "Druh_Test.thumb.webp").read_bytes() == b"new preview"
+    assert species_images.species_images(path)["nahledy"][0].endswith(".thumb.webp")
+
+
+def test_rejected_upload_preserves_species_thumbnail(species, monkeypatch):
+    _, base, _ = species
+    monkeypatch.setattr(media, "ROOT", base.parents[1])
+    thumb = base / "Druh_Test.thumb.webp"
+    thumb.write_bytes(b"preview")
+    with pytest.raises(HTTPException) as exc:
+        asyncio.run(media.upload(
+            UploadFile(filename="Druh_Test.txt", file=BytesIO(b"invalid")),
+            dir="13_Druhy/obrazky", u={"login": "test"}))
+    assert exc.value.status_code == 400
+    assert thumb.read_bytes() == b"preview"
