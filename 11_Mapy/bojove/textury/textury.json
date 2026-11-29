@@ -317,6 +317,18 @@
    "nazev": "Staré katakombové zdivo",
    "src": "bojove/textury/kat-catacomb-masonry.webp",
    "cells": 4
+  },
+  {
+   "id": "kat-flagstone-worn",
+   "nazev": "Ošlapané kryptové desky",
+   "src": "bojove/textury/kat-flagstone-worn.webp",
+   "cells": 6
+  },
+  {
+   "id": "kat-flagstone-grimy",
+   "nazev": "Zanesené kryptové desky",
+   "src": "bojove/textury/kat-flagstone-grimy.webp",
+   "cells": 6
   }
  ]
 }

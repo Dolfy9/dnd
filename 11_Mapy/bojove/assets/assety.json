@@ -4434,6 +4434,64 @@
     "gen13"
    ],
    "varianty": []
+  },
+  {
+   "id": "kat-ritual-circle-floor",
+   "nazev": "Vyrytý nekromantův kruh",
+   "src": "bojove/assets/Katakomby/kat-ritual-circle-floor.webp",
+   "kategorie": "Katakomby",
+   "w": 7.6,
+   "h": 7.6,
+   "vyska": 0,
+   "z": -12,
+   "stin": false,
+   "anim": false,
+   "custom": false,
+   "varianty": [],
+   "tags": [
+    "Katakomby",
+    "gen13",
+    "podlaha"
+   ]
+  },
+  {
+   "id": "kat-floor-mosaic-skull",
+   "nazev": "Popraskaná kostnicová mozaika",
+   "src": "bojove/assets/Katakomby/kat-floor-mosaic-skull.webp",
+   "kategorie": "Katakomby",
+   "w": 5,
+   "h": 5,
+   "vyska": 0,
+   "z": -12,
+   "stin": false,
+   "anim": false,
+   "custom": false,
+   "varianty": [],
+   "tags": [
+    "Katakomby",
+    "gen13",
+    "podlaha"
+   ]
+  },
+  {
+   "id": "kat-wall-base-grime",
+   "nazev": "Usazená špína u paty zdi",
+   "src": "bojove/assets/Katakomby/kat-wall-base-grime.webp",
+   "kategorie": "Katakomby",
+   "w": 4,
+   "h": 1,
+   "vyska": 0,
+   "z": -13,
+   "stin": false,
+   "anim": false,
+   "blend": "multiply",
+   "custom": false,
+   "varianty": [],
+   "tags": [
+    "Katakomby",
+    "gen13",
+    "podlaha"
+   ]
   }
  ]
 }

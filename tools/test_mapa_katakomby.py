@@ -11,8 +11,9 @@ from mapa_katakomby import generate, HALLS, MAP_ID
 class CatacombTest(unittest.TestCase):
     def test_purposeful_room_clusters_and_solid_altar(self):
         m=generate();objects=m["objekty"]
-        halls=[o for o in objects if any(x<o["x"]<x+w and y<o["y"]<y+h for x,y,w,h,_ in HALLS)]
-        self.assertGreater(len(halls),len(objects)*.6)
+        dressing=[o for o in objects if o["asset"] in ("kat-bone-scatter","kat-rubble-scatter","kat-urn-top","kat-skull-candles-top","kat-open-grimoire")]
+        halls=[o for o in dressing if any(x<o["x"]<x+w and y<o["y"]<y+h for x,y,w,h,_ in HALLS)]
+        self.assertGreater(len(halls),len(dressing)*.6)
         altar=next(o for o in objects if o["asset"]=="kat-necro-altar")
         self.assertTrue(altar["blocks"])
         self.assertGreater(altar["vyska"],0)
@@ -22,7 +23,7 @@ class CatacombTest(unittest.TestCase):
         self.assertGreaterEqual(sum(o["asset"]=="kat-sarcophagus-lid-broken" for o in objects),12)
         sanctum=[o for o in objects if 48<o["x"]<71 and 38<o["y"]<54]
         self.assertGreaterEqual(sum(o["asset"]=="kat-open-grimoire" for o in sanctum),3)
-        self.assertGreaterEqual(sum(o["asset"]=="kat-skull-candles-top" for o in sanctum),15)
+        self.assertGreaterEqual(sum(o["asset"]=="kat-skull-candles-top" for o in sanctum),9)
         cold=[o for o in objects if 49<o["x"]<70 and 8<o["y"]<22 and o.get("light",{}).get("color")=="#9cb9d9"]
         self.assertEqual(len(cold),1)
         self.assertEqual(cold[0]["asset"],"kat-statue-king-top")
@@ -35,7 +36,7 @@ class CatacombTest(unittest.TestCase):
         self.assertEqual(len(m["mrizka"]),60)
         self.assertTrue(all(len(r)==80 for r in m["mrizka"]))
         self.assertNotIn("obrazek",m)
-        self.assertGreaterEqual(len(m["objekty"]),600)
+        self.assertGreaterEqual(len(m["objekty"]),400)
         self.assertLessEqual(len(m["objekty"]),800)
         flat=[o for o in m["objekty"] if o.get("z")==-12]
         self.assertGreater(len(flat),70)
@@ -85,6 +86,26 @@ class CatacombTest(unittest.TestCase):
             self.assertTrue(patches)
             self.assertTrue(all(p["h"]<=.2 and p["b"]>=2.6 for p in patches))
         self.assertTrue(all(l.get("efekt")=="zadny" for l in m["svetla"]))
+
+    def test_varied_floor_focal_decals_and_grouped_small_dressing(self):
+        m=generate();objects=m["objekty"]
+        for texture in ["kat-flagstone-worn","kat-flagstone-grimy","kat-ossuary-floor"]:
+            self.assertTrue(any(p["t"]==texture for p in m["malba"]))
+        self.assertTrue(any(p["t"]=="kat-flagstone-grimy" and p["h"]<.2 and p["b"]>3 for p in m["malba"]))
+        altar=next(o for o in objects if o["asset"]=="kat-necro-altar")
+        ritual=next(o for o in objects if o["asset"]=="kat-ritual-circle-floor")
+        self.assertEqual((ritual["x"],ritual["y"]),(altar["x"],altar["y"]))
+        self.assertTrue(6<=ritual["w"]<=8)
+        self.assertLess(ritual["z"],altar.get("z",0))
+        mosaic=next(o for o in objects if o["asset"]=="kat-floor-mosaic-skull")
+        self.assertEqual((mosaic["x"],mosaic["y"],mosaic["w"]),(18,15,5))
+        self.assertFalse(any(o["asset"]=="kat-muted-rune" for o in objects))
+        grime=[o for o in objects if o["asset"]=="kat-wall-base-grime"]
+        self.assertGreater(len(grime),20)
+        self.assertTrue(all(not o["blocks"] and not o["stin"] and not o["anim"] for o in grime))
+        for o in objects:
+            if o["w"]>=.6 or not any(x+3<o["x"]<x+w-3 and y+3<o["y"]<y+h-3 for x,y,w,h,_ in HALLS):continue
+            self.assertTrue(any(p["id"]!=o["id"] and abs(p["x"]-o["x"])<.85 and abs(p["y"]-o["y"])<.85 for p in objects),o)
 
     def test_all_halls_and_corridors_connect_with_open_doors(self):
         m=generate();grid=m["mrizka"]
