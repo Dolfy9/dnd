@@ -1,0 +1,181 @@
+{
+ "source": "gen13",
+ "sprites": {
+  "kat-ossuary-niche-strip": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.9207,
+   "source_sha256": "6a67692d4d50b6fecc6ad3adbb3ba7e3ed7d717f65c30cf6879a2ba81719a82c"
+  },
+  "kat-ossuary-niche-strip-v1": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.9207
+  },
+  "kat-ossuary-niche-strip-v2": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.9207
+  },
+  "kat-burial-alcove-top": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.96453,
+   "source_sha256": "fd8969dcdb5129fe8ba3a66f688a0e96a2e9dec1f6cab5c210c8ac36f11cb6e5"
+  },
+  "kat-burial-alcove-top-v1": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.96453
+  },
+  "kat-burial-alcove-top-v2": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.96453
+  },
+  "kat-skull-candles-top": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.63012,
+   "source_sha256": "ceaf6b9d7848c3cae4129b200d8974c85c852e409ce0cd7f6db96723bc969ac9"
+  },
+  "kat-skull-candles-top-v1": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.63012
+  },
+  "kat-skull-candles-top-v2": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.63012
+  },
+  "kat-statue-king-top": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.88189,
+   "source_sha256": "b749178313eeab22f0cb62429f2cfcfb5b2588fcbdf690ba51449ec3ae1a04c3"
+  },
+  "kat-statue-king-top-v1": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.88189
+  },
+  "kat-statue-king-top-v2": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.88189
+  },
+  "kat-urn-top": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.75935,
+   "source_sha256": "22ff4a99cf33f73c8473f10e99b26d7968d00616a1f27a388de66b2a7c0a844e"
+  },
+  "kat-urn-top-v1": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.75935
+  },
+  "kat-urn-top-v2": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.75935
+  },
+  "kat-cobweb-grey": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.1596,
+   "source_sha256": "64c3f2200fea2654c389902529841fd004f1ad06147bacc9939490acfe9ef42b"
+  },
+  "kat-cobweb-grey-v1": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.1596
+  },
+  "kat-cobweb-grey-v2": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.1596
+  },
+  "kat-bone-scatter": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.38887,
+   "source_sha256": "f94ea1eae4d1e2b0a3ce9f67929ef8126ee39c4507a31d4510d2148836a7694b"
+  },
+  "kat-bone-scatter-v1": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.38887
+  },
+  "kat-bone-scatter-v2": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.39378
+  },
+  "kat-rubble-scatter": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.59465,
+   "source_sha256": "e4d1cfea6e97e0d963255b418996984a9f95a551d2f5a100762050d1ddfbead9"
+  },
+  "kat-rubble-scatter-v1": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.59465
+  },
+  "kat-rubble-scatter-v2": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.70156
+  },
+  "kat-floor-puddle": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.51403
+  },
+  "kat-floor-puddle-v1": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.63215
+  },
+  "kat-floor-puddle-v2": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.49857
+  },
+  "kat-floor-moss": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.55349
+  },
+  "kat-floor-moss-v1": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.62749
+  },
+  "kat-floor-moss-v2": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.59855
+  },
+  "kat-floor-crack": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.35971
+  },
+  "kat-floor-crack-v1": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.3463
+  },
+  "kat-floor-crack-v2": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.37623
+  },
+  "kat-muted-brazier": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.47391
+  },
+  "kat-muted-brazier-v1": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.47391
+  },
+  "kat-muted-brazier-v2": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.47391
+  },
+  "kat-muted-rune": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.61113
+  },
+  "kat-muted-rune-v1": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.66406
+  },
+  "kat-muted-rune-v2": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 0.69802
+  },
+  "kat-muted-wisps": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 1.0
+  },
+  "kat-low-mist": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 1.0
+  },
+  "kat-low-dust": {
+   "magenta_pixels": 0,
+   "alpha_coverage": 1.0
+  }
+ }
+}

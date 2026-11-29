@@ -137,55 +137,76 @@ def generate(audit=None):
                 s.wall((p[0]+dx*i/steps,p[1]+dy*i/steps),(p[0]+dx*(i+1)/steps,p[1]+dy*(i+1)/steps))
     niche_slots = []
     for horizontal,n,a,b,inward in boundaries:
-        for start in range(a,b-2,4):
-            along, side = start+1.6, n+(.24 if inward else -.24)
+        start = a+s.rng.uniform(.4,2)
+        while start+3 < b:
+            along, side = start+1.5, n+(.3 if inward else -.3)
             niche_slots.append((along,side,0 if inward else 180) if horizontal else (side,along,90 if inward else -90))
+            start += s.rng.uniform(5,10)
     s.rng.shuffle(niche_slots)
-    for x,y,rot in niche_slots[:110]:
-        s.obj("kat-ossuary-wall",x,y,3.1,.95,rot,blocks=False,stin=False)
-    for i,(x,y,rot) in enumerate(niche_slots[:40:2]):
-        s.obj("kat-skull-candles" if i%3==0 else "kosti-hromada",x,y,.45,.45,rot,blocks=False,stin=False,anim=False)
-        if i%4==0:s.obj("pavouk-web",x,y,1.2,1.2,rot,blocks=False,stin=False,opacity=.5)
+
+    def prop(asset,x,y,w,h=None,rot=0,**options):
+        return s.obj(asset,x,y,w,h,rot,blocks=False,stin=True,anim=False,**options)
+
+    def debris(asset,x,y,size,rot=None):
+        if not (0<x<s.w and 0<y<s.h) or s.grid[int(y)][int(x)] in "#~":return
+        flat = asset in ("kat-bone-scatter","kat-cobweb-grey") or asset.startswith("kat-floor-")
+        s.obj(asset,x,y,size,size*s.rng.uniform(.75,1.1),s.rng.uniform(0,360) if rot is None else rot,
+              blocks=False,stin=not flat,anim=False,z=-12 if flat else 0,opacity=.38 if asset.startswith("kat-floor-") else s.rng.uniform(.6,.9))
+
+    for x,y,rot in niche_slots[:55]:
+        prop("kat-ossuary-niche-strip",x,y,3,.72,rot+s.rng.uniform(-2,2))
+        if s.rng.random()<.55:
+            nx,ny=math.sin(math.radians(rot)),math.cos(math.radians(rot))
+            for _ in range(s.rng.randint(1,3)):
+                debris(s.rng.choice(["kat-bone-scatter","kat-rubble-scatter","kat-floor-crack"]),x+nx*.65+s.rng.uniform(-.6,.6),y+ny*.65+s.rng.uniform(-.6,.6),s.rng.uniform(.45,.95))
     for i,(x,y) in enumerate(chambers):
-        s.obj("kat-burial-alcove-coffin" if i%3 else "kat-sarcophagus-open",x+.1,y,1.25,2.1,90 if i%2 else 0,cover=2)
-        s.obj("z-urna-kamen",x-1,y-1,.55,.55,stin=False)
-        if i%3 == 0:
-            s.obj("kat-skull-candles",x+1,y-1,.55,.55)
-    for x in [12,17,22]:
-        for y in [11,18]:
-            s.obj("gen2-sloup",x,y,1.4,1.4,cover=3,vyska=3)
-    for x in [13,18,23]:
-        for y in [13,16]:
-            s.obj("gen2-sarkofag",x,y,1,1.8,90,cover=2)
-    for x,y,rot in [(52,12,0),(67,12,0),(52,18,0),(67,18,0)]:
-        s.obj("z-socha-kral",x,y,1.5,1.5,rot,cover=3)
-    for x,y in [(57,14),(59,14),(61,14),(63,14)]:
-        s.obj("kamen",x,y,1.4,.9,0,blocks=False,stin=False)
+        if i%4==0:continue
+        side=s.rng.choice([-1,1])
+        prop("kat-burial-alcove-top",x+side*s.rng.uniform(.65,1),y+s.rng.uniform(-.3,.3),.85,1.6,s.rng.choice([0,180])+s.rng.uniform(-8,8),cover=2)
+        if i%3:
+            prop("kat-urn-top",x-side*.85,y+s.rng.uniform(-1,-.6),.5,.5,s.rng.uniform(0,360))
+        if i%5==1:
+            prop("kat-skull-candles-top",x-side*.8,y+.7,.6)
+        if i%3==0:
+            debris("kat-bone-scatter",x+side*.4,y+.85,.9)
+            s.note(x,y,"Návrh: rozbitá rakev; kosti se vysypaly do prachu u stěny.")
+    for x,y in [(12.3,11.4),(23.2,12.6),(14.4,18.8),(24.1,19.7)]:
+        prop("gen2-sloup",x,y,1.3,1.3,s.rng.uniform(-4,4),cover=3,vyska=2.4)
+    for x,y,rot in [(13.1,9.8,85),(20.4,20.5,98),(25.6,17.7,174)]:
+        prop("gen2-sarkofag",x,y,1,1.8,rot,cover=2)
+    for x,y,rot in [(50.2,10.1,8),(68.4,18.8,191),(66.8,9.4,165)]:
+        prop("kat-statue-king-top",x,y,1.4,1.4,rot,cover=3)
+    for x,y in [(56.8,14.2),(59.1,13.8),(61.2,14.3),(63.1,13.9)]:
+        prop("kamen",x,y,1.4,.9,s.rng.uniform(-15,15),vyska=.35)
+        x,y=round(x),round(y)
         s.grid[y][x] = "."
-    for x,y,rot in [(11,14,0),(25,14,0),(54,10,0),(65,19,90),(51,42,90),(68,50,90),(11,43,0),(23,50,0)]:
-        s.obj("kat-sarcophagus-open",x,y,1.4,2.6,rot,cover=2)
-        s.obj("kat-sarcophagus-lid-broken",x+1.2,y+.6,1.2,1.6,rot+35,blocks=False,stin=False)
-    s.obj("kat-necro-altar",60,46,4.2,4.2,0,cover=2,stin=False)
-    s.obj("svitici-runa",60,46,7,7,0,anim=False,z=-2,blocks=False,stin=False,opacity=.4)
-    s.obj("kat-cave-in-rubble",15,48,6,4.6,-20,cover=2)
-    s.obj("kat-cave-in-rubble",22,42,5,3.8,155,cover=2)
-    for x,y in [(11,10),(25,20),(50,40),(69,52)]:
-        s.obj("kat-brazier-green",x,y,.9,.9)
-    for x,y in [(56,40),(65,40),(55,51),(66,51)]:
-        s.obj("kat-brazier-green",x,y,.9,.9,anim=False)
-    for x,y in [(56,43),(64,43),(57,50),(64,50)]:
-        s.obj("kat-skull-candles",x,y,.65,.65)
-    for x,y,col,bright,dim in [(60,46,"#bc6bff",12,20),(60,15,"#64bde5",4,17),(18,46,"#dac29a",4,14),
-                              (18,14,"#ffba70",10,25),(37,29,"#7bcbca",3,12)]:
-        s.light(x,y,col,bright,dim,.6,False)
+    for x,y,rot in [(10.8,14.4,9),(25,18.6,173),(54,10,-8),(65.8,20.1,85),(50,41.1,74),(68.8,49.2,102),(11,43,-12),(23.8,50,22)]:
+        prop("kat-sarcophagus-open",x,y,1.3,2.3,rot,cover=2)
+        prop("kat-sarcophagus-lid-broken",x+.9,y+.6,1,1.4,rot+49,vyska=.25)
+        debris("kat-bone-scatter",x+.7,y+1.2,1.1)
+        debris("kat-rubble-scatter",x-.5,y+.8,.7)
+    prop("kat-necro-altar",60.6,46.8,3.2,3.2,-6,cover=2,
+         light=dict(bright=10,dim=16,color="#b7a8bd",intenzita=.65,efekt="zadny",stiny=True))
+    s.obj("kat-muted-rune",60.6,46.8,4.6,4.6,-6,anim=False,z=-2,blocks=False,stin=False,opacity=.18)
+    for x,y,size,rot in [(12.2,49.8,3.3,-23),(24,40.8,2.6,148)]:
+        prop("kat-cave-in-rubble",x,y,size,size*.7,rot,cover=2,vyska=1.3)
+        for _ in range(4):debris("kat-rubble-scatter",x+s.rng.uniform(-1.5,1.5),y+s.rng.uniform(-1.3,1.3),s.rng.uniform(.6,1.2))
+    for x,y in [(11.3,10.2),(51.2,40.3),(67.8,51.1)]:
+        prop("kat-muted-brazier",x,y,.95,.95,s.rng.uniform(0,360))
+    for i,(x,y) in enumerate([(15.2,13),(23.6,19),(56.1,42),(65.9,49.8),(36.2,28.4)]):
+        prop("kat-skull-candles-top",x,y,.85 if i<2 else .6,light=dict(bright=8 if i<2 else 4,dim=13,color="#dfb481",intenzita=.7,efekt="zadny",stiny=i<2))
+    for x,y in [(59.1,43),(61.8,49.2)]:
+        prop("kat-urn-top",x,y,.7,.7,s.rng.uniform(0,360))
+    for x,y in [(58,16),(19,46)]:
+        s.light(x,y,"#aeb6b7",0,10,.16,False)
         s.m["svetla"][-1].update(efekt="zadny",stiny=False)
     for name,points,w,h,opacity in [
-        ("ground-mist",[(57,17),(63,12),(18,49),(58,49),(18,18)],7,4,.4),
-        ("spirit-wisps",[(60,15),(18,16),(54,48)],3.5,2.6,.45),
-        ("dust-shaft",[(15,43),(23,49),(20,10)],3,5,.4)]:
+        ("low-mist",[(57.2,18.7),(18.8,49.6)],8,3,.18),
+        ("muted-wisps",[(62.4,16.2)],2.3,1.6,.28),
+        ("low-dust",[(14.2,42.4),(22.4,10.3)],2.2,4,.16)]:
         for x,y in points:
-            s.obj("kat-"+name,x,y,w,h,s.rng.uniform(-12,12),blocks=False,stin=False)
-            s.m["objekty"][-1]["opacity"] = opacity
+            o=s.obj("kat-"+name,x,y,w,h,s.rng.uniform(-18,18),blocks=False,stin=False,anim=False,opacity=opacity)
+            if name=="low-dust" and x<20:o["light"]=dict(bright=4,dim=13,color="#c4bb9e",intenzita=.3,efekt="zadny",stiny=True)
     door_candidates = []
     for (ax,ay),(bx,by) in sorted(edges):
         x,y = 5+(ax+bx)*4,5+(ay+by)*4
@@ -199,80 +220,28 @@ def generate(audit=None):
         s.wall(a,b,"secret")
     for x,y in chambers[:4]:
         s.note(x,y,"Postranní hrobka; návrh pro PJ: zapomenuté jméno nebo tajný úkryt.")
-    free_cells = [(x+.5,y+.5) for y,row in enumerate(s.grid) for x,c in enumerate(row) if c not in "#~"]
-    s.rng.shuffle(free_cells)
-    accents = ["d-prasklina","d-sut","d-mech","kosti-hromada","pavouk-web","d-kaluz"]
-    for x,y in free_cells:
-        if len(s.m["objekty"]) >= 370:
-            break
-        if any(abs(x-o["x"])<.8 and abs(y-o["y"])<.8 for o in s.m["objekty"]):
-            continue
-        size=s.rng.uniform(.4,1.1)
-        s.obj(s.rng.choice(accents),x,y,size,size,s.rng.uniform(0,360),blocks=False,stin=False,anim=False,opacity=.65)
-    def flat(asset, x, y, w, h=None, rot=None):
-        options = dict(blocks=False, stin=False, anim=False, difficult=False, z=-12)
-        if asset in ("kat-skull-candles", "svicka"):
-            options["light"] = dict(bright=0, dim=0, intenzita=0, efekt="zadny", stiny=False)
-        return s.obj(asset,x,y,w,h,s.rng.uniform(0,360) if rot is None else rot,**options)
-
-    themes = [
-        ("Kostnice", ["gen2-kosti", "kosti-hromada", "kat-ossuary-wall"]),
-        ("Rodová hrobka", ["gen2-sarkofag", "kat-sarcophagus-lid-broken", "z-urna-kamen"]),
-        ("Kořenová krypta", ["koreny", "d-mech", "pavouk-web"]),
-        ("Síň uren", ["z-urna-kamen", "z-urna-kamen", "d-prasklina"]),
-        ("Zavalený hrob", ["d-sut", "kat-sarcophagus-lid-broken", "kamen"]),
-        ("Svíčková kaple", ["kat-skull-candles", "svicka", "z-socha-kral"]),
-        ("Vlhký výklenek", ["d-kaluz", "d-mech", "gen2-kosti"]),
-        ("Zapomenuté rakve", ["kat-burial-alcove-coffin", "pavouk-web", "z-urna-kamen"]),
-    ]
-    for i,(x,y) in enumerate(chambers):
-        title,props=themes[i%len(themes)]
-        s.note(x,y,f"{title} {i+1}: návrh pohřební kompozice.")
-        for j in range(8):
-            angle=j*math.tau/8
-            asset=props[j%len(props)]
-            size=1.1 if asset in ("kat-burial-alcove-coffin","gen2-sarkofag","koreny","z-socha-kral") else .65
-            flat(asset,x+math.cos(angle)*1.25,y+math.sin(angle)*1.25,size,size*1.25)
-    for x,y,rot in niche_slots[110:]:
-        flat("kat-ossuary-wall",x,y,2.7,.85,rot)
-    wall_dressing=["kat-burial-alcove-coffin","z-urna-kamen","kat-skull-candles","pavouk-web","gen2-kosti","koreny"]
-    for horizontal,n,a,b,inward in boundaries:
-        for k in range(a,b,2):
-            along,side=k+.65,n+(.42 if inward else -.42)
-            x,y=(along,side) if horizontal else (side,along)
-            if not (0<x<80 and 0<y<60):continue
-            asset=s.rng.choice(wall_dressing)
-            flat(asset,x,y,.8,1.1,(0 if inward else 180) if horizontal else (90 if inward else -90))
-    for x,y in [(x,y) for y in (10.5,19.5) for x in (14,16,18,20,22,24)]:
-        flat("gen2-sarkofag",x,y,.8,1.5,90)
-        flat("kat-skull-candles",x+.5,y+.35,.4)
-    # Krátké statické světelné kapsy, nikoli další animované zdroje.
-    for i,(ix,iy) in enumerate(nodes):
-        x,y=5+ix*8,5+iy*8
-        if i%2 or any(hx<x<hx+hw and hy<y<hy+hh for hx,hy,hw,hh,_ in HALLS):continue
-        flat("kat-skull-candles",x-.55,y-.55,.65)
-        s.light(x-.55,y-.55,"#ffc582",5,13,.65,False)
-        s.m["svetla"][-1].update(efekt="zadny",stiny=False)
-    # Rozptýlené ploché detaily ponechávají průchodnost i krytí beze změny.
-    ordered=sorted(free_cells,key=lambda p:min(p[0]%4, p[1]%4))
-    for x,y in ordered:
-        if len(s.m["objekty"])>=1600:break
-        asset=s.rng.choice(["gen2-kosti","kosti-hromada","d-prasklina","d-sut","d-kaluz","d-mech","pavouk-web"])
-        flat(asset,x+s.rng.uniform(-.25,.25),y+s.rng.uniform(-.25,.25),s.rng.uniform(.45,1.15))
-    for x,y in free_cells:
-        if not any(abs(o["x"]-x)<=2 and abs(o["y"]-y)<=2 for o in s.m["objekty"]):
-            flat("d-prasklina",x,y,1.2)
-    animated = {"kat-brazier-green": 1, "kat-skull-candles": 1, "kat-ground-mist": 1, "kat-spirit-wisps": 1}
+    corners=[]
+    for y in range(2,s.h-2):
+        for x in range(2,s.w-2):
+            if s.grid[y][x] in "#~":continue
+            vertical=s.grid[y-1][x]=="#" or s.grid[y+1][x]=="#"
+            horizontal=s.grid[y][x-1]=="#" or s.grid[y][x+1]=="#"
+            if vertical and horizontal:corners.append((x+.5,y+.5))
+    s.rng.shuffle(corners)
+    for i,(x,y) in enumerate(corners[:42]):
+        debris("kat-cobweb-grey",x,y,s.rng.uniform(.8,1.4))
+        if i%3:
+            debris(s.rng.choice(["kat-floor-moss","kat-floor-puddle","kat-floor-crack"]),x+s.rng.uniform(-.15,.15),y+s.rng.uniform(-.15,.15),s.rng.uniform(.7,1.6))
+    for x,y in [(5,5),(21,5),(37,29),(29,21),(37,45),(53,29)]:
+        prop("kat-skull-candles-top",x-.65,y-.65,.5)
+        prop("kat-urn-top",x-.8,y+.1,.42,.42,s.rng.uniform(0,360))
+        debris("kat-bone-scatter",x-.4,y+.65,.55)
     for o in s.m["objekty"]:
-        if o["asset"] in animated:
-            if animated[o["asset"]]:
-                animated[o["asset"]] -= 1
-            else:
-                o["anim"] = False
-        elif o["asset"] == "kat-dust-shaft":
-            o["anim"] = False
+        if o["asset"].startswith("kat-floor-") or o["asset"] in ("kat-cobweb-grey","kat-bone-scatter"):
+            o.update(stin=False,z=-12)
+    s.m["mrizkaStyl"].update(opacita=.09)
     s.starts([(4,4),(5,4),(4,5),(5,5)],[(57,45),(63,47)])
-    s.m["osvetleni"] = "Šero kostnice; krátká teplá světla, zelené žárovnice, modré duše a fialový oltář. Fog of war při založení boje zapnut."
+    s.m["osvetleni"] = "Šero kostnice; vlastní teplá světla voskovic, bledé žárovnice a zaprášené průduchy. Směrové stíny hlavních zdrojů. Fog of war při založení boje zapnut."
     return s.finish()
 
 

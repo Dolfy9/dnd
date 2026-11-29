@@ -12,7 +12,7 @@ export interface AssetEntry {
   prepinatelny?: boolean;
   w?: number; h?: number;
   z?: number;
-  blend?: "screen";
+  blend?: "screen" | "multiply" | "soft-light";
   vyska?: number;
   blocks?: boolean; cover?: 2 | 3; difficult?: boolean;
   light?: { bright: number; dim: number; color?: string; intenzita?: number; efekt?: "zadny"; stiny?: boolean };

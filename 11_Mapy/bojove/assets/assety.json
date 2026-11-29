@@ -4083,6 +4083,342 @@
     "gen12"
    ],
    "custom": false
+  },
+  {
+   "id": "kat-ossuary-niche-strip",
+   "nazev": "Kostnicová nika shora",
+   "kategorie": "Katakomby",
+   "w": 3.2,
+   "h": 0.75,
+   "vyska": 1.8,
+   "blocks": false,
+   "src": "bojove/assets/Katakomby/kat-ossuary-niche-strip.webp",
+   "varianty": [
+    "bojove/assets/Katakomby/varianty/kat-ossuary-niche-strip-v1.webp",
+    "bojove/assets/Katakomby/varianty/kat-ossuary-niche-strip-v2.webp"
+   ],
+   "tags": [
+    "Katakomby",
+    "gen13"
+   ],
+   "custom": false
+  },
+  {
+   "id": "kat-burial-alcove-top",
+   "nazev": "Pohřební výklenek shora",
+   "kategorie": "Katakomby",
+   "w": 1.1,
+   "h": 2,
+   "vyska": 0.8,
+   "blocks": false,
+   "src": "bojove/assets/Katakomby/kat-burial-alcove-top.webp",
+   "varianty": [
+    "bojove/assets/Katakomby/varianty/kat-burial-alcove-top-v1.webp",
+    "bojove/assets/Katakomby/varianty/kat-burial-alcove-top-v2.webp"
+   ],
+   "tags": [
+    "Katakomby",
+    "gen13"
+   ],
+   "custom": false
+  },
+  {
+   "id": "kat-skull-candles-top",
+   "nazev": "Lebky s voskovicemi shora",
+   "kategorie": "Katakomby",
+   "w": 0.8,
+   "h": 0.8,
+   "vyska": 0.45,
+   "blocks": false,
+   "srcVyp": "bojove/assets/Katakomby/kat-skull-candles-top-vyp.webp",
+   "prepinatelny": true,
+   "anim": "ohen",
+   "light": {
+    "bright": 5,
+    "dim": 9,
+    "color": "#dfb481",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false
+   },
+   "src": "bojove/assets/Katakomby/kat-skull-candles-top.webp",
+   "varianty": [
+    "bojove/assets/Katakomby/varianty/kat-skull-candles-top-v1.webp",
+    "bojove/assets/Katakomby/varianty/kat-skull-candles-top-v2.webp"
+   ],
+   "tags": [
+    "Katakomby",
+    "gen13"
+   ],
+   "custom": false
+  },
+  {
+   "id": "kat-statue-king-top",
+   "nazev": "Královská socha shora",
+   "kategorie": "Katakomby",
+   "w": 1.3,
+   "h": 1.3,
+   "vyska": 2.4,
+   "blocks": false,
+   "src": "bojove/assets/Katakomby/kat-statue-king-top.webp",
+   "varianty": [
+    "bojove/assets/Katakomby/varianty/kat-statue-king-top-v1.webp",
+    "bojove/assets/Katakomby/varianty/kat-statue-king-top-v2.webp"
+   ],
+   "tags": [
+    "Katakomby",
+    "gen13"
+   ],
+   "custom": false
+  },
+  {
+   "id": "kat-urn-top",
+   "nazev": "Uzavřená pohřební urna shora",
+   "kategorie": "Katakomby",
+   "w": 0.65,
+   "h": 0.65,
+   "vyska": 0.8,
+   "blocks": false,
+   "src": "bojove/assets/Katakomby/kat-urn-top.webp",
+   "varianty": [
+    "bojove/assets/Katakomby/varianty/kat-urn-top-v1.webp",
+    "bojove/assets/Katakomby/varianty/kat-urn-top-v2.webp"
+   ],
+   "tags": [
+    "Katakomby",
+    "gen13"
+   ],
+   "custom": false
+  },
+  {
+   "id": "kat-cobweb-grey",
+   "nazev": "Šedá koutová pavučina",
+   "kategorie": "Katakomby",
+   "w": 1.4,
+   "h": 1.4,
+   "vyska": 0,
+   "blocks": false,
+   "z": -12,
+   "src": "bojove/assets/Katakomby/kat-cobweb-grey.webp",
+   "varianty": [
+    "bojove/assets/Katakomby/varianty/kat-cobweb-grey-v1.webp",
+    "bojove/assets/Katakomby/varianty/kat-cobweb-grey-v2.webp"
+   ],
+   "tags": [
+    "Katakomby",
+    "gen13"
+   ],
+   "custom": false
+  },
+  {
+   "id": "kat-bone-scatter",
+   "nazev": "Rozsypané pohřební kosti",
+   "kategorie": "Katakomby",
+   "w": 1.2,
+   "h": 1.2,
+   "vyska": 0,
+   "blocks": false,
+   "z": -12,
+   "src": "bojove/assets/Katakomby/kat-bone-scatter.webp",
+   "varianty": [
+    "bojove/assets/Katakomby/varianty/kat-bone-scatter-v1.webp",
+    "bojove/assets/Katakomby/varianty/kat-bone-scatter-v2.webp"
+   ],
+   "tags": [
+    "Katakomby",
+    "gen13"
+   ],
+   "custom": false
+  },
+  {
+   "id": "kat-rubble-scatter",
+   "nazev": "Rozpadlé zdivo a suť",
+   "kategorie": "Katakomby",
+   "w": 1.5,
+   "h": 1.5,
+   "vyska": 0.3,
+   "blocks": false,
+   "src": "bojove/assets/Katakomby/kat-rubble-scatter.webp",
+   "varianty": [
+    "bojove/assets/Katakomby/varianty/kat-rubble-scatter-v1.webp",
+    "bojove/assets/Katakomby/varianty/kat-rubble-scatter-v2.webp"
+   ],
+   "tags": [
+    "Katakomby",
+    "gen13"
+   ],
+   "custom": false
+  },
+  {
+   "id": "kat-floor-puddle",
+   "nazev": "Vsáklá vlhkost",
+   "kategorie": "Katakomby",
+   "src": "bojove/assets/Katakomby/kat-floor-puddle.webp",
+   "tags": [
+    "Katakomby",
+    "gen13"
+   ],
+   "custom": false,
+   "w": 2.5,
+   "h": 2,
+   "z": -20,
+   "blocks": false,
+   "varianty": [
+    "bojove/assets/Katakomby/varianty/kat-floor-puddle-v1.webp",
+    "bojove/assets/Katakomby/varianty/kat-floor-puddle-v2.webp"
+   ],
+   "vyska": 0,
+   "blend": "multiply"
+  },
+  {
+   "id": "kat-floor-moss",
+   "nazev": "Řídký mech ve spárách",
+   "kategorie": "Katakomby",
+   "src": "bojove/assets/Katakomby/kat-floor-moss.webp",
+   "tags": [
+    "Katakomby",
+    "gen13"
+   ],
+   "custom": false,
+   "w": 2.8,
+   "h": 2.4,
+   "z": -20,
+   "blocks": false,
+   "varianty": [
+    "bojove/assets/Katakomby/varianty/kat-floor-moss-v1.webp",
+    "bojove/assets/Katakomby/varianty/kat-floor-moss-v2.webp"
+   ],
+   "vyska": 0,
+   "blend": "soft-light"
+  },
+  {
+   "id": "kat-floor-crack",
+   "nazev": "Vymletá prasklina",
+   "kategorie": "Katakomby",
+   "src": "bojove/assets/Katakomby/kat-floor-crack.webp",
+   "tags": [
+    "Katakomby",
+    "gen13"
+   ],
+   "custom": false,
+   "w": 2.5,
+   "h": 1.5,
+   "z": -20,
+   "blocks": false,
+   "varianty": [
+    "bojove/assets/Katakomby/varianty/kat-floor-crack-v1.webp",
+    "bojove/assets/Katakomby/varianty/kat-floor-crack-v2.webp"
+   ],
+   "vyska": 0,
+   "blend": "multiply"
+  },
+  {
+   "id": "kat-muted-brazier",
+   "nazev": "Tlumená kryptová žárovnice",
+   "kategorie": "Katakomby",
+   "src": "bojove/assets/Katakomby/kat-muted-brazier.webp",
+   "varianty": [
+    "bojove/assets/Katakomby/varianty/kat-muted-brazier-v1.webp",
+    "bojove/assets/Katakomby/varianty/kat-muted-brazier-v2.webp"
+   ],
+   "w": 1.1,
+   "h": 1.1,
+   "vyska": 1,
+   "tags": [
+    "Katakomby",
+    "gen13"
+   ],
+   "custom": false,
+   "srcVyp": "bojove/assets/Katakomby/kat-muted-brazier-vyp.webp",
+   "prepinatelny": true,
+   "anim": "ohen",
+   "light": {
+    "bright": 7,
+    "dim": 12,
+    "color": "#b9c4a0",
+    "intenzita": 0.5,
+    "efekt": "zadny",
+    "stiny": true
+   }
+  },
+  {
+   "id": "kat-muted-rune",
+   "nazev": "Zašlá oltářní runa",
+   "kategorie": "Katakomby",
+   "src": "bojove/assets/Katakomby/kat-muted-rune.webp",
+   "tags": [
+    "Katakomby",
+    "gen13"
+   ],
+   "custom": false,
+   "anim": "zare",
+   "varianty": [
+    "bojove/assets/Katakomby/varianty/kat-muted-rune-v1.webp",
+    "bojove/assets/Katakomby/varianty/kat-muted-rune-v2.webp"
+   ],
+   "vyska": 0,
+   "prepinatelny": true,
+   "blend": "screen"
+  },
+  {
+   "id": "kat-muted-wisps",
+   "nazev": "Bledé bloudící duše",
+   "kategorie": "Katakomby",
+   "src": "bojove/assets/Katakomby/kat-muted-wisps.webp",
+   "w": 4,
+   "h": 3,
+   "vyska": 0,
+   "blocks": false,
+   "z": 12,
+   "blend": "screen",
+   "anim": "duse",
+   "prepinatelny": true,
+   "tags": [
+    "Katakomby",
+    "gen13"
+   ],
+   "custom": false,
+   "varianty": []
+  },
+  {
+   "id": "kat-low-mist",
+   "nazev": "Řídký přízemní opar",
+   "kategorie": "Katakomby",
+   "src": "bojove/assets/Katakomby/kat-low-mist.webp",
+   "w": 7,
+   "h": 4,
+   "vyska": 0,
+   "blocks": false,
+   "z": 12,
+   "blend": "screen",
+   "anim": "mlha",
+   "prepinatelny": true,
+   "tags": [
+    "Katakomby",
+    "gen13"
+   ],
+   "custom": false,
+   "varianty": []
+  },
+  {
+   "id": "kat-low-dust",
+   "nazev": "Jemný prach v průduchu",
+   "kategorie": "Katakomby",
+   "src": "bojove/assets/Katakomby/kat-low-dust.webp",
+   "w": 4,
+   "h": 6,
+   "vyska": 0,
+   "blocks": false,
+   "z": 12,
+   "blend": "screen",
+   "anim": "prach",
+   "prepinatelny": true,
+   "tags": [
+    "Katakomby",
+    "gen13"
+   ],
+   "custom": false,
+   "varianty": []
   }
  ]
 }
