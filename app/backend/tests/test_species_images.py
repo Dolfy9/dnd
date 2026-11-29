@@ -1,3 +1,5 @@
+import os
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -70,3 +72,20 @@ def test_catalog_search_excludes_image_urls(species):
     result = client.get("/api/catalog/druhy", params={"q": "Testovací", "size": 1}).json()
     assert result["total"] == 1
     assert result["items"][0]["obrazky"] == ["/repo/13_Druhy/obrazky/sada/Druh_Test_1.webp"]
+
+
+@pytest.mark.parametrize("name", ["Druh_Test.webp", "sada/Druh_Test_1.webp"])
+@pytest.mark.parametrize("thumb_offset", [-1, 0, 1])
+def test_thumbnail_must_be_at_least_as_new_as_original(species, name, thumb_offset):
+    path, base, _ = species
+    image = base / name
+    thumb = image.with_suffix(".thumb.webp")
+    image.write_bytes(b"original")
+    thumb.write_bytes(b"preview")
+    timestamp = 1_700_000_000_000_000_000
+    os.utime(image, ns=(timestamp, timestamp))
+    os.utime(thumb, ns=(timestamp + thumb_offset, timestamp + thumb_offset))
+    expected = thumb if thumb_offset >= 0 else image
+    urls = species_images.species_images(path)
+    assert urls["obrazky"] == ["/repo/13_Druhy/obrazky/" + name]
+    assert urls["nahledy"] == ["/repo/13_Druhy/obrazky/" + expected.relative_to(base).as_posix()]

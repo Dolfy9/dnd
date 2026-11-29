@@ -14,5 +14,6 @@ def species_images(path: str) -> dict:
             continue
         thumb = image.with_suffix(".thumb.webp")
         images.append("/repo/" + quote(image.relative_to(ROOT).as_posix()))
-        thumbnails.append("/repo/" + quote((thumb if thumb.is_file() else image).relative_to(ROOT).as_posix()))
+        preview = thumb if thumb.is_file() and thumb.stat().st_mtime_ns >= image.stat().st_mtime_ns else image
+        thumbnails.append("/repo/" + quote(preview.relative_to(ROOT).as_posix()))
     return {"obrazky": images, "nahledy": thumbnails}
