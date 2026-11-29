@@ -58,3 +58,15 @@ def test_original_image_is_not_required(species):
     path, base, _ = species
     (base / "sada/Druh_Test_2.webp").write_bytes(b"webp")
     assert species_images.species_images(path)["obrazky"] == ["/repo/13_Druhy/obrazky/sada/Druh_Test_2.webp"]
+
+
+def test_catalog_search_excludes_image_urls(species):
+    _, base, client = species
+    (base / "sada/Druh_Test_1.webp").write_bytes(b"webp")
+    for query in ("sa", "sada", "webp"):
+        result = client.get("/api/catalog/druhy", params={"q": query, "size": 1}).json()
+        assert result["items"] == []
+        assert result["total"] == 0
+    result = client.get("/api/catalog/druhy", params={"q": "Testovací", "size": 1}).json()
+    assert result["total"] == 1
+    assert result["items"][0]["obrazky"] == ["/repo/13_Druhy/obrazky/sada/Druh_Test_1.webp"]

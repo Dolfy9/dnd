@@ -121,10 +121,12 @@ def druhy(q: str = "", sort: str = "name", order: str = "asc",
             "velikost": d.get("velikost", ""), "rychlost": d.get("rychlost", ""),
             "typ": d.get("typ", ""), "status": e["status"],
             "obrazek": (ROOT / "13_Druhy" / "obrazky" / (stem + ".webp")).is_file(),
-            **species_images(e["path"]),
         })
-    return paginate(items, q=q, q_fields=("name", "zdroj", "typ", "velikost"),
-                    sort=sort, order=order, page=page, size=size)
+    result = paginate(items, q=q, q_fields=("name", "zdroj", "typ", "velikost"),
+                      sort=sort, order=order, page=page, size=size)
+    for item in result["items"]:
+        item.update(species_images(item["path"]))
+    return result
 
 
 @router.get("/entity/{type_}")
