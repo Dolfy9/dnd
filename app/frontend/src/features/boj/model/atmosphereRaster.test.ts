@@ -64,6 +64,15 @@ describe("atmosphere bitmap baking", () => {
     expect(revoke.mock.calls.flat()).toEqual(["blob:test-1","blob:test-2"]);
   });
 
+  it("použije asynchronní kódování OffscreenCanvas a při chybě přejde na canvas",async()=>{
+    const {revoke,draw}=setup(),encode=vi.fn().mockResolvedValueOnce(new Blob(["png"])).mockRejectedValueOnce(new Error("encode"));
+    vi.stubGlobal("OffscreenCanvas",class {getContext(){return {drawImage:vi.fn()};}convertToBlob=encode;});
+    await rasterizeAtmosphere("<svg/>",20,10,2,4096);
+    expect(encode).toHaveBeenCalledWith({type:"image/png"});expect(draw).not.toHaveBeenCalled();
+    await rasterizeAtmosphere("<svg/>",20,10,2,4096);
+    expect(draw).toHaveBeenCalledWith(expect.anything(),0,0,40,20);expect(revoke).toHaveBeenCalledTimes(2);
+  });
+
   it("releases SVGs without allocating output URLs when either bitmap fails", async () => {
     const {revoke,canvas} = setup();
     let count=0;

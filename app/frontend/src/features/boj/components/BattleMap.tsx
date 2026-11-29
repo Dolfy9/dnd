@@ -33,6 +33,7 @@ import { fogPlayerState } from "../model/fog";
 import { useFogRaster } from "./FogSurface";
 import { StaticMapSurface, StaticRasterReady } from "./StaticMapSurface";
 import { PlayerFogCanvas } from "./PlayerFogCanvas";
+import {CameraContext,RasterViewportProvider,useMapCamera} from "./MapCamera";
 
 export type Tool = "select" | "measure" | "zone" | "paint" | "fog" | "fog-room" | "light" | "kresba";
 
@@ -113,7 +114,7 @@ export default function BattleMap(p: Props) {
   const liveSvgMask = undefined;
   const PX = 48;
   const svgRef = useRef<SVGSVGElement>(null);
-  const [view, setView] = useState<{ x: number; y: number; k: number } | null>(null);
+  const {view,setView,live:viewRef,root:cameraRoot,feed:cameraFeed}=useMapCamera({x:0,y:0,k:1},PX);
   const [hoverCell, setHoverCell] = useState<[number, number] | null>(null);
   const [hoverTok, setHoverTok] = useState<string | null>(null);
   const [showMovement, setShowMovement] = useState(true);
@@ -138,7 +139,6 @@ export default function BattleMap(p: Props) {
   const ptrs = useRef<Map<number, { x: number; y: number }>>(new Map());
   const pinch = useRef<{ d0: number; k0: number; wx: number; wy: number } | null>(null);
   const animReq = useRef<number>(0);
-  const viewRef = useRef(view); viewRef.current = view;
   const [pctFlash, setPctFlash] = useState(false);   // mobil: % v pill jen po tapu na zoom
   const flashT = useRef(0);
   const flash = () => { setPctFlash(true); clearTimeout(flashT.current); flashT.current = window.setTimeout(() => setPctFlash(false), 1400); };
@@ -287,7 +287,13 @@ export default function BattleMap(p: Props) {
   });
   const labels = layoutLabels(labelData, 4 * labelScale, rNow ? { left: -V.x / V.k + 4 * labelScale, right: (rNow.width - V.x) / V.k - 4 * labelScale, top: -V.y / V.k + 4 * labelScale, bottom: (rNow.height - V.y) / V.k - 4 * labelScale } : undefined);
   const settings = useMemo(() => settingsOf(S), [S]);
-  const plan = drag?.to && drag.id ? planMovement(S, map, byId(S, drag.id)!, drag.wps || [], drag.to, "pravidla", settings) : null;
+  const plans=useMemo(()=>new Map<string,MovementPlan>(),[S,map,settings]);
+  const getPlan=(id:string,wps:[number,number][],to:[number,number])=>{
+    const key=JSON.stringify([id,wps,to]);let result=plans.get(key);
+    if(!result){result=planMovement(S,map,byId(S,id)!,wps,to,"pravidla",settings);if(plans.size>=128)plans.clear();plans.set(key,result);}
+    return result;
+  };
+  const plan = drag?.to && drag.id ? getPlan(drag.id,drag.wps || [],drag.to) : null;
   const cum = plan && plan.path.length > 1 ? cumFt(byId(S, drag!.id)!, plan.path, map, S, settings) : null;
   const provoking = plan && drag?.id ? provokingPathCells(S, byId(S, drag.id)!, plan.path) : [];
   useEffect(() => {
@@ -332,6 +338,7 @@ export default function BattleMap(p: Props) {
   }, [p.tool, p.zonePlace, hoverCell]);
 
   const toGrid = (e: { clientX: number; clientY: number }) => {
+    const V=viewRef.current;
     const r = svgRef.current!.getBoundingClientRect();
     const gx = ((e.clientX - r.left) - V.x) / V.k / PX;
     const gy = ((e.clientY - r.top) - V.y) / V.k / PX;
@@ -339,6 +346,7 @@ export default function BattleMap(p: Props) {
   };
 
   const onWheel = (e: React.WheelEvent) => {
+    const V=viewRef.current;
     const r = svgRef.current!.getBoundingClientRect();
     const mx = e.clientX - r.left, my = e.clientY - r.top;
     const f = e.ctrlKey ? (e.deltaY < 0 ? 1.22 : 1 / 1.22) : (e.deltaY < 0 ? 1.15 : 1 / 1.15);
@@ -353,6 +361,7 @@ export default function BattleMap(p: Props) {
 
   /* ---- pointer handling: drag žetonu, pan, pinch, box select ---- */
   const down = (e: React.PointerEvent) => {
+    const V=viewRef.current;
     if(e.button!==0)return;
     (e.currentTarget as Element).setPointerCapture?.(e.pointerId);
     ptrs.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -397,9 +406,14 @@ export default function BattleMap(p: Props) {
       setDrag({ id: "", to: null, box: { a: [cx, cy], b: [cx, cy] }, moved: false });
     } else setDrag({ id: "", to: null, pan: { sx: e.clientX, sy: e.clientY, ox: V.x, oy: V.y }, moved: false });
   };
-  const move = (e: React.PointerEvent) => {
-    if(p.dm && p.tool==="select" && !p.targeting){const {gx,gy}=toGrid(e);setHoverSource(sourceAt(map,gx,gy)?.id ?? null);}
+  const move = (e: Pick<React.PointerEvent,"clientX"|"clientY"|"pointerId">) => {
+    const V=viewRef.current;
     if (ptrs.current.has(e.pointerId)) ptrs.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if(drag?.pan&&!pinch.current){
+      if(Math.hypot(e.clientX-drag.pan.sx,e.clientY-drag.pan.sy)>4){drag.moved=true;setView({...V,x:drag.pan.ox+e.clientX-drag.pan.sx,y:drag.pan.oy+e.clientY-drag.pan.sy});}
+      return;
+    }
+    if(!drag && p.dm && p.tool==="select" && !p.targeting){const {gx,gy}=toGrid(e);setHoverSource(sourceAt(map,gx,gy)?.id ?? null);}
     if (pinch.current && ptrs.current.size === 2) {
       const [a, b] = [...ptrs.current.values()];
       const r = rect()!;
@@ -409,7 +423,7 @@ export default function BattleMap(p: Props) {
       return;
     }
     const { cx, cy, gx, gy } = toGrid(e);
-    setHoverCell([cx, cy]);
+    setHoverCell(current=>current?.[0]===cx&&current[1]===cy?current:[cx,cy]);
     if (lpRef.current && drag?.moved) { clearTimeout(lpRef.current); lpRef.current = 0; }
     if (p.tool === "measure" && measure) { setMeasure({ a: measure.a, b: [cx, cy] }); return; }
     if (p.tool === "kresba" && drawLive) { setDrawLive({ ...drawLive, pts: [...drawLive.pts, [gx, gy]] }); return; }
@@ -423,9 +437,13 @@ export default function BattleMap(p: Props) {
       }
       return;
     }
-    if (drag.id) { drag.moved = true; setDrag({ ...drag, to: [cx, cy] }); }
+    if (drag.id && (drag.to?.[0]!==cx || drag.to?.[1]!==cy)) { drag.moved = true; drag.to=[cx,cy];setDrag({ ...drag }); }
   };
+  const moveFrame=useRef(0),pendingMove=useRef<Pick<React.PointerEvent,"clientX"|"clientY"|"pointerId">>();
+  const queueMove=(e:React.PointerEvent)=>{pendingMove.current={clientX:e.clientX,clientY:e.clientY,pointerId:e.pointerId};if(!moveFrame.current)moveFrame.current=requestAnimationFrame(()=>{moveFrame.current=0;if(pendingMove.current)move(pendingMove.current);pendingMove.current=undefined;});};
+  useEffect(()=>()=>cancelAnimationFrame(moveFrame.current),[]);
   const up = (e: React.PointerEvent) => {
+    if(pendingMove.current){cancelAnimationFrame(moveFrame.current);moveFrame.current=0;move(pendingMove.current);pendingMove.current=undefined;}
     ptrs.current.delete(e.pointerId);
     if (ptrs.current.size < 2) pinch.current = null;
     if (lpRef.current) { clearTimeout(lpRef.current); lpRef.current = 0; }
@@ -468,7 +486,7 @@ export default function BattleMap(p: Props) {
     if (drag?.id) {
       const t = byId(S, drag.id);
       if (drag.to && drag.moved && t) {
-        const pl = planMovement(S, map, t, drag.wps || [], drag.to, "pravidla", settings);
+        const pl = getPlan(t.id,drag.wps || [],drag.to);
         const group = p.selSet?.has(t.id) && p.selSet.size > 1 ? p.selSet : undefined;
         p.onDrop(t, drag.to, pl, drag.wps || [], { x: e.clientX, y: e.clientY }, { alt: e.altKey, shift: e.shiftKey }, group);
       } else if (t) p.onSelect(t.id === p.sel ? null : t.id);
@@ -527,10 +545,7 @@ export default function BattleMap(p: Props) {
     : p.tool === "light" ? "Klikni = umístit zdroj světla"
     : null;
   const cursorCls = p.targeting ? "cur-pointer" : p.tool === "measure" || p.tool === "zone" ? "cur-cell" : p.tool !== "select" ? "cur-copy" : "";
-
-  return (
-    <StaticRasterReady.Provider value={atmosphereReady}><div className={`boj-maparea${atmosphereReady?"":" battle-preparing"}`}>
-      <MapAnimatedScene raster map={map as MapV2} view={V} px={PX} dm={p.dm} illustration={!!img} overrides={S.teren} doors={S.dvere} details={<>
+  const scene=useMemo(()=> <MapAnimatedScene raster map={map as MapV2} view={V} px={PX} dm={p.dm} illustration={!!img} overrides={S.teren} doors={S.dvere} details={<>
         <MapElevationLayer map={map as MapV2} />
         <MapGridLayer map={map as MapV2} W={W} H={H} />
         <MapDrawingLayer map={map as MapV2} dm={p.dm} />
@@ -539,13 +554,17 @@ export default function BattleMap(p: Props) {
         <rect width={W*24} height={H*24} fill={base} />
         {img && <image href={img} width={W*24} height={H*24} preserveAspectRatio="none" opacity={.92} />}
         <BattleTerrain S={S} map={map as MapV2} illustration={!!img} />
-      </MapAnimatedScene>
-      <div style={{position:"absolute",inset:0,touchAction:"none"}} className={cursorCls} onWheel={onWheel} onPointerDown={down} onPointerMove={move}
+      </MapAnimatedScene>,[map,V,p.dm,img,S.teren,S.dvere,W,H,base]);
+
+  return (
+    <CameraContext.Provider value={cameraFeed}><StaticRasterReady.Provider value={atmosphereReady}><div ref={cameraRoot} className={`boj-maparea${atmosphereReady?"":" battle-preparing"}`}><RasterViewportProvider view={V} columns={W} rows={H} px={PX}>
+      {scene}
+      <div style={{position:"absolute",inset:0,touchAction:"none"}} className={cursorCls} onWheel={onWheel} onPointerDown={down} onPointerMove={queueMove}
            onPointerUp={up} onDoubleClick={dbl} onPointerLeave={leave} onContextMenu={ctx}>
       <svg ref={svgRef} tabIndex={-1} className={`boj-map ${cursorCls}`} data-tactical-surface="areas">
         <CoinDefs />
         <ZonePatterns />
-        <g transform={`translate(${V.x},${V.y}) scale(${V.k})`}>
+        <g data-camera-group transform={`translate(${V.x},${V.y}) scale(${V.k})`}>
           {/* v2 vrstvy jsou v jednotkách 24 px/buňka → škálovaná skupina na bitevní PX */}
           <g transform={`scale(${PX / 24})`}>
           {p.dm && <MapNoteLayer map={map as MapV2} />}
@@ -645,7 +664,7 @@ export default function BattleMap(p: Props) {
         </g>
       </svg>
       <svg className="boj-map" data-tactical-surface="lighting" style={{pointerEvents:"none",contain:"strict",willChange:"transform"}}>
-        <g transform={`translate(${V.x},${V.y}) scale(${V.k})`} mask={liveSvgMask} pointerEvents="none">
+        <g data-camera-group transform={`translate(${V.x},${V.y}) scale(${V.k})`} mask={liveSvgMask} pointerEvents="none">
             <g transform={`scale(${PX / 24})`}><MapAtmosphereLayer map={map as MapV2} doors={S.dvere} illumination={S.playerLightCells} onBaked={setAtmosphereReady} /></g>
             <StaticMapSurface name="lighting" revision={JSON.stringify([map,S.lightLevel,S.lights,S.playerLightCells,S.zones,S.tok,S.dvere,p.dm])} width={W*PX} height={H*PX}><LightingLayer S={S} map={map} px={PX} W={W} H={H} dm={p.dm} /></StaticMapSurface>
         </g>
@@ -677,7 +696,7 @@ export default function BattleMap(p: Props) {
           })}
       </div>
       <svg className={`boj-map ${cursorCls}`} data-tactical-surface="labels" style={{pointerEvents:"none"}}>
-        <g transform={`translate(${V.x},${V.y}) scale(${V.k})`}>
+        <g data-camera-group transform={`translate(${V.x},${V.y}) scale(${V.k})`}>
           <g className="intent-ghosts" pointerEvents="none" mask={liveSvgMask}>
             {(p.intentPreview || []).map((ghost, i) => {
               const actor = byId(S, ghost.tokenId);
@@ -716,7 +735,7 @@ export default function BattleMap(p: Props) {
         </g>
       </svg>
       <svg className="boj-map" data-tactical-surface="fog" style={{pointerEvents:"none",contain:"strict",willChange:"transform"}}>
-        <g transform={`translate(${V.x},${V.y}) scale(${V.k})`}>
+        <g data-camera-group transform={`translate(${V.x},${V.y}) scale(${V.k})`}>
           {p.dm && <StaticMapSurface name="fog" revision={JSON.stringify([S.fog,p.dm,p.fogOverlay])} width={W*PX} height={H*PX}><FogLayer S={S} px={PX} W={W} H={H} dm={p.dm} overlay={p.fogOverlay} mask={fogRaster?.invisible} /></StaticMapSurface>}
           {p.dm && p.tool === "fog-room" && (map as MapV2).interiery?.map(room => <polygon key={room.id} points={room.poly.map(([x,y]) => `${x*PX},${y*PX}`).join(" ")} fill={p.fogRoom === room.id ? "#fbbf2433" : "#c4b5fd11"} stroke={p.fogRoom === room.id ? "#fbbf24" : "#c4b5fd"} strokeWidth={2} strokeDasharray="6 4" pointerEvents="none" />)}
           {p.dm && hoverSource && (()=>{const source=map.objekty?.find(o=>o.id===hoverSource) || map.svetla?.find(l=>l.id===hoverSource);return source?<g className="source-marker" data-source-hover={source.id} pointerEvents="none" transform={`translate(${source.x*PX},${source.y*PX}) scale(${1/V.k})`}><circle r={12}/><text y={3}>{sourceOn(source)?"◉":"○"}</text></g>:null;})()}
@@ -735,7 +754,7 @@ export default function BattleMap(p: Props) {
         <strong>{hoverEval.highlighted ? p.dm ? `${Math.round(hoverEval.hitChance * 100)} % zásah${hoverEval.longRange ? " · nevýhoda" : ""}` : "Odhad zásahu určuje PJ" : hoverEval.reason}</strong>
       </aside>}
       <MapWeatherOverlay map={weatherMap} view={V} px={PX} />
-      {restricted && <PlayerFogCanvas map={map as MapV2} S={S} image={img || undefined} base={base} view={V} px={PX} visible={fogRaster?.visible} memory={fogRaster?.memory}/>}
+      {restricted && <PlayerFogCanvas map={map as MapV2} S={S} fog={S.fog} image={img || undefined} base={base} view={V} px={PX} visible={fogRaster?.visible} memory={fogRaster?.memory}/>}
       {p.dm && sourceMenu && <><div style={{position:"fixed",inset:0,zIndex:100}} onPointerDown={()=>setSourceMenu(null)}/><div role="menu" aria-label="Stav zdroje" className="boj-ctx" style={{position:"fixed",left:Math.min(sourceMenu.x,window.innerWidth-240),top:Math.min(sourceMenu.y,window.innerHeight-80),zIndex:101}} onKeyDown={e=>{if(e.key==="Escape")setSourceMenu(null);}}><button role="menuitem" autoFocus onClick={()=>{p.onSource?.(sourceMenu.id);setSourceMenu(null);}}>Zapnout / vypnout zdroj</button></div></>}
       <div className="map-live-controls"><AnimationButton />{p.dm && p.onWeather && <WeatherPicker compact map={map as MapV2} value={weatherMap.pocasi} onChange={p.onWeather} />}</div>
 
@@ -763,6 +782,6 @@ export default function BattleMap(p: Props) {
       {drag?.id && drag.moved && (
         <div className="boj-draghint">Alt = teleport · Shift = nucený přesun · W / pravé tlačítko = bod trasy · Esc = zrušit</div>
       )}
-    </div></StaticRasterReady.Provider>
+    </RasterViewportProvider></div></StaticRasterReady.Provider></CameraContext.Provider>
   );
 }

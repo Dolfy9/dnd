@@ -25,6 +25,7 @@ import { TerenLayer } from "../../boj/components/MapLayers";
 import { MapPaintLayer, MapAtmosphereLayer } from "../../boj/components/MapAtmoLayers";
 import { AnimationButton, MapWeatherOverlay } from "../../boj/components/MapMotion";
 import { MapAnimatedScene } from "../../boj/components/MapAnimatedScene";
+import {CameraContext,RasterViewportProvider,useMapCamera} from "../../boj/components/MapCamera";
 import { TEXTURES, textureById } from "../assets/textures";
 import { stampById } from "../assets/stamps";
 import { useAssetManifest, useTextureManifest } from "../assets/manifest";
@@ -150,7 +151,7 @@ export default function EditorPage() {
   const [genSeed, setGenSeed] = useState(12345);
   const [genPrev, setGenPrev] = useState<GenOut | null>(null);
   const [fs, setFs] = useState(false);
-  const [V, setV] = useState({ x: 20, y: 20, k: 1 });
+  const {view:V,setView:setV,live:cameraView,root:wrapRef,feed:cameraFeed}=useMapCamera({x:20,y:20,k:1},24);
   const [cur, setCur] = useState<{ x: number; y: number; wx?: number; wy?: number } | null>(null);
   const [wallDraft, setWallDraft] = useState<[number, number][]>([]);
   const [dragPt, setDragPt] = useState<{ a: [number, number]; b: [number, number] } | null>(null);
@@ -161,7 +162,6 @@ export default function EditorPage() {
   const [calib, setCalib] = useState<{ step: 0 | 1 | 2; pts: [number, number][]; cells: number } | null>(null);
   const [fitted, setFitted] = useState(false);
   const svgRef = useRef<SVGSVGElement>(null);
-  const wrapRef = useRef<HTMLDivElement>(null);
   const panRef = useRef<{ x0: number; y0: number; vx: number; vy: number } | null>(null);
   const moveRef = useRef<{ anchor: [number, number] } | null>(null);
   const paintRef = useRef(false);
@@ -276,6 +276,7 @@ export default function EditorPage() {
     });
   }, []);
   const toWorld = (e: { clientX: number; clientY: number }): [number, number] => {
+    const V=cameraView.current;
     const r = svgRef.current!.getBoundingClientRect();
     return [(e.clientX - r.left - V.x) / V.k / PX, (e.clientY - r.top - V.y) / V.k / PX];
   };
@@ -428,6 +429,7 @@ export default function EditorPage() {
     return dragLightHandle(gesture.light,gesture.handle,gesture.handle==="origin"?[gesture.light.x+point[0]-gesture.anchor[0],gesture.light.y+point[1]-gesture.anchor[1]]:point,e.shiftKey,W,H);
   };
   const onDown = (e: React.PointerEvent) => {
+    const V=cameraView.current;
     if (e.button === 1 || space || e.button === 2) { panRef.current = { x0: e.clientX, y0: e.clientY, vx: V.x, vy: V.y }; e.currentTarget.setPointerCapture(e.pointerId); setPanning(true); userZoomRef.current = true; return; }
     setContextMenu(null);
     const [cx, cy] = cellOf(e);
@@ -788,7 +790,7 @@ export default function EditorPage() {
 
           <div ref={wrapRef} className="me-canvas-wrap" onDragOver={e => {if(e.dataTransfer.types.includes("application/x-montelien-asset")){e.preventDefault();e.dataTransfer.dropEffect="copy";}}}
             onDrop={e => { const aid = e.dataTransfer.getData("application/x-montelien-asset"); if(!ASSETS[aid] && !stampById(aid)) return; e.preventDefault(); const [wx,wy] = toWorld(e); if(wx < 0 || wy < 0 || wx >= W || wy >= H) return; const object = makeObject(snap ? Math.round(wx/snap)*snap : wx,snap ? Math.round(wy/snap)*snap : wy,aid); push(m => {m.objekty=[...(m.objekty || []),object];}); rememberAsset(aid); setSel([{kind:"objekt",id:object.id}]); }}>
-            <MapAnimatedScene map={previewMap} view={V} dm={!playerPreview} terrain={layerVis.teren} objects={layerVis.objekty} lights={layerVis.svetla} routes={layerVis.trasy} illustration={!!(layerVis.obrazek && map.obrazek)} details={<>
+            <CameraContext.Provider value={cameraFeed}><RasterViewportProvider view={V} columns={W} rows={H} px={PX}><MapAnimatedScene raster map={previewMap} view={V} dm={!playerPreview} terrain={layerVis.teren} objects={layerVis.objekty} lights={layerVis.svetla} routes={layerVis.trasy} illustration={!!(layerVis.obrazek && map.obrazek)} details={<>
               {layerVis.mrizka && <MapGridLayer map={map} W={W} H={H} />}
               {layerVis.vyska && <MapElevationLayer map={map} />}
               {layerVis.kresby && <MapDrawingLayer map={previewMap} dm={!playerPreview} />}
@@ -805,7 +807,7 @@ export default function EditorPage() {
                  onPointerCancel={() => { lightGesture.current=null;setLightPreview(null);strokeRef.current = null; placementRef.current = null; setPaintPreview(null); paintRef.current = false; if (transformStart.current) doc.setMap(transformStart.current); transformStart.current = null; moveRef.current = null; setHandleDrag(null); }}
                  onPointerLeave={() => setCur(null)} onContextMenu={(e) => { e.preventDefault(); const [x,y] = toWorld(e); const hit = ops.pickAt({...previewMap,trasy:layerVis.trasy?previewMap.trasy:[]},x,y,true); if(hit?.kind === "objekt"||hit?.kind === "trasa"||hit?.kind==="svetlo"){if(!sel.some(s => s.id === hit.id)) setSel([hit]);setRoutePoint(null);setContextMenu({x:Math.max(8,Math.min(window.innerWidth-240,e.clientX)),y:Math.max(8,Math.min(window.innerHeight-380,e.clientY))});} }}
                  style={{ touchAction: "none", width: "100%", height: "100%", display: "block" }}>
-              <g transform={`translate(${V.x},${V.y}) scale(${V.k})`}>
+              <g data-camera-group transform={`translate(${V.x},${V.y}) scale(${V.k})`}>
                 {layerVis.svetla && <MapAtmosphereLayer map={previewMap} />}
                 {layerVis.poznamky && !playerPreview && <MapNoteLayer map={map} />}
                 {layerVis.starty && !playerPreview && START_TYPY.map(([typ]) =>
@@ -880,6 +882,7 @@ export default function EditorPage() {
               </g>
             </svg>
             <MapWeatherOverlay map={map} view={V} />
+            </RasterViewportProvider></CameraContext.Provider>
             <EditorMinimap map={previewMap} view={V} width={canvasSize.width} height={canvasSize.height} onCenter={(x,y) => setV(v => ({...v,x:canvasSize.width/2-x*v.k,y:canvasSize.height/2-y*v.k}))} />
             {firstHint && <aside className="me-welcome"><button className="me-btn sm" aria-label="Skrýt úvodní tip" onClick={() => {setFirstHint(false);writePreference("me-welcome-dismissed",true);}}><X size={15} /></button><small>VÁŠ SVĚT, VAŠE PRAVIDLA</small><h3>Od prvního tahu k dobrodružství</h3><ol><li>Vyber nástroj vlevo a uprav terén.</li><li>Z knihovny přetáhni objekty do mapy.</li><li>Vyber objekt a dolaď jej ve Vlastnostech.</li></ol><button className="me-btn ghost" onClick={() => setHelpOpen(true)}><Keyboard size={14} /> Prohlédnout zkratky</button></aside>}
           </div>

@@ -1,4 +1,5 @@
-import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { memo, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {CameraContext} from "./MapCamera";
 import type { MapV2 } from "../model/mapV2";
 import type { StavBoje } from "../types";
 import { assetUrl, assetSrc, type AssetEntry } from "../../mapeditor/assets/manifest";
@@ -52,16 +53,17 @@ export const MapAnimatedScene = memo(function MapAnimatedScene({ map, view, px =
   terrain?: boolean; objects?: boolean; lights?: boolean; routes?:boolean; illustration?: boolean; overrides?: StavBoje["teren"]; doors?:Record<string,boolean>; visibilityMask?: string; raster?: boolean;
 }) {
   const { assets } = useMapManifests();
+  const camera=useContext(CameraContext);
   const sceneRef=useRef<HTMLDivElement>(null);
   const [viewport,setViewport]=useState<{width:number;height:number}>();
   useEffect(()=>{const node=sceneRef.current;if(!node)return;const observer=new ResizeObserver(()=>setViewport({width:node.clientWidth,height:node.clientHeight}));observer.observe(node);return()=>observer.disconnect();},[]);
   const waterBox=useMemo(()=>waterBounds(map),[map.mrizka,map.textury,map.malba,map.podklad]);
   const mask = useMemo(() => waterMask(map,waterBox), [map.mrizka,map.textury,map.malba,map.podklad,waterBox]);
   const W = (map.mrizka[0]?.length || 1)*24, H = map.mrizka.length*24;
-  const staticRevision=JSON.stringify([map,overrides,doors,illustration,dm,assets]);
+  const staticRevision=useMemo(()=>JSON.stringify([map,overrides,doors,illustration,dm,assets]),[map,overrides,doors,illustration,dm,assets]);
   const flatObjects=useMemo(()=>map.objekty?.filter(o=>flatSceneObject(o,assets[o.asset])) || [],[map.objekty,assets]);
-  const contactPlan=contactShadowPlan(map,assets,doors),directional=new Set(contactPlan.map(s=>s.id));
-  const visible = (x:number,y:number,w:number,h:number) => sceneObjectVisible(x,y,w,h,view,px,viewport);
+  const contactPlan=useMemo(()=>contactShadowPlan(map,assets,doors),[map,assets,doors]),directional=new Set(contactPlan.map(s=>s.id));
+  const visible = (x:number,y:number,w:number,h:number) => !!camera || sceneObjectVisible(x,y,w,h,view,px,viewport);
   const sprite = (id: string, src: string, anim: string, x: number, y: number, w: number, h: number, rot = 0, flip = false, opacity = 1, blend?: AssetEntry["blend"],source?:MapObject) =>
     <div key={id} data-source-id={source?.id} data-source-state={source?(source.zap===false?"off":"on"):undefined} className="map-dom-sprite" style={{left:x*24-w*12,top:y*24-h*12,width:w*24,height:h*24,transform:`rotate(${rot}deg) scaleX(${flip ? -1 : 1})`,opacity,mixBlendMode:blend}}>
       {["portal","ohen","zare"].includes(source?resolveAnimation({...source,zap:true},assets[source.asset]):anim) && <img className={`map-dom-glow map-anim-${anim === "ohen" ? "ohen" : "zare"}`} src="/repo/11_Mapy/bojove/ovl/zar.webp" alt="" />}

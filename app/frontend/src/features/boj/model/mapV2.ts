@@ -324,9 +324,32 @@ export function edgeBlocksSight(idx: Map<string, MapWall>, x: number, y: number,
 /* ---------- objekty / výška ---------- */
 
 /** Objekty pokrývající buňku (x,y) — footprint elipsa/obdélník se započítanou rotací (approx bbox). */
+const mechanicalIndexes = new WeakMap<MapV2, Map<string, MapObject[]>>();
+
 export function objectsAt(map: MapV2, x: number, y: number): MapObject[] {
+  let index = mechanicalIndexes.get(map);
+  if (!index) {
+    index = new Map();
+    for (const o of map.objekty || []) {
+      if (!o.blocks && !o.cover && !o.difficult) continue;
+      const th = ((o.rot || 0) * Math.PI) / 180;
+      const c = Math.abs(Math.cos(th)), s = Math.abs(Math.sin(th));
+      const w = o.w * c + o.h * s, h = o.w * s + o.h * c;
+      if (![o.x,o.y,w,h].every(Number.isFinite)) continue;
+      const W=map.mrizka[0]?.length || 0,H=map.mrizka.length;
+      for (let cy=Math.max(0,Math.ceil(o.y-h/2-.501));cy<=Math.min(H-1,Math.floor(o.y+h/2-.499));cy++) {
+        for (let cx=Math.max(0,Math.ceil(o.x-w/2-.501));cx<=Math.min(W-1,Math.floor(o.x+w/2-.499));cx++) {
+          const key=`${cx},${cy}`,bucket=index.get(key) || [];
+          bucket.push(o);index.set(key,bucket);
+        }
+      }
+    }
+    mechanicalIndexes.set(map,index);
+  }
+  if (Number.isInteger(x) && Number.isInteger(y) && x>=0 && y>=0 && x<(map.mrizka[0]?.length || 0) && y<map.mrizka.length) return index.get(`${x},${y}`) || [];
   const out: MapObject[] = [];
   for (const o of map.objekty || []) {
+    if (!o.blocks && !o.cover && !o.difficult) continue;
     const th = ((o.rot || 0) * Math.PI) / 180;
     const c = Math.abs(Math.cos(th)), s = Math.abs(Math.sin(th));
     const w = o.w * c + o.h * s, h = o.w * s + o.h * c;

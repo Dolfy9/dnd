@@ -30,6 +30,7 @@ it("masks and darkens memory once and rejects unavailable canvas contexts",()=>{
   expect(fogMemoryBitmap(art,mask)).toBe(canvas);
   expect(ctx.drawImage).toHaveBeenLastCalledWith(mask,0,0,1024,768);
   expect(ctx.globalCompositeOperation).toBe("destination-in");
+  vi.mocked(ctx.drawImage).mockClear();fogMemoryBitmap(art);expect(ctx.drawImage).toHaveBeenCalledOnce();expect(ctx.imageSmoothingEnabled).toBe(true);
   canvas.getContext=()=>null!;
   expect(()=>fogMemoryBitmap(art,mask)).toThrow("Fog canvas unavailable");
 });

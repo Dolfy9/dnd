@@ -1,4 +1,6 @@
-import {useEffect,useId,useState} from "react";
+import {useContext,useEffect,useId,useState} from "react";
+import {RasterViewport} from "./MapCamera";
+import {StaticMapSurface} from "./StaticMapSurface";
 import {renderToStaticMarkup} from "react-dom/server";
 import type {MapV2} from "../model/mapV2";
 import {castsShadow,convexHull,directionalShadow,objectFootprint,objectHeight} from "../model/objectShadows";
@@ -35,6 +37,11 @@ export function ContactShadowArtwork({plan,width,height}:{plan:ContactShadowPlan
   </svg>;
 }
 export function MapContactShadows({plan,width,height}:{plan:ContactShadowPlan;width:number;height:number}) {
+  const viewport=useContext(RasterViewport);
+  if(viewport)return plan.length?<StaticMapSurface name="shadows" revision={JSON.stringify(plan)} width={width} height={height}><ContactShadowArtwork plan={plan} width={width} height={height}/></StaticMapSurface>:null;
+  return <LegacyContactShadows plan={plan} width={width} height={height}/>;
+}
+function LegacyContactShadows({plan,width,height}:{plan:ContactShadowPlan;width:number;height:number}) {
   const key=JSON.stringify([plan,width,height]),[bitmap,setBitmap]=useState<string>();
   useEffect(()=>()=>{if(bitmap)URL.revokeObjectURL(bitmap);},[bitmap]);
   useEffect(()=>{
