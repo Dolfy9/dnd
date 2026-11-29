@@ -13,20 +13,21 @@ const LegacyStaticMapSurface = memo(function LegacyStaticMapSurface({ revision, 
   const source = useMemo(() => renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg" width={width} height={height} viewBox={`0 0 ${width} ${height}`}>{children}</svg>), [revision, width, height]);
   const [bitmap, setBitmap] = useState<{ source: string; url: string }>();
   const ready = useContext(StaticRasterReady);
+  useEffect(()=>()=>{if(bitmap)URL.revokeObjectURL(bitmap.url);},[bitmap]);
   useEffect(() => {
     if (!ready) return;
-    let active = true, owned: string | undefined;
+    let active = true;
     const task=queue.then(()=>active?rasterizeAtmosphere(source, width, height, 1, ["grid-details","flat-props"].includes(name)?2048:1024):undefined);
     queue=task.catch(()=>{});
     task.then(url => {
       if(!url)return;
       if (!active) { URL.revokeObjectURL(url); return; }
-      owned = url; setBitmap({ source, url });
+      setBitmap({ source, url });
     }).catch(() => {});
-    return () => { active = false; if (owned) URL.revokeObjectURL(owned); };
+    return () => { active = false; };
   }, [source, width, height, ready]);
   return <g data-static-surface={name} data-surface-baked={bitmap?.source === source}>
-    {bitmap?.source === source ? <image href={bitmap.url} width={width} height={height} preserveAspectRatio="none" /> : children}
+    {bitmap ? <image href={bitmap.url} width={width} height={height} preserveAspectRatio="none" /> : children}
   </g>;
 });
 
@@ -39,15 +40,19 @@ function ViewportSurface({revision,width,height,children,name,priority=false,qua
   const viewport=useContext(RasterViewport)!,ready=useContext(StaticRasterReady);
   const source=useMemo(()=>renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg" width={width} height={height} viewBox={`0 0 ${width} ${height}`}>{children}</svg>),[revision,width,height]);
   const tiles=rasterTiles(width,height,viewport,quality),key=JSON.stringify(tiles);
-  const [bitmap,setBitmap]=useState<{source:string;key:string;tiles:(RasterTile & {url:string})[]}>();
-  const [leaving,setLeaving]=useState<typeof bitmap>();
+  type Bitmap={source:string;key:string;tiles:(RasterTile & {url:string})[]};
+  const [{bitmap,leaving},setSurface]=useState<{bitmap?:Bitmap;leaving?:Bitmap}>({});
   const urls=useRef(new Set<string>());
   const mask=useId().replace(/:/g,"");
   useEffect(()=>()=>{urls.current.forEach(url=>URL.revokeObjectURL(url));},[]);
   useEffect(()=>{
+    const retained=new Set([...(bitmap?.tiles || []),...(leaving?.tiles || [])].map(t=>t.url));
+    urls.current.forEach(url=>{if(!retained.has(url)){URL.revokeObjectURL(url);urls.current.delete(url);}});
+  },[bitmap,leaving]);
+  useEffect(()=>{
     if(!leaving)return;
-    const timer=setTimeout(()=>setLeaving(undefined),450);
-    return()=>{clearTimeout(timer);leaving.tiles.forEach(t=>{URL.revokeObjectURL(t.url);urls.current.delete(t.url);});};
+    const timer=setTimeout(()=>setSurface(state=>({...state,leaving:undefined})),450);
+    return()=>clearTimeout(timer);
   },[leaving]);
   useEffect(()=>{
     if(!ready&&!priority)return;
@@ -61,10 +66,8 @@ function ViewportSurface({revision,width,height,children,name,priority=false,qua
     task.then(result=>{
       if(!result){pending.forEach(url=>URL.revokeObjectURL(url));return;}
       if(!active){pending.forEach(url=>URL.revokeObjectURL(url));return;}
-      const fade=crossfade&&bitmap&&bitmap.source!==source;
-      if(fade){setLeaving(bitmap);pending.forEach(url=>urls.current.add(url));}
-      else{urls.current.forEach(url=>URL.revokeObjectURL(url));urls.current=new Set(pending);setLeaving(undefined);}
-      setBitmap({source,key,tiles:result});onReady?.(true);
+      pending.forEach(url=>urls.current.add(url));
+      setSurface(state=>({bitmap:{source,key,tiles:result},leaving:crossfade&&state.bitmap?.source!==source?state.bitmap:undefined}));onReady?.(true);
     }).catch(()=>{pending.forEach(url=>URL.revokeObjectURL(url));if(active)onReady?.(true);});
     return()=>{active=false;};
   },[source,key,ready,priority,crossfade]);

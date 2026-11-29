@@ -12,6 +12,7 @@ import {castsShadow} from "../model/objectShadows";
 import {toggleable} from "../model/sourceState";
 import {SourceArtwork} from "./SourceArtwork";
 import { DOOR_OPEN_ANGLE } from "../model/doorHit";
+import {JoinedWallArtwork} from "./JoinedWallArtwork";
 
 /** Synchronní cache manifestů — plní ji useAssetManifest/useTextureManifest;
     v editoru i boji se volá dřív, než se renderují vrstvy. */
@@ -93,16 +94,15 @@ export const MapWallLayer = memo(function MapWallLayer({ map, doors, onDoor, dm,
   const uid = useId().replace(/:/g, "");
   const { textures, assets } = useMapManifests();
   const timber = ["mesto","pristav"].includes(map.podklad) && map.malba?.some(s => s.t === "drevo");
-  const texture = (timber && textures.drevo) || textures[["jeskyne", "hory", "snih", "les"].includes(map.podklad) ? "teren-skala" : "teren-wall"];
+  const texture = (map.podklad==="krypta"&&textures["kat-wall-top"]) || (timber && textures.drevo) || textures[["jeskyne", "hory", "snih", "les"].includes(map.podklad) ? "teren-skala" : "teren-wall"];
   const door = assets["gen2-dvere"] || assets["dvere"];
   if (!steny.length) return null;
   return (
     <g>
       <defs><filter id={uid + "ao"} x="-10%" y="-100%" width="120%" height="300%"><feGaussianBlur stdDeviation="2" /></filter></defs>
-      {texture && <defs><pattern id={uid + "masonry"} width={PX * 2} height={PX * 2} patternUnits="userSpaceOnUse">
-        <image href={assetUrl(texture.src)} width={PX * 2} height={PX * 2} />
-      </pattern></defs>}
+      <JoinedWallArtwork map={map} texture={texture}/>
       {steny.map((w) => {
+        if(w.typ==="wall"||w.typ==="half")return null;
         const artwork = (w.art && assets[w.art]) || door;
         if (w.typ === "secret" && !dm && !(revealedSecrets && revealedSecrets[w.id])) return null;
         const st = WALL_STYLE[w.typ] || WALL_STYLE.wall;
@@ -115,15 +115,11 @@ export const MapWallLayer = memo(function MapWallLayer({ map, doors, onDoor, dm,
              onClick={w.typ === "door" && onDoor ? () => onDoor(w) : undefined}
              style={w.typ === "door" && onDoor ? { cursor: "pointer" } : undefined}>
             {w.typ === "door" && <circle cx={mx} cy={my} r={8} fill="transparent" />}
-            {["wall","half","window"].includes(w.typ) && <rect data-wall-ao x={0} y={-4} width={length} height={8} fill="#080a0c" opacity={.65} transform={`translate(${x1},${y1}) rotate(${angle})`} filter={`url(#${uid}ao)`} />}
+            {w.typ==="window" && <rect data-wall-ao x={0} y={-4} width={length} height={8} fill="#080a0c" opacity={.65} transform={`translate(${x1},${y1}) rotate(${angle})`} filter={`url(#${uid}ao)`} />}
             {w.typ!=="door" && <><line x1={x1 + 1.2} y1={y1 + 1.6} x2={x2 + 1.2} y2={y2 + 1.6} stroke="#000"
                   strokeWidth={st.w} opacity={.3} strokeLinecap="square" />
             <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={st.color} strokeWidth={st.w}
                   strokeDasharray={st.dash} strokeLinecap="square" opacity={w.typ === "curtain" ? .75 : 1} /></>}
-            {texture && (w.typ === "wall" || w.typ === "half") && <>
-              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#171513" strokeWidth={w.typ === "half" ? 9.5 : 14.5} strokeLinecap="square" />
-              <line data-wall-texture x1={x1} y1={y1} x2={x2} y2={y2} stroke={`url(#${uid}masonry)`} strokeWidth={w.typ === "half" ? 7.5 : 12} strokeLinecap="square" />
-            </>}
             {w.typ === "door" && (
               <g transform={`translate(${x1},${y1}) rotate(${angle})`}>
                 <g className="source-door-leaf" data-door-open={!!open} style={{transform:`rotate(${open?DOOR_OPEN_ANGLE:0}deg)`,transformOrigin:"0px 0px"}}>

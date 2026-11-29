@@ -88,7 +88,16 @@ async function rasterizeAtmosphereBlob(svg: string, width: number, height: numbe
 }
 
 export async function rasterizeAtmosphere(svg: string, width: number, height: number, dpr: number, cap: number) {
-  return URL.createObjectURL(await rasterizeAtmosphereBlob(svg,width,height,dpr,cap));
+  const url=URL.createObjectURL(await rasterizeAtmosphereBlob(svg,width,height,dpr,cap));
+  try{
+    const image=new Image();
+    await new Promise<void>((resolve,reject)=>{
+      image.onload=()=>image.decode?image.decode().then(resolve,reject):resolve();
+      image.onerror=()=>reject(new Error("Raster image unavailable"));
+      image.src=url;
+    });
+    return url;
+  }catch(error){URL.revokeObjectURL(url);throw error;}
 }
 
 export async function bakeAtmosphere(dark: string, glow: string, width: number, height: number, dpr: number, preview = false, cacheKey?:string) {

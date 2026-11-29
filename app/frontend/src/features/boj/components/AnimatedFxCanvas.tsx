@@ -52,11 +52,11 @@ export const AnimatedFxCanvas=memo(function AnimatedFxCanvas({effects,view,px=24
       }else if(f.src)loadImage(f.src).then(image=>{if(!disposed){art.set(f.id,image);if(!enabled()&&!document.hidden)draw(performance.now(),true);}}).catch(()=>{});
     };
     const waterFrames=new Map<string,HTMLCanvasElement[]>();
-    const draw=(time:number,once=false)=>{
-      if(!once)frame=0;if(disposed||!enabled()&&!once){running=false;return;}
-      if(!once)frame=requestAnimationFrame(t=>draw(t));
-      if(!once&&time-last<1000/30-1)return;last=time;
-      if(previous!==null)clock+=Math.min(100,time-previous)/1000;previous=time;
+    const draw=(time:number,once=false,reproject=false)=>{
+      if(!once&&!reproject)frame=0;if(disposed||!enabled()&&!once){running=false;return;}
+      if(!once&&!reproject)frame=requestAnimationFrame(t=>draw(t));
+      if(!once&&!reproject&&time-last<1000/30-1)return;
+      if(!reproject){last=time;if(previous!==null)clock+=Math.min(100,time-previous)/1000;previous=time;}
       const v=camera?.current() || latest.current,scale=v.k*px/24;
       c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);c.setTransform(density*scale,0,0,density*scale,density*v.x,density*v.y);
       const candidates=visible();let waters=0;
@@ -82,7 +82,7 @@ export const AnimatedFxCanvas=memo(function AnimatedFxCanvas({effects,view,px=24
     };
     const sync=()=>{if(enabled()){if(!running){running=true;previous=null;last=-Infinity;frame=requestAnimationFrame(t=>draw(t));}}else{cancelAnimationFrame(frame);frame=0;running=false;previous=null;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);if(!document.hidden)draw(performance.now(),true);}canvas.dataset.fxRunning=String(running);};
     resize();const observer=new ResizeObserver(()=>{resize();sync();});observer.observe(root);
-    const unsubscribe=camera?.subscribe(()=>{if(!running)sync();});
+    const unsubscribe=camera?.subscribe(()=>{if(running)draw(performance.now(),false,true);else sync();});
     document.addEventListener("visibilitychange",sync);motion.addEventListener("change",sync);window.addEventListener("map-animations",sync);window.addEventListener("storage",sync);window.addEventListener("resize",resize);sync();
     return()=>{disposed=true;cancelAnimationFrame(frame);observer.disconnect();unsubscribe?.();document.removeEventListener("visibilitychange",sync);motion.removeEventListener("change",sync);window.removeEventListener("map-animations",sync);window.removeEventListener("storage",sync);window.removeEventListener("resize",resize);};
   },[signature,camera,px]);

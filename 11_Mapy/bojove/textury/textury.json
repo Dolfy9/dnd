@@ -329,6 +329,12 @@
    "nazev": "Zanesené kryptové desky",
    "src": "bojove/textury/kat-flagstone-grimy.webp",
    "cells": 6
+  },
+  {
+   "id": "kat-wall-top",
+   "nazev": "Opracované zdivo katakomb",
+   "src": "bojove/textury/kat-wall-top.webp",
+   "cells": 4
   }
  ]
 }

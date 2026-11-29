@@ -67,7 +67,10 @@ describe("single canvas lifecycle",()=>{
     const h=harness();expect(h.node).toMatchObject({width:800,height:600});expect(h.callbacks.size).toBe(1);
     await h.frame(0);await h.frame(34);expect(h.c.drawImage).toHaveBeenCalled();const draws=h.node.dataset.fxDraws;
     await h.frame(40);expect(h.node.dataset.fxDraws).toBe(draws);
-    h.camera(-1000);await h.frame(50);expect(h.node.dataset.fxDraws).toBe(draws);
+    const pose=h.c.scale.mock.calls[h.c.scale.mock.calls.length-1];h.camera(25);
+    expect(h.node.dataset.fxDraws).not.toBe(draws);expect(h.c.scale.mock.calls[h.c.scale.mock.calls.length-1]).toEqual(pose);
+    h.camera(-1000);
+    const reprojected=h.node.dataset.fxDraws;await h.frame(50);expect(h.node.dataset.fxDraws).toBe(reprojected);
     await h.frame(68);expect(h.node.dataset.fxVisible).toBe("0");
     expect(h.callbacks.size).toBe(1);expect(h.c.setTransform).toHaveBeenLastCalledWith(2,0,0,2,-2000,0);
   });
@@ -99,5 +102,10 @@ describe("single canvas lifecycle",()=>{
     const h=harness([{...sprite,id:"water",kind:"water",mask:"mask.svg",src:"waves.webp",w:96,h:96,color:undefined}]);
     await h.frame(0);h.c.drawImage.mockClear();await h.frame(150);const first=h.c.drawImage.mock.calls[h.c.drawImage.mock.calls.length-1]?.[0];
     await h.frame(300);expect(h.c.drawImage.mock.calls[h.c.drawImage.mock.calls.length-1]?.[0]).not.toBe(first);expect(h.callbacks.size).toBe(1);
+  });
+  it("reprojects paused artwork on the applied camera without starting an animation loop",async()=>{
+    const h=harness();await h.frame(0);h.setOn(false);h.camera(25);
+    expect(h.c.setTransform).toHaveBeenLastCalledWith(2,0,0,2,50,0);
+    expect(h.callbacks.size).toBe(0);expect(h.node.dataset.fxRunning).toBe("false");
   });
 });
