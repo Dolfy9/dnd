@@ -11,15 +11,14 @@ const light={id:"f",x:5,y:5,bright:5,dim:5,efekt:"plamen" as const};
 const view={x:0,y:0,k:1};
 afterEach(()=>vi.unstubAllGlobals());
 
-describe("bounded light compositor",()=>{
-  it("keeps the atmosphere static and moves effects onto bounded HTML layers",()=>{
+describe("canvas light compositor and static light helpers",()=>{
+  it("keeps the atmosphere static and moves effects onto one shared canvas",()=>{
     const map={...base,svetla:[light]};
     const html=renderToStaticMarkup(<MapAnimatedScene map={map} view={view}>{null}</MapAnimatedScene>);
-    expect(html).toContain('data-animated-light="f"');
-    expect(html).toContain('map-light-effect map-light-plamen');
-    expect(html).toContain('map-light-crossfade');
-    expect(html).toContain('animation-duration:2.9s');
-    expect((html.match(/data-light-raster-ready="false"/g)||[])).toHaveLength(2);
+    expect(html.match(/data-animated-fx-canvas/g)).toHaveLength(1);
+    expect(html).not.toContain('data-animated-light');
+    expect(html).not.toContain('map-light-effect');
+    expect(html).not.toContain('map-light-crossfade');
     expect(html).not.toContain('<filter');
     expect(renderToStaticMarkup(<MapAnimatedScene map={map} view={view} lights={false}>{null}</MapAnimatedScene>)).not.toContain('data-animated-light');
   });
@@ -38,16 +37,13 @@ describe("bounded light compositor",()=>{
     expect(html).toContain('data-glow-exclusion="o"');expect(html).toContain('href="/repo/11_Mapy/bojove/crate.webp"');
     expect(html).toContain('mask="url(#artwork)"');expect(html).toContain('mask="url(#shadow)"');
   });
-  it("caps simultaneous effects while retaining the remaining static lights",()=>{
+  it("keeps all static lights without introducing per-light animated elements",()=>{
     const html=renderToStaticMarkup(<MapAnimatedScene map={{...base,svetla:Array.from({length:16},(_,i)=>({...light,id:"l"+i}))}} view={view}>{null}</MapAnimatedScene>);
-    expect((html.match(/data-animated-light=/g)||[])).toHaveLength(12);
-    expect((html.match(/map-light-effect /g)||[])).toHaveLength(12);
+    expect(html.match(/data-animated-fx-canvas/g)).toHaveLength(1);
+    expect(html).not.toContain('data-animated-light');
     expect(visualLights({...base,svetla:Array.from({length:16},(_,i)=>({...light,id:"l"+i}))})).toHaveLength(16);
   });
   it("does not change light clips when a distant blocker moves, but includes nearby and strip-end blockers",()=>{
-    const clip=(x:number,y:number,shape={})=>renderToStaticMarkup(<MapAnimatedScene map={{...base,svetla:[{...light,...shape}],objekty:[{id:"crate",asset:"bedna",x,y,w:1,h:1,rot:0,blocks:true}]}} view={view}>{null}</MapAnimatedScene>).match(/<div class="map-light-clip"[^>]+>/)?.[0];
-    expect(clip(20,15)).toBe(clip(21,15));
-    expect(clip(6.5,5)).toContain("opacity:0");
     const shadow=(x:number,shape={})=>finiteLightShadows({...light,...shape},[{id:"crate",asset:"bedna",x,y:5,w:1,h:1,blocks:true}]);
     expect(shadow(6.5)).toHaveLength(1);
     expect(shadow(6.5,{stiny:false})).toHaveLength(0);

@@ -1,5 +1,6 @@
 import {expect,it} from "vitest";
 import {renderToStaticMarkup} from "react-dom/server";
+import {act,create} from "react-test-renderer";
 import {MapAnimatedScene,sceneObjectVisible,waterBounds,waterMask,flatSceneObject} from "../components/MapAnimatedScene";
 import {setManifests} from "../components/MapV2Layers";
 import type {MapV2} from "./mapV2";
@@ -25,7 +26,8 @@ it("bounds water compositing to the wet region rather than the full map",()=>{
  expect(waterBounds(wet)).toEqual({left:480,top:240,width:120,height:120});
  const html=renderToStaticMarkup(<MapAnimatedScene map={wet} view={{x:0,y:0,k:1}} lights={false}>{null}</MapAnimatedScene>);
  expect(decodeURIComponent(waterMask(wet,waterBounds(wet)))).toContain('width="120" height="120" viewBox="480 240 120 120"');
- expect(html).toContain("mask-size:100% 100%");
+ expect(html).toContain("data-animated-fx-canvas");
+ expect(html).not.toContain("map-dom-water");
  expect(waterBounds({...map,mrizka:["..~.","...."]})).toEqual({left:48,top:0,width:24,height:24});
 });
 it("culls only sprites wholly outside the viewport, including rotation and glow margins",()=>{
@@ -49,4 +51,13 @@ it("uses bounded SVG viewports for static screen overlays and retains missing-ar
  const html=renderToStaticMarkup(<MapAnimatedScene map={m} view={{x:0,y:0,k:1}} lights={false}>{null}</MapAnimatedScene>);
  expect(html).toContain("viewBox=");expect(html).toContain("mix-blend-mode:screen");expect(html).toContain('fill="#8a6a44"');
  expect(html).not.toContain('width="1920" height="1440" style="mix-blend-mode:screen"');
+});
+it("bakes the complete raster scene once, including base art and floor blends",async()=>{
+ setManifests({fire:{id:"fire",nazev:"Oheň",src:"fire.webp",anim:"ohen"},floor:{id:"floor",nazev:"Prach",src:"dust.webp",blend:"multiply"}},{});
+ const m={...map,objekty:[{id:"f",asset:"fire",x:3,y:3,w:1,h:1},{id:"d",asset:"floor",x:5,y:5,w:2,h:2}]};
+ let tree:ReturnType<typeof create>;await act(async()=>{tree=create(<MapAnimatedScene raster map={m} view={{x:0,y:0,k:1}} lights={false}><rect fill="gray"/></MapAnimatedScene>);});
+ expect(tree!.root.findAllByProps({"data-static-surface":"scene"})).toHaveLength(1);
+ expect(tree!.root.findAllByProps({"data-animated-fx-canvas":true})).toHaveLength(1);
+ expect(JSON.stringify(tree!.toJSON())).toContain('multiply');
+ expect(JSON.stringify(tree!.toJSON())).not.toContain('map-dom-sprite');act(()=>tree!.unmount());
 });

@@ -4419,6 +4419,21 @@
    ],
    "custom": false,
    "varianty": []
+  },
+  {
+   "id": "kat-open-grimoire",
+   "nazev": "Otevřený pohřební grimoár",
+   "kategorie": "Katakomby",
+   "src": "bojove/assets/Katakomby/kat-open-grimoire.webp",
+   "w": 0.8,
+   "h": 0.7,
+   "vyska": 0.15,
+   "custom": false,
+   "tags": [
+    "Katakomby",
+    "gen13"
+   ],
+   "varianty": []
   }
  ]
 }

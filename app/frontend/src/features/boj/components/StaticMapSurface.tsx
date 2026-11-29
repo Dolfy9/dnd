@@ -30,19 +30,25 @@ const LegacyStaticMapSurface = memo(function LegacyStaticMapSurface({ revision, 
   </g>;
 });
 
-export const StaticMapSurface=memo(function StaticMapSurface(props:{revision:string;width:number;height:number;children:ReactNode;name:string;priority?:boolean;quality?:number;onReady?:(ready:boolean)=>void}){
+export const StaticMapSurface=memo(function StaticMapSurface(props:{revision:string;width:number;height:number;children:ReactNode;name:string;priority?:boolean;quality?:number;crossfade?:boolean;onReady?:(ready:boolean)=>void}){
   const viewport=useContext(RasterViewport);
   return viewport?<ViewportSurface {...props}/>:<LegacyStaticMapSurface {...props}/>;
 });
 
-function ViewportSurface({revision,width,height,children,name,priority=false,quality=1,onReady}:{revision:string;width:number;height:number;children:ReactNode;name:string;priority?:boolean;quality?:number;onReady?:(ready:boolean)=>void}){
+function ViewportSurface({revision,width,height,children,name,priority=false,quality=1,crossfade=false,onReady}:{revision:string;width:number;height:number;children:ReactNode;name:string;priority?:boolean;quality?:number;crossfade?:boolean;onReady?:(ready:boolean)=>void}){
   const viewport=useContext(RasterViewport)!,ready=useContext(StaticRasterReady);
   const source=useMemo(()=>renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg" width={width} height={height} viewBox={`0 0 ${width} ${height}`}>{children}</svg>),[revision,width,height]);
   const tiles=rasterTiles(width,height,viewport,quality),key=JSON.stringify(tiles);
   const [bitmap,setBitmap]=useState<{source:string;key:string;tiles:(RasterTile & {url:string})[]}>();
+  const [leaving,setLeaving]=useState<typeof bitmap>();
   const urls=useRef(new Set<string>());
   const mask=useId().replace(/:/g,"");
   useEffect(()=>()=>{urls.current.forEach(url=>URL.revokeObjectURL(url));},[]);
+  useEffect(()=>{
+    if(!leaving)return;
+    const timer=setTimeout(()=>setLeaving(undefined),450);
+    return()=>{clearTimeout(timer);leaving.tiles.forEach(t=>{URL.revokeObjectURL(t.url);urls.current.delete(t.url);});};
+  },[leaving]);
   useEffect(()=>{
     if(!ready&&!priority)return;
     let active=true;const pending:string[]=[];
@@ -55,14 +61,18 @@ function ViewportSurface({revision,width,height,children,name,priority=false,qua
     task.then(result=>{
       if(!result){pending.forEach(url=>URL.revokeObjectURL(url));return;}
       if(!active){pending.forEach(url=>URL.revokeObjectURL(url));return;}
-      urls.current.forEach(url=>URL.revokeObjectURL(url));urls.current=new Set(pending);
+      const fade=crossfade&&bitmap&&bitmap.source!==source;
+      if(fade){setLeaving(bitmap);pending.forEach(url=>urls.current.add(url));}
+      else{urls.current.forEach(url=>URL.revokeObjectURL(url));urls.current=new Set(pending);setLeaving(undefined);}
       setBitmap({source,key,tiles:result});onReady?.(true);
     }).catch(()=>{pending.forEach(url=>URL.revokeObjectURL(url));if(active)onReady?.(true);});
     return()=>{active=false;};
-  },[source,key,ready,priority]);
-  const patch=bitmap?.source===source&&bitmap.tiles.length?{left:Math.min(...bitmap.tiles.map(t=>t.x)),top:Math.min(...bitmap.tiles.map(t=>t.y)),right:Math.max(...bitmap.tiles.map(t=>t.x+t.width)),bottom:Math.max(...bitmap.tiles.map(t=>t.y+t.height))}:undefined;
+  },[source,key,ready,priority,crossfade]);
+  const shown=bitmap&&(crossfade||bitmap.source===source)?bitmap:undefined;
+  const patch=shown?.tiles.length?{left:Math.min(...shown.tiles.map(t=>t.x)),top:Math.min(...shown.tiles.map(t=>t.y)),right:Math.max(...shown.tiles.map(t=>t.x+t.width)),bottom:Math.max(...shown.tiles.map(t=>t.y+t.height))}:undefined;
   return <g data-raster-tiles={name} data-raster-ready={bitmap?.source===source&&bitmap.key===key}>
     <defs><clipPath id={mask}><path clipRule="evenodd" d={`M0 0H${width}V${height}H0Z${patch?`M${patch.left} ${patch.top}H${patch.right}V${patch.bottom}H${patch.left}Z`:""}`}/></clipPath></defs>
     <g clipPath={`url(#${mask})`}><StaticRasterReady.Provider value={ready||priority}><LegacyStaticMapSurface name={name} revision={revision} width={width} height={height}>{children}</LegacyStaticMapSurface></StaticRasterReady.Provider></g>
-    {bitmap?.source===source&&bitmap.tiles.map((tile,i)=><image key={i} href={tile.url} x={tile.x} y={tile.y} width={tile.width} height={tile.height} preserveAspectRatio="none"/>)}</g>;
+    {shown?.tiles.map((tile,i)=><image key={i} href={tile.url} x={tile.x} y={tile.y} width={tile.width} height={tile.height} preserveAspectRatio="none"/>)}
+    {leaving&&<g key={leaving.source} className="source-raster-leave" data-scene-crossfade>{leaving.tiles.map((tile,i)=><image key={i} href={tile.url} x={tile.x} y={tile.y} width={tile.width} height={tile.height} preserveAspectRatio="none"/>)}</g>}</g>;
 }

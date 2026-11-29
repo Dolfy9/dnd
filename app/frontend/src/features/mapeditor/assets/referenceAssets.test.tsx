@@ -50,12 +50,14 @@ it("screens effects against terrain in static previews and the live scene, leavi
  expect(renderToStaticMarkup(<VariantStrip entry={assets["ov-svetlusky"]} onChange={()=>{}}/>).match(/mix-blend-mode:screen/g)).toHaveLength(4);
  expect(renderToStaticMarkup(<svg><MapObjectLayer map={{...map,objekty:[]}}/></svg>)).not.toContain("mix-blend-mode");
 });
-it("screens every D1 effect when animation selects the DOM sprite path, also in static exports",()=>{
+it("screens baked D1 effect bases and uses the shared canvas, also preserving static exports",()=>{
  setManifests(assets,{});
  for(const asset of ["ov-svetlusky","ov-mlha-chuchvalec","ov-mesic-odlesk","ov-paprsky"]){
   const map={id:"m",nazev:"M",podklad:"dungeon" as const,mrizka:["........"],objekty:[{id:"animated-effect",asset,x:2,y:2,w:3,h:3,anim:"vitr"}]};
   const scene=renderToStaticMarkup(<MapAnimatedScene map={map} view={{x:0,y:0,k:1}} lights={false}>{null}</MapAnimatedScene>);
-  expect(scene).toMatch(/class="map-dom-sprite"[^>]*style="[^"]*mix-blend-mode:screen/);
+  expect(scene).toContain('mix-blend-mode:screen');
+  expect(scene).toContain('data-animated-fx-canvas');
+  expect(scene).not.toContain('map-dom-sprite');
   expect(renderToStaticMarkup(<MapPreview map={map} staticLighting/>)).toContain("mix-blend-mode:screen");
   const ordinary={...map,objekty:[{...map.objekty[0],asset:"p-lodka"}]};
   expect(renderToStaticMarkup(<MapAnimatedScene map={ordinary} view={{x:0,y:0,k:1}} lights={false}>{null}</MapAnimatedScene>)).not.toContain("mix-blend-mode:screen");

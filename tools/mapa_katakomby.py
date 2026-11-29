@@ -171,11 +171,13 @@ def generate(audit=None):
             debris("kat-bone-scatter",x+side*.4,y+.85,.9)
             s.note(x,y,"Návrh: rozbitá rakev; kosti se vysypaly do prachu u stěny.")
     for x,y in [(12.3,11.4),(23.2,12.6),(14.4,18.8),(24.1,19.7)]:
-        prop("gen2-sloup",x,y,1.3,1.3,s.rng.uniform(-4,4),cover=3,vyska=2.4)
+        pillar=prop("gen2-sloup",x,y,1.3,1.3,s.rng.uniform(-4,4),cover=3,vyska=2.4)
+        pillar["v"]=0
     for x,y,rot in [(13.1,9.8,85),(20.4,20.5,98),(25.6,17.7,174)]:
         prop("gen2-sarkofag",x,y,1,1.8,rot,cover=2)
     for x,y,rot in [(50.2,10.1,8),(68.4,18.8,191),(66.8,9.4,165)]:
-        prop("kat-statue-king-top",x,y,1.4,1.4,rot,cover=3)
+        options=dict(light=dict(bright=12,dim=28,color="#9cb9d9",intenzita=.42,efekt="zadny",stiny=False)) if x==68.4 else {}
+        prop("kat-statue-king-top",x,y,1.4,1.4,rot,cover=3,**options)
     for x,y in [(56.8,14.2),(59.1,13.8),(61.2,14.3),(63.1,13.9)]:
         prop("kamen",x,y,1.4,.9,s.rng.uniform(-15,15),vyska=.35)
         x,y=round(x),round(y)
@@ -185,9 +187,10 @@ def generate(audit=None):
         prop("kat-sarcophagus-lid-broken",x+.9,y+.6,1,1.4,rot+49,vyska=.25)
         debris("kat-bone-scatter",x+.7,y+1.2,1.1)
         debris("kat-rubble-scatter",x-.5,y+.8,.7)
-    prop("kat-necro-altar",60.6,46.8,3.2,3.2,-6,cover=2,
+    altar=prop("kat-necro-altar",62.3,48.4,3.2,3.2,-6,cover=2,
          light=dict(bright=10,dim=16,color="#b7a8bd",intenzita=.65,efekt="zadny",stiny=True))
-    s.obj("kat-muted-rune",60.6,46.8,4.6,4.6,-6,anim=False,z=-2,blocks=False,stin=False,opacity=.18)
+    altar.update(blocks=True,vyska=1.2)
+    s.obj("kat-muted-rune",62.3,48.4,4.6,4.6,-6,anim=False,z=-2,blocks=False,stin=False,opacity=.18)
     for x,y,size,rot in [(12.2,49.8,3.3,-23),(24,40.8,2.6,148)]:
         prop("kat-cave-in-rubble",x,y,size,size*.7,rot,cover=2,vyska=1.3)
         for _ in range(4):debris("kat-rubble-scatter",x+s.rng.uniform(-1.5,1.5),y+s.rng.uniform(-1.3,1.3),s.rng.uniform(.6,1.2))
@@ -195,7 +198,7 @@ def generate(audit=None):
         prop("kat-muted-brazier",x,y,.95,.95,s.rng.uniform(0,360))
     for i,(x,y) in enumerate([(15.2,13),(23.6,19),(56.1,42),(65.9,49.8),(36.2,28.4)]):
         prop("kat-skull-candles-top",x,y,.85 if i<2 else .6,light=dict(bright=8 if i<2 else 4,dim=13,color="#dfb481",intenzita=.7,efekt="zadny",stiny=i<2))
-    for x,y in [(59.1,43),(61.8,49.2)]:
+    for x,y in [(59.1,43),(66.3,50.2)]:
         prop("kat-urn-top",x,y,.7,.7,s.rng.uniform(0,360))
     for x,y in [(58,16),(19,46)]:
         s.light(x,y,"#aeb6b7",0,10,.16,False)
@@ -236,11 +239,53 @@ def generate(audit=None):
         prop("kat-skull-candles-top",x-.65,y-.65,.5)
         prop("kat-urn-top",x-.8,y+.1,.42,.42,s.rng.uniform(0,360))
         debris("kat-bone-scatter",x-.4,y+.65,.55)
+
+    # Návrh: pohřební dary a sutiny se hromadí v síních, nikoli v průchodech.
+    for hx,hy,hw,hh,title in HALLS:
+        for _ in range(16):
+            side=s.rng.randrange(4)
+            x=s.rng.uniform(hx+1,hx+hw-1)
+            y=s.rng.uniform(hy+1,hy+hh-1)
+            if side<2:x=hx+(s.rng.uniform(.7,2.2) if side==0 else hw-s.rng.uniform(.7,2.2))
+            else:y=hy+(s.rng.uniform(.7,2.2) if side==2 else hh-s.rng.uniform(.7,2.2))
+            for _ in range(s.rng.randint(3,5)):
+                xx,yy=x+s.rng.gauss(0,.48),y+s.rng.gauss(0,.48)
+                if hx+.3<xx<hx+hw-.3 and hy+.3<yy<hy+hh-.3:
+                    debris(s.rng.choice(["kat-bone-scatter","kat-rubble-scatter","kat-floor-crack"]),xx,yy,s.rng.uniform(.35,.85))
+            if s.rng.random()<.7:
+                prop("kat-urn-top",x,y,s.rng.uniform(.3,.6),rot=s.rng.uniform(0,360))
+    for x,y in chambers:
+        for _ in range(3):
+            debris(s.rng.choice(["kat-bone-scatter","kat-rubble-scatter"]),x+s.rng.choice([-1,1])*s.rng.uniform(.8,1.2),y+s.rng.uniform(-1,1),s.rng.uniform(.35,.65))
+    for x,y,rot in [(51,46,5),(68.8,43,178),(14,20.4,92),(24.8,11,176)]:
+        prop("kat-sarcophagus-open",x,y,1.2,2.2,rot,cover=2)
+        prop("kat-sarcophagus-lid-broken",x+.9,y+.7,.9,1.4,rot+37,vyska=.25)
+    for x,y,rot in [(12.2,49.8,-23),(24,40.8,148)]:
+        for _ in range(22):
+            angle=math.radians(rot+s.rng.uniform(-65,65));r=s.rng.uniform(.7,3.4)
+            debris("kat-rubble-scatter",x+math.cos(angle)*r,y+math.sin(angle)*r,s.rng.uniform(.3,.85))
+    for x,y in [(53.5,41.7),(66.2,41),(53.1,50.8),(66.5,51.6)]:
+        pillar=prop("gen2-sloup",x,y,1.5,1.5,s.rng.uniform(-12,12),cover=3,vyska=2.4)
+        pillar["v"]=0
+    for x,y in [(59.8,48.1),(64.8,48.7)]:
+        prop("kat-muted-brazier",x,y,.85,light=dict(bright=6,dim=12,color="#d5b08b",intenzita=.6,efekt="zadny",stiny=False))
+    s.obj("kat-muted-rune",60.4,44.6,7.2,7.2,13,anim=False,z=-12,blocks=False,stin=False,opacity=.28,
+          light=dict(bright=0,dim=0,intenzita=0))
+    for i in range(15):
+        angle=i*math.tau/15+s.rng.uniform(-.05,.05);r=s.rng.uniform(3.4,3.7)
+        prop("kat-skull-candles-top",60.4+math.cos(angle)*r,44.6+math.sin(angle)*r,.4,rot=s.rng.uniform(0,360),
+             light=dict(bright=0,dim=0,intenzita=0))
+    for x,y in [(56.5,43.4),(65.7,48.9),(58.3,50.8)]:
+        prop("kat-open-grimoire",x,y,.8,.7,s.rng.uniform(0,360),vyska=.15)
+        for _ in range(4):
+            debris("kat-bone-scatter",x+s.rng.gauss(0,.6),y+s.rng.gauss(0,.55),s.rng.uniform(.3,.6))
     for o in s.m["objekty"]:
+        if o["asset"]=="kat-muted-brazier" or o["asset"]=="kat-skull-candles-top" and o["w"]>=.5:
+            o["anim"]="ohen"
         if o["asset"].startswith("kat-floor-") or o["asset"] in ("kat-cobweb-grey","kat-bone-scatter"):
             o.update(stin=False,z=-12)
     s.m["mrizkaStyl"].update(opacita=.09)
-    s.starts([(4,4),(5,4),(4,5),(5,5)],[(57,45),(63,47)])
+    s.starts([(4,4),(5,4),(4,5),(5,5)],[(57,45),(65,46)])
     s.m["osvetleni"] = "Šero kostnice; vlastní teplá světla voskovic, bledé žárovnice a zaprášené průduchy. Směrové stíny hlavních zdrojů. Fog of war při založení boje zapnut."
     return s.finish()
 

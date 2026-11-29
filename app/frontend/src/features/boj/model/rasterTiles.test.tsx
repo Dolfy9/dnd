@@ -55,6 +55,20 @@ it("kamera mění DOM v rAF bez React renderu a rozlišení potvrdí až po 200 
   act(()=>{handlers.pointerup({pointerId:1});vi.advanceTimersByTime(200);});expect(renders).toBe(baseline+2);
   act(()=>tree!.unmount());
 });
+it("při přepnutí zdroje nebo dveří ponechá starou scénu do dokončení bake a krátkého crossfade",async()=>{
+  vi.useFakeTimers();const revoke=vi.spyOn(URL,"revokeObjectURL").mockImplementation(()=>{});
+  vi.mocked(rasterizeAtmosphere).mockImplementation(async(source,_w,_h,density)=>source.includes('fill="red"')?density>1?"blob:tile-red":"blob:legacy-red":"blob:blue");
+  const v={...view,columns:1,rows:1,width:24,height:24,view:{x:0,y:0,k:1},dpr:1};
+  const surface=(color:string)=><RasterViewport.Provider value={v}><StaticMapSurface crossfade name="scene" width={24} height={24} revision={color}><rect fill={color}/></StaticMapSurface></RasterViewport.Provider>;
+  let tree:ReturnType<typeof create>;await act(async()=>{tree=create(surface("red"));});
+  let resolve!:(url:string)=>void;const pending=new Promise<string>(r=>{resolve=r;});vi.mocked(rasterizeAtmosphere).mockReturnValue(pending);
+  await act(async()=>tree!.update(surface("blue")));
+  expect(tree!.root.findAllByType("image").some(i=>i.props.href==="blob:tile-red")).toBe(true);
+  await act(async()=>resolve("blob:blue"));expect(tree!.root.findAllByProps({"data-scene-crossfade":true})).toHaveLength(1);
+  expect(revoke).not.toHaveBeenCalledWith("blob:tile-red");
+  act(()=>{vi.advanceTimersByTime(450);});expect(tree!.root.findAllByProps({"data-scene-crossfade":true})).toHaveLength(0);
+  expect(revoke).toHaveBeenCalledWith("blob:tile-red");act(()=>tree!.unmount());expect(revoke).toHaveBeenCalledWith("blob:blue");
+});
 
 it("vykreslí fog masku ve viewport DPR, při chybě artworku zůstane neznámá oblast neprůhledná",async()=>{
   vi.useFakeTimers();vi.stubGlobal("requestAnimationFrame",(cb:()=>void)=>setTimeout(cb,16));vi.stubGlobal("cancelAnimationFrame",clearTimeout);

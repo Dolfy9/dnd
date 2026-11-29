@@ -9,6 +9,25 @@ from mapa_katakomby import generate, HALLS, MAP_ID
 
 
 class CatacombTest(unittest.TestCase):
+    def test_purposeful_room_clusters_and_solid_altar(self):
+        m=generate();objects=m["objekty"]
+        halls=[o for o in objects if any(x<o["x"]<x+w and y<o["y"]<y+h for x,y,w,h,_ in HALLS)]
+        self.assertGreater(len(halls),len(objects)*.6)
+        altar=next(o for o in objects if o["asset"]=="kat-necro-altar")
+        self.assertTrue(altar["blocks"])
+        self.assertGreater(altar["vyska"],0)
+        self.assertTrue(all(abs(x-altar["x"])>altar["w"]/2+.5 or abs(y-altar["y"])>altar["h"]/2+.5
+                            for x,y in m["start"]["druzina"]+m["start"]["nepratele"]))
+        self.assertTrue(all(o.get("v")==0 for o in objects if o["asset"]=="gen2-sloup"))
+        self.assertGreaterEqual(sum(o["asset"]=="kat-sarcophagus-lid-broken" for o in objects),12)
+        sanctum=[o for o in objects if 48<o["x"]<71 and 38<o["y"]<54]
+        self.assertGreaterEqual(sum(o["asset"]=="kat-open-grimoire" for o in sanctum),3)
+        self.assertGreaterEqual(sum(o["asset"]=="kat-skull-candles-top" for o in sanctum),15)
+        cold=[o for o in objects if 49<o["x"]<70 and 8<o["y"]<22 and o.get("light",{}).get("color")=="#9cb9d9"]
+        self.assertEqual(len(cold),1)
+        self.assertEqual(cold[0]["asset"],"kat-statue-king-top")
+        self.assertGreater(cold[0]["light"]["intenzita"],.3)
+
     def test_deterministic_editable_budget_and_manifest_references(self):
         m=generate()
         self.assertEqual(m,generate())
@@ -16,8 +35,8 @@ class CatacombTest(unittest.TestCase):
         self.assertEqual(len(m["mrizka"]),60)
         self.assertTrue(all(len(r)==80 for r in m["mrizka"]))
         self.assertNotIn("obrazek",m)
-        self.assertGreaterEqual(len(m["objekty"]),200)
-        self.assertLessEqual(len(m["objekty"]),450)
+        self.assertGreaterEqual(len(m["objekty"]),600)
+        self.assertLessEqual(len(m["objekty"]),800)
         flat=[o for o in m["objekty"] if o.get("z")==-12]
         self.assertGreater(len(flat),70)
         self.assertTrue(all(o["stin"] is False and o["anim"] is False and o["blocks"] is False for o in flat))
