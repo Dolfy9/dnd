@@ -56,7 +56,7 @@ describe("optional roof polygons", () => {
     const walls=renderToStaticMarkup(<svg><MapWallLayer map={{...base(),steny:[
       {id:"w",a:[0,0],b:[4,0],typ:"wall"}, {id:"d",a:[1,1],b:[2,2],typ:"door"},
       {id:"v",a:[2,1],b:[3,2],typ:"window"}]}} /></svg>);
-    expect(walls).toContain("data-wall-ao");expect(walls).toContain('stroke-width="7.8"');
+    expect(walls).toContain("data-wall-ao");expect(walls).toContain('stroke-width="12"');
     expect(walls).toContain("door.webp");expect(walls).toContain("rotate(45)");
     expect(walls).toContain('fill="#77a7b1"');
     const decal=renderToStaticMarkup(<svg><MapObjectLayer map={{...base(),objekty:[{id:"o",asset:"d-mech",x:1,y:1,w:2,h:2}]}} /></svg>);

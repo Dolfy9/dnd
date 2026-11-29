@@ -119,13 +119,14 @@ export function BakedAtmosphere({dark,glow,width,height,darknessMask}:{dark:stri
 
 export function PublicIlluminationMask({id,illumination,width,height}:{id:string;illumination:Record<string,string>;width:number;height:number}) {
   return <mask id={id} maskUnits="userSpaceOnUse" x={0} y={0} width={width} height={height} data-public-illumination>
+    <defs><filter id={id+"soft"} filterUnits="userSpaceOnUse" x={-PX*3} y={-PX*3} width={width+PX*6} height={height+PX*6}><feGaussianBlur stdDeviation={PX*.8}/></filter></defs>
     <rect width={width} height={height} fill="white" />
-    {Object.entries(illumination).map(([cell,level])=>{
+    <g filter={`url(#${id}soft)`}>{Object.entries(illumination).map(([cell,level])=>{
       if (!/^\d+,\d+$/.test(cell) || (level!=="bright" && level!=="dim")) return null;
       const [x,y]=cell.split(",").map(Number);
       if (x*PX>=width || y*PX>=height) return null;
       return <rect key={cell} x={x*PX} y={y*PX} width={PX} height={PX} fill="#000" opacity={level==="bright"?1:.55}/>;
-    })}
+    })}</g>
   </mask>;
 }
 

@@ -9,6 +9,7 @@ import { useMapManifests } from "./MapV2Layers";
 import { terrainTexture, terrainProp, interiorWall } from "../model/terrainArt";
 import { resolveAnimation } from "./MapMotion";
 import { memo, useId, useMemo } from "react";
+import type { MapV2 } from "../model/mapV2";
 
 export const ZONES_STYLE: Record<string, { fill: string; stroke: string; tint?: string; op?: number }> = {
   fire: { fill: "url(#zp-fire)", stroke: "#f97316", tint: "#7c2d12", op: 0.42 },
@@ -241,12 +242,15 @@ export function viewportRegion(view:{x:number;y:number;k:number},viewport:{width
 export function LightingLayer({ S, map, px, W, H, dm, region }: {
   S: StavBoje; map: BattleMapData; px: number; W: number; H: number; dm: boolean; region?:{x:number;y:number;width:number;height:number};
 }) {
+  const uid=useId().replace(/:/g,"");
   const globalLvl = S.lightLevel || parseLightLevel(map.osvetleni);
   const lightAt=useMemo(()=>createLightingSampler(S,map),[S,map]);
   if(region && (region.width<=0 || region.height<=0))return null;
   const anyDarkZones = (S.zones || []).some((z) => z.blocksLos);
   if (globalLvl === "bright" && !(S.lights || []).length && !S.playerLightCells && !anyDarkZones) return null;
-  const alphaBase = globalLvl === "dark" ? (dm ? 0.5 : 0.78) : globalLvl === "dim" ? (dm ? 0.22 : 0.4) : 0;
+  const atmospheric=((map as MapV2).atmosfera?.amb ?? 1)<1;
+  const alphaBase = atmospheric ? (globalLvl === "dark" ? .12 : globalLvl === "dim" ? .06 : 0)
+    : globalLvl === "dark" ? (dm ? 0.5 : 0.78) : globalLvl === "dim" ? (dm ? 0.22 : 0.4) : 0;
   const cells: JSX.Element[] = [];
   const x0=region?Math.max(0,Math.floor(region.x/px)):0,y0=region?Math.max(0,Math.floor(region.y/px)):0;
   const x1=region?Math.min(W,Math.ceil((region.x+region.width)/px)):W,y1=region?Math.min(H,Math.ceil((region.y+region.height)/px)):H;
@@ -255,7 +259,10 @@ export function LightingLayer({ S, map, px, W, H, dm, region }: {
     const a = lvl === "dark" ? Math.max(alphaBase, anyDarkZones ? 0.55 : alphaBase) : lvl === "dim" ? alphaBase * 0.55 : 0;
     if (a > 0.01) cells.push(<rect key={`${x},${y}`} x={x * px} y={y * px} width={px} height={px} fill="#030712" opacity={a} />);
   }
-  return <g pointerEvents="none">{cells}</g>;
+  return <g pointerEvents="none" data-tactical-light-field>
+    <defs><filter id={uid+"light-field"} filterUnits="userSpaceOnUse" x={-px*3} y={-px*3} width={(W+6)*px} height={(H+6)*px} colorInterpolationFilters="sRGB"><feGaussianBlur stdDeviation={px*.8}/></filter></defs>
+    <g filter={`url(#${uid}light-field)`}>{cells}</g>
+  </g>;
 }
 
 /** Fog of war: odhalené buňky průhledné, neodhalené černé (hráči) / tmavé (DM). */

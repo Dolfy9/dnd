@@ -121,8 +121,8 @@ export const MapWallLayer = memo(function MapWallLayer({ map, doors, onDoor, dm,
             <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={st.color} strokeWidth={st.w}
                   strokeDasharray={st.dash} strokeLinecap="square" opacity={w.typ === "curtain" ? .75 : 1} /></>}
             {texture && (w.typ === "wall" || w.typ === "half") && <>
-              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#171513" strokeWidth={w.typ === "half" ? 7 : 10.5} strokeLinecap="square" />
-              <line data-wall-texture x1={x1} y1={y1} x2={x2} y2={y2} stroke={`url(#${uid}masonry)`} strokeWidth={w.typ === "half" ? 5 : 7.8} strokeLinecap="square" />
+              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#171513" strokeWidth={w.typ === "half" ? 9.5 : 14.5} strokeLinecap="square" />
+              <line data-wall-texture x1={x1} y1={y1} x2={x2} y2={y2} stroke={`url(#${uid}masonry)`} strokeWidth={w.typ === "half" ? 7.5 : 12} strokeLinecap="square" />
             </>}
             {w.typ === "door" && (
               <g transform={`translate(${x1},${y1}) rotate(${angle})`}>

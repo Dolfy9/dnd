@@ -19,7 +19,7 @@ export function contactShadowPlan(map:MapV2,assets:Record<string,AssetEntry>,doo
   const plan=objects.map(o=>{
     const shadow=directionalShadow(o,lights,walls,assets[o.asset]),outline=objectFootprint(o,assets[o.asset]);
     const dx=shadow?.x ?? .035,dy=shadow?.y ?? .065;
-    return {id:o.id,x:o.x,y:o.y,angle:shadow?Math.atan2(dy,dx)*180/Math.PI:o.rot || 0,outline,polygon:convexHull([...outline,...outline.map(([x,y]):Point=>[x+dx,y+dy])]),to:[o.x+dx,o.y+dy] as Point,opacity:shadow?.strength ? .18+Math.min(.2,objectHeight(o,assets[o.asset])*.08)*shadow.strength : .25};
+    return {id:o.id,x:o.x,y:o.y,angle:shadow?Math.atan2(dy,dx)*180/Math.PI:o.rot || 0,outline,polygon:convexHull([...outline,...outline.map(([x,y]):Point=>[x+dx,y+dy])]),to:[o.x+dx,o.y+dy] as Point,opacity:shadow?.strength ? .38+.45*Math.min(1,shadow.strength*1.8) : .3};
   });
   plans.set(key,plan);if(plans.size>32)plans.delete(plans.keys().next().value!);
   return plan;
