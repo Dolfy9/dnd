@@ -29,6 +29,41 @@ def test_catalog_finds_srd_deck_under_both_names(query):
     assert "twenty-two" in detail.json()["html"]
 
 
+@pytest.mark.parametrize("kind,name,url_part,metadata", [
+    ("monster", "Aarakocra Aeromancer", "/monsters/", {"typ": "Elemental", "cr": "4", "strana": 10}),
+    ("item", "Alchemy Jug", "/magic-items/", {"vzacnost": "Uncommon", "attunement": False, "strana": 227}),
+])
+def test_book_index_cards_are_catalog_only(kind, name, url_part, metadata):
+    response = c.get(f"/api/rules/list/{kind}", params={"q": name, "katalog": True, "zdroj": "oficialni"})
+    row, = response.json()["items"]
+    facts = row["data"]
+    assert row["name"] == name
+    assert facts["index_knihy"]
+    assert facts["url"].startswith(f"https://www.dndbeyond.com{url_part}")
+    assert {field: facts[field] for field in metadata} == metadata
+    assert not facts.keys() & {"text", "akce", "rysy"}
+    assert c.get(f"/api/rules/list/{kind}", params={"q": name}).json()["total"] == 0
+    assert c.get(f"/api/rules/list/{kind}", params={"q": name, "katalog": True, "zdroj": "vlastni"}).json()["total"] == 0
+    assert c.get(f"/api/rules/{kind}/{name}").status_code == 404
+
+
+def test_book_index_keeps_monster_variants_without_duplicating_item_families():
+    variants = c.get("/api/rules/list/monster", params={"q": "Yuan-ti Malison", "katalog": True}).json()["items"]
+    assert {r["name"] for r in variants} == {f"Yuan-ti Malison (Type {n})" for n in (1, 2, 3)}
+    armor = c.get("/api/rules/list/item", params={"q": "Adamantine Armor", "katalog": True}).json()["items"]
+    assert armor and all(not r["data"].get("index_knihy") for r in armor)
+
+
+def test_book_index_item_looks_up_its_own_art(tmp_path, monkeypatch):
+    monkeypatch.setattr(catalog_images, "ROOT", tmp_path)
+    asset = "web/assets/srd/obrazky/predmety/Predmet_Alchemy_Jug.webp"
+    path = tmp_path / asset
+    path.parent.mkdir(parents=True)
+    path.touch()
+    row, = c.get("/api/rules/list/item", params={"q": "Alchemy Jug", "katalog": True}).json()["items"]
+    assert row["nahledy"] == [f"/repo/{asset}"]
+
+
 def test_catalog_hides_legacy_subclasses_from_list_and_detail():
     items = c.get("/api/rules/list/subclass?katalog=true").json()["items"]
     assert "Champion" in {row["key"] for row in items}

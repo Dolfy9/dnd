@@ -3,13 +3,18 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { afterEach, expect, it, vi } from "vitest";
 import Catalog from "./Catalog";
-import { get } from "../api";
+import { get, post } from "../api";
 
-vi.mock("@tanstack/react-query", () => ({ useQuery: vi.fn() }));
-vi.mock("../api", () => ({ get: vi.fn() }));
+vi.mock("@tanstack/react-query", () => ({ useQuery: vi.fn(), useQueryClient: () => ({}) }));
+vi.mock("../api", () => ({ get: vi.fn(), post: vi.fn() }));
+vi.mock("../store", () => ({
+  isEditor: () => true,
+  useApp: (select: (state: { user: object; previewPlayer: boolean }) => unknown) =>
+    select({ user: {}, previewPlayer: false }),
+}));
 const query = vi.mocked(useQuery);
 afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); vi.clearAllMocks(); });
-const mount = () => create(<MemoryRouter initialEntries={["/katalog/druhy"]}><Routes><Route path="/katalog/:kind" element={<Catalog />} /></Routes></MemoryRouter>);
+const mount = (kind = "druhy") => create(<MemoryRouter initialEntries={[`/katalog/${kind}`]}><Routes><Route path="/katalog/:kind" element={<Catalog />} /></Routes></MemoryRouter>);
 const response = { data: { items: [{ id: 1, name: "Elf", url: "/p/Elf", obrazky: ["elf.webp"], velikost: "Medium" }], total: 134, pages: 3 }, isLoading: false, error: null };
 
 it("defaults to cards, persists table choice, and shares search, sort and paging", () => {
@@ -58,4 +63,43 @@ it("works when storage is unavailable, and displays empty, loading and error sta
   act(() => tree!.update(<MemoryRouter><Routes><Route path="/katalog/:kind" element={<Catalog />} /></Routes></MemoryRouter>));
   expect(JSON.stringify(tree!.toJSON())).toContain("Chyba serveru");
   act(() => tree!.unmount());
+});
+
+it.each(["bestiar", "predmety"])("opens a cited index card without fetching full rules in %s", async kind => {
+  vi.stubGlobal("window", { addEventListener() {}, removeEventListener() {} });
+  const monster = kind === "bestiar";
+  const name = monster ? "Aarakocra Aeromancer" : "Alchemy Jug";
+  const url = monster ? "https://www.dndbeyond.com/monsters/5194864-aarakocra-aeromancer"
+    : "https://www.dndbeyond.com/magic-items/9228343-alchemy-jug";
+  query.mockReturnValue({ ...response, data: { total: 1, items: [{
+    key: name, name, data: {
+      index_knihy: true, zdroj: monster ? "Monster Manual (2025)" : "Dungeon Master's Guide (2024)",
+      strana: monster ? 10 : 227, url,
+      ...(monster ? { typ: "Elemental", velikost: "Medium", cr: "4" }
+        : { kategorie: "Wondrous Item", vzacnost: "Uncommon", attunement: false }),
+    },
+  }] } } as ReturnType<typeof useQuery>);
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = mount(kind); });
+  const button = (text: string) => tree.root.findAllByType("button").find(b => b.children.includes(text));
+  const card = tree.root.findByType("article");
+  expect(card.findByProps({ className: "catalog-card-source" }).children).toEqual(["Plný text v knize"]);
+  act(() => card.findByType("button").props.onClick());
+  const dialog = tree.root.findByType("dialog");
+  expect(dialog.findByType("a").props.href).toBe(url);
+  expect(JSON.stringify(tree.toJSON())).toContain(monster ? "str. 10" : "str. 227");
+  expect(query.mock.calls[query.mock.calls.length - 1][0].enabled).toBe(false);
+  if (monster) {
+    expect(button("Vytvořit vlastní předmět")).toBeUndefined();
+  } else {
+    act(() => button("Vytvořit vlastní předmět")!.props.onClick());
+    expect(tree.root.findAllByType("input").some(input => input.props.value === name)).toBe(true);
+    vi.mocked(post).mockRejectedValueOnce(new Error("Test zastavil zápis"));
+    await act(async () => { await button("Vytvořit")!.props.onClick(); });
+    expect(post).toHaveBeenCalledWith("/api/entities", {
+      type: "predmet", dir: "18_Predmety", name, template: "_Sablony/Sablona_Predmet.md",
+      data: { nazev: name, typ: "wondrous item", vzacnost: "Uncommon", naladeni: false, text: "" },
+    });
+  }
+  act(() => tree.unmount());
 });

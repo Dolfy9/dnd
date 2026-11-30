@@ -40,10 +40,11 @@ def rule_images(kind: str, key: str, data: dict) -> list[str]:
         url = _image_url(ROOT / "14_Povolani" / "obrazky" / f"{stem}.webp")
         if url:
             return [url]
-    if kind == "monster" and not data.get("vlastni"):
+    if (kind == "monster" or (kind == "item" and data.get("index_knihy"))) and not data.get("vlastni"):
         name = unicodedata.normalize("NFKD", key).encode("ascii", "ignore").decode()
         stem = re.sub(r"[^A-Za-z0-9]+", "_", name).strip("_")
-        url = _image_url(ROOT / "web/assets/srd/obrazky/bestiar" / f"Netvor_{stem}.webp")
+        directory, prefix = ("bestiar", "Netvor") if kind == "monster" else ("predmety", "Predmet")
+        url = _image_url(ROOT / "web/assets/srd/obrazky" / directory / f"{prefix}_{stem}.webp")
         if url:
             return [url]
     return page_images(path) if path else []

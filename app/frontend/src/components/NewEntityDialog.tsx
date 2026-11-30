@@ -52,11 +52,13 @@ interface Props {
   onClose: () => void;
   initialType?: string;
   initialDir?: string;
+  initialName?: string;
+  initialData?: Record<string, unknown>;
 }
 
-export default function NewEntityDialog({ onClose, initialType, initialDir }: Props) {
+export default function NewEntityDialog({ onClose, initialType, initialDir, initialName = "", initialData }: Props) {
   const [type, setType] = useState(initialType && TYPE_LABELS[initialType] ? initialType : "postava");
-  const [name, setName] = useState("");
+  const [name, setName] = useState(initialName);
   const [dir, setDir] = useState(initialDir || TYPE_DIRS[initialType || "postava"] || TYPE_DIRS.postava);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
@@ -87,7 +89,8 @@ export default function NewEntityDialog({ onClose, initialType, initialDir }: Pr
         type === "stranka" ? "/api/page" : "/api/entities",
         type === "stranka"
           ? { dir, name: name.trim() }
-          : { type, dir, name: name.trim(), template: TYPE_TEMPLATES[type] || "" });
+          : { type, dir, name: name.trim(), template: TYPE_TEMPLATES[type] || "",
+              data: type === initialType && initialData ? { ...initialData, nazev: name.trim() } : undefined });
       qc.invalidateQueries({ queryKey: ["nav"] });
       qc.invalidateQueries({ queryKey: ["entity-index"] });
       toast("Stránka vytvořena.", "ok");

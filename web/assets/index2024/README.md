@@ -1,0 +1,9 @@
+# Rejstřík Monster Manual (2025) a Dungeon Master's Guide (2024)
+
+Tyto soubory doplňují katalog o položky, které nejsou v místních datech SRD. Neobsahují statbloky, popisy předmětů ani text pravidel. Úplné znění je v příslušné knize nebo na odkazované stránce D&D Beyond, která může vyžadovat zakoupení knihy.
+
+- Názvy, metadata a odkazy: veřejný katalog D&D Beyond, [Monster Manual](https://www.dndbeyond.com/monsters?filter-source=147) a [Dungeon Master's Guide](https://www.dndbeyond.com/magic-items?filter-source=146). Pokud detail položky uvádí jiný zdroj než knihy v tomto rejstříku, položku nezahrnujeme.
+- Odkazy na tištěné strany: [rejstřík netvorů](https://dumbdecision.de/books/xmm/143), [rejstřík pokladů](https://dumbdecision.de/books/xdmg/40a) a bibliografické údaje [5etools](https://github.com/5etools-mirror-3/5etools-src/tree/main/data). Číslo stránky se uvádí jen tam, kde je doložené.
+- Varianty netvorů vedené samostatně na D&D Beyond mají samostatné karty. Obecné názvy magických předmětů, jejichž varianty už obsahuje místní SRD, se neopakují. Například Deck of Many Things odpovídá položce Mysterious Deck.
+
+Pravidla obou knih vydává Wizards of the Coast. Tento rejstřík ani jeho ilustrace nepřebírají text či ilustrace z knih a nejsou součástí licence SRD 5.2.1.

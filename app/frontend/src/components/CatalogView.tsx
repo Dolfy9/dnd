@@ -24,6 +24,7 @@ export type CatalogEntry = {
   images?: string[];
   icon?: ReactNode;
   badge?: ReactNode;
+  sourceNotice?: string;
 };
 const collator = new Intl.Collator("cs", { numeric: true, sensitivity: "base" });
 const asText = (value: unknown): string => {
@@ -95,7 +96,8 @@ function Card<T>({ row, entry, columns }: { row: T; entry: CatalogEntry; columns
       <CatalogPictogram mark={cardMark} value={text} />
       <small aria-hidden="true">{cardMark === "gem" ? text : label}</small>
     </span>] : []);
-  const statsId = stats.length ? `${titleId}-stats` : undefined;
+  const description = [entry.sourceNotice, ...stats.map(({ label, text }) => `${label}: ${text}`)].filter(Boolean).join("; ");
+  const statsId = description ? `${titleId}-stats` : undefined;
   return <article data-kind={entry.kind} className={`catalog-card card kampan-card${hasImage ? "" : " catalog-card-compact"}`}>
     {hasImage && <img className="cover" src={image} alt="" loading="lazy" decoding="async"
       onError={() => setFailed(list => [...list, image])} />}
@@ -104,6 +106,7 @@ function Card<T>({ row, entry, columns }: { row: T; entry: CatalogEntry; columns
       <i /><i /><i /><i />
     </span>
     <EntryControl entry={entry} className="catalog-card-open" labelId={titleId} descriptionId={statsId}>
+      {entry.sourceNotice && <span className="catalog-card-source" aria-hidden="true">{entry.sourceNotice}</span>}
       {!hasImage && <span aria-hidden="true" className="catalog-placeholder">{entry.icon || <BookOpen />}</span>}
       <span className="catalog-card-body">
         {(stats.length > 0 || entry.badge) && <span className="catalog-card-reveal">
@@ -117,7 +120,7 @@ function Card<T>({ row, entry, columns }: { row: T; entry: CatalogEntry; columns
         {marks.length > 0 && <span className="catalog-card-marks">{marks}</span>}
       </span>
     </EntryControl>
-    {statsId && <span id={statsId} hidden>{stats.map(({ label, text }) => `${label}: ${text}`).join("; ")}</span>}
+    {statsId && <span id={statsId} hidden>{description}</span>}
     {count > 1 && <div className="catalog-card-carousel" role="group" aria-label={`Obrázky: ${entry.title}`}>
       <button type="button" aria-label={`Předchozí obrázek: ${entry.title}`} onClick={() => setIndex((current + count - 1) % count)}><ChevronLeft size={14} /></button>
       {entry.images?.map((_, i) => <button type="button" key={i} aria-label={`Obrázek ${i + 1}: ${entry.title}`}
@@ -270,7 +273,9 @@ function Collection<T>({ storageKey, items, columns, describe, pageSize = 50, lo
               else entry.open?.();
             }}>
               {columns.map(({ label, value }, i) => <td key={label}>{i === 0
-                ? <EntryControl entry={entry} className="catalog-entry-name">{entry.title}{entry.badge}</EntryControl>
+                ? <EntryControl entry={entry} className="catalog-entry-name">{entry.title}{entry.badge}
+                    {entry.sourceNotice && <span className="chip">{entry.sourceNotice}</span>}
+                  </EntryControl>
                 : <span className="catalog-cell">{asText(value(row)) || "—"}</span>}</td>)}
             </tr>;
           })}</tbody>

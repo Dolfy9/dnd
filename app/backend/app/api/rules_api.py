@@ -2,7 +2,7 @@
 povolání, podtřídy, pozadí, featy) + detail pro popovery (#srd-…)."""
 from fastapi import APIRouter, Depends, HTTPException
 
-from .. import db, prirucka, render, security
+from .. import book_index, db, prirucka, render, security
 from ..catalog_images import rule_images
 from .listing import paginate
 
@@ -55,7 +55,21 @@ def list_rules(kind: str, q: str = "", sort: str = "name", order: str = "asc",
         if kind == "item" and not vlastni and r["name"] in _ITEM_ALIASES:
             item["alias"] = _ITEM_ALIASES[r["name"]]
         items.append(item)
-    result = paginate(items, q=q, q_fields=("name", "alias"), sort=sort, order=order, page=page, size=size)
+    q_fields = ("name", "alias")
+    index_items = []
+    if katalog and zdroj != "vlastni" and kind in book_index.FILES:
+        existing = {book_index.name_key(r["name"]) for r in rows}
+        search = book_index.name_key(q)
+        for facts in book_index.entries(kind):
+            name = facts["nazev"]
+            normalized = book_index.name_key(name)
+            if normalized not in existing and search in normalized:
+                index_items.append({"key": name, "name": name, "vlastni": False,
+                                    "stranka": None, "data": {**facts, "index_knihy": True}})
+    if index_items:
+        items = paginate(items, q=q, q_fields=q_fields, sort="")["items"] + index_items
+        q = ""
+    result = paginate(items, q=q, q_fields=q_fields, sort=sort, order=order, page=page, size=size)
     if katalog:
         for item in result["items"]:
             path = item["stranka"]

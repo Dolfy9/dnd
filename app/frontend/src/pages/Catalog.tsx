@@ -9,9 +9,12 @@ import { catalogCategory } from "../components/catalogCategories";
 import { catalogColumns, type CatalogValues } from "../components/catalogColumns";
 import { catalogIcon } from "../components/catalogIcons";
 import Markdown from "../components/Markdown";
+import NewEntityDialog from "../components/NewEntityDialog";
+import { isEditor, useApp } from "../store";
 
 type Row = CatalogValues;
 const ruleData = (r: Row) => (r.data || {}) as Row;
+const BOOK_NOTICE = "Plný text v knize";
 
 const KINDS: Record<string, { label: string; api: string; nameLabel: string; rule?: string }> = {
   postavy: { label: "Postavy", api: "/api/catalog/postavy", nameLabel: "Jméno" },
@@ -30,20 +33,35 @@ const KINDS: Record<string, { label: string; api: string; nameLabel: string; rul
   glosar: { label: "Glosář", api: "/api/rules/list/glossary", nameLabel: "Pojem", rule: "glossary" },
 };
 
-function RuleDetail({ rule, row, close }: { rule: string; row: Row; close: () => void }) {
+function RuleDetail({ rule, row, close, prefill }: { rule: string; row: Row; close: () => void; prefill?: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => { dialog.current?.showModal(); }, []);
+  const facts = ruleData(row);
+  const indexCard = facts.index_knihy === true;
   const query = useQuery({
     queryKey: ["catalog-detail", rule, row.key],
     queryFn: () => get<{ html: string }>(`/api/rules/${rule}/${encodeURIComponent(String(row.key))}?html=true`),
+    enabled: !indexCard,
   });
+  const fields = rule === "monster"
+    ? [["Typ", facts.typ], ["Velikost", facts.velikost], ["CR", facts.cr]]
+    : [["Kategorie", facts.kategorie], ["Vzácnost", facts.vzacnost], ["Attunement", facts.attunement ? "Ano" : "Ne"]];
   return <dialog className="catalog-detail card" ref={dialog} onClose={close} aria-labelledby="catalog-detail-title">
     <header className="catalog-toolbar justify-between">
       <h2 id="catalog-detail-title" className="font-head text-xl">{String(row.name)}</h2>
       <button type="button" className="btn" onClick={() => dialog.current?.close()}>Zavřít</button>
     </header>
     {typeof row.alias === "string" && <p className="text-sm text-[var(--ink-2)]">Dříve {row.alias}.</p>}
-    {query.error ? <p role="alert">{query.error.message}</p>
+    {indexCard ? <div className="space-y-3">
+      <p>{BOOK_NOTICE}: <strong>{String(facts.zdroj)}</strong>{typeof facts.strana === "number" && `, str. ${facts.strana}`}.</p>
+      <dl>{fields.map(([label, value]) => <div className="flex gap-2" key={String(label)}>
+        <dt className="font-semibold">{String(label)}:</dt><dd>{String(value || "—")}</dd>
+      </div>)}</dl>
+      <div className="catalog-toolbar">
+        <a className="btn" href={String(facts.url)} target="_blank" rel="noreferrer">Otevřít na D&D Beyond</a>
+        {prefill && <button type="button" className="btn" onClick={prefill}>Vytvořit vlastní předmět</button>}
+      </div>
+    </div> : query.error ? <p role="alert">{query.error.message}</p>
       : query.isLoading ? <p role="status">Načítám…</p>
       : query.data?.html ? <Markdown html={query.data.html} /> : <p>Podrobnosti nejsou k dispozici.</p>}
   </dialog>;
@@ -59,6 +77,8 @@ function CatalogPage({ kind }: { kind: string }) {
   const [q, setQ] = useState("");
   const [qInput, setQInput] = useState("");
   const [selected, setSelected] = useState<Row>();
+  const [draft, setDraft] = useState<Row>();
+  const editor = useApp(s => isEditor(s.user) && !s.previewPlayer);
   useEffect(() => {
     const t = setTimeout(() => setQ(qInput), 250);
     return () => clearTimeout(t);
@@ -95,8 +115,16 @@ function CatalogPage({ kind }: { kind: string }) {
             (row.portret ? [`/repo${encodeURI(String(row.portret))}`] : undefined),
           icon: catalogIcon(def.rule || kind, ruleData(row).skola || ruleData(row).typ || ruleData(row).kategorie || row.typ),
           badge: typeof row.alias === "string" ? <span className="chip">Dříve {row.alias}</span> : undefined,
+          sourceNotice: ruleData(row).index_knihy === true ? BOOK_NOTICE : undefined,
         })} />
-      {selected && def.rule && <RuleDetail key={String(selected.key)} rule={def.rule} row={selected} close={() => setSelected(undefined)} />}
+      {selected && def.rule && <RuleDetail key={String(selected.key)} rule={def.rule} row={selected}
+        close={() => setSelected(undefined)}
+        prefill={editor && def.rule === "item" ? () => { setDraft(selected); setSelected(undefined); } : undefined} />}
+      {draft && <NewEntityDialog initialType="predmet" initialName={String(draft.name)}
+        initialData={{
+          typ: String(ruleData(draft).kategorie).toLowerCase(), vzacnost: ruleData(draft).vzacnost,
+          naladeni: ruleData(draft).attunement, text: "",
+        }} onClose={() => setDraft(undefined)} />}
     </div>
   );
 }

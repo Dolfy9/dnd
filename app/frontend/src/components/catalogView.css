@@ -108,6 +108,17 @@
 }
 .catalog-card-open:hover { text-decoration: none; color: #fff5e1; }
 .catalog-card-open:focus-visible { outline: 2px solid var(--catalog-gold); outline-offset: -3px; }
+.catalog-card-source {
+  position: absolute;
+  top: .55rem;
+  left: .55rem;
+  padding: .12rem .3rem;
+  background: var(--cover-shade);
+  color: #fff0d6;
+  border: 1px solid var(--catalog-gold);
+  border-radius: .25rem;
+  font-size: .65rem;
+}
 .catalog-placeholder {
   position: absolute;
   top: 38%;
