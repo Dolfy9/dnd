@@ -49,7 +49,7 @@ describe("painted atlas artwork", () => {
 
   it("clips rivers to a union of land rings even when a brush ring winds the other way", () => {
     const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
-    new Function("window", "Image", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {});
+    new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);
     const svg = { innerHTML: "", setAttribute() {} };
     const { render } = renderer.MontelienSvet as { render: (element: typeof svg, geometry: object, places: object, root: string) => void };
     render(svg, { sirka: 100, vyska: 100, rozptyl: false, pevnina: [

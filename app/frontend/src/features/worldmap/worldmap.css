@@ -57,7 +57,7 @@
 .world-editor-error { position: absolute; top: 50px; left: 62px; z-index: 1; margin: 3px; padding: 8px; border-radius: 6px; background: #801d20; color: #fff; }
 .world-stamp-mode, .world-stamp-mode .leaflet-interactive { cursor: crosshair; }
 .world-stamp-mode .leaflet-marker-pane .leaflet-interactive { pointer-events: none; }
-.world-asset-mode .leaflet-marker-pane :is(.world-pin:not(.world-proposal), .mapa-boj) { pointer-events: none; }
+.world-asset-mode .leaflet-marker-pane :is(.world-pin:not(.world-asset-handle), .mapa-boj) { pointer-events: none; }
 .world-tool-kicker { color: var(--ink-3); font-size: 10px; letter-spacing: .16em; margin: 3px 0 10px; }
 .world-editor-panel .world-asset-search { display: flex; gap: 8px; align-items: center; }
 .world-asset-search input { flex: 1; min-width: 0; }

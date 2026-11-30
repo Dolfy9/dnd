@@ -153,7 +153,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
         return;
       }
       const marker = L.marker(toLL([symbol.x, symbol.y]), { title: "Přesunout ilustraci", draggable: !layer?.zamcena,
-        icon: L.divIcon({ className: "world-pin world-proposal", iconSize: [22, 22], html: "✥" }), zIndexOffset: 1400 }).addTo(group);
+        icon: L.divIcon({ className: "world-pin world-proposal world-asset-handle", iconSize: [22, 22], html: "✥" }), zIndexOffset: 1400 }).addTo(group);
       marker.on("dragend", () => {
         const ll = marker.getLatLng();
         editAsset({ x: Math.max(0, Math.min(w - 1, Math.round(ll.lng))), y: Math.max(0, Math.min(h - 1, Math.round(h - ll.lat))) });
