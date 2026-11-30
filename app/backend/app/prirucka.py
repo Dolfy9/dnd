@@ -14,7 +14,7 @@ from urllib.parse import quote
 
 from markdown.extensions.toc import slugify_unicode, unique
 
-from . import db, render
+from . import book_index, db, render
 from .config import ROOT
 from .catalog_images import rule_images
 
@@ -151,18 +151,30 @@ def _num(v):
 
 # ---------- data z rules ----------
 
+def _book_creatures():
+    for facts in book_index.entries("monster"):
+        name = facts["nazev"]
+        yield name, name, {**facts, "index_knihy": True}
+
+
 def _rows(kind: str) -> list[tuple[str, str, dict]]:
     out = []
     for r in db.connect().execute("SELECT key,name,data FROM rules WHERE kind=? ORDER BY name", (kind,)):
         d = db.jload(r["data"]) or {}
         if allowed(d):
             out.append((r["key"], r["name"], d))
+    if kind == "monster":
+        existing = {book_index.name_key(name) for _, name, _ in out}
+        out.extend(row for row in _book_creatures() if book_index.name_key(row[1]) not in existing)
+        out.sort(key=lambda row: row[1].casefold())
     return out
 
 
 def _row(kind: str, key: str):
     r = db.connect().execute("SELECT key,name,data FROM rules WHERE kind=? AND key=?", (kind, key)).fetchone()
     if not r:
+        if kind == "monster":
+            return next((row for row in _book_creatures() if row[0] == key), None)
         return None
     d = db.jload(r["data"]) or {}
     return (r["key"], r["name"], d) if allowed(d) else None
@@ -214,6 +226,8 @@ def _meta(kind: str, name: str, d: dict) -> dict:
         m.update(uroven=_uroven(d), tridy=_split(d.get("tridy")))
     elif kind == "monster":
         m["cr"] = str(d.get("cr", ""))
+        if d.get("index_knihy"):
+            m["index_knihy"] = True
     elif kind == "glossary":
         m.update(stitek=_glossary_tag(name, d) or "—")
     return m
@@ -239,8 +253,12 @@ def _podtitul(kind: str, d: dict) -> str:
 
 
 def _matches(kind: str, name: str, d: dict, vyber: dict | None) -> bool:
-    return all(str(_glossary_tag(name, d) if kind == "glossary" and p == "stitek" else d.get(p, "")) in vals
-               for p, vals in (vyber or {}).items())
+    def value(field):
+        if kind == "glossary" and field == "stitek":
+            return str(_glossary_tag(name, d))
+        raw = str(d.get(field, ""))
+        return raw.casefold() if kind == "monster" and field == "typ" else raw
+    return all(value(field) in vals for field, vals in (vyber or {}).items())
 
 
 def polozky(kind: str, vyber: dict | None = None) -> list[dict]:
@@ -323,6 +341,14 @@ def detail_html(kind: str, d: dict, lang: str = "cs") -> str:
                         ("Weight", f"{d['vaha']} lb." if d.get("vaha") else ""), ("Attunement", "yes" if att else "")])
                 + txt(d.get("text"), lang))
     if kind == "monster":
+        if d.get("index_knihy"):
+            label = "Full text in book" if lang == "en" else "Plný text v knize"
+            page = f", {'p.' if lang == 'en' else 'str.'} {d['strana']}" if d.get("strana") else ""
+            link = "Open on D&D Beyond" if lang == "en" else "Otevřít na D&D Beyond"
+            return (f"<p>{label}: <strong>{esc(d['zdroj'])}</strong>{esc(page)}.</p>"
+                    + _props([("Creature Type" if lang == "en" else "Typ", d.get("typ")),
+                              ("Size" if lang == "en" else "Velikost", d.get("velikost")), ("CR", d.get("cr"))])
+                    + _related(H.escape(d["url"]), link))
         return _statblock(d, lang)
     return txt(d.get("text"), lang)
 

@@ -54,6 +54,22 @@ def test_book_index_keeps_monster_variants_without_duplicating_item_families():
     assert armor and all(not r["data"].get("index_knihy") for r in armor)
 
 
+def test_book_beast_appears_in_bestiary_and_handbook_with_book_detail():
+    name = "Giant Squid"
+    catalog, = c.get("/api/rules/list/monster", params={"q": name, "katalog": True}).json()["items"]
+    beasts = c.get("/api/prirucka/tvorove/zvirata").json()["polozky"]
+    squid, = [row for row in beasts if row["name"] == name]
+    assert squid["nahledy"] == catalog["nahledy"] == ["/repo/web/assets/srd/obrazky/bestiar/Netvor_Giant_Squid.webp"]
+    assert squid["meta"]["index_knihy"] and squid["meta"]["cr"] == "6"
+    assert not {"hp", "ac", "akce"} & squid["meta"].keys()
+    assert all(row["name"] != "Aarakocra Aeromancer" for row in beasts)
+    search = c.get("/api/prirucka/hledat", params={"q": name}).json()["items"]
+    assert search[0]["url"] == "/prirucka/tvorove/zvirata#i-Giant%20Squid"
+    detail = c.get("/api/prirucka/polozka/monster/Giant%20Squid").json()["html"]
+    assert "Plný text v knize" in detail and "str. 360" in detail
+    assert catalog["data"]["url"] in detail
+
+
 def test_book_index_item_looks_up_its_own_art(tmp_path, monkeypatch):
     monkeypatch.setattr(catalog_images, "ROOT", tmp_path)
     asset = "web/assets/srd/obrazky/predmety/Predmet_Alchemy_Jug.webp"

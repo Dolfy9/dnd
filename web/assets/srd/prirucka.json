@@ -48,7 +48,7 @@
    {"id": "kosmologie", "nazev": "Kosmologie Montelienu", "en": "Cosmology", "typ": "odkaz", "stranka": "01_Svet/Kosmologie_Ferien.md", "md": "V Montelienu nahrazuje obecný multivesmír PHB kosmologie tohoto světa. Obecný přehled multiverza a rovin existence z PHB v místních zdrojích není."}
   ]},
   {"id": "tvorove", "priloha": "B", "nazev": "Statbloky tvorů", "en": "Creature Stat Blocks", "sekce": [
-   {"id": "zvirata", "nazev": "Zvířata (Beasts)", "en": "Beasts", "typ": "seznam", "kind": "monster", "vyber": {"typ": ["beast"]}, "filtry": ["cr", "velikost"], "md": "Jde o statbloky zvířat z místního SRD, nikoli o úplný dodatek PHB. [Otevřít bestiář](/katalog/bestiar)."}
+   {"id": "zvirata", "nazev": "Zvířata (Beasts)", "en": "Beasts", "typ": "seznam", "kind": "monster", "vyber": {"typ": ["beast"]}, "filtry": ["cr", "velikost"], "md": "Jde o statbloky zvířat ze SRD a indexové karty s odkazem na Monster Manual (2025), nikoli o úplný dodatek PHB. [Otevřít bestiář](/katalog/bestiar)."}
   ]},
   {"id": "glosar", "priloha": "C", "nazev": "Glosář pravidel", "en": "Rules Glossary", "sekce": [
    {"id": "glosar", "nazev": "Glosář pravidel", "en": "Rules Glossary", "typ": "seznam", "kind": "glossary", "filtry": ["stitek"]},

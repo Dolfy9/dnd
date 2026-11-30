@@ -9,6 +9,25 @@ vi.mock("../store", () => ({ useApp: () => null, isEditor: () => false }));
 
 afterEach(() => { vi.useRealTimers(); vi.clearAllMocks(); });
 
+it("marks a book-only animal in the handbook cards", () => {
+  const image = "/repo/web/assets/srd/obrazky/bestiar/Netvor_Giant_Squid.webp";
+  vi.mocked(useQuery).mockImplementation(({ queryKey }) => ({
+    data: queryKey[0] === "prirucka-toc" ? { kapitoly: [] } : {
+      kapitola: { nazev: "Statbloky tvorů" }, sekce: { nazev: "Zvířata" }, toc: [], html: "",
+      polozky: [{ kind: "monster", key: "Giant Squid", name: "Giant Squid", nahledy: [image],
+        meta: { index_knihy: true, typ: "Beast", cr: "6" } }],
+    },
+  }) as ReturnType<typeof useQuery>);
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<MemoryRouter initialEntries={["/prirucka/tvorove/zvirata"]}>
+    <Routes><Route path="/prirucka/:kap/:sek" element={<Prirucka />} /></Routes>
+  </MemoryRouter>); });
+  const card = tree.root.findByProps({ className: "catalog-card-source" });
+  expect(card.children).toEqual(["Plný text v knize"]);
+  expect(tree.root.findByType("img").props.src).toBe(image);
+  act(() => tree.unmount());
+});
+
 it("returns to the first handbook results page when the language or query changes", () => {
   vi.useFakeTimers();
   const searchKeys: unknown[][] = [];

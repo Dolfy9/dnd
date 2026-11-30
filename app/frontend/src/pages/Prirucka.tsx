@@ -280,6 +280,7 @@ function Seznam({ d, lang, secUrl, ctx }: { d: SekData; lang: string; secUrl: st
         href: p.url || (active ? `/prirucka/kouzla/popisy#i-${encodeURIComponent(p.key)}` : undefined),
         open: () => toggle(p), expanded: !!open[p.key],
         icon: catalogIcon(p.kind, p.meta.skola || p.meta.typ || p.meta.kategorie),
+        sourceNotice: p.meta.index_knihy === true ? "Plný text v knize" : undefined,
         badge: <><Badges p={p} />{ctx.zalozky.some(z => z.url === `${secUrl}#i-${encodeURIComponent(p.key)}`) &&
           <Star size={12} className="text-[var(--accent)]" fill="currentColor" aria-label="V záložkách" />}</>,
       })} />
