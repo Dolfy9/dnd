@@ -65,7 +65,12 @@ it("works when storage is unavailable, and displays empty, loading and error sta
   act(() => tree!.unmount());
 });
 
-it.each(["bestiar", "predmety"])("opens a cited index card without fetching full rules in %s", async kind => {
+it.each([
+  ["bestiar", "", "", "", ""],
+  ["predmety", "Wondrous Item", "Uncommon", "wondrous", "Uncommon"],
+  ["predmety", "  wOnDrOuS iTeM  ", "very rare", "wondrous", "Very Rare"],
+  ["predmety", "unlisted type", "Varies", "", ""],
+])("opens a cited index card without fetching full rules in %s (%s, %s)", async (kind, category, rarity, typeOption, rarityOption) => {
   vi.stubGlobal("window", { addEventListener() {}, removeEventListener() {} });
   const monster = kind === "bestiar";
   const name = monster ? "Aarakocra Aeromancer" : "Alchemy Jug";
@@ -76,7 +81,7 @@ it.each(["bestiar", "predmety"])("opens a cited index card without fetching full
       index_knihy: true, zdroj: monster ? "Monster Manual (2025)" : "Dungeon Master's Guide (2024)",
       strana: monster ? 10 : 227, url,
       ...(monster ? { typ: "Elemental", velikost: "Medium", cr: "4" }
-        : { kategorie: "Wondrous Item", vzacnost: "Uncommon", attunement: false }),
+        : { kategorie: category, vzacnost: rarity, attunement: false }),
     },
   }] } } as ReturnType<typeof useQuery>);
   let tree!: ReturnType<typeof create>;
@@ -98,7 +103,7 @@ it.each(["bestiar", "predmety"])("opens a cited index card without fetching full
     await act(async () => { await button("Vytvořit")!.props.onClick(); });
     expect(post).toHaveBeenCalledWith("/api/entities", {
       type: "predmet", dir: "18_Predmety", name, template: "_Sablony/Sablona_Predmet.md",
-      data: { nazev: name, typ: "wondrous item", vzacnost: "Uncommon", naladeni: false, text: "" },
+      data: { nazev: name, typ: typeOption, vzacnost: rarityOption, naladeni: false, text: "" },
     });
   }
   act(() => tree.unmount());

@@ -11,10 +11,18 @@ import { catalogIcon } from "../components/catalogIcons";
 import Markdown from "../components/Markdown";
 import NewEntityDialog from "../components/NewEntityDialog";
 import { isEditor, useApp } from "../store";
+import itemSchema from "../../../schemas/predmet.json";
 
 type Row = CatalogValues;
 const ruleData = (r: Row) => (r.data || {}) as Row;
 const BOOK_NOTICE = "Plný text v knize";
+const itemFields = itemSchema.sections.flatMap(section => section.fields);
+
+function itemOption(field: "typ" | "vzacnost", value: unknown) {
+  const text = typeof value === "string" ? value.trim().toLowerCase() : "";
+  const key = field === "typ" && text === "wondrous item" ? "wondrous" : text;
+  return itemFields.find(f => f.key === field)?.options?.find(option => option.toLowerCase() === key) ?? "";
+}
 
 const KINDS: Record<string, { label: string; api: string; nameLabel: string; rule?: string }> = {
   postavy: { label: "Postavy", api: "/api/catalog/postavy", nameLabel: "Jméno" },
@@ -122,7 +130,7 @@ function CatalogPage({ kind }: { kind: string }) {
         prefill={editor && def.rule === "item" ? () => { setDraft(selected); setSelected(undefined); } : undefined} />}
       {draft && <NewEntityDialog initialType="predmet" initialName={String(draft.name)}
         initialData={{
-          typ: String(ruleData(draft).kategorie).toLowerCase(), vzacnost: ruleData(draft).vzacnost,
+          typ: itemOption("typ", ruleData(draft).kategorie), vzacnost: itemOption("vzacnost", ruleData(draft).vzacnost),
           naladeni: ruleData(draft).attunement, text: "",
         }} onClose={() => setDraft(undefined)} />}
     </div>
