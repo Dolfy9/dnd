@@ -58,8 +58,14 @@ def box_mask(data, grow=0):
     for it in data["mista"]:
         p = it.get("popisek")
         if p and p.get("box"):
-            cv2.fillPoly(m, [rbox(it["x"], it["y"], p["box"][0] + grow, p["box"][1] + grow, p.get("rot", 0))], 1)
+            cv2.fillPoly(m, [handwriting_box(it, grow)], 1)
     return m.astype(bool)
+
+
+def handwriting_box(place, grow=0):
+    p = place["popisek"]
+    x, y = p.get("stred_masky", (place["x"], place["y"]))
+    return rbox(x, y, p["box"][0] + grow, p["box"][1] + grow, p.get("rot", 0))
 
 
 def water_mask(clean, data):
@@ -170,7 +176,7 @@ def render(clean, water, data, debug=False):
             d.ellipse((x - 6, y - 6, x + 6, y + 6), fill=(200, 0, 0, 255))
             p = m.get("popisek")
             if p and p.get("box"):
-                pts = rbox(m["x"], m["y"], p["box"][0], p["box"][1], p.get("rot", 0)) * OUT_SCALE
+                pts = handwriting_box(m) * OUT_SCALE
                 d.polygon([tuple(pt) for pt in pts], outline=(255, 0, 0, 255))
     return img
 
