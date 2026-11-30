@@ -418,7 +418,7 @@
       }
       else if (SYM[s.typ]) items.push([s.y, '<use href="#sv-' + s.typ + '" transform="translate(' + s.x + "," + s.y + ") rotate(" + (s.rot || 0) + ") scale(" + (s.m || 1) + ')"/>']);
     });
-    (M.mista || []).forEach(function (m) { if ((m.typ === "sidlo" || m.typ === "mesto") && !(D.symboly || []).some(function (q) { return SPR[q.typ] && Math.abs(q.x - m.x) < 45 && Math.abs(q.y - m.y) < 90; })) items.push([m.y + 6, spr(m.typ === "mesto" ? (m.hlavni_mesto ? "velkomesto" : "mesto") : (Math.round(m.x + m.y) % 2 ? "vesnice" : "vesnice2"), m.x, m.y + 6, m.typ === "mesto" ? (m.hlavni_mesto ? 64 : 52) : 16, Math.round(m.x) % 2 === 0, 0, false, null, m.typ === "mesto" ? (m.hlavni_mesto ? 32 : 24) : 0)]); });
+    if (!M.separatePlaceLayer) (M.mista || []).forEach(function (m) { if ((m.typ === "sidlo" || m.typ === "mesto") && !(D.symboly || []).some(function (q) { return SPR[q.typ] && Math.abs(q.x - m.x) < 45 && Math.abs(q.y - m.y) < 90; })) items.push([m.y + 6, spr(m.typ === "mesto" ? (m.hlavni_mesto ? "velkomesto" : "mesto") : (Math.round(m.x + m.y) % 2 ? "vesnice" : "vesnice2"), m.x, m.y + 6, m.typ === "mesto" ? (m.hlavni_mesto ? 64 : 52) : 16, Math.round(m.x) % 2 === 0, 0, false, null, m.typ === "mesto" ? (m.hlavni_mesto ? 32 : 24) : 0)]); });
     var sprites = [];
     o.push('<foreignObject id="sv-spr" x="0" y="0" width="1" height="1"><canvas xmlns="http://www.w3.org/1999/xhtml" style="display:block;width:100%;height:100%"></canvas></foreignObject>');
     items.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (i) { if (typeof i[1] === "string") o.push(i[1]); else sprites.push(i[1]); });
@@ -435,7 +435,7 @@
     });
     o.push('</g>');
     // popisky z mista.json
-    (M.mista || []).forEach(function (m) {
+    if (!M.separatePlaceLayer) (M.mista || []).forEach(function (m) {
       var p = m.popisek; if (!p) return;
       var x = m.x + (p.dx || 0), y = m.y + (p.dy || 0), rot = -(p.rot || 0), styl = p.styl || "zeme", w = m.nazev.split(" ");
       if (styl === "more") { var sz = p.velikost || 22, half = Math.ceil(w.length / 2); [w.slice(0, half).join(" "), w.slice(half).join(" ")].forEach(function (ln, i) { if (ln) o.push('<text class="sv-m" text-anchor="middle" dominant-baseline="middle" font-size="' + sz + '" letter-spacing="' + sz * .2 + '" transform="translate(' + x + "," + y + ") rotate(" + rot + ') translate(0,' + ((i - .5) * sz * 1.1).toFixed(1) + ')">' + esc(ln.toUpperCase()) + "</text>"); }); }
@@ -443,7 +443,7 @@
       else o.push('<text class="' + (styl === "zeme" ? "sv-l" : "sv-c") + '"' + (styl === "zeme" ? ' data-map-label="state"' : "") + ' text-anchor="middle" dominant-baseline="middle" font-size="' + (p.velikost || (styl === "zeme" ? 27 : 24)) + '" letter-spacing="1" transform="translate(' + x + "," + y + ") rotate(" + rot + ')">' + esc(styl === "zeme" ? m.nazev : m.nazev) + "</text>");
     });
     var cityLabelBoxes = [];
-    (M.mista || []).forEach(function (m) {
+    if (!M.separatePlaceLayer) (M.mista || []).forEach(function (m) {
       if (m.typ !== "mesto" || m.popisek || !m.nazev || /^(Hrad na|Opevněné|Sídlo|Nové místo)/.test(m.nazev)) return;
       var w = Math.max(48, m.nazev.length * 36), h = 72, choices = [[m.x, m.y + 42], [m.x, m.y - 14], [m.x + w * .55, m.y + 8], [m.x - w * .55, m.y + 8]];
       var pos = choices.find(function (p) {
@@ -808,7 +808,7 @@
   // ---------------- editor ----------------
   var VRSTVY = { pevnina: "Pobřeží a jezera", oblasti: "Oblasti (les, hory…)", reky: "Řeky", cesty: "Cesty", hranice: "Hranice", hradby: "Hradby", utesy: "Útesy", symboly: "Symboly", popisky: "Popisky a místa" };
   function editor(ctx) {
-    var map = ctx.map, H = ctx.D.vyska, D = JSON.parse(JSON.stringify(ctx.D)), M = JSON.parse(JSON.stringify(ctx.M)), grp = L.featureGroup().addTo(map), vr = "oblasti", dirty = false, typ = "les", sym = "hora";
+    var map = ctx.map, H = ctx.D.vyska, D = JSON.parse(JSON.stringify(ctx.D)), M = JSON.parse(JSON.stringify(ctx.M)), grp = L.featureGroup().addTo(map), vr = "oblasti", dirty = false, savedOnce = false, typ = "les", sym = "hora";
     var ll = function (p) { return [H - p[1], p[0]]; }, pt = function (l) { return [Math.round(l.lng), Math.round(H - l.lat)]; };
     var OBL = window.SVET_OBLASTI, SYM = {};
     Object.keys(window.SVET_SPRITY || {}).forEach(function (k) { SYM[k] = window.SVET_SPRITY[k]; });
@@ -888,13 +888,17 @@
       if (t.classList.contains("sv-save")) {
         var E = window.MontelienEditor; if (!E || !E.api) { alert("Uložení funguje přes lokální editační server."); return; }
         E.api("PUT", "soubor", { cesta: "11_Mapy/svet.json", obsah: JSON.stringify(D, null, 0).replace(/\},\{/g, "},\n{") })
-          .then(function () { return E.api("PUT", "soubor", { cesta: "11_Mapy/mista.json", obsah: JSON.stringify(M, null, 1) }); })
-          .then(function () { dirty = false; t.classList.remove("on"); ctx.D = D; ctx.M = M; t.textContent = "Uloženo ✓"; setTimeout(function () { t.textContent = "Uložit mapu"; }, 2000); })
+          .then(function () {
+            var saved = Object.assign({}, M); delete saved.separatePlaceLayer;
+            return E.api("PUT", "soubor", { cesta: "11_Mapy/mista.json", obsah: JSON.stringify(saved, null, 1) });
+          })
+          .then(function () { dirty = false; savedOnce = true; t.classList.remove("on"); ctx.D = D; ctx.M = M; t.textContent = "Uloženo ✓"; setTimeout(function () { t.textContent = "Uložit mapu"; }, 2000); })
           .catch(function (er) { alert("Uložení selhalo: " + er.message); });
       }
       if (t.classList.contains("sv-close")) {
         if (dirty && !confirm("Neuložené změny se zahodí. Zavřít?")) return;
         grp.remove(); map.pm.removeControls(); map.off("pm:create"); kres.remove(); panel.remove(); render(ctx.svg, ctx.D, ctx.M, ctx.base); ctx.open = false;
+        if (ctx.onClose) ctx.onClose(savedOnce);
       }
     });
     load();

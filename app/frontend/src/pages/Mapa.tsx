@@ -7,6 +7,9 @@ import { useApp, isEditor } from "../store";
 import { toast, confirmDialog } from "../components/ui";
 import { Layers, Map as MapIcon, MapPinPlus, PencilLine, Plus, Ruler, Search } from "lucide-react";
 import EntityPicker from "../components/EntityPicker";
+import { addWorldPlaces } from "../features/worldmap/places";
+import WorldEditor, { type WorldEditorBridge } from "../features/worldmap/WorldEditor";
+import "../features/worldmap/worldmap.css";
 
 declare global { interface Window { L?: any; MontelienSvet?: any; MontelienMapa?: any; MontelienEditor?: any; SVET_PALETA?: any; MONTELIEN_HERALDIKA?: any; } }
 
@@ -16,6 +19,7 @@ window.L = L;
 const REPO = "/repo/";
 const WEB = "/repo/web/";
 const KM_PX = 1.7;
+const SATELLITE = "Satelitní atlas";
 const esc = (s: any) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
 const HER_IDS: Record<string, string> = {
@@ -53,7 +57,6 @@ export default function Mapa() {
   const [err, setErr] = useState("");
   const [sel, setSel] = useState<any>(null);
   const [merOn, setMerOn] = useState(false);
-  const [stitky, setStitky] = useState(false);
   const [searchQ, setSearchQ] = useState("");
   const [addMode, setAddMode] = useState(false);
   const addModeRef = useRef(false);
@@ -62,21 +65,25 @@ export default function Mapa() {
   const [mapList, setMapList] = useState<any[]>([]);
   const [newMap, setNewMap] = useState(false);
   const [editOn, setEditOn] = useState(false);
+  const [atlasEditor, setAtlasEditor] = useState(false);
+  const [actionsOpen, setActionsOpen] = useState(false);
+  const editorBridge = useRef<WorldEditorBridge | null>(null);
   const [baseNames, setBaseNames] = useState<string[]>([]);
   const [baseName, setBaseName] = useState("Atlas (z dat)");
   const [prekryv, setPrekryv] = useState(0);
   const [prekryvOK, setPrekryvOK] = useState(false);
-  const [vis, setVis] = useState<Record<string, boolean>>({ uzemi: true, hranice: true, mista: true, popisky: true, boje: true });
+  const [vis, setVis] = useState<Record<string, boolean>>({ uzemi: true, hranice: true, mista: true, popisky: true, boje: true, oblaka: true });
   const [stavy, setStavy] = useState<{ nazev: string; color: string; navrh: boolean }[]>([]);
   const [vrstvyOn, setVrstvyOn] = useState(false);
   const [stavyOn, setStavyOn] = useState(false);
-  const byName = useRef<Record<string, { m: any; c: L.CircleMarker }>>({});
+  const byName = useRef<Record<string, { m: any }>>({});
   const mapData = useRef<any>(null);
   const mer = useRef<any>({ start: null as any, stop: null as any, pts: [], line: null, lab: null }).current as any;
-  const stitkyRef = useRef(false);
-  stitkyRef.current = stitky;
 
-  const openPlace = useCallback((m: any) => setSel(m), []);
+  const openPlace = useCallback((m: any) => {
+    if (editorBridge.current) editorBridge.current.selectPlace(m);
+    else setSel(m);
+  }, []);
 
   useEffect(() => {
     let dead = false;
@@ -110,36 +117,48 @@ export default function Mapa() {
 
       // --- vrstvy podkladu (z registru mapy) ---
       const baseDir = mapId === "montelien" ? REPO + "11_Mapy/" : REPO + `11_Mapy/mapy/${mapId}/`;
+      for (const [name, z] of [["world-base", "210"], ["world-clouds", "230"], ["world-drawing", "250"], ["world-political", "285"]]) {
+        const pane = map.createPane(name);
+        pane.style.zIndex = z;
+        pane.style.pointerEvents = "none";
+      }
       const svgEl = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      const atlas = L.svgOverlay(svgEl, bounds, { interactive: false });
+      const atlas = L.svgOverlay(svgEl, bounds, { interactive: false, pane: "world-base" });
       const vrstvy: Record<string, L.Layer> = { "Atlas (z dat)": atlas };
+      const satellite = mapId === "montelien" ? L.imageOverlay(baseDir + "Montelien_satelit.webp", bounds, { pane: "world-base" }) : null;
+      const clouds = satellite ? L.imageOverlay(baseDir + "Montelien_oblaka.webp", bounds, { pane: "world-clouds" }) : null;
+      if (satellite) vrstvy[SATELLITE] = satellite;
       const PODK_TITUL: [RegExp, string][] = [
         [/ilustrovan/i, "Ilustrovaná mapa"], [/vyrovnana|kresba/i, "Původní kresba (DM)"],
         [/foto|satelit/i, "Fotomapa"], [/^(?!.*ilustrovan)mapa/i, "Barevná mapa"],
       ];
       const imgV = `?t=${Math.floor(Date.now() / 60000)}`; // cache-bust po překreslení
       (M.podklady || []).forEach((p: any) => {
+        if (satellite && /^Montelien_(satelit|oblaka)\.webp$/.test(p.soubor)) return;
         const t = PODK_TITUL.find(([re]) => re.test(p.soubor));
-        vrstvy[t ? t[1] : p.nazev] = L.imageOverlay(baseDir + p.soubor + imgV, bounds);
+        vrstvy[t ? t[1] : p.nazev] = L.imageOverlay(baseDir + p.soubor + imgV, bounds, { pane: "world-base" });
       });
-      const pam = localStorage.getItem("mapa-vrstva") || "";
+      const pam = localStorage.getItem(`mapa-podklad:${mapId}`) || "";
       const baseNames = Object.keys(vrstvy);
-      const initialBase = crop ? "Atlas (z dat)" : (vrstvy[pam] ? pam : "Atlas (z dat)");
+      const initialBase = crop ? "Atlas (z dat)" : (vrstvy[pam] ? pam : satellite ? SATELLITE : "Atlas (z dat)");
+      let currentBase = initialBase;
       (crop ? atlas : vrstvy[initialBase]).addTo(map);
       setBaseNames(baseNames);
       setBaseName(initialBase);
       const setBase = (name: string) => {
         baseNames.forEach((n) => map.removeLayer(vrstvy[n]));
         vrstvy[name].addTo(map);
-        localStorage.setItem("mapa-vrstva", name);
+        currentBase = name;
+        localStorage.setItem(`mapa-podklad:${mapId}`, name);
         setBaseName(name);
+        (el as any)._applyVis?.();
       };
       (el as any)._setBase = setBase;
 
       // překryv původní kresby DM nad podkladem (jen hlavní mapa)
       const prekryvLayer = mapId === "montelien"
         ? L.imageOverlay(REPO + "11_Mapy/Montelien_mapa_vyrovnana.jpg" + imgV, bounds,
-            { opacity: 0, interactive: false }).addTo(map)
+            { opacity: 0, interactive: false, pane: "world-drawing" }).addTo(map)
         : null;
       const savedPrekryv = Math.max(0, Math.min(1, Number(localStorage.getItem("mapa-prekryv") || 0)));
       if (prekryvLayer) prekryvLayer.setOpacity(savedPrekryv);
@@ -147,28 +166,11 @@ export default function Mapa() {
       setPrekryvOK(!!prekryvLayer);
       (el as any)._setPrekryv = (v: number) => prekryvLayer?.setOpacity(v);
 
-      const LABELS = window.SVET_PALETA?.labels || {};
       const HER = window.MONTELIEN_HERALDIKA || {};
 
       function refreshLabels() {
-        const scale = map.getZoomScale(map.getZoom(), 0), fitZoom = map.getBoundsZoom(bounds as any, false);
+        const fitZoom = map.getBoundsZoom(bounds as any, false);
         const showDashed = map.getZoom() >= fitZoom + .5;
-        const statePx = Math.min(LABELS.state_size_max || 18,
-          (LABELS.state_size_fit || 13) + Math.max(0, map.getZoom() - fitZoom) * (LABELS.state_zoom_gain || 1.5));
-        const tracking = (LABELS.state_tracking || 1) / scale;
-        svgEl.querySelectorAll('[data-map-label="state"]').forEach((l) => {
-          l.setAttribute("font-size", String(statePx / scale));
-          l.setAttribute("letter-spacing", String(tracking));
-        });
-        const showCities = map.getZoom() >= (LABELS.city_min_zoom ?? .25);
-        const cityFont = Math.min((LABELS.city_size_max || 20) / scale,
-          Math.max(LABELS.city_size_base || 20, (LABELS.city_size_min || 13) / scale));
-        const cityHalo = Math.max(LABELS.city_halo_min || .5, (LABELS.city_halo_min_screen || 2) / scale);
-        svgEl.querySelectorAll("[data-city-label]").forEach((l: any) => {
-          l.style.display = showCities ? "" : "none";
-          l.setAttribute("font-size", String(cityFont));
-          l.setAttribute("stroke-width", cityHalo + "px");
-        });
         svgEl.querySelectorAll("[data-map-dashed-border]").forEach((l: any) => {
           l.style.display = showDashed ? "" : "none";
         });
@@ -177,7 +179,7 @@ export default function Mapa() {
 
       // --- hover nad státy + heraldika ---
       const stateHighlight = L.layerGroup().addTo(map);
-      let stateTip: L.Tooltip | null = null, activeState: any = null, activeLabel: Element | null = null;
+      let stateTip: L.Tooltip | null = null, activeState: any = null;
       let pinnedState: any = null; // kliknutý stát drží highlight + kartu do kliku na prázdné místo
       let stateData: any[] = [];
       // „body" = hit-test území státu (generované, nekreslí se – _auto_body);
@@ -234,14 +236,12 @@ export default function Mapa() {
       };
       const clearState = () => {
         activeState = null;
-        if (activeLabel) (activeLabel as HTMLElement).style.visibility = "";
-        activeLabel = null; stateHighlight.clearLayers();
+        stateHighlight.clearLayers();
         if (stateTip) { map.removeLayer(stateTip); stateTip = null; }
       };
       const showState = (z: any, latlng: L.LatLng | null, pin = false) => {
         if (activeState === z && !pin) return;
-        if (activeLabel) (activeLabel as HTMLElement).style.visibility = "";
-        activeLabel = null; activeState = z; stateHighlight.clearLayers();
+        activeState = z; stateHighlight.clearLayers();
         // zvýraznění = celé území (body – stejná data jako hit-test,
         // takže svítí přesně stát pod kurzorem; jen výplň, bez obrysu)
         const rings = pasAreas(z);
@@ -253,17 +253,6 @@ export default function Mapa() {
             fillColor: col, fillOpacity: pin ? .4 : .28,
           }));
         if (stateTip) { map.removeLayer(stateTip); stateTip = null; }
-        const place = M.mista.find((m: any) => m.typ === "zeme" && m.nazev === z.nazev);
-        if (place) {
-          const labels = Array.from(svgEl.querySelectorAll('[data-map-label="state"]'));
-          activeLabel = labels.map((l) => l.parentElement?.tagName.toLowerCase() === "g" ? l.parentElement : l)
-            .find((l: any) => {
-              const parts = l.matches?.('[data-map-label="state"]') ? [l.textContent.trim()]
-                : Array.from(l.querySelectorAll?.('[data-map-label="state"]') || []).map((p: any) => p.textContent.trim());
-              return parts.join(" ").toLowerCase() === z.nazev.toLowerCase();
-            }) || null;
-          if (activeLabel) (activeLabel as HTMLElement).style.visibility = "hidden";
-        }
         if (!pin && latlng) {
           stateTip = L.tooltip({ permanent: true, interactive: false, direction: "top", offset: [0, 0], className: "mapa-stav-stitek" })
             .setLatLng(latlng).setContent(herState(z.nazev)).addTo(map);
@@ -273,7 +262,7 @@ export default function Mapa() {
       const pickState = (x: number, y: number) =>
         stateData.find((z) => pasAreas(z).reduce((inside, ring) => inside !== inRing(x, y, ring), false));
       map.on("mousemove", (e) => {
-        if (crop || !stateData.length || pinnedState) return;
+        if (crop || !stateData.length || pinnedState || editorBridge.current) return;
         const found = pickState(e.latlng.lng, H - e.latlng.lat);
         if (found) showState(found, e.latlng); else if (activeState) clearState();
       });
@@ -282,59 +271,60 @@ export default function Mapa() {
       // --- atlas render ---
       // menší území (ostrovy, enklávy) mají u hit-testu přednost
       stateData = (D.zeme || []).slice().sort((a: any, b: any) => stateArea(a) - stateArea(b));
-      window.MontelienSvet.render(svgEl, D, { sirka: W, vyska: H, mista: M.mista }, WEB);
+      window.MontelienSvet.render(svgEl, D, { sirka: W, vyska: H, mista: M.mista, separatePlaceLayer: true }, WEB);
       refreshLabels();
 
       // kontext pro editor atlasu (MontelienSvet.editor)
       ["pevnina", "oblasti", "reky", "cesty", "hranice", "hradby", "utesy", "symboly", "zeme"]
         .forEach((k) => { if (!Array.isArray(D[k])) D[k] = []; });
       (el as any)._svetCtx = {
-        map, D, M: { _popis: M.popis_mista || "", sirka: W, vyska: H, mista: M.mista_raw || M.mista },
+        map, D, M: { _popis: M.popis_mista || "", sirka: W, vyska: H, mista: M.mista_raw || M.mista, separatePlaceLayer: true },
         el, svg: svgEl, base: REPO,
       };
 
       // --- místa ---
-      const MP = window.SVET_PALETA?.markers || {};
-      const barvy: Record<string, string> = { mapa: MP.mapa || "#8e4f45", kanon: MP.kanon || "#4f7657", odhad: MP.odhad || "#9a8050" };
-      const jistotaText: Record<string, string> = { mapa: "popsáno na mapě DM", kanon: "potvrzeno DM", odhad: "odhad – čeká na potvrzení" };
       const bojMapy = (M.bojove_mapy || []).map((b: any) => b.data || b);
       const bojeU = (m: any) => bojMapy.filter((b: any) => b.misto && b.misto === m.odkaz);
-      const body = L.layerGroup(), sidla = L.layerGroup(), bojL = L.layerGroup();
-      const mkTooltip = (m: any, c: L.CircleMarker) => c.bindTooltip(m.nazev, { className: "mapa-stitek", direction: "top", offset: [0, -8], permanent: stitkyRef.current });
+      const worldPlaces = addWorldPlaces(map, M.mista || [], H, openPlace);
+      const bojL = L.layerGroup();
+      const satFeatures = L.layerGroup(), satBorders = L.layerGroup(), satTerritories = L.layerGroup();
+      const toLL = ([x, y]: number[]): L.LatLngTuple => [H - y, x];
+      const style = { pane: "world-political", interactive: false };
+      if (satellite) {
+        for (const z of stateData) {
+          const rings = pasAreas(z).map((r) => r.map(toLL));
+          if (rings.length) L.polygon(rings, { ...style, stroke: false, fillColor: stateColor(z), fillOpacity: .10, fillRule: "evenodd" }).addTo(satTerritories);
+        }
+        for (const r of D.reky || []) {
+          if (r.typ !== "hreben") L.polyline(r.body.map(toLL), { ...style, color: "#77bdbf", opacity: .73, weight: 1.2 }).addTo(satFeatures);
+        }
+        for (const r of D.cesty || []) {
+          L.polyline(r.body.map(toLL), { ...style, color: "#e4c88a", opacity: .63, weight: 1.15 }).addTo(satFeatures);
+        }
+        for (const r of D.hranice || []) {
+          L.polyline(r.body.map(toLL), { ...style, color: "#f6d498", opacity: .54, weight: 1.4, dashArray: r.carkovana || r.navrh ? "4 5" : undefined }).addTo(satBorders);
+        }
+      }
+      byName.current = {};
       (M.mista || []).forEach((m: any) => {
-        const atlasSprite = m.typ === "mesto" || m.typ === "sidlo" || m.typ === "zeme";
-        const c = L.circleMarker([H - m.y, m.x], {
-          radius: atlasSprite ? 9 : (MP.radius || 5),
-          color: MP.stroke || "#241c10", weight: MP.stroke_width || 1.6,
-          opacity: atlasSprite ? 0 : 1,
-          fillColor: barvy[m.jistota] || "#777", fillOpacity: atlasSprite ? 0 : .95,
-          className: "mapa-marker",
-        });
-        mkTooltip(m, c);
-        c.on("mouseover", () => atlasSprite
-          ? c.setStyle({ opacity: .95, fillOpacity: .18, fillColor: "#fff1a0", radius: 10 })
-          : c.setStyle({ radius: 7 }));
-        c.on("mouseout", () => atlasSprite
-          ? c.setStyle({ opacity: 0, fillOpacity: 0, radius: 9 })
-          : c.setStyle({ radius: 5 }));
-        c.on("click", () => openPlace(m));
-        if (m.typ === "sidlo") sidla.addLayer(c); else body.addLayer(c);
-        byName.current[m.nazev.toLowerCase()] = { m, c };
+        byName.current[m.nazev.toLowerCase()] = { m };
         if (bojeU(m).length) {
           bojL.addLayer(L.marker([H - m.y, m.x], { icon: L.divIcon({ className: "mapa-boj", html: "⚔", iconSize: [18, 18], iconAnchor: [-12, 6] }), interactive: false }));
         }
       });
-      if (!crop) { map.addLayer(body); bojL.addTo(map); }
 
       // --- viditelnost vrstev atlasu (území / hranice / místa / popisky / boje) ---
       const applyVis = (v: Record<string, boolean>) => {
         svgEl.querySelectorAll('[data-sv-layer="zeme"]').forEach((g: any) => { g.style.display = v.uzemi ? "" : "none"; });
         svgEl.querySelectorAll('[data-sv-layer="hranice"]').forEach((g: any) => { g.style.display = v.hranice ? "" : "none"; });
-        svgEl.querySelectorAll('[data-map-label], [data-city-label]').forEach((l: any) => { l.style.display = v.popisky ? "" : "none"; });
-        if (v.mista) { map.addLayer(body); map.addLayer(sidla); } else { map.removeLayer(body); map.removeLayer(sidla); }
+        const sat = currentBase === SATELLITE;
+        for (const [layer, enabled] of [[clouds, v.oblaka], [satTerritories, v.uzemi], [satBorders, v.hranice], [satFeatures, true]] as const) {
+          if (layer) { if (sat && enabled) layer.addTo(map); else layer.remove(); }
+        }
+        worldPlaces.setVisibility(v.mista, v.popisky);
         if (v.boje) map.addLayer(bojL); else map.removeLayer(bojL);
       };
-      const vis0 = { uzemi: true, hranice: true, mista: true, popisky: true, boje: true,
+      const vis0 = { uzemi: true, hranice: true, mista: true, popisky: true, boje: true, oblaka: true,
         ...JSON.parse(localStorage.getItem("mapa-viditelnost") || "{}") };
       let visCur = vis0;
       setVis(vis0);
@@ -375,6 +365,11 @@ export default function Mapa() {
       map.on("click", (e) => {
         const cx = Math.round(e.latlng.lng), cy = Math.round(H - e.latlng.lat);
         coord.textContent = `x ${cx}, y ${cy}`;
+        if (editorBridge.current) {
+          const state = pickState(cx, cy);
+          if (state) editorBridge.current.selectTerritory(state.nazev);
+          return;
+        }
         if (addModeRef.current) {
           setPlaceForm({ mode: "new", nazev: "", x: cx, y: cy, typ: "misto", jistota: "odhad", odkaz: "", pozn: "", popisek: {} });
           return;
@@ -431,11 +426,13 @@ export default function Mapa() {
         } else {
           map.fitBounds(bounds, { padding: [0, 0], animate: false });
         }
+        worldPlaces.setFitZoom(map.getZoom());
         refreshLabels();
       };
       map.on("zoomend", refreshLabels);
       const onResize = () => fitAtlas();
       window.addEventListener("resize", onResize);
+      map.once("unload", () => window.removeEventListener("resize", onResize));
       requestAnimationFrame(fitAtlas);
       map.setMaxBounds([[-200, -200], [H + 200, W + 200]]);
 
@@ -469,7 +466,6 @@ export default function Mapa() {
             return;
           }
         }
-        if (x.m.typ === "sidlo") map.addLayer(sidla); else map.addLayer(body);
         map.flyTo([H - x.m.y, x.m.x], crop ? .35 : 1, { duration: .5 });
         openPlace(x.m);
       };
@@ -483,6 +479,7 @@ export default function Mapa() {
       dead = true; mapRef.current?.remove(); mapRef.current = null;
       el.parentElement?.querySelectorAll(".sv-ed").forEach((p) => p.remove());
       setEditOn(false);
+      setAtlasEditor(false);
     };
   }, [mapId]); // eslint-disable-line
 
@@ -492,7 +489,7 @@ export default function Mapa() {
     ? Object.keys(byName.current).filter((n) => n.includes(searchQ.trim().toLowerCase())).slice(0, 8)
     : [];
 
-  const startEditor = async () => {
+  const startLegacyEditor = async () => {
     const el = ref.current as any;
     const ctx = el?._svetCtx;
     const map = mapRef.current;
@@ -511,8 +508,15 @@ export default function Mapa() {
       api: (_m: string, _action: string, body: any) =>
         put("/api/map/soubor", { mapa: mapId, soubor: body.cesta, obsah: body.obsah }),
     };
+    el._setBase?.("Atlas (z dat)");
     setEditOn(true);
-    window.MontelienSvet.editor(ctx);
+    window.MontelienSvet.editor({ ...ctx, M: { ...ctx.M, separatePlaceLayer: false },
+      onClose: (saved: boolean) => {
+        setEditOn(false);
+        if (saved) window.location.reload();
+        else window.MontelienSvet.render(ctx.svg, ctx.D, ctx.M, WEB);
+      },
+    });
   };
 
   return (
@@ -546,7 +550,7 @@ export default function Mapa() {
           </div>
           <button className="btn sm mapa-najit" onClick={() => doSearch(searchQ)}>Najít</button>
           {/* na mobilu se akce sbalí pod ⋯; na desktopu se box zobrazí inline */}
-          <input type="checkbox" id="mapa-acts-cb" className="mapa-acts-cb" hidden />
+          <input type="checkbox" id="mapa-acts-cb" className="mapa-acts-cb" checked={actionsOpen} onChange={e => setActionsOpen(e.target.checked)} hidden />
           <label htmlFor="mapa-acts-cb" className="btn sm mapa-acts-btn" title="Akce mapy">⋯</label>
           <div className="mapa-acts-box">
             {editor && mapList.length > 0 && (
@@ -564,15 +568,25 @@ export default function Mapa() {
                 const el = ref.current; if (el) el.style.cursor = n ? "copy" : "";
               }}><MapPinPlus size={13} className="inline -mt-0.5" /> <span className="mapa-act-txt">Přidat místo</span></button>
             )}
-            {editor && !editOn && (
-              <button className="btn sm chip-accent" onClick={startEditor}
-                title="Kreslení oblastí, řek, cest, hranic, terénu, symbolů a popisků"><PencilLine size={13} className="inline -mt-0.5" /> <span className="mapa-act-txt">Editor</span></button>
-            )}
+            {editor && ready && !editOn && !atlasEditor && <>
+              <button className="btn sm chip-accent" onClick={() => {
+                setActionsOpen(false); setSel(null); setAddMode(false); setMerOn(false); mer.stop(); setAtlasEditor(true);
+              }} title="Editor atlasu"><PencilLine size={13} className="inline -mt-0.5" /> <span className="mapa-act-txt">Editor</span></button>
+              <button className="btn sm" onClick={startLegacyEditor} title="Kreslení oblastí, řek, cest a symbolů">
+                Vrstvy kresby
+              </button>
+            </>}
           </div>
         </div>
       )}
       <div className="flex-1 relative isolate overflow-hidden">
         <div ref={ref} className={"absolute inset-0" + (crop ? " mapa-vyrez" : "")} />
+        {atlasEditor && mapRef.current && mapData.current && <WorldEditor key={mapId} id={mapId} map={mapRef.current}
+          geo={{ sirka: mapData.current.sirka, vyska: mapData.current.vyska, ...mapData.current.svet }}
+          places={mapData.current.mista_raw} bridge={editorBridge} onClose={(saved) => {
+            setAtlasEditor(false);
+            if (saved) window.location.reload();
+          }} />}
         {err && <div className="absolute inset-0 flex items-center justify-center text-sm text-[#a33] font-ui p-8">Mapu se nepodařilo načíst: {err}</div>}
         {!ready && !err && <div className="absolute inset-0 flex items-center justify-center text-[var(--ink-3)] font-ui">Načítám atlas…</div>}
         {ready && !crop && (
@@ -623,20 +637,13 @@ export default function Mapa() {
                         }} />
                     </label>
                   )}
-                  {[["uzemi", "Území států"], ["hranice", "Hranice"], ["mista", "Místa"], ["popisky", "Popisky"], ["boje", "Boje"]].map(([k, t]) => (
+                  {[["uzemi", "Území států"], ["hranice", "Hranice"], ["mista", "Místa"], ["popisky", "Popisky"], ["boje", "Boje"],
+                    ...(baseName === SATELLITE ? [["oblaka", "Oblaka"]] : [])].map(([k, t]) => (
                     <label key={k} className="flex items-center gap-1.5">
                       <input type="checkbox" checked={!!vis[k]}
                         onChange={(e) => (ref.current as any)?._setVis?.(k, e.target.checked)} /> {t}
                     </label>
                   ))}
-                  <label className="flex items-center gap-1.5"><input type="checkbox" checked={stitky} onChange={(e) => {
-                    setStitky(e.target.checked);
-                    Object.values(byName.current).forEach(({ m, c }) => {
-                      if (m.typ !== "mesto" && m.typ !== "misto") return;
-                      c.unbindTooltip(); c.bindTooltip(m.nazev, { className: "mapa-stitek", direction: "top", offset: [0, -6], permanent: e.target.checked });
-                      if (e.target.checked) c.openTooltip();
-                    });
-                  }} /> jména měst</label>
                   <div className="flex items-center gap-3 pt-1 border-t border-[var(--line)] text-[10px] text-[var(--ink-3)]">
                     <span className="flex items-center gap-1"><i className="w-2 h-2 rounded-full inline-block" style={{ background: "#8e4f45" }} /> mapa DM</span>
                     <span className="flex items-center gap-1"><i className="w-2 h-2 rounded-full inline-block" style={{ background: "#4f7657" }} /> kánon</span>

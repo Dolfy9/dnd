@@ -1,0 +1,312 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { MutableRefObject } from "react";
+import L from "leaflet";
+import { ClipboardCheck, Command, LocateFixed, MapPin, Pentagon, Redo2, Save, Undo2, X } from "lucide-react";
+import { get, put } from "../../api";
+import { CommandPalette, EditorDialog, ToolRail } from "../mapeditor/components/EditorChrome";
+import type { EditorTool } from "../mapeditor/components/EditorChrome";
+import "../mapeditor/editor.css";
+import "../mapeditor/editorPro.css";
+import { createWorldAudit } from "./audit";
+import type { Point, Territory, WorldGeometry } from "./audit";
+import { addStep, applyPosition, baseSignature, dirty, emptyDraft, newHistory, redo, restoreDraft, undo } from "./draft";
+import { placeIcon } from "./places";
+import type { WorldPlace } from "./places";
+
+const tools: EditorTool[] = [
+  { id: "places", icon: <MapPin size={20} />, nazev: "Místa", key: "M" },
+  { id: "territories", icon: <Pentagon size={20} />, nazev: "Území", key: "U" },
+  { id: "audit", icon: <ClipboardCheck size={20} />, nazev: "Audit", key: "A" },
+];
+const groups = [["Atlas", ["places", "territories"]], ["Kontrola", ["audit"]]] as const;
+const hints = { places: "Vyber značku a přetáhni ji na nové místo.", territories: "Vyber zemi v mapě nebo v seznamu.", audit: "Prohlédni problémy a vyzkoušej návrhy v konceptu." };
+
+export interface WorldEditorBridge {
+  selectPlace: (p: WorldPlace) => void;
+  selectTerritory: (name: string) => void;
+}
+type Props = { id: string; map: L.Map; geo: WorldGeometry; places: WorldPlace[];
+  bridge: MutableRefObject<WorldEditorBridge | null>; onClose: (saved: boolean) => void };
+const translate = (rings: Point[][], [dx, dy]: Point): Point[][] =>
+  rings.map(ring => ring.map(([x, y]) => [x + dx, y + dy]));
+const moveTerritory = (item: Territory, offset?: Point) =>
+  offset && item.body ? { ...item, body: translate(item.body, offset) } : item;
+
+export default function WorldEditor({ id, map, geo, places, bridge, onClose }: Props) {
+  const [source, setSource] = useState({ places, territories: geo.zeme ?? [] });
+  const signature = useMemo(() => baseSignature(source), [source]);
+  const key = `world-map-draft:${id}`;
+  const [history, setHistory] = useState(() => newHistory(restoreDraft(key, signature)));
+  const draft = history.current, changed = dirty(draft);
+  const [tab, setTab] = useState("places");
+  const [selected, setSelected] = useState<number>();
+  const [country, setCountry] = useState<number>();
+  const [panel, setPanel] = useState(true);
+  const [palette, setPalette] = useState(false);
+  const [discard, setDiscard] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const [localError, setLocalError] = useState(false);
+  const [dragging, setDragging] = useState<Point>();
+  const h = geo.vyska, w = geo.sirka;
+  const toLL = ([x,y]: Point): L.LatLngTuple => [h - y, x];
+  const original = selected === undefined ? undefined : source.places[selected];
+  const selectedPoint: Point | undefined = original && (dragging ?? draft.positions[selected!] ?? [original.x, original.y]);
+  const territory = country === undefined ? undefined : source.territories[country];
+  const offset = country === undefined ? undefined : draft.offsets[country];
+  const [territoryDrag, setTerritoryDrag] = useState<Point>();
+  const audit = useMemo(() => tab === "audit" ? createWorldAudit({
+    ...geo, zeme: source.territories.map((z, i) => moveTerritory(z, draft.offsets[i])),
+  }, id === "montelien") : null, [geo, id, tab, source.territories, draft.offsets]);
+  const findings = useMemo(() => audit?.(source.places.map((p, i) => {
+    const point = draft.positions[i];
+    return point ? { ...p, x: point[0], y: point[1] } : p;
+  })) ?? [], [audit, source.places, draft.positions]);
+
+  useEffect(() => {
+    try {
+      if (changed) localStorage.setItem(key, JSON.stringify({ signature, draft }));
+      else localStorage.removeItem(key);
+      setLocalError(false);
+    } catch { setLocalError(true); }
+  }, [key, signature, changed, draft]);
+
+  function selectPlace(index: number, focus = false) {
+    const p = source.places[index];
+    if (!p) return;
+    setDragging(undefined);
+    setSelected(index);
+    setCountry(undefined);
+    setTab("places");
+    setPanel(true);
+    if (focus) map.panTo(toLL(draft.positions[index] ?? [p.x, p.y]), { animate: false });
+  }
+  useEffect(() => {
+    bridge.current = {
+      selectPlace(p) {
+        const index = places.findIndex(q => q.nazev === p.nazev && q.x === p.x && q.y === p.y && q.typ === p.typ);
+        if (index !== -1) selectPlace(index);
+      },
+      selectTerritory(name) {
+        const i = source.territories.findIndex(z => z.nazev === name);
+        if (i >= 0) {
+          setTab("territories"); setSelected(undefined); setCountry(i); setPanel(true);
+        }
+      },
+    };
+    return () => { bridge.current = null; };
+  });
+
+  function move(index: number, p: Point) {
+    const from = source.places[index];
+    if (!from || !Number.isFinite(p[0] + p[1])) return;
+    const bounded: Point = [Math.min(w - 1, Math.max(0, Math.round(p[0]))), Math.min(h - 1, Math.max(0, Math.round(p[1])))];
+    setHistory(old => addStep(old, applyPosition(old.current, index, [from.x, from.y], bounded)));
+  }
+  useEffect(() => {
+    const group = L.layerGroup().addTo(map);
+    const rings = territory?.body;
+    if (tab === "territories" && country !== undefined && rings?.some(r => r.length)) {
+      const originalRings = rings.map(ring => ring.map(toLL));
+      const ghost = L.polygon(originalRings, {
+        color: "#ffdf9e", weight: 2, fill: false, dashArray: "6 4", interactive: false, opacity: offset ? 1 : 0,
+      }).addTo(group);
+      const proposal = L.polygon(translate(rings, offset ?? [0, 0]).map(ring => ring.map(toLL)), {
+        color: "#89f2e6", weight: 2.5, fillOpacity: .17, interactive: false,
+      }).addTo(group);
+      const bounds = L.latLngBounds(originalRings.flat());
+      const center = bounds.getCenter(), [dx, dy] = offset ?? [0, 0];
+      const handle = L.marker([center.lat - dy, center.lng + dx], {
+        title: "Přetáhnout území", draggable: !saving, zIndexOffset: 1300,
+        icon: L.divIcon({ className: "world-pin world-proposal", iconSize: [24, 24], html: "<span aria-hidden='true'>✥</span>" }),
+      }).addTo(group);
+      function displacement(): Point {
+        const ll = handle.getLatLng();
+        return [
+          Math.round(Math.min(w - bounds.getEast(), Math.max(-bounds.getWest(), ll.lng - center.lng))),
+          Math.round(Math.min(h - (h - bounds.getSouth()), Math.max(-(h - bounds.getNorth()), center.lat - ll.lat))),
+        ];
+      }
+      handle.on("drag", () => {
+        const next = displacement();
+        setTerritoryDrag(next);
+        ghost.setStyle({ opacity: 1 }); proposal.setLatLngs(translate(rings, next).map(ring => ring.map(toLL)));
+      });
+      handle.on("dragend", () => {
+        const next = displacement();
+        setTerritoryDrag(undefined);
+        handle.setLatLng([center.lat - next[1], center.lng + next[0]]);
+        setHistory(prev => {
+          const offsets = { ...prev.current.offsets };
+          if (next[0] || next[1]) offsets[country] = next; else delete offsets[country];
+          return addStep(prev, { ...prev.current, offsets });
+        });
+      });
+    }
+    const indices = new Set(Object.keys(draft.positions).map(Number));
+    if (selected !== undefined && tab === "places") indices.add(selected);
+    for (const i of indices) {
+      const p = source.places[i];
+      if (!p) continue;
+      const initial = toLL([p.x, p.y]);
+      const proposed = toLL(draft.positions[i] ?? [p.x, p.y]);
+      const active = selected === i && tab === "places" && !saving;
+      const line = L.polyline([initial, proposed], { color: "#fff0af", dashArray: "5 5", weight: 2.5, interactive: false }).addTo(group);
+      const ghost = L.circleMarker(initial, { radius: 13, color: "#f5d79b", fill: false, dashArray: "3 3", interactive: false }).addTo(group);
+      ghost.setStyle({ opacity: draft.positions[i] ? 1 : 0 });
+      const marker = L.marker(proposed, {
+        title: active ? `Přetáhnout: ${p.nazev}` : p.nazev, icon: placeIcon(p, "world-proposal"),
+        draggable: active, zIndexOffset: 1300,
+      }).addTo(group);
+      if (!active) marker.on("click", () => selectPlace(i));
+      marker.on("drag", () => {
+        const ll = marker.getLatLng();
+        setDragging([Math.round(ll.lng), Math.round(h - ll.lat)]);
+        ghost.setStyle({ opacity: 1 }); line.setLatLngs([initial, ll]);
+      });
+      marker.on("dragend", () => {
+        const ll = marker.getLatLng();
+        move(i, [ll.lng, h - ll.lat]); setDragging(undefined);
+        marker.setLatLng(toLL([Math.min(w - 1, Math.max(0, Math.round(ll.lng))), Math.min(h - 1, Math.max(0, Math.round(h - ll.lat)))]));
+      });
+    }
+    return () => { group.remove(); };
+  // Výběr, konec tažení a historie mění vrstvy; průběžná aktualizace panelu ne.
+  }, [map, tab, territory, country, offset, selected, draft.positions, source.places, h, w, saving]);
+
+  async function save() {
+    if (!changed || saving) return;
+    setSaving(true); setError("");
+    const url = `?mapa=${encodeURIComponent(id)}`;
+    try {
+      const latest = await get<{ mista_raw: WorldPlace[]; svet: WorldGeometry }>(`/api/map/data${url}`);
+      const moved = !!Object.keys(draft.positions).length;
+      const editedTerritories = Object.keys(draft.notes).length || Object.keys(draft.offsets).length;
+      if ((moved && baseSignature(latest.mista_raw) !== baseSignature(source.places)) ||
+          (editedTerritories && baseSignature(latest.svet.zeme ?? []) !== baseSignature(source.territories))) {
+        throw new Error("Mapa se mezitím změnila. Zkontroluj koncept v aktuální verzi před uložením.");
+      }
+      if (moved) {
+        const updated = source.places.map((p, i) => draft.positions[i] ? { ...p, x: draft.positions[i][0], y: draft.positions[i][1] } : p);
+        await put("/api/map/soubor", { mapa: id, soubor: "mista.json", obsah: JSON.stringify({ mista: updated }) });
+        setSource(s => ({ ...s, places: updated }));
+        setSaved(true);
+        setHistory(newHistory({ ...draft, positions: {} }));
+      }
+      if (editedTerritories) {
+        const updated = source.territories.map((z, i) => moveTerritory(i in draft.notes ? { ...z, pozn: draft.notes[i] } : z, draft.offsets[i]));
+        await put(`/api/map/geo${url}`, { dataset: "svet", key: "zeme", items: updated });
+        setSource(s => ({ ...s, territories: updated }));
+        setSaved(true);
+        setHistory(newHistory(emptyDraft()));
+      }
+    } catch (e) { setError(String(e instanceof Error ? e.message : e)); }
+    finally { setSaving(false); }
+  }
+
+  const pickTab = (value: string) => { setPanel(true); setTab(value); };
+  useEffect(() => {
+    function keydown(e: KeyboardEvent) {
+      if (e.defaultPrevented || saving || palette || discard || (e.target as Element)?.closest?.("input,textarea,select,[contenteditable]")) return;
+      const k = e.key.toLowerCase();
+      if (e.ctrlKey || e.metaKey) {
+        if (k === "s") { e.preventDefault(); void save(); }
+        if (k === "z" || k === "y") { e.preventDefault(); setHistory(k === "y" || e.shiftKey ? redo : undo); }
+        if (k === "k") { e.preventDefault(); setPalette(true); }
+      } else if (!e.altKey) {
+        const tool = tools.find(t => t.key.toLowerCase() === k);
+        if (tool) { e.preventDefault(); pickTab(tool.id); }
+      }
+    }
+    window.addEventListener("keydown", keydown);
+    return () => window.removeEventListener("keydown", keydown);
+  });
+
+  return <div className="world-editor">
+    <header className="me-ed-head world-editor-head">
+      <strong>Editor atlasu</strong>
+      <span className={`me-savestate ${changed ? "dirty" : ""}`} role="status">
+        {saving ? "Ukládám…" : localError ? "Koncept nelze uložit v prohlížeči" : changed ? "Místní koncept" : saved ? "Uloženo" : ""}
+      </span>
+      <div className="me-sp" />
+      <button className="me-btn sm" aria-label="Zpět" title="Zpět (Ctrl+Z)" disabled={saving || !history.past.length} onClick={() => setHistory(undo)}><Undo2 size={15} /></button>
+      <button className="me-btn sm" aria-label="Znovu" title="Znovu (Ctrl+Y)" disabled={saving || !history.future.length} onClick={() => setHistory(redo)}><Redo2 size={15} /></button>
+      <button className="me-btn sm world-command" aria-label="Rychlé příkazy" title="Rychlé příkazy (Ctrl+K)" onClick={() => setPalette(true)}><Command size={15} /></button>
+      <button className="me-btn sm primary" disabled={!changed || saving} onClick={() => void save()}><Save size={15} /> Uložit</button>
+      <button className="me-btn sm" aria-label="Zavřít editor" disabled={saving} onClick={() => onClose(saved)}><X size={16} /></button>
+    </header>
+    <div className="world-editor-rail"><ToolRail tools={tools} active={panel ? tab : ""} groups={groups} hints={hints} onPick={pickTab} /></div>
+    {error && <p className="world-editor-error" role="alert">{error}</p>}
+    {panel && <aside className="world-editor-panel" aria-label="Panel editoru atlasu">
+      <header><h2>{tools.find(t => t.id === tab)?.nazev}</h2><button className="me-btn sm" aria-label="Skrýt panel" onClick={() => setPanel(false)}><X size={15} /></button></header>
+      <div className="world-editor-panel-body">
+        {tab === "places" && <>
+          <label>Místo<select aria-label="Vybrat místo" value={selected ?? ""} disabled={saving} onChange={e => selectPlace(Number(e.target.value), true)}>
+            <option value="" disabled>Vyber místo…</option>
+            {source.places.map((p, i) => <option key={i} value={i}>{p.nazev} · {p.x}, {p.y}</option>)}
+          </select></label>
+          {original && selectedPoint ? <>
+            <small>{original.typ} · {original.jistota}</small>
+            {original.pozn && <p>{original.pozn}</p>}
+            <div className="world-position"><strong>Původní</strong><span>{original.x}, {original.y}</span></div>
+            <div className="world-position"><strong>Návrh</strong><span>{selectedPoint.join(", ")}</span></div>
+            <p>Přetáhni zvýrazněnou značku na mapě. Přerušovaná čára spojuje původní a navrženou polohu.</p>
+            <button className="me-btn sm" disabled={saving || !draft.positions[selected!]} onClick={() => move(selected!, [original.x, original.y])}>Vrátit původní polohu</button>
+          </> : <p>Vyber bod ze seznamu nebo klikni na značku v mapě.</p>}
+        </>}
+        {tab === "territories" && <>
+          <label>Území<select aria-label="Vybrat území" disabled={saving} value={country ?? ""} onChange={e => {
+            const i = Number(e.target.value); setCountry(i);
+            const pts = source.territories[i]?.body?.flat().map(toLL);
+            if (pts?.length) map.fitBounds(L.latLngBounds(pts), { padding: [35, 35] });
+          }}>
+            <option value="" disabled>Vyber území…</option>
+            {source.territories.map((z, i) => <option key={i} value={i}>{z.nazev}</option>)}
+          </select></label>
+          {territory ? <>
+            <p>{territory.body?.length ?? 0} prstenců · {territory._uzemi === "navrh" ? "Návrh hranic" : "Vrstva atlasu"}</p>
+            {!!territory.body?.some(ring => ring.length) && <>
+              <div className="world-position"><strong>Posun oproti původnímu</strong><span>{(territoryDrag ?? offset ?? [0, 0]).join(", ")} px</span></div>
+              <p>Přetáhni úchyt ✥. Přerušovaný obrys ukazuje původní území.</p>
+            </>}
+            <label>Poznámka k území<textarea key={country} rows={4} disabled={saving} value={draft.notes[country!] ?? territory.pozn ?? ""}
+              onChange={e => { const value = e.target.value; setHistory(prev => {
+                const notes = { ...prev.current.notes };
+                if (value === (territory.pozn || "")) delete notes[country!]; else notes[country!] = value;
+                return addStep(prev, { ...prev.current, notes });
+              }); }} /></label>
+          </> : <p>Vyber území ze seznamu nebo klikni na pevninu.</p>}
+        </>}
+        {tab === "audit" && <>
+          <p>{audit ? `${findings.length} z ${source.places.length} míst vyžaduje kontrolu.` : "Tato mapa nemá ověřitelnou vrstvu pevniny."} Návrh upraví jen místní koncept.</p>
+          <ol className="world-audit-list">
+            {findings.map(f => {
+              const p = source.places[f.index];
+              const [x, y] = draft.positions[f.index] ?? [p.x, p.y];
+              return <li key={f.index}>
+                <b>{p.nazev}</b><small>{x}, {y} · {f.issues.join(" · ")}</small>
+                {f.expected && <small>{f.actual.join(", ") || "Bez území"} → {f.expected}</small>}
+                <div>
+                  <button className="me-btn sm" title="Zobrazit místo" aria-label={`Zobrazit: ${p.nazev}`} onClick={() => map.panTo(toLL([x, y]))}><LocateFixed size={14} /></button>
+                  {f.proposal && <button className="me-btn sm" disabled={saving} onClick={() => { move(f.index, f.proposal!); selectPlace(f.index, true); }}>
+                    Použít návrh · {f.proposal.join(", ")}
+                  </button>}
+                </div>
+              </li>;
+            })}
+          </ol>
+        </>}
+        {changed && <button className="me-btn sm ghost world-editor-discard" disabled={saving} onClick={() => setDiscard(true)}>Zahodit místní koncept</button>}
+      </div>
+    </aside>}
+    {palette && <CommandPalette onClose={() => setPalette(false)} commands={[
+      ...tools.map(t => ({ id: t.id, label: t.nazev, icon: t.icon, group: "Atlas", run: () => pickTab(t.id) })),
+      ...(changed ? [{ id: "save", label: "Uložit atlas", icon: <Save size={17} />, group: "Atlas", run: () => void save() }] : []),
+    ]} />}
+    {discard && <EditorDialog title="Zahodit místní koncept?" onClose={() => setDiscard(false)}>
+      <p className="me-dialog-intro">Uložené souřadnice a území se nezmění.</p>
+      <footer><button className="me-btn danger" onClick={() => { setHistory(newHistory()); setDiscard(false); }}>Zahodit koncept</button></footer>
+    </EditorDialog>}
+  </div>;
+}
