@@ -40,6 +40,12 @@ def test_handbook_search_spans_prose_catalogs_and_translations():
     assert not {r["url"] for r in first["items"]} & {r["url"] for r in second["items"]}
 
 
+@pytest.mark.parametrize("query", ["prubeh hry", "rhythm of play"])
+def test_handbook_search_finds_prose_heading_in_both_languages(query):
+    items = c.get("/api/prirucka/hledat", params={"q": query}).json()["items"]
+    assert items[0]["url"] == "/prirucka/hra/rhythm-of-play"
+
+
 def test_handbook_related_links_and_conditions():
     wizard = c.get("/api/prirucka/povolani/wizard").json()["html"]
     fighter = c.get("/api/prirucka/povolani/fighter").json()["html"]

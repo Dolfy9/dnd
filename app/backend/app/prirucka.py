@@ -348,7 +348,8 @@ def _tridy() -> list[tuple[str, str, dict]]:
 
 def _expand(sek: dict) -> list[dict]:
     if sek["typ"] == "kapitola":
-        return [{"id": slug(t), "nazev": t, "en": t, "typ": "kapitola_cast", "soubor": sek["soubor"], "body": b}
+        return [{"id": slug(t), "nazev": t, "en": t, "nazev_cs": sek.get("nazvy_cs", {}).get(t, ""),
+                 "typ": "kapitola_cast", "soubor": sek["soubor"], "body": b}
                 for t, b in _md_parts(sek["soubor"])]
     if sek["typ"] == "tridy":
         return [{"id": slug(k), "nazev": n, "en": n, "typ": "trida", "trida": k,
@@ -464,11 +465,11 @@ def hledat(q: str, offset: int = 0, lang: str = "cs") -> dict:
     rows: dict[str, list] = {}
     dictionaries = {"rules": _cs(), "monster": _cs_bestiar()} if lang == "cs" else {}
 
-    def add(url: str, title: str, context: str, text: str = "") -> None:
-        name = _fold(title)
-        rank = 3 if name == query else 2 if all(t in name for t in terms) else 0
+    def add(url: str, title: str, context: str, text: str = "", alias: str = "") -> None:
+        names = (_fold(title), _fold(alias))
+        rank = 3 if query in names else 2 if any(all(t in name for t in terms) for name in names) else 0
         if not rank:
-            haystack = name + " " + _fold(context + " " + text)
+            haystack = " ".join((*names, _fold(context + " " + text)))
             rank = 1 if all(t in haystack for t in terms) else 0
         if rank:
             matches.append((rank, {"url": url, "nazev": title, "kontext": context}))
@@ -483,7 +484,7 @@ def hledat(q: str, offset: int = 0, lang: str = "cs") -> dict:
                 cl = _row("class", s["trida"])
                 if cl:
                     text += " " + _search_text(cl[2], dictionaries.get("rules", {}))
-            add(_url(kap, sek), s["nazev"], context, text)
+            add(_url(kap, sek), s["nazev"], context, text, s.get("nazev_cs", ""))
             for anchor, title, text in parts[1:]:
                 add(_url(kap, sek, anchor), title, f"{context} · {s['nazev']}", text)
             kind, vyber = _section_rules(s)

@@ -5,10 +5,18 @@
    {"id": "uvod", "nazev": "O této příručce", "en": "About This Book", "typ": "text", "md": "Tato příručka skládá pravidla D&D 2024 do pořadí kapitol Player's Handbook 2024 z dat, která už v aplikaci jsou: SRD 5.2.1 (CC-BY 4.0), knihovny pravidel (`pravidla2024.json`, `kouzla2024.json`) a vlastního obsahu.\n\n- **Kapitola 1 – Hraní hry:** základní mechaniky, D20 Tests, akce, průzkum, boj, zranění a léčení.\n- **Kapitola 2 – Tvorba postavy:** postup tvorby, postup na úrovních, multiclassing.\n- **Kapitola 3 – Povolání:** povolání, tabulky úrovní, schopnosti a subclassy.\n- **Kapitola 4 – Původ postavy:** pozadí (Backgrounds) a druhy (Species).\n- **Kapitola 5 – Featy:** Origin, General, Fighting Style a Epic Boon featy.\n- **Kapitola 6 – Výbava:** zbraně, zbroje, nástroje, dobrodružná výbava a doprava.\n- **Kapitola 7 – Kouzla:** pravidla sesílání, seznamy kouzel podle povolání a popisy kouzel.\n- **Přílohy:** multivesmír (kosmologie Montelienu), statbloky tvorů a glosář pravidel.\n\nZobrazuje se jen obsah pro pravidla 2024+; legacy (2014) obsah je vyřazen. Obsah třetích stran a vlastní obsah je označen štítkem a jde skrýt.\n\nFunkční názvy (kouzla, schopnosti, stavy, akce) zůstávají anglicky. Přepínač **CS / EN** u každé sekce přepne na anglický originál; kde český překlad chybí, zobrazí se originál."}
   ]},
   {"id": "hra", "cislo": 1, "nazev": "Hraní hry", "en": "Playing the Game", "sekce": [
-   {"typ": "kapitola", "soubor": "pravidla_hry"}
+   {"typ": "kapitola", "soubor": "pravidla_hry", "nazvy_cs": {
+    "Rhythm of Play": "Průběh hry", "The Six Abilities": "Šest atributů", "Actions": "Akce",
+    "Social Interaction": "Společenské interakce", "Exploration": "Průzkum", "Combat": "Boj",
+    "Damage and Healing": "Zranění a léčení"
+   }}
   ]},
   {"id": "tvorba", "cislo": 2, "nazev": "Tvorba postavy", "en": "Creating a Character", "sekce": [
-   {"typ": "kapitola", "soubor": "tvorba_postavy"},
+   {"typ": "kapitola", "soubor": "tvorba_postavy", "nazvy_cs": {
+    "Choose a Character Sheet": "Výběr deníku postavy", "Create Your Character": "Tvorba postavy krok za krokem",
+    "Level Advancement": "Postup po úrovních", "Starting at Higher Levels": "Začátek na vyšší úrovni",
+    "Trinkets": "Drobnosti"
+   }},
    {"id": "kalkulacka", "nazev": "Kalkulačka multiclassu", "en": "Multiclass Calculator", "typ": "kalkulacka", "md": "Zvol druh, povolání a úrovně (a případně atributy). Výpočet používá stejný engine jako karta postavy: úroveň, Proficiency Bonus, HP a Hit Dice, záchrany, trénink zbrojí a zbraní, sloty kouzel podle tabulky Multiclass Spellcaster, Pact Magic, schopnosti a předpoklady multiclassu (13+ v primárním atributu)."}
   ]},
   {"id": "povolani", "cislo": 3, "nazev": "Povolání", "en": "Character Classes", "sekce": [
