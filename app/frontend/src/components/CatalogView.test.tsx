@@ -4,7 +4,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import CatalogView, { sortCatalog } from "./CatalogView";
 import CatalogPictogram from "./CatalogPictogram";
 import { catalogCategory } from "./catalogCategories";
-import { catalogColumns } from "./catalogColumns";
+import { catalogColumns, type CatalogValues } from "./catalogColumns";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -52,6 +52,13 @@ it("filters CR-sorted cards and tables by creature type and remembers that choic
   act(() => tree.update(view([items[2]], "Goblin")));
   expect(tree.root.findByType("tbody").findAllByType("tr")).toHaveLength(1);
   act(() => tree.unmount());
+});
+
+it("uses the custom item template type when no SRD category or type is present", () => {
+  const category = catalogCategory<CatalogValues>("item", row => row)!;
+  expect(category.value({ typ: "wondrous", vlastni: true })).toBe("wondrous");
+  expect(category.value({ kategorie: "Martial Melee Weapons", druh: "weapon" })).toBe("Martial Melee Weapons");
+  expect(category.value({ typ: " " })).toBe("Ostatní");
 });
 
 it("displays and sorts SRD and custom item weights and keeps false attunement values", () => {

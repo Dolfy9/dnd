@@ -15,7 +15,7 @@ const definitions: Record<string, Definition> = {
       ?? (/^swarm\b.*\bbeasts?\b/.test(type) ? creatures.beast : raw);
   } },
   spell: { label: "Škola magie", keys: ["skola"] },
-  item: { label: "Kategorie předmětu", keys: ["kategorie", "druh"] },
+  item: { label: "Kategorie předmětu", keys: ["kategorie", "druh", "typ"] },
   feat: { label: "Kategorie featu", keys: ["kategorie", "category"] },
   subclass: { label: "Povolání", keys: ["trida", "class"] },
   glossary: { label: "Typ hesla", keys: ["stitek"] },

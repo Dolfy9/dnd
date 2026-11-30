@@ -132,12 +132,13 @@ def test_handbook_pager_visits_class_overview_before_first_class():
     assert (barbarian["prev"]["kap"], barbarian["prev"]["sek"]) == ("povolani", "prehled")
 
 
-def test_handbook_catalog_preserves_custom_item_weight_and_attunement(monkeypatch):
+def test_handbook_catalog_preserves_custom_item_type_weight_and_attunement(monkeypatch):
     from app.ingest.rules import normalize_custom
 
-    item = normalize_custom("predmet", {"nazev": "Custom Item", "hmotnost": 2, "naladeni": False}, "Custom_Item.md")
+    item = normalize_custom("predmet", {"nazev": "Custom Item", "typ": "wondrous", "hmotnost": 2, "naladeni": False}, "Custom_Item.md")
     monkeypatch.setattr(prirucka, "_rows", lambda kind: [("Custom Item", "Custom Item", item)] if kind == "item" else [])
     meta = prirucka.polozky("item")[0]["meta"]
+    assert meta["typ"] == "wondrous"
     assert meta["hmotnost"] == 2
     assert meta["naladeni"] is False
 

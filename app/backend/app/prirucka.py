@@ -191,7 +191,7 @@ _CATALOG_FIELDS = {
     "monster": ("velikost", "typ", "hp", "ac", "zarovnani", "rychlost", "xp", "iniciativa", "hp_vzorec",
                 "ac_detail", "atributy", "zachrany", "dovednosti", "jazyky", "imunity", "odolnosti", "zranitelnosti",
                 "smysly", "pasivni_vnimani"),
-    "item": ("kategorie", "druh", "cena", "vzacnost", "vaha", "attunement", "hmotnost", "naladeni"),
+    "item": ("kategorie", "druh", "typ", "cena", "vzacnost", "vaha", "attunement", "hmotnost", "naladeni"),
     "species": ("velikost", "typ", "rychlost", "delka_zivota", "edice", "rok", "vydavatel", "legacy", "alternativa_2024", "overeno"),
     "class": ("hit_die", "core", "rok", "vydavatel", "overeno"),
     "background": ("feat", "atributy", "dovednosti", "nastroj", "vybava"),
