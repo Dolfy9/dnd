@@ -24,6 +24,13 @@ const itemFamilies: [RegExp, string][] = [
   [/\b(instruments?|horns?|pipes?|chimes?|lutes?|lyres?|harps?|flutes?)\b/i, "Hudební nástroje"],
 ];
 const fieldText = (value: unknown) => typeof value === "string" && value.trim() !== "—" ? value.trim() : "";
+
+export function catalogItemRarity(row: CatalogValues, title: unknown): string {
+  const name = typeof title === "string" ? title.trim() : "";
+  return fieldText(row.vzacnost) || baseRarities.get(name.toLowerCase()) ||
+    (variableMagic.test(name) ? "Různá vzácnost" : "");
+}
+
 const speciesType: Definition = {
   label: "Typ tvora", keys: ["typ"], format: raw => {
     const base = raw.split(/[;(]/, 1)[0].trim().toLowerCase();
@@ -65,13 +72,12 @@ export function catalogCategory<T>(kind: string, data: (row: T) => CatalogValues
     item: kind === "item" ? item => {
       const row = data(item);
       const title = name?.(item).trim() || "";
-      const rarity = fieldText(row.vzacnost) || baseRarities.get(title.toLowerCase()) || "";
-      const magic = !!rarity || variableMagic.test(title);
+      const rarity = catalogItemRarity(row, title);
       const type = itemKeys.map(key => fieldText(row[key]).toLowerCase())
         .find(key => Object.prototype.hasOwnProperty.call(itemTypes, key));
       const family = rarity.toLowerCase() === "artifact" ? "Artefakty" : type ? itemTypes[type]
         : itemFamilies.find(([pattern]) => pattern.test(title))?.[1] ?? "Ostatní zázračné";
-      return { magic, rarity: rarity || "Různá vzácnost", family };
+      return { magic: !!rarity, rarity, family };
     } : undefined,
     value: item => {
       const row = data(item);

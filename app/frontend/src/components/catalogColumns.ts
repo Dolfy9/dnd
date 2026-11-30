@@ -1,8 +1,11 @@
 import { Dice6, Gem, Heart, Shield, Sparkles, Swords, WandSparkles } from "lucide-react";
 import type { CatalogColumn } from "./CatalogView";
+import { catalogItemRarity } from "./catalogCategories";
 
 export type CatalogValues = Record<string, unknown>;
-type Column = CatalogColumn<CatalogValues>;
+type Column = Omit<CatalogColumn<CatalogValues>, "value"> & {
+  value: (row: CatalogValues, title: unknown) => unknown;
+};
 const field = (key: string, label: string, badge = false, sort?: Column["sort"]): Column =>
   ({ label, badge, sort, value: row => row[key] });
 const num = (key: string, label: string, badge = false) => field(key, label, badge, "number");
@@ -129,7 +132,7 @@ const fields: Record<string, Column[]> = {
   ],
   item: [
     field("druh", "Typ", true), field("kategorie", "Kategorie", true),
-    { ...field("vzacnost", "Vzácnost", true), cardIcon: Gem, cardMark: "gem" },
+    { label: "Vzácnost", value: catalogItemRarity, badge: true, cardIcon: Gem, cardMark: "gem" },
     field("cena", "Cena", true, "cost"), fallback("Váha (lb.)", ["vaha", "hmotnost"], false, "number"),
     flag("attunement", "Attunement", r => r.attunement ?? r.naladeni), source,
   ],
@@ -140,6 +143,6 @@ const fields: Record<string, Column[]> = {
 export function catalogColumns<T>(kind: string, nameLabel: string, title: (r: T) => unknown,
                                   data: (r: T) => CatalogValues): CatalogColumn<T>[] {
   return [{ label: nameLabel, value: title }, ...(fields[kind] || []).map(({ value, sortValue, ...column }) => ({
-    ...column, value: (row: T) => value(data(row)), sortValue: sortValue && ((row: T) => sortValue(data(row))),
+    ...column, value: (row: T) => value(data(row), title(row)), sortValue: sortValue && ((row: T) => sortValue(data(row))),
   }))];
 }

@@ -137,6 +137,17 @@ it("includes the base Potion of Healing under Common without assigning the whole
   expect(category.item?.({ ...healing, vzacnost: "Rare" })?.rarity).toBe("Rare");
 });
 
+it("displays and sorts derived rarity in the item table", () => {
+  const potion = { name: "Potion of Healing", vzacnost: "" };
+  const other = { name: "Deck of Illusions", vzacnost: "Uncommon" };
+  const mundane = { name: "Longsword", vzacnost: "" };
+  const column = catalogColumns<typeof potion>("item", "Předmět", r => r.name, r => r)
+    .find(col => col.label === "Vzácnost")!;
+  expect(column.value(potion)).toBe("Common");
+  expect(sortCatalog([mundane, other, potion], column, false)).toEqual([potion, other, mundane]);
+  expect(sortCatalog([potion, mundane, other], column, true)).toEqual([other, potion, mundane]);
+});
+
 it("displays and sorts SRD and custom item weights and keeps false attunement values", () => {
   const custom = { name: "Custom", hmotnost: 2, naladeni: true };
   const srd = { name: "SRD", vaha: 10, attunement: false, naladeni: true };
