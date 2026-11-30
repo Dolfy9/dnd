@@ -59,6 +59,15 @@ describe("Příručka hráče", () => {
     expect(names).toContain("Venomous Snake");
   });
 
+  it("zobrazuje HP tvora s katalogovým vzorcem, je-li k dispozici", () => {
+    const entry = book.sections.tvorove[0].entries!.find(({ name }) => name === "Venomous Snake")!;
+    const detail = renderToStaticMarkup(createElement(RuleDetail, { entry, book, dictionary: {} }));
+    expect(detail).toContain("<dt>HP</dt><dd>5 (2d4)</dd>");
+    const withoutDice = { ...entry, data: { ...entry.data, hp_vzorec: "" } };
+    expect(renderToStaticMarkup(createElement(RuleDetail, { entry: withoutDice, book, dictionary: {} })))
+      .toContain("<dt>HP</dt><dd>5</dd>");
+  });
+
   it("hledá bez diakritiky i v textu a řadí shodu názvu jako první", () => {
     const chapter = { href: chapterHref("hrani-hry"), title: "Hraní hry", context: "", text: "Zranění a léčení" };
     const heading = { href: chapterHref("hrani-hry", "damage-and-healing"), title: "Zranění a léčení", context: "", text: "" };

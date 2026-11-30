@@ -92,9 +92,13 @@ export function RuleDetail({ entry, book, dictionary }: {
   entry: Entry; book: ReturnType<typeof buildHandbook>; dictionary: Record<string, string>;
 }) {
   const { data, kind, name } = entry;
+  const hitDice = kind === "monster" ? valueText(data.hp_vzorec).trim() : "";
   const pairs = (kind === "class" ? Object.entries(asRecord(data.core))
     : Object.keys(fieldLabels).filter((key) => key in data).map((key) => [key, data[key]]))
-    .map(([key, value]): [string, string] => [String(key), valueText(value)]);
+    .map(([key, value]): [string, string] => {
+      const field = valueText(value);
+      return [String(key), key === "hp" && field && hitDice ? `${field} (${hitDice})` : field];
+    });
   const parent = kind === "subclass" ? book.classes.find((c) => c.key === data.trida) : undefined;
   const feat = kind === "background" ? backgroundFeat(entry, book.feats) : undefined;
   const hasSpells = kind === "class" && book.spells.some((spell) => spellClasses(spell).includes(name));
