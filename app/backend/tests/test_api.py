@@ -228,6 +228,23 @@ def test_priloha_svg_jako_attachment(client_editor, tmp_repo):
     assert "attachment" in g.headers["content-disposition"]
 
 
+def test_character_catalog_uses_wizard_base_abilities(client_anon):
+    path = "04_Postavy/Postava_Katalogovy_Test.md"
+    data = {"atributy": {"STR": 10}, "atributy_zaklad": {"STR": 16, "DEX": 14}}
+    con = db.connect()
+    con.execute("INSERT INTO entities(type,path,slug,name,data,status,tags,"
+                "created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)",
+                ("postava", path, "Katalogovy_Test", "Katalogový test", db.jdump(data),
+                 "", "[]", db.now(), db.now()))
+    con.commit()
+    try:
+        row = client_anon.get("/api/catalog/postavy", params={"q": "Katalogový test"}).json()["items"][0]
+        assert row["atributy"] == data["atributy_zaklad"]
+    finally:
+        con.execute("DELETE FROM entities WHERE path=?", (path,))
+        con.commit()
+
+
 def test_prune_stale_rows():
     """Indexovaný řádek k neexistujícímu souboru se při prune smaže."""
     from app.ingest import importer

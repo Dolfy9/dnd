@@ -18,7 +18,7 @@ router = APIRouter(prefix="/api/catalog", tags=["catalog"])
 
 FACETS = {"zeme": "02_Zeme/", "mesta": "03_Mesta/", "frakce": "05_Frakce/", "kampane": "07_Kampane/"}
 _POSTAVA_FIELDS = ("pozadi", "zarovnani", "pohlavi", "vek", "velikost", "jazyky", "dovednosti",
-                   "expertiza", "nastroje", "featy", "xp", "atributy", "hp_rucne", "ac_rucne",
+                   "expertiza", "nastroje", "featy", "xp", "hp_rucne", "ac_rucne",
                    "rychlost_rucne", "zbroj", "zbrane", "utoky", "mastery", "vybava", "penize", "kouzla",
                    "naladeni", "smysly", "zachrany_navic", "odolnosti", "imunity", "zranitelnosti")
 _DRUH_FIELDS = ("delka_zivota", "rok", "vydavatel", "alternativa_2024", "treti_strana", "overeno")
@@ -60,6 +60,7 @@ def postavy(q: str = "", sort: str = "name", order: str = "asc",
             "SELECT src FROM links WHERE dst=? AND kind IN ('link','fm')", (e["path"],))}
         items.append({
             **{key: data[key] for key in _POSTAVA_FIELDS if key in data},
+            "atributy": data.get("atributy_zaklad") or data.get("atributy", {}),
             "id": e["id"], "path": e["path"], "url": render.page_url(e["path"]),
             "name": e["name"], "titul": data.get("titul", ""), "druh": data.get("druh", ""),
             "tridy": tridy, "statblok": data.get("statblok", ""),
