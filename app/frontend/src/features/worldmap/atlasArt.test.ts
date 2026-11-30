@@ -16,7 +16,7 @@ describe("painted atlas artwork", () => {
     const svg = { innerHTML: "", setAttribute() {} } as {
       innerHTML: string;
       setAttribute: () => void;
-      _svSpriteState?: { sprites: { n: string; x: number; minScreen: number }[] };
+      _svSpriteState?: { sprites: { n: string; x: number; w: number; minScreen: number }[] };
     };
     const { render } = renderer.MontelienSvet as { render: (element: typeof svg, geometry: object, places: object, root: string) => void };
     render(svg, { sirka: 400, vyska: 300, rozptyl: false, symboly: [
@@ -35,6 +35,10 @@ describe("painted atlas artwork", () => {
     expect(filterAssets(catalog, "Dekorace", "zricenina")).toContainEqual(expect.objectContaining({
       id: "zricenina", image: "/assets/svet/zricenina.webp",
     }));
+    const unit = svg._svSpriteState!.sprites.find(s => s.n === "kop_aram")!;
+    render(svg, { sirka: 400, vyska: 300, rozptyl: false, symboly: [{ typ: "kop_aram", x: 200, y: 210, m: 5 }] },
+      { separatePlaceLayer: true, illustratePlaces: true, mista: [{ typ: "mesto", nazev: "Kop Aram", x: 200, y: 210 }] }, "/");
+    expect(svg._svSpriteState!.sprites[0]).toMatchObject({ w: unit.w * 5, minScreen: unit.minScreen * 5 });
   });
 
   it("retains asset and layer edits through undo and drafts and rejects an edited base", () => {

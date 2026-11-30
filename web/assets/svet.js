@@ -187,12 +187,13 @@
     var items = [], landPolys = (D.pevnina || []).filter(function (p) { return p.typ === "pevnina" || p.typ === "ostrov"; }),
       ridgeAreas = (D.oblasti || []).filter(function (a) { return a.typ === "hory" || a.typ === "velehory"; });
     var REL = { kaktus: .3, balvan: .45, rakos: .55, ker: .5, suchy: .8, kopec: .65, utes: .55 };
-    function spr(name, x, y, w, flip, rot, tmavy, kotva, minScreen) {
+    function spr(name, x, y, w, flip, rot, tmavy, kotva, minScreen, sizeScale) {
       if (!META[name]) return "";
       var res = PAL.viewport_sprites || {}, maxScale = Math.pow(2, res.max_zoom || 2.5);
       w = Math.min(w, META[name].w / (maxScale * (res.min_resolution_ratio || 2)));
-      return { n: name, x: x, y: y, w: w, f: flip, r: rot || 0, tmavy: !!tmavy,
-        ax: kotva ? kotva[0] : .5, ay: kotva ? kotva[1] : 1, minScreen: minScreen || 0 };
+      sizeScale = sizeScale || 1;
+      return { n: name, x: x, y: y, w: w * sizeScale, f: flip, r: rot || 0, tmavy: !!tmavy,
+        ax: kotva ? kotva[0] : .5, ay: kotva ? kotva[1] : 1, minScreen: (minScreen || 0) * sizeScale };
     }
     var cliffStyle = PAL.terrain_vectors || {}, coastEdges = [];
     landPolys.forEach(function (poly) {
@@ -436,7 +437,7 @@
       if (sp) {
         var city = (M.mista || []).find(function (m) { return m.typ === "mesto" && Math.abs(m.x - s.x) < 2 && Math.abs(m.y - s.y) < 2; });
         var settlement = /^(mesto|velkomesto|hrad|pevnost|pristav|kop_aram|zricenina)$/.test(s.typ);
-        var painted = spr(sp.spr[Math.floor(Math.abs(s.x * 7 + s.y * 13)) % sp.spr.length], s.x, s.y, sp.w * (s.m || 1), !!s.zrcadlo, s.rot || 0, false, sp.kotva, city ? (city.hlavni_mesto ? 32 : 24) : M.illustratePlaces && settlement ? 21 : 0);
+        var painted = spr(sp.spr[Math.floor(Math.abs(s.x * 7 + s.y * 13)) % sp.spr.length], s.x, s.y, sp.w, !!s.zrcadlo, s.rot || 0, false, sp.kotva, city ? (city.hlavni_mesto ? 32 : 24) : M.illustratePlaces && settlement ? 21 : 0, s.m);
         if (painted) {
           painted.opacity = layer ? layer.kryti : 1;
           items.push([s.y + Math.max(0, layerIndex + 1) * (H + 1), painted]);
