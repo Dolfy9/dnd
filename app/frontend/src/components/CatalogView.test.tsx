@@ -30,14 +30,21 @@ it("sorts species by lifespan, not age of maturity or the wording of the descrip
   const dwarf = { name: "Dwarf", delka_zivota: "dospívá jako člověk, za mladého je považován do 50 let a průměrně žije asi 350 let" };
   const halfling = { name: "Halfling", delka_zivota: "dospívá kolem 20 let a obvykle žije do poloviny druhého století, přibližně 150 let" };
   const elf = { name: "Elf", delka_zivota: "asi 750 let; dospělost přibližně kolem 100 let ve starší 5e tradici" };
+  const human = { name: "Human", delka_zivota: "dospívá v pozdním dospívání a žije méně než století" };
+  const warforged = { name: "Warforged", delka_zivota: "běžný věk 2–30 let; maximální délka života není známa a nejsou pozorovány známky stárnutí" };
+  const khoravar = { name: "Khoravar", delka_zivota: "starší Half-Elf pravidlo uvádí, že se často dožívají více než 180 let; Khoravar zdroj přesný věk nestanoví" };
   const unknown = { name: "Unknown", delka_zivota: "dospívá kolem 10 let; přesný věk dožití není znám" };
-  const items = [elf, dwarf, unknown, halfling];
+  const unlimited = { name: "Construct", delka_zivota: "běžný věk 20 let; může žít neomezeně" };
+  const missing = [warforged, khoravar, unknown, unlimited];
+  const items = [elf, dwarf, ...missing, halfling, human];
   for (const kind of ["druhy", "species"]) {
     const lifespan = catalogColumns<(typeof items)[number]>(kind, "Druh", r => r.name, r => r)
       .find(c => c.label === "Délka života")!;
     expect(lifespan.value(dwarf)).toBe(dwarf.delka_zivota);
-    expect(sortCatalog(items, lifespan, false)).toEqual([halfling, dwarf, elf, unknown]);
-    expect(sortCatalog(items, lifespan, true)).toEqual([elf, dwarf, halfling, unknown]);
+    expect(lifespan.sortValue?.(human)).toBe(100);
+    expect(missing.map(row => lifespan.sortValue?.(row))).toEqual(missing.map(() => undefined));
+    expect(sortCatalog(items, lifespan, false)).toEqual([human, halfling, dwarf, elf, ...missing]);
+    expect(sortCatalog(items, lifespan, true)).toEqual([elf, dwarf, halfling, human, ...missing]);
   }
 });
 

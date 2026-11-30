@@ -34,13 +34,23 @@ const legacy = flag("legacy", "Legacy");
 const alternative = field("alternativa_2024", "Alternativa 2024");
 const type = field("typ", "Typ");
 const size = field("velikost", "Velikost", true);
+const centuryCounts: Record<string, number> = { jedno: 1, dvě: 2, tři: 3, čtyři: 4 };
 function lifespanYears(value: unknown): number | undefined {
   if (typeof value === "number") return value;
   if (typeof value !== "string") return undefined;
   if (/^\s*\d+\s*$/.test(value)) return Number(value);
-  for (const [, context, years] of value.matchAll(/([^\d]*?)(\d+)\s*(?:let(?:ech)?|rok(?:y|ů)?|years?)\b/giu)) {
-    const cue = context.split(";").pop()?.match(/dospív|dospěl|mlad|žij|žít|dožív|dožít|životnost|délka života/gi)?.pop();
-    if (!cue || !/^(dospív|dospěl|mlad)$/i.test(cue)) return Number(years);
+  for (const part of value.split(/[;\n]|[.!?]\s+/)) {
+    const clause = part.trim();
+    if (/(?:pravidlo|playtest)\s+uvádí/i.test(clause)) continue;
+    const statement = clause.match(/(?:^|\s)(?:žije|žijí|žít|dožívá(?:jí)?|dožít|životnost|délka života)\s+(.+)/i)?.[1]
+      ?? clause.match(/^(?:(?:asi|přes|do|přibližně|průměrně|až|zhruba)\s+)*((?:\d|sto\s|století|jedno\s).*)/i)?.[1];
+    if (!statement) continue;
+    const duration = statement.split(/(?:,\s*|\s+a\s+)(?=dospív|dospěl|stárn)/i)[0];
+    const years = duration.match(/(\d+|\bsto)\s+(?:let|rok(?:y|ů)?|years?)(?![\p{L}\p{N}])/iu)?.[1];
+    if (years) return /^sto$/i.test(years) ? 100 : Number(years);
+    const centuries = duration.match(/(?:^|\s)(\d+|jedno|dvě|tři|čtyři)\s+století(?![\p{L}\p{N}])/iu)?.[1]?.toLowerCase();
+    if (centuries) return 100 * (centuryCounts[centuries] ?? Number(centuries));
+    if (/(?:^|\s(?:než|asi|zhruba|přibližně|kolem|až)\s+)století(?![\p{L}\p{N}])/iu.test(duration)) return 100;
   }
 }
 const lifespan: Column = { ...num("delka_zivota", "Délka života"), sortValue: r => lifespanYears(r.delka_zivota) };
