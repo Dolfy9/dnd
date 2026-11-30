@@ -246,13 +246,40 @@
     "koncept": "Gemini je bojovník, jehož druhé já může jednat po jeho boku. Vztah mezi postavou a dvojníkem je dost pružný na to, aby představoval dva věky, dvě stránky povahy nebo dvě rozdílné podoby moci. V družině tak nejde jen o další meč, ale také o volbu, která tvář postavy v dané chvíli promluví.",
     "citace": {
       "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
-      "https://mikemyler.com/2026/01/22/class-drilldown-gemini/": "Autorský přehled mechanik — Mike Myler"
+      "https://mikemyler.com/2026/01/22/class-drilldown-gemini/": "Autorský přehled mechanik — Mike Myler",
+      "https://drive.google.com/file/d/1s9Vd-5i-XPATbOHKAfIsrbP5McFZ_gp6/view": "Autorská ukázka Complete Class Compendium — Gemini a pravidla kompatibility s 5.5e"
+    },
+    "core": {
+      "Primary Ability": "Dexterity a Charisma",
+      "Saving Throw Proficiencies": "Dexterity a Charisma",
+      "Armor Training": "Light a Shields",
+      "Weapon Proficiencies": "Simple a zbraně s vlastností Finesse",
+      "Tool Proficiencies": "Jedny Artisan’s Tools nebo jeden Musical Instrument"
     },
     "stupne": {
-      "18": "Doložené rozšíření tvorby dvojníků; název rysu neověřen"
+      "1": "Copycat, Duomysticisms, Fighting Style",
+      "2": "Combat Maneuvers, Doublestones",
+      "3": "Existential Balance, First Impression, Soulquirks",
+      "4": "Ability Score Increase",
+      "5": "Multiply, Sanguine Self",
+      "6": "Marked Impression",
+      "7": "Greater Copycat, Opportunist",
+      "8": "Ability Score Increase",
+      "9": "Master Face, další Fighting Style",
+      "10": "Existential Balance",
+      "11": "Counterattack, Multiply (2)",
+      "12": "Ability Score Increase",
+      "13": "Metallic Storm",
+      "14": "Evasion, další Fighting Style",
+      "15": "Existential Balance",
+      "16": "Ability Score Increase",
+      "17": "Clone",
+      "18": "Incredible Multiplication, Magical Mimicry",
+      "19": "Ability Score Increase",
+      "20": "Existential Balance, Multiply (3)"
     },
     "podtridy_index": {
-      "Atavist": "Po Long Rest střídá mladou a starou podobu.",
+      "Atavist": "Ztělesňuje mládí i stáří a dovede ovlivnit plynutí času.",
       "Equalist": "Staví proti sobě fyzické a mentální schopnosti.",
       "Nychthemeron": "Střídá denní sílu a noční nenápadnost.",
       "Reluctant Hero": "Střídá strach a odvahu; jedna z poloh odolává vnějšímu donucení."
@@ -380,7 +407,14 @@
   "Kindred": {
     "koncept": "Kindred je upír, pro nějž je krev současně zdrojem schopností i každodenním problémem. Vitae nabízí moc, ale hlad a vnitřní Beast připomínají, že postava nemůže všechny své pudy umlčet dobrým úmyslem. Volba klanu určuje společenské zázemí postavy i to, co ji v nočním světě zvlášť ohrožuje.",
     "citace": {
-      "https://dungeonmister.com/guides/classes-in-dungeons-dragons/kindred-class-dnd-2024/": "Přehled schopností — Dungeon Mister"
+      "https://dungeonmister.com/guides/classes-in-dungeons-dragons/kindred-class-dnd-2024/": "Přehled schopností — Dungeon Mister",
+      "https://ttrpg.shinkan42.art/rule/dnd_5r/brief_ref/class/kindred.html": "Tabulka postupu, zdrojů a mechanik — komunitní reference Role Initiative"
+    },
+    "core": {
+      "Primary Ability": "Charisma",
+      "Saving Throw Proficiencies": "Constitution a Charisma",
+      "Armor Training": "Light a Breastplate",
+      "Weapon Proficiencies": "Simple a Martial s vlastností Light"
     },
     "podtridy_index": {
       "Brujah": "Bouřliví vyzyvatelé autorit, kteří sázejí na sílu a rychlost.",
@@ -391,10 +425,25 @@
       "Ventrue": "Upevňují svou moc příkazy a vlivem na ostatní."
     },
     "stupne": {
-      "1": "Feed, The Beast, Blood Potency, Kindred Biology",
+      "1": "Feed, The Blood Bond, The Beast, Blood Potency, Kindred Biology",
+      "2": "Kindred Feat",
+      "3": "Kindred Subclass",
+      "4": "Ability Score Improvement",
       "5": "Bestial Fury, Improved Feed",
-      "10": "Vampiric Will",
+      "6": "Subclass Feature",
+      "7": "Kindred Feat",
+      "8": "Ability Score Improvement",
+      "9": "Subclass Feature",
+      "10": "Kindred Feat, Vampiric Will",
+      "11": "Subclass Feature",
+      "12": "Ability Score Improvement",
+      "13": "Kindred Feat",
       "14": "Efficient Feeding",
+      "15": "Subclass Feature",
+      "16": "Ability Score Improvement",
+      "17": "Kindred Feat",
+      "18": "Subclass Feature",
+      "19": "Epic Boon",
       "20": "Ancient Awakening"
     }
   },

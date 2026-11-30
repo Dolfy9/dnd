@@ -1357,17 +1357,177 @@
     "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
   },
   "Gemini": {
-    "prehled": {
-      "Mimikry": "Přebírá některé techniky nebo znalosti jiných tvorů.",
-      "Doublestones": "Kameny slouží k dorozumívání; další účinky závisejí na volbách.",
-      "Multiply": "Vytváření poloskutečných dvojníků nahrazuje běžný Extra Attack a spolupracuje s bojovými manévry."
-    },
     "zaklad": {
+      "1": {
+        "Copycat": "Za Action začneš minutu pozorovat jiného tvora a převezmeš jednu jeho proficiency v dovednosti, nástroji nebo zbrani. Od 7. úrovně můžeš při získání Duomysticism místo toho vybrat průzkumný rys od spojence pozorovaného alespoň týden; musíš splnit jeho podmínky a takových rysů můžeš znát nejvýš polovinu Proficiency Bonus.",
+        "Duomysticisms": "Vybereš první Duomysticism. Další získáš na úrovních 3, 6, 8, 10, 13, 15, 18 a 20; při volbě musíš splnit požadavky příslušné možnosti.",
+        "Fighting Style": "Zvol Fighting Style z možností Fightera; další odlišné volby získáš na 9. a 14. úrovni."
+      },
+      "2": {
+        "Combat Maneuvers": "Zvol dvě bojové tradice z Biting Zephyr, Mirror’s Glint, Mist and Shade, Rapid Current, Razor’s Edge, Sanguine Knot a Unending Wheel. Začínáš se dvěma manévry 1. stupně; maximum stoupá na 2., 3., 4. a 5. stupeň na úrovních 5, 9, 13 a 17. Na manévry máš zásobu Exertion Points ve výši dvojnásobku Proficiency Bonus, obnovovanou po Short nebo Long Rest.",
+        "Doublestones": "Za minutu vyrobíš kámen s AC 10 + polovina úrovně Gemini a HP rovnými dvojnásobku úrovně. Do vzdálenosti 1 míle za úroveň Gemini jej příkaz za Action přitáhne k nejbližšímu tvému kameni; jiný příkaz odešle hlasovou zprávu do všech kamenů v dosahu a přehraje ji o kolo později. Limit kamenů je Proficiency Bonus; vytvoření dalšího zničí nejstarší."
+      },
+      "3": {
+        "Existential Balance": "Vyber Atavist, Equalist, Nychthemeron nebo Reluctant Hero. Podpovolání přidává rysy na 3., 10., 15. a 20. úrovni.",
+        "First Impression": "Při prvním setkání s tvorem můžeš hodit d20: lichý výsledek dává proti němu Advantage na Persuasion a Disadvantage na Insight, sudý výsledek obojí obrátí.",
+        "Soulquirks": "Získáš první Soulquirk na 3. úrovni a po jednom dalším na úrovních 7, 11, 15 a 19."
+      },
+      "4": {
+        "Ability Score Increase": "Na úrovních 4, 8, 12, 16 a 19 zvýšíš jeden Ability Score o 2 nebo dva o 1, nejvýše na 20."
+      },
+      "5": {
+        "Multiply": "Za Bonus Action vytvoříš na své pozici dvojníka na 1 minutu, nejdéle dokud nejsi Unconscious nebo nezmizí všichni dvojníci. Útok původně mířený na tebe přejde na dvojníka při d20 hodu alespoň 11 (s dvěma dvojníky 8, se třemi 6). Dvojník má tvoje AC a zanikne po jediném zásahu. Při tvé Attack action každý dvojník může před koncem tahu jednou zaútočit. Ty ani dvojníci nemáte Disadvantage k ranged weapon attacks kvůli sousednímu vidícímu ne-Incapacitated nepříteli. Nové použití nahradí staré dvojníky a nelze ho kombinovat s Mirror Image. Použití dle CHA modifieru (min. 1), obnova po Short nebo Long Rest.",
+        "Sanguine Self": "Získáš Sanguine Knot (nebo jinou tradici Gemini, pokud ji už znáš); jeden známý manévr můžeš nahradit manévrem stejného nebo nižšího stupně z nové tradice. Dvojníci z Multiply se pro útočné manévry Sanguine Knot počítají jako spojenci."
+      },
+      "6": {
+        "Marked Impression": "Při First Impression můžeš rozšířit účinek: lichý výsledek dá Advantage na Deception a Persuasion a Disadvantage na Insight a Intimidation; sudý výsledek obrátí výhody i nevýhody."
+      },
+      "7": {
+        "Greater Copycat": "Copycat můžeš použít jako Bonus Action po jediném kole pozorování. Současně můžeš napodobit jednu proficiency i jeden feat. DM může místo featu povolit rys NPC.",
+        "Opportunist": "Po využití Reaction na Opportunity Attack nebo útočný manévr můžeš před začátkem příštího tahu provést ještě jeden Opportunity Attack proti jinému tvorovi než první útok. Pokud na začátku tahu stále máš k dispozici svou Reaction, můžeš udělat Dash za Bonus Action."
+      },
+      "9": {
+        "Master Face": "U Deception, Insight, Intimidation a Persuasion checks můžeš výsledek d20 nižší než 10 počítat jako 10."
+      },
+      "11": {
+        "Counterattack": "Když tě mine melee weapon attack (i když místo tebe zasáhne dvojníka) a držíš melee weapon, můžeš za Reaction provést Opportunity Attack proti útočníkovi.",
+        "Multiply (2)": "Jedním použitím Multiply vytvoříš dva dvojníky."
+      },
+      "13": {
+        "Metallic Storm": "S alespoň jedním dvojníkem a osmi darts nebo throwing daggers můžeš za Action zasáhnout 20ft Cone nebo 30ft Line širokou 10 ft. Dexterity save (DC 8 + Proficiency Bonus + DEX modifier) půlí 8d4 Piercing damage + 8d4 magického Piercing damage za každého dvojníka. Použití dle CHA modifieru (min. 1), obnova po Long Rest."
+      },
+      "14": {
+        "Evasion": "Když Dexterity save při úspěchu půlí zranění, místo toho při úspěchu neutrpíš žádné a při neúspěchu utrpíš polovinu."
+      },
+      "17": {
+        "Clone": "Hodinový obřad za materiál v hodnotě 100 GP vytvoří jediného trvalého dvojníka v uzavřeném drahokamu (AC rovné úrovni Gemini, HP trojnásobné). Po dni dvojník dozraje. Když pak zemřeš a tvá duše je svobodná a ochotná, přejde do dvojníka, který zdědí schopnosti a vzpomínky, ne tvoje vybavení."
+      },
       "18": {
-        "Dvojníci na 18. úrovni": "Můžeš vytvořit až devět dvojníků. Když jsou v poledne nebo o půlnoci do vzdálenosti 10 mil + 1 míle za každý den od vzniku, vstřebají se do tebe i se svými vzpomínkami. Oficiální název tohoto rysu a postup tvorby dvojníků nejsou v přehledu uvedeny."
+        "Incredible Multiplication": "Za hodinu soustředění a 500 GP v magických komponentách vytvoříš poloskutečného dvojníka se statistikami Humanoida nejvýše CR 1 bez Spellcasting. Můžeš jich mít devět. V poledne či o půlnoci pohltíš dvojníka ve vzdálenosti do 10 mil + 1 míle za každý den od vzniku a získáš jeho vzpomínky. V tomto dosahu mohou být pohromadě nanejvýš tři dvojníci; další pohltí nejstarší. Mrtvého dvojníka mimo dosah pohltíš dotykem jeho ostatků.",
+        "Magical Mimicry": "Když vidíš a slyšíš tvora do 30 ft seslat kouzlo s dobou seslání nejvýše 1 Action, můžeš za Reaction kouzlo napodobit. V příštím tahu je sešleš za Action s Charisma, bez Material Components. Obnova po Short nebo Long Rest."
+      },
+      "20": {
+        "Multiply (3)": "Jedním použitím Multiply vytvoříš tři dvojníky."
       }
     },
-    "omezeni": "Autorský přehled výslovně dokládá mechaniku dvojníků na 18. úrovni; zbytek tabulky postupu a podrobnosti podpovolání zůstávají neověřené. Odkazované PDF se nepodařilo otevřít. Veřejná pravidla staršího vydání nepoužíváme jako náhradu pro rok 2024."
+    "podtridy": {
+      "Atavist": {
+        "url": "https://drive.google.com/file/d/1s9Vd-5i-XPATbOHKAfIsrbP5McFZ_gp6/view",
+        "schopnosti": [
+          [
+            3,
+            "Past Embodied",
+            "Získáš proficiency v History a 1d6 Expertise Die k těmto checks. Přesně si vybavíš vše, co jsi viděl či slyšel za poslední počet týdnů rovný své úrovni Gemini."
+          ],
+          [
+            3,
+            "Double Dodge",
+            "Když tě zasáhne útok, můžeš za Reaction snížit jeho zranění na polovinu; útočníka nemusíš vidět ani o útoku předem vědět."
+          ],
+          [
+            10,
+            "Temporalis",
+            "Za Action sešleš Time Stop na počet kol rovný polovině Proficiency Bonus. Neškodné ovlivnění jiného tvora kouzlo neukončí. Obnova po Long Rest."
+          ],
+          [
+            15,
+            "Regressing Strike",
+            "Při zásahu živého tvora melee weapon attack můžeš vynutit Charisma save (DC 8 + Proficiency Bonus + CHA modifier). Neúspěch znamená omlazení a −2 k AC, checks, útokům a saves na 1 minutu; neúspěch o 5 a více znamená −4. Po omlazení je tvor 24 hodin imunní vůči tomuto rysu. Použití dle CHA modifieru (min. 1), obnova po Short nebo Long Rest."
+          ],
+          [
+            20,
+            "Mortal Strike",
+            "Při zásahu živého tvora můžeš vynutit Charisma save (DC 8 + Proficiency Bonus + CHA modifier). Při neúspěchu tvor okamžitě zemře stářím, při úspěchu na 1 minutu zestárne a má −5 k AC, checks, útokům a saves. Nesmrtelní tvorové automaticky uspějí. Obnova po Long Rest."
+          ]
+        ]
+      },
+      "Equalist": {
+        "url": "https://drive.google.com/file/d/1s9Vd-5i-XPATbOHKAfIsrbP5McFZ_gp6/view",
+        "schopnosti": [
+          [
+            3,
+            "Exceptional Focus",
+            "Po Short Rest hoď d20: lichý výsledek dává Advantage na Athletics checks, sudý na Perception checks."
+          ],
+          [
+            3,
+            "Combat Acuity",
+            "Pokud nemáš na sobě Medium ani Heavy armor, přičti k AC polovinu Proficiency Bonus."
+          ],
+          [
+            10,
+            "Focused Body & Mind",
+            "Získáš proficiency ve Strength a Wisdom saves a 10 HP; od 11. úrovně získáš další 1 HP za každou úroveň Gemini."
+          ],
+          [
+            15,
+            "Legendary Resistance",
+            "Po neúspěšném save můžeš místo toho uspět. Jednou za Long Rest, od 20. úrovně dvakrát."
+          ],
+          [
+            20,
+            "Truly Exceptional",
+            "Získáš proficiency v Constitution a Intelligence saves a 1d6 Expertise Die pro Athletics a Perception. Po Short nebo Long Rest hoď d10; do konce dalšího odpočinku máš Advantage na checks s dovedností podle výsledku: Acrobatics, Sleight of Hand, Stealth, Investigation, Insight, Survival, Deception, Intimidation, Performance, Persuasion."
+          ]
+        ]
+      },
+      "Nychthemeron": {
+        "url": "https://drive.google.com/file/d/1s9Vd-5i-XPATbOHKAfIsrbP5McFZ_gp6/view",
+        "schopnosti": [
+          [
+            3,
+            "Day and Night",
+            "Ve dne máš +10 ft Speed bez Heavy armor, dvojnásobnou nosnost a pro Grapple se počítáš o velikost větší. V noci máš 1d6 Expertise Die pro Stealth, Hide jako Bonus Action a Darkvision 30 ft (nebo +30 ft ke stávajícímu). Na 10. úrovni získáš ve dne dalších +10 ft Speed a v noci dalších +30 ft Darkvision."
+          ],
+          [
+            10,
+            "Dark and Light",
+            "Mezi úsvitem a západem máš proficiency ve Strength a Constitution saves; v noci v Intelligence a Wisdom saves."
+          ],
+          [
+            15,
+            "Lunar and Solar",
+            "Ve dne máš Resistance vůči Necrotic damage a Radiant damage tě místo zranění léčí o stejnou hodnotu. V noci si typy vymění role."
+          ],
+          [
+            20,
+            "Midnight and Sunrise",
+            "Ve dne máš Fly Speed 60 ft a Hover. V noci procházíš tvory a předměty jako Difficult Terrain; pokud ukončíš tah v předmětu, utrpíš 1d10 Force damage."
+          ]
+        ]
+      },
+      "Reluctant Hero": {
+        "url": "https://drive.google.com/file/d/1s9Vd-5i-XPATbOHKAfIsrbP5McFZ_gp6/view",
+        "schopnosti": [
+          [
+            3,
+            "Mighty or Meek Aura",
+            "Po Long Rest hoď d20. Lichý výsledek dává Advantage proti Frightened, sudý proti Charmed. Pokud jsi při vědomí, totéž platí pro přátelské tvory do 15 ft; od 15. úrovně do 30 ft."
+          ],
+          [
+            10,
+            "Additional Fighting Style",
+            "Vybereš si další možnost z Fighting Style."
+          ],
+          [
+            15,
+            "Precarious Balance",
+            "Aura nahradí Advantage proti stavu určenému hodem (Frightened nebo Charmed) imunitou a poskytne Advantage na saves proti druhému stavu."
+          ],
+          [
+            15,
+            "Zealous Courage",
+            "Při liché auře vypadají pokusy tě Charm jako úspěšné, i když tě neovládnou. Při sudé auře nemáš Disadvantage na útoky proti tvorovi, kterého se bojíš, a při zásahu tohoto tvora zbraní přidáš 1d12 damage."
+          ],
+          [
+            20,
+            "Jittery",
+            "Můžeš provést až dvě Reactions za kolo."
+          ]
+        ]
+      }
+    },
+    "omezeni": "Shrnutí vychází z autorské ukázky Complete Class Compendium. Jde o stejné výchozí povolání pro A5E a D&D 5.5e s pokyny k převodu na str. 5. U stolu bez A5E může DM vynechat průzkumné a společenské rysy; Combat Maneuvers používají systém A5E. Jednotlivé volby manévrů, Duomysticisms a Soulquirks nejsou rozepsány."
   },
   "Mad Scientist": {
     "prehled": {
@@ -2009,23 +2169,27 @@
   "Kindred": {
     "zaklad": {
       "1": {
-        "Feed": "Na vhodném tvorovi se můžeš nakrmit bez attack roll, například když ho držíš v Grapple. Feed Dice a CON modifier určují zranění; podle okolností ti nakrmení může obnovit HP nebo Blood Points. Přesné podmínky jednotlivých variant a postup Feed Dice: neověřeno.",
-        "The Beast": "Dokážeš na krátkou dobu získat Advantage na D20 Tests. Neúspěšný hod tě může přivést k Blood Frenzy, pokud hlad nepotlačíš pomocí Blood Points. Použití se obnovuje i po Short Rest.",
-        "Blood Potency": "Blood Points pohánějí schopnosti klanu a Kindred featy. Za Bonus Action se z nich můžeš léčit o 1d10 + úroveň Kindred. Zásoba začíná na 1 bodu a na 10. úrovni dosahuje 6 bodů.",
-        "Kindred Biology": "Máš Darkvision 60 ft, nestárneš, nepotřebuješ obvyklé jídlo ani pití a automaticky uspěješ v Death Saves. Pro účinek Long Rest potřebuješ Blood Point. Fire a Radiant damage jsou tvou slabinou a mohou tě při poklesu na 0 HP zabít; škodí ti přímé slunce. Dřevěná bodná zbraň tě za určitých okolností může Paralyze. U Kindred kouzel nepotřebuješ V, S ani bezplatné M komponenty; zranění ti nepřerušuje Concentration."
+        "Feed": "Jednou za tah můžeš za Action vysát krev vhodného tvora do 5 ft bez attack roll, pokud je ochotný, tebou Charmed nebo má stav Grappled, Incapacitated, Paralyzed, Restrained, Stunned či Unconscious. Začínáš s nejvýše 2d6 Feed Dice a k hodu přičteš CON modifier; maximum Feed Dice stoupá na 3d6, 4d6, 5d6 a 6d6 na úrovních 5, 9, 13 a 17. Feed působí Necrotic damage a snižuje maximum HP cíle. Po hodu 6 na Feed Die nebo vyčerpání maxima HP cíle získáš zpět Blood Point. Ochotný či tebou Charmed tvor může místo toho vydat Hit Die a jeho hod odečíst od maxima HP, aby ti vrátil 1 Blood Point. Limity získaných bodů z jednoho tvora mezi jeho Long Rests jsou 1/3/5/7/10 pro Small/Medium/Large/Huge/Gargantuan.",
+        "The Blood Bond": "Tvor, který se nejméně třikrát během roku napije krve stejného Kindred (s alespoň jedním Long Rest mezi napitími), je vůči němu Charmed a má Advantage na saves proti Charmed a Frightened od jiných tvorů. Úspěšný DC 25 Charisma save potlačí pouto na 1 minutu; smrt Kindred nebo rok bez jeho krve je ukončí.",
+        "The Beast": "Bonus Action ti dá Advantage na všechny D20 Tests do začátku příštího tahu. Použití máš tolik jako Proficiency Bonus, obnovují se po Short nebo Long Rest. Selhání ovlivněného hodu vyvolá Blood Frenzy až na minutu nebo do úspěšného Feed, pokud neutratíš 1 Blood Point; při Blood Frenzy musíš pronásledovat, chytit a vysát nejbližší vhodnou kořist.",
+        "Blood Potency": "Blood Points pohánějí schopnosti klanu a Kindred featy. Za Bonus Action utratíš 1 bod a obnovíš 1d10 + úroveň Kindred HP; 1 bod také potlačí Blood Frenzy vyvolanou neúspěchem při The Beast. Začínáš s maximem 1 bodu, další bod maxima získáváš na každé sudé úrovni až po 11 bodů na 20. úrovni.",
+        "Kindred Biology": "Máš Darkvision 60 ft a dodatečný typ Undead. Nestárneš, běžné jídlo a pití ti škodí a automaticky uspěješ v Death Saves. Odpočinek sám neobnoví Blood Points; bez alespoň 1 zbývajícího bodu získáš z Long Rest jen účinky Short Rest. Máš Vulnerability vůči Fire a Radiant damage a na začátku tahu na slunci utrpíš 5 Radiant damage. Fire nebo Radiant damage, které tě srazí na 0 HP, nebo setnutí hlavy tě zabijí. Zásah dřevěnou bodnou zbraní, který je Critical Hit nebo tě srazí na 0 HP, tě Paralyzes do jejího vytažení. Pro kouzla podpovolání a featů používáš Charisma, nepotřebuješ V, S ani neplacené a nespotřebovávané M komponenty a zranění ti nepřerušuje Concentration."
+      },
+      "2": {
+        "Kindred Feat": "Vybereš jeden Kindred Feat, jehož požadavky splňuješ. Další výběr máš na úrovních 7, 10, 13 a 17."
       },
       "5": {
-        "Bestial Fury": "Bestial Flurry umožní během The Beast zaútočit dvakrát při Attack action. Jiná možnost Bestial Fury spotřebuje použití The Beast k opakovanému hodu na zranění.",
-        "Improved Feed": "Feed lze použít za Bonus Action, takže ve stejném tahu můžeš cíl nejprve chytit a pak se nakrmit. Schopnost také pomáhá udržet Grapple."
+        "Bestial Fury": "Jednou za tah při zásahu melee weapon nebo Unarmed Strike můžeš utratit použití The Beast, hodit kostkami zranění dvakrát a vybrat výsledek; tímto zásahem nemůžeš protivníka při snížení na 0 HP pouze vyřadit. Bestial Flurry umožní během účinku The Beast ve tvém tahu zaútočit dvakrát při Attack action.",
+        "Improved Feed": "Feed můžeš použít i za Bonus Action. Tvorové, které držíš v Grapple, mají Disadvantage na check k úniku."
       },
       "10": {
-        "Vampiric Will": "Lépe odoláváš Charmed a efektu Turn Undead; přesné podmínky záchrany: neověřeno."
+        "Vampiric Will": "Máš Advantage na saves proti získání nebo pokračování stavu Charmed a proti účinkům Turn Undead."
       },
       "14": {
-        "Efficient Feeding": "Při Feed získáš možnost přehodit zranění. Nejde o nový attack roll, protože Feed hod na zásah nepotřebuje."
+        "Efficient Feeding": "Při hodu na Feed můžeš jednou přehodit a musíš použít nový výsledek."
       },
       "20": {
-        "Ancient Awakening": "Zvýšíš několik Ability Scores podle výběru. Přesné přírůstky, počet atributů a nový strop: neověřeno."
+        "Ancient Awakening": "Čtyři různé Ability Scores podle výběru zvýšíš každé o 2, nejvýše na 25 nebo na vyšší strop výslovně povolený rysem klanu."
       }
     },
     "podtridy": {

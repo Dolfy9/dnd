@@ -161,12 +161,26 @@ def test_scourge_publisher_preview_covers_progression_and_dread_order():
     assert "strany 2–4 a 7 v galerii" in catalog
 
 
-def test_gemini_author_detail_confirms_only_level_eighteen():
+def test_gemini_publisher_preview_covers_progression_and_all_balances():
     catalog = c.get("/api/rules/class/Gemini?html=true").json()["html"]
     assert catalog == c.get("/api/prirucka/povolani/gemini").json()["html"]
-    assert "<td>18</td><td>Doložené rozšíření tvorby dvojníků" in catalog
-    assert "až devět dvojníků" in catalog
-    assert catalog.count("<td>neověřeno</td>") == 19
+    assert "<td>18</td><td>Incredible Multiplication, Magical Mimicry" in catalog
+    assert "Můžeš jich mít devět" in catalog
+    assert "<td>neověřeno</td>" not in catalog
+    for name, feature in (("Atavist", "Mortal Strike"), ("Equalist", "Truly Exceptional"),
+                          ("Nychthemeron", "Midnight and Sunrise"), ("Reluctant Hero", "Jittery")):
+        assert f"<summary>{name}</summary>" in catalog
+        assert f"<td>20</td><td><strong>{feature}</strong>" in catalog
+
+
+def test_kindred_has_complete_progression_and_feed_scaling():
+    catalog = c.get("/api/rules/class/Kindred?html=true").json()["html"]
+    assert catalog == c.get("/api/prirucka/povolani/kindred").json()["html"]
+    assert "<td>2</td><td>Kindred Feat" in catalog
+    assert "<td>18</td><td>Subclass Feature" in catalog
+    assert "<td>19</td><td>Epic Boon" in catalog
+    assert "3d6, 4d6, 5d6 a 6d6" in catalog
+    assert "<td>neověřeno</td>" not in catalog
 
 
 @pytest.mark.parametrize(("name", "base", "subclass", "level", "feature", "source"), [

@@ -109,6 +109,7 @@
   },
   {
     "nazev": "Gemini",
+    "hit_die": 10,
     "zdroj": "Complete Class Compendium (2026)",
     "vydavatel": "Storytelling Collective / Mike Myler a spoluautoři",
     "rok": 2026,
@@ -154,6 +155,7 @@
   },
   {
     "nazev": "Kindred",
+    "hit_die": 10,
     "zdroj": "Vampire: The Masquerade – Bound by Blood (2026)",
     "vydavatel": "Ghostfire Gaming / White Wolf",
     "rok": 2026,
