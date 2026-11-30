@@ -277,6 +277,9 @@ def test_book_index_suppresses_a_custom_copy_only_when_visible():
     ("Oil of Slipperiness", 200, "rarity"),
     ("Elemental Gem", 200, "rarity"),
     ("Plate Armor (+1)", 5500, "rarity"),
+    ("Adamantine Armor (Plate)", 1900, "rarity"),
+    ("Flame Tongue Greatsword", 4050, "rarity"),
+    ("Defender (Club)", 200000.1, "rarity"),
     ("Mysterious Deck", 200000, "rarity"),
     ("Spell Scroll of Fireball", 300, "scribe"),
     ("Potions of Healing", None, None),
@@ -289,6 +292,12 @@ def test_item_catalog_resolves_prices(name, price, method):
     if method == "rarity":
         detail = c.get(f"/api/rules/item/{name}", params={"html": True}).json()["html"]
         assert "odhad dle vzácnosti" in detail
+
+
+def test_index_armor_price_includes_base_equipment():
+    row, = c.get("/api/rules/list/item", params={"q": "Sentinel Shield", "katalog": True}).json()["items"]
+    assert row["data"]["cena"] == 410
+    assert row["data"]["cena_odhad"] == "rarity"
 
 
 def test_artifact_value_is_priceless():

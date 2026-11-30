@@ -14,11 +14,39 @@ CONSUMABLES = {
 
 
 @lru_cache(maxsize=1)
-def equipment_prices() -> dict:
+def equipment_rows() -> list[dict]:
     path = ROOT / "web/assets/srd/predmety.json"
-    rows = json.loads(path.read_text(encoding="utf-8"))
-    return {row["nazev"]: row["cena"] for row in rows if row.get("druh") == "běžný"
-            and float(row.get("cena") or 0) > 0}
+    return [row for row in json.loads(path.read_text(encoding="utf-8"))
+            if row.get("druh") == "běžný" and float(row.get("cena") or 0) > 0]
+
+
+@lru_cache(maxsize=1)
+def equipment_prices() -> dict:
+    return {row["nazev"]: row["cena"] for row in equipment_rows()}
+
+
+@lru_cache(maxsize=1)
+def equipment_bases() -> dict[str, list[tuple[str, str]]]:
+    bases: dict[str, list[tuple[str, str]]] = {"Armor": [], "Weapon": []}
+    for row in equipment_rows():
+        name, category = row["nazev"], row.get("kategorie")
+        if category not in bases:
+            continue
+        bases[category].append((name, name))
+        if category == "Armor" and name.endswith(" Armor"):
+            bases[category].append((name.removesuffix(" Armor"), name))
+    for options in bases.values():
+        options.sort(key=lambda pair: len(pair[0]), reverse=True)
+    return bases
+
+
+def equipment_surcharge(name: str, category: str, variant: re.Match | None) -> float:
+    if variant:
+        name = variant[1]
+    for label, base in equipment_bases().get(category, ()):
+        if name == label or name.endswith((f" {label}", f" ({label})")) or name.startswith(f"{label} of "):
+            return float(equipment_prices()[base])
+    return 0
 
 
 def item_price(name: str, data: dict) -> dict:
@@ -49,10 +77,9 @@ def item_price(name: str, data: dict) -> dict:
     )
     value = RARITY_VALUES[rarity]
     value = value // 2 if consumable else value
-    if variant and data.get("kategorie") in {"Armor", "Weapon"}:
-        value += float(equipment_prices().get(variant[1], 0))
-        if value.is_integer():
-            value = int(value)
+    value += equipment_surcharge(name, data.get("kategorie", ""), variant)
+    if value.is_integer():
+        value = int(value)
     return {**data, "cena": value, "cena_odhad": "rarity"}
 
 
