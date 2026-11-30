@@ -126,6 +126,7 @@
 }
 .catalog-placeholder svg { width: 54%; height: 54%; stroke-width: 1; }
 .catalog-card-body { position: relative; display: grid; gap: .1rem; min-width: 0; text-shadow: 0 1px 3px #120901; }
+.catalog-card-subtitle { color: #fff5e1; font: .65rem/1.1 var(--font-ui); }
 .catalog-card-body strong {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -171,29 +172,17 @@
 }
 .catalog-card-reveal .chip svg { display: inline; margin-left: .2rem; color: var(--catalog-seal); }
 .catalog-card-reveal .chip b { color: #f8ddb0; }
-.catalog-card-marks { display: flex; justify-content: center; gap: .36rem; }
-.catalog-card-marks:not(:has(.catalog-pictogram)), .catalog-token:not(:has(.catalog-pictogram)) { display: none; }
+.catalog-card-marks { display: flex; justify-content: center; align-items: center; gap: .33rem; min-width: 0; height: 1.8rem; }
+.catalog-token:not(:has(.catalog-pictogram)) { display: none; }
+.catalog-card-facts { display: grid; min-width: 0; color: #fff0d6; font: 600 .65rem/1.15 var(--font-ui); }
+.catalog-card-facts > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .catalog-token { display: inline-flex; align-items: center; gap: .1rem; line-height: 1; color: var(--catalog-seal); }
 .catalog-token small { font-size: .61rem; color: #f8ddb0; text-shadow: 0 1px 3px #000, 0 0 3px #000; }
+.catalog-card-marks:has(.catalog-card-facts) [data-mark^="d"] + small { display: none; }
 .catalog-pictogram { flex: none; width: 1.8rem; height: 1.8rem; filter: drop-shadow(0 1px 2px #000); }
 .catalog-pictogram-rim { fill: var(--cover-shade); stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
 .catalog-pictogram-facets { fill: none; stroke: currentColor; stroke-width: .75; opacity: .36; }
 .catalog-pictogram text { fill: #fff0c7; stroke: #221206; stroke-width: 2.5; paint-order: stroke; font-family: var(--font-ui); font-weight: 800; }
-.catalog-card-carousel {
-  position: absolute;
-  z-index: 1;
-  inset: .6rem .55rem auto auto;
-  display: flex;
-  align-items: center;
-  max-width: 61%;
-  overflow: auto;
-  background: var(--cover-shade);
-  border: 1px solid color-mix(in srgb, var(--catalog-gold) 52%, transparent);
-  border-radius: var(--radius);
-  font-size: .7rem;
-}
-.catalog-card-carousel button { flex: none; padding: .2rem; color: #f5ead5; }
-.catalog-card-carousel button[aria-pressed="true"] { color: var(--catalog-gold); }
 @media (max-width: 480px) {
   .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
   .catalog-categories { flex-wrap: nowrap; max-height: none; }

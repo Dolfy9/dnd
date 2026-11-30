@@ -1,0 +1,1059 @@
+{
+  "Alchemist": {
+    "koncept": "Alchemist je experimentátor, který si do výpravy balí laboratoř místo knihy kouzel. Své poznatky používá dvěma způsoby: vaří lektvary pro družinu a v boji spoléhá na bomby upravené pomocí různých receptur. Je to samostatné povolání, nikoli stejnojmenné podpovolání Artificera.",
+    "core": {
+      "Saving Throw Proficiencies": "Dexterity and Intelligence",
+      "Armor Training": "Light armor",
+      "Weapon Proficiencies": "Simple weapons",
+      "Tool Proficiencies": "Alchemist’s Supplies"
+    },
+    "stupne": {
+      "1": "Bombs, Reagents, Potion Brewing",
+      "2": "Prime Bomb, Bomb Formulas, Reagent Synthesis",
+      "3": "Alchemist Subclass",
+      "4": "Ability Score Improvement, Potions",
+      "5": "Discovery, Improved Bombs",
+      "6": "Subclass feature",
+      "7": "Evasion",
+      "8": "Ability Score Improvement, Potions",
+      "9": "Discovery",
+      "10": "Subclass feature",
+      "11": "Blast Coating",
+      "12": "Ability Score Improvement, Potions",
+      "13": "Discovery",
+      "14": "Subclass feature",
+      "15": "Potion Mixologist",
+      "16": "Ability Score Improvement, Potions",
+      "17": "Discovery",
+      "18": "Experimentalist",
+      "19": "Epic Boon",
+      "20": "Philosopher’s Stone, Nuclear Bomb"
+    },
+    "citace": {
+      "https://magehandpress.com/2025/02/apothecary-5e2024/": "Podpovolání Apothecary — Mage Hand Press"
+    },
+    "podtridy_index": {
+      "Apothecary": "Připravuje léčivé směsi a pracuje s léčivými bylinami.",
+      "Mad Bomber": "Specializuje se na výbušné směsi a palbu.",
+      "Mutagenist": "Upravuje vlastní tělo injekčními mutageny."
+    }
+  },
+  "Bloodweaver": {
+    "koncept": "Bloodweaver se učí zacházet s krví jako s nástrojem magie. Není nutně jen ničitelem: tento koncept zahrnuje také léčitele a postavy, které obracejí krevní magii proti nepřátelům skrze kletby. Do temné fantasy dobře zapadne otázka, jakou hranici je takový mág ochoten překročit při ochraně druhých.",
+    "citace": {
+      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
+      "https://mikemyler.com/2026/01/16/class-drilldown-bloodweaver/": "Autorský přehled mechanik — Mike Myler",
+      "https://drive.google.com/file/d/1s9Vd-5i-XPATbOHKAfIsrbP5McFZ_gp6/view": "Autorská ukázka Complete Class Compendium — tabulka Multiclassing a použití v 5.5e (str. 5)"
+    },
+    "podtridy_index": {
+      "Bloodbinder": "Léčí zranění pomocí krevní magie.",
+      "Crimson Witch": "Používá krevní magii k sesílání kleteb.",
+      "Scarlet Reaper": "Tvaruje krev jako útočnou zbraň."
+    }
+  },
+  "Captain": {
+    "koncept": "Captain vyhrává tím, že družina jedná společně, ne tím, že porazí všechny sám. Jeho výbavou jsou bojové manévry a spolehlivý společník zvaný Cohort. Aktualizovaná verze klade větší důraz na nabídku manévrů a na to, jak Captainova Charisma ovlivňuje společníka.",
+    "citace": {
+      "https://magehandpress.com/2025/07/captain-base-class-5e2024/": "Veřejná základní třída pro 2024 — Mage Hand Press",
+      "https://magehandpress.com/2026/01/free-2024-valdas-class-update/": "Přehled změn ve vydání 2024 — Mage Hand Press",
+      "https://magehandpress.com/2025/07/jolly-roger-5e2024/": "Podpovolání Jolly Roger — Mage Hand Press"
+    },
+    "core": {
+      "Primary Ability": "Strength or Dexterity and Charisma",
+      "Saving Throw Proficiencies": "Constitution and Charisma",
+      "Weapon Proficiencies": "Simple and Martial weapons",
+      "Armor Training": "Light, Medium, and Heavy armor and Shields"
+    },
+    "stupne": {
+      "1": "Battle Tactics, Weapon Mastery",
+      "2": "Cohort, Fighting Style",
+      "3": "Captain Subclass",
+      "4": "Ability Score Improvement",
+      "5": "Blitz, Cohort",
+      "6": "Subclass feature",
+      "7": "Valiant Surge",
+      "8": "Ability Score Improvement",
+      "9": "Cohort",
+      "10": "Subclass feature",
+      "11": "Coordinated Strike",
+      "12": "Ability Score Improvement",
+      "13": "Cohort",
+      "14": "Subclass feature",
+      "15": "Lead by Example",
+      "16": "Ability Score Improvement",
+      "17": "Teamwork Maneuvers",
+      "18": "Cohort",
+      "19": "Epic Boon",
+      "20": "Legendary Commander"
+    },
+    "hit_die": 8,
+    "podtridy_index": {
+      "Jolly Roger": "Vede posádku v duchu pirátských dobrodružství.",
+      "Eagle Banner": "Vede družinu s lukem a přesnou střelbou z výšky.",
+      "Lion Banner": "Rytířský velitel, který vyzývá protivníky k přímému boji."
+    }
+  },
+  "Cartomancer": {
+    "koncept": "Cartomancer sesílá kouzla prostřednictvím vlastního balíčku, který mu slouží také jako zbraň. Výběr balíčku mění povahu postavy: od kontaktu s přírodou přes věštění až po magii života a smrti. Jde o samostatné povolání od Legendary Games, nikoli stejnojmenný feat.",
+    "citace": {
+      "https://www.enworld.org/threads/legendary-games-the-ultimate-horror-kickstarter-is-live-for-d-d-and-pathfinder-1e-2e.720163/": "Oznámení vydání 5.5e a změn proti starší edici — Legendary Games na EN World"
+    },
+    "podtridy_index": {
+      "Primal": "Balíček spojený s živly a přírodou.",
+      "Divine": "Balíček zaměřený na život a smrt.",
+      "Eldritch": "Balíček pro podivné proměny skutečnosti; v tomto vydání je novinkou oproti verzi 5e 2014.",
+      "Arcane": "Balíček s vyváženou nabídkou různých kouzel."
+    }
+  },
+  "Craftsman": {
+    "koncept": "Craftsman je řemeslník, který připravuje a vylepšuje výzbroj pro celou družinu. Hlavní otázkou postavy je, co dokáže vytvořit pro příští výpravu, ne jaký artefakt dokáže najít. Revize pro 2024 staví jeho bojový výcvik více na Weapon Mastery a zjednodušuje starší systém exotických zbraní.",
+    "citace": {
+      "https://magehandpress.com/2025/06/craftsman-base-class-5e2024/": "Veřejná základní třída pro 2024 — Mage Hand Press",
+      "https://magehandpress.com/2026/01/free-2024-valdas-class-update/": "Přehled změn ve vydání 2024 — Mage Hand Press"
+    },
+    "core": {
+      "Primary Ability": "Strength or Dexterity",
+      "Saving Throw Proficiencies": "Constitution and Intelligence",
+      "Weapon Proficiencies": "Simple and Martial weapons",
+      "Tool Proficiencies": "All Artisan’s Tools",
+      "Armor Training": "Light, Medium, and Heavy armor and Shields"
+    },
+    "stupne": {
+      "1": "Expert Crafting, Weapon Mastery, Masterwork Weapons",
+      "2": "Fighting Style, Masterwork Armor",
+      "3": "Craftsman Subclass",
+      "4": "Ability Score Improvement",
+      "5": "Extra Attack, Folded Steel",
+      "6": "Customize Armor, Subclass feature",
+      "7": "Fortify Arsenal",
+      "8": "Ability Score Improvement",
+      "9": "Eye for Quality",
+      "10": "Subclass feature",
+      "11": "Weapon Enchantment",
+      "12": "Ability Score Improvement",
+      "13": "Armor Enchantment",
+      "14": "Subclass feature",
+      "15": "Fabrication",
+      "16": "Ability Score Improvement",
+      "17": "Improved Masterwork",
+      "18": "Spellwrought Armor",
+      "19": "Epic Boon",
+      "20": "Magnum Opus"
+    },
+    "hit_die": 10,
+    "podtridy_index": {
+      "Armiger’s Guild": "Specializuje se na zesílené zbroje.",
+      "Bladeworker’s Guild": "Vyrábí a bojově využívá nové konstrukce zbraní.",
+      "Calibaron’s Guild": "Vyvíjí palné zbraně a jejich příslušenství."
+    }
+  },
+  "Dancer": {
+    "koncept": "Dancer mění choreografii v taktiku. V boji nesetrvává na jednom místě: načasování pohybu a svižné zbraně mu dovolují ohrozit hned několik protivníků. Jednotlivé styly tance mohou z postavy udělat akrobata, šermíře nebo okouzlujícího umělce.",
+    "podtridy_index": {
+      "Acrobat": "Využívá gymnastiku a setrvačnost k rychlým zásahům.",
+      "Courtesan": "Získává pozornost a ovlivňuje lidi pohybem i řečí.",
+      "Fencer": "Zaměřuje se na práci s čepelí, kryty a protiútoky."
+    },
+    "core": {
+      "Saving Throw Proficiencies": "Dexterity and Charisma",
+      "Armor Training": "Light armor",
+      "Weapon Proficiencies": "Simple weapons and Martial weapons that have the Finesse or Light property"
+    },
+    "stupne": {
+      "1": "Finesse Fighting, Unarmored Defense, Weapon Mastery",
+      "2": "Dance, Dance Styles, Nimble Start",
+      "3": "Dancer Subclass, Fast Movement",
+      "4": "Ability Score Improvement",
+      "5": "Extra Attack, Three-Target Extra Attack",
+      "6": "Subclass Feature",
+      "7": "Evasion",
+      "8": "Ability Score Improvement",
+      "9": "Heroic Dance",
+      "10": "Subclass Feature",
+      "11": "Four-Target Extra Attack, Graceful Retaliation",
+      "12": "Ability Score Improvement",
+      "13": "Freestyle",
+      "14": "Subclass Feature",
+      "15": "Fierce Start",
+      "16": "Ability Score Improvement",
+      "17": "Five-Target Extra Attack",
+      "18": "Invigorating Dance",
+      "19": "Epic Boon",
+      "20": "Grand Finale"
+    }
+  },
+  "Diabolist": {
+    "koncept": "Diabolist buduje svou moc skrze dohody s obyvateli jiných sfér. Místo jediné smlouvy s patronem má v centru pozornosti síť závazků a služebníků, které může přivolat na pomoc. Nejistota, kdo v této síti opravdu drží otěže, dává postavě prostor v hororu i černé komedii.",
+    "citace": {
+      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
+      "https://mikemyler.com/2026/01/17/class-drilldown-diabolist/": "Autorský přehled mechanik — Mike Myler",
+      "https://drive.google.com/file/d/1s9Vd-5i-XPATbOHKAfIsrbP5McFZ_gp6/view": "Autorská ukázka Complete Class Compendium — tabulka Multiclassing a použití v 5.5e (str. 5)"
+    },
+    "podtridy_index": {
+      "Demonist": "Opírá se o bytosti z Abyss.",
+      "Infernalist": "Velí bytostem z Hell.",
+      "Psychopomp": "Provází mezi životem a smrtí.",
+      "Voidfallen": "Povolává bytosti z prostoru Beyond."
+    }
+  },
+  "Doctor": {
+    "koncept": "Doctor je ranhojič bez nutnosti božského povolání. Léčení opírá o znalost těla a o vybavení, nikoli o víru ve zvoleného patrona. Může se vyprofilovat například jako chemik, praktický lékař nebo chirurg.",
+    "citace": {
+      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
+      "https://mikemyler.com/2026/01/18/class-drilldown-doctor/": "Autorský přehled mechanik — Mike Myler",
+      "https://drive.google.com/file/d/1s9Vd-5i-XPATbOHKAfIsrbP5McFZ_gp6/view": "Autorská ukázka Complete Class Compendium — tabulka Multiclassing a použití v 5.5e (str. 5)"
+    },
+    "podtridy_index": {
+      "Chemist": "Kombinuje bojové manévry s přípravou sér.",
+      "General Practitioner": "Kombinuje bojové manévry s léčením na dálku.",
+      "Surgeon": "Instaluje kybernetické náhrady a své lékařské znalosti využívá i k útoku."
+    }
+  },
+  "Exemplar": {
+    "koncept": "Exemplar míří k hrdinství v duchu eposů a mýtů. Příběh takové postavy se může točit kolem přísah, výjimečné zbraně nebo božského původu. Nejlépe vynikne v družině, která chce své postavy stavět před slavné zkoušky i před důsledky jejich slibů.",
+    "citace": {
+      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
+      "https://mikemyler.com/2026/01/19/class-drilldown-exemplar/": "Autorský přehled mechanik — Mike Myler",
+      "https://drive.google.com/file/d/1s9Vd-5i-XPATbOHKAfIsrbP5McFZ_gp6/view": "Autorská ukázka Complete Class Compendium — tabulka Multiclassing a použití v 5.5e (str. 5)"
+    },
+    "podtridy_index": {
+      "Disciple": "Čerpá schopnosti z přísah.",
+      "Enchanted Warrior": "Bojuje s mocnými magickými zbraněmi.",
+      "Epic Hero": "Směřuje k polobožským schopnostem.",
+      "People’s Champion": "Jedná po boku věrného společníka.",
+      "Slayer": "Specializuje se na lov nestvůr."
+    }
+  },
+  "Feywalker": {
+    "koncept": "Feywalker staví postavu na pomezí obyčejného světa a říše víl. Některé pojetí zdůrazňuje zvířecího společníka, jiné divokou povahu vílího světa nebo živou zeleň. Dobrý příběhový háček je slib, který postava dala bytosti z druhé strany a jehož cenu teprve poznává.",
+    "citace": {
+      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
+      "https://mikemyler.com/2026/01/20/class-drilldown-feywalker/": "Autorský přehled mechanik — Mike Myler",
+      "https://drive.google.com/file/d/1s9Vd-5i-XPATbOHKAfIsrbP5McFZ_gp6/view": "Autorská ukázka Complete Class Compendium — tabulka Multiclassing a použití v 5.5e (str. 5)"
+    },
+    "podtridy_index": {
+      "Beasts": "Bojuje se zvířecím společníkem.",
+      "Entropy": "Společník typu Fey se určuje náhodně; příklady autora jsou Blink Dog, Dryad a Sprite.",
+      "Plants": "Bojuje po boku rostlinného společníka."
+    }
+  },
+  "Freak": {
+    "koncept": "Freak má za sebou proměnu, po níž už jeho tělo nereaguje jako dřív. Stejný motiv dovoluje hrát děsivou mutaci i ochránce, který svou nepřirozenou sílu obrací proti větším hrozbám. Hodí se k příběhům, kde důsledky nehody či pokusu nelze jednoduše odkouzlit.",
+    "citace": {
+      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
+      "https://mikemyler.com/2026/01/21/class-drilldown-freak/": "Autorský přehled mechanik — Mike Myler",
+      "https://drive.google.com/file/d/1s9Vd-5i-XPATbOHKAfIsrbP5McFZ_gp6/view": "Autorská ukázka Complete Class Compendium — tabulka Multiclassing a použití v 5.5e (str. 5)"
+    },
+    "podtridy_index": {
+      "Bizarre": "Volí neobvyklé tělesné proměny.",
+      "Frenetic": "Využívá rychlost a neklid mutantní postavy.",
+      "Hulking": "Staví na tělesné odolnosti a síle."
+    },
+    "core": {}
+  },
+  "Gemini": {
+    "koncept": "Gemini je bojovník, jehož druhé já může jednat po jeho boku. Vztah mezi postavou a dvojníkem je dost pružný na to, aby představoval dva věky, dvě stránky povahy nebo dvě rozdílné podoby moci. V družině tak nejde jen o další meč, ale také o volbu, která tvář postavy v dané chvíli promluví.",
+    "citace": {
+      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
+      "https://mikemyler.com/2026/01/22/class-drilldown-gemini/": "Autorský přehled mechanik — Mike Myler",
+      "https://drive.google.com/file/d/1s9Vd-5i-XPATbOHKAfIsrbP5McFZ_gp6/view": "Autorská ukázka Complete Class Compendium — Gemini a pravidla kompatibility s 5.5e"
+    },
+    "core": {
+      "Primary Ability": "Dexterity a Charisma",
+      "Saving Throw Proficiencies": "Dexterity a Charisma",
+      "Armor Training": "Light a Shields",
+      "Weapon Proficiencies": "Simple a zbraně s vlastností Finesse",
+      "Tool Proficiencies": "Jedny Artisan’s Tools nebo jeden Musical Instrument"
+    },
+    "stupne": {
+      "1": "Copycat, Duomysticisms, Fighting Style",
+      "2": "Combat Maneuvers, Doublestones",
+      "3": "Existential Balance, First Impression, Soulquirks",
+      "4": "Ability Score Increase",
+      "5": "Multiply, Sanguine Self",
+      "6": "Marked Impression",
+      "7": "Greater Copycat, Opportunist",
+      "8": "Ability Score Increase",
+      "9": "Master Face, další Fighting Style",
+      "10": "Existential Balance",
+      "11": "Counterattack, Multiply (2)",
+      "12": "Ability Score Increase",
+      "13": "Metallic Storm",
+      "14": "Evasion, další Fighting Style",
+      "15": "Existential Balance",
+      "16": "Ability Score Increase",
+      "17": "Clone",
+      "18": "Incredible Multiplication, Magical Mimicry",
+      "19": "Ability Score Increase",
+      "20": "Existential Balance, Multiply (3)"
+    },
+    "podtridy_index": {
+      "Atavist": "Ztělesňuje mládí i stáří a dovede ovlivnit plynutí času.",
+      "Equalist": "Staví proti sobě fyzické a mentální schopnosti.",
+      "Nychthemeron": "Střídá denní sílu a noční nenápadnost.",
+      "Reluctant Hero": "Střídá strach a odvahu; jedna z poloh odolává vnějšímu donucení."
+    }
+  },
+  "Gunslinger": {
+    "koncept": "Gunslinger je dobrodruh, který se spoléhá na rychlou reakci a přesný výstřel pod tlakem. Nehraje na bezpečnou vzdálenost za každou cenu: Risk dává jeho bojovým manévrům chuť hazardu. Může představovat pistolníka z pohraničí i střelce z města, kde výstřel okamžitě přiláká stráže.",
+    "core": {
+      "Saving Throw Proficiencies": "Dexterity and Charisma",
+      "Armor Training": "Light armor",
+      "Weapon Proficiencies": "Simple weapons and Martial Ranged weapons"
+    },
+    "stupne": {
+      "1": "Fighting Style, Quick Draw, Weapon Mastery",
+      "2": "Critical Shot, Risk",
+      "3": "Gunslinger Subclass",
+      "4": "Ability Score Improvement",
+      "5": "Extra Attack, Gut Shot",
+      "6": "Subclass feature",
+      "7": "Evasion",
+      "8": "Ability Score Improvement",
+      "9": "Critical Shot",
+      "10": "Subclass feature",
+      "11": "Overkill",
+      "12": "Ability Score Improvement",
+      "13": "Cheat Death",
+      "14": "Subclass feature",
+      "15": "Dire Gambit",
+      "16": "Ability Score Improvement",
+      "17": "Critical Shot",
+      "18": "Deft Maneuver",
+      "19": "Epic Boon",
+      "20": "Headshot"
+    },
+    "citace": {
+      "https://magehandpress.com/2025/02/deadeye-5e2024/": "Podpovolání Deadeye — Mage Hand Press"
+    },
+    "podtridy_index": {
+      "Deadeye": "Spoléhá na klid, míření a přesnost.",
+      "Gun Tank": "Bojuje s těžkými palnými zbraněmi.",
+      "Pistolero": "Sází na rychlou střelbu z krátké zbraně."
+    }
+  },
+  "Hedgewitch": {
+    "koncept": "Hedgewitch se učí kouzlit v covenu a dívá se na magii jako na řemeslo i na dědictví. Při cestování si všímá součástek, které by jiný kouzelník přešel bez povšimnutí. Příprava a ochrana míst pomocí Witching Circles ji odlišují od běžného městského mága.",
+    "citace": {
+      "https://autumnbauman.com/wp-content/uploads/2024/10/HEDGEWITCH-5.5e-class.pdf": "Autorský dokument pro 5.5e (PDF)"
+    },
+    "hit_die": 8,
+    "core": {
+      "Primary Ability": "Intelligence",
+      "Saving Throw Proficiencies": "Intelligence, Constitution",
+      "Armor Training": "Žádné",
+      "Weapon Proficiencies": "Club, Dagger, Quarterstaff, Sickle, Light Crossbow, Sling",
+      "Tool Proficiencies": "Žádné"
+    },
+    "stupne": {
+      "1": "Spellcasting, Coven Initiation",
+      "2": "Component Scavenger",
+      "3": "Witching Circles, Uncanny Vitality",
+      "4": "Ability Score Improvement",
+      "5": "—",
+      "6": "Coven feature (Quirky Curio)",
+      "7": "—",
+      "8": "Ability Score Improvement",
+      "9": "—",
+      "10": "Witching Circle improvement: Minor",
+      "11": "—",
+      "12": "Ability Score Improvement",
+      "13": "Witching Circle improvement: Major",
+      "14": "Coven Feature",
+      "15": "—",
+      "16": "Ability Score Improvement",
+      "17": "Witching Circle improvement: Major",
+      "18": "Coven feature",
+      "19": "Ability Score Improvement",
+      "20": "Versed Circles"
+    },
+    "podtridy_index": {
+      "Baleful Bargains": "Pojímá čarodějnictví skrze zlověstné dohody.",
+      "Caustic Cauldron": "Staví obraz čarodějnice kolem kotle a žíravých směsí.",
+      "Gnarled Grove": "Vychází z motivu čarodějnictví spjatého s hvozdem.",
+      "Malefic Hexes": "Zaměřuje se na škodlivá zaklínadla.",
+      "Shrewd Kitsune": "Vychází z motivu lstivé liščí bytosti."
+    }
+  },
+  "Investigator": {
+    "koncept": "Investigator je pátrač po nadpřirozených hrozbách a záhadách. Kombinuje rituály, drobné talismany a rozpoznávání slabin s obyčejnou prací v terénu. Hodí se do hry, kde je otázka, co se tu stalo, stejně důležitá jako samotný boj.",
+    "core": {
+      "Saving Throw Proficiencies": "Dexterity and Intelligence",
+      "Armor Training": "Light armor",
+      "Weapon Proficiencies": "Simple and Martial weapons"
+    },
+    "stupne": {
+      "1": "Ritualist, Weapon Mastery",
+      "2": "Expertise, Finisher, Rushed Incantation",
+      "3": "Investigator Subclass, Trinkets",
+      "4": "Ability Score Improvement",
+      "5": "Exploit Weakness",
+      "6": "Subclass feature",
+      "7": "Holy Trinkets",
+      "8": "Ability Score Improvement",
+      "9": "Expertise",
+      "10": "Subclass feature",
+      "11": "Improved Finisher",
+      "12": "Ability Score Improvement",
+      "13": "Enigma Arcane",
+      "14": "Subclass feature",
+      "15": "Enigma Arcane",
+      "16": "Ability Score Improvement",
+      "17": "Enigma Arcane, Improved Finisher",
+      "18": "Supernatural Resolve",
+      "19": "Epic Boon",
+      "20": "Spellbinder"
+    },
+    "citace": {
+      "https://magehandpress.com/2025/04/detective-5e2024/": "Podpovolání Detective — Mage Hand Press"
+    },
+    "podtridy_index": {
+      "Detective": "Rozplétá případy pomocí stop a úsudku.",
+      "Exterminator": "Loví upíry, lykantropy a další noční hrozby.",
+      "Occultist": "Přebírá magii učených kouzelníků i Warlocků."
+    }
+  },
+  "Kindred": {
+    "koncept": "Kindred je upír, pro nějž je krev současně zdrojem schopností i každodenním problémem. Vitae nabízí moc, ale hlad a vnitřní Beast připomínají, že postava nemůže všechny své pudy umlčet dobrým úmyslem. Volba klanu určuje společenské zázemí postavy i to, co ji v nočním světě zvlášť ohrožuje.",
+    "citace": {
+      "https://dungeonmister.com/guides/classes-in-dungeons-dragons/kindred-class-dnd-2024/": "Přehled schopností — Dungeon Mister",
+      "https://ttrpg.shinkan42.art/rule/dnd_5r/brief_ref/class/kindred.html": "Tabulka postupu, zdrojů a mechanik — komunitní reference Role Initiative"
+    },
+    "core": {
+      "Primary Ability": "Charisma",
+      "Saving Throw Proficiencies": "Constitution a Charisma",
+      "Armor Training": "Light a Breastplate",
+      "Weapon Proficiencies": "Simple a Martial s vlastností Light"
+    },
+    "podtridy_index": {
+      "Brujah": "Bouřliví vyzyvatelé autorit, kteří sázejí na sílu a rychlost.",
+      "Gangrel": "Usměrňují zvířecí instinkty a čerpají z divočiny.",
+      "Lasombra": "Obracejí temnotu ve zbraň a hledají slabá místa druhých.",
+      "Nosferatu": "Skrývají nápadnou proměnu a využívají svoji netvorskou stránku.",
+      "Toreador": "Pracují s mimořádně ostrými smysly, uměním a emocemi.",
+      "Ventrue": "Upevňují svou moc příkazy a vlivem na ostatní."
+    },
+    "stupne": {
+      "1": "Feed, The Blood Bond, The Beast, Blood Potency, Kindred Biology",
+      "2": "Kindred Feat",
+      "3": "Kindred Subclass",
+      "4": "Ability Score Improvement",
+      "5": "Bestial Fury, Improved Feed",
+      "6": "Subclass Feature",
+      "7": "Kindred Feat",
+      "8": "Ability Score Improvement",
+      "9": "Subclass Feature",
+      "10": "Kindred Feat, Vampiric Will",
+      "11": "Subclass Feature",
+      "12": "Ability Score Improvement",
+      "13": "Kindred Feat",
+      "14": "Efficient Feeding",
+      "15": "Subclass Feature",
+      "16": "Ability Score Improvement",
+      "17": "Kindred Feat",
+      "18": "Subclass Feature",
+      "19": "Epic Boon",
+      "20": "Ancient Awakening"
+    }
+  },
+  "Legendary Samurai": {
+    "koncept": "Legendary Samurai se soustředí na okamžik, kdy se z klidného postoje stane rozhodný úder. Iaijutsu, osobní výzvy a soustředění umožňují hrát duelanta, který plánuje, komu se postaví a kdy tasí. Ve zdroji jsou i jiné cesty než duel s mečem, například ochrana svěřence nebo střelba z luku.",
+    "citace": {
+      "https://makeyourgamelegendary.com/new-dd-5-5e-classes-the-samurai-and-yakuza/": "Představení obou povolání — Legendary Games",
+      "https://www.5esrd.com/database/classoptiontype/samurai-5-5-subclass/": "Veřejný rejstřík podpovolání — 5eSRD"
+    },
+    "podtridy_index": {
+      "Ancestral Inheritor": "Povolává duchy předků, aby bojovali po jeho boku.",
+      "Master Striker": "Využívá Iaijutsu i při boji beze zbraně.",
+      "Oni Warrior": "Staví na drtivých úderech a proměně při osobním souboji.",
+      "Ronin": "Těží z nestřežených okamžiků a nanáší na čepel jed.",
+      "Soul Blade": "Spojuje se s inteligentní zbraní a ukládá do ní Spirit.",
+      "Steed Lord": "Trénuje boj ve dvojici se svým jezdeckým koněm.",
+      "Yojimbo": "Chrání konkrétního svěřence jako osobní stráž.",
+      "Yumi Sniper": "Staví svůj bojový styl na přesné střelbě z luku."
+    },
+    "core": {
+      "Saving Throw Proficiencies": "Charisma, Strength",
+      "Armor Training": "Light, Medium a Heavy",
+      "Weapon Proficiencies": "Simple a Martial"
+    },
+    "stupne": {
+      "1": "Iaijutsu, Samurai Subclass, Spirit",
+      "2": "Challenge, Resolve",
+      "3": "Kiai Arts",
+      "4": "Ability Score Improvement",
+      "5": "Iaijutsu Technique",
+      "6": "Kiai Arts",
+      "7": "Samurai Subclass Feature",
+      "8": "Ability Score Improvement",
+      "9": "Iaijutsu Technique",
+      "10": "Kiai Arts",
+      "11": "Iaijutsu Mastery",
+      "12": "Ability Score Improvement",
+      "13": "Iaijutsu Technique",
+      "14": "Kiai Arts",
+      "15": "Samurai Subclass Feature",
+      "16": "Ability Score Improvement",
+      "17": "Iaijutsu Technique",
+      "18": "Samurai Subclass Feature",
+      "19": "Ability Score Improvement",
+      "20": "Kiai Arts, Last Stand"
+    }
+  },
+  "Legendary Yakuza": {
+    "koncept": "Legendary Yakuza se soustředí na vztahy v podsvětí a na vliv, který z nich postava získává. V boji se opírá o vlastní gang a o útok ve vhodném okamžiku spíše než o čestný duel. Hodí se do městského příběhu, kde je domácí území i okruh spojenců skutečně důležitý.",
+    "citace": {
+      "https://www.5esrd.com/database/class/legendary-yakuza/": "Veřejná tabulka povolání — 5eSRD",
+      "https://www.5esrd.com/database/classoptiontype/legendary-yakuza-gang/": "Rejstřík deseti gangů — 5eSRD"
+    },
+    "podtridy_index": {
+      "Absent Bansho": "Ukrývá se za druhou identitou a manipuluje se vzpomínkami svědků.",
+      "Black Rain": "Útočí na nepřipravené cíle a využívá jejich důvěry.",
+      "Blood Tong": "Vymáhá dluhy pomocí přísah a nadpřirozených paktů.",
+      "Dragon Lords": "Přizpůsobuje útoky vybraným protivníkům a koordinuje členy gangu.",
+      "Flying Foxes": "Spojuje boj beze zbraně s akrobatickými přepady.",
+      "Jade Triad": "Těží ze strachu a vyvolává ho i u odolných protivníků.",
+      "Ocean Wokou": "Vede námořní družinu a získává výhody ve vodě.",
+      "Serpent Chemist": "Specializuje se na herní jedy a omezuje pohyb otrávených tvorů.",
+      "Tattooed Ones": "Ovládá magická tetování pro sledování, iluze i obranu.",
+      "White Tigers": "Obkličuje protivníky, zpomaluje je a brání úniku."
+    },
+    "core": {
+      "Saving Throw Proficiencies": "Charisma, Dexterity",
+      "Armor Training": "Light",
+      "Weapon Proficiencies": "Simple; Hand Crossbow, Longbow, Net, Rapier, Shortsword",
+      "Tool Proficiencies": "Dvoje z: Disguise Kit, Forgery Kit, Gaming Set, Poisoner’s Kit, Thieves’ Tools"
+    },
+    "stupne": {
+      "1": "Gang War, Thieves’ Cant",
+      "2": "Gang, Sneak Attack",
+      "3": "Ki Focus",
+      "4": "Ability Score Improvement",
+      "5": "Gang Feature",
+      "6": "Home Turf",
+      "7": "Tattooed Rank",
+      "8": "Ability Score Improvement",
+      "9": "Gang Feature",
+      "10": "Uncanny Flanker",
+      "11": "Gang Leader",
+      "12": "Ability Score Improvement",
+      "13": "Gang Feature",
+      "14": "Mystic Luck",
+      "15": "Gang Warlord",
+      "16": "Ability Score Improvement",
+      "17": "Gang Feature",
+      "18": "Never Defeated",
+      "19": "Ability Score Improvement",
+      "20": "Grand Oyabun"
+    }
+  },
+  "Mad Scientist": {
+    "koncept": "Mad Scientist kombinuje techniku s obory, do nichž by opatrný badatel nezasahoval. Postava může být nepříjemný génius, který se přidal na správnou stranu, nebo člověk zkoušející napravit vlastní selhání. Jeho výstřední vynálezy zapadnou zvlášť dobře do pulpové či technologicky laděné fantasy.",
+    "citace": {
+      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
+      "https://mikemyler.com/2026/01/23/class-drilldown-mad-scientist/": "Autorský přehled mechanik — Mike Myler",
+      "https://drive.google.com/file/d/1s9Vd-5i-XPATbOHKAfIsrbP5McFZ_gp6/view": "Autorská ukázka Complete Class Compendium — tabulka Multiclassing a použití v 5.5e (str. 5)"
+    },
+    "podtridy_index": {
+      "Engineer of Evil": "Využívá slabiny protivníka.",
+      "Fleshworker": "Mění tělo nebo obrací jeho zranitelnost proti němu.",
+      "Trickster": "Spoléhá na matení protivníka a herní výbuchy."
+    }
+  },
+  "Magus": {
+    "koncept": "Magus je šermíř či jiný ozbrojený bojovník, který propojuje zbraň s kouzly v jednom rytmu. Mystické značky a sigily mu dávají možnost přizpůsobit magii příštímu střetu. Jeho pojetí se nemusí omezit na boj s mečem: vydavatel ukazuje směry od temné magie po astrologii.",
+    "citace": {
+      "https://www.dndbeyond.com/forums/d-d-beyond-general/release-issues-support/244760-the-magus-class-issues-and-support-thread": "Poznámky k vydání a seznam řádů — D&D Beyond",
+      "https://dungeonsanddragonsfan.com/dnd-magus-class/": "Veřejný přehled schopností — Dungeons and Dragons Fan",
+      "https://dungeonmister.com/guides/classes-in-dungeons-dragons/magus-dnd-2024/": "Přehled základních rysů — Dungeon Mister",
+      "https://ttrpg.shinkan42.art/rule/dnd_5r/brief_ref/class/magus.html": "Tabulka postupu a doplňující mechaniky — komunitní reference Role Initiative"
+    },
+    "core": {
+      "Primary Ability": "Intelligence",
+      "Saving Throw Proficiencies": "Constitution a Intelligence",
+      "Armor Training": "Light, Medium a Shields",
+      "Weapon Proficiencies": "Simple a Martial"
+    },
+    "stupne": {
+      "1": "Esoteric Eye, Spellcasting, Weapon Mastery",
+      "2": "Fighting Style, Mystic Mark",
+      "3": "Magus Subclass",
+      "4": "Ability Score Improvement",
+      "5": "Arcane Ability, Sword and Sorcery",
+      "6": "Magical Recovery",
+      "7": "Subclass Feature",
+      "8": "Ability Score Improvement",
+      "9": "Rite of Return",
+      "10": "All-Seeing Eye",
+      "11": "Sigil Surge",
+      "12": "Ability Score Improvement",
+      "13": "—",
+      "14": "Subclass Feature",
+      "15": "Sorcerous Shielding",
+      "16": "Ability Score Improvement",
+      "17": "—",
+      "18": "Spell Surge",
+      "19": "Epic Boon",
+      "20": "Archmagus, Subclass Feature"
+    },
+    "podtridy_index": {
+      "Arcane Order": "Teleportuje spojence i protivníky, přesměrovává útoky a rozšiřuje Magus Spellcasting o kouzla Wizard.",
+      "Heaven’s Guard": "Kombinuje ochranu štítem, léčení a krátký okřídlený let.",
+      "Knights Stygian": "Utrácí vlastní Hit Dice za temnou magii a obživu v boji.",
+      "Shadow Court": "Využívá Stealth, Thieves’ Tools a Unarmed Strikes pro přepady.",
+      "Sidereal Cabal": "Čte hvězdy a podle předpovědí upravuje výsledky situací.",
+      "Sylvan Circle": "Chrání divočinu, mění podobu pomocí Polymorph a léčí družinu pomocí Font of Life."
+    }
+  },
+  "Martyr": {
+    "koncept": "Martyr bere utrpení na sebe, aby ochránil ostatní. Je to ozbrojený nositel božské moci, který vedle boje umí léčit a jehož schopnosti se točí kolem ceny za vlastní zásah. Při hře stojí za otázku, za koho je postava ochotna tuto cenu platit.",
+    "core": {
+      "Saving Throw Proficiencies": "Strength and Wisdom",
+      "Armor Training": "Light armor and Shields",
+      "Weapon Proficiencies": "Simple and Martial weapons"
+    },
+    "stupne": {
+      "1": "Armor of Faith, Spellcasting, Weapon Mastery",
+      "2": "Miraculous Healing, Reprisal",
+      "3": "Martyr Subclass, Sacrifice",
+      "4": "Ability Score Improvement",
+      "5": "Extra Attack",
+      "6": "Subclass feature",
+      "7": "Sacrifice Foe",
+      "8": "Ability Score Improvement",
+      "9": "Divine Respite",
+      "10": "Undying",
+      "11": "Improved Sacrificial Strike",
+      "12": "Ability Score Improvement",
+      "13": "Divine Respite",
+      "14": "Subclass feature",
+      "15": "March Unto Destiny",
+      "16": "Ability Score Improvement",
+      "17": "Divine Respite, Improved Sacrificial Strike",
+      "18": "Subclass feature",
+      "19": "Epic Boon",
+      "20": "Final Martyrdom"
+    },
+    "citace": {
+      "https://magehandpress.com/2025/05/burden-of-mercy-5e2024/": "Podpovolání Burden of Mercy — Mage Hand Press"
+    },
+    "podtridy_index": {
+      "Burden of Mercy": "Léčením pomáhá druhým udržet naději.",
+      "Burden of Revolution": "Usiluje o svržení tyrana a osvobození utlačovaných.",
+      "Burden of Truth": "Přináší zjevení, které ostatní možná nechtějí slyšet."
+    }
+  },
+  "Mechanic": {
+    "koncept": "Mechanic je vynálezce, jehož nejvýraznějším dílem je výstroj, do níž sám nastupuje. Rozdílné druhy zbroje mění, jak chce postava v boji pomáhat. Dobře funguje jako chráněný člen první linie i jako příběh o tom, komu bude nebezpečná technologie sloužit.",
+    "citace": {
+      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
+      "https://mikemyler.com/2026/01/24/class-drilldown-mechanic/": "Autorský přehled mechanik — Mike Myler",
+      "https://drive.google.com/file/d/1s9Vd-5i-XPATbOHKAfIsrbP5McFZ_gp6/view": "Autorská ukázka Complete Class Compendium — tabulka Multiclassing a použití v 5.5e (str. 5)"
+    },
+    "podtridy_index": {
+      "Light Specialization": "Upřednostňuje obratnost a pohyb v exoskeletu.",
+      "Medium Specialization": "Získává ochranu před radiací a zlepšuje kritické zásahy; přesné podmínky nejsou ověřené.",
+      "Heavy Specialization": "Mění zbroj v odolný bojový stroj."
+    }
+  },
+  "Necromancer": {
+    "koncept": "Necromancer zachází se smrtí jako s předmětem studia i zdrojem moci. Kromě kouzel využívá nemrtvé služebníky, takže jeho hráč přemýšlí i o tom, koho pošle místo sebe. Cesta může vést až k Lichdom, což dává družině důvod vyjasnit si hranice podobného výzkumu.",
+    "core": {
+      "Saving Throw Proficiencies": "Constitution and Intelligence",
+      "Armor Training": "Žádné",
+      "Weapon Proficiencies": "Simple weapons"
+    },
+    "stupne": {
+      "1": "Spellcasting, Charnel Touch",
+      "2": "Thralls, Dead Space",
+      "3": "Necromancer subclass, Dark Arcana",
+      "4": "Ability Score Improvement",
+      "5": "Animate Dead, Critical Spellcasting",
+      "6": "Subclass feature",
+      "7": "Improved Thralls",
+      "8": "Ability Score Improvement",
+      "9": "—",
+      "10": "Subclass feature",
+      "11": "—",
+      "12": "Ability Score Improvement",
+      "13": "—",
+      "14": "Improved Critical Spellcasting",
+      "15": "—",
+      "16": "Ability Score Improvement",
+      "17": "—",
+      "18": "Undying Servitude",
+      "19": "Epic Boon",
+      "20": "Lichdom"
+    },
+    "citace": {
+      "https://magehandpress.com/2025/03/death-knight-5e2024/": "Podpovolání Death Knight — Mage Hand Press"
+    },
+    "podtridy_index": {
+      "Death Knight": "Spojuje nekromancii s rolí ozbrojeného rytíře.",
+      "Overlord": "Opírá svou moc o služebníky a manipulaci.",
+      "Pale Master": "Zaměřuje se na čistou nekromancii a ničivá kouzla."
+    }
+  },
+  "Occultist": {
+    "koncept": "Occultist se nezajímá o monstra jen z odstupu: láká ho stát se něčím podobným. Jeho proměny mohou mířit k nemrtvým, stínům i bytostem z jiných sfér. V gotické hře tak nabízí postavu rozkročenou mezi touhou po moci a obavou, co tato moc udělá s její lidskostí.",
+    "citace": {
+      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
+      "https://mikemyler.com/2026/01/25/class-drilldown-occultist/": "Autorský přehled mechanik — Mike Myler",
+      "https://drive.google.com/file/d/1s9Vd-5i-XPATbOHKAfIsrbP5McFZ_gp6/view": "Autorská ukázka Complete Class Compendium — tabulka Multiclassing a použití v 5.5e (str. 5)"
+    },
+    "podtridy_index": {
+      "Abomination": "Přijímá podobu oživeného mrtvého.",
+      "Horror": "Využívá psionické schopnosti.",
+      "Nightmare": "Čerpá ze stínů.",
+      "Ooze": "Přetváří se v beztvarou bytost.",
+      "Vampire": "Osvojuje si schopnosti upířího predátora.",
+      "Werecreature": "Přijímá jednu z pěti forem lykantropie; jejich seznam není ověřený."
+    }
+  },
+  "Psion": {
+    "koncept": "Psion dosahuje neobvyklých účinků tréninkem mysli. Vedle kouzel využívá vlastní zdroj psionické energie a může své nadání vést například k telepatii nebo přesunu v prostoru. Tento přehled patří k prvnímu veřejnému playtestu z roku 2025; pozdější revize UA některé schopnosti mění.",
+    "citace": {
+      "https://media.dndbeyond.com/compendium-images/ua/the-psion/mXCPWlh2yy5tBKqP/UA2025-ThePsion.pdf": "První veřejný playtest Psion (květen 2025) — Wizards of the Coast"
+    },
+    "podtridy_index": {
+      "Metamorph": "Mění vlastní tělo psionickou silou.",
+      "Psi Warper": "Ohýbá prostor a přesouvá se v něm.",
+      "Psykinetic": "Působí silou mysli na hmotu a nepřátele.",
+      "Telepath": "Spojuje mysli a ovlivňuje druhé skrze telepatii."
+    },
+    "core": {
+      "Saving Throw Proficiencies": "Intelligence and Wisdom",
+      "Armor Training": "Žádné",
+      "Weapon Proficiencies": "Simple weapons"
+    },
+    "stupne": {
+      "1": "Spellcasting, Psionic Power, Subtle Telekinesis",
+      "2": "Psionic Discipline, Psionic Modes",
+      "3": "Psion Subclass",
+      "4": "Ability Score Improvement",
+      "5": "Psionic Restoration",
+      "6": "Subclass Feature",
+      "7": "Psionic Surge",
+      "8": "Ability Score Improvement",
+      "9": "—",
+      "10": "Psionic Discipline, Subclass Feature",
+      "11": "—",
+      "12": "Ability Score Improvement",
+      "13": "—",
+      "14": "Subclass Feature",
+      "15": "—",
+      "16": "Ability Score Improvement",
+      "17": "Psionic Discipline",
+      "18": "—",
+      "19": "Epic Boon",
+      "20": "Enkindled Lifeforce"
+    }
+  },
+  "Pugilist": {
+    "koncept": "Pugilist je rváč, který se prosazuje pěstmi a tvrdohlavostí spíš než školenou mystikou. Pod tlakem se nevzdává; Moxie vystihuje rezervu, ze které v těžkém střetu znovu čerpá. Podpovolání umožňují mít za vzor zápasníka, ochránce ulice nebo třeba bojovníka se psem.",
+    "citace": {
+      "https://www.dndbeyond.com/posts/2130-the-pugilist-class-comes-brawling-onto-d-d-beyond": "Postup povolání a ukázková postava — D&D Beyond",
+      "https://runerollers.com/apps/platform/library/classes/pugilist-pugilist2024": "Základní údaje a schopnosti povolání a podpovolání — RuneRollers",
+      "https://dungeonmister.com/guides/classes-in-dungeons-dragons/pugilist-subclass-guide-dnd-2024/": "Přehled podpovolání — Dungeon Mister",
+      "https://www.sterlingvermin.com/store/p/the-pugilist-class": "Vydavatel a podpovolání samostatné edice"
+    },
+    "podtridy_index": {
+      "Dog & Hound": "Spolupracuje při boji se psím společníkem.",
+      "Hand of Dread": "Přidává ke rvačce vliv zlověstné nadpřirozené moci.",
+      "Piss and Vinegar": "Brání se nečistými triky a znejišťuje soupeře.",
+      "Squared Circle": "Specializuje se na zápas a ovládnutí soupeře zblízka.",
+      "Street Saint": "Používá svou odolnost v roli ochránce utlačovaných.",
+      "Sweet Science": "Boxuje holými pěstmi, odráží rány protiútokem a hledá příležitost ke knockoutu."
+    },
+    "hit_die": 10,
+    "core": {
+      "Saving Throw Proficiencies": "Strength, Constitution"
+    },
+    "stupne": {
+      "1": "Fisticuffs, Iron Chin",
+      "2": "Bloodied but Unbowed, Moxie, Swagger Streak",
+      "3": "Heavy Hitter, Pugilist Subclass",
+      "4": "Ability Score Improvement, Dig Deep",
+      "5": "Extra Attack, Haymaker",
+      "6": "Moxie-Fueled Fists, Subclass Feature",
+      "7": "Down But Not Out",
+      "8": "Ability Score Improvement",
+      "9": "School of Hard Knocks",
+      "10": "Herculean, Shake It Off",
+      "11": "Subclass Feature",
+      "12": "Ability Score Improvement",
+      "13": "Dig Deeper",
+      "14": "Unbreakable",
+      "15": "Pugnacious",
+      "16": "Ability Score Improvement",
+      "17": "Subclass Feature",
+      "18": "Fighting Spirit",
+      "19": "Epic Boon",
+      "20": "Peak Physical Condition"
+    }
+  },
+  "Scourge": {
+    "koncept": "Scourge stojí vpředu a mění strach v nástroj, kterým omezuje protivníky. Zakázaná moc je pro něj prostředkem, ne nutně důvodem hrát padoucha. Charakter lze vést jako děsivého strážce nebo jako někoho, kdo se teprve učí nést cenu zvoleného znamení.",
+    "citace": {
+      "https://itsbooda.itch.io/the-scourge-class-dnd-55e": "Autorská ukázka na itch.io — strany 2–4 a 7 v galerii"
+    },
+    "stupne": {
+      "1": "Great Weapon Warrior, Strike Fear, Weapon Mastery",
+      "2": "Dreadnought, Imposing Figure",
+      "3": "Scourge Subclass",
+      "4": "Ability Score Improvement",
+      "5": "Extra Attack, Fearmonger",
+      "6": "Subclass Feature",
+      "7": "Undaunted",
+      "8": "Ability Score Improvement",
+      "9": "Dreadnought Improvement",
+      "10": "Subclass Feature",
+      "11": "Spreading Terror",
+      "12": "Ability Score Improvement",
+      "13": "Grim Endurance",
+      "14": "Subclass Feature",
+      "15": "Malefic Mettle",
+      "16": "Ability Score Improvement",
+      "17": "Dreadnought Improvement",
+      "18": "Subclass Feature",
+      "19": "Epic Boon",
+      "20": "Hand of Cruelty"
+    },
+    "podtridy_index": {
+      "Mark of the Aberrant Host": "Motivem je soužití s cizorodou silou.",
+      "Mark of the Cursebearer": "Staví postavu kolem nesené kletby.",
+      "Mark of the Dread Order": "Rytíř obávaného řádu rozšiřuje Strike Fear na více cílů a trestá tvory, kteří se bojí v jeho Aura of Dread.",
+      "Mark of the Hellbound": "Spojuje její schopnosti s pekelnou mocí.",
+      "Mark of the Soul Broker": "Pracuje s motivem obchodování s dušemi."
+    },
+    "core": {
+      "Primary Ability": "Strength a Constitution",
+      "Saving Throw Proficiencies": "Strength a Constitution",
+      "Armor Training": "Light, Medium a Heavy",
+      "Weapon Proficiencies": "Simple a Martial",
+      "Tool Proficiencies": "Žádné"
+    }
+  },
+  "Scrapper": {
+    "koncept": "Scrapper si pomáhá konstrukty a podomácku upravenou technikou. Je to postava do světa, kde se vznešená magie potkává s párou, provizorními opravami a použitelným šrotem. Na výpravě se nejlépe cítí tam, kde je třeba něco přestavět, obejít nebo rozpohybovat.",
+    "citace": {
+      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
+      "https://mikemyler.com/2026/01/26/class-drilldown-scrapper/": "Autorský přehled mechanik — Mike Myler",
+      "https://drive.google.com/file/d/1s9Vd-5i-XPATbOHKAfIsrbP5McFZ_gp6/view": "Autorská ukázka Complete Class Compendium — tabulka Multiclassing a použití v 5.5e (str. 5)"
+    },
+    "podtridy_index": {
+      "Roboranger": "Specializuje se na boj s Constructs.",
+      "Trapper": "Nasazuje bojové věže.",
+      "Weaponeer": "Staví a upravuje výzbroj."
+    }
+  },
+  "Sigilsmith": {
+    "koncept": "Sigilsmith chápe bojiště jako síť polí, na která může zapsat magické vzory. Záleží mu na tom, kudy se kdo pohne a zda šlápne na značku připravenou pro něj. Podle podpovolání se může pustit do očarování výzbroje, pastí nebo ochrany místa a spojenců.",
+    "citace": {
+      "https://autumnbauman.com/wp-content/uploads/2025/08/Sigilsmith-DnD-class-by-Autumn-Bauman.pdf": "Autorský dokument pro 5.0 a 5.5 (PDF)"
+    },
+    "core": {
+      "Primary Ability": "Intelligence",
+      "Saving Throw Proficiencies": "Intelligence, Dexterity",
+      "Armor Training": "Light armor, Medium armor, Shields",
+      "Weapon Proficiencies": "Simple weapons"
+    },
+    "stupne": {
+      "1": "Sigilsmithing, Spellcasting, Stage I Sigils",
+      "2": "Sigilology",
+      "3": "Sigil Foundry",
+      "4": "Ability Score Improvement",
+      "5": "—",
+      "6": "Foundry Feature",
+      "7": "Stage II Sigils",
+      "8": "Ability Score Improvement",
+      "9": "—",
+      "10": "Foundry Feature",
+      "11": "Advanced Sigilology",
+      "12": "Ability Score Improvement",
+      "13": "—",
+      "14": "Foundry Feature",
+      "15": "Stage III Sigils",
+      "16": "Ability Score Improvement",
+      "17": "—",
+      "18": "Symbol",
+      "19": "Ability Score Improvement",
+      "20": "Sigil Doubling"
+    },
+    "podtridy_index": {
+      "Sigilforger": "Vkládá značky do zbraní a zbrojí.",
+      "Trapsmith": "Láká nepřátele do skrytých značek a pastí.",
+      "Warden": "Značkami chrání prostor a podporuje ohrožené spojence."
+    }
+  },
+  "Speedster": {
+    "koncept": "Speedster staví hrdinství na tom, že dorazí tam, kde je zapotřebí, dřív než ostatní. Rychlost tu není jen doplněk postavy: kolem ní se točí její bojový projev i dobrodružné situace. V klasické fantasy může jeho talent působit jako dar boha cest, v pulpové hře jako výsledek podivné nehody.",
+    "citace": {
+      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
+      "https://mikemyler.com/2026/01/27/class-drilldown-speedster/": "Autorský přehled mechanik — Mike Myler",
+      "https://drive.google.com/file/d/1s9Vd-5i-XPATbOHKAfIsrbP5McFZ_gp6/view": "Autorská ukázka Complete Class Compendium — tabulka Multiclassing a použití v 5.5e (str. 5)"
+    },
+    "podtridy_index": {
+      "Deft Dodger": "Sází na úhyb a předbíhání protivníka.",
+      "Marathoner": "Sdílí rychlost se spojenci.",
+      "Quick Killer": "Využívá rychlost k posílení útoků."
+    }
+  },
+  "Vagabond": {
+    "koncept": "Vagabond je ošlehaný tulák, jehož zkušenost vyrostla z nebezpečných cest. V boji má taktiky a občas riskuje přepětí tam, kde by lépe zásobený bojovník mohl ustoupit. Jeho minulost může zůstat tajemstvím i před družinou, takže cesta je zároveň prostorem pro postupné odhalování.",
+    "core": {
+      "Saving Throw Proficiencies": "Strength and Constitution",
+      "Armor Training": "Light, Medium, and Heavy armor and Shields",
+      "Weapon Proficiencies": "Simple and Martial weapons"
+    },
+    "stupne": {
+      "1": "Secret, Battle Tactics, Weapon Mastery",
+      "2": "Breather, Desperate Attack",
+      "3": "Vagabond Subclass, Overexertion",
+      "4": "Ability Score Improvement",
+      "5": "Extra Attack",
+      "6": "Subclass feature",
+      "7": "Mettle",
+      "8": "Ability Score Improvement",
+      "9": "Last Stand",
+      "10": "Subclass feature",
+      "11": "Desperate Fury",
+      "12": "Ability Score Improvement",
+      "13": "Tenacity",
+      "14": "Subclass feature",
+      "15": "Desperate Survival",
+      "16": "Ability Score Improvement",
+      "17": "Deft Maneuver",
+      "18": "Wayworn",
+      "19": "Epic Boon",
+      "20": "Martial Recovery"
+    },
+    "citace": {
+      "https://magehandpress.com/2025/09/ronin-5e2024/": "Podpovolání Ronin — Mage Hand Press"
+    },
+    "podtridy_index": {
+      "Rōnin": "Pojímá tuláka jako potulného šermíře bez pána.",
+      "Houndmaster": "Putuje po boku věrného psa.",
+      "Mage Brand": "Používá vypálené runy jako zdroj drobné magie."
+    }
+  },
+  "Warden": {
+    "koncept": "Warden hledá místo, které je třeba za každou cenu udržet. Dokáže vyvolat tlak na nepřítele a současně přerušit jeho plán, když míří na zranitelnějšího spojence. V družině proto funguje jako aktivní ochránce, nejen jako postava s vysokou odolností.",
+    "core": {
+      "Saving Throw Proficiencies": "Strength and Constitution",
+      "Armor Training": "Light, Medium, and Heavy armor and Shields",
+      "Weapon Proficiencies": "Simple and Martial weapons"
+    },
+    "stupne": {
+      "1": "Fighting Style, Sentinel’s Stand, Weapon Mastery",
+      "2": "Guardian Tactics, Unyielding Resolve",
+      "3": "Warden Subclass",
+      "4": "Ability Score Improvement",
+      "5": "Extra Attack, Interrupt",
+      "6": "Subclass feature",
+      "7": "Mettle",
+      "8": "Ability Score Improvement",
+      "9": "Survive",
+      "10": "Subclass feature",
+      "11": "Sentinel’s Strike",
+      "12": "Ability Score Improvement",
+      "13": "Font of Life",
+      "14": "Extended Tactics",
+      "15": "Improved Resolve",
+      "16": "Ability Score Improvement",
+      "17": "Subclass feature",
+      "18": "Sentinel’s Soul",
+      "19": "Epic Boon",
+      "20": "Legendary Resistance"
+    },
+    "citace": {
+      "https://magehandpress.com/2025/08/beastblood-guardian-5e2024/": "Podpovolání Beastblood Guardian — Mage Hand Press"
+    },
+    "podtridy_index": {
+      "Beastblood Guardian": "Čerpá při ochraně druhých ze zvířecí síly.",
+      "Grey Watchman": "Brání svěřené místo pomocí bojových manévrů.",
+      "Verdant Protector": "Bere sílu z lesa, který se zavázal chránit."
+    }
+  },
+  "Warmage": {
+    "koncept": "Warmage se specializuje na drobná kouzla do té míry, že se stávají hlavním pracovním nástrojem. Místo hromadění kouzel nejvyšší úrovně si osvojuje triky pro opakované a taktické použití cantripů. Sedí k hráči, kterého baví zvládnout omezený repertoár do hloubky.",
+    "core": {
+      "Saving Throw Proficiencies": "Constitution and Intelligence",
+      "Armor Training": "Light armor",
+      "Weapon Proficiencies": "Simple weapons",
+      "Tool Proficiencies": "Jedna sada Gaming Set dle výběru"
+    },
+    "stupne": {
+      "1": "Spellcasting, Arcane Initiation, Warmage Edge",
+      "2": "Reliable Cantrip, Warmage Tricks",
+      "3": "Warmage Subclass",
+      "4": "Ability Score Improvement",
+      "5": "Arcane Surge",
+      "6": "Tactical Insight",
+      "7": "Subclass feature",
+      "8": "Ability Score Improvement",
+      "9": "—",
+      "10": "Subclass feature",
+      "11": "Arcane Surge Improvement",
+      "12": "Ability Score Improvement",
+      "13": "—",
+      "14": "Strategic Deflection",
+      "15": "Subclass feature",
+      "16": "Ability Score Improvement",
+      "17": "—",
+      "18": "Subclass feature",
+      "19": "Epic Boon",
+      "20": "Master Warmage"
+    },
+    "citace": {
+      "https://magehandpress.com/2025/02/house-of-pawns-5e2024/": "Podpovolání House of Pawns — Mage Hand Press"
+    },
+    "podtridy_index": {
+      "House of Pawns": "Soustředí se na praktické využití základních cantripů v boji.",
+      "House of Bishops": "Vedle cantripů se učí sesílat kouzla ze slotů.",
+      "House of Kings": "Vede spojence a používá bojové manévry.",
+      "House of Knights": "Působí v přední linii a nosí Heavy armor.",
+      "House of Rooks": "Využívá magii k utajení, špionáži a přepadům."
+    }
+  },
+  "Witch": {
+    "koncept": "Witch pracuje s kletbami a s familiárem stejně přirozeně jako s kouzly. V souboji může oslabovat protivníky a určovat, kterému z nich se bude družina věnovat. Společensky jde často o postavu mimo hlavní proud, což nabízí dobrodružství kolem pověsti a ceny pomoci.",
+    "core": {
+      "Saving Throw Proficiencies": "Wisdom and Charisma",
+      "Armor Training": "Light armor",
+      "Weapon Proficiencies": "Simple weapons",
+      "Tool Proficiencies": "Herbalism Kit"
+    },
+    "stupne": {
+      "1": "Spellcasting, Witch’s Curse, Hexes",
+      "2": "Cackle, Familiar",
+      "3": "Witch Subclass",
+      "4": "Ability Score Improvement",
+      "5": "Insidious Spell",
+      "6": "Subclass feature",
+      "7": "Improved Familiar",
+      "8": "Ability Score Improvement",
+      "9": "Hastened Hex",
+      "10": "Subclass feature",
+      "11": "Grand Hex",
+      "12": "Ability Score Improvement",
+      "13": "Grand Hex",
+      "14": "Subclass feature",
+      "15": "Grand Hex",
+      "16": "Ability Score Improvement",
+      "17": "Grand Hex",
+      "18": "Vengeful Curse",
+      "19": "Epic Boon",
+      "20": "Hexmaster"
+    },
+    "citace": {
+      "https://magehandpress.com/2025/01/red-magic-5e2024/": "Podpovolání Red Magic — Mage Hand Press"
+    },
+    "podtridy_index": {
+      "Red Magic": "Zaměřuje se na ničivější stránku čarodějčiny magie.",
+      "Black Magic": "Soustředí se na nekromancii a utrpení.",
+      "Green Magic": "Čerpá magii z rostlin, zvířat a přírody.",
+      "White Magic": "Specializuje se na léčivou a obnovující magii."
+    }
+  }
+}

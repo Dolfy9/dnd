@@ -14,10 +14,14 @@ describe("species imagery", () => {
     act(() => { tree = create(speciesCard(["0.thumb.webp", "1.thumb.webp"])); });
     expect(tree!.root.findByType("img").props.src).toBe("0.thumb.webp");
     const next = () => tree!.root.findAllByType("button").find(b => b.props["aria-label"] === "Další obrázek: Elf")!;
+    const article = tree!.root.findByType("article");
+    expect(article.findAllByType("button")).toHaveLength(2);
     act(() => next().props.onClick());
     expect(tree!.root.findByType("img").props.src).toBe("1.thumb.webp");
     act(() => next().props.onClick());
     expect(tree!.root.findByType("img").props.src).toBe("0.thumb.webp");
+    act(() => article.props.onKeyDown({ key: "ArrowLeft", preventDefault() {} }));
+    expect(tree!.root.findByType("img").props.src).toBe("1.thumb.webp");
     expect(tree!.root.findByType("a").props.href).toBe("/p/Elf");
     expect(tree!.root.findByType("a").findAllByType("button")).toHaveLength(0);
     act(() => tree!.unmount());
@@ -44,6 +48,10 @@ describe("species imagery", () => {
     expect(tree!.root.findByType("dialog").findByType("img").props.src).toBe("1.webp");
     act(() => tree!.root.findByType("dialog").props.onKeyDown({ key: "ArrowRight", preventDefault() {} }));
     expect(tree!.root.findByType("dialog").findByType("img").props.src).toBe("0.webp");
+    const arrows = tree!.root.findByProps({ className: "image-arrows" });
+    expect(arrows.findAllByType("button")).toHaveLength(2);
+    act(() => arrows.findAllByType("button")[0].props.onClick());
+    expect(tree!.root.findByType("dialog").findByType("img").props.src).toBe("1.webp");
     act(() => tree!.root.findByType("dialog").props.onCancel());
     expect(node.close).toHaveBeenCalledOnce();
     act(() => tree!.unmount());

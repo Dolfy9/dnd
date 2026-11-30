@@ -14,9 +14,11 @@ from urllib.parse import quote
 
 from markdown.extensions.toc import slugify_unicode, unique
 
-from . import db, render
+from . import book_index, db, render
 from .config import ROOT
 from .catalog_images import rule_images
+from .item_aliases import ITEM_ALIASES
+from .item_prices import item_price, price_label
 
 A = ROOT / "web" / "assets"
 PHB_TRIDY = ["Barbarian", "Bard", "Cleric", "Druid", "Fighter", "Monk", "Paladin",
@@ -156,15 +158,25 @@ def _rows(kind: str) -> list[tuple[str, str, dict]]:
     for r in db.connect().execute("SELECT key,name,data FROM rules WHERE kind=? ORDER BY name", (kind,)):
         d = db.jload(r["data"]) or {}
         if allowed(d):
+            if kind == "item":
+                d = item_price(r["name"], d)
             out.append((r["key"], r["name"], d))
+    if kind in ("monster", "class"):
+        existing = {book_index.name_key(name) for _, name, _ in out}
+        out.extend(row for row in book_index.rows(kind) if book_index.name_key(row[1]) not in existing)
+        out.sort(key=lambda row: row[1].casefold())
     return out
 
 
 def _row(kind: str, key: str):
     r = db.connect().execute("SELECT key,name,data FROM rules WHERE kind=? AND key=?", (kind, key)).fetchone()
     if not r:
+        if kind in ("monster", "class"):
+            return next((row for row in book_index.rows(kind) if row[0] == key), None)
         return None
     d = db.jload(r["data"]) or {}
+    if kind == "item":
+        d = item_price(r["name"], d)
     return (r["key"], r["name"], d) if allowed(d) else None
 
 
@@ -186,12 +198,22 @@ def _glossary_tag(name: str, d: dict) -> str:
     return d.get("stitek") or ("Condition" if name in UNTAGGED_CONDITIONS else "")
 
 
+def class_category(data: dict) -> str:
+    if data.get("vlastni"):
+        return "Vlastní"
+    if category := data.get("kategorie"):
+        return category
+    if data.get("zdroj") == "Grim Hollow: Player’s Guide (2025)":
+        return "Partnerské"
+    return "Třetí strany" if data.get("treti_strana") else "Oficiální"
+
+
 _CATALOG_FIELDS = {
     "spell": ("skola", "cas", "dosah", "slozky", "trvani", "koncentrace", "ritual", "vyssi_urovne"),
     "monster": ("velikost", "typ", "hp", "ac", "zarovnani", "rychlost", "xp", "iniciativa", "hp_vzorec",
                 "ac_detail", "atributy", "zachrany", "dovednosti", "jazyky", "imunity", "odolnosti", "zranitelnosti",
                 "smysly", "pasivni_vnimani"),
-    "item": ("kategorie", "druh", "typ", "cena", "vzacnost", "vaha", "attunement", "hmotnost", "naladeni"),
+    "item": ("kategorie", "druh", "typ", "cena", "cena_odhad", "cena_bezcenny", "vzacnost", "vaha", "attunement", "hmotnost", "naladeni"),
     "species": ("velikost", "typ", "rychlost", "delka_zivota", "edice", "rok", "vydavatel", "legacy", "alternativa_2024", "overeno"),
     "class": ("hit_die", "core", "rok", "vydavatel", "overeno"),
     "background": ("feat", "atributy", "dovednosti", "nastroj", "vybava"),
@@ -214,8 +236,12 @@ def _meta(kind: str, name: str, d: dict) -> dict:
         m.update(uroven=_uroven(d), tridy=_split(d.get("tridy")))
     elif kind == "monster":
         m["cr"] = str(d.get("cr", ""))
+    elif kind == "class":
+        m["kategorie"] = class_category(d)
     elif kind == "glossary":
         m.update(stitek=_glossary_tag(name, d) or "—")
+    if d.get("index_knihy"):
+        m["index_knihy"] = True
     return m
 
 
@@ -230,7 +256,7 @@ def _podtitul(kind: str, d: dict) -> str:
     if kind == "species":
         return " · ".join(x for x in (d.get("typ"), d.get("velikost")) if x and x != "neověřeno")
     if kind == "item":
-        return " · ".join(x for x in (d.get("kategorie"), f"{d['cena']} GP" if d.get("cena") else "") if x)
+        return " · ".join(x for x in (d.get("kategorie"), price_label(d)) if x)
     if kind == "monster":
         return f"{d.get('velikost', '')} {d.get('typ', '')}, CR {d.get('cr', '')}"
     if kind == "glossary":
@@ -239,8 +265,12 @@ def _podtitul(kind: str, d: dict) -> str:
 
 
 def _matches(kind: str, name: str, d: dict, vyber: dict | None) -> bool:
-    return all(str(_glossary_tag(name, d) if kind == "glossary" and p == "stitek" else d.get(p, "")) in vals
-               for p, vals in (vyber or {}).items())
+    def value(field):
+        if kind == "glossary" and field == "stitek":
+            return str(_glossary_tag(name, d))
+        raw = str(d.get(field, ""))
+        return raw.casefold() if kind == "monster" and field == "typ" else raw
+    return all(value(field) in vals for field, vals in (vyber or {}).items())
 
 
 def polozky(kind: str, vyber: dict | None = None) -> list[dict]:
@@ -298,8 +328,77 @@ def _statblock(d: dict, lang: str) -> str:
     return out
 
 
+def _index_feature_table(rows: list[tuple[int, str]], en: bool) -> str:
+    levels = "Level" if en else "Úroveň"
+    features = "Features" if en else "Schopnosti"
+    cells = "".join(f"<tr><td>{esc(level)}</td><td>{html}</td></tr>" for level, html in rows)
+    return f"<table class='pr-level'><thead><tr><th>{levels}</th><th>{features}</th></tr></thead><tbody>{cells}</tbody></table>"
+
+
+def _index_class_html(d: dict, lang: str) -> str:
+    en = lang == "en"
+    unknown = "Unverified" if en else "neověřeno"
+    label = "Playtest (UA)" if d.get("kategorie") == "Playtest" else ("Full text in book" if en else "Plný text v knize")
+    core = d["core"]
+    fields = [("Publisher" if en else "Vydavatel", d["vydavatel"]),
+              ("Hit Die", f"d{d['hit_die']}" if d.get("hit_die") else unknown)]
+    for key, cs in (("Primary Ability", "Hlavní atribut"), ("Saving Throw Proficiencies", "Záchranné hody"),
+                    ("Armor Training", "Zbroje"), ("Weapon Proficiencies", "Zbraně"), ("Tool Proficiencies", "Nástroje")):
+        fields.append((key if en else cs, core.get(key) or unknown))
+    levels = d.get("stupne", {})
+    mechanical = d.get("schopnosti_index", {})
+    base = mechanical.get("zaklad", {})
+    overview = mechanical.get("prehled", {})
+    coverage = mechanical.get("omezeni")
+    overview_html = ""
+    if overview:
+        overview_title = "Mechanics without a verified level" if en else "Mechaniky bez ověřené úrovně"
+        overview_html = f"<h3>{overview_title}</h3>" + _props(list(overview.items()))
+    missing = ("Detailed mechanics not verified." if en else "Podrobná mechanika není ověřená.")
+    progress = []
+    for level in range(1, 21):
+        names = levels.get(str(level), unknown)
+        facts = base.get(str(level))
+        if facts:
+            rendered = "<ul>" + "".join(f"<li><strong>{esc(name)}</strong> – {esc(text)}</li>" for name, text in facts.items()) + "</ul>"
+            progress.append((level, esc(names) + rendered))
+        else:
+            progress.append((level, esc(names)))
+    subclasses = d.get("podtridy_index", {})
+    subclass_html = []
+    for name, summary in subclasses.items():
+        subclass = mechanical.get("podtridy", {}).get(name, {})
+        features = subclass.get("schopnosti", [])
+        table = _index_feature_table([(level, f"<strong>{esc(feature)}</strong> – {esc(text)}")
+                                      for level, feature, text in features], en) if features else f"<p>{missing}</p>"
+        source = _related(H.escape(subclass["url"]), "Source" if en else "Zdroj podpovolání") if subclass.get("url") else ""
+        subclass_html.append(f"<details class='pr-calc'><summary>{esc(name)}</summary>"
+                             f"<div class='mk'><p>{esc(summary)}</p>{table}{source}</div></details>")
+    sources = "".join(_related(H.escape(url), title) for url, title in d.get("citace", {}).items())
+    notice = ""
+    if mechanical and d["vydavatel"] == "Mage Hand Press":
+        notice = ("These summaries are not endorsed by Mage Hand Press." if en else
+                  "Tato shrnutí nejsou schválená vydavatelstvím Mage Hand Press.")
+        notice = f"<p>{notice}</p>"
+    base_note = ("Detailed mechanics are not verified for every class." if en else
+                 "Podrobná mechanika není ověřená u všech uvedených schopností.")
+    return (f"<p>{label}: <strong>{esc(d['zdroj'])}</strong>.</p>"
+            + f"<p>{esc(d['koncept'])}</p>" + _props(fields)
+            + (f"<p>{esc(coverage)}</p>" if coverage else "")
+            + overview_html
+            + f'<h3 id="postup">{"Class progression" if en else "Postup povolání"}</h3>'
+            + (f"<p>{base_note}</p>" if levels and not base else "")
+            + _index_feature_table(progress, en)
+            + f'<h3 id="podtridy">{"Subclasses" if en else "Podpovolání"}</h3>'
+            + ("".join(subclass_html) or f"<p>{unknown}</p>")
+            + f'<h3 id="zdroje">{"Sources" if en else "Zdroje"}</h3>' + f"<p>{esc(d['licence'])}</p>"
+            + notice + _related(H.escape(d["url"]), "Open source" if en else "Otevřít zdroj") + sources)
+
+
 def detail_html(kind: str, d: dict, lang: str = "cs") -> str:
     loc = lambda: d.get("cs") if lang == "cs" and d.get("cs") else d.get("text", "")
+    if kind == "class" and d.get("index_knihy"):
+        return _index_class_html(d, lang)
     if kind == "spell":
         return (f"<p class='pr-sub'><i>{esc(d.get('typ') or _uroven(d))}</i></p>"
                 + _props([("Casting Time", d.get("cas")), ("Range", d.get("dosah")), ("Components", d.get("slozky")), ("Duration", d.get("trvani"))])
@@ -319,10 +418,18 @@ def detail_html(kind: str, d: dict, lang: str = "cs") -> str:
         return _rysy(d.get("rysy"), lang, uroven=True)
     if kind == "item":
         att = d.get("attunement") not in (None, "", "False", False)
-        return (_props([("Category", d.get("kategorie")), ("Cost", f"{d['cena']} GP" if d.get("cena") else ""),
+        return (_props([("Category", d.get("kategorie")), ("Cost" if lang == "en" else "Cena", price_label(d, lang)),
                         ("Weight", f"{d['vaha']} lb." if d.get("vaha") else ""), ("Attunement", "yes" if att else "")])
                 + txt(d.get("text"), lang))
     if kind == "monster":
+        if d.get("index_knihy"):
+            label = "Full text in book" if lang == "en" else "Plný text v knize"
+            page = f", {'p.' if lang == 'en' else 'str.'} {d['strana']}" if d.get("strana") else ""
+            link = "Open on D&D Beyond" if lang == "en" else "Otevřít na D&D Beyond"
+            return (f"<p>{label}: <strong>{esc(d['zdroj'])}</strong>{esc(page)}.</p>"
+                    + _props([("Creature Type" if lang == "en" else "Typ", d.get("typ")),
+                              ("Size" if lang == "en" else "Velikost", d.get("velikost")), ("CR", d.get("cr"))])
+                    + _related(H.escape(d["url"]), link))
         return _statblock(d, lang)
     return txt(d.get("text"), lang)
 
@@ -378,6 +485,7 @@ def _expand(sek: dict) -> list[dict]:
                 for t, b in _md_parts(sek["soubor"])]
     if sek["typ"] == "tridy":
         return [{"id": slug(k), "nazev": n, "en": n, "typ": "trida", "trida": k,
+                 "index_knihy": bool(d.get("index_knihy")),
                  "treti_strana": bool(d.get("treti_strana")), "zdroj": d.get("zdroj", "")} for k, n, d in _tridy()]
     return [sek]
 
@@ -393,7 +501,7 @@ def _kap_head(k: dict) -> dict:
 
 def obsah() -> dict:
     return {"kapitoly": [{**_kap_head(k), "sekce": [
-        {x: s.get(x) for x in ("id", "nazev", "en", "typ", "treti_strana", "trida") if s.get(x) is not None} for s in k["sekce"]],
+        {x: s.get(x) for x in ("id", "nazev", "en", "typ", "treti_strana", "trida", "index_knihy") if s.get(x) is not None} for s in k["sekce"]],
         **({"prehled": _PREHLED_TRID} if k["id"] == "povolani" else {})}
         for k in struktura()]}
 
@@ -407,7 +515,7 @@ def _related(url: str, label: str) -> str:
 
 
 def _section_rules(s: dict) -> tuple[str | None, dict | None]:
-    if s["typ"] == "trida":
+    if s["typ"] == "trida" and not s.get("index_knihy"):
         return "subclass", {"trida": [s["trida"]]}
     if s["typ"] == "seznam":
         return s["kind"], s.get("vyber")
@@ -530,6 +638,11 @@ def hledat(q: str, offset: int = 0, lang: str = "cs") -> dict:
                     seen.add((kind, key))
                     add(_url(kap, sek, "i-" + key), name, f"{context} · {s['nazev']}", _search_text(data, dictionary))
 
+    for key, name, data in rows.get("item", []):
+        if not data.get("vlastni") and name in ITEM_ALIASES and ("item", key) not in seen:
+            title, alias = ITEM_ALIASES[name]
+            add("/katalog/predmety#" + quote(key, safe=""), title, "Katalog · Magické předměty", name, alias)
+
     results = [r for _, r in sorted(matches, key=lambda match: -match[0])]
     return {"items": results[offset:offset + 25], "total": len(results)}
 
@@ -552,6 +665,8 @@ def _trida_html(key: str, lang: str) -> str:
     if not r:
         return ""
     _, name, d = r
+    if d.get("index_knihy"):
+        return detail_html("class", d, lang)
     core = d.get("core") if isinstance(d.get("core"), dict) else {}
     out = ""
     if core:
@@ -801,7 +916,7 @@ def kalkulacka(data: dict) -> dict:
     celkem = sum(max(1, int(t.get("uroven") or 1)) for t in tridy)
     if celkem > 20:
         chyby.append(f"Součet úrovní je {celkem}; maximum je 20.")
-    rows = {k: d for k, _, d in _rows("class")}
+    rows = {k: d for k, _, d in _rows("class") if not d.get("index_knihy")}
     for t in tridy:
         if t["trida"] not in rows:
             chyby.append(f"Neznámé povolání: {t['trida']}.")
@@ -902,7 +1017,8 @@ def sekce(kap_id: str, sek_id: str, lang: str = "cs") -> dict | None:
         out["html"] = _glos_link(render.render_markdown(f"web/assets/srd/kapitoly/{s['soubor']}.md", s["body"]))
     elif typ == "trida":
         out["html"] = _trida_html(s["trida"], lang)
-        out["akce"] = {"trida": s["trida"]}
+        if not s["index_knihy"]:
+            out["akce"] = {"trida": s["trida"]}
     elif typ == "glosar":
         rows = {n: (key, d) for key, n, d in _rows("glossary")}
         label = "Rules Glossary" if lang == "en" else "Glosář pravidel"

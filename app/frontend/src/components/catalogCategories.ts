@@ -45,6 +45,7 @@ const definitions: Record<string, Definition> = {
   } },
   spell: { label: "Škola magie", keys: ["skola"] },
   item: { label: "Kategorie předmětu", keys: itemKeys },
+  class: { label: "Typ zdroje", keys: ["kategorie"] },
   feat: { label: "Kategorie featu", keys: ["kategorie", "category"] },
   subclass: { label: "Povolání", keys: ["trida", "class"] },
   glossary: { label: "Typ hesla", keys: ["stitek"] },
@@ -52,6 +53,11 @@ const definitions: Record<string, Definition> = {
   postavy: { label: "Druh postavy", keys: ["druh"] },
   druhy: speciesType,
   species: speciesType,
+};
+
+const categoryOrder: Record<string, string[]> = {
+  monster: Object.values(creatures),
+  class: ["Oficiální", "Partnerské", "Třetí strany", "Playtest"],
 };
 
 export type CatalogCategory<T> = {
@@ -68,7 +74,7 @@ export function catalogCategory<T>(kind: string, data: (row: T) => CatalogValues
   return {
     label: definition.label,
     fields: kind === "item" ? [...itemKeys, "vzacnost"] : definition.keys,
-    order: kind === "monster" ? Object.values(creatures) : undefined,
+    order: categoryOrder[kind],
     item: kind === "item" ? item => {
       const row = data(item);
       const title = name?.(item).trim() || "";

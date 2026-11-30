@@ -11,7 +11,7 @@ import { catalogCategory } from "../components/catalogCategories";
 import { catalogColumns, type CatalogValues } from "../components/catalogColumns";
 import { catalogIcon } from "../components/catalogIcons";
 
-type Sek = { id: string; nazev: string; en?: string; typ?: string; treti_strana?: boolean; trida?: string };
+type Sek = { id: string; nazev: string; en?: string; typ?: string; treti_strana?: boolean; trida?: string; index_knihy?: boolean };
 type Kap = { id: string; nazev: string; en?: string; cislo?: number; priloha?: string; sekce: Sek[]; prehled?: Sek };
 type Pol = {
   kind: string; key: string; name: string; podtitul: string; zdroj: string;
@@ -465,7 +465,8 @@ export default function Prirucka() {
   useEffect(() => setTocOpen(false), [loc.pathname]);
   const toc = useQuery({ queryKey: ["prirucka-toc"], queryFn: () => get<{ kapitoly: Kap[] }>("/api/prirucka") });
   const kapitoly = toc.data?.kapitoly || [];
-  const tridy = useMemo(() => (kapitoly.find((k) => k.id === "povolani")?.sekce || []).map((s) => s.trida || s.nazev), [kapitoly]);
+  const tridy = useMemo(() => (kapitoly.find((k) => k.id === "povolani")?.sekce || [])
+    .filter(s => !s.index_knihy).map(s => s.trida || s.nazev), [kapitoly]);
 
   return (
     <div className="pr-layout">
