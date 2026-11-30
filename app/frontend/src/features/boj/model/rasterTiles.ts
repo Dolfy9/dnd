@@ -8,8 +8,9 @@ export function rasterTiles(width:number,height:number,viewport:RasterView,quali
   const density=displayW/width*Math.min(2,Math.max(1,viewport.dpr))*quality;
   const left=Math.max(0,(-viewport.view.x-128)/displayW*width),top=Math.max(0,(-viewport.view.y-128)/displayH*height);
   const right=Math.min(width,(-viewport.view.x+viewport.width+128)/displayW*width),bottom=Math.min(height,(-viewport.view.y+viewport.height+128)/displayH*height);
-  const result:RasterTile[]=[],step=4096/density;
-  for(let y=top;y<bottom;y+=step)for(let x=left;x<right;x+=step)result.push({x,y,width:Math.min(step,right-x),height:Math.min(step,bottom-y),density});
+  if(right<=left||bottom<=top)return [];
+  const result:RasterTile[]=[],step=1024/density;
+  for(let y=Math.floor(top/step)*step;y<bottom;y+=step)for(let x=Math.floor(left/step)*step;x<right;x+=step)result.push({x,y,width:Math.min(step,width-x),height:Math.min(step,height-y),density});
   return result;
 }
 

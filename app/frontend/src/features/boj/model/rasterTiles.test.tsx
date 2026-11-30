@@ -28,7 +28,7 @@ it("ponechá starou dlaždici při změně rozlišení i při chybě a uvolní U
   const surface=(v:RasterView)=><RasterViewport.Provider value={v}><StaticMapSurface name="terrain" width={1920} height={1440} revision="same"><rect/></StaticMapSurface></RasterViewport.Provider>;
   await act(async()=>{tree=create(surface(view));});
   expect(tree!.root.findAllByType("image").some(i=>i.props.href==="blob:first")).toBe(true);
-  let resolve!:(value:string)=>void;vi.mocked(rasterizeAtmosphere).mockImplementation(()=>new Promise(r=>{resolve=r;}));
+  let resolve!:(value:string)=>void;const pending=new Promise<string>(r=>{resolve=r;});vi.mocked(rasterizeAtmosphere).mockReturnValue(pending);
   const next={...view,view:{...view.view,k:1}};
   await act(async()=>tree!.update(surface(next)));
   expect(tree!.root.findAllByType("image").some(i=>i.props.href==="blob:first")).toBe(true);
@@ -56,9 +56,23 @@ it("kamera mění DOM v rAF bez React renderu a rozlišení potvrdí až po 200 
   expect(camera.feed.current()).toEqual({x:20,y:30,k:2});expect(observed[observed.length-1]).toEqual({x:20,y:30,k:2});
   expect(renders).toBe(baseline);expect(group.setAttribute).toHaveBeenLastCalledWith("transform","translate(20,30) scale(2)");
   act(()=>{vi.advanceTimersByTime(184);});expect(renders).toBe(baseline+1);
+  expect(observed).toHaveLength(1);
   act(()=>{camera.setView({x:NaN,y:0,k:0});vi.advanceTimersByTime(250);});expect(renders).toBe(baseline+1);
   act(()=>{handlers.pointerdown({pointerId:1});camera.setView({x:40,y:0,k:2});vi.advanceTimersByTime(600);});expect(renders).toBe(baseline+1);
   act(()=>{handlers.pointerup({pointerId:1});vi.advanceTimersByTime(200);});expect(renders).toBe(baseline+2);
+  act(()=>tree!.unmount());
+});
+it("při posunu používá stálou mřížku a znovu použije hotové dlaždice, nikoli artwork",async()=>{
+  vi.spyOn(URL,"revokeObjectURL").mockImplementation(()=>{});
+  vi.mocked(rasterizeAtmosphere).mockImplementation(async()=>`blob:${vi.mocked(rasterizeAtmosphere).mock.calls.length}`);
+  const v={...view,px:24,dpr:1,width:400,height:300,view:{x:0,y:0,k:1}};
+  const surface=(x:number,revision="red")=><RasterViewport.Provider value={{...v,view:{...v.view,x}}}><StaticMapSurface name="scene" revision={revision} width={1920} height={1440}><rect fill={revision}/></StaticMapSurface></RasterViewport.Provider>;
+  let tree:ReturnType<typeof create>;await act(async()=>{tree=create(surface(0));});
+  const count=vi.mocked(rasterizeAtmosphere).mock.calls.length;
+  await act(async()=>tree!.update(surface(-100)));expect(rasterizeAtmosphere).toHaveBeenCalledTimes(count);
+  await act(async()=>tree!.update(surface(-1000)));expect(rasterizeAtmosphere).toHaveBeenCalledTimes(count+1);
+  await act(async()=>tree!.update(surface(0)));expect(rasterizeAtmosphere).toHaveBeenCalledTimes(count+1);
+  await act(async()=>tree!.update(surface(0,"blue")));expect(vi.mocked(rasterizeAtmosphere).mock.calls.length).toBeGreaterThan(count+1);
   act(()=>tree!.unmount());
 });
 it("ponechá i celomapový náhled do připravené náhrady a URL uvolní až po změně DOM",async()=>{

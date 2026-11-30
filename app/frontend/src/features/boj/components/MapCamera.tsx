@@ -18,8 +18,8 @@ export function useMapCamera(initial:CameraView,px:number){
     node.querySelectorAll<HTMLElement>(".map-scene-board").forEach(board=>{board.style.transform=`translate(${v.x}px,${v.y}px) scale(${v.k*px/24})`;});
     const tokens=node.querySelector<HTMLElement>('[data-tactical-surface="tokens"]');
     if(tokens){const p=painted.current,k=v.k/p.k;tokens.style.transformOrigin="0 0";tokens.style.transform=`translate(${v.x-p.x*k}px,${v.y-p.y*k}px) scale(${k})`;}
-    displayed.current=v;
-    listeners.current.forEach(listener=>listener());
+    const previous=displayed.current;displayed.current=v;
+    if(previous.x!==v.x||previous.y!==v.y||previous.k!==v.k)listeners.current.forEach(listener=>listener());
   },[px]);
   const setView=useCallback((next:CameraView | ((previous:CameraView)=>CameraView))=>{
     const target=typeof next==="function"?next(live.current):next;

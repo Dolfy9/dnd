@@ -41,12 +41,13 @@ function ViewportSurface({revision,width,height,children,name,priority=false,qua
   const source=useMemo(()=>renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg" width={width} height={height} viewBox={`0 0 ${width} ${height}`}>{children}</svg>),[revision,width,height]);
   const tiles=rasterTiles(width,height,viewport,quality),key=JSON.stringify(tiles);
   type Bitmap={source:string;key:string;tiles:(RasterTile & {url:string})[]};
+  const cache=useRef(new Map<string,{source:string;tile:Bitmap["tiles"][number]}>());
   const [{bitmap,leaving},setSurface]=useState<{bitmap?:Bitmap;leaving?:Bitmap}>({});
   const urls=useRef(new Set<string>());
   const mask=useId().replace(/:/g,"");
   useEffect(()=>()=>{urls.current.forEach(url=>URL.revokeObjectURL(url));},[]);
   useEffect(()=>{
-    const retained=new Set([...(bitmap?.tiles || []),...(leaving?.tiles || [])].map(t=>t.url));
+    const retained=new Set([...(bitmap?.tiles || []),...(leaving?.tiles || []),...Array.from(cache.current.values(),v=>v.tile)].map(t=>t.url));
     urls.current.forEach(url=>{if(!retained.has(url)){URL.revokeObjectURL(url);urls.current.delete(url);}});
   },[bitmap,leaving]);
   useEffect(()=>{
@@ -59,7 +60,12 @@ function ViewportSurface({revision,width,height,children,name,priority=false,qua
     let active=true;const pending:string[]=[];
     const task=queue.then(async()=>{
       const result=[];
-      for(const tile of tiles){if(!active)return;const url=await rasterizeAtmosphere(tileSvg(source,tile),tile.width,tile.height,tile.density,4096);pending.push(url);result.push({...tile,url});}
+      for(const tile of tiles){
+        if(!active)return;
+        const saved=cache.current.get(JSON.stringify(tile));
+        if(saved?.source===source){result.push(saved.tile);continue;}
+        const url=await rasterizeAtmosphere(tileSvg(source,tile),tile.width,tile.height,tile.density,4096);pending.push(url);result.push({...tile,url});
+      }
       return result;
     });
     queue=task.catch(()=>{});
@@ -67,6 +73,9 @@ function ViewportSurface({revision,width,height,children,name,priority=false,qua
       if(!result){pending.forEach(url=>URL.revokeObjectURL(url));return;}
       if(!active){pending.forEach(url=>URL.revokeObjectURL(url));return;}
       pending.forEach(url=>urls.current.add(url));
+      for(const [id,saved] of cache.current)if(saved.source!==source||saved.tile.density!==tiles[0]?.density)cache.current.delete(id);
+      for(const tile of result){const {url,...bounds}=tile,id=JSON.stringify(bounds);cache.current.delete(id);cache.current.set(id,{source,tile});}
+      while(cache.current.size>16)cache.current.delete(cache.current.keys().next().value!);
       setSurface(state=>({bitmap:{source,key,tiles:result},leaving:crossfade&&state.bitmap?.source!==source?state.bitmap:undefined}));onReady?.(true);
     }).catch(()=>{pending.forEach(url=>URL.revokeObjectURL(url));if(active)onReady?.(true);});
     return()=>{active=false;};

@@ -13,6 +13,8 @@ it("překryje vodu autorskou texturou, mokrým břehem, pěnou a hloubkou",()=>{
   expect(html).toContain('/repo/11_Mapy/deep.webp');expect(html).toContain('operator="erode"');expect(html).toContain('operator="dilate"');expect(html).toContain('stdDeviation="10"');
   expect(html).toContain('radius="19"');expect(html).toContain('feComponentTransfer');expect(html).toContain('#52b8a7');
   expect(html).toContain('/repo/11_Mapy/rock.webp');expect(html).toContain('radius="4.5"');
+  const crypt=renderToStaticMarkup(<WaterSurface map={{...map,id:"katakomby-bezejmennych"}}/>);
+  expect(crypt).toContain('#60948f');expect(crypt).toContain('slope="2.25"');expect(crypt).not.toContain('#52b8a7');
   const mask=renderToStaticMarkup(<WaterDiffuseMask id="water" map={map}/>);expect(mask).toContain('data-water-diffuse-mask');expect(mask).toContain('0 0 0 .94 0');
   const lights=renderToStaticMarkup(<MapAtmosphereArtwork map={{...map,svetla:[{id:"l",x:1,y:1,bright:5,dim:5}]}}/>);
   expect(lights.match(/mask="url\(#.*?ground\)"/g)?.length).toBeGreaterThanOrEqual(2);
