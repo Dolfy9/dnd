@@ -1,0 +1,359 @@
+[
+  {
+    "nazev": "Alchemist",
+    "zdroj": "Valda’s Spire of Secrets — aktualizace 2024 (2026)",
+    "vydavatel": "Mage Hand Press",
+    "rok": 2026,
+    "url": "https://magehandpress.com/2025/02/alchemist-base-class-5e2024/",
+    "kategorie": "Třetí strany",
+    "licence": "Veřejná základní verze a aktualizace ke knize. Otevřená licence k přetisku nebyla doložena.",
+    "hit_die": 8,
+    "core": {
+      "Primary Ability": "Dexterity and Intelligence"
+    }
+  },
+  {
+    "nazev": "Bloodweaver",
+    "zdroj": "Complete Class Compendium (2026)",
+    "vydavatel": "Storytelling Collective / Mike Myler a spoluautoři",
+    "rok": 2026,
+    "url": "https://site.drivethrurpg.com/product/551426/Complete-Class-Compendium",
+    "kategorie": "Třetí strany",
+    "licence": "Placené vydání. Otevřená licence k přetisku nebyla doložena."
+  },
+  {
+    "nazev": "Captain",
+    "zdroj": "Valda’s Spire of Secrets — aktualizace 2024 (2026)",
+    "vydavatel": "Mage Hand Press",
+    "rok": 2026,
+    "url": "https://magehandpress.com/2026/08/custom-character-sheet-captain-5e24/",
+    "kategorie": "Třetí strany",
+    "licence": "Aktualizace ke knize. Otevřená licence k přetisku nebyla doložena."
+  },
+  {
+    "nazev": "Cartomancer",
+    "zdroj": "Legendary Classes: Cartomancer (5.5E) (2026)",
+    "vydavatel": "Legendary Games",
+    "rok": 2026,
+    "url": "https://makeyourgamelegendary.com/product/legendary-classes-cartomancer-5-5e/",
+    "kategorie": "Třetí strany",
+    "licence": "Placené vydání. Otevřená licence k přetisku nebyla doložena."
+  },
+  {
+    "nazev": "Craftsman",
+    "zdroj": "Valda’s Spire of Secrets — aktualizace 2024 (2026)",
+    "vydavatel": "Mage Hand Press",
+    "rok": 2026,
+    "url": "https://magehandpress.com/2026/08/custom-character-sheet-craftsman-5e24/",
+    "kategorie": "Třetí strany",
+    "licence": "Aktualizace ke knize. Otevřená licence k přetisku nebyla doložena."
+  },
+  {
+    "nazev": "Dancer",
+    "zdroj": "Complete Dancer (2026)",
+    "vydavatel": "Mage Hand Press",
+    "rok": 2026,
+    "url": "https://magehandpress.com/2026/06/dancer-base-class-5e2024/",
+    "kategorie": "Třetí strany",
+    "licence": "Základ veřejný, rozšíření placené. Otevřená licence k přetisku nebyla doložena.",
+    "hit_die": 8,
+    "core": {
+      "Primary Ability": "Dexterity and Charisma"
+    }
+  },
+  {
+    "nazev": "Diabolist",
+    "zdroj": "Complete Class Compendium (2026)",
+    "vydavatel": "Storytelling Collective / Mike Myler a spoluautoři",
+    "rok": 2026,
+    "url": "https://site.drivethrurpg.com/product/551426/Complete-Class-Compendium",
+    "kategorie": "Třetí strany",
+    "licence": "Placené vydání. Otevřená licence k přetisku nebyla doložena."
+  },
+  {
+    "nazev": "Doctor",
+    "zdroj": "Complete Class Compendium (2026)",
+    "vydavatel": "Storytelling Collective / Mike Myler a spoluautoři",
+    "rok": 2026,
+    "url": "https://site.drivethrurpg.com/product/551426/Complete-Class-Compendium",
+    "kategorie": "Třetí strany",
+    "licence": "Placené vydání. Otevřená licence k přetisku nebyla doložena."
+  },
+  {
+    "nazev": "Exemplar",
+    "zdroj": "Complete Class Compendium (2026)",
+    "vydavatel": "Storytelling Collective / Mike Myler a spoluautoři",
+    "rok": 2026,
+    "url": "https://site.drivethrurpg.com/product/551426/Complete-Class-Compendium",
+    "kategorie": "Třetí strany",
+    "licence": "Placené vydání. Otevřená licence k přetisku nebyla doložena."
+  },
+  {
+    "nazev": "Feywalker",
+    "zdroj": "Complete Class Compendium (2026)",
+    "vydavatel": "Storytelling Collective / Mike Myler a spoluautoři",
+    "rok": 2026,
+    "url": "https://site.drivethrurpg.com/product/551426/Complete-Class-Compendium",
+    "kategorie": "Třetí strany",
+    "licence": "Placené vydání. Otevřená licence k přetisku nebyla doložena."
+  },
+  {
+    "nazev": "Freak",
+    "zdroj": "Complete Class Compendium (2026)",
+    "vydavatel": "Storytelling Collective / Mike Myler a spoluautoři",
+    "rok": 2026,
+    "url": "https://site.drivethrurpg.com/product/551426/Complete-Class-Compendium",
+    "kategorie": "Třetí strany",
+    "licence": "Placené vydání. Otevřená licence k přetisku nebyla doložena."
+  },
+  {
+    "nazev": "Gemini",
+    "zdroj": "Complete Class Compendium (2026)",
+    "vydavatel": "Storytelling Collective / Mike Myler a spoluautoři",
+    "rok": 2026,
+    "url": "https://site.drivethrurpg.com/product/551426/Complete-Class-Compendium",
+    "kategorie": "Třetí strany",
+    "licence": "Placené vydání. Otevřená licence k přetisku nebyla doložena."
+  },
+  {
+    "nazev": "Gunslinger",
+    "zdroj": "Valda’s Spire of Secrets — aktualizace 2024 (2026)",
+    "vydavatel": "Mage Hand Press",
+    "rok": 2026,
+    "url": "https://magehandpress.com/2025/02/gunslinger-base-class-5e2024/",
+    "kategorie": "Třetí strany",
+    "licence": "Veřejná základní verze a aktualizace ke knize. Otevřená licence k přetisku nebyla doložena.",
+    "hit_die": 8,
+    "core": {
+      "Primary Ability": "Dexterity"
+    }
+  },
+  {
+    "nazev": "Hedgewitch",
+    "zdroj": "Hedgewitch (2024)",
+    "vydavatel": "Autumn Bauman",
+    "rok": 2024,
+    "url": "https://autumnbauman.com/hedgewitch-a-new-dd-class/",
+    "kategorie": "Třetí strany",
+    "licence": "Veřejně čitelné. Otevřená licence k přetisku nebyla doložena."
+  },
+  {
+    "nazev": "Investigator",
+    "zdroj": "Valda’s Spire of Secrets — aktualizace 2024 (2026)",
+    "vydavatel": "Mage Hand Press",
+    "rok": 2026,
+    "url": "https://magehandpress.com/2025/04/investigator-base-class-5e2024/",
+    "kategorie": "Třetí strany",
+    "licence": "Veřejná základní verze a aktualizace ke knize. Otevřená licence k přetisku nebyla doložena.",
+    "hit_die": 8,
+    "core": {
+      "Primary Ability": "Dexterity and Intelligence"
+    }
+  },
+  {
+    "nazev": "Kindred",
+    "zdroj": "Vampire: The Masquerade – Bound by Blood (2026)",
+    "vydavatel": "Ghostfire Gaming / White Wolf",
+    "rok": 2026,
+    "url": "https://www.dndbeyond.com/posts/2216-vampire-the-masquerade-bound-by-blood-brings-the",
+    "kategorie": "Partnerské",
+    "licence": "Placené vydání. Otevřená licence k přetisku nebyla doložena."
+  },
+  {
+    "nazev": "Legendary Samurai",
+    "zdroj": "Legendary Samurai (5.5e) (2026)",
+    "vydavatel": "Legendary Games",
+    "rok": 2026,
+    "url": "https://www.5esrd.com/database/class/legendary-samurai-5-5e",
+    "kategorie": "Třetí strany",
+    "licence": "Placené vydání, veřejná referenční stránka. Otevřená licence k přetisku nebyla doložena.",
+    "hit_die": 10,
+    "core": {
+      "Primary Ability": "Charisma and Strength"
+    }
+  },
+  {
+    "nazev": "Legendary Yakuza",
+    "zdroj": "Legendary Yakuza (5.5e) (2026)",
+    "vydavatel": "Legendary Games",
+    "rok": 2026,
+    "url": "https://makeyourgamelegendary.com/product/legendary-yakuza-5-5e/",
+    "kategorie": "Třetí strany",
+    "licence": "Placené vydání, veřejná referenční stránka. Otevřená licence k přetisku nebyla doložena.",
+    "hit_die": 8,
+    "core": {
+      "Primary Ability": "Charisma and Dexterity"
+    }
+  },
+  {
+    "nazev": "Mad Scientist",
+    "zdroj": "Complete Class Compendium (2026)",
+    "vydavatel": "Storytelling Collective / Mike Myler a spoluautoři",
+    "rok": 2026,
+    "url": "https://site.drivethrurpg.com/product/551426/Complete-Class-Compendium",
+    "kategorie": "Třetí strany",
+    "licence": "Placené vydání. Otevřená licence k přetisku nebyla doložena."
+  },
+  {
+    "nazev": "Magus",
+    "zdroj": "The Magus Class (5.5e) (2026)",
+    "vydavatel": "Sterling Vermin Adventuring Co.",
+    "rok": 2026,
+    "url": "https://www.sterlingvermin.com/store/p/the-magus-class-55e",
+    "kategorie": "Partnerské",
+    "licence": "Placené vydání. Otevřená licence k přetisku nebyla doložena."
+  },
+  {
+    "nazev": "Martyr",
+    "zdroj": "Valda’s Spire of Secrets — aktualizace 2024 (2026)",
+    "vydavatel": "Mage Hand Press",
+    "rok": 2026,
+    "url": "https://magehandpress.com/2025/05/martyr-base-class-5e2024/",
+    "kategorie": "Třetí strany",
+    "licence": "Veřejná základní verze a aktualizace ke knize. Otevřená licence k přetisku nebyla doložena.",
+    "hit_die": 12,
+    "core": {
+      "Primary Ability": "Strength or Dexterity and Wisdom"
+    }
+  },
+  {
+    "nazev": "Mechanic",
+    "zdroj": "Complete Class Compendium (2026)",
+    "vydavatel": "Storytelling Collective / Mike Myler a spoluautoři",
+    "rok": 2026,
+    "url": "https://site.drivethrurpg.com/product/551426/Complete-Class-Compendium",
+    "kategorie": "Třetí strany",
+    "licence": "Placené vydání. Otevřená licence k přetisku nebyla doložena."
+  },
+  {
+    "nazev": "Necromancer",
+    "zdroj": "Valda’s Spire of Secrets — aktualizace 2024 (2026)",
+    "vydavatel": "Mage Hand Press",
+    "rok": 2026,
+    "url": "https://magehandpress.com/2025/03/necromancer-base-class-5e2024/",
+    "kategorie": "Třetí strany",
+    "licence": "Veřejná základní verze a aktualizace ke knize. Otevřená licence k přetisku nebyla doložena.",
+    "hit_die": 6,
+    "core": {
+      "Primary Ability": "Intelligence"
+    }
+  },
+  {
+    "nazev": "Occultist",
+    "zdroj": "Complete Class Compendium (2026)",
+    "vydavatel": "Storytelling Collective / Mike Myler a spoluautoři",
+    "rok": 2026,
+    "url": "https://site.drivethrurpg.com/product/551426/Complete-Class-Compendium",
+    "kategorie": "Třetí strany",
+    "licence": "Placené vydání. Otevřená licence k přetisku nebyla doložena."
+  },
+  {
+    "nazev": "Psion",
+    "zdroj": "Unearthed Arcana: Psion (2025)",
+    "vydavatel": "Wizards of the Coast",
+    "rok": 2025,
+    "url": "https://media.dndbeyond.com/compendium-images/ua/the-psion/mXCPWlh2yy5tBKqP/UA2025-ThePsion.pdf",
+    "kategorie": "Playtest",
+    "licence": "Veřejný playtestový dokument, nikoli finální pravidla. Otevřená licence k přetisku nebyla doložena.",
+    "hit_die": 6,
+    "core": {
+      "Primary Ability": "Intelligence"
+    }
+  },
+  {
+    "nazev": "Pugilist",
+    "zdroj": "The Pugilist Class (5.5e) (2026)",
+    "vydavatel": "Sterling Vermin Adventuring Co.",
+    "rok": 2026,
+    "url": "https://www.dndbeyond.com/posts/2130-the-pugilist-class-comes-brawling-onto-d-d-beyond",
+    "kategorie": "Partnerské",
+    "licence": "Placené vydání. Otevřená licence k přetisku nebyla doložena."
+  },
+  {
+    "nazev": "Scourge",
+    "zdroj": "The Scourge Class – DND 5.5E",
+    "vydavatel": "booda",
+    "url": "https://itsbooda.itch.io/the-scourge-class-dnd-55e",
+    "kategorie": "Třetí strany",
+    "licence": "Placené vydání. Otevřená licence k přetisku nebyla doložena."
+  },
+  {
+    "nazev": "Scrapper",
+    "zdroj": "Complete Class Compendium (2026)",
+    "vydavatel": "Storytelling Collective / Mike Myler a spoluautoři",
+    "rok": 2026,
+    "url": "https://site.drivethrurpg.com/product/551426/Complete-Class-Compendium",
+    "kategorie": "Třetí strany",
+    "licence": "Placené vydání. Otevřená licence k přetisku nebyla doložena."
+  },
+  {
+    "nazev": "Sigilsmith",
+    "zdroj": "Sigilsmith (2025)",
+    "vydavatel": "Autumn Bauman",
+    "rok": 2025,
+    "url": "https://autumnbauman.com/sigilsmith-a-new-dd-class/",
+    "kategorie": "Třetí strany",
+    "licence": "Veřejně čitelné. Otevřená licence k přetisku nebyla doložena."
+  },
+  {
+    "nazev": "Speedster",
+    "zdroj": "Complete Class Compendium (2026)",
+    "vydavatel": "Storytelling Collective / Mike Myler a spoluautoři",
+    "rok": 2026,
+    "url": "https://site.drivethrurpg.com/product/551426/Complete-Class-Compendium",
+    "kategorie": "Třetí strany",
+    "licence": "Placené vydání. Otevřená licence k přetisku nebyla doložena."
+  },
+  {
+    "nazev": "Vagabond",
+    "zdroj": "Complete Vagabond (2025)",
+    "vydavatel": "Mage Hand Press",
+    "rok": 2025,
+    "url": "https://magehandpress.com/2025/08/vagabond-base-class-5e2024/",
+    "kategorie": "Třetí strany",
+    "licence": "Základ veřejný, rozšíření placené. Otevřená licence k přetisku nebyla doložena.",
+    "hit_die": 10,
+    "core": {
+      "Primary Ability": "Strength or Dexterity"
+    }
+  },
+  {
+    "nazev": "Warden",
+    "zdroj": "Valda’s Spire of Secrets — aktualizace 2024 (2026)",
+    "vydavatel": "Mage Hand Press",
+    "rok": 2026,
+    "url": "https://magehandpress.com/2025/08/warden-base-class-5e2024/",
+    "kategorie": "Třetí strany",
+    "licence": "Veřejná základní verze a aktualizace ke knize. Otevřená licence k přetisku nebyla doložena.",
+    "hit_die": 10,
+    "core": {
+      "Primary Ability": "Strength and Constitution"
+    }
+  },
+  {
+    "nazev": "Warmage",
+    "zdroj": "Valda’s Spire of Secrets — aktualizace 2024 (2026)",
+    "vydavatel": "Mage Hand Press",
+    "rok": 2026,
+    "url": "https://magehandpress.com/2025/01/warmage-base-class-5e2024/",
+    "kategorie": "Třetí strany",
+    "licence": "Veřejná základní verze a aktualizace ke knize. Otevřená licence k přetisku nebyla doložena.",
+    "hit_die": 8,
+    "core": {
+      "Primary Ability": "Intelligence"
+    }
+  },
+  {
+    "nazev": "Witch",
+    "zdroj": "Valda’s Spire of Secrets — aktualizace 2024 (2026)",
+    "vydavatel": "Mage Hand Press",
+    "rok": 2026,
+    "url": "https://magehandpress.com/2025/01/witch-base-class-5e2024/",
+    "kategorie": "Třetí strany",
+    "licence": "Veřejná základní verze a aktualizace ke knize. Otevřená licence k přetisku nebyla doložena.",
+    "hit_die": 8,
+    "core": {
+      "Primary Ability": "Charisma"
+    }
+  }
+]

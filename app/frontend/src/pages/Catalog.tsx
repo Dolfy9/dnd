@@ -5,7 +5,7 @@ import { BookA } from "lucide-react";
 import { get } from "../api";
 import { PageHeader } from "../components/ui";
 import CatalogView from "../components/CatalogView";
-import { catalogCategory } from "../components/catalogCategories";
+import { catalogCategory, catalogSourceNotice } from "../components/catalogCategories";
 import { catalogColumns, type CatalogValues } from "../components/catalogColumns";
 import { catalogIcon } from "../components/catalogIcons";
 import Markdown from "../components/Markdown";
@@ -123,7 +123,7 @@ function CatalogPage({ kind }: { kind: string }) {
             (row.portret ? [`/repo${encodeURI(String(row.portret))}`] : undefined),
           icon: catalogIcon(def.rule || kind, ruleData(row).skola || ruleData(row).typ || ruleData(row).kategorie || row.typ),
           badge: typeof row.alias === "string" ? <span className="chip">Dříve {row.alias}</span> : undefined,
-          sourceNotice: ruleData(row).index_knihy === true ? BOOK_NOTICE : undefined,
+          sourceNotice: catalogSourceNotice(ruleData(row)),
         })} />
       {selected && def.rule && <RuleDetail key={String(selected.key)} rule={def.rule} row={selected}
         close={() => setSelected(undefined)}

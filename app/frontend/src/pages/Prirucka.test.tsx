@@ -28,6 +28,31 @@ it("marks a book-only animal in the handbook cards", () => {
   act(() => tree.unmount());
 });
 
+it("labels and filters the Psion as a playtest class and links to its class page", () => {
+  vi.mocked(useQuery).mockImplementation(({ queryKey }) => ({
+    data: queryKey[0] === "prirucka-toc" ? { kapitoly: [] } : {
+      kapitola: { nazev: "Povolání" }, sekce: { nazev: "Přehled povolání" }, toc: [], html: "",
+      polozky: [
+        { kind: "class", key: "Psion", name: "Psion", url: "/prirucka/povolani/psion",
+          meta: { index_knihy: true, kategorie: "Playtest", hit_die: 6 } },
+        { kind: "class", key: "Fighter", name: "Fighter", url: "/prirucka/povolani/fighter",
+          meta: { kategorie: "Oficiální", hit_die: 10 } },
+      ],
+    },
+  }) as ReturnType<typeof useQuery>);
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<MemoryRouter initialEntries={["/prirucka/povolani/prehled"]}>
+    <Routes><Route path="/prirucka/:kap/:sek" element={<Prirucka />} /></Routes>
+  </MemoryRouter>); });
+  const filter = tree.root.findAllByType("button").find(button => button.children.includes("Playtest"));
+  expect(filter).toBeDefined();
+  act(() => filter!.props.onClick());
+  expect(tree.root.findByProps({ className: "catalog-card-source" }).children).toEqual(["Playtest (UA)"]);
+  expect(tree.root.findAllByType("a").some(link => link.props.href === "/prirucka/povolani/psion")).toBe(true);
+  expect(tree.root.findAllByType("a").some(link => link.props.href === "/prirucka/povolani/fighter")).toBe(false);
+  act(() => tree.unmount());
+});
+
 it("returns to the first handbook results page when the language or query changes", () => {
   vi.useFakeTimers();
   const searchKeys: unknown[][] = [];

@@ -47,6 +47,33 @@ def test_book_index_cards_are_catalog_only(kind, name, url_part, metadata):
     assert c.get(f"/api/rules/{kind}/{name}").status_code == 404
 
 
+def test_class_index_agrees_across_catalog_handbook_and_details():
+    catalog = c.get("/api/rules/list/class?katalog=true").json()["items"]
+    handbook = c.get("/api/prirucka/povolani/prehled").json()["polozky"]
+    catalog_index = {row["name"]: row for row in catalog if row["data"].get("index_knihy")}
+    handbook_index = {row["name"]: row for row in handbook if row["meta"].get("index_knihy")}
+    assert len(catalog_index) == 34 and catalog_index.keys() == handbook_index.keys()
+    assert {row["data"]["kategorie"] for row in catalog} == {"Oficiální", "Partnerské", "Třetí strany", "Playtest"}
+    assert next(row for row in catalog if row["name"] == "Monster Hunter")["data"]["kategorie"] == "Partnerské"
+    assert all(row["data"]["kategorie"] == handbook_index[name]["meta"]["kategorie"]
+               for name, row in catalog_index.items())
+    assert all(not {"text", "rysy", "tabulka"} & row["data"].keys() for row in catalog_index.values())
+    assert c.get("/api/rules/list/class", params={"q": "psion", "katalog": True}).json()["total"] == 1
+    assert c.get("/api/rules/list/class", params={"q": "psion"}).json()["total"] == 0
+    for name, label, die in [("Psion", "Playtest (UA)", "d6"), ("Dancer", "Plný text v knize", "d8")]:
+        row = catalog_index[name]
+        url = row["url"]
+        assert handbook_index[name]["url"] == url
+        section = c.get(url.replace("/prirucka/", "/api/prirucka/")).json()
+        detail = c.get(f"/api/rules/class/{name}?html=true").json()
+        assert section["html"] == detail["html"]
+        assert label in detail["html"] and die in detail["html"] and row["data"]["url"] in detail["html"]
+        assert "akce" not in section and "polozky" not in section
+    chapter = next(k for k in c.get("/api/prirucka").json()["kapitoly"] if k["id"] == "povolani")
+    assert {s["nazev"] for s in chapter["sekce"] if s.get("index_knihy")} == catalog_index.keys()
+    assert prirucka.kalkulacka({"tridy": [{"trida": "Psion", "uroven": 1}]})["chyby"]
+
+
 def test_book_index_keeps_monster_variants_without_duplicating_item_families():
     variants = c.get("/api/rules/list/monster", params={"q": "Yuan-ti Malison", "katalog": True}).json()["items"]
     assert {r["name"] for r in variants} == {f"Yuan-ti Malison (Type {n})" for n in (1, 2, 3)}

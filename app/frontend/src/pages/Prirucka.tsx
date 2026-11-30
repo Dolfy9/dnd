@@ -7,11 +7,11 @@ import { useApp, isEditor } from "../store";
 import Markdown from "../components/Markdown";
 import MulticlassKalkulacka from "../components/MulticlassKalkulacka";
 import CatalogView from "../components/CatalogView";
-import { catalogCategory } from "../components/catalogCategories";
+import { catalogCategory, catalogSourceNotice } from "../components/catalogCategories";
 import { catalogColumns, type CatalogValues } from "../components/catalogColumns";
 import { catalogIcon } from "../components/catalogIcons";
 
-type Sek = { id: string; nazev: string; en?: string; typ?: string; treti_strana?: boolean; trida?: string };
+type Sek = { id: string; nazev: string; en?: string; typ?: string; treti_strana?: boolean; trida?: string; index_knihy?: boolean };
 type Kap = { id: string; nazev: string; en?: string; cislo?: number; priloha?: string; sekce: Sek[]; prehled?: Sek };
 type Pol = {
   kind: string; key: string; name: string; podtitul: string; zdroj: string;
@@ -280,7 +280,7 @@ function Seznam({ d, lang, secUrl, ctx }: { d: SekData; lang: string; secUrl: st
         href: p.url || (active ? `/prirucka/kouzla/popisy#i-${encodeURIComponent(p.key)}` : undefined),
         open: () => toggle(p), expanded: !!open[p.key],
         icon: catalogIcon(p.kind, p.meta.skola || p.meta.typ || p.meta.kategorie),
-        sourceNotice: p.meta.index_knihy === true ? "Plný text v knize" : undefined,
+        sourceNotice: catalogSourceNotice(p.meta),
         badge: <><Badges p={p} />{ctx.zalozky.some(z => z.url === `${secUrl}#i-${encodeURIComponent(p.key)}`) &&
           <Star size={12} className="text-[var(--accent)]" fill="currentColor" aria-label="V záložkách" />}</>,
       })} />
@@ -466,7 +466,8 @@ export default function Prirucka() {
   useEffect(() => setTocOpen(false), [loc.pathname]);
   const toc = useQuery({ queryKey: ["prirucka-toc"], queryFn: () => get<{ kapitoly: Kap[] }>("/api/prirucka") });
   const kapitoly = toc.data?.kapitoly || [];
-  const tridy = useMemo(() => (kapitoly.find((k) => k.id === "povolani")?.sekce || []).map((s) => s.trida || s.nazev), [kapitoly]);
+  const tridy = useMemo(() => (kapitoly.find((k) => k.id === "povolani")?.sekce || [])
+    .filter(s => !s.index_knihy).map(s => s.trida || s.nazev), [kapitoly]);
 
   return (
     <div className="pr-layout">

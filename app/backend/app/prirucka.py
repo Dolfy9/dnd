@@ -151,21 +151,15 @@ def _num(v):
 
 # ---------- data z rules ----------
 
-def _book_creatures():
-    for facts in book_index.entries("monster"):
-        name = facts["nazev"]
-        yield name, name, {**facts, "index_knihy": True}
-
-
 def _rows(kind: str) -> list[tuple[str, str, dict]]:
     out = []
     for r in db.connect().execute("SELECT key,name,data FROM rules WHERE kind=? ORDER BY name", (kind,)):
         d = db.jload(r["data"]) or {}
         if allowed(d):
             out.append((r["key"], r["name"], d))
-    if kind == "monster":
+    if kind in ("monster", "class"):
         existing = {book_index.name_key(name) for _, name, _ in out}
-        out.extend(row for row in _book_creatures() if book_index.name_key(row[1]) not in existing)
+        out.extend(row for row in book_index.rows(kind) if book_index.name_key(row[1]) not in existing)
         out.sort(key=lambda row: row[1].casefold())
     return out
 
@@ -173,8 +167,8 @@ def _rows(kind: str) -> list[tuple[str, str, dict]]:
 def _row(kind: str, key: str):
     r = db.connect().execute("SELECT key,name,data FROM rules WHERE kind=? AND key=?", (kind, key)).fetchone()
     if not r:
-        if kind == "monster":
-            return next((row for row in _book_creatures() if row[0] == key), None)
+        if kind in ("monster", "class"):
+            return next((row for row in book_index.rows(kind) if row[0] == key), None)
         return None
     d = db.jload(r["data"]) or {}
     return (r["key"], r["name"], d) if allowed(d) else None
@@ -196,6 +190,10 @@ def _uroven(d) -> str:
 
 def _glossary_tag(name: str, d: dict) -> str:
     return d.get("stitek") or ("Condition" if name in UNTAGGED_CONDITIONS else "")
+
+
+def class_category(data: dict) -> str:
+    return data.get("kategorie") or ("Třetí strany" if data.get("treti_strana") else "Oficiální")
 
 
 _CATALOG_FIELDS = {
@@ -226,10 +224,12 @@ def _meta(kind: str, name: str, d: dict) -> dict:
         m.update(uroven=_uroven(d), tridy=_split(d.get("tridy")))
     elif kind == "monster":
         m["cr"] = str(d.get("cr", ""))
-        if d.get("index_knihy"):
-            m["index_knihy"] = True
+    elif kind == "class":
+        m["kategorie"] = class_category(d)
     elif kind == "glossary":
         m.update(stitek=_glossary_tag(name, d) or "—")
+    if d.get("index_knihy"):
+        m["index_knihy"] = True
     return m
 
 
@@ -318,6 +318,16 @@ def _statblock(d: dict, lang: str) -> str:
 
 def detail_html(kind: str, d: dict, lang: str = "cs") -> str:
     loc = lambda: d.get("cs") if lang == "cs" and d.get("cs") else d.get("text", "")
+    if kind == "class" and d.get("index_knihy"):
+        label = "Playtest (UA)" if d.get("kategorie") == "Playtest" else (
+            "Full text in book" if lang == "en" else "Plný text v knize")
+        link = "Open source" if lang == "en" else "Otevřít zdroj"
+        return (f"<p>{label}: <strong>{esc(d['zdroj'])}</strong>.</p>"
+                + _props([("Publisher" if lang == "en" else "Vydavatel", d.get("vydavatel")),
+                          ("Hit Die", f"d{d['hit_die']}" if d.get("hit_die") else ""),
+                          ("Primary Ability" if lang == "en" else "Hlavní atribut", (d.get("core") or {}).get("Primary Ability"))])
+                + f"<p>{esc(d['licence'])}</p>"
+                + _related(H.escape(d["url"]), link))
     if kind == "spell":
         return (f"<p class='pr-sub'><i>{esc(d.get('typ') or _uroven(d))}</i></p>"
                 + _props([("Casting Time", d.get("cas")), ("Range", d.get("dosah")), ("Components", d.get("slozky")), ("Duration", d.get("trvani"))])
@@ -404,6 +414,7 @@ def _expand(sek: dict) -> list[dict]:
                 for t, b in _md_parts(sek["soubor"])]
     if sek["typ"] == "tridy":
         return [{"id": slug(k), "nazev": n, "en": n, "typ": "trida", "trida": k,
+                 "index_knihy": bool(d.get("index_knihy")),
                  "treti_strana": bool(d.get("treti_strana")), "zdroj": d.get("zdroj", "")} for k, n, d in _tridy()]
     return [sek]
 
@@ -419,7 +430,7 @@ def _kap_head(k: dict) -> dict:
 
 def obsah() -> dict:
     return {"kapitoly": [{**_kap_head(k), "sekce": [
-        {x: s.get(x) for x in ("id", "nazev", "en", "typ", "treti_strana", "trida") if s.get(x) is not None} for s in k["sekce"]],
+        {x: s.get(x) for x in ("id", "nazev", "en", "typ", "treti_strana", "trida", "index_knihy") if s.get(x) is not None} for s in k["sekce"]],
         **({"prehled": _PREHLED_TRID} if k["id"] == "povolani" else {})}
         for k in struktura()]}
 
@@ -433,7 +444,7 @@ def _related(url: str, label: str) -> str:
 
 
 def _section_rules(s: dict) -> tuple[str | None, dict | None]:
-    if s["typ"] == "trida":
+    if s["typ"] == "trida" and not s.get("index_knihy"):
         return "subclass", {"trida": [s["trida"]]}
     if s["typ"] == "seznam":
         return s["kind"], s.get("vyber")
@@ -578,6 +589,8 @@ def _trida_html(key: str, lang: str) -> str:
     if not r:
         return ""
     _, name, d = r
+    if d.get("index_knihy"):
+        return detail_html("class", d, lang)
     core = d.get("core") if isinstance(d.get("core"), dict) else {}
     out = ""
     if core:
@@ -827,7 +840,7 @@ def kalkulacka(data: dict) -> dict:
     celkem = sum(max(1, int(t.get("uroven") or 1)) for t in tridy)
     if celkem > 20:
         chyby.append(f"Součet úrovní je {celkem}; maximum je 20.")
-    rows = {k: d for k, _, d in _rows("class")}
+    rows = {k: d for k, _, d in _rows("class") if not d.get("index_knihy")}
     for t in tridy:
         if t["trida"] not in rows:
             chyby.append(f"Neznámé povolání: {t['trida']}.")
@@ -928,7 +941,8 @@ def sekce(kap_id: str, sek_id: str, lang: str = "cs") -> dict | None:
         out["html"] = _glos_link(render.render_markdown(f"web/assets/srd/kapitoly/{s['soubor']}.md", s["body"]))
     elif typ == "trida":
         out["html"] = _trida_html(s["trida"], lang)
-        out["akce"] = {"trida": s["trida"]}
+        if not s["index_knihy"]:
+            out["akce"] = {"trida": s["trida"]}
     elif typ == "glosar":
         rows = {n: (key, d) for key, n, d in _rows("glossary")}
         label = "Rules Glossary" if lang == "en" else "Glosář pravidel"

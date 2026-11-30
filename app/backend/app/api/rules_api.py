@@ -50,6 +50,8 @@ def list_rules(kind: str, q: str = "", sort: str = "name", order: str = "asc",
             continue
         if zdroj == "oficialni" and vlastni:
             continue
+        if kind == "class" and katalog:
+            data["kategorie"] = prirucka.class_category(data)
         item = {"key": r["key"], "name": r["name"], "vlastni": vlastni,
                 "stranka": data.get("stranka"), "data": data}
         if kind == "item" and not vlastni and r["name"] in _ITEM_ALIASES:
@@ -61,12 +63,11 @@ def list_rules(kind: str, q: str = "", sort: str = "name", order: str = "asc",
             items = paginate(items, q=q, q_fields=q_fields, sort="")["items"]
         existing = {book_index.name_key(item["name"]) for item in items}
         search = book_index.name_key(q)
-        for facts in book_index.entries(kind):
-            name = facts["nazev"]
+        for key, name, data in book_index.rows(kind):
             normalized = book_index.name_key(name)
             if normalized not in existing and search in normalized:
-                items.append({"key": name, "name": name, "vlastni": False,
-                              "stranka": None, "data": {**facts, "index_knihy": True}})
+                items.append({"key": key, "name": name, "vlastni": False,
+                              "stranka": None, "data": data})
         q = ""
     result = paginate(items, q=q, q_fields=q_fields, sort=sort, order=order, page=page, size=size)
     if katalog:
@@ -100,6 +101,14 @@ def rule_detail(kind: str, key: str, html: bool = False, u: dict | None = Depend
             "SELECT kind,key,name,data FROM rules WHERE kind=? AND name=? COLLATE NOCASE",
             (kind, key.replace("_", " "))).fetchone()
     if not r:
+        if kind == "class":
+            normalized = book_index.name_key(key.replace("_", " "))
+            for class_key, name, data in book_index.rows(kind):
+                if book_index.name_key(name) == normalized:
+                    result = {"kind": kind, "key": class_key, "name": name, "data": data}
+                    if html:
+                        result["html"] = prirucka.detail_html(kind, data)
+                    return result
         raise HTTPException(404, "položka nenalezena")
     data = db.jload(r["data"])
     if kind == "subclass" and not prirucka.allowed(data):

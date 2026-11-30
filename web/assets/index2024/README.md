@@ -7,3 +7,7 @@ Tyto soubory doplňují katalog o položky, které nejsou v místních datech SR
 - Varianty netvorů vedené samostatně na D&D Beyond mají samostatné karty. Obecné názvy magických předmětů, jejichž varianty už obsahuje místní SRD, se neopakují. Například Deck of Many Things odpovídá položce Mysterious Deck.
 
 Pravidla obou knih vydává Wizards of the Coast. Tento rejstřík ani jeho ilustrace nepřebírají text či ilustrace z knih a nejsou součástí licence SRD 5.2.1.
+
+## Povolání pro D&D 2024
+
+`povolani.json` přidává fakta o samostatných povoláních pro D&D 2024 (5.5e) a samostatně označeném playtestu Psion. Každá karta odkazuje na zdroj a uvádí dostupnost a stav licence. Rok, Hit Die a hlavní atribut se uvádějí jen tam, kde jsou veřejně doložené pro tuto edici; u aktualizace Valda’s Spire of Secrets je rokem rok vydání celé aktualizace. Rejstřík nepřebírá text pravidel.
