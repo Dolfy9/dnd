@@ -335,6 +335,18 @@
    "nazev": "Opracované zdivo katakomb",
    "src": "bojove/textury/kat-wall-top.webp",
    "cells": 4
+  },
+  {
+   "id": "kat-rock-ledge",
+   "nazev": "Skalní hrana",
+   "src": "bojove/textury/kat-rock-ledge.webp",
+   "cells": 4
+  },
+  {
+   "id": "kat-water-deep",
+   "nazev": "Hluboká kryptová voda",
+   "src": "bojove/textury/kat-water-deep.webp",
+   "cells": 4
   }
  ]
 }

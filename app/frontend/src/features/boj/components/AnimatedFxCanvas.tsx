@@ -43,7 +43,27 @@ export const AnimatedFxCanvas=memo(function AnimatedFxCanvas({effects,view,px=24
           const wave=document.createElement("canvas");wave.width=wave.height=96;const waveContext=wave.getContext("2d");if(!waveContext)return;waveContext.drawImage(texture,0,0,96,96);
           for(let i=0;i<8;i++){
             const tile=document.createElement("canvas");tile.width=f.w;tile.height=f.h;const ctx=tile.getContext("2d");if(!ctx)continue;
-            const pattern=ctx.createPattern(wave,"repeat");if(!pattern)continue;ctx.fillStyle=pattern;ctx.save();ctx.translate(i*12,i*12);ctx.fillRect(-96,-96,f.w+192,f.h+192);ctx.restore();ctx.globalCompositeOperation="destination-in";ctx.drawImage(mask,0,0,f.w,f.h);frames.push(tile);
+            const pattern=ctx.createPattern(wave,"repeat");if(!pattern)continue;ctx.fillStyle=pattern;ctx.globalAlpha=.17;ctx.save();ctx.translate(i*12,i*12);ctx.fillRect(-96,-96,f.w+192,f.h+192);ctx.restore();
+            ctx.globalAlpha=1;ctx.save();ctx.translate(-f.x+f.w/2,-f.y+f.h/2);
+            for(const l of f.reflections||[]){
+              if(Math.abs(l.x-f.x)>l.radius+f.w/2||Math.abs(l.y-f.y)>l.radius+f.h/2)continue;
+              ctx.save();
+              if(l.clip?.length){ctx.beginPath();l.clip.forEach(([x,y],j)=>j?ctx.lineTo(x*24,y*24):ctx.moveTo(x*24,y*24));ctx.closePath();ctx.clip();}
+              ctx.strokeStyle=l.color;ctx.lineCap="round";
+              for(let j=-12;j<=12;j++){
+                const yy=(j/16+Math.sin(j*9.1)*.026)*l.radius,t=i*Math.PI/4+j*1.7,span=l.radius*.38*Math.pow(Math.max(0,1-Math.abs(j)/13),1.6)*(1+.2*Math.sin(t));
+                ctx.lineWidth=.7+(1+Math.sin(t*2))*.5;
+                const xx=l.x+Math.sin(t)*span*.3;
+                for(let segment=0;segment<3;segment++){
+                  const shimmer=.4+.6*(1+Math.sin(t+segment*2))/2;
+                  ctx.globalAlpha=Math.min(.95,l.opacity*2.2*Math.pow(1-Math.abs(j)/13,1.5))*shimmer;
+                  const start=xx-span+span*2*segment/3,gap=.12+.15*(1+Math.sin(j*3+segment))/2;
+                  ctx.beginPath();ctx.moveTo(start,l.y+yy);ctx.lineTo(start+span*2/3*(1-gap),l.y+yy+Math.sin(t)*.6);ctx.stroke();
+                }
+              }
+              ctx.restore();
+            }
+            ctx.restore();ctx.globalAlpha=1;ctx.globalCompositeOperation="destination-in";ctx.drawImage(mask,0,0,f.w,f.h);frames.push(tile);
           }
           waterFrames.set(f.id,frames);
           if(waterFrames.size>16){const id=waterFrames.keys().next().value!;waterFrames.delete(id);requested.delete(id);}
@@ -74,7 +94,7 @@ export const AnimatedFxCanvas=memo(function AnimatedFxCanvas({effects,view,px=24
         if(image){
           const im=image as HTMLImageElement,ratio=im.naturalWidth&&im.naturalHeight?Math.min(f.w/im.naturalWidth,f.h/im.naturalHeight):1;
           const w=im.naturalWidth?im.naturalWidth*ratio:f.w,h=im.naturalHeight?im.naturalHeight*ratio:f.h;
-          c.globalCompositeOperation=f.mask?"screen":f.blend || "source-over";c.globalAlpha=f.opacity*alpha*(f.mask ? .18 : pose.opacity);c.drawImage(image,-w/2,-h/2,w,h);
+          c.globalCompositeOperation=f.mask?"screen":f.blend || "source-over";c.globalAlpha=f.opacity*alpha*(f.mask ? .7 : pose.opacity);c.drawImage(image,-w/2,-h/2,w,h);
         }
         c.restore();
       }

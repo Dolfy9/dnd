@@ -13,6 +13,7 @@ import {toggleable} from "../model/sourceState";
 import {SourceArtwork} from "./SourceArtwork";
 import { DOOR_OPEN_ANGLE } from "../model/doorHit";
 import {JoinedWallArtwork} from "./JoinedWallArtwork";
+import {ElevationArtwork} from "./ElevationArtwork";
 
 /** Synchronní cache manifestů — plní ji useAssetManifest/useTextureManifest;
     v editoru i boji se volá dřív, než se renderují vrstvy. */
@@ -57,26 +58,8 @@ export const MapTextureLayer = memo(function MapTextureLayer({ map }: { map: Map
 });
 
 export const MapElevationLayer = memo(function MapElevationLayer({ map }: { map: MapV2 }) {
-  const e = map.vyska;
-  if (!e || !Object.keys(e).length) return null;
-  const vals = Object.values(e);
-  const max = Math.max(...vals.map(Math.abs), 5);
-  return (
-    <g pointerEvents="none">
-      {Object.entries(e).map(([key, v]) => {
-        const [x, y] = key.split(",").map(Number);
-        const a = Math.min(.28, (Math.abs(v) / max) * .28);
-        return (
-          <g key={key}>
-            <rect x={x * PX} y={y * PX} width={PX} height={PX}
-                  fill={v > 0 ? "#fbbf24" : "#1e293b"} opacity={v === 0 ? 0 : a} />
-            {v !== 0 && <text x={x * PX + 2} y={y * PX + 7} fontSize={5.5} fill="#f8fafc"
-                              style={{ paintOrder: "stroke" }} stroke="#0008" strokeWidth={1}>{v > 0 ? `+${v}` : v}</text>}
-          </g>
-        );
-      })}
-    </g>
-  );
+  const {textures,assets}=useMapManifests();
+  return <ElevationArtwork map={map} texture={textures["kat-rock-ledge"]} assets={assets}/>;
 });
 
 const WALL_STYLE: Record<string, { color: string; w: number; dash?: string }> = {

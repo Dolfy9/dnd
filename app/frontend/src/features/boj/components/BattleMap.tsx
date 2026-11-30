@@ -3,6 +3,7 @@
    multi-select, kontextové menu, move&attack preview, metr, FX.
    Všechny mapové popisky jsou counter-scaled → konstantní on-screen velikost. */
 import { useEffect, useMemo, useRef, useState } from "react";
+import {ElevationLabels} from "./ElevationArtwork";
 import type { BattleMapData, StavBoje, Token, AttackDef, FxEvent, EffectPreset } from "../types";
 import TokenCoin, { CoinDefs } from "./TokenCoin";
 import FxLayer from "./FxLayer";
@@ -120,6 +121,7 @@ export default function BattleMap(p: Props) {
   const [showMovement, setShowMovement] = useState(true);
   const [showReach, setShowReach] = useState(false);
   const [showThreat, setShowThreat] = useState(false);
+  const [showElevation,setShowElevation] = useState(false);
   const [chosenAttack, setChosenAttack] = useState<{ source: string; atk: AttackDef } | null>(null);
   useEffect(() => { if (p.hoverAtk && p.sel) setChosenAttack({ source: p.sel, atk: p.hoverAtk }); }, [p.hoverAtk, p.sel]);
   const [areaRotation, setAreaRotation] = useState(0);
@@ -559,7 +561,7 @@ export default function BattleMap(p: Props) {
   return (
     <CameraContext.Provider value={cameraFeed}><StaticRasterReady.Provider value={atmosphereReady}><div ref={cameraRoot} className={`boj-maparea${atmosphereReady?"":" battle-preparing"}`}><RasterViewportProvider view={V} columns={W} rows={H} px={PX}>
       {scene}
-      <div style={{position:"absolute",inset:0,touchAction:"none"}} className={cursorCls} onWheel={onWheel} onPointerDown={down} onPointerMove={queueMove}
+      <div style={{position:"absolute",inset:0,touchAction:"none"}} title={hoverCell&&(!restricted||S.fog?.visible?.[hoverCell.join(",")])&&map.vyska?.[hoverCell.join(",")]!==undefined?`Výška: ${map.vyska![hoverCell.join(",")]} ft`:undefined} className={cursorCls} onWheel={onWheel} onPointerDown={down} onPointerMove={queueMove}
            onPointerUp={up} onDoubleClick={dbl} onPointerLeave={leave} onContextMenu={ctx}>
       <svg ref={svgRef} tabIndex={-1} className={`boj-map ${cursorCls}`} data-tactical-surface="areas">
         <CoinDefs />
@@ -581,6 +583,7 @@ export default function BattleMap(p: Props) {
                   fill="#a78bfa" opacity={0.3} stroke="#a78bfa" strokeWidth={1.5} />
           ))}
           <g className="battle-tactical-cells" mask={liveSvgMask} pointerEvents="none">
+            {showElevation&&<ElevationLabels map={map as MapV2} px={PX}/>}
             {reach.map(({ x, y, dash, cost }) => <rect key={`m${x},${y}`} data-movement={dash ? "dash" : "walk"} data-cost={cost} x={x * PX + 1} y={y * PX + 1} width={PX - 2} height={PX - 2} fill={dash ? "#60a5fa" : "#34d399"} opacity={dash ? .1 : .18} rx={3} />)}
             {meleeCells.map(([x, y]) => <rect key={`r${x},${y}`} data-reach="true" x={x * PX + 2} y={y * PX + 2} width={PX - 4} height={PX - 4} fill="#fbbf2410" stroke="#fbbf24" strokeWidth={1.5} strokeDasharray="4 3" />)}
             {threats.map(([x, y]) => <rect key={`t${x},${y}`} data-threat="true" x={x * PX + 3} y={y * PX + 3} width={PX - 6} height={PX - 6} fill="#fb718525" stroke="#fb7185" strokeWidth={1.2} />)}
@@ -747,6 +750,7 @@ export default function BattleMap(p: Props) {
         <button aria-pressed={showMovement} onClick={() => setShowMovement(v => !v)} title="Zeleně: zbývající pohyb · modře: Dash (Action)">Pohyb</button>
         <button aria-pressed={showReach} onClick={() => setShowReach(v => !v)}>Dosah</button>
         <button aria-pressed={showThreat} onClick={() => setShowThreat(v => !v)} title="Červeně: buňky, z nichž opuštění dosahu vyvolá OA">Hrozby OA</button>
+        <button aria-pressed={showElevation} onClick={()=>setShowElevation(v=>!v)}>Výšky</button>
         <small>● pohyb · <span>● Dash</span> · OA při opuštění dosahu</small>
       </div>
       {hoverEval && infoAttack && <aside className="battle-hover-odds" aria-label="Šance zásahu">
