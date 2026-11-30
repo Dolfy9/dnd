@@ -131,9 +131,9 @@ export default function Mapa() {
         pane.style.pointerEvents = "none";
       }
       const svgEl = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      (el as any)._hitAsset = (x: number, y: number, clientX: number, clientY: number) =>
-        window.MontelienSvet.hitAsset(svgEl, x, y, clientX, clientY);
       const atlas = L.svgOverlay(svgEl, bounds, { interactive: false, pane: "world-illustrations" });
+      (el as any)._hitAsset = (x: number, y: number, clientX: number, clientY: number) =>
+        map.hasLayer(atlas) && svgEl.isConnected ? window.MontelienSvet.hitAsset(svgEl, x, y, clientX, clientY) : undefined;
       const vrstvy: Record<string, L.Layer> = { "Atlas (z dat)": atlas };
       const satellite = mapId === "montelien" ? L.imageOverlay(baseDir + "Montelien_satelit.webp", bounds, { pane: "world-base" }) : null;
       const terrain = L.layerGroup();
@@ -363,10 +363,12 @@ export default function Mapa() {
         svgEl.querySelectorAll('[data-sv-layer="zeme"]').forEach((g: any) => { g.style.display = v.uzemi ? "" : "none"; });
         svgEl.querySelectorAll('[data-sv-layer="hranice"]').forEach((g: any) => { g.style.display = v.hranice ? "" : "none"; });
         const sat = currentBase === SATELLITE;
-        svgEl.classList.toggle("world-atlas-art-only", sat);
-        if (sat && (v.ilustrace || previewArt)) {
+        const vector = atlas === vrstvy[currentBase];
+        svgEl.classList.toggle("world-atlas-art-only", !vector);
+        map.getPane("world-illustrations")!.style.zIndex = previewArt ? "260" : "240";
+        if (vector || previewArt || (sat && v.ilustrace)) {
           if (!map.hasLayer(atlas)) atlas.addTo(map);
-        } else if (currentBase !== "Atlas (z dat)") {
+        } else {
           atlas.remove();
         }
         for (const [layer, enabled] of [[terrain, true], [clouds, v.oblaka], [satTerritories, v.uzemi], [satBorders, v.hranice], [satFeatures, true]] as const) {
