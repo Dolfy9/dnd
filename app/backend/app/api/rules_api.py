@@ -16,14 +16,17 @@ KINDS = ("spell", "monster", "item", "glossary", "species", "class", "subclass",
 ASSETS = ROOT / "web" / "assets"
 
 
-def _handbook_translations() -> dict[str, str]:
+def _handbook_translations(name: str) -> dict[str, str]:
     try:
-        return json.loads((ASSETS / "preklad" / "pravidla_cs.json").read_text(encoding="utf-8"))
+        return json.loads((ASSETS / "preklad" / name).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
 
 
-HANDBOOK_TRANSLATIONS = _handbook_translations()
+HANDBOOK_TRANSLATIONS = {
+    **_handbook_translations("bestiar_cs.json"),
+    **_handbook_translations("pravidla_cs.json"),
+}
 
 
 @router.get("/handbook/chapters")
