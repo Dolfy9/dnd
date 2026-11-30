@@ -31,7 +31,8 @@ type Props = { id: string; map: L.Map; geo: WorldGeometry; places: WorldPlace[];
 export default function WorldEditor({ id, map, geo, places, corrections, bridge, onClose }: Props) {
   const [source, setSource] = useState({ places, territories: geo.zeme ?? [], symbols: geo.symboly ?? [], borders: geo.hranice ?? [] });
   const key = `world-map-draft:${id}`;
-  const [history, setHistory] = useState(() => newHistory(restoreDraft(key, source)));
+  const [restored] = useState(() => restoreDraft(key, source));
+  const [history, setHistory] = useState(() => newHistory(restored.draft));
   const draft = history.current, changed = dirty(draft);
   const hadDraft = useRef(changed);
   const [tab, setTab] = useState("places");
@@ -274,7 +275,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, bridge,
       <button className="me-btn sm" aria-label="Zavřít editor" disabled={saving} onClick={() => onClose(saved)}><X size={16} /></button>
     </header>
     <div className="world-editor-rail"><ToolRail tools={tools} active={panel ? tab : ""} groups={groups} hints={hints} onPick={pickTab} /></div>
-    {error && <p className="world-editor-error" role="alert">{error}</p>}
+    {(error || restored.stale > 0) && <p className="world-editor-error" role="alert">{error || `Změny neobnovené z konceptu: ${restored.stale}. Podkladová mapa se změnila nebo koncept pochází ze starší verze editoru.`}</p>}
     {panel && <aside className="world-editor-panel" aria-label="Panel editoru atlasu">
       <header><h2>{tools.find(t => t.id === tab)?.nazev}</h2><button className="me-btn sm" aria-label="Skrýt panel" onClick={() => setPanel(false)}><X size={15} /></button></header>
       <div className="world-editor-panel-body">

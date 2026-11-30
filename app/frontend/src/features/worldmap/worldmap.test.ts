@@ -81,8 +81,8 @@ describe("local world editor history", () => {
     const signature = baseSignature(source);
     const draft = applyPosition(emptyDraft(), 1, [5, 7], [6, 7]);
     cache.set("atlas", JSON.stringify({ signature, draft }));
-    expect(restoreDraft("atlas", source)).toEqual(draft);
-    expect(restoreDraft("atlas", { ...source, places: [2, 1] })).toEqual(emptyDraft());
+    expect(restoreDraft("atlas", source)).toEqual({ draft, stale: 0 });
+    expect(restoreDraft("atlas", { ...source, places: [2, 1] })).toEqual({ draft: emptyDraft(), stale: 1 });
   });
   it("restores each matching change even if another place or layer changed", () => {
     const source = { places: [{ x: 1 }, { x: 2 }], territories: [{ nazev: "A" }], symbols: [] };
@@ -90,7 +90,7 @@ describe("local world editor history", () => {
     const editable = { ...draft, positions: { 0: [5, 5], 1: [6, 6] } } as Parameters<typeof serializeDraft>[1];
     cache.set("atlas", serializeDraft(source, editable));
     expect(restoreDraft("atlas", { ...source, places: [{ x: 3 }, { x: 4 }, { x: 1 }], territories: [] }))
-      .toEqual({ ...emptyDraft(), positions: { 2: [5, 5] } });
+      .toEqual({ draft: { ...emptyDraft(), positions: { 2: [5, 5] } }, stale: 2 });
   });
   it("restores territory offsets only when direct and neighbouring junction borders still match", () => {
     const direct: Border = { pozn: "hranice A / B", body: [[10, 10], [20, 20]] };
@@ -99,12 +99,17 @@ describe("local world editor history", () => {
     const source = { places: [], territories: [{ nazev: "A" }], symbols: [], borders: [direct, neighbour, unrelated] };
     const draft = { ...emptyDraft(), offsets: { 0: [2, 5] as [number, number] }, notes: { 0: "poznámka" } };
     cache.set("atlas", serializeDraft(source, draft));
-    expect(restoreDraft("atlas", { ...source, borders: [neighbour, direct] })).toEqual(draft);
+    const noted = { ...neighbour, pozn: "hranice B / C (aktualizovaná poznámka)" };
+    expect(restoreDraft("atlas", { ...source, borders: [noted, direct] })).toEqual({ draft, stale: 0 });
+    const legacy = JSON.parse(serializeDraft(source, draft));
+    legacy.bases.offsets[0] = JSON.stringify([source.territories[0], [direct, neighbour].map(b => JSON.stringify(b)).sort()]);
+    cache.set("atlas", JSON.stringify(legacy));
+    expect(restoreDraft("atlas", { ...source, borders: [noted, direct] })).toEqual({ draft, stale: 0 });
     expect(restoreDraft("atlas", { ...source, borders: [direct, { ...neighbour, body: [[20, 20], [31, 31]] }] }))
-      .toEqual({ ...draft, offsets: {} });
-    expect(restoreDraft("atlas", { ...source, borders: [neighbour] })).toEqual({ ...draft, offsets: {} });
+      .toEqual({ draft: { ...draft, offsets: {} }, stale: 1 });
+    expect(restoreDraft("atlas", { ...source, borders: [neighbour] })).toEqual({ draft: { ...draft, offsets: {} }, stale: 1 });
     cache.set("atlas", JSON.stringify({ bases: { offsets: { 0: JSON.stringify(source.territories[0]) } }, draft }));
-    expect(restoreDraft("atlas", source).offsets).toEqual({});
+    expect(restoreDraft("atlas", source).draft.offsets).toEqual({});
   });
   it("reverts only the matching approved illustration in an undoable draft", () => {
     const entry: Correction = { vrstva: "symboly", typ: "pristav", nazev: "Přístaviště",

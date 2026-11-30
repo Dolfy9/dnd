@@ -40,7 +40,20 @@ function recordBase(source: DraftSource, layer: keyof Draft, index: number) {
   const record = source[recordsFor[layer]][index];
   if (layer !== "offsets" || !record) return JSON.stringify(record);
   const borders = affectedBorders(source.borders ?? [], source.territories[index].nazev);
-  return JSON.stringify([record, borders.map(border => JSON.stringify(border)).sort()]);
+  return JSON.stringify([record, borders.map(border => JSON.stringify(border.body)).sort()]);
+}
+
+function savedRecordBase(layer: keyof Draft, base: unknown) {
+  if (layer !== "offsets" || typeof base !== "string") return base;
+  try {
+    const [record, borders] = JSON.parse(base);
+    return JSON.stringify([record, borders.map((border: string) => {
+      const geometry = JSON.parse(border);
+      return Array.isArray(geometry) ? border : JSON.stringify(geometry.body);
+    }).sort()]);
+  } catch {
+    return base;
+  }
 }
 
 export function serializeDraft(source: DraftSource, draft: Draft) {
@@ -50,30 +63,37 @@ export function serializeDraft(source: DraftSource, draft: Draft) {
   return JSON.stringify({ bases, draft });
 }
 
-export function restoreDraft(key: string, source: DraftSource): Draft {
+export function restoreDraft(key: string, source: DraftSource): { draft: Draft; stale: number } {
   try {
     const saved = JSON.parse(localStorage.getItem(key) || "null");
+    let draft = emptyDraft();
     if (saved?.bases && saved.draft) {
-      return {
+      draft = {
         positions: restoreLayer("positions"), symbols: restoreLayer("symbols"),
         offsets: restoreLayer("offsets"), notes: restoreLayer("notes"),
       };
+    } else {
+      const { places, territories, symbols } = source;
+      if (saved?.signature === baseSignature({ places, territories, symbols }) && saved.draft?.positions && saved.draft?.notes) {
+        draft = { ...emptyDraft(), ...saved.draft, offsets: {} };
+      }
     }
-    const { places, territories, symbols } = source;
-    if (saved?.signature === baseSignature({ places, territories, symbols }) && saved.draft?.positions && saved.draft?.notes) {
-      return { ...emptyDraft(), ...saved.draft, offsets: {} };
-    }
+    const layers = Object.keys(recordsFor) as (keyof Draft)[];
+    const stale = layers.reduce((count, layer) => count
+      + Object.keys(saved?.draft?.[layer] ?? {}).length - Object.keys(draft[layer]).length, 0);
+    return { draft, stale };
     function restoreLayer<K extends keyof Draft>(layer: K): Draft[K] {
       const result: Draft[K] = {};
       const candidates = source[recordsFor[layer]].map((_, i) => recordBase(source, layer, i));
       for (const [index, base] of Object.entries(saved.bases[layer] ?? {})) {
-        const match = candidates.indexOf(base as string);
-        if (match !== -1 && match === candidates.lastIndexOf(base as string) && index in (saved.draft[layer] ?? {})) {
+        const record = savedRecordBase(layer, base);
+        const match = candidates.findIndex(candidate => candidate === record);
+        if (match !== -1 && candidates.lastIndexOf(candidates[match]) === match && index in (saved.draft[layer] ?? {})) {
           result[match] = saved.draft[layer][index];
         }
       }
       return result;
     }
   } catch { /* */ }
-  return emptyDraft();
+  return { draft: emptyDraft(), stale: 0 };
 }
