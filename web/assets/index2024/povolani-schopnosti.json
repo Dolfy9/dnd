@@ -2090,7 +2090,7 @@
           [
             10,
             "Defensive Disarm",
-            "Reaction proti útoku zbraní od viditelného tvora do 5 ft: při nezdařeném STR save (DC 8 + STR nebo DEX modifier + Proficiency Bonus) tvor upustí vybraný držený předmět na místo do 10 ft od sebe. Pokud nemůže útok nahradit jinou zbraní či Unarmed Strike, mine."
+            "Reaction, když na tebe zaútočí zbraní viditelný tvor do 5 ft: při nezdařeném STR save (DC 8 + STR nebo DEX modifier + Proficiency Bonus) tvor upustí vybraný držený předmět na místo do 10 ft od sebe. Pokud nemůže útok nahradit jinou zbraní či Unarmed Strike, mine."
           ],
           [
             14,
