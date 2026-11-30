@@ -1,6 +1,9 @@
 // Vektorová mapa Montelienu z dat (11_Mapy/svet.json + mista.json) a její editor.
 (function () {
   var NS = "http://www.w3.org/2000/svg";
+  var script = typeof document !== "undefined" && document.currentScript;
+  var topologyUrl = script && new URL("svet_topology.js", script.src);
+  if (topologyUrl) topologyUrl.search = new URL(script.src).search;
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function rng(seed) { var s = seed >>> 0 || 1; return function () { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 100000) / 100000; }; }
   function noiseHash(x, y, seed) {
@@ -887,6 +890,13 @@
   }
   function editor(ctx) {
     var map = ctx.map, H = ctx.D.vyska, D = JSON.parse(JSON.stringify(ctx.D)), M = JSON.parse(JSON.stringify(ctx.M)), grp = L.featureGroup().addTo(map), vr = "oblasti", dirty = false, savedOnce = false, typ = "les", sym = "hora";
+    var lineLayers = ["hranice", "cesty", "reky"];
+    function snapshotLines() {
+      return lineLayers.map(function (key) {
+        return new Map((D[key] || []).map(function (line) { return [line, JSON.parse(JSON.stringify(line))]; }));
+      });
+    }
+    var baseLines = snapshotLines();
     var ll = function (p) { return [H - p[1], p[0]]; }, pt = function (l) { return [Math.round(l.lng), Math.round(H - l.lat)]; };
     var OBL = window.SVET_OBLASTI, SYM = {};
     Object.keys(window.SVET_SPRITY || {}).forEach(function (k) { SYM[k] = window.SVET_SPRITY[k]; });
@@ -973,12 +983,20 @@
       if (t.dataset.addpop != null) { var o = panel.querySelector(".sv-props")._f.obj; o.popisek = { rot: 0, box: [o.nazev.length * 16, 30], styl: "mesto" }; mark(); load(); }
       if (t.classList.contains("sv-save")) {
         var E = window.MontelienEditor; if (!E || !E.api) { alert("Uložení funguje přes lokální editační server."); return; }
-        E.api("PUT", "soubor", { cesta: "11_Mapy/svet.json", obsah: JSON.stringify(D, null, 0).replace(/\},\{/g, "},\n{") })
+        import(topologyUrl.href).then(function (topology) {
+          for (var i = 0; i < lineLayers.length; i++) {
+            var lines = D[lineLayers[i]] || [], base = baseLines[i], original = lines.map(function (line) { return base.get(line); });
+            if (lines.length === base.size && lines.every(function (line, j) { return JSON.stringify(line) === JSON.stringify(original[j]); })) continue;
+            var issue = topology.validateLines(lines, original, i === 0);
+            if (issue) throw new Error(issue);
+          }
+          return E.api("PUT", "soubor", { cesta: "11_Mapy/svet.json", obsah: JSON.stringify(D, null, 0).replace(/\},\{/g, "},\n{") });
+        })
           .then(function () {
             var saved = Object.assign({}, M); delete saved.separatePlaceLayer;
             return E.api("PUT", "soubor", { cesta: "11_Mapy/mista.json", obsah: JSON.stringify(saved, null, 1) });
           })
-          .then(function () { dirty = false; savedOnce = true; t.classList.remove("on"); ctx.D = D; ctx.M = M; t.textContent = "Uloženo ✓"; setTimeout(function () { t.textContent = "Uložit mapu"; }, 2000); })
+          .then(function () { dirty = false; savedOnce = true; baseLines = snapshotLines(); t.classList.remove("on"); ctx.D = D; ctx.M = M; t.textContent = "Uloženo ✓"; setTimeout(function () { t.textContent = "Uložit mapu"; }, 2000); })
           .catch(function (er) { alert("Uložení selhalo: " + er.message); });
       }
       if (t.classList.contains("sv-close")) {
