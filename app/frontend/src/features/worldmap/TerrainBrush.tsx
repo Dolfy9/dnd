@@ -37,6 +37,7 @@ export function useTerrainBrush(map: L.Map, w: number, h: number, enabled: boole
     if (!enabled) return;
     const container = map.getContainer();
     const group = L.layerGroup().addTo(map);
+    const renderer = L.canvas().addTo(map);
     const dragging = map.dragging.enabled();
     const output = brushOutput(type, erase), coastal = isCoast(type);
     const color = terrainTools.find(t => t[0] === output)?.[2] ?? "#87925e";
@@ -48,10 +49,10 @@ export function useTerrainBrush(map: L.Map, w: number, h: number, enabled: boole
       return [p.lng, h - p.lat];
     };
     const add = (p: Point) => {
-      if (p[0] < 0 || p[0] > w || p[1] < 0 || p[1] > h || batch.length >= 300) return;
+      if (p[0] < 0 || p[0] > w || p[1] < 0 || p[1] > h) return;
       const stamp = brushStamp(p, radius, w, h, output);
       batch.push(stamp);
-      L.polygon(stamp.body.map(ll), { color, stroke: false, fillOpacity: .72, interactive: false }).addTo(group);
+      L.polygon(stamp.body.map(ll), { color, stroke: false, fillOpacity: .72, interactive: false, renderer }).addTo(group);
     };
     const down = (e: PointerEvent) => {
       if (id !== undefined || e.button !== 0 || (e.target as Element).closest(".leaflet-control, .world-editor, button, a")) return;
@@ -73,7 +74,16 @@ export function useTerrainBrush(map: L.Map, w: number, h: number, enabled: boole
     const end = (e: PointerEvent) => {
       if (e.pointerId !== id) return;
       if (container.hasPointerCapture(id)) container.releasePointerCapture(id);
-      if (batch.length && e.type === "pointerup") stroke.current(batch, coastal);
+      if (batch.length && e.type === "pointerup") {
+        const finish = point(e);
+        if (last && (last[0] !== finish[0] || last[1] !== finish[1])) {
+          const samples = strokeCenters(last, finish, radius * .7);
+          samples.forEach(add);
+          const tail = samples[samples.length - 1] ?? last;
+          if (tail[0] !== finish[0] || tail[1] !== finish[1]) add(finish);
+        }
+        stroke.current(batch, coastal);
+      }
       group.clearLayers();
       batch = []; id = undefined; last = undefined;
     };
@@ -94,7 +104,7 @@ export function useTerrainBrush(map: L.Map, w: number, h: number, enabled: boole
       container.removeEventListener("pointerup", end);
       container.removeEventListener("pointercancel", end);
       container.removeEventListener("pointerleave", leave);
-      group.remove(); cursor.remove();
+      group.remove(); cursor.remove(); renderer.remove();
     };
   }, [map, w, h, enabled, type, radius, erase]);
 }
