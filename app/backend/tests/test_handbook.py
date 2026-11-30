@@ -74,6 +74,25 @@ def test_class_index_agrees_across_catalog_handbook_and_details():
     assert prirucka.kalkulacka({"tridy": [{"trida": "Psion", "uroven": 1}]})["chyby"]
 
 
+def test_custom_class_is_not_categorized_as_official():
+    name, key = "Custom Class Test", "povolani:custom-class-test"
+    con = db.connect()
+    with con:
+        con.execute("INSERT INTO rules(kind,key,name,data) VALUES(?,?,?,?)",
+                    ("class", key, name, db.jdump({"vlastni": True})))
+    try:
+        row, = c.get("/api/rules/list/class", params={"q": name, "katalog": True}).json()["items"]
+        assert row["data"]["kategorie"] == "Vlastní"
+        assert c.get("/api/rules/list/class", params={
+            "q": name, "katalog": True, "zdroj": "oficialni",
+        }).json()["total"] == 0
+        handbook = c.get("/api/prirucka/povolani/prehled").json()["polozky"]
+        assert next(row for row in handbook if row["key"] == key)["meta"]["kategorie"] == "Vlastní"
+    finally:
+        with con:
+            con.execute("DELETE FROM rules WHERE kind=? AND key=?", ("class", key))
+
+
 def test_book_index_keeps_monster_variants_without_duplicating_item_families():
     variants = c.get("/api/rules/list/monster", params={"q": "Yuan-ti Malison", "katalog": True}).json()["items"]
     assert {r["name"] for r in variants} == {f"Yuan-ti Malison (Type {n})" for n in (1, 2, 3)}

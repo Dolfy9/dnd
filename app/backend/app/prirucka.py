@@ -193,6 +193,8 @@ def _glossary_tag(name: str, d: dict) -> str:
 
 
 def class_category(data: dict) -> str:
+    if data.get("vlastni"):
+        return "Vlastní"
     return data.get("kategorie") or ("Třetí strany" if data.get("treti_strana") else "Oficiální")
 
 
