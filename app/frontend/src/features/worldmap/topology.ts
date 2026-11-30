@@ -37,14 +37,9 @@ export function moveVertex<T extends Border>(lines: T[], i: number, j: number, p
   if (samePoint(line.body[j], point)) return lines;
   return lines.map((record, index) => {
     const start = (index === i && j === 0) || (link && record.junctionStart === link);
-    const end = (index === i && j === record.body.length - 1) || (link && record.junctionEnd === link);
-    if (start || end) {
-      let body = record.body;
-      if (start) body = reconnectEndpoint(body, point);
-      if (end) body = reconnectEndpoint([...body].reverse(), point).reverse();
-      return { ...record, body };
-    }
-    const changed = record.body.map((p, k) => i === index && j === k ? point : p);
+    const end = (index === i && j === line.body.length - 1) || (link && record.junctionEnd === link);
+    const changed = record.body.map((p, k) =>
+      (i === index && j === k) || (start && k === 0) || (end && k === record.body.length - 1) ? point : p);
     return changed.every((p, k) => p === record.body[k]) ? record : { ...record, body: changed };
   });
 }

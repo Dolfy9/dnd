@@ -30,6 +30,12 @@ describe("atlas border topology", () => {
     expect(validateLines(original, [a, { body: [[0,5],[4,5]] }], true)).toContain("Křížení");
   });
 
+  it("keeps every neighbouring vertex when a bridge endpoint passes it", () => {
+    const bridge: Border = { typ: "most", body: [[0,0],[2,0],[4,0],[6,0]] };
+    expect(moveVertex([bridge], 0, 0, [3,1])[0].body).toEqual([[3,1],[2,0],[4,0],[6,0]]);
+    expect(moveVertex([bridge], 0, 3, [3,1])[0].body).toEqual([[0,0],[2,0],[4,0],[3,1]]);
+  });
+
   it("moves Briria five pixels north without crossing Nölien–Divoký Sever", () => {
     const { hranice, zeme } = JSON.parse(readFileSync(new URL("../../../../../11_Mapy/svet.json", import.meta.url), "utf8")) as
       { hranice: Border[]; zeme: Territory[] };
