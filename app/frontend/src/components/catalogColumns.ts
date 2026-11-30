@@ -34,7 +34,16 @@ const legacy = flag("legacy", "Legacy");
 const alternative = field("alternativa_2024", "Alternativa 2024");
 const type = field("typ", "Typ");
 const size = field("velikost", "Velikost", true);
-const lifespan = num("delka_zivota", "Délka života");
+function lifespanYears(value: unknown): number | undefined {
+  if (typeof value === "number") return value;
+  if (typeof value !== "string") return undefined;
+  if (/^\s*\d+\s*$/.test(value)) return Number(value);
+  for (const [, context, years] of value.matchAll(/([^\d]*?)(\d+)\s*(?:let(?:ech)?|rok(?:y|ů)?|years?)\b/giu)) {
+    const cue = context.split(";").pop()?.match(/dospív|dospěl|mlad|žij|žít|dožív|dožít|životnost|délka života/gi)?.pop();
+    if (!cue || !/^(dospív|dospěl|mlad)$/i.test(cue)) return Number(years);
+  }
+}
+const lifespan: Column = { ...num("delka_zivota", "Délka života"), sortValue: r => lifespanYears(r.delka_zivota) };
 const tags = field("tags", "Štítky");
 const status = field("status", "Stav");
 const abilities = ["STR", "DEX", "CON", "INT", "WIS", "CHA"].map(label =>

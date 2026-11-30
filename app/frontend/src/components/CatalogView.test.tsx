@@ -26,6 +26,21 @@ it("sorts spell ranges by feet, placing special ranges sensibly in both directio
   expect(sortCatalog(items, column, true)).toEqual(["Unlimited", "Sight", "1 mile", "500 feet", "60 ft.", "Touch", "Self (15-foot Cone)", "Special"]);
 });
 
+it("sorts species by lifespan, not age of maturity or the wording of the description", () => {
+  const dwarf = { name: "Dwarf", delka_zivota: "dospívá jako člověk, za mladého je považován do 50 let a průměrně žije asi 350 let" };
+  const halfling = { name: "Halfling", delka_zivota: "dospívá kolem 20 let a obvykle žije do poloviny druhého století, přibližně 150 let" };
+  const elf = { name: "Elf", delka_zivota: "asi 750 let; dospělost přibližně kolem 100 let ve starší 5e tradici" };
+  const unknown = { name: "Unknown", delka_zivota: "dospívá kolem 10 let; přesný věk dožití není znám" };
+  const items = [elf, dwarf, unknown, halfling];
+  for (const kind of ["druhy", "species"]) {
+    const lifespan = catalogColumns<(typeof items)[number]>(kind, "Druh", r => r.name, r => r)
+      .find(c => c.label === "Délka života")!;
+    expect(lifespan.value(dwarf)).toBe(dwarf.delka_zivota);
+    expect(sortCatalog(items, lifespan, false)).toEqual([halfling, dwarf, elf, unknown]);
+    expect(sortCatalog(items, lifespan, true)).toEqual([elf, dwarf, halfling, unknown]);
+  }
+});
+
 it("sorts fractions, levels, coin values and Czech names", () => {
   const sorted = (items: string[], sort?: "number" | "level" | "cost", desc = false) =>
     sortCatalog(items, { label: "Hodnota", value: x => x, sort }, desc);
