@@ -111,6 +111,10 @@ def test_index_class_mechanics_have_levels_and_subclass_sources_in_both_details(
     assert "<td>6</td><td><strong>Shared Mutagen</strong>" in catalog
     assert "Potion of Speed (9)" in catalog
     assert "Bramble Bomb" in catalog and "Alchemy of Restoration" in catalog
+    assert "které sám uvaříš, mají dvě dávky" in catalog
+    assert "Na cantripy se tento limit nevztahuje." in catalog
+    assert "Explosive Missile — po Attack action s Bomb" in catalog
+    assert "Fire Eater — po Attack action, při níž použiješ Explode" in catalog
 
 
 def test_mage_hand_press_class_mechanics_cover_named_base_features():
@@ -161,6 +165,11 @@ def test_pugilist_mechanics_include_options_and_preserve_unverified_subclasses()
     assert catalog == c.get("/api/prirucka/povolani/pugilist").json()["html"]
     assert "One-Two Punch" in catalog and "Dig Deeper" in catalog
     assert "<td>17</td><td><strong>Clean Finish</strong>" in catalog
+    assert "Bloodied a už Incapacitated z předchozího Clean Finish" in catalog
+    assert "v Light armor či bez zbroje a bez Shield" in catalog
+    assert "základní AC 12 + CON modifier" in catalog
+    assert "Pocket Sand je samostatná Bonus Action bez předchozího zásahu" in catalog
+    assert "Když zranění způsobí psovi Bloodied nebo ho zraní, když už je Bloodied, můžeš použít Reaction." in catalog
     assert "<summary>Street Saint</summary>" in catalog
     assert "Podrobná mechanika není ověřená." in catalog
 
