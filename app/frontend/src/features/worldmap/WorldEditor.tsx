@@ -40,7 +40,7 @@ export interface WorldEditorBridge {
   selectTerritory: (name: string) => void;
 }
 type Props = { id: string; map: L.Map; geo: WorldGeometry; places: WorldPlace[]; corrections: Correction[];
-  catalog: AtlasAsset[]; preview: (changes?: GeometryChanges, places?: WorldPlace[]) => void;
+  catalog: AtlasAsset[]; preview: (changes?: GeometryChanges, places?: WorldPlace[], showArt?: boolean) => void;
   bridge: MutableRefObject<WorldEditorBridge | null>; onClose: (saved: boolean) => void };
 export default function WorldEditor({ id, map, geo, places, corrections, catalog, preview, bridge, onClose }: Props) {
   const [source, setSource] = useState({ places, territories: geo.zeme ?? [], symbols: geo.symboly ?? [], borders: geo.hranice ?? [],
@@ -103,9 +103,9 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
   }, []);
 
   useEffect(() => {
-    const frame = requestAnimationFrame(() => preview({ ...source.geometry, ...draft.geometry, symboly: symbols, hranice: borders }, displayedPlaces));
+    const frame = requestAnimationFrame(() => preview({ ...source.geometry, ...draft.geometry, symboly: symbols, hranice: borders }, displayedPlaces, tab === "assets" || tab === "layers"));
     return () => cancelAnimationFrame(frame);
-  }, [preview, source.geometry, draft.geometry, symbols, borders, displayedPlaces]);
+  }, [preview, source.geometry, draft.geometry, symbols, borders, displayedPlaces, tab]);
   useEffect(() => () => preview(), [preview]);
   useTerrainBrush(map, w, h, tab === "terrain" && !saving && !pan, terrainType, radius, erase, (strokes, coastal) => {
     const key = coastal ? "pevnina" : "oblasti";

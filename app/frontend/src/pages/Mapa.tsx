@@ -71,8 +71,8 @@ export default function Mapa() {
   const [atlasEditor, setAtlasEditor] = useState(false);
   const [actionsOpen, setActionsOpen] = useState(false);
   const editorBridge = useRef<WorldEditorBridge | null>(null);
-  const previewGeometry = useCallback((changes?: GeometryChanges, places?: WorldPlace[]) => {
-    (ref.current as any)?._previewGeometry?.(changes, places);
+  const previewGeometry = useCallback((changes?: GeometryChanges, places?: WorldPlace[], showArt?: boolean) => {
+    (ref.current as any)?._previewGeometry?.(changes, places, showArt);
   }, []);
   const [baseNames, setBaseNames] = useState<string[]>([]);
   const [baseName, setBaseName] = useState("Atlas (z dat)");
@@ -333,7 +333,9 @@ export default function Mapa() {
       };
       paintLines(D);
       let lastPlaces = M.mista;
-      (el as any)._previewGeometry = (changes?: GeometryChanges, places?: WorldPlace[]) => {
+      let previewArt = false;
+      (el as any)._previewGeometry = (changes?: GeometryChanges, places?: WorldPlace[], showArt = false) => {
+        previewArt = showArt;
         const next = { ...D, ...changes }, records = places ?? M.mista;
         if (records !== lastPlaces) {
           lastPlaces = records;
@@ -358,7 +360,7 @@ export default function Mapa() {
         svgEl.querySelectorAll('[data-sv-layer="hranice"]').forEach((g: any) => { g.style.display = v.hranice ? "" : "none"; });
         const sat = currentBase === SATELLITE;
         svgEl.classList.toggle("world-atlas-art-only", sat);
-        if (sat && v.ilustrace) {
+        if (sat && (v.ilustrace || previewArt)) {
           if (!map.hasLayer(atlas)) atlas.addTo(map);
         } else if (currentBase !== "Atlas (z dat)") {
           atlas.remove();
