@@ -54,6 +54,15 @@ it("filters CR-sorted cards and tables by creature type and remembers that choic
   act(() => tree.unmount());
 });
 
+it.each(["druhy", "species"])("groups qualified creature types under the base type in %s", kind => {
+  const category = catalogCategory<CatalogValues>(kind, row => row)!;
+  expect(category.value({ typ: "Humanoid (Goblinoid)" })).toBe("Humanoid");
+  expect(category.value({ typ: "Humanoid; působí na něj i efekty mířící na Plants" })).toBe("Humanoid");
+  expect(category.value({ typ: "Humanoid" })).toBe("Humanoid");
+  expect(category.value({ typ: "Construct" })).toBe("Construct");
+  expect(category.value({ typ: "neověřeno" })).toBe("neověřeno");
+});
+
 it("uses the custom item template type when no SRD category or type is present", () => {
   const category = catalogCategory<CatalogValues>("item", row => row)!;
   expect(category.value({ typ: "wondrous", vlastni: true })).toBe("wondrous");

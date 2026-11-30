@@ -8,6 +8,12 @@ const creatures: Record<string, string> = {
 };
 
 type Definition = { label: string; keys: string[]; format?: (raw: string) => string };
+const speciesType: Definition = {
+  label: "Typ tvora", keys: ["typ"], format: raw => {
+    const base = raw.split(/[;(]/, 1)[0].trim().toLowerCase();
+    return Object.prototype.hasOwnProperty.call(creatures, base) ? base.slice(0, 1).toUpperCase() + base.slice(1) : raw;
+  },
+};
 const definitions: Record<string, Definition> = {
   monster: { label: "Typ tvora", keys: ["typ"], format: raw => {
     const type = raw.toLowerCase();
@@ -21,8 +27,8 @@ const definitions: Record<string, Definition> = {
   glossary: { label: "Typ hesla", keys: ["stitek"] },
   obchody: { label: "Typ obchodu", keys: ["typ"] },
   postavy: { label: "Druh postavy", keys: ["druh"] },
-  druhy: { label: "Typ tvora", keys: ["typ"] },
-  species: { label: "Typ tvora", keys: ["typ"] },
+  druhy: speciesType,
+  species: speciesType,
 };
 
 export type CatalogCategory<T> = {
