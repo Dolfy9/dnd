@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useLocation, useParams, Link } from "react-router-dom";
+import { useLocation, useNavigate, useParams, Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { BookA } from "lucide-react";
 import { get } from "../api";
@@ -84,7 +84,9 @@ export default function Catalog() {
 }
 
 function CatalogPage({ kind }: { kind: string }) {
-  const { hash } = useLocation();
+  const { pathname, search, hash } = useLocation();
+  const navigate = useNavigate();
+  const openedHash = useRef("");
   const def = Object.prototype.hasOwnProperty.call(KINDS, kind) ? KINDS[kind] : undefined;
   const [q, setQ] = useState("");
   const [qInput, setQInput] = useState("");
@@ -105,8 +107,16 @@ function CatalogPage({ kind }: { kind: string }) {
   const linked = kind === "predmety" && hash ? data.data?.items.find(row =>
     `#${encodeURIComponent(String(row.key))}` === hash) : undefined;
   useEffect(() => {
-    if (linked) setSelected(linked);
-  }, [linked]);
+    if (!hash) openedHash.current = "";
+    else if (linked && openedHash.current !== hash) {
+      openedHash.current = hash;
+      setSelected(linked);
+    }
+  }, [hash, linked]);
+  const closeDetail = () => {
+    setSelected(undefined);
+    if (hash && openedHash.current === hash) navigate({ pathname, search, hash: "" }, { replace: true });
+  };
   const shown = useMemo(() => {
     const items = data.data?.items ?? [];
     const needle = qInput.trim().toLocaleLowerCase("cs");
@@ -140,8 +150,8 @@ function CatalogPage({ kind }: { kind: string }) {
           icon: catalogIcon(def.rule || kind, ruleData(row).skola || ruleData(row).typ || ruleData(row).kategorie || row.typ),
         })} />
       {selected && def.rule && <RuleDetail key={String(selected.key)} rule={def.rule} row={selected}
-        close={() => setSelected(undefined)}
-        prefill={editor && def.rule === "item" ? () => { setDraft(selected); setSelected(undefined); } : undefined} />}
+        close={closeDetail}
+        prefill={editor && def.rule === "item" ? () => { setDraft(selected); closeDetail(); } : undefined} />}
       {draft && <NewEntityDialog initialType="predmet" initialName={String(draft.name)}
         initialData={{
           typ: itemOption("typ", ruleData(draft).kategorie), vzacnost: itemOption("vzacnost", ruleData(draft).vzacnost),

@@ -1,5 +1,5 @@
 import { act, create } from "react-test-renderer";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { afterEach, expect, it, vi } from "vitest";
 import Catalog from "./Catalog";
@@ -44,6 +44,33 @@ it("shows Deck of Many Things on cards, in the table and at its canonical detail
   act(() => tree.unmount());
   act(() => { tree = mount("predmety", "#Mysterious%20Deck"); });
   expect(tree.root.findByType("dialog").findByType("h2").children).toEqual(["Deck of Many Things"]);
+  act(() => tree.unmount());
+});
+
+it("clears the item deep link on close and does not reopen after filtering", () => {
+  const deck = { key: "Mysterious Deck", name: "Mysterious Deck", alias: "Deck of Many Things",
+    data: { kategorie: "Wondrous Item", vzacnost: "Legendary" } };
+  const Location = () => {
+    const { search, hash } = useLocation();
+    return <output>{search}{hash}</output>;
+  };
+  const view = () => <MemoryRouter initialEntries={["/katalog/predmety?from=prirucka#Mysterious%20Deck"]}>
+    <Location /><Routes><Route path="/katalog/:kind" element={<Catalog />} /></Routes>
+  </MemoryRouter>;
+  const setItems = (items: (typeof deck)[]) => query.mockReturnValue({
+    ...response, data: { items, total: items.length },
+  } as ReturnType<typeof useQuery>);
+  let tree!: ReturnType<typeof create>;
+  setItems([deck]);
+  act(() => { tree = create(view()); });
+  expect(tree.root.findAllByType("dialog")).toHaveLength(1);
+  act(() => tree.root.findByType("dialog").props.onClose());
+  expect(tree.root.findByType("output").children.join("")).toBe("?from=prirucka");
+  setItems([]);
+  act(() => tree.update(view()));
+  setItems([{ ...deck }]);
+  act(() => tree.update(view()));
+  expect(tree.root.findAllByType("dialog")).toHaveLength(0);
   act(() => tree.unmount());
 });
 
