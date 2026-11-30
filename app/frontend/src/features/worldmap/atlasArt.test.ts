@@ -4,6 +4,7 @@ import { atlasId } from "./editorId";
 import { addStep, emptyDraft, newHistory, restoreDraft, serializeDraft, undo } from "./draft";
 import type { ArtLayer } from "./audit";
 import type { Border, Point } from "./audit";
+import { validateLines } from "./topology";
 // @ts-ignore Vitest Node environment
 import { readFileSync } from "node:fs";
 
@@ -88,6 +89,24 @@ describe("painted atlas artwork", () => {
     expect(svg.innerHTML).toContain(">Nový &amp; čitelný</text>");
     expect(svg.innerHTML).toContain(">Původní</text>");
     expect(svg.innerHTML).not.toMatch(/>(Město|Skrytý text|Neviditelné)<\/text>/);
+  });
+
+  it("clears orphaned junctions when removing drawing borders and tolerates old orphan IDs", () => {
+    const renderer = {} as Record<string, unknown>;
+    new Function("window", read("svet.js"))(renderer);
+    const { removeBorder } = renderer.MontelienSvet as { removeBorder: (borders: Border[], border: Border) => void };
+    const a: Border = { junctionEnd: "triple", body: [[0,0],[2,2]] };
+    const b: Border = { junctionStart: "triple", junctionEnd: "pair", body: [[2,2],[4,4]] };
+    const c: Border = { junctionStart: "triple", body: [[2,2],[0,4]] };
+    const d: Border = { junctionStart: "pair", body: [[4,4],[5,4]] };
+    const borders = [a,b,c,d];
+    expect(validateLines([b], [b], true)).toBeUndefined();
+    removeBorder(borders, b);
+    expect(borders).toEqual([a,c,d]);
+    expect([a.junctionEnd, c.junctionStart, d.junctionStart]).toEqual(["triple","triple",undefined]);
+    removeBorder(borders, a);
+    expect(c.junctionStart).toBeUndefined();
+    expect(validateLines(borders, borders, true)).toBeUndefined();
   });
 
   it("retains asset and layer edits through undo and drafts and rejects an edited base", () => {

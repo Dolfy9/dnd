@@ -78,7 +78,8 @@ function crossingPairs(a, b, sameLine) {
 }
 export function validateLines(lines, base, borders, checkBetween = borders) {
   if (borders) for (const [id, linked] of junctions(lines)) {
-    if (linked.length < 2 || !linked[0].point || linked.some(e => !e.point || !samePoint(e.point, linked[0].point))) {
+    if (new Set(linked.map(e => e.line)).size >= 2 &&
+        (!linked[0].point || linked.some(e => !e.point || !samePoint(e.point, linked[0].point)))) {
       return `Rozpojený uzel hranic: ${id}.`;
     }
   }

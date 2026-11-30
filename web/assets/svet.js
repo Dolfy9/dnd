@@ -858,6 +858,16 @@
 
   // ---------------- editor ----------------
   var VRSTVY = { pevnina: "Pobřeží a jezera", oblasti: "Oblasti (les, hory…)", reky: "Řeky", cesty: "Cesty", hranice: "Hranice", hradby: "Hradby", utesy: "Útesy", symboly: "Symboly", popisky: "Popisky a místa" };
+  function removeBorder(borders, border) {
+    var index = borders.indexOf(border);
+    if (index < 0) return;
+    borders.splice(index, 1);
+    var keys = ["junctionStart", "junctionEnd"];
+    new Set(keys.map(function (key) { return border[key]; }).filter(Boolean)).forEach(function (id) {
+      var members = borders.filter(function (line) { return keys.some(function (key) { return line[key] === id; }); });
+      if (members.length === 1) keys.forEach(function (key) { if (members[0][key] === id) delete members[0][key]; });
+    });
+  }
   function syncBorderBody(borders, edited, body) {
     var junctionPoints = new Map(), changed = new Set();
     function moveEndpoint(points, key, point, previous) {
@@ -925,7 +935,12 @@
     function hook(lay) {
       lay.on("pm:edit pm:dragend", function () { syncLayer(lay); });
       lay.on("dragend", function () { syncLayer(lay); });
-      lay.on("pm:remove", function () { var f = lay._sv, arr = f.arr; var i = arr.indexOf(f.obj); if (i >= 0) arr.splice(i, 1); mark(); });
+      lay.on("pm:remove", function () {
+        var f = lay._sv, arr = f.arr;
+        if (arr === D.hranice) removeBorder(arr, f.obj);
+        else { var i = arr.indexOf(f.obj); if (i >= 0) arr.splice(i, 1); }
+        mark();
+      });
       lay.on("click", function (e) { if (map.pm.globalRemovalModeEnabled() || map.pm.globalDragModeEnabled()) return; if (lay.pm && (lay._sv.kind === "poly" || lay._sv.kind === "line")) { grp.eachLayer(function (o) { if (o !== lay && o.pm && o.pm.enabled()) o.pm.disable(); }); lay.pm.toggleEdit({ allowSelfIntersection: true }); } props(lay); L.DomEvent.stop(e); });
       grp.addLayer(lay);
     }
@@ -1021,5 +1036,5 @@
     });
     return assets;
   }
-  window.MontelienSvet = { render: render, editor: editor, assetCatalog: assetCatalog, syncBorderBody: syncBorderBody };
+  window.MontelienSvet = { render: render, editor: editor, assetCatalog: assetCatalog, syncBorderBody: syncBorderBody, removeBorder: removeBorder };
 })();
