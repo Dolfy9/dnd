@@ -151,19 +151,37 @@ function Collection<T>({ storageKey, items, columns, describe, pageSize = 50, lo
     try { return (localStorage.getItem(categoryKey) || "").trim(); }
     catch { return ""; }
   });
+  const scopeKey = `${categoryKey}:scope`;
+  const [scope, setScope] = useState(() => {
+    try {
+      const value = localStorage.getItem(scopeKey);
+      return value === "magic" || value === "mundane" ? value : "";
+    } catch { return ""; }
+  });
+  const [rarity, setRarity] = useState("");
   const categoryId = (label: string) => label.trim().toLowerCase();
   const selectedId = categoryId(selected);
   const [pagination, setPagination] = useState({ items, page: 1 });
   const groups = new Map<string, { label: string; count: number }>();
-  const filtered = category ? items.filter(item => {
-    const label = category.value(item).trim();
+  const rarities = new Map<string, { label: string; count: number }>();
+  let magic = 0;
+  const countGroup = (groups: Map<string, { label: string; count: number }>, label: string) => {
     const id = categoryId(label);
     const group = groups.get(id);
     if (group) {
       group.count++;
       if (label < group.label) group.label = label;
     } else groups.set(id, { label, count: 1 });
-    return !selectedId || id === selectedId || showRegardless?.(item);
+    return id;
+  };
+  const filtered = category ? items.filter(item => {
+    const info = category.item?.(item);
+    if (info?.magic) magic++;
+    const forced = showRegardless?.(item);
+    if (info && scope && info.magic !== (scope === "magic")) return forced;
+    const id = countGroup(groups, info && scope === "magic" ? info.family : category.value(item).trim());
+    const rarityId = info && scope === "magic" ? countGroup(rarities, info.rarity) : "";
+    return ((!selectedId || id === selectedId) && (!rarity || rarityId === rarity)) || forced;
   }) : items;
   if (category && selectedId && !groups.has(selectedId)) groups.set(selectedId, { label: selected, count: 0 });
   const order = category?.order?.map(categoryId) ?? [];
@@ -173,6 +191,8 @@ function Collection<T>({ storageKey, items, columns, describe, pageSize = 50, lo
   };
   const categories = [...groups].sort(([a, left], [b, right]) =>
     rank(a) - rank(b) || collator.compare(left.label, right.label));
+  if (rarity && !rarities.has(rarity)) rarities.set(rarity, { label: rarity, count: 0 });
+  const rarityGroups = [...rarities].sort(([, a], [, b]) => collator.compare(a.label, b.label));
   const index = sort.index < columns.length ? sort.index : 0;
   const ordered = sortCatalog(filtered, columns[index], sort.descending);
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
@@ -193,10 +213,28 @@ function Collection<T>({ storageKey, items, columns, describe, pageSize = 50, lo
     try { localStorage.setItem(key, mode); } catch { /* soukromé prohlížení */ }
   };
   return <section className="catalog-view font-ui">
+    {category?.item && <div className="catalog-categories" role="group" aria-label="Druh výbavy">
+      {([["", "Všechny předměty", items.length], ["mundane", "Běžná výbava", items.length - magic],
+        ["magic", "Magické předměty", magic]] as const).map(([value, label, count]) =>
+        <button type="button" key={value} aria-pressed={scope === value} onClick={() => {
+          if (scope === value) return;
+          setScope(value);
+          setRarity("");
+          selectCategory("");
+          try { localStorage.setItem(scopeKey, value); } catch { /* soukromé prohlížení */ }
+        }}>{label} <span>{count}</span></button>)}
+    </div>}
     {category && (categories.length > 1 || selected) && <div className="catalog-categories" role="group" aria-label={category.label}>
-      <button type="button" aria-pressed={!selected} onClick={() => selectCategory("")}>Vše <span>{items.length}</span></button>
+      <button type="button" aria-pressed={!selected} onClick={() => selectCategory("")}>Vše <span>{category.item && scope ? scope === "magic" ? magic : items.length - magic : items.length}</span></button>
       {categories.map(([id, { label, count }]) => <button type="button" key={id} aria-pressed={selectedId === id} onClick={() => selectCategory(label)}>
         {label} <span>{count}</span>
+      </button>)}
+    </div>}
+    {category?.item && scope === "magic" && rarityGroups.length > 0 && <div className="catalog-categories catalog-rarities" role="group" aria-label="Vzácnost">
+      <button type="button" aria-pressed={!rarity} onClick={() => { setRarity(""); selectPage(1); }}>Všechny vzácnosti</button>
+      {rarityGroups.map(([id, { label, count }]) => <button type="button" key={id} aria-pressed={rarity === id}
+        onClick={() => { setRarity(id); selectPage(1); }}>
+        <CatalogPictogram mark="gem" value={label} />{label} <span>{count}</span>
       </button>)}
     </div>}
     <div className="catalog-toolbar">

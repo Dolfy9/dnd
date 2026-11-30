@@ -85,7 +85,7 @@ function CatalogPage({ kind }: { kind: string }) {
         ))}
       </div>
       <CatalogView storageKey={`katalog:${kind}`} items={data.data?.items || []} columns={columns}
-        category={catalogCategory(def.rule || kind, dataOf)}
+        category={catalogCategory(def.rule || kind, dataOf, row => String(row.name))}
         loading={data.isLoading} error={data.error?.message} describe={row => ({
           id: String(row.id ?? row.key), title: String(row.name), kind: def.rule || kind,
           href: typeof row.url === "string" ? row.url : undefined,

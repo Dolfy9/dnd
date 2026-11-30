@@ -240,7 +240,7 @@ function Seznam({ d, lang, secUrl, ctx }: { d: SekData; lang: string; secUrl: st
       }));
   }, [items, q, f, bez3, targetKey]);
   const kind = items[0]?.kind || "";
-  const category = catalogCategory<Pol>(kind, p => p.meta);
+  const category = catalogCategory<Pol>(kind, p => p.meta, p => p.name);
   const columns = catalogColumns<Pol>(kind, "Název", p => p.name, p => p.meta);
   const toggle = (p: Pol) => {
     setOpen((prev) => ({ ...prev, [p.key]: !prev[p.key] }));

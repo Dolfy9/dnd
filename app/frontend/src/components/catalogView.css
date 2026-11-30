@@ -30,6 +30,7 @@
 .catalog-categories button:hover, .catalog-categories button[aria-pressed="true"] { border-color: var(--accent); }
 .catalog-categories button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
 .catalog-categories button span { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.catalog-rarities .catalog-pictogram { --cover-shade: #231710; width: 1.1rem; height: 1.1rem; }
 .catalog-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 169px), 1fr));

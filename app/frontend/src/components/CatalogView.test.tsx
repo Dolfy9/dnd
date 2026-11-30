@@ -95,6 +95,40 @@ it("combines differently cased category labels and restores a previously saved v
   act(() => tree.unmount());
 });
 
+it("combines magic item families and rarity while keeping mundane gear separate", () => {
+  const items = [
+    { name: "Mysterious Deck", kategorie: "Wondrous Item", vzacnost: "Legendary" },
+    { name: "Deck of Illusions", kategorie: "Wondrous Item", vzacnost: "Uncommon" },
+    { name: "Custom Deck", typ: "wondrous", vzacnost: " uncommon " },
+    { name: "Ioun Stone", kategorie: "Wondrous Item" },
+    { name: "Spell Scroll", kategorie: "Scroll" },
+    { name: "Case, Map or Scroll", kategorie: "Scroll" },
+  ];
+  type Item = (typeof items)[number];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<MemoryRouter><CatalogView storageKey="magic-test" items={items}
+    columns={catalogColumns<Item>("item", "Předmět", r => r.name, r => r)}
+    category={catalogCategory<Item>("item", r => r, r => r.name)}
+    describe={r => ({ id: r.name, title: r.name })} /></MemoryRouter>); });
+  const click = (label: string) => act(() => tree.root.findAllByType("button")
+    .find(button => button.children.some(child => typeof child === "string" && child.trim() === label))!.props.onClick());
+  const names = () => tree.root.findAllByType("strong").map(el => el.children[0]);
+  click("Běžná výbava");
+  expect(names()).toEqual(["Case, Map or Scroll"]);
+  click("Magické předměty");
+  expect(names()).toHaveLength(5);
+  click("Ioun Stones");
+  expect(names()).toEqual(["Ioun Stone"]);
+  click("Svitky");
+  expect(names()).toEqual(["Spell Scroll"]);
+  click("Balíčky karet");
+  click("Uncommon");
+  expect(names()).toEqual(["Custom Deck", "Deck of Illusions"]);
+  click("Legendary");
+  expect(names()).toEqual(["Mysterious Deck"]);
+  act(() => tree.unmount());
+});
+
 it("displays and sorts SRD and custom item weights and keeps false attunement values", () => {
   const custom = { name: "Custom", hmotnost: 2, naladeni: true };
   const srd = { name: "SRD", vaha: 10, attunement: false, naladeni: true };
