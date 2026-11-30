@@ -1,3 +1,5 @@
+.world-atlas-art-only > [data-atlas-base] { display: none; }
+
 .world-pin {
   display: grid !important;
   place-items: center;

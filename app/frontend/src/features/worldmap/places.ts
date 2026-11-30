@@ -27,7 +27,7 @@ const glyphs: Record<string, string> = {
 };
 
 export function placeIcon(p: WorldPlace, extra = "") {
-  const kind = placeKind(p), size = kind === "village" ? 13 : 22;
+  const kind = placeKind(p), size = kind === "village" ? 15 : 22;
   return L.divIcon({ className: `world-pin world-pin-${kind} ${extra}`, iconSize: [size, size],
     html: `<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round">${glyphs[kind]}</svg>` });
 }
@@ -55,7 +55,7 @@ export function placeLabels(points: LabelPoint[], obstacles: Box[], width: numbe
 }
 
 const ranks: Record<string, number> = { capital: 6, castle: 5, town: 5, port: 5, landmark: 3, village: 2, territory: 1, water: 1 };
-const minZoom: Record<string, number> = { capital: 0, castle: 0, town: 0, port: 0, territory: 0, water: .45, landmark: .8, village: 1.8 };
+const minZoom: Record<string, number> = { capital: 0, castle: 0, town: 0, port: 0, territory: 0, water: .45, landmark: .8, village: .9 };
 
 export function addWorldPlaces(map: L.Map, items: WorldPlace[], height: number, onSelect: (p: WorldPlace) => void) {
   const markers = L.layerGroup().addTo(map), labels = L.layerGroup().addTo(map);
@@ -85,7 +85,7 @@ export function addWorldPlaces(map: L.Map, items: WorldPlace[], height: number, 
     const size = map.getSize(), zoom = map.getZoom() - fitZoom;
     const boxes: Box[] = [], candidates: LabelPoint[] = [];
     for (const { p, id, kind, ll, text } of points) {
-      const { x, y } = map.latLngToContainerPoint(ll), radius = kind === "village" ? 6 : kind === "territory" ? 0 : 11;
+      const { x, y } = map.latLngToContainerPoint(ll), radius = kind === "village" ? 8 : kind === "territory" ? 0 : 11;
       if (x < -12 || y < -12 || x > size.x + 12 || y > size.y + 12) continue;
       if (radius) boxes.push([x - radius, y - radius, x + radius, y + radius]);
       if (zoom + .01 < minZoom[kind] || (kind === "village" && p.nazev === "Sídlo (bez jména)")) continue;

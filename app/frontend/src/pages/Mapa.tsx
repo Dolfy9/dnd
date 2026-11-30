@@ -20,6 +20,7 @@ const REPO = "/repo/";
 const WEB = "/repo/web/";
 const KM_PX = 1.7;
 const SATELLITE = "Satelitní atlas";
+const defaultVisibility = { uzemi: true, hranice: true, mista: true, popisky: true, boje: true, oblaka: true, ilustrace: true };
 const esc = (s: any) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
 const HER_IDS: Record<string, string> = {
@@ -72,7 +73,7 @@ export default function Mapa() {
   const [baseName, setBaseName] = useState("Atlas (z dat)");
   const [prekryv, setPrekryv] = useState(0);
   const [prekryvOK, setPrekryvOK] = useState(false);
-  const [vis, setVis] = useState<Record<string, boolean>>({ uzemi: true, hranice: true, mista: true, popisky: true, boje: true, oblaka: true });
+  const [vis, setVis] = useState<Record<string, boolean>>(defaultVisibility);
   const [stavy, setStavy] = useState<{ nazev: string; color: string; navrh: boolean }[]>([]);
   const [vrstvyOn, setVrstvyOn] = useState(false);
   const [stavyOn, setStavyOn] = useState(false);
@@ -117,13 +118,13 @@ export default function Mapa() {
 
       // --- vrstvy podkladu (z registru mapy) ---
       const baseDir = mapId === "montelien" ? REPO + "11_Mapy/" : REPO + `11_Mapy/mapy/${mapId}/`;
-      for (const [name, z] of [["world-base", "210"], ["world-clouds", "230"], ["world-drawing", "250"], ["world-political", "285"]]) {
+      for (const [name, z] of [["world-base", "210"], ["world-clouds", "230"], ["world-illustrations", "240"], ["world-drawing", "250"], ["world-political", "285"]]) {
         const pane = map.createPane(name);
         pane.style.zIndex = z;
         pane.style.pointerEvents = "none";
       }
       const svgEl = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      const atlas = L.svgOverlay(svgEl, bounds, { interactive: false, pane: "world-base" });
+      const atlas = L.svgOverlay(svgEl, bounds, { interactive: false, pane: "world-illustrations" });
       const vrstvy: Record<string, L.Layer> = { "Atlas (z dat)": atlas };
       const satellite = mapId === "montelien" ? L.imageOverlay(baseDir + "Montelien_satelit.webp", bounds, { pane: "world-base" }) : null;
       const clouds = satellite ? L.imageOverlay(baseDir + "Montelien_oblaka.webp", bounds, { pane: "world-clouds" }) : null;
@@ -271,14 +272,15 @@ export default function Mapa() {
       // --- atlas render ---
       // menší území (ostrovy, enklávy) mají u hit-testu přednost
       stateData = (D.zeme || []).slice().sort((a: any, b: any) => stateArea(a) - stateArea(b));
-      window.MontelienSvet.render(svgEl, D, { sirka: W, vyska: H, mista: M.mista, separatePlaceLayer: true }, WEB);
+      const atlasPlaces = { sirka: W, vyska: H, mista: M.mista, separatePlaceLayer: true, illustratePlaces: !!satellite };
+      window.MontelienSvet.render(svgEl, D, atlasPlaces, WEB);
       refreshLabels();
 
       // kontext pro editor atlasu (MontelienSvet.editor)
       ["pevnina", "oblasti", "reky", "cesty", "hranice", "hradby", "utesy", "symboly", "zeme"]
         .forEach((k) => { if (!Array.isArray(D[k])) D[k] = []; });
       (el as any)._svetCtx = {
-        map, D, M: { _popis: M.popis_mista || "", sirka: W, vyska: H, mista: M.mista_raw || M.mista, separatePlaceLayer: true },
+        map, D, M: { ...atlasPlaces, _popis: M.popis_mista || "", mista: M.mista_raw || M.mista },
         el, svg: svgEl, base: REPO,
       };
 
@@ -296,10 +298,13 @@ export default function Mapa() {
           if (rings.length) L.polygon(rings, { ...style, stroke: false, fillColor: stateColor(z), fillOpacity: .10, fillRule: "evenodd" }).addTo(satTerritories);
         }
         for (const r of D.reky || []) {
-          if (r.typ !== "hreben") L.polyline(r.body.map(toLL), { ...style, color: "#77bdbf", opacity: .73, weight: 1.2 }).addTo(satFeatures);
+          if (r.typ !== "hreben") L.polyline(r.body.map(toLL), { ...style, color: "#92d6dc", opacity: .85, weight: 1.45 }).addTo(satFeatures);
         }
         for (const r of D.cesty || []) {
-          L.polyline(r.body.map(toLL), { ...style, color: "#e4c88a", opacity: .63, weight: 1.15 }).addTo(satFeatures);
+          const points = r.body.map(toLL), trail = r.typ === "stezka";
+          const dashArray = trail ? "3 4" : undefined;
+          L.polyline(points, { ...style, color: "#31261c", opacity: .68, weight: trail ? 2 : 3.3, dashArray }).addTo(satFeatures);
+          L.polyline(points, { ...style, color: r.typ === "most" ? "#f1c79a" : "#e9d091", opacity: .88, weight: trail ? 1 : 1.6, dashArray }).addTo(satFeatures);
         }
         for (const r of D.hranice || []) {
           L.polyline(r.body.map(toLL), { ...style, color: "#f6d498", opacity: .54, weight: 1.4, dashArray: r.carkovana || r.navrh ? "4 5" : undefined }).addTo(satBorders);
@@ -318,13 +323,19 @@ export default function Mapa() {
         svgEl.querySelectorAll('[data-sv-layer="zeme"]').forEach((g: any) => { g.style.display = v.uzemi ? "" : "none"; });
         svgEl.querySelectorAll('[data-sv-layer="hranice"]').forEach((g: any) => { g.style.display = v.hranice ? "" : "none"; });
         const sat = currentBase === SATELLITE;
+        svgEl.classList.toggle("world-atlas-art-only", sat);
+        if (sat && v.ilustrace) {
+          if (!map.hasLayer(atlas)) atlas.addTo(map);
+        } else if (currentBase !== "Atlas (z dat)") {
+          atlas.remove();
+        }
         for (const [layer, enabled] of [[clouds, v.oblaka], [satTerritories, v.uzemi], [satBorders, v.hranice], [satFeatures, true]] as const) {
           if (layer) { if (sat && enabled) layer.addTo(map); else layer.remove(); }
         }
         worldPlaces.setVisibility(v.mista, v.popisky);
         if (v.boje) map.addLayer(bojL); else map.removeLayer(bojL);
       };
-      const vis0 = { uzemi: true, hranice: true, mista: true, popisky: true, boje: true, oblaka: true,
+      const vis0 = { ...defaultVisibility,
         ...JSON.parse(localStorage.getItem("mapa-viditelnost") || "{}") };
       let visCur = vis0;
       setVis(vis0);
@@ -638,7 +649,7 @@ export default function Mapa() {
                     </label>
                   )}
                   {[["uzemi", "Území států"], ["hranice", "Hranice"], ["mista", "Místa"], ["popisky", "Popisky"], ["boje", "Boje"],
-                    ...(baseName === SATELLITE ? [["oblaka", "Oblaka"]] : [])].map(([k, t]) => (
+                    ...(baseName === SATELLITE ? [["ilustrace", "Ilustrace"], ["oblaka", "Oblaka"]] : [])].map(([k, t]) => (
                     <label key={k} className="flex items-center gap-1.5">
                       <input type="checkbox" checked={!!vis[k]}
                         onChange={(e) => (ref.current as any)?._setVis?.(k, e.target.checked)} /> {t}

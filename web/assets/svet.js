@@ -95,6 +95,7 @@
     var landD = (D.pevnina || []).filter(function (s) { return s.typ === "pevnina" || s.typ === "ostrov"; }).map(function (s) { return pathD(s.body, true); }).join(" ");
     svg._svShore = (D.pevnina || []).filter(function (s) { return s.typ === "pevnina" || s.typ === "ostrov"; }).map(function (s) { return s.body; });
     o.push('<clipPath id="sv-souse"><path d="' + landD + '"/></clipPath></defs>');
+    o.push('<g data-atlas-base>');
     o.push('<image href="' + A + 'hloubka.jpg" width="' + W + '" height="' + H + '" preserveAspectRatio="none"/>');
     o.push('<rect width="' + W + '" height="' + H + '" fill="url(#sv-mp)" opacity="' + SEA.wave_opacity + '" style="mix-blend-mode:multiply"/>');
     o.push('<path d="' + landD + '" fill="none" stroke="' + SEA.edge + '" stroke-opacity=".12" stroke-width="28" stroke-linejoin="round" filter="url(#sv-mekce)"/>');
@@ -414,14 +415,33 @@
       var sp = SPR[s.typ];
       if (sp) {
         var city = (M.mista || []).find(function (m) { return m.typ === "mesto" && Math.abs(m.x - s.x) < 2 && Math.abs(m.y - s.y) < 2; });
-        items.push([s.y, spr(sp.spr[(Math.abs(s.x * 7 + s.y * 13)) % sp.spr.length], s.x, s.y, sp.w * (s.m || 1), !!s.zrcadlo, s.typ === "ledovy_utes" ? 0 : (s.rot || 0), false, sp.kotva, city ? (city.hlavni_mesto ? 32 : 24) : 0)]);
+        var settlement = /^(mesto|velkomesto|hrad|pevnost|pristav|kop_aram|zricenina)$/.test(s.typ);
+        items.push([s.y, spr(sp.spr[Math.floor(Math.abs(s.x * 7 + s.y * 13)) % sp.spr.length], s.x, s.y, sp.w * (s.m || 1), !!s.zrcadlo, s.typ === "ledovy_utes" ? 0 : (s.rot || 0), false, sp.kotva, city ? (city.hlavni_mesto ? 32 : 24) : M.illustratePlaces && settlement ? 21 : 0)]);
       }
       else if (SYM[s.typ]) items.push([s.y, '<use href="#sv-' + s.typ + '" transform="translate(' + s.x + "," + s.y + ") rotate(" + (s.rot || 0) + ") scale(" + (s.m || 1) + ')"/>']);
     });
-    if (!M.separatePlaceLayer) (M.mista || []).forEach(function (m) { if ((m.typ === "sidlo" || m.typ === "mesto") && !(D.symboly || []).some(function (q) { return SPR[q.typ] && Math.abs(q.x - m.x) < 45 && Math.abs(q.y - m.y) < 90; })) items.push([m.y + 6, spr(m.typ === "mesto" ? (m.hlavni_mesto ? "velkomesto" : "mesto") : (Math.round(m.x + m.y) % 2 ? "vesnice" : "vesnice2"), m.x, m.y + 6, m.typ === "mesto" ? (m.hlavni_mesto ? 64 : 52) : 16, Math.round(m.x) % 2 === 0, 0, false, null, m.typ === "mesto" ? (m.hlavni_mesto ? 32 : 24) : 0)]); });
+    if (!M.separatePlaceLayer || M.illustratePlaces) (M.mista || []).forEach(function (m) {
+      if (m.typ !== "sidlo" && m.typ !== "mesto") return;
+      var houses = /^(mesto|velkomesto|vesnice2?|pristav|kop_aram|hrad|pevnost)$/;
+      var nearby = (D.symboly || []).some(function (q) {
+        return SPR[q.typ] && (M.illustratePlaces ? houses.test(q.typ) && Math.hypot(q.x - m.x, q.y - m.y) < 14
+          : Math.abs(q.x - m.x) < 45 && Math.abs(q.y - m.y) < 90);
+      });
+      if (nearby) return;
+      var name = m.typ === "sidlo" ? (Math.round(m.x + m.y) % 2 ? "vesnice" : "vesnice2")
+        : !M.illustratePlaces ? (m.hlavni_mesto ? "velkomesto" : "mesto")
+        : /^Pevnost/i.test(m.nazev) ? "pevnost" : /^Hrad/i.test(m.nazev) ? "hrad"
+        : /přístav/i.test(m.pozn || "") ? "pristav" : m.hlavni_mesto ? "velkomesto" : "mesto";
+      var size = m.typ === "sidlo" ? (M.illustratePlaces ? 26 : 16) : SPR[name].w;
+      var y = M.illustratePlaces ? m.y - 8 : m.y + 6;
+      items.push([y, spr(name, m.x, y, size, Math.round(m.x) % 2 === 0, 0, false, null,
+        m.typ === "mesto" ? (m.hlavni_mesto ? 32 : 24) : 0)]);
+    });
     var sprites = [];
+    o.push('</g><g data-atlas-art>');
     o.push('<foreignObject id="sv-spr" x="0" y="0" width="1" height="1"><canvas xmlns="http://www.w3.org/1999/xhtml" style="display:block;width:100%;height:100%"></canvas></foreignObject>');
     items.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (i) { if (typeof i[1] === "string") o.push(i[1]); else sprites.push(i[1]); });
+    o.push('</g><g data-atlas-base>');
     // statní hranice nad terénními symboly, pod popisky
     o.push('<g data-sv-layer="hranice">');
     (D.hranice || []).forEach(function (r) {
@@ -464,7 +484,7 @@
     o.push('<text class="sv-l" text-anchor="middle" font-size="48" letter-spacing="6" x="1810" y="130">Montelien</text>');
     o.push('<rect width="' + W + '" height="' + H + '" fill="' + PAL.grade.parchment + '" opacity="' + PAL.grade.multiply_opacity + '" style="mix-blend-mode:multiply" pointer-events="none"/>');
     o.push('<rect width="' + W + '" height="' + H + '" fill="url(#sv-vin)" pointer-events="none"/>');
-    svg.innerHTML = o.join("");
+    svg.innerHTML = o.join("") + '</g>';
     kresliSprity(svg, sprites, A, W, H, META);
   }
 
