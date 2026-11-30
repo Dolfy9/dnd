@@ -60,7 +60,7 @@ export default function AssetsPanel({ catalog, active, select, selected, edit, r
       <img src={asset.image} alt="" draggable={false} loading="lazy" /><span>{asset.name}</span>
     </button>)}</div>
     {!filtered.length && <p>Žádná ilustrace neodpovídá hledání.</p>}
-    <p>{active ? "Klikni nebo klepni do mapy. Na počítači můžeš ilustraci také přetáhnout." : "Vyber ilustraci z knihovny nebo klikni na označený objekt v mapě."}</p>
+    <p>{active ? "Klikni nebo klepni do mapy. Na počítači můžeš ilustraci také přetáhnout." : "Vyber ilustraci z knihovny nebo klikni přímo na kresbu v mapě."}</p>
     {selected && <section className="world-asset-transform">
       <strong>{catalog.find(a => a.id === selected.typ)?.name ?? selected.typ}</strong>
       <small>{Math.round(selected.x)}, {Math.round(selected.y)} px</small>

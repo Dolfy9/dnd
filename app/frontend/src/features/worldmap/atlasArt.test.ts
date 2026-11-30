@@ -63,6 +63,36 @@ describe("painted atlas artwork", () => {
     expect(svg.innerHTML).toMatch(/clip-path="url\(#sv-souse\)"[^>]*><path d="M5,30/);
   });
 
+  it("selects existing artwork by its painted footprint and replaces or hides generated artwork without duplicating it", () => {
+    const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
+    new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);
+    type Sprite = { n: string; x: number; y: number; w: number; r: number; generated?: string; symbol?: number };
+    const svg = { innerHTML: "", setAttribute() {}, querySelectorAll: () => [] } as {
+      innerHTML: string; _svSpriteState?: { sprites: Sprite[] };
+    };
+    const { render, hitAsset } = renderer.MontelienSvet as {
+      render: (element: typeof svg, geometry: object, places: object, root: string) => void;
+      hitAsset: (element: typeof svg, x: number, y: number) => number | import("./audit").WorldSymbol | undefined;
+    };
+    const castle = { typ: "hrad", x: 50, y: 70 };
+    const geo = { sirka: 400, vyska: 300, rozptyl: false };
+    const places = { separatePlaceLayer: true, illustratePlaces: true, mista: [{ typ: "mesto", nazev: "Zkušební město", x: 200, y: 210 }] };
+    render(svg, { ...geo, symboly: [castle] }, places, "/");
+    expect(hitAsset(svg, 50, 60)).toBe(0);
+    const original = svg._svSpriteState!.sprites.find(s => s.generated)!;
+    const generated = hitAsset(svg, original.x, original.y - 6);
+    if (!generated || typeof generated === "number") throw new Error("Chybí automatická ilustrace");
+    expect(generated.puvodniSprite?.klic).toBe(original.generated);
+    const moved = { ...generated, id: "upravene", x: 230, m: 2, rot: 35 };
+    render(svg, { ...geo, symboly: [castle, moved] }, places, "/");
+    expect(svg._svSpriteState!.sprites.find(s => s.generated === original.generated)).toBeUndefined();
+    expect(svg._svSpriteState!.sprites.find(s => s.symbol === 1)).toMatchObject({ n: original.n, x: 230, w: original.w * 2, r: 35 });
+    render(svg, { ...geo, symboly: [castle, { ...moved, skryt: true }] }, places, "/");
+    expect(svg._svSpriteState!.sprites).toHaveLength(1);
+    render(svg, { ...geo, symboly: [castle] }, places, "/");
+    expect(svg._svSpriteState!.sprites.some(s => s.generated === original.generated)).toBe(true);
+  });
+
   it("keeps connected borders in sync in the drawing editor", () => {
     const renderer = {} as Record<string, unknown>;
     new Function("window", read("svet.js"))(renderer);

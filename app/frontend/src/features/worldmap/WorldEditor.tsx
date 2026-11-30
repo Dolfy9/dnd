@@ -42,8 +42,9 @@ export interface WorldEditorBridge {
 }
 type Props = { id: string; map: L.Map; geo: WorldGeometry; places: WorldPlace[]; corrections: Correction[];
   catalog: AtlasAsset[]; preview: (changes?: GeometryChanges, places?: WorldPlace[], showArt?: boolean) => void;
+  hitAsset: (x: number, y: number, clientX: number, clientY: number) => number | WorldSymbol | undefined;
   bridge: MutableRefObject<WorldEditorBridge | null>; onClose: (saved: boolean) => void };
-export default function WorldEditor({ id, map, geo, places, corrections, catalog, preview, bridge, onClose }: Props) {
+export default function WorldEditor({ id, map, geo, places, corrections, catalog, preview, hitAsset, bridge, onClose }: Props) {
   const [source, setSource] = useState({ places, territories: geo.zeme ?? [], symbols: geo.symboly ?? [], borders: geo.hranice ?? [],
     geometry: { symboly: geo.symboly, vrstvy: geo.vrstvy, oblasti: geo.oblasti, pevnina: geo.pevnina,
       hranice: geo.hranice, cesty: geo.cesty, reky: geo.reky } });
@@ -55,6 +56,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
   const [tab, setTab] = useState("assets");
   const [stamp, setStamp] = useState("");
   const [assetIndex, setAssetIndex] = useState<number>();
+  const [generatedAsset, setGeneratedAsset] = useState<WorldSymbol>();
   const [layerId, setLayerId] = useState(defaultArtLayer.id);
   const [terrainType, setTerrainType] = useState<TerrainType>("les");
   const [radius, setRadius] = useState(28), [erase, setErase] = useState(false), [pan, setPan] = useState(false);
@@ -77,7 +79,8 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
     const point = draft.symbols[i];
     return point ? { ...symbol, x: point[0], y: point[1] } : symbol;
   }), [draft.geometry?.symboly, draft.symbols, source.symbols]);
-  const asset = assetIndex === undefined ? undefined : symbols[assetIndex];
+  const selectedAsset = assetIndex === undefined ? generatedAsset : symbols[assetIndex];
+  const asset = selectedAsset?.skryt ? undefined : selectedAsset;
   const placeList = draft.placeList ?? source.places;
   const displayedPlaces = useMemo(() => placeList.map((p, i) => {
     const point = draft.positions[i];
@@ -115,7 +118,20 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
   }
   const editAsset = (patch: Partial<WorldSymbol>) => {
     if (!asset || layers.find(l => l.id === symbolLayer(asset))?.zamcena) return;
+    if (assetIndex === undefined) {
+      updateSymbols([...symbols, { ...asset, ...patch, id: atlasId() }]);
+      setAssetIndex(symbols.length);
+      setGeneratedAsset(undefined);
+      return;
+    }
     updateSymbols(symbols.map((symbol, i) => i === assetIndex ? { ...symbol, id: symbol.id ?? atlasId(), ...patch } : symbol));
+  };
+  const removeAsset = () => {
+    if (!asset || layers.find(l => l.id === symbolLayer(asset))?.zamcena) return;
+    if (asset.puvodniSprite) editAsset({ skryt: true });
+    else updateSymbols(symbols.filter((_, i) => i !== assetIndex));
+    setAssetIndex(undefined);
+    setGeneratedAsset(undefined);
   };
   useEffect(() => {
     if (tab !== "assets" || saving) return;
@@ -127,9 +143,16 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
       const x = Math.round(ll.lng), y = Math.round(h - ll.lat);
       if (x < 0 || y < 0 || x >= w || y >= h) return;
       updateSymbols([...symbols, { id: atlasId(), typ: type, x, y, vrstva: activeLayer.id }]);
-      setAssetIndex(symbols.length); setStamp(""); setPanel(true);
+      setAssetIndex(symbols.length); setGeneratedAsset(undefined); setStamp(""); setPanel(true);
     };
-    const click = (e: L.LeafletMouseEvent) => { if (stamp) place(stamp, e.latlng); };
+    const click = (e: L.LeafletMouseEvent) => {
+      if (stamp) { place(stamp, e.latlng); return; }
+      const hit = hitAsset(e.latlng.lng, h - e.latlng.lat, e.originalEvent.clientX, e.originalEvent.clientY);
+      if (hit === undefined) return;
+      setAssetIndex(typeof hit === "number" ? hit : undefined);
+      setGeneratedAsset(typeof hit === "number" ? undefined : hit);
+      setPanel(true);
+    };
     const dragover = (e: DragEvent) => { if (e.dataTransfer?.types.includes(atlasAssetMime)) e.preventDefault(); };
     const drop = (e: DragEvent) => {
       const id = e.dataTransfer?.getData(atlasAssetMime);
@@ -139,28 +162,21 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
     container.addEventListener("dragover", dragover);
     container.addEventListener("drop", drop);
     container.classList.toggle("world-stamp-mode", !!stamp);
-    if (!stamp) symbols.forEach((symbol, i) => {
-      const layer = layers.find(l => l.id === symbolLayer(symbol));
-      if (layer && !layer.viditelna) return;
-      const isSelected = i === assetIndex;
-      if (!isSelected) {
-        L.circleMarker(toLL([symbol.x, symbol.y]), { radius: 5, color: "#f4ca77", weight: 1, fillColor: "#162923", fillOpacity: .8, bubblingMouseEvents: false }).addTo(group)
-          .on("click", () => { setAssetIndex(i); setPanel(true); });
-        return;
-      }
-      const marker = L.marker(toLL([symbol.x, symbol.y]), { title: "Přesunout ilustraci", draggable: !layer?.zamcena,
+    const layer = asset && layers.find(l => l.id === symbolLayer(asset));
+    if (!stamp && asset && layer?.viditelna !== false) {
+      const marker = L.marker(toLL([asset.x, asset.y]), { title: "Přesunout ilustraci", draggable: !layer?.zamcena,
         icon: L.divIcon({ className: "world-pin world-proposal world-asset-handle", iconSize: [22, 22], html: "✥" }), zIndexOffset: 1400 }).addTo(group);
       marker.on("dragend", () => {
         const ll = marker.getLatLng();
         editAsset({ x: Math.max(0, Math.min(w - 1, Math.round(ll.lng))), y: Math.max(0, Math.min(h - 1, Math.round(h - ll.lat))) });
       });
-    });
+    }
     return () => {
       group.remove(); map.off("click", click);
       container.removeEventListener("dragover", dragover); container.removeEventListener("drop", drop);
       container.classList.remove("world-stamp-mode", "world-asset-mode");
     };
-  }, [tab, map, h, w, stamp, assetIndex, symbols, layers, activeLayer, catalog, saving]);
+  }, [tab, map, h, w, stamp, asset, assetIndex, symbols, layers, activeLayer, catalog, saving, hitAsset]);
   useEffect(() => {
     if (tab !== "places" || !placing || saving) return;
     const box = map.getContainer();
@@ -343,7 +359,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
       <header><h2>{tools.find(t => t.id === tab)?.nazev}</h2><button className="me-btn sm" aria-label="Skrýt panel" onClick={() => setPanel(false)}><X size={15} /></button></header>
       <div className="world-editor-panel-body">
         {(tab === "assets" || tab === "layers") && <AssetsPanel catalog={catalog} active={stamp} select={setStamp} selected={asset} edit={editAsset}
-          remove={() => { updateSymbols(symbols.filter((_, i) => i !== assetIndex)); setAssetIndex(undefined); }}
+          remove={removeAsset}
           layers={layers} layerId={activeLayer.id} chooseLayer={setLayerId} setLayers={value =>
             setHistory(old => addStep(old, { ...old.current, geometry: { ...old.current.geometry, vrstvy: value } }))}
           disabled={saving} mode={tab} />}

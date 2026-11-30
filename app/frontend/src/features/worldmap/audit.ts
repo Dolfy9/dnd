@@ -5,7 +5,8 @@ export type Territory = { nazev: string; body?: Point[][]; pas?: (Point[] | Poin
 export type WorldLine = { body: Point[]; id?: string; typ?: string; pozn?: string; navrh?: boolean; carkovana?: boolean };
 export type Border = WorldLine & { junctionStart?: string; junctionEnd?: string };
 export type Area = { typ: string; body: Point[]; zdroj?: string; stetec?: boolean };
-export type WorldSymbol = { typ: string; pozn?: string; x: number; y: number; id?: string; vrstva?: string; m?: number; rot?: number; zrcadlo?: boolean };
+export type WorldSymbol = { typ: string; pozn?: string; x: number; y: number; id?: string; vrstva?: string; m?: number; rot?: number; zrcadlo?: boolean;
+  puvodniSprite?: { klic: string; sirka: number; minNaObrazovce: number; kotva: Point; tmavy: boolean }; skryt?: boolean };
 export type ArtLayer = { id: string; nazev: string; viditelna: boolean; zamcena: boolean; kryti: number };
 export interface WorldGeometry { sirka: number; vyska: number; pevnina?: Area[]; zeme?: Territory[]; oblasti?: Area[]; symboly?: WorldSymbol[]; hranice?: Border[]; vrstvy?: ArtLayer[]; cesty?: WorldLine[]; reky?: WorldLine[] }
 export type Correction = {

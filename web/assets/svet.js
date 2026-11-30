@@ -433,27 +433,39 @@
         items.push([qy, spr(nm2, qx, qy, size, R2() < .5)]);
       }
     }
+    var replacements = new Set((D.symboly || []).map(function (s) { return s.puvodniSprite && s.puvodniSprite.klic; }).filter(Boolean));
     (D.symboly || []).forEach(function (s, si) {
+      if (s.skryt) return;
       if (s.typ === "utes_velky" && (D.utesy || []).some(function (line) { return distanceToLine(s.x, s.y, line.body) < 8; })) return;
       var layerIndex = layerIds.indexOf(s.vrstva || "ilustrace"), layer = layers[layerIndex];
       if (layer && !layer.viditelna) return;
-      var sp = SPR[s.typ];
+      var source = s.puvodniSprite, sp = SPR[s.typ];
+      if (source && META[s.typ]) {
+        var m = s.m || 1;
+        items.push([s.y + Math.max(0, layerIndex + 1) * (H + 1), {
+          n: s.typ, x: s.x, y: s.y, w: source.sirka * m, minScreen: source.minNaObrazovce * m,
+          ax: source.kotva[0], ay: source.kotva[1], r: s.rot || 0, f: s.zrcadlo, tmavy: source.tmavy,
+          opacity: layer ? layer.kryti : 1, symbol: si
+        }]);
+        return;
+      }
       if (sp) {
         var city = (M.mista || []).find(function (m) { return m.typ === "mesto" && Math.abs(m.x - s.x) < 2 && Math.abs(m.y - s.y) < 2; });
         var settlement = /^(mesto|velkomesto|hrad|pevnost|pristav|kop_aram|zricenina)$/.test(s.typ);
         var painted = spr(sp.spr[Math.floor(Math.abs(s.x * 7 + s.y * 13)) % sp.spr.length], s.x, s.y, sp.w, !!s.zrcadlo, s.rot || 0, false, sp.kotva, city ? (city.hlavni_mesto ? 32 : 24) : M.illustratePlaces && settlement ? 21 : 0, s.m);
         if (painted) {
+          painted.symbol = si;
           painted.opacity = layer ? layer.kryti : 1;
           items.push([s.y + Math.max(0, layerIndex + 1) * (H + 1), painted]);
         }
       }
-      else if (SYM[s.typ]) items.push([s.y + Math.max(0, layerIndex + 1) * (H + 1), '<use href="#sv-' + s.typ + '" opacity="' + (layer ? Number(layer.kryti) : 1) + '" transform="translate(' + s.x + "," + s.y + ") rotate(" + (s.rot || 0) + ") scale(" + (s.m || 1) + ')"/>']);
+      else if (SYM[s.typ]) items.push([s.y + Math.max(0, layerIndex + 1) * (H + 1), '<use data-asset-index="' + si + '" href="#sv-' + s.typ + '" opacity="' + (layer ? Number(layer.kryti) : 1) + '" transform="translate(' + s.x + "," + s.y + ") rotate(" + (s.rot || 0) + ") scale(" + (s.m || 1) + ')"/>']);
     });
     if (!M.separatePlaceLayer || M.illustratePlaces) (M.mista || []).forEach(function (m) {
       if (m.typ !== "sidlo" && m.typ !== "mesto") return;
       var houses = /^(mesto|velkomesto|vesnice2?|pristav|kop_aram|hrad|pevnost)$/;
       var nearby = (D.symboly || []).some(function (q) {
-        return SPR[q.typ] && (M.illustratePlaces ? houses.test(q.typ) && Math.hypot(q.x - m.x, q.y - m.y) < 14
+        return !q.puvodniSprite && !q.skryt && SPR[q.typ] && (M.illustratePlaces ? houses.test(q.typ) && Math.hypot(q.x - m.x, q.y - m.y) < 14
           : Math.abs(q.x - m.x) < 45 && Math.abs(q.y - m.y) < 90);
       });
       if (nearby) return;
@@ -469,7 +481,19 @@
     var sprites = [];
     o.push('</g><g data-atlas-art>');
     o.push('<foreignObject id="sv-spr" x="0" y="0" width="1" height="1"><canvas xmlns="http://www.w3.org/1999/xhtml" style="display:block;width:100%;height:100%"></canvas></foreignObject>');
-    items.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (i) { if (typeof i[1] === "string") o.push(i[1]); else sprites.push(i[1]); });
+    var generated = new Map(), defaultLayer = layers[layerIds.indexOf("ilustrace")];
+    items.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (i) {
+      var s = i[1];
+      if (typeof s === "string") { o.push(s); return; }
+      if (s.symbol === undefined) {
+        var key = [s.n, s.x, s.y].join(":"), count = generated.get(key) || 0;
+        generated.set(key, count + 1);
+        s.generated = key + ":" + count;
+        if (replacements.has(s.generated) || defaultLayer && !defaultLayer.viditelna) return;
+        if (defaultLayer) s.opacity = defaultLayer.kryti;
+      }
+      sprites.push(s);
+    });
     o.push('</g><g data-atlas-base>');
     // statní hranice nad terénními symboly, pod popisky
     o.push('<g data-sv-layer="hranice">');
@@ -856,6 +880,49 @@
     });
   }
 
+  function hitAsset(svg, x, y, clientX, clientY) {
+    var nodes = svg.querySelectorAll("[data-asset-index]");
+    for (var j = nodes.length - 1; j >= 0; j--) {
+      var node = nodes[j], r = node.getBoundingClientRect();
+      if (Number(node.getAttribute("opacity")) > 0 && r.width && r.height &&
+          clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom) return Number(node.dataset.assetIndex);
+    }
+    var state = svg._svSpriteState;
+    if (!state) return;
+    var scale = state.map ? state.map.getZoomScale(state.map.getZoom(), 0) : 1, anchor;
+    function selection(s) {
+      if (s.symbol !== undefined) return s.symbol;
+      return { typ: s.n, x: s.x, y: s.y, rot: s.r, zrcadlo: s.f,
+        puvodniSprite: { klic: s.generated, sirka: s.w, minNaObrazovce: s.minScreen, kotva: [s.ax,s.ay], tmavy: s.tmavy } };
+    }
+    for (var i = state.sprites.length - 1; i >= 0; i--) {
+      var s = state.sprites[i], meta = state.meta[s.n];
+      if (!meta || s.opacity === 0) continue;
+      var w = Math.max(s.w, s.minScreen / scale), h = w * meta.h / meta.w;
+      var angle = s.r * Math.PI / 180, cos = Math.cos(angle), sin = Math.sin(angle);
+      var dx = x - s.x, dy = y - s.y;
+      var px = (dx * cos + dy * sin) * (s.f ? -1 : 1) + w * s.ax;
+      var py = dy * cos - dx * sin + h * s.ay - 2 * w / meta.w;
+      if (!anchor && s.symbol !== undefined && Math.hypot(dx, dy) * scale <= 4) anchor = s;
+      if (px < 0 || px >= w || py < 0 || py >= h) continue;
+      var img = state.images[s.n + (s.tmavy ? "#tmavy" : "")];
+      if (img) {
+        if (!state.hitPixel) {
+          var canvas = document.createElement("canvas"); canvas.width = canvas.height = 1;
+          state.hitPixel = canvas.getContext("2d", { willReadFrequently: true });
+        }
+        var ctx = state.hitPixel;
+        if (ctx) {
+          ctx.clearRect(0, 0, 1, 1);
+          ctx.drawImage(img, Math.floor(px / w * meta.w), Math.floor(py / h * meta.h), 1, 1, 0, 0, 1, 1);
+          if (!ctx.getImageData(0, 0, 1, 1).data[3]) continue;
+        }
+      }
+      return selection(s);
+    }
+    if (anchor) return selection(anchor);
+  }
+
   // ---------------- editor ----------------
   var VRSTVY = { pevnina: "Pobřeží a jezera", oblasti: "Oblasti (les, hory…)", reky: "Řeky", cesty: "Cesty", hranice: "Hranice", hradby: "Hradby", utesy: "Útesy", symboly: "Symboly", popisky: "Popisky a místa" };
   function removeBorder(borders, border) {
@@ -938,6 +1005,7 @@
       lay.on("pm:remove", function () {
         var f = lay._sv, arr = f.arr;
         if (arr === D.hranice) removeBorder(arr, f.obj);
+        else if (arr === D.symboly && f.obj.puvodniSprite) f.obj.skryt = true;
         else { var i = arr.indexOf(f.obj); if (i >= 0) arr.splice(i, 1); }
         mark();
       });
@@ -959,7 +1027,7 @@
       var arr = D[vr], st = { color: "#c0392b", weight: 2, fillOpacity: .08 };
       if (vr === "pevnina" || vr === "oblasti") arr.forEach(function (o) { var lay = L.polygon(o.body.map(ll), Object.assign({}, st, { color: vr === "oblasti" ? ((OBL[o.typ] || {}).barva || "#555") : o.typ === "jezero" ? "#1f6fb2" : "#c0392b", weight: vr === "oblasti" ? 2.5 : 1.5 })); lay._sv = { kind: "poly", obj: o, arr: arr }; hook(lay); });
       else if (vr === "reky" || vr === "cesty" || vr === "hranice" || vr === "hradby" || vr === "utesy") arr.forEach(function (o) { var lay = L.polyline(o.body.map(ll), { color: "#c0392b", weight: 4 }); lay._sv = { kind: "line", obj: o, arr: arr }; hook(lay); });
-      else if (vr === "symboly") arr.forEach(function (o) { var lay = L.marker(ll([o.x, o.y]), { draggable: true, icon: L.divIcon({ className: "sv-h", html: "✥", iconSize: [18, 18] }) }); lay.bindTooltip((SYM[o.typ] || {}).nazev || o.typ); lay._sv = { kind: "sym", obj: o, arr: arr }; hook(lay); });
+      else if (vr === "symboly") arr.forEach(function (o) { if (o.skryt) return; var lay = L.marker(ll([o.x, o.y]), { draggable: true, icon: L.divIcon({ className: "sv-h", html: "✥", iconSize: [18, 18] }) }); lay.bindTooltip((SYM[o.typ] || {}).nazev || o.typ); lay._sv = { kind: "sym", obj: o, arr: arr }; hook(lay); });
       else if (vr === "popisky") M.mista.forEach(function (o) {
         var m = L.marker(ll([o.x, o.y]), { draggable: true, icon: L.divIcon({ className: "sv-h sv-hm", html: "●", iconSize: [12, 12] }) }); m.bindTooltip(o.nazev); m._sv = { kind: "misto", obj: o, arr: M.mista }; hook(m);
         if (o.popisek) { var p = L.marker(ll([o.x + (o.popisek.dx || 0), o.y + (o.popisek.dy || 0)]), { draggable: true, icon: L.divIcon({ className: "sv-h sv-hp", html: "T", iconSize: [18, 18] }) }); p.bindTooltip("popisek: " + o.nazev); p._sv = { kind: "pop", obj: o, arr: M.mista }; hook(p); }
@@ -1036,5 +1104,5 @@
     });
     return assets;
   }
-  window.MontelienSvet = { render: render, editor: editor, assetCatalog: assetCatalog, syncBorderBody: syncBorderBody, removeBorder: removeBorder };
+  window.MontelienSvet = { render: render, editor: editor, assetCatalog: assetCatalog, syncBorderBody: syncBorderBody, removeBorder: removeBorder, hitAsset: hitAsset };
 })();

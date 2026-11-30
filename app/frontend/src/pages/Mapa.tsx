@@ -74,6 +74,8 @@ export default function Mapa() {
   const previewGeometry = useCallback((changes?: GeometryChanges, places?: WorldPlace[], showArt?: boolean) => {
     (ref.current as any)?._previewGeometry?.(changes, places, showArt);
   }, []);
+  const hitAsset = useCallback((x: number, y: number, clientX: number, clientY: number) =>
+    (ref.current as any)?._hitAsset?.(x, y, clientX, clientY), []);
   const [baseNames, setBaseNames] = useState<string[]>([]);
   const [baseName, setBaseName] = useState("Atlas (z dat)");
   const [prekryv, setPrekryv] = useState(0);
@@ -129,6 +131,8 @@ export default function Mapa() {
         pane.style.pointerEvents = "none";
       }
       const svgEl = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      (el as any)._hitAsset = (x: number, y: number, clientX: number, clientY: number) =>
+        window.MontelienSvet.hitAsset(svgEl, x, y, clientX, clientY);
       const atlas = L.svgOverlay(svgEl, bounds, { interactive: false, pane: "world-illustrations" });
       const vrstvy: Record<string, L.Layer> = { "Atlas (z dat)": atlas };
       const satellite = mapId === "montelien" ? L.imageOverlay(baseDir + "Montelien_satelit.webp", bounds, { pane: "world-base" }) : null;
@@ -630,7 +634,7 @@ export default function Mapa() {
         <div ref={ref} className={"absolute inset-0" + (crop ? " mapa-vyrez" : "")} />
         {atlasEditor && mapRef.current && mapData.current && <WorldEditor key={mapId} id={mapId} map={mapRef.current}
           geo={{ sirka: mapData.current.sirka, vyska: mapData.current.vyska, ...mapData.current.svet }}
-          catalog={window.MontelienSvet.assetCatalog(WEB)} preview={previewGeometry}
+          catalog={window.MontelienSvet.assetCatalog(WEB)} preview={previewGeometry} hitAsset={hitAsset}
           places={mapData.current.mista_raw} corrections={mapData.current.presuny ?? []} bridge={editorBridge} onClose={(saved) => {
             setAtlasEditor(false);
             if (saved) window.location.reload();
