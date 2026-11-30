@@ -36,18 +36,23 @@ export function baseSignature(value: unknown) {
 type DraftSource = { places: unknown[]; territories: Territory[]; symbols: unknown[]; borders?: Border[] };
 const recordsFor = { positions: "places", symbols: "symbols", offsets: "territories", notes: "territories" } as const;
 
+function territoryGeometry({ nazev, body, pas }: Territory) {
+  return { nazev, body, pas };
+}
+
 function recordBase(source: DraftSource, layer: keyof Draft, index: number) {
   const record = source[recordsFor[layer]][index];
   if (layer !== "offsets" || !record) return JSON.stringify(record);
-  const borders = affectedBorders(source.borders ?? [], source.territories[index].nazev);
-  return JSON.stringify([record, borders.map(border => JSON.stringify(border.body)).sort()]);
+  const territory = territoryGeometry(source.territories[index]);
+  const borders = affectedBorders(source.borders ?? [], territory.nazev);
+  return JSON.stringify([territory, borders.map(border => JSON.stringify(border.body)).sort()]);
 }
 
 function savedRecordBase(layer: keyof Draft, base: unknown) {
   if (layer !== "offsets" || typeof base !== "string") return base;
   try {
     const [record, borders] = JSON.parse(base);
-    return JSON.stringify([record, borders.map((border: string) => {
+    return JSON.stringify([territoryGeometry(record), borders.map((border: string) => {
       const geometry = JSON.parse(border);
       return Array.isArray(geometry) ? border : JSON.stringify(geometry.body);
     }).sort()]);

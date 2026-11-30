@@ -107,7 +107,8 @@ describe("local world editor history", () => {
     const direct: Border = { pozn: "hranice A / B", body: [[10, 10], [20, 20]] };
     const neighbour: Border = { pozn: "hranice B / C", body: [[20, 20], [30, 30]] };
     const unrelated: Border = { pozn: "hranice C / D", body: [[80, 90], [100, 100]] };
-    const source = { places: [], territories: [{ nazev: "A" }], symbols: [], borders: [direct, neighbour, unrelated] };
+    const source = { places: [], territories: [{ nazev: "A", pozn: "původní poznámka", body: [direct.body] }],
+      symbols: [], borders: [direct, neighbour, unrelated] };
     const draft = { ...emptyDraft(), offsets: { 0: [2, 5] as [number, number] }, notes: { 0: "poznámka" } };
     cache.set("atlas", serializeDraft(source, draft));
     const noted = { ...neighbour, pozn: "hranice B / C (aktualizovaná poznámka)" };
@@ -116,6 +117,10 @@ describe("local world editor history", () => {
     legacy.bases.offsets[0] = JSON.stringify([source.territories[0], [direct, neighbour].map(b => JSON.stringify(b)).sort()]);
     cache.set("atlas", JSON.stringify(legacy));
     expect(restoreDraft("atlas", { ...source, borders: [noted, direct] })).toEqual({ draft, stale: 0 });
+    expect(restoreDraft("atlas", { ...source, territories: [{ ...source.territories[0], pozn: "nová poznámka" }] }))
+      .toEqual({ draft: { ...draft, notes: {} }, stale: 1 });
+    expect(restoreDraft("atlas", { ...source, territories: [{ ...source.territories[0], body: [neighbour.body] }] }))
+      .toEqual({ draft: emptyDraft(), stale: 2 });
     expect(restoreDraft("atlas", { ...source, borders: [direct, { ...neighbour, body: [[20, 20], [31, 31]] }] }))
       .toEqual({ draft: { ...draft, offsets: {} }, stale: 1 });
     expect(restoreDraft("atlas", { ...source, borders: [neighbour] })).toEqual({ draft: { ...draft, offsets: {} }, stale: 1 });
