@@ -19,6 +19,7 @@ import type { GeometryChanges } from "./draft";
 import TerrainPanel, { type TerrainType, useTerrainBrush } from "./TerrainBrush";
 import LineEditor, { type LineLayer } from "./LineEditor";
 import { validateLines } from "./topology";
+import { atlasId } from "./editorId";
 
 const tools: EditorTool[] = [
   { id: "assets", icon: <Images size={20} />, nazev: "Ilustrace", key: "I" },
@@ -118,7 +119,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
   }
   const editAsset = (patch: Partial<WorldSymbol>) => {
     if (!asset || layers.find(l => l.id === symbolLayer(asset))?.zamcena) return;
-    updateSymbols(symbols.map((symbol, i) => i === assetIndex ? { ...symbol, id: symbol.id ?? crypto.randomUUID(), ...patch } : symbol));
+    updateSymbols(symbols.map((symbol, i) => i === assetIndex ? { ...symbol, id: symbol.id ?? atlasId(), ...patch } : symbol));
   };
   useEffect(() => {
     if (tab !== "assets" || saving) return;
@@ -129,7 +130,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
       if (!catalog.some(item => item.id === type) || activeLayer.zamcena || !activeLayer.viditelna) return;
       const x = Math.round(ll.lng), y = Math.round(h - ll.lat);
       if (x < 0 || y < 0 || x >= w || y >= h) return;
-      updateSymbols([...symbols, { id: crypto.randomUUID(), typ: type, x, y, vrstva: activeLayer.id }]);
+      updateSymbols([...symbols, { id: atlasId(), typ: type, x, y, vrstva: activeLayer.id }]);
       setAssetIndex(symbols.length); setStamp(""); setPanel(true);
     };
     const click = (e: L.LeafletMouseEvent) => { if (stamp) place(stamp, e.latlng); };

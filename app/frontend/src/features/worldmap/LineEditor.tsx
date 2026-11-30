@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import L from "leaflet";
 import type { Border, Point } from "./audit";
 import { attachJunction, junctionAt, moveVertex } from "./topology";
+import { atlasId } from "./editorId";
 
 export type LineLayer = "hranice" | "cesty" | "reky";
 const kinds: Record<LineLayer, [string, string][]> = {
@@ -78,7 +79,7 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
         marker.on("click", () => {
           if (disabled) return;
           if (join && key && join[0] !== i) {
-            edit(layer, attachJunction(lines, join, [i,j], () => crypto.randomUUID())); setJoin(undefined);
+            edit(layer, attachJunction(lines, join, [i,j], atlasId)); setJoin(undefined);
           }
           choose(i,j);
         });
@@ -101,7 +102,7 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
       <label>Styl nové linie<select value={kind} onChange={e => setKind(e.target.value)}>{kinds[layer].map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></label>
       <p>Klepáním do atlasu přidávej vrcholy. V konceptu se linie objeví po dokončení.</p>
       <button className="me-btn sm" disabled={disabled || pending.length < 2} onClick={() => {
-        edit(layer,[...lines,{ typ: kind, body: pending, id: crypto.randomUUID() }]); select(lines.length); setPending([]); setMode("select");
+        edit(layer,[...lines,{ typ: kind, body: pending, id: atlasId() }]); select(lines.length); setPending([]); setMode("select");
       }}>Dokončit linii · {pending.length} bodů</button>
     </> : <>
       <label>Linie<select value={selected ?? ""} onChange={e => { select(e.target.value === "" ? undefined : Number(e.target.value)); selectVertex(undefined); }}>

@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { filterAssets } from "./AssetsPanel";
+import { atlasId } from "./editorId";
 import { addStep, emptyDraft, newHistory, restoreDraft, serializeDraft, undo } from "./draft";
 import type { ArtLayer } from "./audit";
 // @ts-ignore Vitest Node environment
@@ -9,6 +10,11 @@ const assets = new URL("../../../../../web/assets/", import.meta.url);
 const read = (file: string): string => readFileSync(new URL(file, assets), "utf8");
 
 describe("painted atlas artwork", () => {
+  it("creates a UUID on HTTP origins without randomUUID", () => {
+    const source = { getRandomValues: (bytes: Uint8Array) => bytes.fill(0xff) } as Crypto;
+    expect(atlasId(source)).toBe("ffffffff-ffff-4fff-bfff-ffffffffffff");
+  });
+
   it("keeps the art separable from parchment and fills towns without matching artwork", () => {
     const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
     const scripts = ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n");

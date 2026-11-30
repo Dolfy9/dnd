@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowDown, ArrowUp, Eye, EyeOff, Lock, Plus, Search, Trash2, Unlock } from "lucide-react";
 import type { ArtLayer, WorldSymbol } from "./audit";
+import { atlasId } from "./editorId";
 
 export type AtlasAsset = { id: string; name: string; group: string; image: string };
 export const atlasAssetMime = "application/x-montelien-asset";
@@ -41,7 +42,7 @@ export default function AssetsPanel({ catalog, active, select, selected, edit, r
       </section>
     )}</div>
     <button className="me-btn sm" type="button" disabled={disabled} onClick={() => {
-      const id = crypto.randomUUID();
+      const id = atlasId();
       setLayers([...layers, { ...defaultArtLayer, id, nazev: `Vrstva ${layers.length + 1}` }]);
       chooseLayer(id);
     }}><Plus size={15} /> Přidat vrstvu</button>
