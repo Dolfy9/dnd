@@ -7,6 +7,7 @@ import { useApp, isEditor } from "../store";
 import Markdown from "../components/Markdown";
 import MulticlassKalkulacka from "../components/MulticlassKalkulacka";
 import CatalogView from "../components/CatalogView";
+import { catalogCategory } from "../components/catalogCategories";
 import { catalogColumns, type CatalogValues } from "../components/catalogColumns";
 import { catalogIcon } from "../components/catalogIcons";
 
@@ -239,6 +240,7 @@ function Seznam({ d, lang, secUrl, ctx }: { d: SekData; lang: string; secUrl: st
       }));
   }, [items, q, f, bez3, targetKey]);
   const kind = items[0]?.kind || "";
+  const category = catalogCategory<Pol>(kind, p => p.meta);
   const columns = catalogColumns<Pol>(kind, "Název", p => p.name, p => p.meta);
   const toggle = (p: Pol) => {
     setOpen((prev) => ({ ...prev, [p.key]: !prev[p.key] }));
@@ -255,7 +257,7 @@ function Seznam({ d, lang, secUrl, ctx }: { d: SekData; lang: string; secUrl: st
       </div>}
       <div className="pr-filters font-ui">
         <input className="input !w-56 !py-1 !text-sm" placeholder="Hledat…" value={q} onChange={(e) => setQ(e.target.value)} />
-        {(d.filtry || []).map((x) => (
+        {(d.filtry || []).filter(x => !category?.fields.includes(x.pole)).map((x) => (
           <select key={x.pole} className="input !w-auto !py-1 !text-sm" value={f[x.pole] || ""}
             onChange={(e) => setF({ ...f, [x.pole]: e.target.value })}>
             <option value="">{x.nazev}: vše</option>
@@ -272,7 +274,8 @@ function Seznam({ d, lang, secUrl, ctx }: { d: SekData; lang: string; secUrl: st
           <button className="btn sm" onClick={() => setOpen({})}><X size={12} /> Sbalit vše</button>
         )}
       </div>
-      <CatalogView storageKey={secUrl} items={shown} columns={columns} describe={(p) => ({
+      <CatalogView storageKey={secUrl} items={shown} columns={columns} category={category}
+        showRegardless={p => p.key === targetKey} describe={(p) => ({
         id: p.key, title: p.name, kind: p.kind, images: p.nahledy,
         href: p.url || (active ? `/prirucka/kouzla/popisy#i-${encodeURIComponent(p.key)}` : undefined),
         open: () => toggle(p), expanded: !!open[p.key],

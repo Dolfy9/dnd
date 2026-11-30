@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowDown, ArrowUp, ArrowUpDown, BookOpen, ChevronLeft, ChevronRight, Tag, type LucideIcon } from "lucide-react";
+import type { CatalogCategory } from "./catalogCategories";
+import CatalogPictogram, { type CardMark } from "./CatalogPictogram";
 import "./catalogView.css";
 
 export type CatalogColumn<T> = {
@@ -11,6 +13,7 @@ export type CatalogColumn<T> = {
   badge?: boolean;
   cardIcon?: LucideIcon;
   cardSeal?: boolean;
+  cardMark?: CardMark;
 };
 export type CatalogEntry = {
   id: string;
@@ -79,26 +82,34 @@ function Card<T>({ row, entry, columns }: { row: T; entry: CatalogEntry; columns
   const current = index % (count || 1);
   const image = entry.images?.[current];
   const hasImage = !!image && !failed.includes(image);
-  const stats = columns.flatMap(({ value, label, badge, cardIcon: Icon = Tag, cardSeal }) => {
+  const stats = columns.flatMap(({ value, label, badge, cardIcon: Icon = Tag, cardSeal, cardMark }) => {
     if (!badge) return [];
     const text = asText(value(row)).trim();
-    return text && text !== "—" ? [{ label, text, Icon, cardSeal }] : [];
+    return text && text !== "—" ? [{ label, text, Icon, cardSeal, cardMark }] : [];
   });
   const seal = stats.find(stat => stat.cardSeal);
   const statContent = ({ label, text, Icon }: typeof stats[number]) =>
-    <><b>{label}</b> {text}<Icon size={13} aria-hidden="true" /></>;
+    <><b>{label}</b> {text}<Icon size={12} aria-hidden="true" /></>;
+  const stat = (value: typeof stats[number]) => value.cardMark
+    ? <span className="catalog-token" title={`${value.label}: ${value.text}`}>
+      <CatalogPictogram mark={value.cardMark} value={value.text} />
+      <small aria-hidden="true">{value.cardMark === "gem" ? value.text : value.label}</small>
+      <span className="chip">{statContent(value)}</span>
+    </span> : <span className="chip" title={`${value.label}: ${value.text}`}>{statContent(value)}</span>;
   return <article data-kind={entry.kind} className={`catalog-card card kampan-card${hasImage ? "" : " catalog-card-compact"}`}>
     {hasImage && <img className="cover" src={image} alt="" loading="lazy" decoding="async"
       onError={() => setFailed(list => [...list, image])} />}
     <span className="kampan-card-grad" aria-hidden="true" />
+    <span className="catalog-card-frame" aria-hidden="true">
+      <i /><i /><i /><i />
+    </span>
     <EntryControl entry={entry} className="catalog-card-open">
       {!hasImage && <span aria-hidden="true" className="catalog-placeholder">{entry.icon || <BookOpen />}</span>}
-      {seal && <span className="catalog-card-seal">{statContent(seal)}</span>}
+      {seal && <span className="catalog-card-seal">{stat(seal)}</span>}
       <span className="catalog-card-body">
-        <strong>{entry.title}</strong>
+        <strong title={entry.title}>{entry.title}</strong>
         <span className="catalog-chips">
-          {stats.filter(stat => stat !== seal).map(stat =>
-            <span className="chip" key={stat.label}>{statContent(stat)}</span>)}
+          {stats.filter(stat => stat !== seal).map(value => <span className="catalog-stat" key={value.label}>{stat(value)}</span>)}
           {entry.badge}
         </span>
       </span>
@@ -112,17 +123,18 @@ function Card<T>({ row, entry, columns }: { row: T; entry: CatalogEntry; columns
   </article>;
 }
 
-export default function CatalogView<T>({ storageKey, items, columns, describe, pageSize = 50, loading, error }: {
+type CollectionProps<T> = {
   storageKey: string; items: T[]; columns: CatalogColumn<T>[]; describe: (item: T) => CatalogEntry;
   pageSize?: number; loading?: boolean; error?: string;
-}) {
-  return <Collection key={storageKey} {...{ storageKey, items, columns, describe, pageSize, loading, error }} />;
+  category?: CatalogCategory<T>;
+  showRegardless?: (item: T) => boolean;
+};
+
+export default function CatalogView<T>(props: CollectionProps<T>) {
+  return <Collection key={props.storageKey} {...props} />;
 }
 
-function Collection<T>({ storageKey, items, columns, describe, pageSize, loading, error }: {
-  storageKey: string; items: T[]; columns: CatalogColumn<T>[]; describe: (item: T) => CatalogEntry;
-  pageSize: number; loading?: boolean; error?: string;
-}) {
+function Collection<T>({ storageKey, items, columns, describe, pageSize = 50, loading, error, category, showRegardless }: CollectionProps<T>) {
   const navigate = useNavigate();
   const key = storageKey === "katalog:druhy" ? "druhy-view" : `catalog-view:${storageKey}`;
   const [view, setView] = useState(() => {
@@ -130,13 +142,35 @@ function Collection<T>({ storageKey, items, columns, describe, pageSize, loading
     catch { return "cards"; }
   });
   const [sort, setSort] = useState({ index: 0, descending: false });
+  const categoryKey = `catalog-category:${storageKey}`;
+  const [selected, setSelected] = useState(() => {
+    try { return localStorage.getItem(categoryKey) || ""; }
+    catch { return ""; }
+  });
   const [pagination, setPagination] = useState({ items, page: 1 });
+  const counts = new Map<string, number>();
+  const filtered = category ? items.filter(item => {
+    const value = category.value(item);
+    counts.set(value, (counts.get(value) || 0) + 1);
+    return !selected || value === selected || showRegardless?.(item);
+  }) : items;
+  if (category && selected && !counts.has(selected)) counts.set(selected, 0);
+  const rank = (name: string) => {
+    const index = category?.order?.indexOf(name) ?? -1;
+    return index < 0 ? (category?.order?.length ?? 0) : index;
+  };
+  const categories = [...counts.keys()].sort((a, b) => rank(a) - rank(b) || collator.compare(a, b));
   const index = sort.index < columns.length ? sort.index : 0;
-  const ordered = sortCatalog(items, columns[index], sort.descending);
-  const pages = Math.max(1, Math.ceil(items.length / pageSize));
+  const ordered = sortCatalog(filtered, columns[index], sort.descending);
+  const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const page = pagination.items === items ? Math.min(pages, pagination.page) : 1;
   const rows = ordered.slice((page - 1) * pageSize, page * pageSize);
   const selectPage = (next: number) => setPagination({ items, page: next });
+  const selectCategory = (value: string) => {
+    setSelected(value);
+    selectPage(1);
+    try { localStorage.setItem(categoryKey, value); } catch { /* soukromé prohlížení */ }
+  };
   const selectSort = (next: number, descending = next === index && !sort.descending) => {
     setSort({ index: next, descending });
     selectPage(1);
@@ -146,6 +180,12 @@ function Collection<T>({ storageKey, items, columns, describe, pageSize, loading
     try { localStorage.setItem(key, mode); } catch { /* soukromé prohlížení */ }
   };
   return <section className="catalog-view font-ui">
+    {category && (categories.length > 1 || selected) && <div className="catalog-categories" role="group" aria-label={category.label}>
+      <button type="button" aria-pressed={!selected} onClick={() => selectCategory("")}>Vše <span>{items.length}</span></button>
+      {categories.map(name => <button type="button" key={name} aria-pressed={selected === name} onClick={() => selectCategory(name)}>
+        {name} <span>{counts.get(name)}</span>
+      </button>)}
+    </div>}
     <div className="catalog-toolbar">
       <div className="seg" role="group" aria-label="Zobrazení katalogu">
         <button type="button" className={view === "cards" ? "on" : ""} aria-pressed={view === "cards"} onClick={() => selectView("cards")}>Karty</button>

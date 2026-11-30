@@ -2,9 +2,57 @@ import { act, create } from "react-test-renderer";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, it, vi } from "vitest";
 import CatalogView, { sortCatalog } from "./CatalogView";
+import CatalogPictogram from "./CatalogPictogram";
+import { catalogCategory } from "./catalogCategories";
 import { catalogColumns } from "./catalogColumns";
 
 afterEach(() => vi.unstubAllGlobals());
+
+it("places the die value inside a distinct polyhedral silhouette and leaves unknown values unlabeled by a shape", () => {
+  let tree!: ReturnType<typeof create>;
+  const values = ["d6", "8", "d10", "12"];
+  act(() => { tree = create(<>{values.map(value => <CatalogPictogram key={value} mark="die" value={value} />)}
+    <CatalogPictogram mark="die" value="neověřeno" /></>); });
+  const dice = tree.root.findAllByType("svg");
+  expect(dice.map(svg => svg.props["data-mark"])).toEqual(["d6", "d8", "d10", "d12"]);
+  expect(dice.map(svg => svg.findByType("text").children[0])).toEqual(["6", "8", "10", "12"]);
+  expect(new Set(dice.map(svg => svg.findAllByType("path")[0].props.d)).size).toBe(4);
+  act(() => tree.unmount());
+});
+
+it("filters CR-sorted cards and tables by creature type and remembers that choice across reloads", () => {
+  const storage = new Map<string, string>();
+  vi.stubGlobal("localStorage", { getItem: (key: string) => storage.get(key), setItem: (key: string, value: string) => storage.set(key, value) });
+  const items = [
+    { name: "Wolf", typ: "beast", cr: 1 },
+    { name: "Bats", typ: "Swarm of Tiny Beasts", cr: "1/4" },
+    { name: "Goblin", typ: "humanoid", cr: "1/4" },
+    { name: "Owlbear", typ: "monstrosity", cr: 3 },
+  ];
+  const view = (rows = items, linked = "") => <MemoryRouter><CatalogView storageKey="creature-categories" items={rows}
+    columns={catalogColumns<(typeof items)[number]>("monster", "Netvor", r => r.name, r => r)}
+    category={catalogCategory<(typeof items)[number]>("monster", r => r)} showRegardless={r => r.name === linked}
+    describe={r => ({ id: r.name, title: r.name })} /></MemoryRouter>;
+  let tree!: ReturnType<typeof create>;
+  const button = (label: string) => tree.root.findAllByType("button").find(b => b.children.includes(label))!;
+  const titles = () => tree.root.findAllByType("strong").map(el => el.children[0]);
+  act(() => { tree = create(view()); });
+  expect(button("Zvířata").findByType("span").children).toEqual(["2"]);
+  act(() => button("Zvířata").props.onClick());
+  expect(titles()).toEqual(["Bats", "Wolf"]);
+  act(() => button("Tabulka").props.onClick());
+  act(() => button("CR").props.onClick());
+  expect(tree.root.findByType("tbody").findAllByType("tr")).toHaveLength(2);
+  expect(tree.root.findByType("tbody").findAllByType("tr")[0].findAllByType("td")[0].findByType("span").children).toEqual(["Bats"]);
+  act(() => tree.unmount());
+  act(() => { tree = create(view([items[2]])); });
+  expect(button("Zvířata").props["aria-pressed"]).toBe(true);
+  expect(button("Zvířata").findByType("span").children).toEqual(["0"]);
+  expect(tree.root.findAllByType("tbody")).toHaveLength(0);
+  act(() => tree.update(view([items[2]], "Goblin")));
+  expect(tree.root.findByType("tbody").findAllByType("tr")).toHaveLength(1);
+  act(() => tree.unmount());
+});
 
 it("displays and sorts SRD and custom item weights and keeps false attunement values", () => {
   const custom = { name: "Custom", hmotnost: 2, naladeni: true };

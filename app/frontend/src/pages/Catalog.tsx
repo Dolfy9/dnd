@@ -5,6 +5,7 @@ import { BookA } from "lucide-react";
 import { get } from "../api";
 import { PageHeader } from "../components/ui";
 import CatalogView from "../components/CatalogView";
+import { catalogCategory } from "../components/catalogCategories";
 import { catalogColumns, type CatalogValues } from "../components/catalogColumns";
 import { catalogIcon } from "../components/catalogIcons";
 import Markdown from "../components/Markdown";
@@ -69,7 +70,8 @@ function CatalogPage({ kind }: { kind: string }) {
     placeholderData: (prev) => prev,
   });
   if (!def) return <div className="p-8 font-ui text-[var(--ink-3)]">Neznámý katalog „{kind}“.</div>;
-  const columns = catalogColumns<Row>(def.rule || kind, def.nameLabel, row => row.name, def.rule ? ruleData : row => row);
+  const dataOf = def.rule ? ruleData : (row: Row) => row;
+  const columns = catalogColumns(def.rule || kind, def.nameLabel, row => row.name, dataOf);
   return (
     <div className="p-6 max-w-6xl mx-auto fade-in">
       <PageHeader icon={<BookA size={20} />} title={def.label}
@@ -83,6 +85,7 @@ function CatalogPage({ kind }: { kind: string }) {
         ))}
       </div>
       <CatalogView storageKey={`katalog:${kind}`} items={data.data?.items || []} columns={columns}
+        category={catalogCategory(def.rule || kind, dataOf)}
         loading={data.isLoading} error={data.error?.message} describe={row => ({
           id: String(row.id ?? row.key), title: String(row.name), kind: def.rule || kind,
           href: typeof row.url === "string" ? row.url : undefined,
