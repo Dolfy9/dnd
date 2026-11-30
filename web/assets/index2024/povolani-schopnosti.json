@@ -187,6 +187,66 @@
             "Bonus Action udělí spojencům do 30 ft, kteří tě slyší nebo vidí, Advantage na jejich příští D20 Test do začátku tvého dalšího tahu. Počet použití určuje CHA modifier, obnovuje je Long Rest."
           ]
         ]
+      },
+      "Eagle Banner": {
+        "url": "https://magehandpress.com/2025/07/eagle-banner-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Eagle Eye [Maneuver]",
+            "Jednou za tah můžeš po minutém ranged útoku utratit Battle Die a přičíst hod k útoku."
+          ],
+          [
+            3,
+            "Close-Quarters Shooting",
+            "Ty ani Cohort nemáte Disadvantage k útoku Ranged weapon jen proto, že je nepřítel do 5 ft."
+          ],
+          [
+            6,
+            "Vantage Point",
+            "Climb Speed se rovná Speed; střelba z výšky alespoň 15 ft nad cílem má Advantage."
+          ],
+          [
+            10,
+            "Counter-Shot [Maneuver]",
+            "Pokud viditelný nepřítel v dostřelu tvé držené Ranged weapon vystřelí z Ranged weapon, můžeš Reaction a za Battle Die vynutit DEX save; při neúspěchu mine."
+          ],
+          [
+            14,
+            "Hundred-Arrow Volley",
+            "V Attack action s Ranged weapon můžeš útočit zvlášť na každý cíl v 20ft Cone (Scatter Shot) nebo ve 40 ft vysokém Cylinder o poloměru 10 ft kolem bodu v dostřelu (Arrow Rain)."
+          ]
+        ]
+      },
+      "Lion Banner": {
+        "url": "https://magehandpress.com/2025/07/lion-banner-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Commanding Presence",
+            "Pokud check vylepšený Born Leader stále neuspěje, Battle Die se neutratí."
+          ],
+          [
+            3,
+            "Challenge [Maneuver]",
+            "Po zásahu Melee weapon či Unarmed Strike použij Bonus Action a přičti Battle Die ke zranění. Cíl dostane Disadvantage k útokům na ostatní do začátku tvého dalšího tahu, pokud jsi od něj do 5 ft."
+          ],
+          [
+            6,
+            "High Morale",
+            "Když ty a další tvorové zároveň neuspějete v save proti témuž účinku, můžeš za jednu Battle Die použít Morale Boost na všechny, kdo neuspěli."
+          ],
+          [
+            10,
+            "Vengeful Gambit",
+            "Když tě zasáhne tvor ovlivněný Challenge, můžeš Reaction získat Resistance proti zranění z daného útoku a současně na tvora zaútočit zbraní nebo Unarmed Strike."
+          ],
+          [
+            14,
+            "Heroic Leadership",
+            "Příjemce Bolster nebo Rally získá Heroic Inspiration, pokud ji ještě nemá."
+          ]
+        ]
       }
     },
     "zaklad": {
@@ -582,6 +642,66 @@
             "Predictive Intuition už nemá omezení počtu použití proti témuž cíli."
           ]
         ]
+      },
+      "Exterminator": {
+        "url": "https://magehandpress.com/2025/04/exterminator-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Silvered Shield",
+            "Dostaneš training s Medium armor a Shields; s Medium armor lze do AC počítat INT namísto DEX."
+          ],
+          [
+            3,
+            "Trinkets",
+            "Consecrated Whetstone: Bonus Action na Magic Weapon bez slotu ani komponent. Gilded Dragon Scale: Bonus Action pro minutu Resistance vůči zvolenému Acid, Cold, Fire, Force, Lightning, Poison či Thunder. Mimic-Tooth Necklace: po zásahu zbraní způsobíš ještě 2d8 Acid za Bonus Action."
+          ],
+          [
+            6,
+            "Monster Slayer",
+            "Za Bonus Action jeden útok zbraní nebo Unarmed Strike. Počet použití je INT modifier (nejméně jedno), Short Rest obnoví jedno, Long Rest všechna."
+          ],
+          [
+            10,
+            "Silvered Edge",
+            "Známou Weapon Mastery lze pro konkrétní útok nahradit Sap či Vex. Zbraní můžeš způsobit buď běžný typ zranění, nebo Force."
+          ],
+          [
+            14,
+            "Killer Instinct",
+            "Exploit Weakness použiješ ve svém tahu až dvakrát, pokaždé na jiný cíl."
+          ]
+        ]
+      },
+      "Occultist": {
+        "url": "https://magehandpress.com/2025/04/occultist-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Trinkets",
+            "Cold Iron Pendant sesílá Detect Evil and Good, Dead Mist Vial Fog Cloud a Engraved Lens Identify. Nepotřebuješ slot ani komponenty."
+          ],
+          [
+            3,
+            "Pact Magic",
+            "S INT, případně Arcane Focus: dva Warlock cantripy (+1 na 10. úrovni), tři připravená Warlock spells a jeden slot. Druhý slot přibude na 5. úrovni; všechny sloty jsou stejné úrovně a rostou na 2/3/4 při úrovních 7/13/19. Obnovuje Short i Long Rest, připravených kouzel přibývá až na 13 a při postupu lze jedno vyměnit."
+          ],
+          [
+            6,
+            "Eldritch Ruin",
+            "Warlock cantrip můžeš seslat za Bonus Action. Použití podle INT modifier (nejméně jedno); obnoví Long Rest."
+          ],
+          [
+            10,
+            "Eyes of Another World",
+            "Vidíš Invisible tvory a objekty i do Ethereal Plane. U viditelného tvora můžeš poznat schopnost sesílat kouzla, vybrané nadpřirozené typy (Aberration, Celestial, Elemental, Fey, Fiend) a jeho domovskou pláň, je-li jiná."
+          ],
+          [
+            14,
+            "Maleficium",
+            "Při Exploit Weakness sesílej na cíl Bestow Curse jako Bonus Action bez slotu a komponent. Jakmile cíl neuspěje v save proti tomuto kouzlu, obnovíš schopnost po Short či Long Rest nebo utracením použití Rushed Incantation bez akce."
+          ]
+        ]
       }
     },
     "zaklad": {
@@ -672,6 +792,66 @@
             20,
             "Imperator [Lichdom]",
             "Navíc k Lichdom získáš Resistance na Bludgeoning, Piercing a Slashing a tři útoky v Attack action. Necrotic damage z Charnel Touch a tvých Necromancer spellů obchází Resistance i Immunity."
+          ]
+        ]
+      },
+      "Overlord": {
+        "url": "https://magehandpress.com/2025/03/overlord-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Overlord Spells",
+            "Trvale připravená kouzla podle úrovně povolání: 3 Bane, Command, Detect Thoughts, Hold Person; 5 Haste, Slow; 7 Compulsion, Confusion; 9 Dominate Person, Geas."
+          ],
+          [
+            3,
+            "Charnel Aura",
+            "Bonus Action vytvoří 30ft Emanation do začátku tvého příštího tahu. Za každých 5 bodů Charnel Touch dostanou ovládaní Undead uvnitř +1 k D20 Tests, zranění i AC, nejvýše +3."
+          ],
+          [
+            6,
+            "Despotic Discourse",
+            "K CHA (Deception, Intimidation, Persuasion) přičítáš INT modifier (nejméně +1)."
+          ],
+          [
+            10,
+            "Sacrificial Thralls",
+            "Když tě zasáhne útok, můžeš Reaction přesunout zásah na thralla do 5 ft. Obnoví Short nebo Long Rest, případně slot 2+ bez akce."
+          ],
+          [
+            20,
+            "Tyrant [Lichdom]",
+            "Při 0 HP můžeš místo obnovy u Spirit Jar ovládnout vlastního thralla nebo Humanoid do 120 ft. Humanoid odolává CHA save proti spell save DC a po úspěchu je 24 hodin chráněn; má nový save každých 8 hodin. Máš statistiky těla, vlastní INT, WIS, CHA, alignment, featy a schopnosti povolání. Spojení ukončí úspěšný save, pokles těla na 0 HP či tvoje Magic action. Za Charnel Touch sesíláš bez slotu Command (15), Dominate Beast (20), Dominate Monster (60), Dominate Person (30) či Geas (30)."
+          ]
+        ]
+      },
+      "Pale Master": {
+        "url": "https://magehandpress.com/2025/03/pale-master-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Pale Master Spells",
+            "Trvale připravená kouzla podle úrovně povolání: 3 Exhume, Invisibility, Might of the Abyss, Ray of Enfeeblement; 5 Fear, Speak with Dead; 7 Black Tentacles, Blight; 9 Cloudkill, Scrying."
+          ],
+          [
+            3,
+            "Charnel Empower",
+            "Když Necromancy spell úrovně 1+ způsobí zranění, můžeš přidat jednomu cíli Necrotic damage ve výši utracených bodů Charnel Touch, nejvýše úroveň Necromancer + INT modifier."
+          ],
+          [
+            6,
+            "Chilling Disposition",
+            "Dostaneš Intimidation proficiency a bonus INT modifier (nejméně +1) k tomuto checku. Za Bonus Action a 10 bodů Charnel Touch můžeš viditelného tvora do 60 ft vystrašit na minutu; WIS save proti spell save DC při vyvolání a na konci každého jeho tahu."
+          ],
+          [
+            10,
+            "Thrall Rush",
+            "Při Initiative můžeš vyprázdnit Dead Space a každý thrall se smí pohnout až o svou Speed."
+          ],
+          [
+            20,
+            "Archlich [Lichdom]",
+            "Jednou za Long Rest můžeš po snížení nepřítele na 0 HP bez akce pohltit jeho duši. Hoď d8 a obnov sloty do součtu jejich úrovní podle hodu; oběť oživí jen Wish. Získáš Advantage na saves proti magii a Charnel Touch za alespoň 30 zranění způsobí Paralyzed do začátku tvého dalšího tahu."
           ]
         ]
       }
@@ -927,7 +1107,72 @@
   },
   "Vagabond": {
     "podtridy": {
-      "Ronin": {
+      "Houndmaster": {
+        "url": "https://magehandpress.com/2025/08/houndmaster-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Faithful Hound",
+            "Small či Medium Beast má Speed 40 ft, AC 12 + STR nebo DEX modifier a HP 5 + pětinásobek úrovně Vagabond. Přičítá tvůj Proficiency Bonus ke checks a saves, má Pack Tactics; Bite má dosah 5 ft, 1d6 + STR či DEX modifier Piercing a srazí Medium či menší cíl do Prone. Jedná v tvém tahu, bez povelu za Bonus Action používá jen Dodge, pokud nejsi Incapacitated. Při 0 HP je Unconscious; Short i Long Rest ho plně obnoví."
+          ],
+          [
+            3,
+            "Sick ‘Em! [Maneuver]",
+            "Za Bonus Action a Battle Die vyšleš psa na viditelný cíl do 40 ft od něj. Přesune se až o svou Speed bez Opportunity Attacks a jednou kousne s kostkou k útoku i zranění."
+          ],
+          [
+            3,
+            "Desperate Companion",
+            "Když jsi Bloodied, pes má Advantage na attack rolls."
+          ],
+          [
+            6,
+            "Hound’s Instincts",
+            "Pes získá Blindsight 30 ft; vycítí posedlost, magické převleky a změny podoby."
+          ],
+          [
+            10,
+            "Loyal Redirection",
+            "Pokud viditelný tvor zasáhne psa do 5 ft od tebe, Reaction můžeš přesměrovat zásah na sebe; pes může obdobně převzít zásah za tebe vlastní Reaction."
+          ],
+          [
+            14,
+            "Old Dog, New Tricks",
+            "Pes má dvě d10 Battle Dice, které obnoví při Initiative nebo Short či Long Rest. Zná dva tvé manévry bez předpokladů, pro něž Bite funguje jako Melee weapon; používá tvůj maneuver save DC."
+          ]
+        ]
+      },
+      "Mage Brand": {
+        "url": "https://magehandpress.com/2025/09/mage-brand-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Spellbranding",
+            "CHA určuje Sorcerer spells. Začínáš se dvěma cantripy (třetí na 10. úrovni) a třemi připravenými kouzly. Slot stojí tolik Battle Dice, kolik má úrovní; strop je 1 a roste na 2/3/4 při úrovních 7/13/19. Při Initiative všechna tvá trvající kouzla končí. Při postupu můžeš vyměnit cantrip i jedno připravené kouzlo za kouzlo stejné úrovně."
+          ],
+          [
+            3,
+            "Arcane Synesthesia",
+            "Poznáš, zda tvor seslal kouzlo v posledních 24 hodinách, a dotykem odlišíš magický předmět, nikoli jeho vlastnosti."
+          ],
+          [
+            6,
+            "Arcane Strike",
+            "V Attack action ve svém tahu můžeš jeden útok zaměnit za Sorcerer cantrip s časem Action."
+          ],
+          [
+            10,
+            "Desperate Ward",
+            "V Bloodied máš Advantage na saves proti kouzlům a jiným magickým účinkům."
+          ],
+          [
+            14,
+            "Imprinted Spellscar",
+            "Když tě zraní kouzlo do 5. úrovně, můžeš je Reaction dočasně připravit. Seslání stojí počet Battle Dice podle úrovně kouzla; otisk poté nebo po Long Rest zmizí. Udržíš nejvýše CHA modifier otisků."
+          ]
+        ]
+      },
+      "Rōnin": {
         "url": "https://magehandpress.com/2025/09/ronin-5e2024/",
         "schopnosti": [
           [
@@ -1047,6 +1292,66 @@
             "Bonus Action zapne proměnu na 1 minutu, ukončit ji lze i bez akce. Speed se zdvojnásobí a v Bloodied máš Advantage na útoky. Zásahy mohou přidávat rány, které brání obnovení HP a každá působí 1d10 Necrotic na začátku cílových tahů mimo Resistance/Immunity; zastavení ran stojí Action. Obnoví Short nebo Long Rest."
           ]
         ]
+      },
+      "Verdant Protector": {
+        "url": "https://magehandpress.com/2025/08/verdant-protector-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Grasping Vines",
+            "Grasp působí na tvory na zemi v poloměru 10 ft, od úrovně 14 v poloměru 15 ft."
+          ],
+          [
+            3,
+            "Cultivator",
+            "Získáš proficiency v Nature, Stealth nebo Survival a přičítáš CON modifier (nejméně +1) ke checks zvolené dovednosti. Difficult Terrain tě nezpomaluje a Spike Growth ani Plant Growth na tebe nepůsobí."
+          ],
+          [
+            6,
+            "Nature’s Emissary",
+            "Goodberry, Plant Growth, Spike Growth a Speak with Plants můžeš každé seslat jednou bez slotu za Long Rest; při seslání vyber INT, WIS či CHA."
+          ],
+          [
+            10,
+            "Verdant Resilience",
+            "Při použití Survive získáš ty i spojenci do 10 ft Temporary HP ve výši dvojnásobku úrovně Warden."
+          ],
+          [
+            17,
+            "Oak Sentinel",
+            "Bonus Action na minutu: +4 AC, a když tě zraní nepřítel do 5 ft, utrpí 4d6 Piercing a bonus klesne o 1 (nejméně na 0). Při aktivaci vybraní tvorové v 15ft Emanation hodí STR save (8 + CON modifier + Proficiency Bonus) nebo jsou na minutu Restrained; k úniku mohou za Action uspět v STR (Athletics) proti stejnému DC. Jedno použití za Short či Long Rest."
+          ]
+        ]
+      },
+      "Grey Watchman": {
+        "url": "https://magehandpress.com/2025/08/grey-watchman/",
+        "schopnosti": [
+          [
+            3,
+            "Battle Tactics",
+            "Battle Dice: 2d6, od úrovní 7/13/19 postupně 3d6/3d8/4d8; obnoví je Initiative, Short či Long Rest. DC = 8 + STR či DEX modifier + Proficiency Bonus. Bear Hug: po zásahu zblízka za Bonus Action přidej hod jako Bludgeoning a odečti ho cíli od save proti Grappled. Bull Rush: za Bonus Action po zásahu zblízka a přímém náběhu 10 ft přidej hod jako Bludgeoning, při neúspěšném STR save odtlač o 10 ft a sraz do Prone. Heel-Cutter: po zásahu Melee weapon či Unarmed Strike za Bonus Action přidej kostku ke zranění a při neúspěšném STR save cíl ztratí Speed do konce příštího tahu. Lightning Reflexes přidá kostku k Initiative, pokud nejsi Incapacitated. Rampage dovolí po kritickém zásahu zblízka nebo snížení nepřítele na 0 HP jednou ve svém tahu pohyb až o Speed a melee útok s kostkou ke zranění. Staggering Strike v Bonus Action po zásahu přidá kostku ke zranění a odečte ji od dalšího útoku cíle do konce tvého příštího tahu."
+          ],
+          [
+            3,
+            "Siege Defender",
+            "Po tahu bez pohybu máš do začátku dalšího tahu Advantage na připravené útoky a Opportunity Attacks. Nepřítel proti tobě nemůže mít Advantage, pokud máš do 5 ft alespoň dva spojence bez Incapacitated."
+          ],
+          [
+            6,
+            "Unyielding Surge",
+            "Když se staneš Bloodied, obnovíš bez akce jednu Battle Die. Obnoví Initiative, Short či Long Rest."
+          ],
+          [
+            10,
+            "Hold the Line",
+            "Ty i spojenci v tvém Grasp máte Advantage na STR, DEX a CON saves."
+          ],
+          [
+            17,
+            "Unbreakable Sentinel",
+            "Za Bonus Action na minutu obnovuješ jednu Battle Die na začátku každého svého tahu, při zásahu manévrem přidáš jednu kostku ke zranění bez utracení a v každém svém tahu smíš použít jednu Bonus Action navíc jen pro manévr. Obnoví Short nebo Long Rest."
+          ]
+        ]
       }
     },
     "zaklad": {
@@ -1136,6 +1441,146 @@
             18,
             "Fundamental Mastery",
             "Jednou za tah můžeš u zranění Warmage cantripem změnit jednu jeho kostku na maximum."
+          ]
+        ]
+      },
+      "House of Bishops": {
+        "url": "https://magehandpress.com/2025/01/house-of-bishops-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Spellcasting",
+            "Začneš se třemi připravenými Wizard spells a dvěma sloty 1. úrovně. Sloty obnoví Long Rest; nové stupně 2/3/4 získáš na úrovních 7/13/19. Při nové úrovni smíš vyměnit připravené kouzlo. Warmage Edge vylepšuje i Wizard spells úrovně 1+; u Magic Missile jen jednu střelu."
+          ],
+          [
+            3,
+            "Arcane Study",
+            "Zvol dvě proficience z Arcana, History, Investigation, Medicine a Religion."
+          ],
+          [
+            7,
+            "Mystical Companion",
+            "Find Familiar je trvale připravené mimo limit; navíc můžeš zvolit Imp, Pseudodragon, Quasit nebo Sprite."
+          ],
+          [
+            10,
+            "Siege Casting",
+            "Warmage a Wizard spells působí dvojnásobné zranění objektům a stavbám. Spell attack proti cíli vzdálenému alespoň 100 ft má Advantage."
+          ],
+          [
+            15,
+            "Spell Sculpting",
+            "Při seslání kouzla ze slotu zvol až INT modifier viditelných dotčených tvorů (min. jednoho). Automaticky uspějí v save a nedostanou ani poloviční zranění, pokud je účinek jinak půlí."
+          ],
+          [
+            18,
+            "Arcane Dominance",
+            "Za Bonus Action a sloty o součtu úrovní alespoň 6 obnovíš jedno použití Arcane Surge."
+          ]
+        ]
+      },
+      "House of Kings": {
+        "url": "https://magehandpress.com/2025/01/house-of-kings-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Martial Training",
+            "Získáš proficiency s Martial weapons a training s Medium armor a Shields."
+          ],
+          [
+            3,
+            "Battle Tactics",
+            "Battle Dice: 2d6, pak 3d6 na úrovni 7, 3d8 na 13 a 4d8 na 19. Obnoví Initiative, Short či Long Rest; DC je spell save DC. Blitz, Check, Gambit a Stalemate za Bonus Action po zásahu přidají kostku ke zranění a postupně dávají spojenci do 60 ft Reaction na pohyb bez Opportunity Attacks, vystraší cíl do konce tvého příštího tahu, přidají kostku příštímu útoku jiného tvora na cíl, nebo vynutí STR save proti Speed 0 do konce dalšího tahu cíle. Flash of Brilliance jednou za tah přidá kostku k neúspěšnému INT či WIS checku. Morale Boost přidá kostku Reaction k neúspěšnému save viditelného spojence do 60 ft."
+          ],
+          [
+            7,
+            "Lead from the Front",
+            "Difficult Terrain nezvyšuje cenu pohybu tobě a spojencům do 120 ft, kteří tě vidí."
+          ],
+          [
+            10,
+            "Tactical Master",
+            "Spojenci do 10 ft přičítají tvůj INT modifier (min. +1) k saves proti kouzlům a magii."
+          ],
+          [
+            15,
+            "Checkmate [Maneuver]",
+            "Po zásahu za Bonus Action a Battle Die pobídni spojence do 60 ft, který tě vidí nebo slyší, k Reaction na cantrip, jeden útok zbraní či Unarmed Strike. Přičte kostku k jednomu hodu na zranění."
+          ],
+          [
+            18,
+            "Grandmaster",
+            "Při Initiative dostane jeden až INT modifier spojenců do 60 ft, kteří tě vidí či slyší, Battle Die bez odebrání z tvé zásoby. Během minuty si ji každý z nich může jednou přičíst k neúspěšnému D20 Test."
+          ]
+        ]
+      },
+      "House of Knights": {
+        "url": "https://magehandpress.com/2025/02/house-of-knights-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Martial Training",
+            "Získáš Martial weapons, Medium a Heavy armor a Shields. Můžeš ignorovat požadavek na STR u Heavy armor a zbraní s Heavy."
+          ],
+          [
+            3,
+            "Mystical Armament",
+            "Naučíš se Force Buckler a jeden z Arc Blade, Burning Blade, Frigid Blade a True Strike. Za Bonus Action vytvoříš Simple nebo Martial Melee weapon jako Spellcasting Focus s hodnotou 1 GP pro komponenty. Útočíš s INT nebo obvyklým atributem a zvolíš Force nebo běžné zranění. Na konci tahu zmizí, pokud ji nedržíš."
+          ],
+          [
+            7,
+            "Fighting Style",
+            "Zvol Fighting Style feat; při získání nové úrovně Warmage ho můžeš vyměnit."
+          ],
+          [
+            10,
+            "Knight’s Ward",
+            "Za Bonus Action dostaneš Temporary HP ve výši dvojnásobku úrovně Warmage. Obnoví Short či Long Rest."
+          ],
+          [
+            15,
+            "Tactical Maneuver",
+            "Utrať až 30 ft pohybu, abys se teleportoval na volné viditelné místo ve vzdálenosti nejvýše poloviny utraceného pohybu."
+          ],
+          [
+            18,
+            "Field of Blades",
+            "Za Magic action proveď po jednom melee spell attack na až pět viditelných tvorů do 30 ft. Zásah způsobí 2d10 + INT modifier Force."
+          ]
+        ]
+      },
+      "House of Rooks": {
+        "url": "https://magehandpress.com/2025/02/house-of-rooks-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Rook Strike",
+            "Bonus Action dá Advantage na vlastní attack roll nebo check, případně Disadvantage na save proti Warmage cantripu seslanému do konce tahu. Počet použití podle INT modifier (min. jedno); Short Rest vrátí jedno, Long Rest všechna."
+          ],
+          [
+            3,
+            "Arcane Acrobat",
+            "Zvol proficiency v Acrobatics, Sleight of Hand nebo Stealth. Na všechny DEX checks máš bonus INT modifier (min. +1)."
+          ],
+          [
+            7,
+            "Covert Magic",
+            "Každé z Feather Fall, Invisibility, Knock (bez zvuku), Silence a Spider Climb můžeš jednou seslat bez slotu či Verbal. Všechna obnoví Long Rest nebo jedno použití Arcane Surge bez akce."
+          ],
+          [
+            10,
+            "Fleeting Decoy",
+            "Reaction na zranění od viditelného tvora dá útokům proti tobě Disadvantage do začátku dalšího tahu."
+          ],
+          [
+            15,
+            "Elusive Step",
+            "Po přesunu o více než 5 ft ve svém tahu už další pohyb v tomtéž tahu nevyvolává Opportunity Attacks."
+          ],
+          [
+            18,
+            "Arcane Assassin",
+            "Sesíláš na sebe Greater Invisibility bez slotu či komponent. V Invisible máš dvojnásobnou Speed. Obnoví Short nebo Long Rest."
           ]
         ]
       }
@@ -1378,6 +1823,101 @@
             "Při sesílání Witch spellu úrovně 1+ s Acid, Cold, Fire, Lightning nebo Thunder damage utratíš další slot stejné či vyšší úrovně. Kouzlo na tahu seslání udělí maximální zranění. Jednou za Long Rest."
           ]
         ]
+      },
+      "Black Magic": {
+        "url": "https://magehandpress.com/2025/01/black-magic-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Black Magic Spells",
+            "Trvale připravená kouzla: 3 Exhume, Gentle Repose, Hex: Decay, Inflict Wounds, Ray of Enfeeblement; 5 Animate Dead, Vampiric Touch; 7 Blight, Death Ward; 9 Cloudkill, Contagion."
+          ],
+          [
+            3,
+            "Decay",
+            "Hex: Decay sesíláš za Action s V a S na viditelný cíl do 60 ft. Při nezdařeném CON save utrpí 1d6 Necrotic mimo Resistance a Immunity, znovu na konci svého tahu, dokud kouzlo neskončí na konci tvého dalšího tahu. Zranění roste o 1d6 na úrovních 5, 11 a 17."
+          ],
+          [
+            6,
+            "Undeath Command",
+            "Stejnou Bonus Action můžeš rozkazovat familiarovi a ovládaným Undead. Při seslání Animate Dead může jeden vytvořený Undead získat výhody Witch Familiar, dokud nezemře nebo výhodu nepředáš jinému."
+          ],
+          [
+            10,
+            "Life Tether",
+            "Při zranění od viditelného tvora do 60 ft můžeš Reaction utrpět jen polovinu (dolů) a zbytek přenést na jediný cíl svého Hexu. Obnoví Short či Long Rest nebo slot 2+ bez akce."
+          ],
+          [
+            14,
+            "Grim Sacrifice",
+            "Magic action sníží familiarovi do 60 ft HP na 0. Vybraní tvorové v 20ft Emanation od něj utrpí 8d10 Necrotic nebo polovinu při úspěšném DEX save proti spell save DC. Obnoví Short či Long Rest nebo slot 6+ bez akce."
+          ]
+        ]
+      },
+      "Green Magic": {
+        "url": "https://magehandpress.com/2025/01/green-magic-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Green Magic Spells",
+            "Trvale připravená kouzla: 3 Barkskin, Druidcraft, Entangle, Goodberry, Locate Animals or Plants; 5 Plant Growth, Speak with Plants; 7 Dominate Beast, Stoneskin; 9 Awaken, Tree Stride."
+          ],
+          [
+            3,
+            "Elder Tongue",
+            "Speak with Animals máš trvale připravené a sesíláš ho bez slotu."
+          ],
+          [
+            3,
+            "Primal Ally",
+            "Familiarovi přidej k maximálním HP trojnásobek úrovně Witch místo dvojnásobku. V jednom tahu můžeš použít Quick Attack dvakrát, jednou za Action a podruhé za Bonus Action."
+          ],
+          [
+            6,
+            "Vital Nourishment",
+            "Po Long Rest rostliny do 120 ft vyrostou jako za měsíc v ideálních podmínkách, případná úroda uživí šest tvorů na den. Až šest viditelných tvorů získá Temporary HP rovné úrovni Witch + CHA modifier a každému můžeš ukončit jeden stav z Blinded, Deafened, Paralyzed a Poisoned."
+          ],
+          [
+            10,
+            "Sacrificial Familiar",
+            "Pokud jsi cílem útoku a familiar je do 5 ft, můžeš Reaction změnit cíl na familiara. Použití podle CHA modifier (min. jedno); obnoví Long Rest."
+          ],
+          [
+            14,
+            "Cloak of Thorns",
+            "Za Magic action pokryj sebe či viditelného ochotného tvora do 60 ft na hodinu trny. Melee útočník do 5 ft při zásahu utrpí 1d6 + CHA modifier Piercing a tvoje chráněná postava může po vlastním melee zásahu přidat 1d6 Piercing. Obnoví Long Rest nebo slot 3+ bez akce."
+          ]
+        ]
+      },
+      "White Magic": {
+        "url": "https://magehandpress.com/2025/01/white-magic-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "White Magic Spells",
+            "Trvale připravená kouzla: 3 Bless, Cure Wounds, Lesser Restoration, Prayer of Healing, Spare the Dying; 5 Beacon of Hope, Revivify; 7 Death Ward, Guardian of Faith; 9 Mass Cure Wounds, Raise Dead."
+          ],
+          [
+            3,
+            "Remedy",
+            "Zásoba d6 odpovídá úrovni Witch; obnoví ji Long Rest. Za Magic action nebo Bonus Action vyléč sebe či viditelného tvora do 60 ft hodem až CHA modifier kostkami (nejméně jedna); při Magic action přičti CHA modifier."
+          ],
+          [
+            6,
+            "Talisman of Protection",
+            "Za hodinu práce včetně Short nebo Long Rest vyrobíš talisman, který nositeli přidá 1d4 ke všem saves. Další vyrobený talisman původní znefunkční."
+          ],
+          [
+            10,
+            "Benevolent Surge",
+            "Reaction na zranění tebe, familiara či viditelného spojence do 30 ft vyléčí zraněného o 1d10 + CHA modifier HP. Obnoví Short či Long Rest nebo slot 2+ bez akce."
+          ],
+          [
+            14,
+            "Witch’s Gift",
+            "Tvor, kterému tvoje kouzlo nebo schopnost Witch obnoví HP, získá +3 AC do konce tvého dalšího tahu."
+          ]
+        ]
       }
     },
     "zaklad": {
@@ -1496,6 +2036,98 @@
       },
       "20": {
         "Magnum Opus": "Jednou vyrobíš předmět Very Rare nebo Legendary. Případné Attunement je okamžité, nepočítá se do limitu a ignoruje předpoklady; za tvého života se k němu jiní nenaladí. Na stejné pláni ho můžeš Bonus Action přivolat k sobě do ruky nebo na sebe."
+      }
+    },
+    "podtridy": {
+      "Armiger’s Guild": {
+        "url": "https://magehandpress.com/2025/06/armigers-guild-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Armored Slam",
+            "Jednou ve svém tahu místo útoku v Attack action zasáhni tělem tvora do 5 ft. STR save proti DC 8 + STR nebo DEX modifier + Proficiency Bonus; Bludgeoning damage ve výši tvého AC nebo půlka při úspěchu. Dvě použití; Short Rest vrátí jedno, Long Rest obě."
+          ],
+          [
+            3,
+            "Tower Shield",
+            "Držený Shield zvyšuje tvoje AC o 3 místo 2."
+          ],
+          [
+            6,
+            "Shining Steel",
+            "Při Initiative vyber libovolný počet tvorů do 30 ft, kteří tě vidí. Při neúspěšném WIS save (DC 8 + STR nebo DEX modifier + Proficiency Bonus) mají do konce svého příštího tahu Disadvantage k útokům na jiné cíle."
+          ],
+          [
+            10,
+            "Fortify",
+            "Za Bonus Action dostaneš do začátku příštího tahu Resistance proti všem zraněním a bonus k AC rovný STR či DEX modifier (nejméně +1). Počet použití je Masterwork Bonus; Long Rest obnoví všechna."
+          ],
+          [
+            14,
+            "Colossal Slam",
+            "Armored Slam přidává 2d10 Force a při neúspěšném save srazí cíl do Prone. Initiative vrátí jedno použití."
+          ]
+        ]
+      },
+      "Bladeworker’s Guild": {
+        "url": "https://magehandpress.com/2025/07/bladeworkers-guild-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Weapon Versatilist",
+            "Jednou ve svém tahu můžeš získat Advantage k útoku zbraní. Stejný druh zbraně nelze znovu použít pro tuto schopnost do Initiative nebo Short či Long Rest."
+          ],
+          [
+            3,
+            "Bane Weapons",
+            "Po Long Rest vyryj do Masterwork zbraně runu, která přidává 1d6 Force proti jednomu typu: Aberration, Celestial, Dragon, Elemental, Fey, Fiend, Giant či Undead. Počet označených zbraní nepřekročí Masterwork Bonus (nejméně jednu); při přidání můžeš jinou runu odebrat."
+          ],
+          [
+            6,
+            "Flex Grip",
+            "Ve svém tahu máš o 5 ft větší reach s Masterwork Melee weapon s Two-Handed nebo Versatile."
+          ],
+          [
+            10,
+            "Defensive Disarm",
+            "Reaction proti útoku zbraní od viditelného tvora do 5 ft: při nezdařeném STR save (DC 8 + STR nebo DEX modifier + Proficiency Bonus) tvor upustí vybraný držený předmět na místo do 10 ft od sebe. Pokud nemůže útok nahradit jinou zbraní či Unarmed Strike, mine."
+          ],
+          [
+            14,
+            "Vicious Strike",
+            "Při útoku Melee weapon můžeš Advantage vyměnit za Disadvantage; zásah pak automaticky znamená Critical Hit."
+          ]
+        ]
+      },
+      "Calibaron’s Guild": {
+        "url": "https://magehandpress.com/2025/07/calibarons-guild-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Exotic Ammunition",
+            "Po Long Rest vyrobíš až dvojnásobek úrovně Craftsman kusů munice; nevyužité kusy po dalším Long Rest zaniknou. Armor-Piercing: Advantage proti AC 17+. Dragon’s Breath: Fire místo běžného typu a Burning. Drilling: po zásahu Large či menšího cíle přenese zranění ve výši modifier na prvního tvora v Line 15 × 5 ft. Flechette: namísto útoku DEX save (DC 8 + modifier útoku + Proficiency Bonus) proti plnému zranění, úspěch půlí."
+          ],
+          [
+            3,
+            "Zeroed Sights",
+            "Ranged útoky s Masterwork weapons přehlížejí Half Cover a Three-Quarters Cover."
+          ],
+          [
+            6,
+            "Magazine",
+            "Po Long Rest uprav s Crafting Tools jednu Masterwork Ranged weapon s Loading nebo Reload. Loading se stane Reload a zbraň může při použití sama natahovat munici z tvého pásu či zásobníku. Kapacita podle kostky zranění d4/d6/d8/d10/d12 je 8/6/4/2/1 útoků na nabití."
+          ],
+          [
+            10,
+            "Suppressive Fire",
+            "Jednou za tah po ranged attack roll můžeš cíli dát Disadvantage na další attack roll před začátkem tvého příštího tahu."
+          ],
+          [
+            14,
+            "Stopping Power",
+            "Každou kostku zranění Masterwork Ranged weapon můžeš místo nízkého výsledku počítat za polovinu jejího maxima."
+          ]
+        ]
       }
     }
   }

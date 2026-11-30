@@ -122,6 +122,21 @@ def test_mage_hand_press_class_mechanics_cover_named_base_features():
             assert set(mechanics.get(level, {})) == expected, (row["nazev"], level)
 
 
+def test_mage_hand_press_listed_subclasses_have_mechanics_and_publisher_sources():
+    publisher_classes = [row for row in book_index.entries("class") if row["vydavatel"] == "Mage Hand Press"]
+    for row in publisher_classes:
+        subclasses = row["schopnosti_index"]["podtridy"]
+        assert set(subclasses) == set(row["podtridy_index"]), row["nazev"]
+        for subclass in subclasses.values():
+            assert subclass["url"].startswith("https://magehandpress.com/")
+            assert all(level >= 3 and name and text for level, name, text in subclass["schopnosti"])
+
+    catalog = c.get("/api/rules/class/Warden?html=true").json()["html"]
+    assert catalog == c.get("/api/prirucka/povolani/warden").json()["html"]
+    assert "<summary>Grey Watchman</summary>" in catalog
+    assert "<td>17</td><td><strong>Unbreakable Sentinel</strong>" in catalog
+
+
 def test_psion_mechanics_use_the_first_public_playtest_in_both_details():
     catalog = c.get("/api/rules/class/Psion?html=true").json()["html"]
     assert catalog == c.get("/api/prirucka/povolani/psion").json()["html"]
