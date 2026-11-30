@@ -7,6 +7,38 @@ const isRing = (band: Point[] | Point[][]): band is Point[] => typeof band[0]?.[
 const namedTerritories = (border: Border) => border.pozn?.match(/^hranice (.+?) \/ (.+?)(?: \(|$)/)?.slice(1) ?? [];
 export const associatedBorders = (borders: Border[], name: string) => borders.filter(b => namedTerritories(b).includes(name));
 
+function borderJunctions(borders: Border[]) {
+  const endpoints = borders.flatMap((border, line) => {
+    const names = namedTerritories(border);
+    return names.length ? border.body.map((point, vertex) => ({ line, vertex, point, names }))
+      .filter(({ vertex }) => vertex === 0 || vertex === border.body.length - 1) : [];
+  });
+  const groups: (typeof endpoints)[] = [];
+  for (const end of endpoints) {
+    const group = [end];
+    for (let i = groups.length - 1; i >= 0; i--) {
+      if (groups[i].some(other => other.line !== end.line && end.names.some(name => other.names.includes(name))
+        && Math.hypot(end.point[0] - other.point[0], end.point[1] - other.point[1]) <= 1)) {
+        group.push(...groups[i]);
+        groups.splice(i, 1);
+      }
+    }
+    groups.push(group);
+  }
+  return groups.filter(group => group.length > 1);
+}
+
+export function affectedBorders(borders: Border[], name: string) {
+  const direct = new Set(associatedBorders(borders, name));
+  const affected = new Set(direct);
+  for (const group of borderJunctions(borders)) {
+    if (group.some(({ line }) => direct.has(borders[line]))) {
+      group.forEach(({ line }) => affected.add(borders[line]));
+    }
+  }
+  return borders.filter(border => affected.has(border));
+}
+
 export function moveTerritory(item: Territory, offset?: Point): Territory {
   if (!offset) return item;
   return {
@@ -18,12 +50,25 @@ export function moveTerritory(item: Territory, offset?: Point): Territory {
 
 export function moveBorders(borders: Border[], territories: Territory[], offsets: Record<number, Point>) {
   const moved = new Map(Object.entries(offsets).map(([index, offset]) => [territories[Number(index)]?.nazev, offset]));
-  return borders.map(border => {
+  const shifts = borders.map(border => {
     const [first, second] = namedTerritories(border).map(name => moved.get(name));
     if (first && second && !samePoint(first, second)) {
       throw new Error(`Společnou hranici nelze posunout dvěma směry: ${border.pozn}.`);
     }
-    const offset = first ?? second;
-    return offset ? { ...border, body: translate(border.body, offset) } : border;
+    return first ?? second;
   });
+  const result = borders.map((border, i) => shifts[i] ? { ...border, body: translate(border.body, shifts[i]!) } : border);
+  for (const group of borderJunctions(borders)) {
+    const shift = group.map(({ line }) => shifts[line]).find(offset => offset !== undefined);
+    if (!shift) continue;
+    if (group.some(({ line }) => shifts[line] && !samePoint(shifts[line]!, shift))) {
+      throw new Error("Společný uzel hranic nelze posunout dvěma směry.");
+    }
+    const [x, y] = group.find(end => group.filter(other => samePoint(other.point, end.point)).length > 1)?.point ?? group[0].point;
+    for (const { line, vertex } of group) {
+      if (result[line] === borders[line]) result[line] = { ...borders[line], body: [...borders[line].body] };
+      result[line].body[vertex] = [x + shift[0], y + shift[1]];
+    }
+  }
+  return result;
 }

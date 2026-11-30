@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { correctionTarget, nearestPoint, ringContains } from "./audit";
-import type { Correction } from "./audit";
+import type { Border, Correction } from "./audit";
 import { associatedBorders, moveBorders, moveTerritory } from "./territories";
 import { addStep, applyPosition, baseSignature, emptyDraft, newHistory, redo, restoreDraft, serializeDraft, undo } from "./draft";
 
@@ -35,6 +35,18 @@ describe("map audit suggestions", () => {
 });
 
 describe("territory translations", () => {
+  it("keeps all three borders at the Khearaz junction attached", () => {
+    const borders: Border[] = [
+      { pozn: "hranice Khearaz / Mönohen", body: [[1457, 689], [1604, 484]] },
+      { pozn: "hranice Khearaz / Banerbo", body: [[1499, 459], [1603, 484]] },
+      { pozn: "hranice Mönohen / Banerbo", body: [[1604, 484], [1650, 450], [1716, 413]] },
+    ];
+    const translated = moveBorders(borders, [{ nazev: "Khearaz" }], { 0: [10, 20] });
+    expect(translated.map(b => b.body)).toEqual([
+      [[1467, 709], [1614, 504]], [[1509, 479], [1614, 504]], [[1614, 504], [1650, 450], [1716, 413]],
+    ]);
+    expect(borders[2].body[0]).toEqual([1604, 484]);
+  });
   it("moves named shared lines once, preserves unrelated lines and refuses conflicting offsets", () => {
     const countries = [{ nazev: "Briria" }, { nazev: "Nöet" }];
     const shared = { pozn: "hranice Briria / Nöet (mapa hranic DM)", body: [[5, 10], [7, 20]] as [number, number][] };

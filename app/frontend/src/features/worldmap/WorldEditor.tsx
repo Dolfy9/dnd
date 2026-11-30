@@ -12,7 +12,7 @@ import type { Correction, Point, WorldGeometry } from "./audit";
 import { addStep, applyPosition, baseSignature, dirty, emptyDraft, newHistory, redo, restoreDraft, serializeDraft, undo } from "./draft";
 import { placeIcon } from "./places";
 import type { WorldPlace } from "./places";
-import { associatedBorders, moveBorders, moveTerritory, translate } from "./territories";
+import { affectedBorders, associatedBorders, moveBorders, moveTerritory, translate } from "./territories";
 
 const tools: EditorTool[] = [
   { id: "places", icon: <MapPin size={20} />, nazev: "Místa", key: "M" },
@@ -107,6 +107,18 @@ export default function WorldEditor({ id, map, geo, places, corrections, bridge,
     if (tab === "territories" && country !== undefined && territory && rings?.some(r => r.length)) {
       const originalRings = rings.map(ring => ring.map(toLL));
       const borders = associatedBorders(source.borders, territory.nazev).map(b => b.body);
+      const affected = new Set(affectedBorders(source.borders, territory.nazev));
+      const borderPaths = (delta: Point) => {
+        const offsets = { ...draft.offsets };
+        if (delta[0] || delta[1]) offsets[country] = delta; else delete offsets[country];
+        try {
+          return moveBorders(source.borders, source.territories, offsets)
+            .filter((b, i) => b !== source.borders[i] && affected.has(source.borders[i]))
+            .map(b => b.body.map(toLL));
+        } catch {
+          return [];
+        }
+      };
       const moved = (lines: Point[][], delta: Point) => lines.map(line => translate(line, delta).map(toLL));
       const ghost = L.polygon(originalRings, {
         color: "#ffdf9e", weight: 2, fill: false, dashArray: "6 4", interactive: false, opacity: offset ? 1 : 0,
@@ -114,7 +126,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, bridge,
       const proposal = L.polygon(moved(rings, offset ?? [0, 0]), {
         color: "#89f2e6", weight: 2.5, fillOpacity: .17, interactive: false,
       }).addTo(group);
-      const borderPreview = L.polyline(moved(borders, offset ?? [0, 0]), {
+      const borderPreview = L.polyline(borderPaths(offset ?? [0, 0]), {
         color: "#89f2e6", weight: 3, dashArray: "4 4", interactive: false, opacity: offset ? 1 : 0,
       }).addTo(group);
       const bounds = L.latLngBounds(originalRings.flat());
@@ -135,7 +147,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, bridge,
         const next = displacement();
         setTerritoryDrag(next);
         ghost.setStyle({ opacity: 1 }); proposal.setLatLngs(moved(rings, next));
-        borderPreview.setStyle({ opacity: 1 }); borderPreview.setLatLngs(moved(borders, next));
+        borderPreview.setStyle({ opacity: 1 }); borderPreview.setLatLngs(borderPaths(next));
       });
       handle.on("dragend", () => {
         const next = displacement();
@@ -185,7 +197,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, bridge,
     }
     return () => { group.remove(); };
   // Výběr, konec tažení a historie mění vrstvy; průběžná aktualizace panelu ne.
-  }, [map, tab, territory, country, offset, selected, draft.positions, draft.symbols, source.places, source.symbols, source.borders, h, w, saving]);
+  }, [map, tab, territory, country, offset, selected, draft.offsets, draft.positions, draft.symbols, source.places, source.symbols, source.borders, source.territories, h, w, saving]);
 
   async function save() {
     if (!changed || saving) return;
