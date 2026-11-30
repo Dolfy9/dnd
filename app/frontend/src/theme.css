@@ -370,27 +370,13 @@ a:hover { text-decoration: underline; }
 /* gradient: 0 % dole = plný panel, od ~62 % výšky nahoru plně průhledný */
 .kampan-card-grad { position: absolute; inset: 0;
   background: linear-gradient(to top,
-    var(--panel) 0%, color-mix(in srgb, var(--panel) 92%, transparent) 34%,
-    color-mix(in srgb, var(--panel) 45%, transparent) 48%, transparent 62%); }
+    var(--cover-shade, var(--panel)) 0%, color-mix(in srgb, var(--cover-shade, var(--panel)) 92%, transparent) 34%,
+    color-mix(in srgb, var(--cover-shade, var(--panel)) 45%, transparent) 48%, transparent 62%); }
 .kampan-card-body { position: relative; display: flex; flex-direction: column;
   min-height: 240px; padding: 14px 16px 12px; }
 .kampan-card-body > .spacer { flex: 1; }
 
 /* ---------- kartičky entit kampaně (postavy 2:3 portrét, ikony pro ostatní) ---------- */
-.druh-view-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; font-size: .85rem; }
-.druh-view-toolbar label { display: flex; align-items: center; gap: 8px; }
-.druh-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 18px; }
-.druh-card { aspect-ratio: 2 / 3; min-height: 330px; }
-.druh-card-link { position: absolute; inset: 0; color: var(--ink); }
-.druh-card-link:hover { text-decoration: none; }
-.druh-card .kampan-card-body { height: 100%; padding-bottom: 48px; }
-.druh-card h2 { font-family: var(--font-head); font-size: 1.35rem; line-height: 1.2; margin-bottom: 10px; }
-.druh-chips { display: flex; flex-wrap: wrap; gap: 5px; }
-.druh-chips .chip { white-space: normal; }
-.druh-card-controls { position: absolute; bottom: 9px; left: 0; right: 0; display: flex; justify-content: center; gap: 2px; }
-.druh-card-controls button { min-width: 30px; min-height: 30px; border-radius: 6px; background: var(--panel); color: var(--ink-3); cursor: pointer; }
-.druh-card-controls button[aria-pressed="true"] { color: var(--accent); }
-.druh-card button:hover { color: var(--ink); }
 .druh-image-empty { display: flex; align-items: center; justify-content: center; min-height: 100px; padding: 16px; font-size: .8rem; color: var(--ink-3); }
 .druh-gallery { margin: 18px 0 28px; }
 .druh-gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px; }
@@ -400,7 +386,6 @@ a:hover { text-decoration: underline; }
 .druh-lightbox::backdrop { background: rgb(0 0 0 / .88); }
 .druh-lightbox > img { display: block; max-height: 76vh; max-width: 100%; width: auto; margin: auto; object-fit: contain; }
 .druh-lightbox-toolbar { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 0; font-family: var(--font-ui); font-size: .85rem; }
-@media (prefers-reduced-motion: reduce) { .druh-card > img.cover { transition: none; } }
 
 .kampan-entcard { display: block; width: 140px; border: 1px solid var(--line-2);
   border-radius: var(--radius); overflow: hidden; background: var(--panel);

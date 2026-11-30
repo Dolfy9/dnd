@@ -145,15 +145,21 @@ def _kouzleni_sub(sub_data: dict, sub_name: str) -> tuple[int, str] | None:
     return None
 
 
-def compute(c: dict) -> dict:
+def load_character_rules() -> dict[str, dict]:
+    return {kind: rules_rows(kind) for kind in ("class", "species", "subclass", "feat", "spell", "background", "item")}
+
+
+def compute(c: dict, *, rules: dict[str, dict] | None = None) -> dict:
     """Odvozené staty postavy (exhaustion nastavuje klient – session stav)."""
-    R_tridy = rules_rows("class")
-    R_species = rules_rows("species")
-    R_sub = rules_rows("subclass")
-    R_feat = rules_rows("feat")
-    R_spell = rules_rows("spell")
-    R_bg = rules_rows("background")
-    R_item = rules_rows("item")
+    if rules is None:
+        rules = load_character_rules()
+    R_tridy = rules["class"]
+    R_species = rules["species"]
+    R_sub = rules["subclass"]
+    R_feat = rules["feat"]
+    R_spell = rules["spell"]
+    R_bg = rules["background"]
+    R_item = rules["item"]
     OF = oficialni()
 
     d: dict = {}
@@ -173,7 +179,7 @@ def compute(c: dict) -> dict:
     rp("pb", "úroveň", d["pb"])
 
     # ---------- sběr efektů ----------
-    efekty, chybejici = seber(c)
+    efekty, chybejici = seber(c, rules)
     # legacy postavy (jen `atributy`) už mají ASI volby započtené v číslech —
     # nehlásíme volby, jejichž možnosti obsahují jen efekty `atribut`
     if not c.get("atributy_zaklad"):
@@ -249,20 +255,32 @@ def compute(c: dict) -> dict:
 
     # ---------- atributy ----------
     legacy_attrs = not c.get("atributy_zaklad")
-    if legacy_attrs:
-        atributy = {a: _int((c.get("atributy") or {}).get(a), 10) for a in AB}
-    else:
-        zaklad = c.get("atributy_zaklad") or {}
-        bonusy = c.get("bonusy_pozadi") or {}
-        atributy = {a: _int(zaklad.get(a), 10) + _int(bonusy.get(a)) for a in AB}
-        for a in AB:
+    zaklad = (c.get("atributy") if legacy_attrs else c.get("atributy_zaklad")) or {}
+    bonusy = {} if legacy_attrs else (c.get("bonusy_pozadi") or {})
+    atributy = {}
+    zadane_atributy = set()
+    for a in AB:
+        try:
+            atributy[a] = int(zaklad.get(a))
+            zadane_atributy.add(a)
+        except (TypeError, ValueError):
+            atributy[a] = 10
+        bonus = _int(bonusy.get(a))
+        if bonus:
+            atributy[a] += bonus
+            zadane_atributy.add(a)
+        if not legacy_attrs:
             rp(f"atribut:{a}", "základ + pozadí", atributy[a])
+    if not legacy_attrs:
         for p in c.get("postup") or []:
             asi = (p or {}).get("asi") or {}
             for a, n in asi.items():
                 if a in atributy:
-                    atributy[a] += _int(n)
-                    rp(f"atribut:{a}", f"postup {p.get('uroven')}", _int(n))
+                    delta = _int(n)
+                    atributy[a] += delta
+                    if delta:
+                        zadane_atributy.add(a)
+                    rp(f"atribut:{a}", f"postup {p.get('uroven')}", delta)
     mods = {a: mod(atributy[a]) for a in AB}
 
     ef_aplik: list[dict] = []
@@ -274,7 +292,10 @@ def compute(c: dict) -> dict:
             if a in atributy:
                 cap = hod(e, "max", 20)
                 delta = hod(e, "hodnota", 0, e.get("_uroven"))
-                atributy[a] = min(cap, atributy[a] + delta)
+                adjusted = min(cap, atributy[a] + delta)
+                if adjusted != atributy[a]:
+                    zadane_atributy.add(a)
+                atributy[a] = adjusted
                 ef_aplik.append({"zdroj": e["_zdroj"], "typ": t,
                                  "popis": f"{a} {sg(delta)} (max {cap})"})
         elif t == "atribut_min" and splnuje_podminku(e, armor_worn, shield):
@@ -283,12 +304,14 @@ def compute(c: dict) -> dict:
                 floor = hod(e, "hodnota", 0, e.get("_uroven"))
                 if atributy[a] < floor:
                     atributy[a] = floor
+                    zadane_atributy.add(a)
                     ef_aplik.append({"zdroj": e["_zdroj"], "typ": t,
                                      "popis": f"{a} alespoň {floor}"})
     mods = {a: mod(atributy[a]) for a in AB}
     d["mods"] = mods
     d["check_mods"] = {a: mods[a] + exhaust_pen for a in AB}
     d["atributy"] = atributy
+    d["atributy_bez_vychozich"] = {a: n for a, n in atributy.items() if a in zadane_atributy}
 
     # ---------- zdatnosti / zdroje / smysly / ostatní efekty ----------
     save_prof = list(c.get("zachrany_navic") or [])

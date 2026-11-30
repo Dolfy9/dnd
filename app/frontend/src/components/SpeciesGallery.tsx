@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 
 export type SpeciesImages = { obrazky?: string[]; nahledy?: string[] };
 
@@ -9,28 +8,6 @@ export function SpeciesImage({ src, name, className }: { src?: string; name: str
   return src && !failed
     ? <img className={className} src={src} alt={name} loading="lazy" decoding="async" onError={() => setFailed(true)} />
     : <span className="druh-image-empty" role="img" aria-label={`${name} – obrázek není k dispozici`}>Obrázek není k dispozici</span>;
-}
-
-export function SpeciesCard({ species }: { species: SpeciesImages & { name: string; url: string; velikost?: string; rychlost?: string; zdroj?: string } }) {
-  const [index, setIndex] = useState(0);
-  const images = species.obrazky || [];
-  const current = index % (images.length || 1);
-  return <article className="kampan-card druh-card card">
-    <SpeciesImage src={species.nahledy?.[current] || images[current]} name={species.name} className="cover" />
-    <div className="kampan-card-grad" />
-    <Link to={species.url} className="druh-card-link" aria-label={`Otevřít druh ${species.name}`}>
-      <div className="kampan-card-body">
-        <div className="spacer" />
-        <h2>{species.name}</h2>
-        <div className="druh-chips">{[species.velikost, species.rychlost, species.zdroj].filter(Boolean).map((v, i) => <span className="chip" key={i}>{v}</span>)}</div>
-      </div>
-    </Link>
-    {images.length > 1 && <div className="druh-card-controls" aria-label={`Obrázky druhu ${species.name}`}>
-      <button type="button" onClick={() => setIndex((current + images.length - 1) % images.length)} aria-label={`Předchozí obrázek: ${species.name}`}>‹</button>
-      {images.map((_, i) => <button type="button" key={i} aria-label={`Obrázek ${i + 1}: ${species.name}`} aria-pressed={i === current} onClick={() => setIndex(i)}>●</button>)}
-      <button type="button" onClick={() => setIndex((current + 1) % images.length)} aria-label={`Další obrázek: ${species.name}`}>›</button>
-    </div>}
-  </article>;
 }
 
 export default function SpeciesGallery({ name, obrazky = [], nahledy = [] }: SpeciesImages & { name: string }) {

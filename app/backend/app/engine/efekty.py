@@ -104,7 +104,7 @@ def _rozsir_volby(efekty: list, zdroj: str, volby: dict, fallback: str,
     return out
 
 
-def seber(c: dict) -> tuple[list[dict], list[dict]]:
+def seber(c: dict, rules: dict[str, dict]) -> tuple[list[dict], list[dict]]:
     """Sebere všechny efekty postavy.
 
     Vrací (efekty, chybejici_volby); každý efekt je doplněný o
@@ -117,12 +117,12 @@ def seber(c: dict) -> tuple[list[dict], list[dict]]:
     chybejici: list[dict] = []
     out: list[dict] = []
 
-    R_species = rules_rows("species")
-    R_class = rules_rows("class")
-    R_sub = rules_rows("subclass")
-    R_feat = rules_rows("feat")
-    R_item = rules_rows("item")
-    R_bg = rules_rows("background")
+    R_species = rules["species"]
+    R_class = rules["class"]
+    R_sub = rules["subclass"]
+    R_feat = rules["feat"]
+    R_item = rules["item"]
+    R_bg = rules["background"]
 
     def pridat(efekty, zdroj: str, uroven: int, fallback_volby: str = "",
                trida: str = ""):

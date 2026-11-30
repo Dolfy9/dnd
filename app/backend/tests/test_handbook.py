@@ -1,10 +1,41 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from app import prirucka
+from app import catalog_images, prirucka
 from app.main import app
 
 c = TestClient(app)
+
+
+def test_slash_in_spell_key_opens_catalog_and_linked_handbook_details():
+    key = "Enlarge%2FReduce"
+    for endpoint in (f"/api/rules/spell/{key}?html=true", f"/api/prirucka/polozka/spell/{key}"):
+        response = c.get(endpoint)
+        assert response.status_code == 200
+        assert response.json()["name"] == "Enlarge/Reduce"
+        assert response.json()["html"]
+    assert f"#i-{key}" in c.get("/api/prirucka/kouzla/seznamy").json()["html"]
+    assert c.get("/api/rules/srd/bestiar/Wolf").json()["kind"] == "monster"
+
+
+@pytest.mark.parametrize("query", ["Deck of Many Things", " many things ", "Mysterious Deck"])
+def test_catalog_finds_srd_deck_under_both_names(query):
+    response = c.get("/api/rules/list/item", params={"q": query, "katalog": True})
+    assert response.status_code == 200
+    deck = next(row for row in response.json()["items"] if row["name"] == "Mysterious Deck")
+    assert deck["alias"] == "Deck of Many Things"
+    detail = c.get("/api/rules/item/Mysterious%20Deck?html=true")
+    assert detail.status_code == 200
+    assert "twenty-two" in detail.json()["html"]
+
+
+def test_catalog_hides_legacy_subclasses_from_list_and_detail():
+    items = c.get("/api/rules/list/subclass?katalog=true").json()["items"]
+    assert "Champion" in {row["key"] for row in items}
+    assert "Battlerager" not in {row["key"] for row in items}
+    assert all(not row["data"].get("legacy") for row in items)
+    assert c.get("/api/rules/subclass/Battlerager?html=true").status_code == 404
+    assert c.get("/api/rules/subclass/Champion?html=true").status_code == 200
 
 
 def test_handbook_separates_player_chapters_from_dm_tools():
@@ -25,6 +56,23 @@ def test_handbook_includes_creature_translations():
         "Bat", "Cat", "Crab", "Deer", "Eagle", "Frog", "Giant Badger", "Giant Crab", "Giant Spider",
         "Hawk", "Owl", "Rat", "Raven", "Spider", "Venomous Snake", "Weasel", "Wolf",
     } <= {p["key"] for p in creatures}
+
+
+def test_srd_bestiary_cover_is_optional_and_shared_with_handbook(tmp_path, monkeypatch):
+    monkeypatch.setattr(catalog_images, "ROOT", tmp_path)
+    asset = "web/assets/srd/obrazky/bestiar/Netvor_Venomous_Snake.webp"
+    key = "Venomous Snake"
+
+    def cover_urls():
+        catalog = c.get("/api/rules/list/monster", params={"katalog": "true", "q": key}).json()["items"]
+        handbook = c.get("/api/prirucka/tvorove/zvirata").json()["polozky"]
+        return [next(row["nahledy"] for row in items if row["key"] == key) for items in (catalog, handbook)]
+
+    assert cover_urls() == [[], []]
+    path = tmp_path / asset
+    path.parent.mkdir(parents=True)
+    path.touch()
+    assert cover_urls() == [[f"/repo/{asset}"], [f"/repo/{asset}"]]
 
 
 def test_handbook_details_include_initiative_and_lifespan():
@@ -60,6 +108,50 @@ def test_handbook_search_finds_class_spell_list_anchors(query, name):
     assert f"/prirucka/kouzla/seznamy#{name}" in {item["url"] for item in items}
     html = c.get("/api/prirucka/kouzla/seznamy").json()["html"]
     assert f'<h3 id="{name}">' in html
+
+
+def test_handbook_catalogs_expose_class_links_and_sortable_spell_fields():
+    classes = c.get("/api/prirucka/povolani/prehled").json()["polozky"]
+    wizard = next(row for row in classes if row["key"] == "Wizard")
+    assert wizard["url"] == "/prirucka/povolani/wizard"
+    assert wizard["meta"]["hit_die"] == 6
+
+    spell_lists = c.get("/api/prirucka/kouzla/seznamy").json()
+    wizard_spells = next(group for group in spell_lists["skupiny"] if group["id"] == "wizard")
+    assert "Fireball" in wizard_spells["klice"]
+    fireball = next(row for row in spell_lists["polozky"] if row["key"] == "Fireball")
+    assert fireball["meta"]["uroven"] == "Level 3"
+    assert fireball["meta"]["slozky"].startswith("V, S, M")
+    assert fireball["meta"]["tridy"] == ["Sorcerer", "Wizard"]
+    detection = next(row["meta"] for row in spell_lists["polozky"] if row["key"] == "Detect Magic")
+    assert detection["trvani"].startswith("Concentration")
+    assert detection["cas"].endswith("Ritual")
+    assert c.get("/api/rules/spell/Fireball", params={"html": "true"}).json()["html"]
+    beasts = c.get("/api/prirucka/tvorove/zvirata").json()["polozky"]
+    wolf = next(row["meta"] for row in beasts if row["key"] == "Wolf")
+    assert wolf["rychlost"] == {"walk": 40}
+    assert wolf["xp"] == 50
+
+
+def test_handbook_pager_visits_class_overview_before_first_class():
+    calculator = c.get("/api/prirucka/tvorba/kalkulacka").json()
+    overview = c.get("/api/prirucka/povolani/prehled").json()
+    barbarian = c.get("/api/prirucka/povolani/barbarian").json()
+    assert (calculator["next"]["kap"], calculator["next"]["sek"]) == ("povolani", "prehled")
+    assert (overview["prev"]["kap"], overview["prev"]["sek"]) == ("tvorba", "kalkulacka")
+    assert (overview["next"]["kap"], overview["next"]["sek"]) == ("povolani", "barbarian")
+    assert (barbarian["prev"]["kap"], barbarian["prev"]["sek"]) == ("povolani", "prehled")
+
+
+def test_handbook_catalog_preserves_custom_item_type_weight_and_attunement(monkeypatch):
+    from app.ingest.rules import normalize_custom
+
+    item = normalize_custom("predmet", {"nazev": "Custom Item", "typ": "wondrous", "hmotnost": 2, "naladeni": False}, "Custom_Item.md")
+    monkeypatch.setattr(prirucka, "_rows", lambda kind: [("Custom Item", "Custom Item", item)] if kind == "item" else [])
+    meta = prirucka.polozky("item")[0]["meta"]
+    assert meta["typ"] == "wondrous"
+    assert meta["hmotnost"] == 2
+    assert meta["naladeni"] is False
 
 
 def test_handbook_search_ignores_invalid_custom_spell_level_in_class_lists(monkeypatch):

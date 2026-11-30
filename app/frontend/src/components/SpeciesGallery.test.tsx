@@ -1,12 +1,17 @@
 import { act, create } from "react-test-renderer";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
-import SpeciesGallery, { SpeciesCard, SpeciesImage } from "./SpeciesGallery";
+import CatalogView from "./CatalogView";
+import SpeciesGallery, { SpeciesImage } from "./SpeciesGallery";
+
+const speciesCard = (images: string[]) => <MemoryRouter><CatalogView storageKey="katalog:druhy" items={["Elf"]}
+  columns={[{ label: "Druh", value: name => name }]}
+  describe={name => ({ id: name, title: name, href: "/p/Elf", images })} /></MemoryRouter>;
 
 describe("species imagery", () => {
   it("cycles card images without navigation, uses thumbnails and wraps", () => {
     let tree: ReturnType<typeof create>;
-    act(() => { tree = create(<MemoryRouter><SpeciesCard species={{ name: "Elf", url: "/p/Elf", obrazky: ["0.webp", "1.webp"], nahledy: ["0.thumb.webp", "1.thumb.webp"] }} /></MemoryRouter>); });
+    act(() => { tree = create(speciesCard(["0.thumb.webp", "1.thumb.webp"])); });
     expect(tree!.root.findByType("img").props.src).toBe("0.thumb.webp");
     const next = () => tree!.root.findAllByType("button").find(b => b.props["aria-label"] === "Další obrázek: Elf")!;
     act(() => next().props.onClick());
@@ -48,8 +53,8 @@ describe("species imagery", () => {
     let tree: ReturnType<typeof create>;
     act(() => { tree = create(<SpeciesGallery name="Elf" />); });
     expect(tree!.toJSON()).toBeNull();
-    act(() => tree!.update(<MemoryRouter><SpeciesCard species={{ name: "Elf", url: "/p/Elf", obrazky: ["0.webp"] }} /></MemoryRouter>));
-    expect(tree!.root.findAllByType("button")).toHaveLength(0);
+    act(() => tree!.update(speciesCard(["0.webp"])));
+    expect(tree!.root.findByType("article").findAllByType("button")).toHaveLength(0);
     act(() => tree!.unmount());
   });
 });

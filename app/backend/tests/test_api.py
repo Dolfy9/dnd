@@ -228,6 +228,73 @@ def test_priloha_svg_jako_attachment(client_editor, tmp_repo):
     assert "attachment" in g.headers["content-disposition"]
 
 
+@pytest.mark.parametrize(("data", "strength"), [
+    ({"atributy": {"STR": 10}, "atributy_zaklad": {"STR": 16, "DEX": 14},
+      "bonusy_pozadi": {"STR": 2}, "postup": [{"uroven": 4, "asi": {"STR": 1}}]}, 19),
+    ({"atributy": {"STR": 19, "DEX": 14}}, 19),
+])
+def test_character_catalog_matches_character_sheet_abilities(client_anon, data, strength):
+    from app import charsheet
+
+    stored = "atributy_zaklad" if data.get("atributy_zaklad") else "atributy"
+    data = {**data, stored: {**dict.fromkeys(charsheet.AB, 10), **data[stored]}}
+    path = "04_Postavy/Postava_Katalogovy_Test.md"
+    con = db.connect()
+    con.execute("INSERT INTO entities(type,path,slug,name,data,status,tags,"
+                "created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)",
+                ("postava", path, "Katalogovy_Test", "Katalogový test", db.jdump(data),
+                 "", "[]", db.now(), db.now()))
+    con.commit()
+    try:
+        row = client_anon.get("/api/catalog/postavy", params={"q": "Katalogový test"}).json()["items"][0]
+        assert row["atributy"]["STR"] == strength
+        assert row["atributy"] == charsheet.compute(data)["atributy"]
+    finally:
+        con.execute("DELETE FROM entities WHERE path=?", (path,))
+        con.commit()
+
+
+def test_character_catalog_loads_rules_once_and_sorts_missing_abilities_last(client_anon, monkeypatch):
+    from collections import Counter
+    from importlib import import_module
+
+    engine = import_module("app.engine.compute")
+    original = engine.rules_rows
+    loads = Counter()
+
+    def rules_rows(kind):
+        loads[kind] += 1
+        return original(kind)
+
+    monkeypatch.setattr(engine, "rules_rows", rules_rows)
+    rows = {
+        "KatalogSilny": {"atributy": {"STR": 16, "DEX": None}},
+        "KatalogSlaby": {"atributy_zaklad": {"STR": 12}, "bonusy_pozadi": {"STR": 2}},
+        "KatalogVybaveny": {"vybava": [{"predmet": "Gauntlets of Ogre Power", "vybaveno": True, "naladeno": True}]},
+        "KatalogKoncept": {"tridy": [{}]},
+    }
+    con = db.connect()
+    paths = {name: f"04_Postavy/Postava_{name}.md" for name in rows}
+    con.executemany("INSERT INTO entities(type,path,slug,name,data,status,tags,"
+                    "created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)",
+                    [("postava", paths[name], name, name, db.jdump(data), "", "[]", db.now(), db.now())
+                     for name, data in rows.items()])
+    con.commit()
+    try:
+        for order, scores in [("asc", [14, 16, 19]), ("desc", [19, 16, 14])]:
+            loads.clear()
+            response = client_anon.get("/api/catalog/postavy", params={
+                "q": "Katalog", "sort": "atributy.STR", "order": order,
+            })
+            items = response.json()["items"]
+            assert [item["atributy"] for item in items] == [{"STR": n} for n in scores] + [None]
+            assert loads == dict.fromkeys(("class", "species", "subclass", "feat", "spell", "background", "item"), 1)
+        assert engine.compute(rows["KatalogVybaveny"])["atributy"]["STR"] == 19
+    finally:
+        con.executemany("DELETE FROM entities WHERE path=?", [(path,) for path in paths.values()])
+        con.commit()
+
+
 def test_prune_stale_rows():
     """Indexovaný řádek k neexistujícímu souboru se při prune smaže."""
     from app.ingest import importer

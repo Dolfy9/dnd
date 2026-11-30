@@ -8,7 +8,8 @@ from pathlib import Path
 
 from fastapi import APIRouter, Depends
 
-from .. import db, render, security
+from .. import charsheet, db, render, security
+from ..catalog_images import page_images
 from ..config import ROOT
 from ..species_images import species_images
 from .listing import paginate
@@ -16,6 +17,11 @@ from .listing import paginate
 router = APIRouter(prefix="/api/catalog", tags=["catalog"])
 
 FACETS = {"zeme": "02_Zeme/", "mesta": "03_Mesta/", "frakce": "05_Frakce/", "kampane": "07_Kampane/"}
+_POSTAVA_FIELDS = ("pozadi", "zarovnani", "pohlavi", "vek", "velikost", "jazyky", "dovednosti",
+                   "expertiza", "nastroje", "featy", "xp", "hp_rucne", "ac_rucne",
+                   "rychlost_rucne", "zbroj", "zbrane", "utoky", "mastery", "vybava", "penize", "kouzla",
+                   "naladeni", "smysly", "zachrany_navic", "odolnosti", "imunity", "zranitelnosti")
+_DRUH_FIELDS = ("delka_zivota", "rok", "vydavatel", "alternativa_2024", "treti_strana", "overeno")
 
 
 def _portrait(path: str, data: dict) -> str:
@@ -37,6 +43,7 @@ def postavy(q: str = "", sort: str = "name", order: str = "asc",
         " WHERE e.type='postava' ORDER BY e.name").fetchall()
     title_of = {r["path"]: r["title"] for r in con.execute("SELECT path,title FROM pages")}
     items = []
+    rules = None
     for e in rows:
         if e["secret"] and not editor:
             continue
@@ -52,7 +59,15 @@ def postavy(q: str = "", sort: str = "name", order: str = "asc",
                 for t in (data.get(facet) or []) if isinstance(t, str) and t.startswith(prefix)]
         linked = {r["src"] for r in con.execute(
             "SELECT src FROM links WHERE dst=? AND kind IN ('link','fm')", (e["path"],))}
+        if rules is None:
+            rules = charsheet.load_character_rules()
+        try:
+            abilities = charsheet.compute(data, rules=rules)["atributy_bez_vychozich"] or None
+        except Exception:
+            abilities = None
         items.append({
+            **{key: data[key] for key in _POSTAVA_FIELDS if key in data},
+            "atributy": abilities,
             "id": e["id"], "path": e["path"], "url": render.page_url(e["path"]),
             "name": e["name"], "titul": data.get("titul", ""), "druh": data.get("druh", ""),
             "tridy": tridy, "statblok": data.get("statblok", ""),
@@ -62,7 +77,7 @@ def postavy(q: str = "", sort: str = "name", order: str = "asc",
             "zmínky": len(linked),
         })
     return paginate(items, q=q, q_fields=("name", "titul", "druh", "tridy", "tags"),
-                    sort=sort, order=order, page=page, size=size)
+                    sort=sort, order=order, page=page, size=size, missing_last=sort.startswith("atributy."))
 
 
 @router.get("/obchody")
@@ -95,8 +110,11 @@ def obchody(q: str = "", sort: str = "name", order: str = "asc",
             "tags": d.get("stitky") or [], "status": e["status"],
             "nabidka": d.get("nabidka") or [], "sluzby": d.get("sluzby") or [],
         })
-    return paginate(items, q=q, q_fields=("name", "typ", "ctvrt", "tags"),
-                    sort=sort, order=order, page=page, size=size)
+    result = paginate(items, q=q, q_fields=("name", "typ", "ctvrt", "tags"),
+                      sort=sort, order=order, page=page, size=size)
+    for item in result["items"]:
+        item["nahledy"] = page_images(item["path"])
+    return result
 
 
 @router.get("/druhy")
@@ -115,11 +133,12 @@ def druhy(q: str = "", sort: str = "name", order: str = "asc",
         d = db.jload(e["data"])
         stem = Path(e["path"]).stem
         items.append({
+            **{key: d[key] for key in _DRUH_FIELDS if key in d},
             "id": e["id"], "path": e["path"], "url": render.page_url(e["path"]),
             "name": d.get("nazev") or e["name"], "zdroj": d.get("zdroj", ""),
             "edice": d.get("edice", ""), "legacy": bool(d.get("legacy")),
             "velikost": d.get("velikost", ""), "rychlost": d.get("rychlost", ""),
-            "typ": d.get("typ", ""), "status": e["status"],
+            "typ": d.get("typ", ""), "status": e["status"], "tags": db.jload(e["tags"], []),
             "obrazek": (ROOT / "13_Druhy" / "obrazky" / (stem + ".webp")).is_file(),
         })
     result = paginate(items, q=q, q_fields=("name", "zdroj", "typ", "velikost"),
@@ -142,5 +161,8 @@ def by_type(type_: str, q: str = "", sort: str = "name", order: str = "asc",
         {"id": e["id"], "path": e["path"], "url": render.page_url(e["path"]), "name": e["name"],
          "status": e["status"], "tags": db.jload(e["tags"], [])}
         for e in rows if not e["secret"] or editor]
-    return paginate(items, q=q, q_fields=("name", "tags"),
-                    sort=sort, order=order, page=page, size=size)
+    result = paginate(items, q=q, q_fields=("name", "tags"),
+                      sort=sort, order=order, page=page, size=size)
+    for item in result["items"]:
+        item["nahledy"] = page_images(item["path"])
+    return result

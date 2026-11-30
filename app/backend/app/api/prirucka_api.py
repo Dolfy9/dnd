@@ -26,7 +26,7 @@ def presmerovani(chapter: str = "", anchor: str = "", u: dict | None = Depends(s
     return {"url": prirucka.presmerovani(chapter, anchor)}
 
 
-@router.get("/polozka/{kind}/{key}")
+@router.get("/polozka/{kind}/{key:path}")
 def polozka(kind: str, key: str, lang: str = "cs", u: dict | None = Depends(security.optional)):
     r = prirucka.polozka(kind, key, _lang(lang))
     if not r:
