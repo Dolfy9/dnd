@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { BookOpen, ChevronLeft, ChevronRight, ChevronDown, Star, StickyNote, UserPlus, X } from "lucide-react";
 import { get } from "../api";
@@ -21,9 +21,14 @@ type SekData = {
   akce?: { trida: string }; stranka_url?: string;
 };
 type Zalozka = { url: string; title: string; sub: string };
+type Vysledky = { items: { url: string; nazev: string; kontext: string }[]; total: number };
 
 const kapLabel = (k: { cislo?: number; priloha?: string }) =>
   k.cislo ? `Kapitola ${k.cislo}` : k.priloha ? `Příloha ${k.priloha}` : "";
+
+function readHash(hash: string) {
+  try { return decodeURIComponent(hash.slice(1)); } catch { return ""; }
+}
 
 /* localStorage stav per uživatel (záložky, poznámky, jazyk) */
 function useLocal<T>(key: string, init: T): [T, (v: T) => void] {
@@ -73,12 +78,52 @@ function Badges({ p }: { p: { treti_strana?: boolean; vlastni?: boolean; zdroj?:
 
 // ---------- obsah (levý sloupec) ----------
 
-function Toc({ kapitoly, kap, sek, zalozky }: { kapitoly: Kap[]; kap?: string; sek?: string; zalozky: Zalozka[] }) {
+function Hledani({ lang }: { lang: "cs" | "en" }) {
+  const [text, setText] = useState("");
+  const [query, setQuery] = useState("");
+  const [offset, setOffset] = useState(0);
+  const q = text.trim();
+  useEffect(() => {
+    const t = setTimeout(() => setQuery(q), 200);
+    return () => clearTimeout(t);
+  }, [q]);
+  const ready = q.length >= 2 && q === query;
+  const vysledky = useQuery({
+    queryKey: ["prirucka-hledat", query, offset, lang],
+    queryFn: () => get<Vysledky>(`/api/prirucka/hledat?${new URLSearchParams({ q: query, offset: String(offset), lang })}`),
+    enabled: ready,
+  });
+  return (
+    <div className="px-2 mb-3" role="search">
+      <label htmlFor="pr-hledat" className="block mb-1">Hledat v příručce</label>
+      <input className="input w-full !py-1" id="pr-hledat" type="search" maxLength={120} value={text}
+        onChange={(e) => { setText(e.target.value); setOffset(0); }} />
+      {ready && (vysledky.isPending ? <p role="status">Hledám…</p>
+        : vysledky.isError ? <p role="status">Vyhledávání se nezdařilo.</p>
+        : vysledky.data.items.length ? <>
+          <ul className="mt-1">
+            {vysledky.data.items.map((item) => <li key={item.url}>
+              <Link className="block py-1" to={item.url} onClick={() => { setText(""); setQuery(""); setOffset(0); }}>
+                {item.nazev}<small className="block text-[var(--ink-3)]">{item.kontext}</small>
+              </Link>
+            </li>)}
+          </ul>
+          <div className="flex flex-wrap gap-1">
+            {offset > 0 && <button className="btn sm" onClick={() => setOffset(offset - 25)}>Předchozí</button>}
+            {offset + 25 < vysledky.data.total && <button className="btn sm" onClick={() => setOffset(offset + 25)}>Další</button>}
+          </div>
+        </> : <p role="status">Nic nenalezeno.</p>)}
+    </div>
+  );
+}
+
+function Toc({ kapitoly, kap, sek, zalozky, lang }: { kapitoly: Kap[]; kap?: string; sek?: string; zalozky: Zalozka[]; lang: "cs" | "en" }) {
   const [open, setOpen] = useState<Record<string, boolean>>({});
   useEffect(() => { if (kap) setOpen((o) => ({ ...o, [kap]: true })); }, [kap]);
   return (
     <nav className="pr-toc font-ui">
       <Link to="/prirucka" className={"pr-toc-home" + (!kap ? " on" : "")}><BookOpen size={14} /> Příručka hráče</Link>
+      <Hledani lang={lang} />
       {kapitoly.map((k) => (
         <div key={k.id}>
           <button className={"pr-toc-kap" + (k.id === kap ? " on" : "")} onClick={() => setOpen({ ...open, [k.id]: !open[k.id] })}>
@@ -153,25 +198,28 @@ function Seznam({ d, lang, secUrl, ctx }: { d: SekData; lang: string; secUrl: st
   // #i-<klíč> → rozbalit a odrolovat (odkazy ze seznamů kouzel, záložky)
   useEffect(() => {
     if (!loc.hash.startsWith("#i-")) return;
-    const key = decodeURIComponent(loc.hash.slice(3));
+    const key = readHash(loc.hash).slice(2);
+    if (!key) return;
     setOpen((o) => ({ ...o, [key]: true }));
     setQ(""); setF({});
-    setTimeout(() => document.getElementById(`i-${key}`)?.scrollIntoView({ block: "start", behavior: "smooth" }), 60);
+    const t = setTimeout(() => document.getElementById(`i-${key}`)?.scrollIntoView({ block: "start", behavior: "smooth" }), 60);
+    return () => clearTimeout(t);
   }, [loc.hash, d]);
 
   const items = d.polozky || [];
+  const targetKey = loc.hash.startsWith("#i-") ? readHash(loc.hash).slice(2) : "";
   const has3 = items.some((p) => p.treti_strana);
   const shown = useMemo(() => {
     const n = q.trim().toLocaleLowerCase("cs");
     return items.filter((p) =>
       (!n || p.name.toLocaleLowerCase("cs").includes(n) || p.podtitul.toLocaleLowerCase("cs").includes(n))
-      && (!bez3 || !p.treti_strana)
+      && (!bez3 || !p.treti_strana || p.key === targetKey)
       && Object.entries(f).every(([k, v]) => {
         if (!v) return true;
         const m = p.meta[k];
         return Array.isArray(m) ? m.includes(v) : m === v;
       }));
-  }, [items, q, f, bez3]);
+  }, [items, q, f, bez3, targetKey]);
 
   return (
     <div className="pr-list">
@@ -227,7 +275,8 @@ function Sekce({ kap, sek, ctx, tridy }: { kap: string; sek: string; ctx: Return
   // kotva nadpisu (#id) po načtení HTML
   useEffect(() => {
     if (!q.data || !loc.hash || loc.hash.startsWith("#i-") || loc.hash.startsWith("#srd-")) return;
-    setTimeout(() => document.getElementById(decodeURIComponent(loc.hash.slice(1)))?.scrollIntoView({ block: "start" }), 60);
+    const t = setTimeout(() => document.getElementById(readHash(loc.hash))?.scrollIntoView({ block: "start" }), 60);
+    return () => clearTimeout(t);
   }, [q.data, loc.hash]);
 
   if (q.isLoading) return <div className="p-8 font-ui text-[var(--ink-3)]">Načítám…</div>;
@@ -293,7 +342,7 @@ function Sekce({ kap, sek, ctx, tridy }: { kap: string; sek: string; ctx: Return
       )}
       {isList && (
         <>
-          {d.sekce.typ === "trida" && <h2 className="pr-h2">Subclassy</h2>}
+          {d.sekce.typ === "trida" && <h2 className="pr-h2" id="subclassy">Subclassy</h2>}
           <Seznam d={d} lang={lang} secUrl={secUrl} ctx={ctx} />
         </>
       )}
@@ -353,6 +402,21 @@ function Titul({ kapitoly, ctx }: { kapitoly: Kap[]; ctx: ReturnType<typeof useP
   );
 }
 
+export function PriruckaRedirect() {
+  const { "*": chapter = "" } = useParams();
+  const { hash, search } = useLocation();
+  const params = new URLSearchParams({ chapter: chapter.replace(/\/$/, ""), anchor: readHash(hash) });
+  const redirect = useQuery({
+    queryKey: ["prirucka-presmerovani", params.toString()],
+    queryFn: () => get<{ url: string }>(`/api/prirucka/presmerovani?${params}`),
+    enabled: !!chapter,
+    retry: false,
+  });
+  if (chapter && redirect.isPending) return <div className="p-8 font-ui">Načítám příručku…</div>;
+  const [pathname, target] = (redirect.data?.url || "/prirucka").split("#");
+  return <Navigate replace to={{ pathname, search, hash: target ? `#${target}` : "" }} />;
+}
+
 export default function Prirucka() {
   const { kap, sek } = useParams();
   const ctx = usePrirucka();
@@ -369,7 +433,7 @@ export default function Prirucka() {
         <button className="pr-aside-btn btn sm font-ui" onClick={() => setTocOpen(!tocOpen)}>
           <BookOpen size={13} /> Obsah příručky
         </button>
-        <Toc kapitoly={kapitoly} kap={kap} sek={sek} zalozky={ctx.zalozky} />
+        <Toc kapitoly={kapitoly} kap={kap} sek={sek} zalozky={ctx.zalozky} lang={ctx.lang} />
       </aside>
       <div className="min-w-0">
         {toc.isLoading ? <div className="p-8 font-ui text-[var(--ink-3)]">Načítám příručku…</div>

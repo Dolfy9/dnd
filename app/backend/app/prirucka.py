@@ -7,9 +7,12 @@ Data: tabulka rules (oficiální 2024 + vlastní obsah), SRD kapitoly (Markdown)
 import html as H
 import json
 import re
+import unicodedata
 from fractions import Fraction
 from functools import lru_cache
 from urllib.parse import quote
+
+from markdown.extensions.toc import slugify_unicode, unique
 
 from . import db, render
 from .config import ROOT
@@ -22,6 +25,12 @@ FILTR_NAZVY = {"zdroj": "Zdroj", "velikost": "Velikost", "kategorie": "Kategorie
 GLOS_LINK = {"Condition", "Action", "Hazard", "Area of Effect"}
 GLOS_EXTRA = {"Advantage", "Disadvantage", "Concentration", "Bloodied", "Difficult Terrain", "Heroic Inspiration",
               "Temporary Hit Points", "Exhaustion", "Opportunity Attack", "Darkvision", "Long Rest", "Short Rest"}
+UNTAGGED_CONDITIONS = {"Deafened", "Incapacitated", "Paralyzed"}
+LEGACY_CHAPTERS = {"hrani-hry": "hra", "tvorba-postavy": "tvorba", "povolani": "povolani",
+                   "puvod-postavy": "puvod", "odbornosti": "featy", "vybaveni": "vybava",
+                   "kouzla": "kouzla", "multiverzum": "multivesmir", "tvorove": "tvorove", "glosar": "glosar"}
+LEGACY_SECTIONS = {"puvodni": "origin", "obecne": "general", "bojove-styly": "fighting-style",
+                   "epicke": "epic-boon", "vystroj": "dobrodruzna", "statbloky": "zvirata", "hesla": "glosar"}
 
 
 def _j(path, default):
@@ -172,7 +181,11 @@ def _uroven(d) -> str:
     return "Cantrip" if n == 0 else f"Level {n}"
 
 
-def _meta(kind: str, d: dict) -> dict:
+def _glossary_tag(name: str, d: dict) -> str:
+    return d.get("stitek") or ("Condition" if name in UNTAGGED_CONDITIONS else "")
+
+
+def _meta(kind: str, name: str, d: dict) -> dict:
     m = {"zdroj": d.get("zdroj") or ("Vlastní" if d.get("vlastni") else "")}
     if kind == "spell":
         m.update(uroven=_uroven(d), skola=d.get("skola", ""), tridy=_split(d.get("tridy")))
@@ -181,7 +194,7 @@ def _meta(kind: str, d: dict) -> dict:
     elif kind in ("feat", "item"):
         m.update(kategorie=d.get("kategorie", ""), druh=d.get("druh", ""))
     elif kind == "glossary":
-        m.update(stitek=d.get("stitek") or "—")
+        m.update(stitek=_glossary_tag(name, d) or "—")
     elif kind == "subclass":
         m.update(trida=d.get("trida", ""))
     return m
@@ -206,14 +219,19 @@ def _podtitul(kind: str, d: dict) -> str:
     return ""
 
 
+def _matches(kind: str, name: str, d: dict, vyber: dict | None) -> bool:
+    return all(str(_glossary_tag(name, d) if kind == "glossary" and p == "stitek" else d.get(p, "")) in vals
+               for p, vals in (vyber or {}).items())
+
+
 def polozky(kind: str, vyber: dict | None = None) -> list[dict]:
     out = []
     for key, name, d in _rows(kind):
-        if vyber and any(str(d.get(p, "")) not in vals for p, vals in vyber.items()):
+        if not _matches(kind, name, d, vyber):
             continue
         out.append({"kind": kind, "key": key, "name": name, "podtitul": _podtitul(kind, d),
                     "zdroj": d.get("zdroj") or "", "treti_strana": bool(d.get("treti_strana")),
-                    "vlastni": bool(d.get("vlastni")), "stranka": d.get("stranka"), "meta": _meta(kind, d)})
+                    "vlastni": bool(d.get("vlastni")), "stranka": d.get("stranka"), "meta": _meta(kind, name, d)})
     return out
 
 
@@ -244,7 +262,10 @@ def _statblock(d: dict, lang: str) -> str:
         f"<td>{v} ({mod(v)})" + (f"<br><small>save {esc(sv[k])}</small>" if k in sv else "") + "</td>" for k, v in ab.items()) + "</tr></table>"
     senses = ", ".join([f"{k} {v} ft." for k, v in (d.get("smysly") or {}).items()] + [f"Passive Perception {d.get('pasivni_vnimani', 10)}"])
     out = f"<p class='pr-sub'><i>{esc(d.get('velikost', ''))} {esc(d.get('typ', ''))}, {esc(d.get('zarovnani', ''))}</i></p>"
-    out += _props([("AC", f"{d.get('ac', '')} {d.get('ac_detail') or ''}".strip()), ("HP", f"{d.get('hp', '')} ({d.get('hp_vzorec', '')})"),
+    hp = str(d["hp"]) if d.get("hp") is not None else ""
+    if hp and d.get("hp_vzorec"):
+        hp += f" ({d['hp_vzorec']})"
+    out += _props([("AC", f"{d.get('ac', '')} {d.get('ac_detail') or ''}".strip()), ("HP", hp),
                    ("Speed", sp)]) + abil
     out += _props([("Skills", ", ".join(d.get("dovednosti") or [])), ("Resistances", d.get("odolnosti")), ("Immunities", d.get("imunity")),
                    ("Senses", senses), ("Languages", d.get("jazyky") or "—"), ("CR", f"{d.get('cr', '')} (XP {d.get('xp', 0)})")])
@@ -288,7 +309,19 @@ def polozka(kind: str, key: str, lang: str = "cs") -> dict | None:
     if not r:
         return None
     key, name, d = r
-    return {"kind": kind, "key": key, "name": name, "html": detail_html(kind, d, lang), "stranka": d.get("stranka")}
+    html = detail_html(kind, d, lang)
+    if kind == "background" and d.get("feat"):
+        feat = d["feat"]
+        match = next(((k, n) for k, n, f in _rows("feat")
+                      if f.get("kategorie") == "Origin" and n in (feat, feat.rsplit(" (", 1)[0])), None)
+        if match:
+            html += _related(_url("featy", "origin", "i-" + match[0]), f"Origin feat: {feat}")
+    elif kind == "subclass" and d.get("trida"):
+        parent = _row("class", d["trida"])
+        if parent:
+            label = "Class" if lang == "en" else "Povolání"
+            html += _related(_url("povolani", slug(parent[0])), f"{label}: {parent[1]}")
+    return {"kind": kind, "key": key, "name": name, "html": html, "stranka": d.get("stranka")}
 
 
 # ---------- struktura ----------
@@ -338,9 +371,139 @@ def obsah() -> dict:
         for k in struktura()]}
 
 
+def _url(kap: str, sek: str, anchor: str = "") -> str:
+    return f"/prirucka/{kap}/{sek}" + ("#" + quote(anchor, safe="") if anchor else "")
+
+
+def _related(url: str, label: str) -> str:
+    return f'<p><a href="{url}">{esc(label)} →</a></p>'
+
+
+def _section_rules(s: dict) -> tuple[str | None, dict | None]:
+    if s["typ"] == "trida":
+        return "subclass", {"trida": [s["trida"]]}
+    if s["typ"] == "seznam":
+        return s["kind"], s.get("vyber")
+    return None, None
+
+
+def _headings(body: str, ids: set[str] | None = None) -> list[tuple[str, str, str]]:
+    parts = re.split(r"^#{2,6} (.+)$", body, flags=re.M)
+    if ids is None:
+        ids = set()
+    return [("", "", parts[0])] + [
+        (unique(slugify_unicode(title.strip(), "-"), ids), title.strip(), text)
+        for title, text in zip(parts[1::2], parts[2::2])
+    ]
+
+
+def _search_text(value, dictionary: dict) -> str:
+    if isinstance(value, str):
+        return value + " " + " ".join(dictionary.get(line.strip(), "") for line in value.splitlines())
+    if isinstance(value, dict):
+        return " ".join(str(key) + " " + _search_text(v, dictionary) for key, v in value.items()
+                        if key != "cs" or dictionary)
+    if isinstance(value, list):
+        return " ".join(_search_text(v, dictionary) for v in value)
+    return str(value) if value is not None else ""
+
+
+def _fold(text: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", text.casefold()) if not unicodedata.combining(c))
+
+
+def presmerovani(chapter: str, anchor: str) -> str:
+    kap = LEGACY_CHAPTERS.get(chapter)
+    sections = next((k["sekce"] for k in struktura() if k["id"] == kap), [])
+    if not kap or not sections:
+        return "/prirucka"
+
+    if kap in ("hra", "tvorba"):
+        ids: set[str] = set()
+        for s in sections:
+            if s["typ"] != "kapitola_cast":
+                continue
+            heading, *subheadings = _headings(f"## {s['nazev']}\n{s['body']}", ids)[1:]
+            if anchor == heading[0]:
+                return _url(kap, s["id"])
+            for old, new in zip(subheadings, _headings(s["body"])[1:]):
+                if anchor == old[0]:
+                    return _url(kap, s["id"], new[0])
+
+    sek = LEGACY_SECTIONS.get(anchor, anchor)
+    if any(s["id"] == sek for s in sections):
+        return _url(kap, sek)
+    if kap == "kouzla" and anchor.startswith("seznam-"):
+        name = anchor.removeprefix("seznam-")
+        if any(name in _split(d.get("tridy")) for _, _, d in _rows("spell")):
+            return _url(kap, "seznamy", slug(name))
+    if kap == "povolani":
+        prefix, _, name = anchor.partition("-")
+        for s in sections:
+            if s.get("trida") == name and prefix in ("class", "podtridy"):
+                return _url(kap, s["id"], "subclassy" if prefix == "podtridy" else "")
+
+    kind, _, key = anchor.partition("-")
+    eligible = [(s, vyber) for s in sections for k, vyber in [_section_rules(s)] if k == kind]
+    row = _row(kind, key) if eligible else None
+    if row:
+        for s, vyber in eligible:
+            if _matches(kind, row[1], row[2], vyber):
+                return _url(kap, s["id"], "i-" + key)
+    first = next((s for s in sections if not s.get("treti_strana")), sections[0])
+    return _url(kap, first["id"])
+
+
+def hledat(q: str, offset: int = 0, lang: str = "cs") -> dict:
+    query = " ".join(_fold(q).split())
+    if len(query) < 2:
+        return {"items": [], "total": 0}
+    terms = query.split()
+    matches: list[tuple[int, dict]] = []
+    seen: set[tuple[str, str]] = set()
+    rows: dict[str, list] = {}
+    dictionaries = {"rules": _cs(), "monster": _cs_bestiar()} if lang == "cs" else {}
+
+    def add(url: str, title: str, context: str, text: str = "") -> None:
+        name = _fold(title)
+        rank = 3 if name == query else 2 if all(t in name for t in terms) else 0
+        if not rank:
+            haystack = name + " " + _fold(context + " " + text)
+            rank = 1 if all(t in haystack for t in terms) else 0
+        if rank:
+            matches.append((rank, {"url": url, "nazev": title, "kontext": context}))
+
+    for k in struktura():
+        for s in k["sekce"]:
+            kap, sek = k["id"], s["id"]
+            context = k["nazev"]
+            parts = _headings(s.get("body") or s.get("md") or "")
+            text = f"{s.get('en', '')} {parts[0][2]}"
+            if s["typ"] == "trida":
+                cl = _row("class", s["trida"])
+                if cl:
+                    text += " " + _search_text(cl[2], dictionaries.get("rules", {}))
+            add(_url(kap, sek), s["nazev"], context, text)
+            for anchor, title, text in parts[1:]:
+                add(_url(kap, sek, anchor), title, f"{context} · {s['nazev']}", text)
+            kind, vyber = _section_rules(s)
+            if not kind:
+                continue
+            if kind not in rows:
+                rows[kind] = _rows(kind)
+            dictionary = dictionaries.get("monster" if kind == "monster" else "rules", {})
+            for key, name, data in rows[kind]:
+                if (kind, key) not in seen and _matches(kind, name, data, vyber):
+                    seen.add((kind, key))
+                    add(_url(kap, sek, "i-" + key), name, f"{context} · {s['nazev']}", _search_text(data, dictionary))
+
+    results = [r for _, r in sorted(matches, key=lambda match: -match[0])]
+    return {"items": results[offset:offset + 25], "total": len(results)}
+
+
 def _glos_link(html_text: str) -> str:
     pairs = sorted({(n, "#srd-glosar-" + k.replace(" ", "_")) for k, n, d in _rows("glossary")
-                    if (d.get("stitek") in GLOS_LINK or n in GLOS_EXTRA)}, key=lambda p: -len(p[0]))
+                    if (_glossary_tag(n, d) in GLOS_LINK or n in GLOS_EXTRA)}, key=lambda p: -len(p[0]))
     html_text = render.autolink(html_text, pairs)
     return re.sub(r'<a href="#srd-glosar-([^"]+)" class="ghost" title="[^"]*">',
                   lambda m: f'<a href="#srd-glosar-{m.group(1)}" class="pr-ref" data-srd="glosar:{m.group(1)}">', html_text)
@@ -378,6 +541,9 @@ def _trida_html(key: str, lang: str) -> str:
     mc = _multiclass().get(key)
     if mc:
         out += f"<h2>{'Multiclass' if lang == 'en' else 'Jako multiclass postava'}</h2>" + "".join(f"<p>{esc(x)}</p>" for x in mc)
+    if any(key in _split(spell.get("tridy")) for _, _, spell in _rows("spell")):
+        label = "Spell list" if lang == "en" else "Seznam kouzel"
+        out = _related(_url("kouzla", "seznamy", slug(key)), f"{label}: {name}") + out
     return out
 
 
@@ -688,26 +854,30 @@ def sekce(kap_id: str, sek_id: str, lang: str = "cs") -> dict | None:
     out = {"kapitola": _kap_head(k), "sekce": {x: s.get(x) for x in ("id", "nazev", "en", "typ", "zdroj", "treti_strana")},
            "prev": ref(idx - 1), "next": ref(idx + 1), "html": "", "toc": []}
     typ = s["typ"]
-    if typ in ("text", "odkaz", "kalkulacka"):
+    if s.get("md"):
         out["html"] = render.render_markdown("README.md", s.get("md", ""))
-        if typ == "odkaz":
-            out["stranka_url"] = render.page_url(s["stranka"])
+    if typ == "odkaz":
+        out["stranka_url"] = render.page_url(s["stranka"])
     elif typ == "kapitola_cast":
         out["html"] = _glos_link(render.render_markdown(f"web/assets/srd/kapitoly/{s['soubor']}.md", s["body"]))
     elif typ == "trida":
         out["html"] = _trida_html(s["trida"], lang)
         out["akce"] = {"trida": s["trida"]}
-        out["polozky"] = polozky("subclass", {"trida": [s["trida"]]})
-        out["filtry"] = _filtry(out["polozky"], ["zdroj"])
-    elif typ == "seznam":
-        out["polozky"] = polozky(s["kind"], s.get("vyber"))
-        out["filtry"] = _filtry(out["polozky"], s.get("filtry") or [])
     elif typ == "glosar":
-        rows = {n: d for _, n, d in _rows("glossary")}
-        out["html"] = "".join(f'<h3 id="{slug(h)}">{esc(h)}</h3>' + detail_html("glossary", {**rows[h], "stitek": ""}, lang)
-                              for h in s.get("hesla", []) if h in rows)
+        rows = {n: (key, d) for key, n, d in _rows("glossary")}
+        label = "Rules Glossary" if lang == "en" else "Glosář pravidel"
+        for h in s.get("hesla", []):
+            if h in rows:
+                key, d = rows[h]
+                out["html"] += (f'<h3 id="{slug(h)}">{esc(h)}</h3>'
+                                + detail_html("glossary", {**d, "stitek": ""}, lang)
+                                + _related(_url("glosar", "glosar", "i-" + key), f"{label}: {h}"))
     elif typ == "seznamy_kouzel":
         out["html"] = _seznamy_kouzel()
+    kind, vyber = _section_rules(s)
+    if kind:
+        out["polozky"] = polozky(kind, vyber)
+        out["filtry"] = _filtry(out["polozky"], ["zdroj"] if typ == "trida" else s.get("filtry") or [])
     out["toc"] = _toc(out["html"])
     return out
 

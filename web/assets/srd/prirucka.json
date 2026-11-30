@@ -25,25 +25,26 @@
    {"id": "epic-boon", "nazev": "Epic Boon featy", "en": "Epic Boon Feats", "typ": "seznam", "kind": "feat", "vyber": {"kategorie": ["Epic Boon"]}}
   ]},
   {"id": "vybava", "cislo": 6, "nazev": "Výbava", "en": "Equipment", "sekce": [
-   {"id": "zbrane", "nazev": "Zbraně", "en": "Weapons", "typ": "seznam", "kind": "item", "vyber": {"druh": ["běžný"], "kategorie": ["Weapon", "Ammunition"]}, "filtry": ["kategorie"]},
+   {"id": "zbrane", "nazev": "Zbraně", "en": "Weapons", "typ": "seznam", "kind": "item", "vyber": {"druh": ["běžný"], "kategorie": ["Weapon", "Ammunition"]}, "filtry": ["kategorie"], "md": "Tato kapitola obsahuje katalog běžné výbavy ze SRD, nikoli souvislý text kapitoly PHB (například pravidla výroby)."},
    {"id": "zbroje", "nazev": "Zbroje a štíty", "en": "Armor", "typ": "seznam", "kind": "item", "vyber": {"druh": ["běžný"], "kategorie": ["Armor"]}},
    {"id": "nastroje", "nazev": "Nástroje", "en": "Tools", "typ": "seznam", "kind": "item", "vyber": {"druh": ["běžný"], "kategorie": ["Tools"]}},
    {"id": "dobrodruzna", "nazev": "Dobrodružná výbava", "en": "Adventuring Gear", "typ": "seznam", "kind": "item", "vyber": {"druh": ["běžný"], "kategorie": ["Adventuring Gear", "Equipment Pack", "Spellcasting Focus", "Potion", "Scroll", "Wondrous Item"]}, "filtry": ["kategorie"]},
    {"id": "doprava", "nazev": "Zvířata a dopravní prostředky", "en": "Mounts and Vehicles", "typ": "seznam", "kind": "item", "vyber": {"druh": ["běžný"], "kategorie": ["Mount", "Land Vehicle", "Waterborne Vehicle"]}, "filtry": ["kategorie"]}
   ]},
   {"id": "kouzla", "cislo": 7, "nazev": "Kouzla", "en": "Spells", "sekce": [
-   {"id": "sesilani", "nazev": "Sesílání kouzel", "en": "Spellcasting", "typ": "glosar", "hesla": ["Spell", "Cantrip", "Ritual", "Concentration", "Spell Attack", "Spellcasting Focus", "Magic", "Magical Effect", "Target", "Cone", "Cube", "Cylinder", "Emanation", "Line", "Sphere"]},
+   {"id": "sesilani", "nazev": "Sesílání kouzel", "en": "Spellcasting", "typ": "glosar", "md": "Souvislá pravidla sesílání z PHB v místních zdrojích nejsou. Tato sekce shromažďuje dostupná hesla ze SRD.", "hesla": ["Spell", "Cantrip", "Ritual", "Concentration", "Spell Attack", "Spellcasting Focus", "Magic", "Magical Effect", "Target", "Cone", "Cube", "Cylinder", "Emanation", "Line", "Sphere"]},
    {"id": "seznamy", "nazev": "Seznamy kouzel podle povolání", "en": "Spell Lists", "typ": "seznamy_kouzel"},
    {"id": "popisy", "nazev": "Popisy kouzel", "en": "Spell Descriptions", "typ": "seznam", "kind": "spell", "filtry": ["uroven", "skola", "tridy", "zdroj"]}
   ]},
   {"id": "multivesmir", "priloha": "A", "nazev": "Multivesmír", "en": "The Multiverse", "sekce": [
-   {"id": "kosmologie", "nazev": "Kosmologie Montelienu", "en": "Cosmology", "typ": "odkaz", "stranka": "01_Svet/Kosmologie_Ferien.md", "md": "V Montelienu nahrazuje obecný multivesmír PHB kosmologie tohoto světa."}
+   {"id": "kosmologie", "nazev": "Kosmologie Montelienu", "en": "Cosmology", "typ": "odkaz", "stranka": "01_Svet/Kosmologie_Ferien.md", "md": "V Montelienu nahrazuje obecný multivesmír PHB kosmologie tohoto světa. Obecný přehled multiverza a rovin existence z PHB v místních zdrojích není."}
   ]},
   {"id": "tvorove", "priloha": "B", "nazev": "Statbloky tvorů", "en": "Creature Stat Blocks", "sekce": [
-   {"id": "zvirata", "nazev": "Zvířata (Beasts)", "en": "Beasts", "typ": "seznam", "kind": "monster", "vyber": {"typ": ["beast"]}, "filtry": ["cr", "velikost"]}
+   {"id": "zvirata", "nazev": "Zvířata (Beasts)", "en": "Beasts", "typ": "seznam", "kind": "monster", "vyber": {"typ": ["beast"]}, "filtry": ["cr", "velikost"], "md": "Jde o statbloky zvířat z místního SRD, nikoli o úplný dodatek PHB. [Otevřít bestiář](/katalog/bestiar)."}
   ]},
   {"id": "glosar", "priloha": "C", "nazev": "Glosář pravidel", "en": "Rules Glossary", "sekce": [
-   {"id": "glosar", "nazev": "Glosář pravidel", "en": "Rules Glossary", "typ": "seznam", "kind": "glossary", "filtry": ["stitek"]}
+   {"id": "glosar", "nazev": "Glosář pravidel", "en": "Rules Glossary", "typ": "seznam", "kind": "glossary", "filtry": ["stitek"]},
+   {"id": "stavy", "nazev": "Stavy", "en": "Conditions", "typ": "seznam", "kind": "glossary", "vyber": {"stitek": ["Condition"]}}
   ]}
  ]
 }
