@@ -19,6 +19,104 @@ def runs(values):
         yield group[0][1], group[-1][1]+1
 
 
+def dress_interior(s, chambers, crypts):
+    rooms=list(dict.fromkeys(chambers+[(round(sum(x for x,y in p)/8),round(sum(y for x,y in p)/8)) for p in crypts]))
+    themes=["Vyloupená hrobka", "Zřícená komora", "Kostnicový sklad", "Zapomenutá svatyně",
+            "Krysí hnízdo", "Podmáčený kout", "Opuštěná strážnice"]
+    ground={"kat-bone-scatter","gen2-kosti","kosti-hromada","kat-cobweb-grey","kat-floor-moss",
+            "kat-floor-puddle","kat-floor-crack","d-listi","d-seno","smiti"}
+    counter=0
+    def add(asset,x,y,w,h=None,rot=None,grounded=False,**extra):
+        nonlocal counter
+        if not (1<x<s.w-1 and 1<y<s.h-1) or s.grid[int(y)][int(x)] in "#~":return
+        if 49<x<70 and 8<y<22:return
+        flat=asset in ground
+        options=dict(blocks=False,difficult=False,cover=0,stin=not flat,anim=False,
+                     z=-14 if flat or grounded else 0,opacity=s.rng.uniform(.82,1))
+        if asset=="kat-skull-candles-top":
+            options["light"]=dict(bright=0,dim=0,intenzita=0)
+            options["zap"]=False
+        options.update(extra)
+        o=s.obj(asset,x,y,w,h,rot if rot is not None else s.rng.uniform(0,360),**options)
+        o["id"]=f"kat-dressing-{counter}";counter+=1
+        if asset=="gen2-sloup":o["v"]=0
+        return o
+
+    for i,(cx,cy) in enumerate(rooms):
+        theme=themes[i%len(themes)];side=s.rng.choice([-1,1]);angle=s.rng.uniform(-18,18)
+        x,y=cx+side*.95,cy-.85
+        if theme=="Vyloupená hrobka":
+            add("kat-sarcophagus-open",x,y,.95,1.5,angle,cover=2)
+            add("kat-sarcophagus-lid-broken",cx-side*.8,cy+.8,.85,1.1,angle+52)
+            add("gen2-truhla",cx+side*.9,cy+1,.65,.55,angle+100)
+        elif theme=="Zřícená komora":
+            add("kat-cave-in-rubble",x,y,1.6,1.1,angle,cover=2)
+            add("p3-sloup-ruina",cx-side*.7,cy+.9,1.45,.6,angle+60)
+            add("kat-rubble-scatter",cx+side*.9,cy+.8,.9,.8,grounded=True)
+        elif theme=="Kostnicový sklad":
+            add("kat-ossuary-niche-strip",cx,cy-1.5,1.9,.6,angle*.25)
+            add("gen2-kosti",x,cy+.8,1.2,.85)
+            add("gen2-bedny",cx-side*.9,cy-.8,.9,.8,angle)
+        elif theme=="Zapomenutá svatyně":
+            add("kat-statue-king-top",x,y,1.1,1.1,angle+180)
+            add("kat-skull-candles-top",x,cy+.45,.65)
+            add("kat-open-grimoire",cx-side*.9,cy+.9,.8,.6,angle)
+        elif theme=="Krysí hnízdo":
+            add("d-seno",x,y,1.45,1.2)
+            add("smiti",x+.25,y+.1,1.1,.8)
+            add("d-listi",cx-side*.8,cy+.9,.95,.65)
+        elif theme=="Podmáčený kout":
+            add("kat-floor-puddle",x,y,1.9,1.45)
+            add("kat-floor-moss",x+.25,y+.25,1.35,.9)
+            add("kat-sarcophagus-lid-broken",cx-side*.8,cy+.85,.95,1.1,angle+35)
+        else:
+            add("zbroj-stojan",x,y,1.15,.85,angle+80)
+            add("gen2-bedny",cx-side*.8,cy+.8,.95,.75,angle)
+            add("gen2-truhla",x,cy+.9,.8,.6,angle+12)
+        for dx,dy in [(side,-1),(-side,1)]:
+            for _ in range(2):
+                add(s.rng.choice(["kat-bone-scatter","kat-rubble-scatter","kat-rubble-scatter","kat-floor-crack"]),cx+dx+s.rng.uniform(-.3,.25),cy+dy+s.rng.uniform(-.25,.25),s.rng.uniform(.7,1.1),grounded=True)
+        add("kat-cobweb-grey",cx-side*1.25,cy-1.25,1.2,1.1,s.rng.uniform(-20,20))
+        if theme in ("Kostnicový sklad","Krysí hnízdo","Opuštěná strážnice"):add("kat-urn-top",cx+side*.85,cy+.9,.55)
+
+    candidates=[]
+    for y in range(1,s.h-1):
+        for x in range(1,s.w-1):
+            if s.grid[y][x] in "#~":continue
+            if any(hx-1<x<hx+w and hy-1<y<hy+h for hx,hy,w,h,_ in HALLS):continue
+            if any(abs(x+.5-cx)<2.4 and abs(y+.5-cy)<2.4 for cx,cy in rooms):continue
+            walls=[(dx,dy) for dx,dy in [(1,0),(-1,0),(0,1),(0,-1)] if s.grid[y+dy][x+dx]=="#"]
+            if walls:candidates.append((x+.5,y+.5,walls))
+    s.rng.shuffle(candidates);anchors=[]
+    for x,y,walls in candidates:
+        if any(math.hypot(x-ax,y-ay)<3.1 for ax,ay in anchors):continue
+        anchors.append((x,y));dx,dy=s.rng.choice(walls);x+=dx*.08;y+=dy*.08
+        for j in range(s.rng.choice([2,3,3])):
+            t=s.rng.uniform(-.6,.6)
+            asset="kat-rubble-scatter" if j==0 else s.rng.choice(["kat-bone-scatter","kat-rubble-scatter","kat-floor-moss","kat-floor-crack"])
+            add(asset,x-dy*t,y+dx*t,s.rng.uniform(.55,.9) if asset=="kat-bone-scatter" else s.rng.uniform(.7,1.15),grounded=True)
+        if len(anchors)%5==0:
+            add("kat-ossuary-niche-strip",x+dx*.08,y+dy*.08,1.5,.5,90 if dx else 0)
+        elif len(walls)>1:
+            add("kat-cobweb-grey",x,y,1.15,1,45)
+        if len(anchors)%13==0:add("kat-cave-in-rubble",x,y,1.25,.8,90 if dx else 0)
+
+    for hx,hy,w,h,_ in [HALLS[0],HALLS[2],HALLS[3]]:
+        for side in (-1,1):
+            x=hx+2.8 if side<0 else hx+w-2.8
+            for j in range(3):
+                y=hy+3+j*(h-5)/3+s.rng.uniform(-.4,.4)
+                xj=x+s.rng.uniform(-.3,.3)
+                if hx==48 and math.hypot(xj-62.3,y-48.4)<4:continue
+                add("kat-sarcophagus-open",xj,y,1.2,2,side*8+s.rng.uniform(-12,12),cover=2)
+                add("kat-sarcophagus-lid-broken",xj-side*.9,y+.55,1.1,1.5,s.rng.uniform(20,70))
+                add("gen2-kosti",xj-side*.7,y-.65,1.35,.9)
+        for x,y in [(hx+4,hy+h-3),(hx+w-4,hy+3)]:
+            add("gen2-sloup",x,y,1.25,1.25,0,cover=3)
+            for _ in range(3):
+                add("kat-rubble-scatter",x+s.rng.uniform(-.75,.75),y+s.rng.uniform(-.7,.7),s.rng.uniform(.8,1.2),grounded=True)
+
+
 def generate(audit=None):
     s = Scene(MAP_ID, "Katakomby Bezejmenných", "krypta", "",
               "Stav: návrh. Rozsáhlé kostnicové podzemí: úzké chodby, pohřební komory, "
@@ -325,6 +423,7 @@ def generate(audit=None):
     for x,y,rot in [(50,9,0),(69,9,90),(50,21,270),(69,21,180)]:
         s.obj("kat-cobweb-grey",x,y,2.3,1.7,rot,blocks=False,stin=False,anim=False,z=-12,opacity=.7)
     s.m["objekty"]=[o for o in old_objects if not (49<o["x"]<70 and 8<o["y"]<22)]+s.m["objekty"][len(old_objects):]
+    dress_interior(s,chambers,crypts)
     s.m["mrizkaStyl"].update(opacita=.09)
     s.starts([(4,4),(5,4),(4,5),(5,5)],[(57,45),(65,46)])
     s.m["osvetleni"] = "Šero kostnice; vlastní teplá světla voskovic, bledé žárovnice a zaprášené průduchy. Směrové stíny hlavních zdrojů. Fog of war při založení boje zapnut."

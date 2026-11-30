@@ -29,9 +29,18 @@ it("kreslí jednu světově mapovanou kamennou výplň s AO a hranou; dveře a m
   for(const open of [false,true]){
     const html=renderToStaticMarkup(<svg><MapWallLayer map={map} doors={{gate:open}}/></svg>);
     expect(html.match(/data-wall-texture/g)).toHaveLength(1);expect(html).toContain('patternUnits="userSpaceOnUse"');expect(html).toContain('width="96" height="96"');
-    expect(html).toContain('stroke-linejoin="round"');expect(html).toContain('stroke-linecap="butt"');expect(html).toContain('data-wall-bevel');expect(html).toContain('data-wall-ao');
+    expect(html).toContain('stroke-linejoin="miter"');expect(html).toContain('stroke-miterlimit="2"');expect(html).toContain('stroke-linecap="butt"');expect(html).toContain('data-wall-bevel');expect(html).toContain('data-wall-ao');
+    expect(html).toContain('radius="2.4"');expect(html).toContain('flood-opacity=".85"');expect(html).toContain('color-interpolation-filters="sRGB"');
     expect(html).toContain('data-door="gate"');expect(html).toContain('translate(48,24) rotate(0)');expect(html).toContain(`data-door-open="${open}"`);expect(html).toContain('gate.webp');
   }
   expect(JSON.stringify(map)).toBe(before);
   expect(renderToStaticMarkup(<MapWallLayer map={{...map,steny:[]}}/>)).toBe("");
+  const other=renderToStaticMarkup(<MapWallLayer map={{...map,podklad:"mesto"}}/>);
+  expect(other).toContain('stroke-linejoin="round"');expect(other).toContain('flood-opacity=".3"');
+  expect(other.match(/<rect data-wall-texture[^>]+>/)?.[0]).not.toContain("filter=");
+});
+it("vyhladí drobné odchylky řetězu, ale zachová rohy, dveře a původní kolizní data",()=>{
+  const walls=[wall("a",[0,0],[1,.04]),wall("b",[1,.04],[2,0]),wall("c",[2,0],[2,2]),wall("door",[2,2],[3,2],"door")],before=JSON.stringify(walls);
+  expect(wallArtwork(walls,"wall").path).toBe("M0 0L48 0L48 48");
+  expect(JSON.stringify(walls)).toBe(before);
 });
