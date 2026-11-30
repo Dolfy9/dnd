@@ -152,7 +152,7 @@ it("labels compact monster card badges and makes the extra table fields sortable
   let tree!: ReturnType<typeof create>;
   act(() => { tree = create(<MemoryRouter><CatalogView storageKey="monster-test" items={items}
     columns={catalogColumns<(typeof items)[number]>("monster", "Netvor", r => r.name, r => r)}
-    describe={r => ({ id: r.name, title: r.name })} /></MemoryRouter>); });
+    describe={r => ({ id: r.name, title: r.name, open: vi.fn() })} /></MemoryRouter>); });
   const article = tree.root.findByType("article");
   expect(article.props.className).toContain("catalog-card-compact");
   const reveal = article.findByProps({ className: "catalog-card-reveal" });
@@ -162,6 +162,8 @@ it("labels compact monster card badges and makes the extra table fields sortable
   const marks = article.findByProps({ className: "catalog-card-marks" });
   expect(marks.findAllByType("svg").map(svg => svg.props["data-mark"])).toEqual(["medal", "heart", "shield"]);
   expect(marks.findAllByType("small").map(label => label.children[0])).toEqual(["CR", "HP", "AC"]);
+  const control = article.findByType("button");
+  expect(article.findByProps({ id: control.props["aria-describedby"] }).children[0]).toContain("CR: 10; HP: 150; AC: 17");
   expect(article.findByProps({ className: "catalog-placeholder" }).props["aria-hidden"]).toBe("true");
   act(() => tree.root.findAllByType("button").find(b => b.children.includes("Tabulka"))!.props.onClick());
   const headers = tree.root.findAllByType("th");
