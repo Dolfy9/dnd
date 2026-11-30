@@ -1924,7 +1924,7 @@
       "1": {
         "Spellcasting": "Sesíláš s CHA; jako focus slouží Arcane Focus. Začínáš se dvěma cantripy a dvěma připravenými kouzly. Na nové úrovni lze vyměnit jeden cantrip a jedno připravené kouzlo. Sloty obnoví Long Rest, počet volných příprav roste až na 22.",
         "Witch’s Curse": "Vyber jednu kletbu. Burned: Fire Resistance, Produce Flame navíc. Drowned: dýchání pod vodou, Swim Speed rovná Speed. Feral: Survival a bez zbroje AC 13 + DEX. Hideous: Intimidation a při Initiative zastrašení viditelného cíle do 30 ft proti WIS save. Hollow: při doražení nepřítele tebou či familiarem Temporary HP rovné CHA modifier + úroveň, nejméně 1. Infested: Beasts mají Disadvantage proti tobě; od úrovně 2 může být familiar Swarm of Insects nebo Swarm of Rats. Loveless: Immunity vůči Charmed. Possessed: jedno připravené kouzlo navíc, od 3. úrovně dvě a od 5. tři. Starving: žádný Exhaustion z hladu či žízně, Poison Resistance a obrana proti Poisoned. Visions: CHA modifier k Initiative (nejméně +1). Whispers: Telepathy 60 ft.",
-        "Hexes": "Dva Hex cantripy nad běžný limit, třetí na úrovni 4 a čtvrtý na 10. Při každé úrovni můžeš jeden vyměnit."
+        "Hexes": "Dva Hex cantripy nad běžný limit, další získáš na úrovních 2, 5, 9, 13 a 17 (celkem sedm). Při každé úrovni můžeš jeden vyměnit."
       },
       "2": {
         "Cackle": "Za Bonus Action s Verbal složkou prodluž jeden Hex o kolo, pokud je cíl v dosahu Hexu.",
