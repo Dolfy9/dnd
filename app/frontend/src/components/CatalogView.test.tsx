@@ -129,6 +129,12 @@ it("combines magic item families and rarity while keeping mundane gear separate"
   act(() => tree.unmount());
 });
 
+it("keeps a custom item with variable rarity in the magic catalog", () => {
+  const category = catalogCategory<CatalogValues>("item", row => row, row => String(row.nazev))!;
+  expect(category.item?.({ nazev: "Custom Scroll", typ: "scroll", vzacnost: "Varies" }))
+    .toEqual({ magic: true, rarity: "Varies", family: "Svitky" });
+});
+
 it("includes the base Potion of Healing under Common without assigning the whole family a rarity", () => {
   const category = catalogCategory<CatalogValues>("item", row => row, row => String(row.nazev))!;
   const healing = { nazev: "Potion of Healing", kategorie: "Potion", vzacnost: "" };

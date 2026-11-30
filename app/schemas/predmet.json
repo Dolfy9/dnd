@@ -9,7 +9,7 @@
         {"key": "typ", "label": "Typ", "type": "select",
          "options": ["", "weapon", "armor", "shield", "wondrous", "potion", "ring", "rod", "staff", "wand", "scroll", "gear", "other"]},
         {"key": "vzacnost", "label": "Vzácnost", "type": "select",
-         "options": ["", "Common", "Uncommon", "Rare", "Very Rare", "Legendary", "Artifact"]},
+         "options": ["", "Common", "Uncommon", "Rare", "Very Rare", "Legendary", "Artifact", "Varies"]},
         {"key": "naladeni", "label": "Vyžaduje attunement", "type": "checkbox"},
         {"key": "hmotnost", "label": "Hmotnost", "type": "text"},
         {"key": "cena", "label": "Cena", "type": "text"},
