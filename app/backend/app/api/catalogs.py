@@ -59,16 +59,12 @@ def postavy(q: str = "", sort: str = "name", order: str = "asc",
                 for t in (data.get(facet) or []) if isinstance(t, str) and t.startswith(prefix)]
         linked = {r["src"] for r in con.execute(
             "SELECT src FROM links WHERE dst=? AND kind IN ('link','fm')", (e["path"],))}
-        abilities = None
-        stored = data.get("atributy_zaklad") or data.get("atributy")
-        if isinstance(stored, dict) and any(stored.get(a) not in (None, "") for a in charsheet.AB):
-            if rules is None:
-                rules = charsheet.load_character_rules()
-            try:
-                computed = charsheet.compute(data, rules=rules)["atributy"]
-                abilities = {a: n for a, n in computed.items() if stored.get(a) not in (None, "")}
-            except Exception:
-                abilities = None
+        if rules is None:
+            rules = charsheet.load_character_rules()
+        try:
+            abilities = charsheet.compute(data, rules=rules)["atributy_bez_vychozich"] or None
+        except Exception:
+            abilities = None
         items.append({
             **{key: data[key] for key in _POSTAVA_FIELDS if key in data},
             "atributy": abilities,

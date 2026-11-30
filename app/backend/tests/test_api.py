@@ -270,6 +270,7 @@ def test_character_catalog_loads_rules_once_and_sorts_missing_abilities_last(cli
     rows = {
         "KatalogSilny": {"atributy": {"STR": 16, "DEX": None}},
         "KatalogSlaby": {"atributy_zaklad": {"STR": 12}, "bonusy_pozadi": {"STR": 2}},
+        "KatalogVybaveny": {"vybava": [{"predmet": "Gauntlets of Ogre Power", "vybaveno": True, "naladeno": True}]},
         "KatalogKoncept": {"tridy": [{}]},
     }
     con = db.connect()
@@ -280,7 +281,7 @@ def test_character_catalog_loads_rules_once_and_sorts_missing_abilities_last(cli
                      for name, data in rows.items()])
     con.commit()
     try:
-        for order, scores in [("asc", [14, 16]), ("desc", [16, 14])]:
+        for order, scores in [("asc", [14, 16, 19]), ("desc", [19, 16, 14])]:
             loads.clear()
             response = client_anon.get("/api/catalog/postavy", params={
                 "q": "Katalog", "sort": "atributy.STR", "order": order,
@@ -288,6 +289,7 @@ def test_character_catalog_loads_rules_once_and_sorts_missing_abilities_last(cli
             items = response.json()["items"]
             assert [item["atributy"] for item in items] == [{"STR": n} for n in scores] + [None]
             assert loads == dict.fromkeys(("class", "species", "subclass", "feat", "spell", "background", "item"), 1)
+        assert engine.compute(rows["KatalogVybaveny"])["atributy"]["STR"] == 19
     finally:
         con.executemany("DELETE FROM entities WHERE path=?", [(path,) for path in paths.values()])
         con.commit()
