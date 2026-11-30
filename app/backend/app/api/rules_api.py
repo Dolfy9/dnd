@@ -39,6 +39,8 @@ def list_rules(kind: str, q: str = "", sort: str = "name", order: str = "asc",
     items = []
     for r in rows:
         data = db.jload(r["data"])
+        if kind == "subclass" and not prirucka.allowed(data):
+            continue
         vlastni = bool(data.get("vlastni"))
         if zdroj == "vlastni" and not vlastni:
             continue
@@ -80,6 +82,8 @@ def rule_detail(kind: str, key: str, html: bool = False, u: dict | None = Depend
     if not r:
         raise HTTPException(404, "položka nenalezena")
     data = db.jload(r["data"])
+    if kind == "subclass" and not prirucka.allowed(data):
+        raise HTTPException(404, "položka nenalezena")
     result = {"kind": r["kind"], "key": r["key"], "name": r["name"], "data": data}
     if html:
         result["html"] = prirucka.detail_html(kind, data)

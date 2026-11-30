@@ -18,6 +18,15 @@ def test_slash_in_spell_key_opens_catalog_and_linked_handbook_details():
     assert c.get("/api/rules/srd/bestiar/Wolf").json()["kind"] == "monster"
 
 
+def test_catalog_hides_legacy_subclasses_from_list_and_detail():
+    items = c.get("/api/rules/list/subclass?katalog=true").json()["items"]
+    assert "Champion" in {row["key"] for row in items}
+    assert "Battlerager" not in {row["key"] for row in items}
+    assert all(not row["data"].get("legacy") for row in items)
+    assert c.get("/api/rules/subclass/Battlerager?html=true").status_code == 404
+    assert c.get("/api/rules/subclass/Champion?html=true").status_code == 200
+
+
 def test_handbook_separates_player_chapters_from_dm_tools():
     chapters = {k["id"]: k for k in c.get("/api/prirucka").json()["kapitoly"]}
     assert {s["id"] for s in chapters["hra"]["sekce"]} >= {"d20-tests", "combat"}
