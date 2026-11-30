@@ -53,6 +53,14 @@ def test_handbook_search_finds_prose_heading_in_both_languages(query):
     assert items[0]["url"] == "/prirucka/hra/rhythm-of-play"
 
 
+@pytest.mark.parametrize("query,name", [("Wizard", "wizard"), ("paladin spell list", "paladin")])
+def test_handbook_search_finds_class_spell_list_anchors(query, name):
+    items = c.get("/api/prirucka/hledat", params={"q": query}).json()["items"]
+    assert f"/prirucka/kouzla/seznamy#{name}" in {item["url"] for item in items}
+    html = c.get("/api/prirucka/kouzla/seznamy").json()["html"]
+    assert f'<h3 id="{name}">' in html
+
+
 def test_handbook_related_links_and_conditions():
     wizard = c.get("/api/prirucka/povolani/wizard").json()["html"]
     fighter = c.get("/api/prirucka/povolani/fighter").json()["html"]

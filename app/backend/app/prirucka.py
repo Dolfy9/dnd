@@ -489,6 +489,12 @@ def hledat(q: str, offset: int = 0, lang: str = "cs") -> dict:
             add(_url(kap, sek), s["nazev"], context, text, s.get("nazev_cs", ""))
             for anchor, title, text in parts[1:]:
                 add(_url(kap, sek, anchor), title, f"{context} · {s['nazev']}", text)
+            if s["typ"] == "seznamy_kouzel":
+                if "spell" not in rows:
+                    rows["spell"] = _rows("spell")
+                for name in _spell_lists(rows["spell"]):
+                    add(_url(kap, sek, slug(name)), f"Seznam kouzel: {name}", context,
+                        alias=f"Spell List: {name}")
             kind, vyber = _section_rules(s)
             if not kind:
                 continue
@@ -830,11 +836,16 @@ def kalkulacka(data: dict) -> dict:
     }
 
 
-def _seznamy_kouzel() -> str:
-    by: dict[str, dict[int, list]] = {}
-    for key, name, d in _rows("spell"):
+def _spell_lists(rows: list[tuple[str, str, dict]]) -> dict[str, dict[int, list[tuple[str, str]]]]:
+    by: dict[str, dict[int, list[tuple[str, str]]]] = {}
+    for key, name, d in rows:
         for t in _split(d.get("tridy")):
             by.setdefault(t, {}).setdefault(int(d.get("uroven") or 0), []).append((key, name))
+    return by
+
+
+def _seznamy_kouzel() -> str:
+    by = _spell_lists(_rows("spell"))
     order = [k for k, _, _ in _tridy()]
     out = ""
     for t in sorted(by, key=lambda t: (order.index(t) if t in order else 99, t)):
