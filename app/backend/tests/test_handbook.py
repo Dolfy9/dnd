@@ -130,9 +130,20 @@ def test_index_class_preview_facts_do_not_imply_feature_levels():
     assert "Mechaniky bez ověřené úrovně" in catalog
     assert "Feystep" in catalog
     assert "class-drilldown-feywalker/" in catalog
+    assert "Podmínka pro Multiclassing" in catalog
+    assert "Wisdom nebo Charisma alespoň 13." in catalog
+    assert "tabulka Multiclassing a použití v 5.5e (str. 5)" in catalog
     assert "úplná tabulka postupu" in catalog
     assert catalog.count("<td>neověřeno</td>") == 20
     assert "<summary>Entropy</summary>" in catalog
+
+
+def test_cartomancer_5_5e_source_distinguishes_eldritch_deck_from_legacy():
+    catalog = c.get("/api/rules/class/Cartomancer?html=true").json()["html"]
+    assert catalog == c.get("/api/prirucka/povolani/cartomancer").json()["html"]
+    assert "<summary>Eldritch</summary>" in catalog
+    assert "v tomto vydání je novinkou oproti verzi 5e 2014" in catalog
+    assert "Oznámení vydání 5.5e a změn proti starší edici" in catalog
 
 
 def test_magus_lists_all_release_subclasses_and_confirmed_feature_levels():

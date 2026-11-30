@@ -1317,13 +1317,15 @@
   "Bloodweaver": {
     "prehled": {
       "Bloodmakes a Bloodworkings": "Vlastní magie rozlišuje slabší Bloodmakes a silnější Bloodworkings; autor uvádí 63 voleb dohromady.",
-      "Zdroje magie": "Kouzlení často působí vlastní zranění. Postava může také proměnit HP nebo Hit Dice v další magické zdroje; směnné poměry a limity nejsou ověřené."
+      "Zdroje magie": "Kouzlení často působí vlastní zranění. Postava může také proměnit HP nebo Hit Dice v další magické zdroje; směnné poměry a limity nejsou ověřené.",
+      "Podmínka pro Multiclassing": "Constitution alespoň 13."
     },
     "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
   },
   "Diabolist": {
     "prehled": {
-      "Povolávání": "Vedle stálých souputníků umí povolávat bytosti ke krátkým jednotlivým úkolům, místo aby každá dostala plný vlastní tah. Autor potvrzuje také rituální magii."
+      "Povolávání": "Vedle stálých souputníků umí povolávat bytosti ke krátkým jednotlivým úkolům, místo aby každá dostala plný vlastní tah. Autor potvrzuje také rituální magii.",
+      "Podmínka pro Multiclassing": "Wisdom alespoň 13."
     },
     "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
   },
@@ -1331,28 +1333,32 @@
     "prehled": {
       "Survival Prescriptive": "Skupina možností zaměřená na průzkum a přežití.",
       "Manners of Fact": "Skupina možností zaměřená na společenské situace.",
-      "Léčení": "Základ třídy stojí na rychlém léčení; dosah, cena a typ akce nejsou v autorském přehledu uvedeny."
+      "Léčení": "Základ třídy stojí na rychlém léčení; dosah, cena a typ akce nejsou v autorském přehledu uvedeny.",
+      "Podmínka pro Multiclassing": "Intelligence alespoň 13."
     },
     "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
   },
   "Exemplar": {
     "prehled": {
       "Strive points": "Body slouží k Dodge, k bonusům proti vybranému tvorovi, ke krátkodobým Temporary HP nebo k omezeným přehodům. Cena a obnova jednotlivých účinků nejsou ověřené.",
-      "Paragon features": "Výběr obranných či jiných výjimečných schopností doplňuje bojové manévry."
+      "Paragon features": "Výběr obranných či jiných výjimečných schopností doplňuje bojové manévry.",
+      "Podmínka pro Multiclassing": "Charisma alespoň 13."
     },
     "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
   },
   "Feywalker": {
     "prehled": {
       "Feystep": "Krátká teleportace, jejíž dosah roste s úrovní.",
-      "Útoky a společník": "Třída postupně dosáhne až tří útoků a do této mechaniky zapojuje společníka podle zvolené Primal Sphere. Přesné rozdělení útoků není ověřené."
+      "Útoky a společník": "Třída postupně dosáhne až tří útoků a do této mechaniky zapojuje společníka podle zvolené Primal Sphere. Přesné rozdělení útoků není ověřené.",
+      "Podmínka pro Multiclassing": "Wisdom nebo Charisma alespoň 13."
     },
     "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
   },
   "Freak": {
     "prehled": {
       "Adaptive Mutations a Transfigured Variations": "Dvě skupiny volitelných mutací určují další schopnosti postavy.",
-      "Odolnost": "Autor potvrzuje Hit Die d12, zvýšení AC a jednu Immunity; přesná hodnota AC a předmět Immunity nejsou ověřené."
+      "Odolnost": "Autor potvrzuje Hit Die d12, zvýšení AC a jednu Immunity; přesná hodnota AC a předmět Immunity nejsou ověřené.",
+      "Podmínka pro Multiclassing": "Tabulka knihy u Freak neuvádí žádnou podmínku na Ability Score."
     },
     "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
   },
@@ -1532,32 +1538,37 @@
   "Mad Scientist": {
     "prehled": {
       "Asistent a napodobení magie": "Začíná s věrným asistentem; účinky napodobující kouzla se později stávají nemagickými. Přesný práh není ověřený.",
-      "Scientific Gadgets, Worldly Aspirations a Voluntary Tics": "Volí přístroje, dlouhodobé projekty a zvláštní projevy. Autor uvádí přístroje pro oživování a projekty zahrnující přeměnu těla v robota."
+      "Scientific Gadgets, Worldly Aspirations a Voluntary Tics": "Volí přístroje, dlouhodobé projekty a zvláštní projevy. Autor uvádí přístroje pro oživování a projekty zahrnující přeměnu těla v robota.",
+      "Podmínka pro Multiclassing": "Intelligence alespoň 15."
     },
     "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
   },
   "Mechanic": {
     "prehled": {
-      "Mechaframe": "Postava bojuje a překonává překážky pomocí upravované poháněné zbroje. Jednotlivé úpravy a jejich podmínky nejsou ověřené."
+      "Mechaframe": "Pohon zbroje můžeš upravovat pomocí samostatných Mechaframe points. Autor uvádí 26 dostupných úprav a zvláštní možnosti výroby vlastních melee a ranged weapons. Cena a účinky jednotlivých úprav nejsou ověřené.",
+      "Podmínka pro Multiclassing": "Constitution i Intelligence alespoň 13."
     },
     "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
   },
   "Occultist": {
     "prehled": {
-      "Dark Strike": "Charakteristický útok doplňuje rychlejší pohyb a bojové manévry. Typ zranění a spouštěč nejsou ověřené."
+      "Dark Strike": "Charakteristický útok doplňuje rychlejší pohyb a bojové manévry. Typ zranění a spouštěč nejsou ověřené.",
+      "Podmínka pro Multiclassing": "Constitution alespoň 15."
     },
     "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
   },
   "Scrapper": {
     "prehled": {
-      "Technologická zařízení": "Z rozebraných komponent staví nemagické nástroje a účinky. Získává také výhodu při návrhu vlastních melee a ranged weapons; konkrétní bonus není ověřený."
+      "Technologická zařízení": "Z rozebraných komponent staví nemagické nástroje a účinky. Získává také výhodu při návrhu vlastních melee a ranged weapons; konkrétní bonus není ověřený.",
+      "Podmínka pro Multiclassing": "Intelligence alespoň 13."
     },
     "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
   },
   "Speedster": {
     "prehled": {
       "Momentum a Swifts": "Focus se utrácí za mimořádná zrychlení či útoky. Počet bodů, obnova a typ akce nejsou ověřené.",
-      "Fleet Stunts a Accelerated Equilibriums": "Volitelné efekty rychlosti; autor uvádí sběr zpráv při průchodu městem či rychlé procházení knihovny."
+      "Fleet Stunts a Accelerated Equilibriums": "Volitelné efekty rychlosti; autor uvádí sběr zpráv při průchodu městem či rychlé procházení knihovny.",
+      "Podmínka pro Multiclassing": "Dexterity i Constitution alespoň 13."
     },
     "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
   },
