@@ -322,6 +322,13 @@ def _statblock(d: dict, lang: str) -> str:
     return out
 
 
+def _index_feature_table(rows: list[tuple[int, str]], en: bool) -> str:
+    levels = "Level" if en else "Úroveň"
+    features = "Features" if en else "Schopnosti"
+    cells = "".join(f"<tr><td>{esc(level)}</td><td>{html}</td></tr>" for level, html in rows)
+    return f"<table class='pr-level'><thead><tr><th>{levels}</th><th>{features}</th></tr></thead><tbody>{cells}</tbody></table>"
+
+
 def _index_class_html(d: dict, lang: str) -> str:
     en = lang == "en"
     unknown = "Unverified" if en else "neověřeno"
@@ -333,20 +340,45 @@ def _index_class_html(d: dict, lang: str) -> str:
                     ("Armor Training", "Zbroje"), ("Weapon Proficiencies", "Zbraně"), ("Tool Proficiencies", "Nástroje")):
         fields.append((key if en else cs, core.get(key) or unknown))
     levels = d.get("stupne", {})
-    progress = "".join(f"<tr><td>{level}</td><td>{esc(levels.get(str(level), unknown))}</td></tr>" for level in range(1, 21))
+    mechanical = d.get("schopnosti_index", {})
+    base = mechanical.get("zaklad", {})
+    missing = ("Detailed mechanics not verified." if en else "Podrobná mechanika není ověřená.")
+    progress = []
+    for level in range(1, 21):
+        names = levels.get(str(level), unknown)
+        facts = base.get(str(level))
+        if facts:
+            rendered = "<ul>" + "".join(f"<li><strong>{esc(name)}</strong> – {esc(text)}</li>" for name, text in facts.items()) + "</ul>"
+            progress.append((level, esc(names) + rendered))
+        else:
+            progress.append((level, esc(names)))
     subclasses = d.get("podtridy_index", {})
-    subclass_html = ("<ul>" + "".join(f"<li><strong>{esc(name)}</strong> – {esc(summary)}</li>"
-                                      for name, summary in subclasses.items()) + "</ul>"
-                     if subclasses else f"<p>{unknown}</p>")
+    subclass_html = []
+    for name, summary in subclasses.items():
+        subclass = mechanical.get("podtridy", {}).get(name, {})
+        features = subclass.get("schopnosti", [])
+        table = _index_feature_table([(level, f"<strong>{esc(feature)}</strong> – {esc(text)}")
+                                      for level, feature, text in features], en) if features else f"<p>{missing}</p>"
+        source = _related(H.escape(subclass["url"]), "Source" if en else "Zdroj podpovolání") if subclass.get("url") else ""
+        subclass_html.append(f"<details class='pr-calc'><summary>{esc(name)}</summary>"
+                             f"<div class='mk'><p>{esc(summary)}</p>{table}{source}</div></details>")
     sources = "".join(_related(H.escape(url), title) for url, title in d.get("citace", {}).items())
+    notice = ""
+    if mechanical and d["vydavatel"] == "Mage Hand Press":
+        notice = ("These summaries are not endorsed by Mage Hand Press." if en else
+                  "Tato shrnutí nejsou schválená vydavatelstvím Mage Hand Press.")
+        notice = f"<p>{notice}</p>"
+    base_note = ("Detailed mechanics are not verified for every class." if en else
+                 "Podrobná mechanika není ověřená u všech uvedených schopností.")
     return (f"<p>{label}: <strong>{esc(d['zdroj'])}</strong>.</p>"
             + f"<p>{esc(d['koncept'])}</p>" + _props(fields)
             + f'<h3 id="postup">{"Class progression" if en else "Postup povolání"}</h3>'
-            + f"<table class='pr-level'><thead><tr><th>{'Level' if en else 'Úroveň'}</th>"
-            + f"<th>{'Features' if en else 'Schopnosti'}</th></tr></thead><tbody>{progress}</tbody></table>"
-            + f'<h3 id="podtridy">{"Verified subclasses" if en else "Doložená podpovolání"}</h3>' + subclass_html
+            + (f"<p>{base_note}</p>" if levels and not base else "")
+            + _index_feature_table(progress, en)
+            + f'<h3 id="podtridy">{"Subclasses" if en else "Podpovolání"}</h3>'
+            + ("".join(subclass_html) or f"<p>{unknown}</p>")
             + f'<h3 id="zdroje">{"Sources" if en else "Zdroje"}</h3>' + f"<p>{esc(d['licence'])}</p>"
-            + _related(H.escape(d["url"]), "Open source" if en else "Otevřít zdroj") + sources)
+            + notice + _related(H.escape(d["url"]), "Open source" if en else "Otevřít zdroj") + sources)
 
 
 def detail_html(kind: str, d: dict, lang: str = "cs") -> str:

@@ -63,7 +63,7 @@ def list_rules(kind: str, q: str = "", sort: str = "name", order: str = "asc",
             items = paginate(items, q=q, q_fields=q_fields, sort="")["items"]
         existing = {book_index.name_key(item["name"]) for item in items}
         search = book_index.name_key(q)
-        for key, name, data in book_index.rows(kind):
+        for key, name, data in book_index.rows(kind, include_features=False):
             normalized = book_index.name_key(name)
             if normalized not in existing and search in normalized:
                 items.append({"key": key, "name": name, "vlastni": False,

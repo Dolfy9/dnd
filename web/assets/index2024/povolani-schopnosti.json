@@ -1,0 +1,776 @@
+{
+  "Alchemist": {
+    "podtridy": {
+      "Apothecary": {
+        "url": "https://magehandpress.com/2025/02/apothecary-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Physician’s Studies",
+            "Získáš proficienci v Medicine a k jejím checkům přičítáš svůj INT modifier (nejméně +1). Healer’s Kit můžeš použít jako Bonus Action."
+          ],
+          [
+            3,
+            "Painkiller Bomb [Formula]",
+            "Místo zranění udělí bomba cíli nebo všem tvorům v oblasti Explode Temporary Hit Points rovné tvé úrovni Alchemist. Prime Bomb za Reagents může tuto ochranu zesílit; přesný přepočet není v hlavním popisu uveden. Počet použití odpovídá INT modifieru (nejméně 1); obnoví je Long Rest."
+          ],
+          [
+            6,
+            "Concentrated Healing",
+            "Při léčení jedním z tvých lektvarů si příjemce smí až polovinu již hozených kostek zaměnit za jejich maximální hodnoty."
+          ],
+          [
+            10,
+            "Alchemical Resurrection",
+            "Podáním Potion of Superior Healing nebo Potion of Supreme Healing vrátíš k životu tvora mrtvého nejdéle 24 hodin. Vrátí se s 1 HP."
+          ],
+          [
+            14,
+            "Miracle Serum",
+            "Po vypití tvého lektvaru, který obnoví HP, má příjemce Advantage na D20 Tests do začátku svého dalšího tahu."
+          ]
+        ]
+      },
+      "Mad Bomber": {
+        "url": "https://magehandpress.com/2025/02/mad-bomber-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Blasting Specialty",
+            "Tvoje bomby působí předmětům i stavbám dvojnásobné zranění."
+          ],
+          [
+            3,
+            "Black Powder Bomb [Formula]",
+            "Změní všechny kostky zranění této bomby na d12. Pro tento hod Fire Resistance neplatí a Fire Immunity se počítá jen jako Fire Resistance. INT modifier určuje počet použití (nejméně 1); po Long Rest se obnoví."
+          ],
+          [
+            6,
+            "Timed Demolition",
+            "Jednou Utilize action nastražíš bombu s časovačem, nastaveným v šestisekundových kolech nejvýše na 10 minut. Explode proběhne na začátku tvého tahu po vypršení času. Je-li tvor současně v několika detonacích, zasáhne ho jen jedna, kterou zvolíš."
+          ],
+          [
+            10,
+            "Blast Shield",
+            "Po Short či Long Rest si nastavíš Resistance na Acid, Cold, Fire, Lightning nebo Thunder. Volba trvá, dokud si touto schopností nevybereš jiný typ."
+          ],
+          [
+            14,
+            "Overloaded Charge",
+            "Když v Prime Bomb utratíš plný počet Reagents povolený tvojí úrovní, do účinku bomby se započtou ještě dva Reagents zdarma."
+          ]
+        ]
+      }
+    },
+    "zaklad": {
+      "1": {
+        "Bombs": "Získáš proficienci a mastery Explode pro vlastní bomby. Zásah bombou z dosahu 30/90 ft působí 1d10 Fire + DEX modifier. Jednou za tah můžeš v Attack action zaměnit útok za výbuch v poloměru 5 ft kolem bodu do 30 ft. Tvorové uvnitř házejí DEX save (DC 8 + STR nebo DEX modifier + Proficiency Bonus). Při neúspěchu platí zranění bomby bez kladného modifieru, při úspěchu polovina.",
+        "Reagents": "Začínáš se dvěma Reagents, maximální počet roste o dva za úroveň. Short Rest obnoví jeden, Long Rest všechny.",
+        "Potion Brewing": "Vaření za Reagents zabere 10 minut, třeba během Short Rest. Najednou můžeš mít tolik účinných lektvarů, kolik činí INT modifier (nejméně 1); bez využití propadnou po Long Rest. Během vaření lze existující lektvar rozložit a získat použité Reagents zpět do standardního maxima."
+      },
+      "2": {
+        "Prime Bomb": "Jednou za tah při zásahu či použití Explode přidej 1d10 zranění za každý utracený Reagent. Limity jsou 1 na 2. úrovni, 2 na 5., 3 na 9., 4 na 13. a 5 na 17. Explode může rozšířit svůj poloměr až o 5 ft za každý použitý Reagent.",
+        "Bomb Formulas": "Vyber si tři receptury, které použiješ před hodem bomby. Další přibývají na úrovních 4, 8, 12, 16 a 19; Long Rest umožňuje jednu vyměnit.",
+        "Reagent Synthesis": "Jednou do dalšího Long Rest můžeš při Short Rest obnovit ještě až INT modifier Reagents, nejméně jeden."
+      },
+      "3": {
+        "Alchemist Subclass": "Vybereš podpovolání; jeho další schopnosti přibývají na úrovních 6, 10 a 14."
+      },
+      "4": {
+        "Ability Score Improvement": "Získáš Ability Score Improvement nebo jiný feat, na který splňuješ podmínky. Další příležitosti jsou na úrovních 8, 12 a 16.",
+        "Potions": "Nové možnosti vaření se otevírají na úrovních 4, 8, 12 a 16. Cena závisí na receptu: například Potion of Greater Healing stojí dva Reagents od 4. úrovně, Potion of Superior Healing tři od 8. a Potion of Flying pět od 12."
+      },
+      "5": {
+        "Discovery": "Vybereš objev podle předpokladů; další volby přijdou na úrovních 9, 13 a 17.",
+        "Improved Bombs": "Jednou za tah můžeš zvýšit kostky zranění bomby na 2d10; na 11. úrovni jde o 3d10 a na 17. o 4d10."
+      },
+      "7": {
+        "Evasion": "U účinku s DEX save na polovinu zranění při úspěchu neutrpíš nic a při neúspěchu jen polovinu. Neplatí v Incapacitated."
+      },
+      "8": {
+        "Ability Score Improvement": "Získáš Ability Score Improvement nebo jiný feat, na který splňuješ podmínky. Další příležitosti jsou na úrovních 8, 12 a 16.",
+        "Potions": "Nové možnosti vaření se otevírají na úrovních 4, 8, 12 a 16. Cena závisí na receptu: například Potion of Greater Healing stojí dva Reagents od 4. úrovně, Potion of Superior Healing tři od 8. a Potion of Flying pět od 12."
+      },
+      "9": {
+        "Discovery": "Vybereš objev podle předpokladů; další volby přijdou na úrovních 9, 13 a 17."
+      },
+      "11": {
+        "Blast Coating": "Proti vlastním bombám automaticky uspěješ v saves a jejich zranění tě nezasáhne."
+      },
+      "12": {
+        "Ability Score Improvement": "Získáš Ability Score Improvement nebo jiný feat, na který splňuješ podmínky. Další příležitosti jsou na úrovních 8, 12 a 16.",
+        "Potions": "Nové možnosti vaření se otevírají na úrovních 4, 8, 12 a 16. Cena závisí na receptu: například Potion of Greater Healing stojí dva Reagents od 4. úrovně, Potion of Superior Healing tři od 8. a Potion of Flying pět od 12."
+      },
+      "13": {
+        "Discovery": "Vybereš objev podle předpokladů; další volby přijdou na úrovních 9, 13 a 17."
+      },
+      "15": {
+        "Potion Mixologist": "Jako Bonus Action můžeš vypít dva lektvary smíchané dohromady a získat oba účinky bez komplikací z míchání."
+      },
+      "16": {
+        "Ability Score Improvement": "Získáš Ability Score Improvement nebo jiný feat, na který splňuješ podmínky. Další příležitosti jsou na úrovních 8, 12 a 16.",
+        "Potions": "Nové možnosti vaření se otevírají na úrovních 4, 8, 12 a 16. Cena závisí na receptu: například Potion of Greater Healing stojí dva Reagents od 4. úrovně, Potion of Superior Healing tři od 8. a Potion of Flying pět od 12."
+      },
+      "17": {
+        "Discovery": "Vybereš objev podle předpokladů; další volby přijdou na úrovních 9, 13 a 17."
+      },
+      "18": {
+        "Experimentalist": "Po Long Rest můžeš obměnit libovolný počet Bomb Formulas a jeden Discovery za jiný, jehož předpoklady splňuješ."
+      },
+      "19": {
+        "Epic Boon": "Získáš Epic Boon nebo jiný feat, pro který splňuješ předpoklady."
+      },
+      "20": {
+        "Philosopher’s Stone": "S kamenem doplníš při Initiative Reagents na šest, pokud jich máš méně, a lektvary vaříš jako Utilize action. Stárneš tempem jeden rok za deset let. Náhradní kámen vyžaduje Alchemist’s Supplies, materiál za 1 000+ GP a sedm dní práce; můžeš vlastnit jen jeden.",
+        "Nuclear Bomb": "Pokročilá Bomb Formula vymění Philosopher’s Stone za výbuch přes Explode s poloměrem 1 míle. Místo běžného Fire damage způsobí 10d10 + 100 Force."
+      }
+    }
+  },
+  "Captain": {
+    "podtridy": {
+      "Jolly Roger": {
+        "url": "https://magehandpress.com/2025/07/jolly-roger-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Skirmish [Maneuver]",
+            "K útoku zbraní přidáš za jeden Battle Die a Bonus Action další útok ještě v témže tahu. Jeden útok musí být melee, druhý ranged. Zbraň nemusí být v obou případech stejná."
+          ],
+          [
+            3,
+            "Scallywag",
+            "Ty i tvůj Cohort získáte Swim Speed rovnou vlastní Speed."
+          ],
+          [
+            6,
+            "Fancy Footwork",
+            "Po zásahu Melee weapon můžeš zasaženého tvora velikosti Large či menší přesunout na volné místo do 5 ft od něj a sám se pohnout o 5 ft. Tímto pohybem se nevyvolávají Opportunity Attacks."
+          ],
+          [
+            10,
+            "Dirty Tactics",
+            "Jednou za tah při zásahu Melee weapon volíš: Flank dá Cohortovi Advantage na nejbližší melee útok na cíl do konce tvého příštího tahu, pokud jsi do 5 ft od cíle; Pocket Sand dá cíli Disadvantage na jeho příští útok ve stejném časovém okně; Trip srazí cíl velikosti Large či menší do Prone."
+          ],
+          [
+            14,
+            "All Hands on Deck",
+            "Bonus Action udělí spojencům do 30 ft, kteří tě slyší nebo vidí, Advantage na jejich příští D20 Test do začátku tvého dalšího tahu. Počet použití určuje CHA modifier, obnovuje je Long Rest."
+          ]
+        ]
+      }
+    }
+  },
+  "Dancer": {
+    "podtridy": {
+      "Acrobat": {
+        "url": "https://magehandpress.com/2026/06/acrobat-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Momentum",
+            "Během Dance získáš Momentum odchodem z dosahu nepřítele nebo po každých 15 ft pohybu ve svém tahu. Spotřebuj ho při zásahu zbraní či Unarmed Strike pro zranění navíc ve výši Dance Die, stejného typu jako zásah. Na začátku máš limit 1 Momentum a nevyužité na konci tahu mizí."
+          ],
+          [
+            3,
+            "Aerial Acrobat",
+            "Acrobatics získá proficienci a bonus CHA modifieru (nejméně +1). Skok můžeš odvozovat z DEX místo STR a získáš Climb Speed rovnou Speed."
+          ],
+          [
+            6,
+            "Tumbling",
+            "Při aktivním Agile Movement snížíš zranění z prvního pádu v každém tahu o pětinásobek úrovně Dancer. Difficult Terrain nespotřebovává pohyb navíc a Speed roste o 10 ft."
+          ],
+          [
+            10,
+            "Evasive Speed",
+            "Urazíš-li ve svém tahu alespoň 30 ft, můžeš v témže tahu použít Dodge jako Bonus Action."
+          ],
+          [
+            14,
+            "Deadly Momentum",
+            "Kapacita i počet Momentum spotřebovaných jedním zásahem se zvýší na tři. Během Dance Momentum na konci tahu nepropadá."
+          ]
+        ]
+      },
+      "Courtesan": {
+        "url": "https://magehandpress.com/2026/06/courtesan-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Enthralling Movement [Dance Style]",
+            "Při volbě stylu a na začátku každého svého tahu v tomto stylu vybereš tvora do 30 ft, který tě vidí. Neuspěje-li ve WIS save (DC 8 + CHA modifier + Proficiency Bonus), je Charmed do začátku tvého dalšího tahu."
+          ],
+          [
+            3,
+            "Honeyed Words",
+            "Získáš proficienci v Deception a Persuasion a dva jazyky dle volby."
+          ],
+          [
+            6,
+            "Sociable Start",
+            "V prvním kole souboje můžeš použít Influence jako Bonus Action a máš Advantage na související ability checks."
+          ],
+          [
+            10,
+            "Beguiling Charm",
+            "Když způsobíš Charmed, zvolíš jeden postih po dobu tohoto stavu: cíl odečítá Dance Die buď od všech INT, WIS a CHA saves, nebo od všech svých attack rolls."
+          ],
+          [
+            14,
+            "Heartbreaker",
+            "Po každém save proti Enthralling Movement můžeš cíli udělit Psychic damage ve výši dvojnásobného hodu Dance Die; nezáleží na výsledku save."
+          ]
+        ]
+      },
+      "Fencer": {
+        "url": "https://magehandpress.com/2026/06/fencer-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Dueling Stance [Dance Style]",
+            "Držíš-li v jedné ruce jedinou Melee weapon a žádnou další zbraň, přidáváš k jejím hodům na zranění Dance Die."
+          ],
+          [
+            3,
+            "Panache",
+            "Získáš proficienci v Persuasion a přidáváš k tomuto checku DEX modifier (nejméně +1)."
+          ],
+          [
+            6,
+            "Fencing Maneuvers",
+            "Během Dance lze každou techniku spustit jako Bonus Action. Disarm: viditelný tvor do 5 ft musí uspět ve STR save (DC 8 + DEX modifier + Proficiency Bonus), jinak upustí vybraný předmět na tebou určené místo do 10 ft od něj. En Garde: protivník, který tě vnímá, má do dalšího tahu Disadvantage na útoky proti jiným tvorům, dokud je do 5 ft od tebe. Lunge: přidá 5 ft dosahu zbraním bez Two-Handed i Versatile do začátku příštího tahu. Poslední dva účinky skončí předčasně s Dance."
+          ],
+          [
+            10,
+            "Parry and Riposte",
+            "Při Graceful Dodge smíš utratit Reaction za druhý Dance Die k AC proti témuž útoku. Od úrovně 11 můžeš po minutí v téže Reaction použít Graceful Retaliation. Počet použití omezuje DEX modifier (nejméně 1); Short Rest obnoví jedno použití a Long Rest všechna."
+          ],
+          [
+            14,
+            "Superior Flourish",
+            "Critical Hit nebo snížení HP nepřítele na 0 ve tvém tahu obnoví až 15 ft pohybu a umožní útočit ještě jednou. Nejvýše tři takové útoky navíc za tah."
+          ]
+        ]
+      }
+    },
+    "zaklad": {
+      "1": {
+        "Finesse Fighting": "Zbraně se základní 1d4 nebo 1d6 u tebe mají Finesse a místo své kostky mohou způsobit 2d4; 2d4 můžeš použít i pro Unarmed Strike, jehož útok a zranění může počítat s DEX. Při volitelných Firearms měníš jejich 2d4 na 3d4.",
+        "Unarmored Defense": "Bez zbroje a Shieldu je AC rovna 10 + DEX modifier + CHA modifier.",
+        "Weapon Mastery": "Zvol mastery dvou zbraní, se kterými máš proficienci. Volbu můžeš změnit po Long Rest."
+      },
+      "2": {
+        "Dance": "Bonus Action bez Heavy armor a Shieldu; Dance trvá nejdéle minutu a končí v Incapacitated, při Speed 0 nebo dobrovolně. Za Short Rest vrátíš jedno použití a za Long Rest všechna. Počet použití je 2, na 5. úrovni 3, na 9. 4, na 13. 5 a na 17. 6. Dance Die je d4, na 9. úrovni d6, na 13. d8 a na 19. d10. Graceful Dodge přidá hod této kostky k AC při zásahu viditelného tvora; se samostatnou Reaction na AC se běžně použije jen vyšší bonus.",
+        "Dance Styles": "Při aktivaci zvolíš styl a měníš ho jako Bonus Action. Agile Movement ruší Opportunity Attacks za tvůj pohyb; Elegant Form přičítá Dance Die k neúspěšnému DEX/CHA checku nebo save; Retaliatory Swipe působí dvěma Dance Dice zranění útočníkovi, který tě zasáhne melee do 5 ft; Spinning Shot přičítá Dance Die k ranged útokům se zbraní Thrown.",
+        "Nimble Start": "V prvním kole souboje mají útoky proti tobě Disadvantage."
+      },
+      "3": {
+        "Dancer Subclass": "Na této úrovni volíš podpovolání, které pak přidává schopnosti na 6., 10. a 14. úrovni.",
+        "Fast Movement": "Bez Heavy armor zvýšíš Speed o 10 ft."
+      },
+      "4": {
+        "Ability Score Improvement": "Zvol stejnojmenný feat nebo jiný splněný feat. Další volby máš na úrovních 8, 12 a 16."
+      },
+      "5": {
+        "Extra Attack": "Při Attack action na vlastním tahu máš dva útoky místo jednoho.",
+        "Three-Target Extra Attack": "Při Attack action můžeš útočit třikrát, pokud zvolíš tři různé cíle."
+      },
+      "7": {
+        "Evasion": "Úspěšný DEX save na polovinu zranění znamená nulu, neúspěch polovinu. Neplatí v Incapacitated."
+      },
+      "8": {
+        "Ability Score Improvement": "Zvol stejnojmenný feat nebo jiný splněný feat. Další volby máš na úrovních 8, 12 a 16."
+      },
+      "9": {
+        "Heroic Dance": "Při zahájení Dance můžeš získat Heroic Inspiration, pokud ji už nemáš."
+      },
+      "11": {
+        "Four-Target Extra Attack": "Při Attack action můžeš útočit čtyřikrát, pokud zvolíš čtyři různé cíle.",
+        "Graceful Retaliation": "Po útoku viditelného tvora do 30 ft, který tě zasáhne nebo mine, můžeš jako Reaction provést útok na něj zbraní Light nebo Finesse či Unarmed Strike. Nejdřív se vyhodnotí příchozí útok."
+      },
+      "12": {
+        "Ability Score Improvement": "Zvol stejnojmenný feat nebo jiný splněný feat. Další volby máš na úrovních 8, 12 a 16."
+      },
+      "13": {
+        "Freestyle": "Dance může začít se dvěma styly současně. Jednou Bonus Action měníš jeden z nich."
+      },
+      "15": {
+        "Fierce Start": "V prvním kole boje přičti CHA modifier ke zranění zbraní nebo Unarmed Strike."
+      },
+      "16": {
+        "Ability Score Improvement": "Zvol stejnojmenný feat nebo jiný splněný feat. Další volby máš na úrovních 8, 12 a 16."
+      },
+      "17": {
+        "Five-Target Extra Attack": "Při Attack action můžeš útočit pětkrát, pokud zvolíš pět různých cílů."
+      },
+      "18": {
+        "Invigorating Dance": "Začátek Dance ti dá Temporary HP ve výši úroveň Dancer + CHA modifier (nejméně 1)."
+      },
+      "19": {
+        "Epic Boon": "Zvol Epic Boon nebo jiný feat se splněnými předpoklady."
+      },
+      "20": {
+        "Grand Finale": "Po Attack action při aktivním Dance se všechny tvoje zásahy do konce tahu počítají jako Critical Hits a můžeš útočit dvakrát navíc jako Bonus Action. Dance na konci tahu končí. Nejprve lze použít ve druhém kole boje; obnoví se Long Rest nebo zaplacením dvou použití Dance bez akce."
+      }
+    }
+  },
+  "Gunslinger": {
+    "podtridy": {
+      "Deadeye": {
+        "url": "https://magehandpress.com/2025/02/deadeye-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Eagle Eye [Maneuver]",
+            "Jednou za tah můžeš po minutí ranged útokem utratit Risk Die a přičíst ho k hodu, aby útok mohl zasáhnout."
+          ],
+          [
+            3,
+            "Sharpshooter’s Stance",
+            "Prone ti nezpůsobuje Disadvantage na ranged attack rolls. Vztyčení z Prone stojí jen 5 ft pohybu."
+          ],
+          [
+            6,
+            "Concealed Position",
+            "V Prone můžeš použít Hide bez obvyklého krytu či silného zakrytí. Získaná Invisible zmizí, jakmile už nejsi Prone. Minutí skrytým útokem neprozradí polohu."
+          ],
+          [
+            10,
+            "Reposition",
+            "Když tě tvor mine útokem, můžeš se jako Reaction zvednout z Prone a přesunout až o polovinu Speed."
+          ],
+          [
+            14,
+            "Focused Shot",
+            "V rámci Attack action můžeš všechny útoky nahradit jediným ranged útokem se zbraní. Hod má Advantage a při zásahu jde vždy o Critical Hit."
+          ]
+        ]
+      },
+      "Pistolero": {
+        "url": "https://magehandpress.com/2025/03/pistolero-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Close-Quarters Shooting",
+            "Nepřítel do 5 ft ti nedává Disadvantage na útoky zbraní Ranged."
+          ],
+          [
+            3,
+            "Fan the Hammer [Maneuver]",
+            "Při Attack action zbraní Ranged bez Two-Handed můžeš s volnou rukou utratit jeden Risk Die a Bonus Action za dva další útoky toutéž zbraní. Oba mají vždy Disadvantage a nesmějí použít Automatic mastery."
+          ],
+          [
+            6,
+            "Disarm",
+            "Po Critical Hit, který by aktivoval Gut Shot, můžeš nechat cíl místo uvízlé střely upustit vybraný předmět, který drží. Místo dopadu vybereš do 15 ft od cíle."
+          ],
+          [
+            10,
+            "Showdown [Maneuver]",
+            "Při hodu Initiative můžeš utratit Risk Die, vytáhnout Ranged weapon a hned jednou zaútočit. Kostku přičti ke zranění. Zasažený cíl má první kolo Disadvantage na útoky proti komukoli kromě tebe."
+          ],
+          [
+            14,
+            "Bullet Time",
+            "Jednomu útoku Ranged weapon v každém svém tahu můžeš dát Advantage."
+          ]
+        ]
+      },
+      "Gun Tank": {
+        "url": "https://magehandpress.com/2025/03/gun-tank/",
+        "schopnosti": [
+          [
+            3,
+            "Heavy Gunner",
+            "Získáš výcvik v Medium a Heavy armor. U ranged zbraní můžeš použít STR namísto DEX pro útok a zranění, totéž u save DC tvých manévrů."
+          ],
+          [
+            3,
+            "Walking Turret",
+            "Ranged weapon s dostupnou mastery může používat Mounted. Při upevnění zvyš kostky zranění o jeden stupeň, nejvýše na d12. Upevněnou zbraň můžeš přesouvat za dvojnásobnou cenu pohybu."
+          ],
+          [
+            6,
+            "Thick-Skulled",
+            "Máš Advantage na saves proti vzniku či pokračování Charmed, Frightened nebo Stunned."
+          ],
+          [
+            10,
+            "Bulletproof",
+            "Po použití manévru Bite the Bullet získáš Resistance vůči Bludgeoning, Piercing a Slashing do konce svého dalšího tahu."
+          ],
+          [
+            14,
+            "Gatling Shot",
+            "Jednou ve svém tahu můžeš po zásahu ranged zbraní střílet znovu stejnou zbraní na stejný cíl. Každý další pokus má vždy Disadvantage. Pokračuj do prvního minutí nebo do celkem pěti útoků na tento cíl."
+          ]
+        ]
+      }
+    },
+    "zaklad": {
+      "1": {
+        "Fighting Style": "Získáš Fighting Style feat. Vyžaduje-li jednu či dvě ruce na Melee weapon, můžeš jej použít i s Ranged weapon. Při postupu na novou úroveň povolání lze feat vyměnit.",
+        "Quick Draw": "Získáš Advantage na Initiative. Můžeš vytáhnout nebo schovat dvě zbraně bez Two-Handed, když by běžně šla jen jedna.",
+        "Weapon Mastery": "Vyber mastery dvou Simple nebo Martial Ranged weapons; po každém Long Rest můžeš jednu volbu změnit. Počet zbraní se zvýší na tři na 5. a čtyři na 10. úrovni."
+      },
+      "2": {
+        "Critical Shot": "Ranged weapon má Critical Hit při 19–20 na d20, od 9. úrovně při 18–20 a od 17. při 17–20.",
+        "Risk": "Manévry spotřebovávají Risk Dice. Začínáš se čtyřmi d8, na 6. úrovni máš pět d8, na 10. pět d10 a na 15. šest d10. Vše obnoví Short či Long Rest. Save DC manévru je 8 + DEX modifier + Proficiency Bonus."
+      },
+      "3": {
+        "Gunslinger Subclass": "Zvolíš podpovolání a další schopnosti z něj získáš na 6., 10. a 14. úrovni."
+      },
+      "4": {
+        "Ability Score Improvement": "Zvol Ability Score Improvement nebo jiný feat, na který splňuješ podmínky. Dostaneš další volby na úrovních 8, 12 a 16."
+      },
+      "5": {
+        "Extra Attack": "Attack action na vlastním tahu umožní dva útoky.",
+        "Gut Shot": "Ranged Critical Hit proti tvorovi velikosti Large nebo menšímu sníží jeho Speed na polovinu a přidá Disadvantage na attack rolls na 1 minutu; může to ukončit vyjmutím střely místo jednoho vlastního útoku."
+      },
+      "7": {
+        "Evasion": "Při DEX save na polovinu zranění dostaneš nulu za úspěch a polovinu za neúspěch. Neplatí v Incapacitated."
+      },
+      "8": {
+        "Ability Score Improvement": "Zvol Ability Score Improvement nebo jiný feat, na který splňuješ podmínky. Dostaneš další volby na úrovních 8, 12 a 16."
+      },
+      "9": {
+        "Critical Shot": "Ranged weapon má Critical Hit při 19–20 na d20, od 9. úrovně při 18–20 a od 17. při 17–20."
+      },
+      "11": {
+        "Overkill": "Zranění Ranged weapon nyní přičte ability modifier, pokud ho normálně nepřičítá. Jestli ho přičítá už běžně, přidáš místo toho 1d8 typu zbraně."
+      },
+      "12": {
+        "Ability Score Improvement": "Zvol Ability Score Improvement nebo jiný feat, na který splňuješ podmínky. Dostaneš další volby na úrovních 8, 12 a 16."
+      },
+      "13": {
+        "Cheat Death": "Pokles na 0 HP bez okamžité smrti můžeš změnit na 1 HP a navíc obnovíš HP rovné úrovni Gunslinger. Obnoví Short nebo Long Rest."
+      },
+      "15": {
+        "Dire Gambit": "Vrať jeden utracený Risk Die, když hodíš Initiative nebo způsobíš Critical Hit."
+      },
+      "16": {
+        "Ability Score Improvement": "Zvol Ability Score Improvement nebo jiný feat, na který splňuješ podmínky. Dostaneš další volby na úrovních 8, 12 a 16."
+      },
+      "17": {
+        "Critical Shot": "Ranged weapon má Critical Hit při 19–20 na d20, od 9. úrovně při 18–20 a od 17. při 17–20."
+      },
+      "18": {
+        "Deft Maneuver": "Každý svůj tah můžeš využít jednu Bonus Action navíc výhradně na manévr."
+      },
+      "19": {
+        "Epic Boon": "Zvolíš Epic Boon nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "20": {
+        "Headshot": "Při Critical Hit zbraní Ranged můžeš tvora s nejvýše 100 HP zabít; silnějšímu místo toho způsobíš dalších 10d10 zranění typu zbraně. Obnoví Short či Long Rest nebo tři Risk Dice bez akce."
+      }
+    }
+  },
+  "Investigator": {
+    "podtridy": {
+      "Detective": {
+        "url": "https://magehandpress.com/2025/04/detective-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Uncanny Hunch",
+            "K INT checku nebo WIS (Insight) přičti úroveň Investigator. INT modifier určuje počet použití (nejméně 1); obnoví je Long Rest."
+          ],
+          [
+            3,
+            "Trinkets",
+            "Fogstone Periapt sesílá Misty Step. Glass Medallion sesílá Invisibility na sebe jako Bonus Action, Skeleton’s Key jako Bonus Action tiše sesílá Knock. Nepotřebuješ slot ani komponenty; dál platí systém Trinkets povolání."
+          ],
+          [
+            6,
+            "Predictive Intuition",
+            "Bonus Action na viditelného tvora do 30 ft: do začátku tvého dalšího tahu přičítáš 1d6 ke svým attack rolls proti němu a on odečítá 1d6 od attack rolls proti tobě. Tentýž cíl znovu až po Short či Long Rest."
+          ],
+          [
+            10,
+            "Interrogator’s Instinct",
+            "Rozeznáš Curse, posednutí, Charmed nebo Frightened u tvora. Checky k odhalení iluze nebo úmyslné lži mají Advantage."
+          ],
+          [
+            14,
+            "Power of Deduction",
+            "Predictive Intuition už nemá omezení počtu použití proti témuž cíli."
+          ]
+        ]
+      }
+    }
+  },
+  "Necromancer": {
+    "podtridy": {
+      "Death Knight": {
+        "url": "https://magehandpress.com/2025/03/death-knight-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Combat Research",
+            "Získáš Martial weapons, Light a Medium armor a Shields. Při Attack action můžeš použít Charnel Touch jako Bonus Action. V oblečené zbroji lze k AC počítat INT modifier místo DEX modifieru."
+          ],
+          [
+            3,
+            "Charnel Resilience",
+            "Když Charnel Touch způsobí Necrotic damage, získáš stejně Temporary Hit Points."
+          ],
+          [
+            6,
+            "Extra Attack",
+            "V Attack action útočíš dvakrát. Jeden z útoků může nahradit vlastní cantrip, který se sesílá za Action."
+          ],
+          [
+            10,
+            "Overcharged Thralls",
+            "Smrt nebo propuštění thralla obnoví tolik utracených bodů Charnel Touch, kolik máš úrovní Necromancer."
+          ],
+          [
+            20,
+            "Imperator [Lichdom]",
+            "Navíc k Lichdom získáš Resistance na Bludgeoning, Piercing a Slashing a tři útoky v Attack action. Necrotic damage z Charnel Touch a tvých Necromancer spellů obchází Resistance i Immunity."
+          ]
+        ]
+      }
+    }
+  },
+  "Vagabond": {
+    "podtridy": {
+      "Ronin": {
+        "url": "https://magehandpress.com/2025/09/ronin-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Infamy",
+            "Vyber Deception nebo Intimidation; získáš proficienci i Expertise ve zvolené dovednosti."
+          ],
+          [
+            3,
+            "Grudge",
+            "Bonus Action označí viditelného tvora do 30 ft, který zranil tebe nebo spojence. Až minutu (do smrti cíle či nové volby) dostaneš na začátku svého tahu zvláštní d6 Battle Die, nejvýše jeden najednou; použiješ ho jen na manévry proti označenému cíli."
+          ],
+          [
+            6,
+            "Lone Wolf",
+            "Při početní převaze nepřátel v Initiative máš na svůj hod Advantage. Pokud nemáš spojence do 5 ft ani stav Incapacitated, nepřátelé proti tobě nemohou využít Advantage na attack rolls."
+          ],
+          [
+            10,
+            "Killing Stroke",
+            "Když na tebe útočí viditelný tvor do 5 ft, můžeš jako Reaction tasit a provést melee útok, který se vyhodnotí dříve. Pokud zasáhneš, příchozí útok automaticky mine. Obnoví Short nebo Long Rest, nebo zaplacení dvou Battle Dice bez akce."
+          ],
+          [
+            14,
+            "Swordmaster",
+            "Jednou za tah můžeš neúspěšný attack roll opakovat proti stejnému cíli."
+          ]
+        ]
+      }
+    }
+  },
+  "Warden": {
+    "podtridy": {
+      "Beastblood Guardian": {
+        "url": "https://magehandpress.com/2025/08/beastblood-guardian-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Primal Warrior",
+            "Zvol proficienci v Animal Handling, Nature nebo Survival a přičítej ke zvolenému checku CON modifier (nejméně +1). Na začátku tahu v Bloodied můžeš získat Advantage na útoky do konce tahu; použití obnoví Initiative nebo Short či Long Rest."
+          ],
+          [
+            3,
+            "Roar",
+            "Jako Bonus Action odstrčíš vybrané tvory nejvýše Large v 5ft Emanation o 5 ft od sebe. Opportunity Attacks nemohou provádět do začátku svého dalšího tahu."
+          ],
+          [
+            6,
+            "Hunting Grounds",
+            "Difficult Terrain nestojí pohyb navíc. Climb Speed a Swim Speed se rovnají Speed."
+          ],
+          [
+            10,
+            "Wild Pounce",
+            "Jednou za tah při zásahu Melee weapon nebo Unarmed Strike proti tvorovi nejvýše Large přidáš 1d8 Slashing a srazíš cíl do Prone."
+          ],
+          [
+            17,
+            "Aspect of the Beast",
+            "Bonus Action zapne proměnu na 1 minutu, ukončit ji lze i bez akce. Speed se zdvojnásobí a v Bloodied máš Advantage na útoky. Zásahy mohou přidávat rány, které brání obnovení HP a každá působí 1d10 Necrotic na začátku cílových tahů mimo Resistance/Immunity; zastavení ran stojí Action. Obnoví Short nebo Long Rest."
+          ]
+        ]
+      }
+    }
+  },
+  "Warmage": {
+    "podtridy": {
+      "House of Pawns": {
+        "url": "https://magehandpress.com/2025/02/house-of-pawns-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Promotion",
+            "Po každém Long Rest můžeš zvolit další Warmage cantrip a Warmage trick splňující předpoklady mimo běžný limit, nebo Martial weapons, Medium armor a Shields. Volba platí do změny."
+          ],
+          [
+            7,
+            "Pawn Storm",
+            "K Initiative přičti INT modifier (nejméně +1) a při hodu Initiative se můžeš přesunout až o svou Speed."
+          ],
+          [
+            10,
+            "Multidiscipline",
+            "K saving throw, ve kterém se běžně nepoužije tvůj Proficiency Bonus, přičti jeho zaokrouhlenou dolní polovinu."
+          ],
+          [
+            15,
+            "Pawn Wall",
+            "Po způsobení zranění Warmage cantripem získáš ty a až dva spojenci do 5 ft Resistance proti danému typu zranění do konce tvého příštího tahu."
+          ],
+          [
+            18,
+            "Fundamental Mastery",
+            "Jednou za tah můžeš u zranění Warmage cantripem změnit jednu jeho kostku na maximum."
+          ]
+        ]
+      }
+    }
+  },
+  "Martyr": {
+    "podtridy": {
+      "Burden of Mercy": {
+        "url": "https://magehandpress.com/2025/05/burden-of-mercy-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Burden of Mercy Spells",
+            "Stále připravená dvojice kouzel přibývá na úrovních 3 (Cure Wounds, Protection from Evil and Good), 5 (Lesser Restoration, Prayer of Healing), 9 (Remove Curse, Revivify), 13 (Aura of Life, Death Ward) a 17 (Mass Cure Wounds, Raise Dead)."
+          ],
+          [
+            3,
+            "Balm",
+            "Při Miraculous Healing můžeš místo sebe léčit viditelného tvora do 60 ft o 1d8 za každý utracený Hit Point Die a současně mu ukončit Blinded, Deafened nebo Poisoned."
+          ],
+          [
+            3,
+            "Merciful Healing",
+            "Za sesílání kouzel z vlastního seznamu Mercy Spells neplatíš Radiant damage."
+          ],
+          [
+            6,
+            "Virtuous Blessings",
+            "Po Long Rest dej požehnání až tolika viditelným tvorům, kolik činí WIS modifier (nejméně 1). Každý může bez akce utratit své požehnání za +30 ft Speed do konce aktuálního tahu, Advantage na WIS/CHA D20 Test, nebo Advantage na Initiative, podle přiděleného druhu. Propadá po Long Rest příjemce."
+          ],
+          [
+            14,
+            "Censuring Light",
+            "Magic action spustí 30ft Emanation na 1 minutu nebo do stavu Incapacitated. Vyber Aberrations, Celestials, Elementals, Fey, Fiends nebo Undead. Tvor daného typu při prvním průniku či konci tahu uvnitř utrpí 4d6 Radiant, nejvýše jednou za tah; vybraní tvorové uvnitř mají Advantage na saves proti jeho typu magie. Obnova po Short či Long Rest nebo za 30 Radiant damage, které obchází Temporary HP, Resistance i Immunity."
+          ],
+          [
+            18,
+            "Anointed Healer",
+            "Při léčení kouzlem přidej na tahu seslání HP ve výši úrovně Martyr. Přebytek nad maximem HP se promění v Temporary HP do výše úrovně Martyr."
+          ]
+        ]
+      },
+      "Burden of Revolution": {
+        "url": "https://magehandpress.com/2025/05/burden-of-revolution-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Burden of Revolution Spells",
+            "Stále připravená dvojice přibývá na úrovních 3 (Command, Heroism), 5 (Hold Person, Magic Weapon), 9 (Divine Wrath, Protection from Energy), 13 (Stoneskin, Wall of Fire) a 17 (Hold Monster, Telepathic Bond)."
+          ],
+          [
+            3,
+            "Revolutionary Spirit",
+            "Reprisal lze spustit i proti viditelnému zdroji zranění do 60 ft. Za Bonus Action můžeš dát Heroic Inspiration spojenci do 60 ft, který tě vidí nebo slyší; utrpíš 5 Radiant damage mimo Resistance, Immunity a Temporary HP."
+          ],
+          [
+            6,
+            "Aura of Tenacity",
+            "Ty i spojenci uvnitř 30ft Emanation přičítáte WIS modifier (nejméně +1) k Initiative. V Incapacitated aura nefunguje."
+          ],
+          [
+            14,
+            "Kingslayer",
+            "Jednou za tah po sražení nepřítele na 0 HP zvol: Bonus Action na pohyb do 15 ft a melee útok; ukončení jeho kouzel i trvalých účinků bez spuštění kouzel reagujících na smrt; nebo Frightened na minutu pro jeho spojence do 120 ft s nižším CR či úrovní (opakují WIS save proti tvému spell save DC na konci tahů)."
+          ],
+          [
+            18,
+            "Rallying Strike",
+            "Při Sacrificial Strike může jeden spojenec do 30 ft, který tě vidí nebo slyší, použít Reaction na jeden útok zbraní."
+          ]
+        ]
+      },
+      "Burden of Truth": {
+        "url": "https://magehandpress.com/2025/05/burden-of-truth-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Burden of Truth Spells",
+            "Stále připravená dvojice přibývá na úrovních 3 (Identify, Word of Force), 5 (Word of Terror, Zone of Truth), 9 (Sending, Word of Frailty), 13 (Divination, Freedom of Movement) a 17 (Legend Lore, Word of Control)."
+          ],
+          [
+            3,
+            "Compelling Message",
+            "Získáš Persuasion proficiency a k checkům přičítáš WIS modifier (nejméně +1)."
+          ],
+          [
+            3,
+            "Forewarning",
+            "Jako Magic action varuj sebe nebo spojence do 60 ft, který tě slyší. Po zásahu může příjemce varování spotřebovat na +5 AC proti tomuto útoku; nevyužité zaniká jeho Long Rest nebo varováním jiného tvora. Obnoví Short nebo Long Rest; lze ho obnovit i bez akce za 5 Radiant damage, které obchází Resistance, Immunity a Temporary HP."
+          ],
+          [
+            6,
+            "Seer",
+            "Získáš Blindsight do 30 ft."
+          ],
+          [
+            14,
+            "Word of Revelation",
+            "Word of Force, Word of Frailty a Word of Terror můžeš každé seslat jednou bez spell use a Radiant damage. Bezplatné použití daného kouzla obnoví Short nebo Long Rest."
+          ],
+          [
+            18,
+            "Sacrificial Foresight",
+            "Sacrificial Skill ti k D20 Tests přidá +5 až do konce aktuálního tahu."
+          ]
+        ]
+      }
+    }
+  },
+  "Witch": {
+    "podtridy": {
+      "Red Magic": {
+        "url": "https://magehandpress.com/2025/01/red-magic-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Red Magic Spells",
+            "Na úrovni 3 připravíš natrvalo Burning Hands, Dragon’s Breath, Hex: Imperil, Magic Missile a Scorching Ray. Na 5. přibudou Fireball a Protection from Energy; na 7. Ice Storm a Wall of Fire; na 9. Cone of Cold a Telekinesis."
+          ],
+          [
+            3,
+            "Imperil",
+            "Získáš unikátní transmutation cantrip Hex: Imperil. Za Action s komponentami V a S vyber typ zranění a viditelného tvora do 60 ft. Při neúspěšném CON save cíl do konce tvého příštího tahu ztratí Resistance k tomuto typu, nebo se jeho Immunity změní na Resistance."
+          ],
+          [
+            6,
+            "Convolute Energy",
+            "Když viditelný tvor do 60 ft způsobí Acid, Cold, Fire, Lightning nebo Thunder damage, můžeš bez akce změnit jeho typ na jiný z téže skupiny. CHA modifier (nejméně 1) určuje počet použití do Long Rest."
+          ],
+          [
+            10,
+            "Invulnerability",
+            "Proti zásahu viditelného tvora použij Reaction a sniž zranění o 50, nejméně na nulu. Obnoví Long Rest nebo utracení spell slotu úrovně 4+ bez akce."
+          ],
+          [
+            14,
+            "Elemental Annihilation",
+            "Při sesílání Witch spellu úrovně 1+ s Acid, Cold, Fire, Lightning nebo Thunder damage utratíš další slot stejné či vyšší úrovně. Kouzlo na tahu seslání udělí maximální zranění. Jednou za Long Rest."
+          ]
+        ]
+      }
+    }
+  }
+}

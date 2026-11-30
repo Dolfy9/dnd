@@ -58,6 +58,7 @@ def test_class_index_agrees_across_catalog_handbook_and_details():
     assert all(row["data"]["kategorie"] == handbook_index[name]["meta"]["kategorie"]
                for name, row in catalog_index.items())
     assert all(not {"text", "rysy", "tabulka"} & row["data"].keys() for row in catalog_index.values())
+    assert all("schopnosti_index" not in row["data"] for row in catalog_index.values())
     assert c.get("/api/rules/list/class", params={"q": "psion", "katalog": True}).json()["total"] == 1
     assert c.get("/api/rules/list/class", params={"q": "psion"}).json()["total"] == 0
     for name, label, die in [("Psion", "Playtest (UA)", "d6"), ("Dancer", "Plný text v knize", "d8")]:
@@ -76,21 +77,36 @@ def test_class_index_agrees_across_catalog_handbook_and_details():
 
 def test_index_class_details_distinguish_documented_features_from_unknowns():
     dancer = c.get("/api/rules/class/Dancer?html=true").json()["html"]
-    assert dancer.count("<tr>") == 21
+    assert dancer.split('<h3 id="podtridy">', 1)[0].count("<tr>") == 21
     assert "Dancer mění choreografii v taktiku." in dancer
-    assert "<td>1</td><td>Finesse Fighting, Unarmored Defense, Weapon Mastery</td>" in dancer
-    assert "<td>20</td><td>Grand Finale</td>" in dancer
+    assert "<td>1</td><td>Finesse Fighting, Unarmored Defense, Weapon Mastery<ul>" in dancer
+    assert "<td>20</td><td>Grand Finale<ul>" in dancer
     assert "Záchranné hody" in dancer and "Dexterity and Charisma" in dancer
     assert "Courtesan" in dancer and "magehandpress.com" in dancer
     doctor = c.get("/api/prirucka/povolani/doctor").json()["html"]
     assert "Doctor je ranhojič bez nutnosti božského povolání." in doctor
     assert "<td>20</td><td>neověřeno</td>" in doctor and "Surgeon" in doctor
+    assert "Podrobná mechanika není ověřená." in doctor
     overview = c.get("/api/rules/list/class", params={"q": "Craftsman", "katalog": True}).json()["items"]
     handbook = c.get("/api/prirucka/povolani/prehled").json()["polozky"]
     for data in (overview[0]["data"], next(row["meta"] for row in handbook if row["name"] == "Craftsman")):
         assert data["hit_die"] == 10
         assert data["core"]["Primary Ability"] == "Strength or Dexterity"
         assert data["core"]["Saving Throw Proficiencies"] == "Constitution and Intelligence"
+
+
+def test_index_class_mechanics_have_levels_and_subclass_sources_in_both_details():
+    catalog = c.get("/api/rules/class/Alchemist?html=true").json()["html"]
+    handbook = c.get("/api/prirucka/povolani/alchemist").json()["html"]
+    assert catalog == handbook
+    assert "<strong>Reagent Synthesis</strong>" in catalog and "Short Rest" in catalog
+    assert "<summary>Apothecary</summary>" in catalog
+    assert "<td>10</td><td><strong>Alchemical Resurrection</strong>" in catalog
+    assert "24 hodin" in catalog
+    assert "<summary>Mad Bomber</summary>" in catalog
+    assert "<td>10</td><td><strong>Blast Shield</strong>" in catalog
+    assert "https://magehandpress.com/2025/02/mad-bomber-5e2024/" in catalog
+    assert "nejsou schválená vydavatelstvím Mage Hand Press" in catalog
 
 
 def test_monster_hunter_is_a_partner_class_without_seeded_category():
