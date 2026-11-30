@@ -853,6 +853,26 @@
 
   // ---------------- editor ----------------
   var VRSTVY = { pevnina: "Pobřeží a jezera", oblasti: "Oblasti (les, hory…)", reky: "Řeky", cesty: "Cesty", hranice: "Hranice", hradby: "Hradby", utesy: "Útesy", symboly: "Symboly", popisky: "Popisky a místa" };
+  function syncBorderBody(borders, edited, body) {
+    var junctionPoints = new Map(), changed = new Set();
+    ["junctionStart", "junctionEnd"].forEach(function (key) {
+      if (!edited[key]) return;
+      var index = key === "junctionStart" ? 0 : body.length - 1;
+      var point = body[index], previous = edited.body[key === "junctionStart" ? 0 : edited.body.length - 1];
+      if (point[0] !== previous[0] || point[1] !== previous[1]) junctionPoints.set(edited[key], point);
+    });
+    edited.body = body;
+    borders.forEach(function (border) {
+      if (border === edited) return;
+      ["junctionStart", "junctionEnd"].forEach(function (key) {
+        var point = junctionPoints.get(border[key]);
+        if (!point) return;
+        border.body[key === "junctionStart" ? 0 : border.body.length - 1] = point;
+        changed.add(border);
+      });
+    });
+    return changed;
+  }
   function editor(ctx) {
     var map = ctx.map, H = ctx.D.vyska, D = JSON.parse(JSON.stringify(ctx.D)), M = JSON.parse(JSON.stringify(ctx.M)), grp = L.featureGroup().addTo(map), vr = "oblasti", dirty = false, savedOnce = false, typ = "les", sym = "hora";
     var ll = function (p) { return [H - p[1], p[0]]; }, pt = function (l) { return [Math.round(l.lng), Math.round(H - l.lat)]; };
@@ -866,7 +886,15 @@
     function syncLayer(lay) {
       var f = lay._sv; if (!f) return;
       if (f.kind === "poly") f.obj.body = lay.getLatLngs()[0].map(pt);
-      else if (f.kind === "line") f.obj.body = lay.getLatLngs().map(pt);
+      else if (f.kind === "line") {
+        var body = lay.getLatLngs().map(pt);
+        if (f.arr === D.hranice) {
+          var linked = syncBorderBody(D.hranice, f.obj, body);
+          grp.eachLayer(function (other) {
+            if (linked.has(other._sv.obj)) other.setLatLngs(other._sv.obj.body.map(ll));
+          });
+        } else f.obj.body = body;
+      }
       else if (f.kind === "sym") { var q = pt(lay.getLatLng()); f.obj.x = q[0]; f.obj.y = q[1]; }
       else if (f.kind === "pop") { var q2 = pt(lay.getLatLng()), p = f.obj.popisek; p.dx = q2[0] - f.obj.x; p.dy = q2[1] - f.obj.y; }
       else if (f.kind === "misto") { var q3 = pt(lay.getLatLng()); f.obj.x = q3[0]; f.obj.y = q3[1]; }
@@ -963,5 +991,5 @@
     });
     return assets;
   }
-  window.MontelienSvet = { render: render, editor: editor, assetCatalog: assetCatalog };
+  window.MontelienSvet = { render: render, editor: editor, assetCatalog: assetCatalog, syncBorderBody: syncBorderBody };
 })();

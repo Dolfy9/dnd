@@ -3,6 +3,7 @@ import { filterAssets } from "./AssetsPanel";
 import { atlasId } from "./editorId";
 import { addStep, emptyDraft, newHistory, restoreDraft, serializeDraft, undo } from "./draft";
 import type { ArtLayer } from "./audit";
+import type { Border, Point } from "./audit";
 // @ts-ignore Vitest Node environment
 import { readFileSync } from "node:fs";
 
@@ -59,6 +60,19 @@ describe("painted atlas artwork", () => {
     const clip = svg.innerHTML.match(/<clipPath id="sv-souse">(.+?)<\/clipPath>/)?.[1];
     expect(clip?.match(/<path /g)).toHaveLength(2);
     expect(svg.innerHTML).toMatch(/clip-path="url\(#sv-souse\)"[^>]*><path d="M5,30/);
+  });
+
+  it("keeps connected borders in sync in the drawing editor", () => {
+    const renderer = {} as Record<string, unknown>;
+    new Function("window", read("svet.js"))(renderer);
+    const { syncBorderBody } = renderer.MontelienSvet as { syncBorderBody: (borders: Border[], changed: Border, body: Point[]) => Set<Border> };
+    const a: Border = { junctionEnd: "link", body: [[0,0],[2,2]] };
+    const b: Border = { junctionStart: "link", body: [[2,2],[3,4],[4,5]] };
+    const coincident: Border = { body: [[2,2],[1,4]] };
+    expect(syncBorderBody([a,b,coincident], a, [[0,0],[3,2]])).toEqual(new Set([b]));
+    expect(a.body).toEqual([[0,0],[3,2]]);
+    expect(b.body).toEqual([[3,2],[3,4],[4,5]]);
+    expect(coincident.body).toEqual([[2,2],[1,4]]);
   });
 
   it("retains asset and layer edits through undo and drafts and rejects an edited base", () => {
