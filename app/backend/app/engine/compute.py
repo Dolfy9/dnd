@@ -145,15 +145,21 @@ def _kouzleni_sub(sub_data: dict, sub_name: str) -> tuple[int, str] | None:
     return None
 
 
-def compute(c: dict) -> dict:
+def load_character_rules() -> dict[str, dict]:
+    return {kind: rules_rows(kind) for kind in ("class", "species", "subclass", "feat", "spell", "background", "item")}
+
+
+def compute(c: dict, *, rules: dict[str, dict] | None = None) -> dict:
     """Odvozené staty postavy (exhaustion nastavuje klient – session stav)."""
-    R_tridy = rules_rows("class")
-    R_species = rules_rows("species")
-    R_sub = rules_rows("subclass")
-    R_feat = rules_rows("feat")
-    R_spell = rules_rows("spell")
-    R_bg = rules_rows("background")
-    R_item = rules_rows("item")
+    if rules is None:
+        rules = load_character_rules()
+    R_tridy = rules["class"]
+    R_species = rules["species"]
+    R_sub = rules["subclass"]
+    R_feat = rules["feat"]
+    R_spell = rules["spell"]
+    R_bg = rules["background"]
+    R_item = rules["item"]
     OF = oficialni()
 
     d: dict = {}
@@ -173,7 +179,7 @@ def compute(c: dict) -> dict:
     rp("pb", "úroveň", d["pb"])
 
     # ---------- sběr efektů ----------
-    efekty, chybejici = seber(c)
+    efekty, chybejici = seber(c, rules)
     # legacy postavy (jen `atributy`) už mají ASI volby započtené v číslech —
     # nehlásíme volby, jejichž možnosti obsahují jen efekty `atribut`
     if not c.get("atributy_zaklad"):

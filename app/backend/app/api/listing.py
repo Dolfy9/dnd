@@ -31,7 +31,7 @@ def _sort_key(item: dict, sort: str):
 
 
 def paginate(items: Iterable[dict], q: str = "", q_fields: tuple = ("name",),
-             sort: str = "name", order: str = "asc", page: int = 1, size: int = 0) -> dict:
+             sort: str = "name", order: str = "asc", page: int = 1, size: int = 0, missing_last: bool = False) -> dict:
     items = list(items)
     if q:
         n = q.lower()
@@ -41,6 +41,8 @@ def paginate(items: Iterable[dict], q: str = "", q_fields: tuple = ("name",),
     total = len(items)
     if sort:
         items.sort(key=lambda it: _sort_key(it, sort), reverse=(order == "desc"))
+        if missing_last:
+            items.sort(key=lambda it: _sort_key(it, sort) == (1, ""))
     if size and size > 0:
         start = (max(1, page) - 1) * size
         items = items[start:start + size]
