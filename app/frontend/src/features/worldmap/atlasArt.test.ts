@@ -65,6 +65,26 @@ describe("painted atlas artwork", () => {
     expect(svg.innerHTML).toMatch(/clip-path="url\(#sv-souse\)"[^>]*><path d="M5,30/);
   });
 
+  it("keeps vector terrain, borders and parchment out of the elevated artwork preview", () => {
+    const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
+    new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);
+    const svg = { innerHTML: "", setAttribute: vi.fn() };
+    const terrain = { innerHTML: "", setAttribute: vi.fn() };
+    const { render } = renderer.MontelienSvet as {
+      render: (element: typeof svg, geometry: object, places: object, root: string, terrain?: typeof svg) => void;
+    };
+    const geo = { sirka: 400, vyska: 300, rozptyl: false, symboly: [{ typ: "kotva", x: 50, y: 50 }] };
+    render(svg, geo, {}, "/", terrain);
+    expect(terrain.setAttribute).toHaveBeenCalledWith("viewBox", "0 0 400 300");
+    expect(terrain.innerHTML.match(/<g data-atlas-base>/g)).toHaveLength(2);
+    expect(terrain.innerHTML).toContain('data-sv-layer="hranice"');
+    expect(terrain.innerHTML).not.toMatch(/data-atlas-art|data-asset-index/);
+    expect(svg.innerHTML).toContain('data-asset-index="0"');
+    expect(svg.innerHTML).not.toContain("data-atlas-base");
+    render(svg, geo, {}, "/");
+    expect(svg.innerHTML).toMatch(/data-atlas-base.*data-atlas-art.*data-atlas-base/s);
+  });
+
   it("selects existing artwork by its painted footprint and replaces or hides generated artwork without duplicating it", () => {
     const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
     new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);

@@ -125,13 +125,15 @@ export default function Mapa() {
 
       // --- vrstvy podkladu (z registru mapy) ---
       const baseDir = mapId === "montelien" ? REPO + "11_Mapy/" : REPO + `11_Mapy/mapy/${mapId}/`;
-      for (const [name, z] of [["world-base", "210"], ["world-clouds", "230"], ["world-illustrations", "240"], ["world-drawing", "250"], ["world-political", "285"]]) {
+      for (const [name, z] of [["world-base", "210"], ["world-clouds", "230"], ["world-vector-terrain", "240"], ["world-illustrations", "240"], ["world-drawing", "250"], ["world-political", "285"]]) {
         const pane = map.createPane(name);
         pane.style.zIndex = z;
         pane.style.pointerEvents = "none";
       }
       const svgEl = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       const atlas = L.svgOverlay(svgEl, bounds, { interactive: false, pane: "world-illustrations" });
+      const terrainSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      const vectorTerrain = L.svgOverlay(terrainSvg, bounds, { interactive: false, pane: "world-vector-terrain" });
       (el as any)._hitAsset = (x: number, y: number, clientX: number, clientY: number) =>
         map.hasLayer(atlas) && svgEl.isConnected ? window.MontelienSvet.hitAsset(svgEl, x, y, clientX, clientY) : undefined;
       const vrstvy: Record<string, L.Layer> = { "Atlas (z dat)": atlas };
@@ -190,9 +192,11 @@ export default function Mapa() {
       function refreshLabels() {
         const fitZoom = map.getBoundsZoom(bounds as any, false);
         const showDashed = map.getZoom() >= fitZoom + .5;
-        svgEl.querySelectorAll("[data-map-dashed-border]").forEach((l: any) => {
-          l.style.display = showDashed ? "" : "none";
-        });
+        for (const svg of [svgEl, terrainSvg]) {
+          svg.querySelectorAll<SVGElement>("[data-map-dashed-border]").forEach(l => {
+            l.style.display = showDashed ? "" : "none";
+          });
+        }
         (el as any)._applyVis?.(); // přebití podle přepínačů viditelnosti
       }
 
@@ -345,7 +349,8 @@ export default function Mapa() {
           lastPlaces = records;
           worldPlaces.setItems(records);
         }
-        window.MontelienSvet.render(svgEl, next, { ...atlasPlaces, mista: records }, WEB);
+        window.MontelienSvet.render(svgEl, next, { ...atlasPlaces, mista: records }, WEB, showArt ? terrainSvg : undefined);
+        if (!showArt) terrainSvg.replaceChildren();
         paintTerrain(next.pevnina, next.oblasti);
         paintLines(next);
         refreshLabels();
@@ -360,12 +365,16 @@ export default function Mapa() {
 
       // --- viditelnost vrstev atlasu (území / hranice / místa / popisky / boje) ---
       const applyVis = (v: Record<string, boolean>) => {
-        svgEl.querySelectorAll('[data-sv-layer="zeme"]').forEach((g: any) => { g.style.display = v.uzemi ? "" : "none"; });
-        svgEl.querySelectorAll('[data-sv-layer="hranice"]').forEach((g: any) => { g.style.display = v.hranice ? "" : "none"; });
+        for (const svg of [svgEl, terrainSvg]) {
+          svg.querySelectorAll<SVGElement>('[data-sv-layer="zeme"]').forEach(g => { g.style.display = v.uzemi ? "" : "none"; });
+          svg.querySelectorAll<SVGElement>('[data-sv-layer="hranice"]').forEach(g => { g.style.display = v.hranice ? "" : "none"; });
+        }
         const sat = currentBase === SATELLITE;
         const vector = atlas === vrstvy[currentBase];
         svgEl.classList.toggle("world-atlas-art-only", !vector);
         map.getPane("world-illustrations")!.style.zIndex = previewArt ? "260" : "240";
+        if (vector && previewArt) vectorTerrain.addTo(map);
+        else vectorTerrain.remove();
         if (vector || previewArt || (sat && v.ilustrace)) {
           if (!map.hasLayer(atlas)) atlas.addTo(map);
         } else {

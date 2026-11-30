@@ -78,7 +78,7 @@
     return best;
   }
 
-  function render(svg, D, M, base) {
+  function render(svg, D, M, base, terrainSvg) {
     svg._svAreas = D.oblasti || [];
     var SYM = window.SVET_SYMBOLY || {}, OBL = window.SVET_OBLASTI || {}, SPR = window.SVET_SPRITY || {}, META = window.SVET_SPRITY_META || {},
       PAL = window.SVET_PALETA || {}, SEA = PAL.sea || {}, LAND = PAL.land || {}, AP = PAL.areas || {}, FIELD = PAL.fields || {}, W = D.sirka, H = D.vyska, o = [];
@@ -109,6 +109,7 @@
     var landD = landPaths.join(" ");
     svg._svShore = (D.pevnina || []).filter(function (s) { return s.typ === "pevnina" || s.typ === "ostrov"; }).map(function (s) { return s.body; });
     o.push('<clipPath id="sv-souse">' + landPaths.map(function (d) { return '<path d="' + d + '"/>'; }).join("") + '</clipPath></defs>');
+    var terrainStart = o.length;
     o.push('<g data-atlas-base>');
     o.push('<image href="' + A + 'hloubka.jpg" width="' + W + '" height="' + H + '" preserveAspectRatio="none"/>');
     o.push('<rect width="' + W + '" height="' + H + '" fill="url(#sv-mp)" opacity="' + SEA.wave_opacity + '" style="mix-blend-mode:multiply"/>');
@@ -499,7 +500,9 @@
       canvasCount++;
       needsCanvas = false;
     }
-    o.push('</g><g data-atlas-art>');
+    o.push('</g>');
+    var artStart = o.length;
+    o.push('<g data-atlas-art>');
     artCanvas();
     var generated = new Map(), defaultIndex = layerIds.indexOf("ilustrace"), defaultLayer = layers[defaultIndex];
     items.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (i) {
@@ -529,7 +532,9 @@
       s.order = order++;
       sprites.push(s);
     });
-    o.push('</g><g data-atlas-base>');
+    o.push('</g>');
+    var artEnd = o.length;
+    o.push('<g data-atlas-base>');
     // statní hranice nad terénními symboly, pod popisky
     o.push('<g data-sv-layer="hranice">');
     (D.hranice || []).forEach(function (r) {
@@ -574,7 +579,15 @@
     o.push('<text class="sv-l" text-anchor="middle" font-size="48" letter-spacing="6" x="1810" y="130">Montelien</text>');
     o.push('<rect width="' + W + '" height="' + H + '" fill="' + PAL.grade.parchment + '" opacity="' + PAL.grade.multiply_opacity + '" style="mix-blend-mode:multiply" pointer-events="none"/>');
     o.push('<rect width="' + W + '" height="' + H + '" fill="url(#sv-vin)" pointer-events="none"/>');
-    svg.innerHTML = o.join("") + '</g>';
+    o.push('</g>');
+    if (terrainSvg) {
+      terrainSvg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      terrainSvg.setAttribute("preserveAspectRatio", "none");
+      terrainSvg.innerHTML = o.slice(terrainStart, artStart).concat(o.slice(artEnd)).join("");
+      svg.innerHTML = o.slice(0, terrainStart).concat(o.slice(artStart, artEnd)).join("");
+    } else {
+      svg.innerHTML = o.join("");
+    }
     kresliSprity(svg, sprites, A, W, H, META);
   }
 
