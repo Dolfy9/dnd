@@ -20,7 +20,7 @@ export function insertVertex(line: Border, point: Point): Border {
     const t = Math.max(.02, Math.min(.98, ((point[0] - x) * dx + (point[1] - y) * dy) / (dx*dx + dy*dy)));
     const p: Point = [x+dx*t, y+dy*t];
     const d = (point[0]-p[0])**2 + (point[1]-p[1])**2;
-    if (d < best) { best = d; edge = i; projected = p.map(v => Math.round(v * 100) / 100) as Point; }
+    if (d < best) { best = d; edge = i; projected = p; }
   }
   return { ...line, body: [...line.body.slice(0, edge+1), projected, ...line.body.slice(edge+1)] };
 }

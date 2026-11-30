@@ -38,8 +38,11 @@ export function moveVertex<T extends Border>(lines: T[], i: number, j: number, p
   return lines.map((record, index) => {
     const start = (index === i && j === 0) || (link && record.junctionStart === link);
     const end = (index === i && j === line.body.length - 1) || (link && record.junctionEnd === link);
+    let first = 0, last = record.body.length - 1;
+    if (start && link) while (first < last && samePoint(record.body[first + 1], record.body[0])) first++;
+    if (end && link) while (last > first && samePoint(record.body[last - 1], record.body[record.body.length - 1])) last--;
     const changed = record.body.map((p, k) =>
-      (i === index && j === k) || (start && k === 0) || (end && k === record.body.length - 1) ? point : p);
+      (i === index && j === k) || (start && k <= first) || (end && k >= last) ? point : p);
     return changed.every((p, k) => p === record.body[k]) ? record : { ...record, body: changed };
   });
 }
@@ -53,9 +56,10 @@ export function reconnectEndpoint(line: Point[], point: Point, neighbours: Borde
       && (point[0] - nx) * dx + (point[1] - ny) * dy <= 0) break;
   }
   const initial = i, check = Math.min(line.length - 1, i + 48);
+  const siblingSegments = neighbours.map(segments);
   for (; i < check; i++) {
-    const next = line[i + 1];
-    if (!neighbours.some(border => border.body.slice(1).some((p, k) => crosses(point, next, border.body[k], p)))) break;
+    const candidate = segments({ body: [point, ...line.slice(i + 1, check + 1)] });
+    if (!siblingSegments.some(sibling => crossingPairs(candidate, sibling, false).length)) break;
   }
   return [point, ...line.slice((i < check ? i : initial) + 1)];
 }

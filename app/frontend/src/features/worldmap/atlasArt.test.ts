@@ -67,11 +67,11 @@ describe("painted atlas artwork", () => {
     new Function("window", read("svet.js"))(renderer);
     const { syncBorderBody } = renderer.MontelienSvet as { syncBorderBody: (borders: Border[], changed: Border, body: Point[]) => Set<Border> };
     const a: Border = { junctionEnd: "link", body: [[0,0],[2,2]] };
-    const b: Border = { junctionStart: "link", body: [[2,2],[3,4],[4,5]] };
+    const b: Border = { junctionStart: "link", body: [[2,2],[2,2],[3,4],[4,5]] };
     const coincident: Border = { body: [[2,2],[1,4]] };
-    expect(syncBorderBody([a,b,coincident], a, [[0,0],[3,2]])).toEqual(new Set([b]));
+    expect(syncBorderBody([a,b,coincident], a, [[0,0],[3,2]])).toEqual(new Set([a,b]));
     expect(a.body).toEqual([[0,0],[3,2]]);
-    expect(b.body).toEqual([[3,2],[3,4],[4,5]]);
+    expect(b.body).toEqual([[3,2],[3,2],[3,4],[4,5]]);
     expect(coincident.body).toEqual([[2,2],[1,4]]);
   });
 

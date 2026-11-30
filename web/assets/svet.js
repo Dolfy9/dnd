@@ -857,11 +857,20 @@
   var VRSTVY = { pevnina: "Pobřeží a jezera", oblasti: "Oblasti (les, hory…)", reky: "Řeky", cesty: "Cesty", hranice: "Hranice", hradby: "Hradby", utesy: "Útesy", symboly: "Symboly", popisky: "Popisky a místa" };
   function syncBorderBody(borders, edited, body) {
     var junctionPoints = new Map(), changed = new Set();
+    function moveEndpoint(points, key, point, previous) {
+      var step = key === "junctionStart" ? 1 : -1, i = step === 1 ? 0 : points.length - 1;
+      points[i] = point;
+      for (i += step; i >= 0 && i < points.length && points[i][0] === previous[0] && points[i][1] === previous[1]; i += step) points[i] = point;
+    }
     ["junctionStart", "junctionEnd"].forEach(function (key) {
       if (!edited[key]) return;
       var index = key === "junctionStart" ? 0 : body.length - 1;
       var point = body[index], previous = edited.body[key === "junctionStart" ? 0 : edited.body.length - 1];
-      if (point[0] !== previous[0] || point[1] !== previous[1]) junctionPoints.set(edited[key], point);
+      if (point[0] !== previous[0] || point[1] !== previous[1]) {
+        junctionPoints.set(edited[key], point);
+        moveEndpoint(body, key, point, previous);
+        changed.add(edited);
+      }
     });
     edited.body = body;
     borders.forEach(function (border) {
@@ -869,7 +878,8 @@
       ["junctionStart", "junctionEnd"].forEach(function (key) {
         var point = junctionPoints.get(border[key]);
         if (!point) return;
-        border.body[key === "junctionStart" ? 0 : border.body.length - 1] = point;
+        var previous = border.body[key === "junctionStart" ? 0 : border.body.length - 1];
+        moveEndpoint(border.body, key, point, previous);
         changed.add(border);
       });
     });
