@@ -148,6 +148,15 @@ def test_psion_mechanics_use_the_first_public_playtest_in_both_details():
         assert f"<td>14</td><td><strong>{capstone}</strong>" in catalog
 
 
+def test_pugilist_mechanics_include_options_and_preserve_unverified_subclasses():
+    catalog = c.get("/api/rules/class/Pugilist?html=true").json()["html"]
+    assert catalog == c.get("/api/prirucka/povolani/pugilist").json()["html"]
+    assert "One-Two Punch" in catalog and "Dig Deeper" in catalog
+    assert "<td>17</td><td><strong>Clean Finish</strong>" in catalog
+    assert "<summary>Street Saint</summary>" in catalog
+    assert "Podrobná mechanika není ověřená." in catalog
+
+
 def test_monster_hunter_is_a_partner_class_without_seeded_category():
     stored = db.connect().execute(
         "SELECT data FROM rules WHERE kind=? AND key=?", ("class", "Monster Hunter"),

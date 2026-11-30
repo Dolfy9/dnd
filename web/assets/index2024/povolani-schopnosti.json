@@ -1105,6 +1105,187 @@
       }
     }
   },
+  "Pugilist": {
+    "zaklad": {
+      "1": {
+        "Fisticuffs": "Bonus Action umožní jeden Unarmed Strike. Namísto běžné kostky zranění Unarmed Strike a Pugilist weapons použij 1d8; od 5. úrovně 1d10, od 11. 1d12 a od 17. 2d6. Improvised weapons můžeš používat se Sap mastery.",
+        "Iron Chin": "Bez Shieldu a v Light armor nebo bez zbroje můžeš při výpočtu AC upřednostnit CON před DEX."
+      },
+      "2": {
+        "Bloodied but Unbowed": "Reaction na utrpěné zranění obnoví Moxie. Když jsi Bloodied, získáš také Temporary HP ve výši čtyřnásobku úrovně Pugilist. Obnoví Short či Long Rest.",
+        "Moxie": "Počáteční dvě Moxie Points obnoví Short či Long Rest a Bloodied but Unbowed. Každý z těchto postupů stojí jeden bod a Bonus Action: Brace Up dá Temporary HP; One-Two Punch dovolí dva Unarmed Strikes; Stick and Move spojí Unarmed Strike s Dash nebo Disengage.",
+        "Swagger Streak": "Po neúspěšném STR, DEX, CON či CHA checku můžeš za bod Moxie přičíst Fisticuffs die. Pokud check stále nevyjde, bod se vrátí a schopnost obnoví Short či Long Rest."
+      },
+      "3": {
+        "Heavy Hitter": "Úspěšný Unarmed Strike může způsobit Damage a zároveň použít možnost Grapple nebo Shove.",
+        "Pugilist Subclass": "Vyber si podpovolání. Další schopnosti z něj získáš na úrovních 6, 11 a 17."
+      },
+      "4": {
+        "Dig Deep": "Bonus Action na 10 minut přidá Resistance proti Bludgeoning, Piercing a Slashing a umožní ignorovat účinky Exhaustion pod 6. Obnoví se po Long Rest nebo přijetím jedné úrovně Exhaustion.",
+        "Ability Score Improvement": "Vybereš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "5": {
+        "Extra Attack": "Při Attack action ve svém tahu můžeš zaútočit dvakrát.",
+        "Haymaker": "Za bod Moxie můžeš s Unarmed Strike či Pugilist weapon při zásahu použít nejvyšší možné výsledky kostek zranění a bod dostat zpět. Když mineš, bod je ztracen."
+      },
+      "6": {
+        "Moxie-Fueled Fists": "Unarmed Strike a Improvised weapon mohou místo běžného typu udělit Force damage."
+      },
+      "7": {
+        "Down But Not Out": "Při Bloodied but Unbowed, když jsi Bloodied, můžeš na minutu přidávat k poškození z Unarmed Strikes a Pugilist weapons svůj CON modifier a počet úrovní Exhaustion. Obnoví Long Rest."
+      },
+      "8": {
+        "Ability Score Improvement": "Vybereš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "9": {
+        "School of Hard Knocks": "Jednou za tah přidej k zásahu s Unarmed Strike či Pugilist weapon 1d12 stejného typu zranění. Místo toho můžeš použít Endanger (příští zásah proti cíli využije maxima kostek), nebo Provoke (do konce tvého příštího tahu má cíl Disadvantage k útokům na ostatní)."
+      },
+      "10": {
+        "Herculean": "Dvojnásobná efektivní STR pro nosnost, dvojnásobná délka skoku a každý úspěšný Unarmed Strike proti objektu je Critical Hit.",
+        "Shake It Off": "Na začátku tahu se zbav jednoho z Blinded, Charmed, Deafened, Frightened, Paralyzed, Poisoned, Restrained, Stunned či jedné úrovně Exhaustion. Obnoví Long Rest nebo jedna získaná úroveň Exhaustion."
+      },
+      "12": {
+        "Ability Score Improvement": "Vybereš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "13": {
+        "Dig Deeper": "Bonus Action na minutu poskytne výhody Dig Deep a dovolí použít School of Hard Knocks dvakrát za tah. Jednou za Long Rest, od 20. úrovně dvakrát."
+      },
+      "14": {
+        "Unbreakable": "Máš Advantage na STR, DEX a CON saves. Neúspěšný save můžeš přehodit za bod Moxie; nový hod platí."
+      },
+      "15": {
+        "Pugnacious": "Jednou za Long Rest můžeš při Initiative odebrat úroveň Exhaustion a obnovit Down But Not Out, Dig Deep i Shake It Off."
+      },
+      "16": {
+        "Ability Score Improvement": "Vybereš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "19": {
+        "Epic Boon": "Získáš Epic Boon nebo jiný feat, jehož předpoklady splňuješ."
+      }
+    },
+    "podtridy": {
+      "Dog & Hound": {
+        "url": "https://dungeonmister.com/guides/classes-in-dungeons-dragons/pugilist-subclass-guide-dnd-2024/",
+        "schopnosti": [
+          [
+            3,
+            "Brawler’s Best Friend",
+            "Získáš psa, kterému můžeš dát Bonus Action povel k útoku. Přesné statistiky psa: neověřeno."
+          ],
+          [
+            3,
+            "Mutt with Moxie",
+            "Některé účinky Moxie můžeš předat psovi místo sobě nebo i jemu. Přesný rozsah: neověřeno."
+          ],
+          [
+            6,
+            "Coordinated Attack",
+            "Jednou za kolo může pes zlepšit jeden tvůj útok o Advantage a zvýšit jeho zranění. Přesná hodnota: neověřeno."
+          ],
+          [
+            11,
+            "Hound’s Best Friend",
+            "Při zranění psa můžeš jako Reaction provést pohyb a útok. Dosah pohybu: neověřeno."
+          ],
+          [
+            17,
+            "Off the Chain",
+            "Když je pes Bloodied, získá Temporary HP, zrychlí a může útočit bez tvé Bonus Action. Hodnoty a trvání: neověřeno."
+          ]
+        ]
+      },
+      "Hand of Dread": {
+        "url": "https://dungeonmister.com/guides/classes-in-dungeons-dragons/pugilist-subclass-guide-dnd-2024/",
+        "schopnosti": [
+          [
+            3,
+            "Black Magic",
+            "Naučíš se dva cantripy a jedno kouzlo 1. úrovně, které můžeš jednou za Long Rest seslat. Výběr kouzel: neověřeno."
+          ],
+          [
+            3,
+            "Dread Hand",
+            "Na minutu posílíš útoky: po zásahu proti tobě můžeš vrátit útok za Reaction, pro zranění můžeš vybírat z lepšího ze dvou hodů a jednou za tah přehodit minutý útok. Přesné podmínky: neověřeno."
+          ],
+          [
+            6,
+            "Deal with the Devil",
+            "Volíš mezi Invisibility, Disguise Self a Misty Step. Disguise Self je dostupné bez limitu této schopnosti; přesný interval obnovy ostatních voleb: neověřeno."
+          ],
+          [
+            11,
+            "Grotesque Growth",
+            "Při Dread Hand můžeš jednou za Long Rest získat účinky zvětšení z Enlarge/Reduce a dosah 10 ft."
+          ],
+          [
+            17,
+            "Fountain of Viscera",
+            "Magic action působí 50 nebo 100 zranění; typ, dosah a podmínky jednotlivých výsledků: neověřeno."
+          ]
+        ]
+      },
+      "Piss and Vinegar": {
+        "url": "https://dungeonmister.com/guides/classes-in-dungeons-dragons/pugilist-subclass-guide-dnd-2024/",
+        "schopnosti": [
+          [
+            3,
+            "Bad Attitude",
+            "Získáš proficiency v Intimidation a můžeš při něm využít STR modifier."
+          ],
+          [
+            3,
+            "Salty Salute",
+            "Urážka na dálku způsobí Psychic damage; dočasně oslabí útoky cíle na kohokoli jiného než tebe. Dosah a zranění: neověřeno."
+          ],
+          [
+            6,
+            "Dirty Tricks",
+            "K zásahu přidáš jednu ze tří komplikací: znehybnění, Blinded nebo Advantage k útokům na cíl. Přesné trvání a obnova: neověřeno."
+          ],
+          [
+            11,
+            "Mean Old Cuss",
+            "Bonus Action může způsobit Psychic damage nepřátelům do 30 ft a znevýhodnit jejich útoky na jiné cíle. Zranění a obnova: neověřeno."
+          ],
+          [
+            17,
+            "Dirtier Tricks",
+            "Přibudou dvě možnosti Dirty Tricks, jedna posílí psionický útok urážkou a druhá způsobí mimořádně silný Critical Hit. Přesné hodnoty: neověřeno."
+          ]
+        ]
+      },
+      "Squared Circle": {
+        "url": "https://www.dndbeyond.com/posts/2130-the-pugilist-class-comes-brawling-onto-d-d-beyond",
+        "schopnosti": [
+          [
+            3,
+            "Groundwork",
+            "Zápasící cíl může průběžně utrpět zranění. Moxie může ztížit únik z Grapple. Pravidla dovolují kombinovat zranění, Grapple i Shove v jediném Unarmed Strike. Přesné zranění: neověřeno."
+          ],
+          [
+            3,
+            "Muscle Mass",
+            "Vyber Acrobatics nebo Athletics. Dostaneš proficiency, nebo Expertise, pokud už máš proficiency."
+          ],
+          [
+            6,
+            "Meat Shield",
+            "Při Grapple máš před ostatními Half Cover. Za Reaction a bod Moxie můžeš nechat minutý útok přehodit proti drženému tvorovi."
+          ],
+          [
+            11,
+            "Heavyweight",
+            "Pro Grapple a Shove se počítáš jako o jednu kategorii větší; můžeš táhnout stejně velkého nebo menšího drženého tvora bez zpomalení."
+          ],
+          [
+            17,
+            "Clean Finish",
+            "Reaction může znehybnit drženého soupeře stavem Incapacitated; je-li Bloodied, může klesnout na 0 HP. Save, trvání a obnova: neověřeno."
+          ]
+        ]
+      }
+    }
+  },
   "Vagabond": {
     "podtridy": {
       "Houndmaster": {
