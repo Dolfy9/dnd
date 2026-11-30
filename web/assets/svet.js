@@ -443,11 +443,11 @@
       var source = s.puvodniSprite, sp = SPR[s.typ];
       if (source && META[s.typ]) {
         var m = s.m || 1;
-        items.push([s.y + Math.max(0, layerIndex + 1) * (H + 1), {
+        items.push([s.y, {
           n: s.typ, x: s.x, y: s.y, w: source.sirka * m, minScreen: source.minNaObrazovce * m,
           ax: source.kotva[0], ay: source.kotva[1], r: s.rot || 0, f: s.zrcadlo, tmavy: source.tmavy,
           opacity: layer ? layer.kryti : 1, symbol: si
-        }]);
+        }, layerIndex]);
         return;
       }
       if (sp) {
@@ -457,10 +457,10 @@
         if (painted) {
           painted.symbol = si;
           painted.opacity = layer ? layer.kryti : 1;
-          items.push([s.y + Math.max(0, layerIndex + 1) * (H + 1), painted]);
+          items.push([s.y, painted, layerIndex]);
         }
       }
-      else if (SYM[s.typ]) items.push([s.y + Math.max(0, layerIndex + 1) * (H + 1), '<use data-asset-index="' + si + '" href="#sv-' + s.typ + '" opacity="' + (layer ? Number(layer.kryti) : 1) + '" transform="translate(' + s.x + "," + s.y + ") rotate(" + (s.rot || 0) + ") scale(" + (s.m || 1) + ')"/>']);
+      else if (SYM[s.typ]) items.push([s.y, '<use data-asset-index="' + si + '" href="#sv-' + s.typ + '" opacity="' + (layer ? Number(layer.kryti) : 1) + '" transform="translate(' + s.x + "," + s.y + ") rotate(" + (s.rot || 0) + ") scale(" + (s.m || 1) + ')"/>', layerIndex]);
     });
     if (!M.separatePlaceLayer || M.illustratePlaces) (M.mista || []).forEach(function (m) {
       if (m.typ !== "sidlo" && m.typ !== "mesto") return;
@@ -492,22 +492,41 @@
       }
       items.push([y, painted]);
     });
-    var sprites = [];
+    var sprites = [], canvasCount = 0, needsCanvas = true, order = 0;
+    function artCanvas() {
+      o.push('<foreignObject id="sv-spr' + (canvasCount ? '-' + canvasCount : '') + '" data-art-canvas="' + canvasCount
+        + '" x="0" y="0" width="1" height="1"><canvas xmlns="http://www.w3.org/1999/xhtml" style="display:block;width:100%;height:100%"></canvas></foreignObject>');
+      canvasCount++;
+      needsCanvas = false;
+    }
     o.push('</g><g data-atlas-art>');
-    o.push('<foreignObject id="sv-spr" x="0" y="0" width="1" height="1"><canvas xmlns="http://www.w3.org/1999/xhtml" style="display:block;width:100%;height:100%"></canvas></foreignObject>');
-    var generated = new Map(), defaultLayer = layers[layerIds.indexOf("ilustrace")];
+    artCanvas();
+    var generated = new Map(), defaultIndex = layerIds.indexOf("ilustrace"), defaultLayer = layers[defaultIndex];
     items.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (i) {
       var s = i[1];
-      if (typeof s === "string") { o.push(s); return; }
+      if (!s || typeof s === "string") return;
       if (s.symbol === undefined) {
         if (!s.generated) {
           var key = [s.n, s.x, s.y].join(":"), count = generated.get(key) || 0;
           generated.set(key, count + 1);
           s.generated = key + ":" + count;
         }
-        if (replacements.has(s.generated) || defaultLayer && !defaultLayer.viditelna) return;
+        i[2] = defaultIndex;
         if (defaultLayer) s.opacity = defaultLayer.kryti;
       }
+    });
+    items.sort(function (a, b) { return (a[2] ?? defaultIndex) - (b[2] ?? defaultIndex); }).forEach(function (i) {
+      var s = i[1];
+      if (!s) return;
+      if (typeof s === "string") {
+        o.push(s.replace("<use ", '<use data-art-order="' + order++ + '" '));
+        needsCanvas = true;
+        return;
+      }
+      if (s.generated && (replacements.has(s.generated) || defaultLayer && !defaultLayer.viditelna)) return;
+      if (needsCanvas) artCanvas();
+      s.canvas = canvasCount - 1;
+      s.order = order++;
       sprites.push(s);
     });
     o.push('</g><g data-atlas-base>');
@@ -673,17 +692,22 @@
     var mx = (right - left) * margin, my = (bottom - top) * margin;
     left = Math.max(0, left - mx); right = Math.min(state.W, right + mx);
     top = Math.max(0, top - my); bottom = Math.min(state.H, bottom + my);
-    var fo = state.svg.querySelector("#sv-spr"), canvas = fo && fo.querySelector("canvas");
-    if (!canvas || right <= left || bottom <= top) return;
-    fo.setAttribute("x", left); fo.setAttribute("y", top);
-    fo.setAttribute("width", right - left); fo.setAttribute("height", bottom - top);
+    var canvases = state.svg.querySelectorAll("[data-art-canvas]");
+    if (!canvases.length || right <= left || bottom <= top) return;
     var scale = map && map.getZoomScale ? map.getZoomScale(map.getZoom(), 0) : 1, dpr = Math.max(1, window.devicePixelRatio || 1);
-    canvas.width = Math.max(1, Math.ceil((right - left) * scale * dpr));
-    canvas.height = Math.max(1, Math.ceil((bottom - top) * scale * dpr));
-    var ctx = canvas.getContext("2d"), pixelScale = scale * dpr;
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.setTransform(pixelScale, 0, 0, pixelScale, -left * pixelScale, -top * pixelScale);
-    ctx.imageSmoothingQuality = "high";
+    var pixelScale = scale * dpr;
+    var contexts = Array.from(canvases, function (fo) {
+      fo.setAttribute("x", left); fo.setAttribute("y", top);
+      fo.setAttribute("width", right - left); fo.setAttribute("height", bottom - top);
+      var canvas = fo.querySelector("canvas");
+      canvas.width = Math.max(1, Math.ceil((right - left) * pixelScale));
+      canvas.height = Math.max(1, Math.ceil((bottom - top) * pixelScale));
+      var context = canvas.getContext("2d");
+      context.setTransform(pixelScale, 0, 0, pixelScale, -left * pixelScale, -top * pixelScale);
+      context.imageSmoothingQuality = "high";
+      return context;
+    });
+    var ctx = contexts[0];
     var cell = state.gridSize, seen = Object.create(null), visible = [];
     for (var cy = Math.floor(top / cell); cy <= Math.floor(bottom / cell); cy++) for (var cx = Math.floor(left / cell); cx <= Math.floor(right / cell); cx++) {
       (state.grid[cx + "," + cy] || []).forEach(function (i) { if (!seen[i]) { seen[i] = true; visible.push(i); } });
@@ -854,6 +878,7 @@
     visible.sort(function (a, b) { return a - b; });
     visible.forEach(function (i) {
       var s = state.sprites[i], img = state.images[s.n + (s.tmavy ? "#tmavy" : "")], m = state.meta[s.n];
+      var ctx = contexts[s.canvas];
       var ax = s.ax == null ? .5 : s.ax, ay = s.ay == null ? 1 : s.ay;
       if (!img || !m) return;
       var drawWidth = s.minScreen && scale ? Math.max(s.w, s.minScreen / scale) : s.w;
@@ -897,14 +922,14 @@
   }
 
   function hitAsset(svg, x, y, clientX, clientY) {
-    var nodes = svg.querySelectorAll("[data-asset-index]");
+    var nodes = svg.querySelectorAll("[data-asset-index]"), vector;
     for (var j = nodes.length - 1; j >= 0; j--) {
       var node = nodes[j], r = node.getBoundingClientRect();
       if (Number(node.getAttribute("opacity")) > 0 && r.width && r.height &&
-          clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom) return Number(node.dataset.assetIndex);
+          clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom) { vector = node; break; }
     }
     var state = svg._svSpriteState;
-    if (!state) return;
+    if (!state) return vector && Number(vector.dataset.assetIndex);
     var scale = state.map ? state.map.getZoomScale(state.map.getZoom(), 0) : 1, anchor;
     function selection(s) {
       if (s.symbol !== undefined) return s.symbol;
@@ -913,6 +938,7 @@
     }
     for (var i = state.sprites.length - 1; i >= 0; i--) {
       var s = state.sprites[i], meta = state.meta[s.n];
+      if (vector && s.order < Number(vector.dataset.artOrder)) return Number(vector.dataset.assetIndex);
       if (!meta || s.opacity === 0) continue;
       var w = Math.max(s.w, s.minScreen / scale), h = w * meta.h / meta.w;
       var angle = s.r * Math.PI / 180, cos = Math.cos(angle), sin = Math.sin(angle);
@@ -936,6 +962,7 @@
       }
       return selection(s);
     }
+    if (vector) return Number(vector.dataset.assetIndex);
     if (anchor) return selection(anchor);
   }
 

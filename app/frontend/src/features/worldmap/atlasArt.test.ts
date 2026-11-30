@@ -116,6 +116,41 @@ describe("painted atlas artwork", () => {
     }
   });
 
+  it("reorders generated artwork with the default layer, including across SVG symbols", () => {
+    const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
+    new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);
+    const vector = {
+      dataset: { assetIndex: "1", artOrder: "" },
+      getBoundingClientRect: () => ({ left: 0, top: 0, right: 400, bottom: 300, width: 400, height: 300 }),
+      getAttribute: () => "1",
+    };
+    const svg = { setAttribute() {}, innerHTML: "", querySelectorAll: () => [vector] } as {
+      innerHTML: string; _svSpriteState?: { sprites: { symbol?: number; generated?: string; opacity?: number }[] };
+    };
+    const { render, hitAsset } = renderer.MontelienSvet as {
+      render: (element: typeof svg, geometry: object, places: object, root: string) => void;
+      hitAsset: (element: typeof svg, x: number, y: number, cx: number, cy: number) => unknown;
+    };
+    const defaultLayer = { id: "ilustrace", viditelna: true, kryti: .65 };
+    const otherLayer = { id: "other", viditelna: true, kryti: 1 };
+    const paint = (vrstvy: object[]) => {
+      render(svg, { sirka: 400, vyska: 300, rozptyl: false, vrstvy,
+        symboly: [{ typ: "hora", x: 200, y: 142, vrstva: "other" }, { typ: "kotva", x: 200, y: 143, vrstva: "other" }] },
+      { illustratePlaces: true, mista: [{ typ: "mesto", nazev: "Město", x: 200, y: 150 }] }, "/");
+      vector.dataset.artOrder = svg.innerHTML.match(/data-art-order="(\d+)" data-asset-index="1"/)![1];
+      return svg._svSpriteState!.sprites;
+    };
+    expect(paint([defaultLayer, otherLayer]).map(s => s.symbol)).toEqual([undefined, 0]);
+    expect(hitAsset(svg, 200, 135, 200, 135)).toBe(1);
+    expect(paint([otherLayer, defaultLayer])).toEqual([
+      expect.objectContaining({ symbol: 0 }),
+      expect.objectContaining({ generated: expect.any(String), opacity: .65 }),
+    ]);
+    expect(svg.innerHTML).toMatch(/data-asset-index="1"[^>]*\/><foreignObject id="sv-spr-1"/);
+    expect(hitAsset(svg, 200, 135, 200, 135)).toMatchObject({ typ: "mesto" });
+    expect(paint([otherLayer, { ...defaultLayer, viditelna: false }]).map(s => s.symbol)).toEqual([0]);
+  });
+
   it("keeps connected borders in sync in the drawing editor", () => {
     const renderer = {} as Record<string, unknown>;
     new Function("window", read("svet.js"))(renderer);
