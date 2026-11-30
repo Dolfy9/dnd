@@ -48,6 +48,21 @@ export function moveTerritory(item: Territory, offset?: Point): Territory {
   };
 }
 
+function reconnect(body: Point[], start?: Point, end?: Point): Point[] {
+  function clip(line: Point[], point: Point) {
+    let i = 0;
+    for (; i < line.length - 2; i++) {
+      const [x, y] = line[i], [nx, ny] = line[i + 1];
+      const dx = nx - x, dy = ny - y;
+      if ((dx || dy) && !samePoint(point, line[i + 1])
+        && (point[0] - nx) * dx + (point[1] - ny) * dy <= 0) break;
+    }
+    return [point, ...line.slice(i + 1)];
+  }
+  const fromStart = start ? clip(body, start) : body;
+  return end ? clip([...fromStart].reverse(), end).reverse() : fromStart;
+}
+
 export function moveBorders(borders: Border[], territories: Territory[], offsets: Record<number, Point>) {
   const moved = new Map(Object.entries(offsets).map(([index, offset]) => [territories[Number(index)]?.nazev, offset]));
   const shifts = borders.map(border => {
@@ -57,7 +72,7 @@ export function moveBorders(borders: Border[], territories: Territory[], offsets
     }
     return first ?? second;
   });
-  const result = borders.map((border, i) => shifts[i] ? { ...border, body: translate(border.body, shifts[i]!) } : border);
+  const endpoints = new Map<number, { start?: Point; end?: Point }>();
   for (const group of borderJunctions(borders)) {
     const shift = group.map(({ line }) => shifts[line]).find(offset => offset !== undefined);
     if (!shift) continue;
@@ -66,9 +81,18 @@ export function moveBorders(borders: Border[], territories: Territory[], offsets
     }
     const [x, y] = group.find(end => group.filter(other => samePoint(other.point, end.point)).length > 1)?.point ?? group[0].point;
     for (const { line, vertex } of group) {
-      if (result[line] === borders[line]) result[line] = { ...borders[line], body: [...borders[line].body] };
-      result[line].body[vertex] = [x + shift[0], y + shift[1]];
+      const ends = endpoints.get(line) ?? {};
+      ends[vertex === 0 ? "start" : "end"] = [x + shift[0], y + shift[1]];
+      endpoints.set(line, ends);
     }
   }
-  return result;
+  return borders.map((border, i) => {
+    const shift = shifts[i], ends = endpoints.get(i);
+    if (!shift && !ends) return border;
+    if (!shift) return { ...border, body: reconnect(border.body, ends?.start, ends?.end) };
+    const body = translate(border.body, shift);
+    if (ends?.start) body[0] = ends.start;
+    if (ends?.end) body[body.length - 1] = ends.end;
+    return { ...border, body };
+  });
 }

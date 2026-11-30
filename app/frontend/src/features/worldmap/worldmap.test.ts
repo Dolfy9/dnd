@@ -47,6 +47,17 @@ describe("territory translations", () => {
     ]);
     expect(borders[2].body[0]).toEqual([1604, 484]);
   });
+  it("clips the passed vertices when Khearaz moves seven pixels north", () => {
+    const direct: Border = { pozn: "hranice Khearaz / Mönohen", body: [[1457, 689], [1604, 484]] };
+    const neighbour: Border = { pozn: "hranice Mönohen / Banerbo",
+      body: [[1604, 484], [1604, 484], [1604, 483], [1604, 482], [1604, 477], [1605, 477], [1606, 476], [1716, 413]] };
+    const countries = [{ nazev: "Khearaz" }];
+    const offset: Record<number, [number, number]> = { 0: [0, -7] };
+    const expected = [[1604, 477], [1605, 477], [1606, 476], [1716, 413]];
+    expect(moveBorders([direct, neighbour], countries, offset)[1].body).toEqual(expected);
+    expect(moveBorders([direct, { ...neighbour, body: [...neighbour.body].reverse() }], countries, offset)[1].body)
+      .toEqual([...expected].reverse());
+  });
   it("moves named shared lines once, preserves unrelated lines and refuses conflicting offsets", () => {
     const countries = [{ nazev: "Briria" }, { nazev: "Nöet" }];
     const shared = { pozn: "hranice Briria / Nöet (mapa hranic DM)", body: [[5, 10], [7, 20]] as [number, number][] };
