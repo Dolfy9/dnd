@@ -75,6 +75,21 @@ describe("painted atlas artwork", () => {
     expect(coincident.body).toEqual([[2,2],[1,4]]);
   });
 
+  it("renders custom and hidden labels in the standalone atlas", () => {
+    const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
+    new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);
+    const svg = { innerHTML: "", setAttribute() {} };
+    const { render } = renderer.MontelienSvet as { render: (element: typeof svg, geometry: object, places: object, root: string) => void };
+    const place = (nazev: string, popisek: object) => ({ nazev, x: 30, y: 50, typ: "mesto", popisek });
+    render(svg, { sirka: 200, vyska: 150, rozptyl: false }, { mista: [
+      place("Město", { text: "Nový & čitelný" }), place("Neviditelné", { text: "Skrytý text", skryt: true }),
+      place("Původní", { text: "", skryt: false }),
+    ] }, "/");
+    expect(svg.innerHTML).toContain(">Nový &amp; čitelný</text>");
+    expect(svg.innerHTML).toContain(">Původní</text>");
+    expect(svg.innerHTML).not.toMatch(/>(Město|Skrytý text|Neviditelné)<\/text>/);
+  });
+
   it("retains asset and layer edits through undo and drafts and rejects an edited base", () => {
     const layer: ArtLayer = { id: "forts", nazev: "Pevnosti", viditelna: true, zamcena: false, kryti: .5 };
     const source = { places: [], territories: [], symbols: [], geometry: { symboly: [], vrstvy: [layer] } };

@@ -482,15 +482,17 @@
     o.push('</g>');
     // popisky z mista.json
     if (!M.separatePlaceLayer) (M.mista || []).forEach(function (m) {
-      var p = m.popisek; if (!p) return;
-      var x = m.x + (p.dx || 0), y = m.y + (p.dy || 0), rot = -(p.rot || 0), styl = p.styl || "zeme", w = m.nazev.split(" ");
+      var p = m.popisek; if (!p || p.skryt || (!p.text && !p.styl && !p.box)) return;
+      var text = p.text || m.nazev;
+      var x = m.x + (p.dx || 0), y = m.y + (p.dy || 0), rot = -(p.rot || 0), styl = p.styl || (p.text && m.typ !== "zeme" ? "mesto" : "zeme"), w = text.split(" ");
       if (styl === "more") { var sz = p.velikost || 22, half = Math.ceil(w.length / 2); [w.slice(0, half).join(" "), w.slice(half).join(" ")].forEach(function (ln, i) { if (ln) o.push('<text class="sv-m" text-anchor="middle" dominant-baseline="middle" font-size="' + sz + '" letter-spacing="' + sz * .2 + '" transform="translate(' + x + "," + y + ") rotate(" + rot + ') translate(0,' + ((i - .5) * sz * 1.1).toFixed(1) + ')">' + esc(ln.toUpperCase()) + "</text>"); }); }
       else if (styl === "zeme" && w.length === 2) o.push('<g transform="translate(' + x + "," + y + ") rotate(" + rot + ')"><text class="sv-l" data-map-label="state" text-anchor="middle" font-size="24" letter-spacing="1" y="-2">' + esc(w[0]) + '</text><text class="sv-l" data-map-label="state" text-anchor="middle" font-size="17" letter-spacing="1" y="17">' + esc(w[1]) + "</text></g>");
-      else o.push('<text class="' + (styl === "zeme" ? "sv-l" : "sv-c") + '"' + (styl === "zeme" ? ' data-map-label="state"' : "") + ' text-anchor="middle" dominant-baseline="middle" font-size="' + (p.velikost || (styl === "zeme" ? 27 : 24)) + '" letter-spacing="1" transform="translate(' + x + "," + y + ") rotate(" + rot + ')">' + esc(styl === "zeme" ? m.nazev : m.nazev) + "</text>");
+      else o.push('<text class="' + (styl === "zeme" ? "sv-l" : "sv-c") + '"' + (styl === "zeme" ? ' data-map-label="state"' : "") + ' text-anchor="middle" dominant-baseline="middle" font-size="' + (p.velikost || (styl === "zeme" ? 27 : 24)) + '" letter-spacing="1" transform="translate(' + x + "," + y + ") rotate(" + rot + ')">' + esc(text) + "</text>");
     });
     var cityLabelBoxes = [];
     if (!M.separatePlaceLayer) (M.mista || []).forEach(function (m) {
-      if (m.typ !== "mesto" || m.popisek || !m.nazev || /^(Hrad na|Opevněné|Sídlo|Nové místo)/.test(m.nazev)) return;
+      var p = m.popisek;
+      if (m.typ !== "mesto" || (p && (p.skryt || p.text || p.styl || p.box)) || !m.nazev || /^(Hrad na|Opevněné|Sídlo|Nové místo)/.test(m.nazev)) return;
       var w = Math.max(48, m.nazev.length * 36), h = 72, choices = [[m.x, m.y + 42], [m.x, m.y - 14], [m.x + w * .55, m.y + 8], [m.x - w * .55, m.y + 8]];
       var pos = choices.find(function (p) {
         var box = [p[0] - w / 2, p[1] - h, p[0] + w / 2, p[1]];
