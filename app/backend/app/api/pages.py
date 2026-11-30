@@ -400,6 +400,7 @@ def nav(u: dict | None = Depends(security.optional)):
     ]
     znalosti = [
         {"id": "znalosti", "title": "Rozcestník", "url": "/znalosti", "type": "tool"},
+        {"id": "prirucka", "title": "Příručka hráče", "url": "/prirucka", "type": "tool"},
         {"id": "druhy", "title": "Druhy", "url": "/katalog/druhy", "type": "katalog"},
         {"id": "povolani", "title": "Povolání", "url": "/katalog/povolani", "type": "katalog"},
         {"id": "podtridy", "title": "Podtřídy", "url": "/katalog/podtridy", "type": "katalog"},

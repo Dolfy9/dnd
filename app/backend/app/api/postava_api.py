@@ -12,7 +12,7 @@ mají `vlastni: true` a `stranka` (cesta .md). Totéž nabízí i
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
-from .. import charsheet, db, security
+from .. import charsheet, db, prirucka, security
 from ..engine.efekty import rules_rows
 from .listing import paginate
 
@@ -84,22 +84,21 @@ def postup_moznosti(body: PostupIn, u: dict = Depends(security.require("editor")
     if stavajici is None and tridy:
         atributy = c.get("atributy") or {}
 
-        def _ok(ab_list):
+        def _ok(cl_row, name):
+            ab_list = _primarni(cl_row, name)
             if not ab_list:
                 return None  # neznámý požadavek
-            return any(_int(atributy.get(ab)) >= 13 for ab in ab_list)
+            # "Dexterity and Wisdom" (Monk, Paladin, Ranger) = oba atributy 13+, "or" = jeden z nich
+            rezim = prirucka.primarni(cl_row)[1] if (cl_row.get("core") or {}).get("Primary Ability") else "any"
+            vals = [_int(atributy.get(ab)) >= 13 for ab in ab_list]
+            return all(vals) if rezim == "all" else any(vals)
 
         nove = _primarni(cl, trida)
+        stav = {t.get("trida"): _ok(R_class.get(t.get("trida") or "") or {}, t.get("trida") or "") for t in tridy}
         prerekvizity = {
-            "nova_trida": {"atributy": nove, "splneno": _ok(nove)},
-            "stavajici": {
-                t.get("trida"): _ok(_primarni(
-                    R_class.get(t.get("trida") or "") or {}, t.get("trida") or ""))
-                for t in tridy},
-            "vyhovuje": _ok(nove) is not False and all(
-                _ok(_primarni(R_class.get(t.get("trida") or "") or {},
-                              t.get("trida") or "")) is not False
-                for t in tridy),
+            "nova_trida": {"atributy": nove, "splneno": _ok(cl, trida)},
+            "stavajici": stav,
+            "vyhovuje": _ok(cl, trida) is not False and all(v is not False for v in stav.values()),
         }
 
     # nové rysy na této úrovni (oficiální i vlastní řádek)
