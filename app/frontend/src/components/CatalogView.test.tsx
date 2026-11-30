@@ -70,6 +70,31 @@ it("uses the custom item template type when no SRD category or type is present",
   expect(category.value({ typ: " " })).toBe("Ostatní");
 });
 
+it("combines differently cased category labels and restores a previously saved variant", () => {
+  const storage = new Map([["catalog-category:item-categories", " potion "]]);
+  vi.stubGlobal("localStorage", { getItem: (key: string) => storage.get(key), setItem: (key: string, value: string) => storage.set(key, value) });
+  const items = [
+    { name: "Custom Potion", typ: " potion " },
+    { name: "Potion of Healing", kategorie: "Potion" },
+    { name: "Longsword", druh: "weapon" },
+  ];
+  type Item = (typeof items)[number];
+  const view = (rows: Item[]) => <MemoryRouter><CatalogView storageKey="item-categories" items={rows}
+    columns={catalogColumns<Item>("item", "Předmět", r => r.name, r => r)} category={catalogCategory<Item>("item", r => r)}
+    describe={r => ({ id: r.name, title: r.name })} /></MemoryRouter>;
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(view(items)); });
+  const group = tree.root.findByProps({ "aria-label": "Kategorie předmětu" });
+  const buttons = group.findAllByType("button");
+  expect(buttons.map(button => String(button.children[0]).trim())).toEqual(["Vše", "Potion", "weapon"]);
+  expect(buttons[1].props["aria-pressed"]).toBe(true);
+  expect(buttons[1].findByType("span").children).toEqual(["2"]);
+  expect(tree.root.findAllByType("strong").map(el => el.children[0])).toEqual(["Custom Potion", "Potion of Healing"]);
+  act(() => tree.update(view([items[0]])));
+  expect(tree.root.findAllByType("strong").map(el => el.children[0])).toEqual(["Custom Potion"]);
+  act(() => tree.unmount());
+});
+
 it("displays and sorts SRD and custom item weights and keeps false attunement values", () => {
   const custom = { name: "Custom", hmotnost: 2, naladeni: true };
   const srd = { name: "SRD", vaha: 10, attunement: false, naladeni: true };

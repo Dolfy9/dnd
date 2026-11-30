@@ -144,22 +144,31 @@ function Collection<T>({ storageKey, items, columns, describe, pageSize = 50, lo
   const [sort, setSort] = useState({ index: 0, descending: false });
   const categoryKey = `catalog-category:${storageKey}`;
   const [selected, setSelected] = useState(() => {
-    try { return localStorage.getItem(categoryKey) || ""; }
+    try { return (localStorage.getItem(categoryKey) || "").trim(); }
     catch { return ""; }
   });
+  const categoryId = (label: string) => label.trim().toLowerCase();
+  const selectedId = categoryId(selected);
   const [pagination, setPagination] = useState({ items, page: 1 });
-  const counts = new Map<string, number>();
+  const groups = new Map<string, { label: string; count: number }>();
   const filtered = category ? items.filter(item => {
-    const value = category.value(item);
-    counts.set(value, (counts.get(value) || 0) + 1);
-    return !selected || value === selected || showRegardless?.(item);
+    const label = category.value(item).trim();
+    const id = categoryId(label);
+    const group = groups.get(id);
+    if (group) {
+      group.count++;
+      if (label < group.label) group.label = label;
+    } else groups.set(id, { label, count: 1 });
+    return !selectedId || id === selectedId || showRegardless?.(item);
   }) : items;
-  if (category && selected && !counts.has(selected)) counts.set(selected, 0);
-  const rank = (name: string) => {
-    const index = category?.order?.indexOf(name) ?? -1;
-    return index < 0 ? (category?.order?.length ?? 0) : index;
+  if (category && selectedId && !groups.has(selectedId)) groups.set(selectedId, { label: selected, count: 0 });
+  const order = category?.order?.map(categoryId) ?? [];
+  const rank = (id: string) => {
+    const index = order.indexOf(id);
+    return index < 0 ? order.length : index;
   };
-  const categories = [...counts.keys()].sort((a, b) => rank(a) - rank(b) || collator.compare(a, b));
+  const categories = [...groups].sort(([a, left], [b, right]) =>
+    rank(a) - rank(b) || collator.compare(left.label, right.label));
   const index = sort.index < columns.length ? sort.index : 0;
   const ordered = sortCatalog(filtered, columns[index], sort.descending);
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
@@ -182,8 +191,8 @@ function Collection<T>({ storageKey, items, columns, describe, pageSize = 50, lo
   return <section className="catalog-view font-ui">
     {category && (categories.length > 1 || selected) && <div className="catalog-categories" role="group" aria-label={category.label}>
       <button type="button" aria-pressed={!selected} onClick={() => selectCategory("")}>Vše <span>{items.length}</span></button>
-      {categories.map(name => <button type="button" key={name} aria-pressed={selected === name} onClick={() => selectCategory(name)}>
-        {name} <span>{counts.get(name)}</span>
+      {categories.map(([id, { label, count }]) => <button type="button" key={id} aria-pressed={selectedId === id} onClick={() => selectCategory(label)}>
+        {label} <span>{count}</span>
       </button>)}
     </div>}
     <div className="catalog-toolbar">
