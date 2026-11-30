@@ -110,6 +110,7 @@ def test_index_class_mechanics_have_levels_and_subclass_sources_in_both_details(
     assert "<summary>Mutagenist</summary>" in catalog
     assert "<td>6</td><td><strong>Shared Mutagen</strong>" in catalog
     assert "Potion of Speed (9)" in catalog
+    assert "Bramble Bomb" in catalog and "Alchemy of Restoration" in catalog
 
 
 def test_mage_hand_press_class_mechanics_cover_named_base_features():
