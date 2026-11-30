@@ -19,4 +19,5 @@ Barevná mapa je **přímo tvoje kresba**: fotka je vyrovnaná, bez stínů, mo�
 - Po změně obrysu pevniny nebo biomů přegeneruj satelitní podklad příkazem `python3 tools/svet_satelit.py` (Pillow, NumPy, SciPy). Generátor neupravuje žádné souřadnice ani lore.
 - V aplikaci otevři **Editor → Audit**. Kontrola porovnává povrch a dostupné politické polygony s polohou bodu, neověřuje je jako kánon. Návrh lze vyzkoušet v místním konceptu; do společné mapy se změna zapíše až přes **Uložit**.
 - [Záznam schválených přesunů](presuny_atlasu.json) uchovává původní a nové souřadnice míst i ilustrací. V **Editor → Audit → Schválené přesuny** lze jednotlivé přesuny vrátit do konceptu.
+- Menkant zůstává na původním bodě na největším z Jižních ostrovů. Návrhový polygon území tento ostrov nepokrývá, proto Audit u Menkantu používá obrys ostrova.
 - Na mapě DM jsou sídla jen jako kroužky bez jmen; v `mista.json` jsou jako „Sídlo (bez jména)“. Až určíš, který kroužek je které město, přejmenuju je.

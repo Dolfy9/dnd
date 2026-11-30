@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { correctionTarget, nearestPoint } from "./audit";
+import { correctionTarget, nearestPoint, ringContains } from "./audit";
 import type { Correction } from "./audit";
 import { associatedBorders, moveBorders, moveTerritory } from "./territories";
 import { addStep, applyPosition, baseSignature, emptyDraft, newHistory, redo, restoreDraft, serializeDraft, undo } from "./draft";
@@ -24,6 +24,10 @@ describe("world markers", () => {
 });
 
 describe("map audit suggestions", () => {
+  it("can distinguish the anchored island from an adjacent mainland ring", () => {
+    expect(ringContains([[10, 20], [20, 20], [20, 30], [10, 30]], [15, 25])).toBe(true);
+    expect(ringContains([[1, 20], [9, 20], [9, 30], [1, 30]], [15, 25])).toBe(false);
+  });
   it("chooses by Euclidean distance rather than the first occupied square ring", () => {
     expect(nearestPoint(10, 10, 30, 30, (x, y) => (x === 13 && y === 13) || (x === 14 && y === 10))).toEqual([14, 10]);
     expect(nearestPoint(2, 2, 5, 5, () => false)).toBeUndefined();

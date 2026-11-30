@@ -1,7 +1,6 @@
 [
  {"vrstva":"mista","nazev":"Dräar","typ":"misto","puvodni":[400,1213],"nova":[364,1159],"vzdalenost":64.9,"duvod":"Bod ve vodě a mimo území Dräaru i navrženou oblast."},
  {"vrstva":"mista","nazev":"Maják","typ":"misto","puvodni":[1470,310],"nova":[1457,320],"vzdalenost":16.4,"duvod":"Bod ve vodě; nejbližší vhodná pevnina."},
- {"vrstva":"mista","nazev":"Menkant?","typ":"mesto","puvodni":[1060,1327],"nova":[1184,1236],"vzdalenost":153.8,"duvod":"Mimo polygon Svobodných Jižních ostrovů."},
  {"vrstva":"mista","nazev":"Miria?","typ":"mesto","puvodni":[1645,712],"nova":[1652,715],"vzdalenost":7.6,"duvod":"Bod ve vodě; Miria nemá vlastní ověřitelný polygon."},
  {"vrstva":"mista","nazev":"Mořský had","typ":"misto","puvodni":[1555,200],"nova":[1577,190],"vzdalenost":24.2,"duvod":"Vodní bod na pevnině; přesun do vody."},
  {"vrstva":"mista","nazev":"Obelisk s postavami","typ":"misto","puvodni":[1250,355],"nova":[1254,354],"vzdalenost":4.1,"duvod":"Bod ve vodě; nejbližší vhodná pevnina."},
@@ -12,9 +11,9 @@
  {"vrstva":"mista","nazev":"Sídlo (bez jména)","typ":"sidlo","puvodni":[1494,1153],"nova":[1496,1150],"vzdalenost":3.6,"duvod":"Bod ve vodě; nejbližší vhodná pevnina."},
  {"vrstva":"mista","nazev":"Wortmir","typ":"mesto","puvodni":[1145,832],"nova":[1147,835],"vzdalenost":3.6,"duvod":"Bod ve vodě a mimo polygon Khärghe Zhii."},
  {"vrstva":"mista","nazev":"Yotter?","typ":"mesto","puvodni":[1700,368],"nova":[1696,401],"vzdalenost":33.2,"duvod":"Místo leželo v Banerbu místo Mönohenu."},
- {"vrstva":"symboly","nazev":"Kop Aram – sklady a domy na okraji ostrova (kresba DM)","typ":"vesnice2","puvodni":[1005,708],"nova":[983,685],"vzdalenost":31.8,"duvod":"Kotva ilustrace ve vodě; nejbližší pevnina."},
- {"vrstva":"symboly","nazev":"Kop Aram – tržní domy na okraji ostrova (kresba DM)","typ":"vesnice","puvodni":[1104,714],"nova":[1082,746],"vzdalenost":38.8,"duvod":"Kotva ilustrace ve vodě; nejbližší pevnina."},
- {"vrstva":"symboly","nazev":"Kop Aram – přístaviště na okraji ostrova (kresba DM)","typ":"pristav","puvodni":[993,682],"nova":[990,678],"vzdalenost":5,"duvod":"Kotva přístaviště ve vodě; nejbližší břeh."},
- {"vrstva":"symboly","nazev":"Kop Aram – přístaviště na okraji ostrova (kresba DM)","typ":"pristav","puvodni":[1114,695],"nova":[1124,677],"vzdalenost":20.6,"duvod":"Kotva přístaviště ve vodě; nejbližší břeh."},
+ {"vrstva":"symboly","nazev":"Kop Aram – sklady a domy na okraji ostrova (kresba DM)","typ":"vesnice2","puvodni":[1005,708],"nova":[1040,746],"vzdalenost":51.7,"duvod":"Kotva ve vodě; nejbližší vnitřní bod ostrova Kop Aram podle vodstvo.json."},
+ {"vrstva":"symboly","nazev":"Kop Aram – tržní domy na okraji ostrova (kresba DM)","typ":"vesnice","puvodni":[1104,714],"nova":[1084,748],"vzdalenost":39.4,"duvod":"Kotva ve vodě; nejbližší vnitřní bod ostrova Kop Aram podle vodstvo.json."},
+ {"vrstva":"symboly","nazev":"Kop Aram – přístaviště na okraji ostrova (kresba DM)","typ":"pristav","puvodni":[993,682],"nova":[1038,746],"vzdalenost":78.2,"duvod":"Kotva ve vodě; nejbližší břeh ostrova Kop Aram podle vodstvo.json."},
+ {"vrstva":"symboly","nazev":"Kop Aram – přístaviště na okraji ostrova (kresba DM)","typ":"pristav","puvodni":[1114,695],"nova":[1084,747],"vzdalenost":60,"duvod":"Kotva ve vodě; nejbližší břeh ostrova Kop Aram podle vodstvo.json."},
  {"vrstva":"symboly","nazev":"nárožní pevnost jižní hradby (kresba DM)","typ":"pevnost","puvodni":[1050,1080],"nova":[1051,1080],"vzdalenost":1,"duvod":"Kotva ilustrace ve vodě; nejbližší pevnina."}
 ]

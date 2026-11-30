@@ -258,8 +258,8 @@
   },
   {
    "nazev": "Menkant?",
-   "x": 1184,
-   "y": 1236,
+   "x": 1060.0,
+   "y": 1327.0,
    "typ": "mesto",
    "jistota": "odhad",
    "odkaz": "03_Mesta/Mesto_Menkant.md",

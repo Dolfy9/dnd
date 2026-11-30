@@ -18,9 +18,20 @@ export function correctionTarget(entry: Correction, records: readonly (WorldSymb
 }
 export type Finding = { index: number; issues: string[]; actual: string[]; expected?: string; proposal?: Point };
 type Contains = (x: number, y: number) => boolean;
+const MENKANT = "03_Mesta/Mesto_Menkant.md";
+const MENKANT_ISLAND_ANCHOR: Point = [1060, 1327];
+
+export function ringContains(ring: Point[], [x, y]: Point) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
 
 const countryByLore: Record<string, string> = {
-  "03_Mesta/Mesto_Menkant.md": "Svobodné Jižní ostrovy",
+  [MENKANT]: "Svobodné Jižní ostrovy",
   "03_Mesta/Mesto_Mictima.md": "Nöet",
   "03_Mesta/Mesto_Miria.md": "Svobodné Město Miria",
   "03_Mesta/Mesto_Imonir.md": "Imonir",
@@ -106,6 +117,8 @@ export function createWorldAudit(geo: WorldGeometry, montelien: boolean) {
   const { sirka: w, vyska: h } = geo;
   if (!geo.pevnina?.length || w < 1 || h < 1 || w * h > 16_000_000) return null;
   const land = stencil(w, h, geo.pevnina.map((f) => ({ rings: [f.body], land: f.typ !== "jezero" })));
+  const island = montelien && geo.pevnina.find(f => f.typ !== "jezero" && ringContains(f.body, MENKANT_ISLAND_ANCHOR));
+  const menkantIsland = island ? stencil(w, h, [{ rings: [island.body], land: true }]) : undefined;
   const territories = (geo.zeme || []).filter((z) => z.body?.length).map((z) => ({
     name: z.nazev, contains: stencil(w, h, [{ rings: z.body!, land: true }]),
   }));
@@ -117,12 +130,14 @@ export function createWorldAudit(geo: WorldGeometry, montelien: boolean) {
   return (places: WorldPlace[]): Finding[] => places.flatMap((p, index) => {
     const { expected, surface } = coverage(p, montelien);
     const actual = territories.filter((z) => z.contains(p.x, p.y)).map((z) => z.name);
-    const country = territories.find((z) => z.name === expected);
+    const country = p.odkaz === MENKANT && menkantIsland
+      ? { name: expected!, contains: menkantIsland }
+      : territories.find((z) => z.name === expected);
     const area = p.typ === "misto" ? areas.get(p.odkaz ?? "") : undefined;
     const issues = [];
     if (surface === true && !land(p.x, p.y)) issues.push("Bod ve vodě");
     if (surface === false && land(p.x, p.y)) issues.push("Vodní bod na pevnině");
-    if (country && !actual.includes(country.name)) issues.push("Mimo uvedené území");
+    if (country && !country.contains(p.x, p.y)) issues.push("Mimo uvedené území");
     if (area && !area(p.x, p.y)) issues.push("Mimo navrženou oblast");
     if (!issues.length) return [];
     if (expected && !country) issues.push("Území nemá ověřitelný polygon");
