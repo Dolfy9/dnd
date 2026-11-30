@@ -9,10 +9,13 @@ import { MapPreview } from "./MapPreview";
 export interface EditorTool { id: string; icon: React.ReactElement; nazev: string; key: string }
 export interface EditorCommand { id: string; label: string; group: string; icon?: React.ReactNode; image?: string; run: () => void }
 
-export function ToolRail({ tools, active, onPick }: { tools: EditorTool[]; active: string; onPick: (id: string) => void }) {
+export function ToolRail({ tools, active, onPick, groups = TOOL_GROUPS, hints = TOOL_HINTS }: {
+  tools: EditorTool[]; active: string; onPick: (id: string) => void;
+  groups?: readonly (readonly [string, readonly string[]])[]; hints?: Record<string, string>;
+}) {
   const [tip, setTip] = useState<{ tool: EditorTool; group: string; top: number } | null>(null);
   return <nav className="me-rail" aria-label="Nástroje mapy" onMouseLeave={() => setTip(null)} onScroll={() => setTip(null)}>
-    {TOOL_GROUPS.map(([group, ids]) => <div className="me-tool-group" key={group} aria-label={group}>
+    {groups.map(([group, ids]) => <div className="me-tool-group" key={group} aria-label={group}>
       <span className="me-group-caption">{group}</span>
       {ids.map(id => { const t = tools.find(t => t.id === id)!; return <button key={id} className={`me-tool ${active === id ? "on" : ""}`}
         aria-label={`${t.nazev} (${t.key})`} aria-pressed={active === id}
@@ -21,7 +24,7 @@ export function ToolRail({ tools, active, onPick }: { tools: EditorTool[]; activ
         onBlur={() => setTip(null)} onClick={() => { onPick(id); setTip(null); }}>{t.icon}<span className="me-tool-label">{t.nazev}</span></button>; })}
     </div>)}
     {tip && <div className="me-tool-tip" role="tooltip" style={{ top: tip.top }}><small>{tip.group}</small>
-      <strong>{tip.tool.nazev}<kbd>{tip.tool.key}</kbd></strong><p>{TOOL_HINTS[tip.tool.id]}</p></div>}
+      <strong>{tip.tool.nazev}<kbd>{tip.tool.key}</kbd></strong><p>{hints[tip.tool.id]}</p></div>}
   </nav>;
 }
 

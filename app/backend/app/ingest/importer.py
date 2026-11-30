@@ -154,10 +154,13 @@ class Importer:
                     self.stats["mentions"] += 1
 
     # ---------- datasety ----------
-    def ingest_json_datasets(self) -> None:
+    def ingest_map_geometry(self) -> None:
         self._mista()
         self._geo("svet", ROOT / "11_Mapy" / "svet.json")
         self._geo("vodstvo", ROOT / "11_Mapy" / "vodstvo.json")
+
+    def ingest_json_datasets(self) -> None:
+        self.ingest_map_geometry()
         self._battle_maps()
         self._battles()
         self._heraldry()

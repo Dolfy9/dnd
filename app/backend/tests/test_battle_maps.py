@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 from fastapi import Request
 
 from app import security
+from app.api import map_api
 from app.main import app
 from app.config import ROOT
 
@@ -91,6 +92,34 @@ def test_player_filter(editor, player, tmp_map):
     assert m["steny"][0]["typ"] == "wall"          # secret → wall
     assert [o["id"] for o in m["objekty"]] == ["o2"]
     assert m.get("kresby", []) == []
+
+
+def test_atlas_correction_log_is_editor_only(editor, player, tmp_path, monkeypatch):
+    monkeypatch.setattr(map_api, "MAPY", tmp_path)
+    entry = {"vrstva": "symboly", "typ": "pristav", "nazev": "Přístaviště", "puvodni": [1, 2],
+             "nova": [2, 2], "vzdalenost": 1, "duvod": "Kotva ve vodě"}
+    (tmp_path / "presuny_atlasu.json").write_text(json.dumps([entry]), encoding="utf-8")
+    assert editor.get("/api/map/data").json()["presuny"] == [entry]
+    assert player.get("/api/map/data").json()["presuny"] == []
+
+
+def test_moving_a_place_keeps_its_atlas_art_identity(editor, tmp_path, monkeypatch):
+    monkeypatch.setattr(map_api, "MAPY", tmp_path)
+    original = {"nazev": "Město", "typ": "mesto", "x": 200, "y": 150}
+    response = editor.post("/api/map/places", json=original)
+    assert response.status_code == 200, response.text
+    pid = next(p["id"] for p in editor.get("/api/map/data").json()["mista"] if p["nazev"] == original["nazev"])
+    try:
+        for x in (240, 270):
+            response = editor.put(f"/api/map/places/{pid}", json={**original, "x": x})
+            assert response.status_code == 200, response.text
+            data = editor.get("/api/map/data").json()
+            for places in (data["mista"], data["mista_raw"]):
+                place = next(p for p in places if p["nazev"] == original["nazev"])
+                assert place["x"] == x
+                assert place["ilustraceId"] == '["Město",200,150]'
+    finally:
+        editor.delete(f"/api/map/places/{pid}")
 
 
 def test_image_validation(editor, tmp_map):

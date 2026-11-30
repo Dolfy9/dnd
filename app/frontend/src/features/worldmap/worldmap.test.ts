@@ -1,0 +1,97 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { correctionTarget, nearestPoint, ringContains } from "./audit";
+import type { Border, Correction } from "./audit";
+import { addStep, applyPosition, baseSignature, emptyDraft, newHistory, redo, restoreDraft, serializeDraft, undo } from "./draft";
+
+vi.mock("leaflet", () => ({ default: {} }));
+import { placeKind, placeLabels } from "./places";
+
+describe("world markers", () => {
+  const p = { nazev: "Město", typ: "mesto", x: 0, y: 0, jistota: "kanon" };
+  it("distinguishes capitals, ports, castles and settlements", () => {
+    expect(placeKind({ ...p, hlavni_mesto: true })).toBe("capital");
+    expect(placeKind({ ...p, pozn: "významný přístav" })).toBe("port");
+    expect(placeKind({ ...p, nazev: "Pevnost Orden" })).toBe("castle");
+    expect(placeKind({ ...p, typ: "sidlo" })).toBe("village");
+  });
+  it("keeps the highest-priority label adjacent and refuses an overflowing label", () => {
+    const center = { x: 40, y: 15, w: 33, h: 20, radius: 6 };
+    const layout = placeLabels([{ ...center, id: 1, priority: 2 }, { ...center, id: 2, priority: 6 },
+      { ...center, id: 3, w: 90, priority: 20 }], [[34, 9, 46, 21]], 92, 31);
+    expect([...layout]).toEqual([[2, [50, 5, 83, 25]]]);
+  });
+});
+
+describe("map audit suggestions", () => {
+  it("can distinguish the anchored island from an adjacent mainland ring", () => {
+    expect(ringContains([[10, 20], [20, 20], [20, 30], [10, 30]], [15, 25])).toBe(true);
+    expect(ringContains([[1, 20], [9, 20], [9, 30], [1, 30]], [15, 25])).toBe(false);
+  });
+  it("chooses by Euclidean distance rather than the first occupied square ring", () => {
+    expect(nearestPoint(10, 10, 30, 30, (x, y) => (x === 13 && y === 13) || (x === 14 && y === 10))).toEqual([14, 10]);
+    expect(nearestPoint(2, 2, 5, 5, () => false)).toBeUndefined();
+  });
+});
+
+
+describe("local world editor history", () => {
+  const cache = new Map<string, string>();
+  beforeEach(() => {
+    cache.clear();
+    vi.stubGlobal("localStorage", { getItem: (key: string) => cache.get(key) });
+  });
+  it("can undo and redo an applied coordinate proposal without changing its source", () => {
+    const before = emptyDraft();
+    const after = applyPosition(before, 8, [10, 15], [11, 16]);
+    const state = addStep(newHistory(before), after);
+    expect(before.positions).toEqual({});
+    expect(undo(state).current).toEqual(before);
+    expect(redo(undo(state)).current.positions[8]).toEqual([11, 16]);
+    expect(applyPosition(after, 8, [10, 15], [10, 15])).toEqual(before);
+  });
+  it("does not apply a saved draft to reordered or modified source records", () => {
+    const source = { places: [1, 2], territories: [], symbols: [] };
+    const signature = baseSignature(source);
+    const draft = applyPosition(emptyDraft(), 1, [5, 7], [6, 7]);
+    cache.set("atlas", JSON.stringify({ signature, draft }));
+    expect(restoreDraft("atlas", source)).toEqual({ draft, stale: 0 });
+    expect(restoreDraft("atlas", { ...source, places: [2, 1] })).toEqual({ draft: emptyDraft(), stale: 1 });
+  });
+  it("restores each matching change even if another place or layer changed", () => {
+    const source = { places: [{ x: 1 }, { x: 2 }], territories: [{ nazev: "A" }], symbols: [] };
+    const draft = { ...emptyDraft(), positions: { 0: [5, 5], 1: [6, 6] }, notes: { 0: "poznámka" } } as const;
+    const editable = { ...draft, positions: { 0: [5, 5], 1: [6, 6] } } as Parameters<typeof serializeDraft>[1];
+    cache.set("atlas", serializeDraft(source, editable));
+    expect(restoreDraft("atlas", { ...source, places: [{ x: 3 }, { x: 4 }, { x: 1 }], territories: [] }))
+      .toEqual({ draft: { ...emptyDraft(), positions: { 2: [5, 5] } }, stale: 2 });
+  });
+  it("discards retired territory offsets and baked borders but preserves compatible edits", () => {
+    const hranice: Border[] = [{ body: [[10,10],[20,20]] }];
+    const source = { places: [{ x: 2 }], territories: [{ nazev: "A" }], symbols: [], geometry: { hranice } };
+    const draft = { ...emptyDraft(), positions: { 0: [5,7] as [number, number] }, notes: { 0: "poznámka" },
+      geometry: { hranice: [{ ...hranice[0], body: [[10,12],[20,22]] as Border["body"] }] } };
+    const legacy = JSON.parse(serializeDraft(source, draft));
+    legacy.draft.offsets = { 0: [0,2] };
+    legacy.draft.borderOffsets = { 0: [0,2] };
+    cache.set("atlas", JSON.stringify(legacy));
+    expect(restoreDraft("atlas", source)).toEqual({ draft: { ...draft, geometry: undefined }, stale: 2 });
+    delete legacy.draft.borderOffsets;
+    cache.set("atlas", JSON.stringify(legacy));
+    expect(restoreDraft("atlas", source)).toEqual({ draft, stale: 1 });
+  });
+  it("reverts only the matching approved illustration in an undoable draft", () => {
+    const entry: Correction = { vrstva: "symboly", typ: "pristav", nazev: "Přístaviště",
+      puvodni: [10, 5], nova: [11, 5], duvod: "Kotva ve vodě", vzdalenost: 1 };
+    const other = { typ: entry.typ, pozn: entry.nazev, x: 20, y: 5 };
+    const applied = { ...other, x: 11 };
+    expect(correctionTarget(entry, [other, applied, applied], entry.nova)).toBe(-1);
+    expect(correctionTarget(entry, [other], entry.nova)).toBe(-1);
+    const index = correctionTarget(entry, [other, applied], entry.nova);
+    expect(index).toBe(1);
+    const history = addStep(newHistory(), applyPosition(emptyDraft(), index, entry.nova, entry.puvodni, "symbols"));
+    expect(history.current.positions).toEqual({});
+    expect(history.current.symbols).toEqual({ 1: [10, 5] });
+    expect(redo(undo(history)).current.symbols).toEqual({ 1: [10, 5] });
+    expect(applied.x).toBe(11);
+  });
+});

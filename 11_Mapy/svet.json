@@ -38797,14 +38797,15 @@
   {
    "typ": "statni",
    "pozn": "hranice Nölien / Briria (mapa hranic DM)",
+   "junctionStart": "briria-nolien-sever",
    "navrh": false,
    "body": [
     [
-     941,
+     940,
      606
     ],
     [
-     941,
+     940,
      606
     ],
     [
@@ -41520,6 +41521,7 @@
   {
    "typ": "statni",
    "pozn": "hranice Nölien / Divoký Sever (návrh)",
+   "junctionEnd": "briria-nolien-sever",
    "navrh": true,
    "body": [
     [
@@ -42759,30 +42761,6 @@
      601
     ],
     [
-     938,
-     602
-    ],
-    [
-     939,
-     603
-    ],
-    [
-     939,
-     604
-    ],
-    [
-     939,
-     605
-    ],
-    [
-     940,
-     605
-    ],
-    [
-     940,
-     606
-    ],
-    [
      940,
      606
     ]
@@ -42791,15 +42769,16 @@
   {
    "typ": "statni",
    "pozn": "hranice Briria / Nöet (mapa hranic DM)",
+   "junctionStart": "briria-noet-sever",
    "navrh": false,
    "body": [
     [
      638,
-     854
+     853
     ],
     [
      638,
-     854
+     853
     ],
     [
      638,
@@ -45077,6 +45056,8 @@
   {
    "typ": "statni",
    "pozn": "hranice Briria / Divoký Sever (návrh)",
+   "junctionStart": "briria-noet-sever",
+   "junctionEnd": "briria-nolien-sever",
    "navrh": true,
    "body": [
     [
@@ -46621,15 +46602,15 @@
     ],
     [
      940,
-     608
+     606
     ],
     [
      940,
-     608
+     606
     ],
     [
      940,
-     608
+     606
     ]
    ]
   },
@@ -46755,6 +46736,7 @@
   {
    "typ": "statni",
    "pozn": "hranice Nöet / Divoký Sever (návrh)",
+   "junctionEnd": "briria-noet-sever",
    "navrh": true,
    "body": [
     [
@@ -47070,11 +47052,11 @@
      853
     ],
     [
-     637,
+     638,
      853
     ],
     [
-     637,
+     638,
      853
     ]
    ]
@@ -47082,6 +47064,7 @@
   {
    "typ": "statni",
    "pozn": "hranice Khearaz / Mönohen (mapa hranic DM)",
+   "junctionEnd": "khearaz-monohen-banerbo",
    "navrh": false,
    "body": [
     [
@@ -48337,6 +48320,7 @@
   {
    "typ": "statni",
    "pozn": "hranice Khearaz / Banerbo (mapa hranic DM)",
+   "junctionEnd": "khearaz-monohen-banerbo",
    "navrh": false,
    "body": [
     [
@@ -48732,11 +48716,11 @@
      484
     ],
     [
-     1603,
+     1604,
      484
     ],
     [
-     1603,
+     1604,
      484
     ]
    ]
@@ -50781,6 +50765,7 @@
   {
    "typ": "statni",
    "pozn": "hranice Mönohen / Banerbo (mapa hranic DM)",
+   "junctionStart": "khearaz-monohen-banerbo",
    "navrh": false,
    "body": [
     [
@@ -54016,29 +54001,29 @@
   },
   {
    "typ": "vesnice2",
-   "x": 1005,
-   "y": 708,
+   "x": 1040,
+   "y": 746,
    "m": 0.45,
    "pozn": "Kop Aram – sklady a domy na okraji ostrova (kresba DM)"
   },
   {
    "typ": "vesnice",
-   "x": 1104,
-   "y": 714,
+   "x": 1084,
+   "y": 748,
    "m": 0.45,
    "pozn": "Kop Aram – tržní domy na okraji ostrova (kresba DM)"
   },
   {
    "typ": "pristav",
-   "x": 993,
-   "y": 682,
+   "x": 1038,
+   "y": 746,
    "m": 0.4,
    "pozn": "Kop Aram – přístaviště na okraji ostrova (kresba DM)"
   },
   {
    "typ": "pristav",
-   "x": 1114,
-   "y": 695,
+   "x": 1084,
+   "y": 747,
    "m": 0.4,
    "pozn": "Kop Aram – přístaviště na okraji ostrova (kresba DM)"
   },
@@ -54624,7 +54609,7 @@
   },
   {
    "typ": "pevnost",
-   "x": 1050,
+   "x": 1051,
    "y": 1080,
    "m": 0.6,
    "pozn": "nárožní pevnost jižní hradby (kresba DM)"

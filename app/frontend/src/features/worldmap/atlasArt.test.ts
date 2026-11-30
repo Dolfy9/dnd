@@ -1,0 +1,234 @@
+import { describe, expect, it, vi } from "vitest";
+import { filterAssets } from "./AssetsPanel";
+import { atlasId } from "./editorId";
+import { placeArtId } from "./places";
+import { addStep, emptyDraft, newHistory, restoreDraft, serializeDraft, undo } from "./draft";
+import type { ArtLayer } from "./audit";
+import type { Border, Point } from "./audit";
+import { validateLines } from "./topology";
+// @ts-ignore Vitest Node environment
+import { readFileSync } from "node:fs";
+
+const assets = new URL("../../../../../web/assets/", import.meta.url);
+const read = (file: string): string => readFileSync(new URL(file, assets), "utf8");
+vi.mock("leaflet", () => ({ default: {} }));
+
+describe("painted atlas artwork", () => {
+  it("creates a UUID on HTTP origins without randomUUID", () => {
+    const source = { getRandomValues: (bytes: Uint8Array) => bytes.fill(0xff) } as Crypto;
+    expect(atlasId(source)).toBe("ffffffff-ffff-4fff-bfff-ffffffffffff");
+  });
+
+  it("keeps the art separable from parchment and fills towns without matching artwork", () => {
+    const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
+    const scripts = ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n");
+    new Function("window", "Image", scripts)(renderer, class {});
+    const svg = { innerHTML: "", setAttribute() {} } as {
+      innerHTML: string;
+      setAttribute: () => void;
+      _svSpriteState?: { sprites: { n: string; x: number; w: number; minScreen: number }[] };
+    };
+    const { render } = renderer.MontelienSvet as { render: (element: typeof svg, geometry: object, places: object, root: string) => void };
+    render(svg, { sirka: 400, vyska: 300, rozptyl: false, symboly: [
+      { typ: "zricenina", x: 100, y: 110 }, { typ: "kop_aram", x: 200, y: 210 },
+    ] }, { separatePlaceLayer: true, illustratePlaces: true, mista: [
+      { typ: "mesto", nazev: "Město", x: 100, y: 110 }, { typ: "mesto", nazev: "Kop Aram", x: 200, y: 210 },
+    ] }, "/");
+    expect(svg.innerHTML).toContain("<g data-atlas-base>");
+    expect(svg.innerHTML).toContain('<g data-atlas-art><foreignObject id="sv-spr"');
+    expect(svg._svSpriteState?.sprites).toEqual([
+      expect.objectContaining({ n: "mesto", x: 100, minScreen: 24 }),
+      expect.objectContaining({ n: "zricenina", x: 100 }),
+      expect.objectContaining({ n: "kop_aram", x: 200 }),
+    ]);
+    const catalog = (renderer.MontelienSvet as { assetCatalog: (root: string) => Parameters<typeof filterAssets>[0] }).assetCatalog("/");
+    expect(filterAssets(catalog, "Dekorace", "zricenina")).toContainEqual(expect.objectContaining({
+      id: "zricenina", image: "/assets/svet/zricenina.webp",
+    }));
+    const unit = svg._svSpriteState!.sprites.find(s => s.n === "kop_aram")!;
+    render(svg, { sirka: 400, vyska: 300, rozptyl: false, symboly: [{ typ: "kop_aram", x: 200, y: 210, m: 5 }] },
+      { separatePlaceLayer: true, illustratePlaces: true, mista: [{ typ: "mesto", nazev: "Kop Aram", x: 200, y: 210 }] }, "/");
+    expect(svg._svSpriteState!.sprites[0]).toMatchObject({ w: unit.w * 5, minScreen: unit.minScreen * 5 });
+  });
+
+  it("clips rivers to a union of land rings even when a brush ring winds the other way", () => {
+    const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
+    new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);
+    const svg = { innerHTML: "", setAttribute() {} };
+    const { render } = renderer.MontelienSvet as { render: (element: typeof svg, geometry: object, places: object, root: string) => void };
+    render(svg, { sirka: 100, vyska: 100, rozptyl: false, pevnina: [
+      { typ: "pevnina", body: [[0, 0], [80, 0], [80, 80], [0, 80]] },
+      { typ: "pevnina", stetec: true, body: [[20, 20], [20, 40], [40, 40], [40, 20]] },
+    ], reky: [{ body: [[5, 30], [75, 30]] }] }, {}, "/");
+    const clip = svg.innerHTML.match(/<clipPath id="sv-souse">(.+?)<\/clipPath>/)?.[1];
+    expect(clip?.match(/<path /g)).toHaveLength(2);
+    expect(svg.innerHTML).toMatch(/clip-path="url\(#sv-souse\)"[^>]*><path d="M5,30/);
+  });
+
+  it("keeps vector terrain, borders and parchment out of the elevated artwork preview", () => {
+    const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
+    new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);
+    const svg = { innerHTML: "", setAttribute: vi.fn() };
+    const terrain = { innerHTML: "", setAttribute: vi.fn() };
+    const { render } = renderer.MontelienSvet as {
+      render: (element: typeof svg, geometry: object, places: object, root: string, terrain?: typeof svg) => void;
+    };
+    const geo = { sirka: 400, vyska: 300, rozptyl: false, symboly: [{ typ: "kotva", x: 50, y: 50 }] };
+    render(svg, geo, {}, "/", terrain);
+    expect(terrain.setAttribute).toHaveBeenCalledWith("viewBox", "0 0 400 300");
+    expect(terrain.innerHTML.match(/<g data-atlas-base>/g)).toHaveLength(2);
+    expect(terrain.innerHTML).toContain('data-sv-layer="hranice"');
+    expect(terrain.innerHTML).not.toMatch(/data-atlas-art|data-asset-index/);
+    expect(svg.innerHTML).toContain('data-asset-index="0"');
+    expect(svg.innerHTML).not.toContain("data-atlas-base");
+    render(svg, geo, {}, "/");
+    expect(svg.innerHTML).toMatch(/data-atlas-base.*data-atlas-art.*data-atlas-base/s);
+  });
+
+  it("selects existing artwork by its painted footprint and replaces or hides generated artwork without duplicating it", () => {
+    const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
+    new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);
+    type Sprite = { n: string; x: number; y: number; w: number; r: number; generated?: string; symbol?: number };
+    const svg = { innerHTML: "", setAttribute() {}, querySelectorAll: () => [] } as {
+      innerHTML: string; _svSpriteState?: { sprites: Sprite[] };
+    };
+    const { render, hitAsset } = renderer.MontelienSvet as {
+      render: (element: typeof svg, geometry: object, places: object, root: string) => void;
+      hitAsset: (element: typeof svg, x: number, y: number) => number | import("./audit").WorldSymbol | undefined;
+    };
+    const castle = { typ: "hrad", x: 50, y: 70 };
+    const geo = { sirka: 400, vyska: 300, rozptyl: false };
+    const places = { separatePlaceLayer: true, illustratePlaces: true, mista: [{ typ: "mesto", nazev: "Zkušební město", x: 200, y: 210 }] };
+    render(svg, { ...geo, symboly: [castle] }, places, "/");
+    expect(hitAsset(svg, 50, 60)).toBe(0);
+    const original = svg._svSpriteState!.sprites.find(s => s.generated)!;
+    const generated = hitAsset(svg, original.x, original.y - 6);
+    if (!generated || typeof generated === "number") throw new Error("Chybí automatická ilustrace");
+    expect(generated.puvodniSprite?.klic).toBe(original.generated);
+    const moved = { ...generated, id: "upravene", x: 230, m: 2, rot: 35 };
+    render(svg, { ...geo, symboly: [castle, moved] }, places, "/");
+    expect(svg._svSpriteState!.sprites.find(s => s.generated === original.generated)).toBeUndefined();
+    expect(svg._svSpriteState!.sprites.find(s => s.symbol === 1)).toMatchObject({ n: original.n, x: 230, w: original.w * 2, r: 35 });
+    render(svg, { ...geo, symboly: [castle, { ...moved, skryt: true }] }, places, "/");
+    expect(svg._svSpriteState!.sprites).toHaveLength(1);
+    render(svg, { ...geo, symboly: [castle] }, places, "/");
+    expect(svg._svSpriteState!.sprites.some(s => s.generated === original.generated)).toBe(true);
+  });
+
+  it("keeps place artwork replacements across place moves and atlas views", () => {
+    const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
+    new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);
+    const svg = { setAttribute() {} } as { _svSpriteState?: { sprites: { generated?: string; symbol?: number }[] } };
+    const { render } = renderer.MontelienSvet as { render: (element: typeof svg, geometry: object, places: object, root: string) => void };
+    const place = { typ: "mesto", nazev: "Pevnost", x: 200, y: 150, jistota: "odhad" };
+    const moved = { ...place, nazev: "Město", x: 270, ilustraceId: placeArtId(place) };
+    const paint = (record = place, illustratePlaces = false, symboly: object[] = []) => {
+      render(svg, { sirka: 400, vyska: 300, rozptyl: false, symboly }, { illustratePlaces, mista: [record] }, "/");
+      return svg._svSpriteState!.sprites;
+    };
+    const [original] = paint(place, true);
+    expect(paint()[0].generated).toBe(original.generated);
+    expect(paint(moved)[0].generated).toBe(original.generated);
+    for (const key of [original.generated, "pevnost:200:142:0", "mesto:200:156:0"]) {
+      const replacement = { typ: "pevnost", x: 200, y: 142,
+        puvodniSprite: { klic: key, sirka: 38, minNaObrazovce: 24, kotva: [.5, 1] } };
+      expect(paint(moved, true, [{ ...replacement, skryt: true }])).toEqual([]);
+      expect(paint(moved, false, [replacement])).toEqual([expect.objectContaining({ symbol: 0 })]);
+    }
+  });
+
+  it("reorders generated artwork with the default layer, including across SVG symbols", () => {
+    const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
+    new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);
+    const vector = {
+      dataset: { assetIndex: "1", artOrder: "" },
+      getBoundingClientRect: () => ({ left: 0, top: 0, right: 400, bottom: 300, width: 400, height: 300 }),
+      getAttribute: () => "1",
+    };
+    const svg = { setAttribute() {}, innerHTML: "", querySelectorAll: () => [vector] } as {
+      innerHTML: string; _svSpriteState?: { sprites: { symbol?: number; generated?: string; opacity?: number }[] };
+    };
+    const { render, hitAsset } = renderer.MontelienSvet as {
+      render: (element: typeof svg, geometry: object, places: object, root: string) => void;
+      hitAsset: (element: typeof svg, x: number, y: number, cx: number, cy: number) => unknown;
+    };
+    const defaultLayer = { id: "ilustrace", viditelna: true, kryti: .65 };
+    const otherLayer = { id: "other", viditelna: true, kryti: 1 };
+    const paint = (vrstvy: object[]) => {
+      render(svg, { sirka: 400, vyska: 300, rozptyl: false, vrstvy,
+        symboly: [{ typ: "hora", x: 200, y: 142, vrstva: "other" }, { typ: "kotva", x: 200, y: 143, vrstva: "other" }] },
+      { illustratePlaces: true, mista: [{ typ: "mesto", nazev: "Město", x: 200, y: 150 }] }, "/");
+      vector.dataset.artOrder = svg.innerHTML.match(/data-art-order="(\d+)" data-asset-index="1"/)![1];
+      return svg._svSpriteState!.sprites;
+    };
+    expect(paint([defaultLayer, otherLayer]).map(s => s.symbol)).toEqual([undefined, 0]);
+    expect(hitAsset(svg, 200, 135, 200, 135)).toBe(1);
+    expect(paint([otherLayer, defaultLayer])).toEqual([
+      expect.objectContaining({ symbol: 0 }),
+      expect.objectContaining({ generated: expect.any(String), opacity: .65 }),
+    ]);
+    expect(svg.innerHTML).toMatch(/data-asset-index="1"[^>]*\/><foreignObject id="sv-spr-1"/);
+    expect(hitAsset(svg, 200, 135, 200, 135)).toMatchObject({ typ: "mesto" });
+    expect(paint([otherLayer, { ...defaultLayer, viditelna: false }]).map(s => s.symbol)).toEqual([0]);
+  });
+
+  it("keeps connected borders in sync in the drawing editor", () => {
+    const renderer = {} as Record<string, unknown>;
+    new Function("window", read("svet.js"))(renderer);
+    const { syncBorderBody } = renderer.MontelienSvet as { syncBorderBody: (borders: Border[], changed: Border, body: Point[]) => Set<Border> };
+    const a: Border = { junctionEnd: "link", body: [[0,0],[2,2]] };
+    const b: Border = { junctionStart: "link", body: [[2,2],[2,2],[3,4],[4,5]] };
+    const coincident: Border = { body: [[2,2],[1,4]] };
+    expect(syncBorderBody([a,b,coincident], a, [[0,0],[3,2]])).toEqual(new Set([a,b]));
+    expect(a.body).toEqual([[0,0],[3,2]]);
+    expect(b.body).toEqual([[3,2],[3,2],[3,4],[4,5]]);
+    expect(coincident.body).toEqual([[2,2],[1,4]]);
+  });
+
+  it("renders custom and hidden labels in the standalone atlas", () => {
+    const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
+    new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);
+    const svg = { innerHTML: "", setAttribute() {} };
+    const { render } = renderer.MontelienSvet as { render: (element: typeof svg, geometry: object, places: object, root: string) => void };
+    const place = (nazev: string, popisek: object) => ({ nazev, x: 30, y: 50, typ: "mesto", popisek });
+    render(svg, { sirka: 200, vyska: 150, rozptyl: false }, { mista: [
+      place("Město", { text: "Nový & čitelný" }), place("Neviditelné", { text: "Skrytý text", skryt: true }),
+      place("Původní", { text: "", skryt: false }),
+    ] }, "/");
+    expect(svg.innerHTML).toContain(">Nový &amp; čitelný</text>");
+    expect(svg.innerHTML).toContain(">Původní</text>");
+    expect(svg.innerHTML).not.toMatch(/>(Město|Skrytý text|Neviditelné)<\/text>/);
+  });
+
+  it("clears orphaned junctions when removing drawing borders and tolerates old orphan IDs", () => {
+    const renderer = {} as Record<string, unknown>;
+    new Function("window", read("svet.js"))(renderer);
+    const { removeBorder } = renderer.MontelienSvet as { removeBorder: (borders: Border[], border: Border) => void };
+    const a: Border = { junctionEnd: "triple", body: [[0,0],[2,2]] };
+    const b: Border = { junctionStart: "triple", junctionEnd: "pair", body: [[2,2],[4,4]] };
+    const c: Border = { junctionStart: "triple", body: [[2,2],[0,4]] };
+    const d: Border = { junctionStart: "pair", body: [[4,4],[5,4]] };
+    const borders = [a,b,c,d];
+    expect(validateLines([b], [b], true)).toBeUndefined();
+    removeBorder(borders, b);
+    expect(borders).toEqual([a,c,d]);
+    expect([a.junctionEnd, c.junctionStart, d.junctionStart]).toEqual(["triple","triple",undefined]);
+    removeBorder(borders, a);
+    expect(c.junctionStart).toBeUndefined();
+    expect(validateLines(borders, borders, true)).toBeUndefined();
+  });
+
+  it("retains asset and layer edits through undo and drafts and rejects an edited base", () => {
+    const layer: ArtLayer = { id: "forts", nazev: "Pevnosti", viditelna: true, zamcena: false, kryti: .5 };
+    const source = { places: [], territories: [], symbols: [], geometry: { symboly: [], vrstvy: [layer] } };
+    const draft = { ...emptyDraft(), geometry: { symboly: [{ typ: "hrad", id: "keep", vrstva: layer.id, x: 50, y: 60, m: 1.8, rot: 30 }] } };
+    const old = newHistory();
+    expect(undo(addStep(old, draft))).toEqual({ ...old, future: [draft] });
+    vi.stubGlobal("localStorage", { getItem: () => serializeDraft(source, draft) });
+    try {
+      expect(restoreDraft("atlas", source)).toEqual({ draft, stale: 0 });
+      expect(restoreDraft("atlas", { ...source, geometry: { ...source.geometry, symboly: [{ typ: "hrad", x: 1, y: 4 }] } }))
+        .toEqual({ draft: emptyDraft(), stale: 1 });
+    } finally { vi.unstubAllGlobals(); }
+  });
+});

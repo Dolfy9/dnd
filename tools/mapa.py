@@ -58,8 +58,14 @@ def box_mask(data, grow=0):
     for it in data["mista"]:
         p = it.get("popisek")
         if p and p.get("box"):
-            cv2.fillPoly(m, [rbox(it["x"], it["y"], p["box"][0] + grow, p["box"][1] + grow, p.get("rot", 0))], 1)
+            cv2.fillPoly(m, [handwriting_box(it, grow)], 1)
     return m.astype(bool)
+
+
+def handwriting_box(place, grow=0):
+    p = place["popisek"]
+    x, y = p.get("stred_masky", (place["x"], place["y"]))
+    return rbox(x, y, p["box"][0] + grow, p["box"][1] + grow, p.get("rot", 0))
 
 
 def water_mask(clean, data):
@@ -170,7 +176,7 @@ def render(clean, water, data, debug=False):
             d.ellipse((x - 6, y - 6, x + 6, y + 6), fill=(200, 0, 0, 255))
             p = m.get("popisek")
             if p and p.get("box"):
-                pts = rbox(m["x"], m["y"], p["box"][0], p["box"][1], p.get("rot", 0)) * OUT_SCALE
+                pts = handwriting_box(m) * OUT_SCALE
                 d.polygon([tuple(pt) for pt in pts], outline=(255, 0, 0, 255))
     return img
 
@@ -202,16 +208,18 @@ def paste(img, layer, x, y, rot):
 def draw_labels(img, data):
     for m in data["mista"]:
         p = m.get("popisek")
-        if not p:
+        if not p or p.get("skryt") or not (p.get("text") or p.get("styl") or p.get("box")):
             continue
         x, y, rot = m["x"] * OUT_SCALE, m["y"] * OUT_SCALE, p.get("rot", 0)
-        styl = p.get("styl", "zeme")
-        words = m["nazev"].split(" ")
+        text = p.get("text") or m["nazev"]
+        styl = p.get("styl") or ("mesto" if p.get("text") and m["typ"] != "zeme" else "zeme")
+        words = text.split(" ")
         if styl == "more":
             f = font("IMFePIit28P.ttf", p.get("velikost", 22))
             half = (len(words) + 1) // 2
             for i, ln in enumerate([" ".join(words[:half]), " ".join(words[half:])]):
-                paste(img, text_layer(ln, f, 0.2), x, y + (i - .5) * f.size * 1.1, rot)
+                if ln:
+                    paste(img, text_layer(ln, f, 0.2), x, y + (i - .5) * f.size * 1.1, rot)
         elif len(words) == 2 and styl == "zeme":
             import math
             f1, f2 = font("Cinzel.ttf", 24), font("Cinzel.ttf", 17)
@@ -221,7 +229,7 @@ def draw_labels(img, data):
             paste(img, text_layer(words[1], f2, 0.3), x + dx * off, y + dy * off, rot)
         else:
             f = font("Cinzel.ttf", 27) if styl == "zeme" else font("IMFePIit28P.ttf", 26)
-            paste(img, text_layer(m["nazev"], f, 0.18 if styl == "zeme" else 0.3), x, y, rot)
+            paste(img, text_layer(text, f, 0.18 if styl == "zeme" else 0.3), x, y, rot)
     paste(img, text_layer("Montelien", font("Cinzel.ttf", 48), 0.12), 1810 * OUT_SCALE, 120 * OUT_SCALE, 0)
 
 

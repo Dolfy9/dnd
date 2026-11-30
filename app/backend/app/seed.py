@@ -34,6 +34,9 @@ def run() -> None:
             print("  chyby:", stats["errors"][:10], flush=True)
         print("Knihovna pravidel:", rules.load(), flush=True)
     else:
+        maps = importer.Importer()
+        maps.ingest_map_geometry()
+        maps.con.commit()
         # i mimo plný import: zahodit řádky smazaných souborů (delete mimo API / vypnutý backend)
         n = importer.prune_stale()
         if n:
