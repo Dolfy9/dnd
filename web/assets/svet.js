@@ -94,6 +94,13 @@
     o.push('<pattern id="sv-mp" patternUnits="userSpaceOnUse" width="420" height="420"><image href="' + A + 'more.jpg" width="420" height="420"/></pattern>');
     o.push('<pattern id="sv-jp" patternUnits="userSpaceOnUse" width="420" height="420"><rect width="420" height="420" fill="' + SEA.lake + '"/><image href="' + A + 'more.jpg" width="420" height="420" opacity="' + SEA.lake_wave_opacity + '"/></pattern>');
     var lakes = (D.pevnina || []).filter(function (s) { return s.typ === "jezero"; });
+    var coastBrush = (D.pevnina || []).filter(function (a) { return a.stetec; }).reverse();
+    var biomeBrush = (D.oblasti || []).filter(function (a) { return a.stetec; }).reverse();
+    function hitBrush(list, x, y) { return list.find(function (a) { return inPoly(x, y, a.body); }); }
+    function isDry(x, y) {
+      var brush = hitBrush(coastBrush, x, y);
+      return brush ? brush.typ !== "jezero" : !lakes.some(function (a) { return inPoly(x, y, a.body); });
+    }
     var landD = (D.pevnina || []).filter(function (s) { return s.typ === "pevnina" || s.typ === "ostrov"; }).map(function (s) { return pathD(s.body, true); }).join(" ");
     svg._svShore = (D.pevnina || []).filter(function (s) { return s.typ === "pevnina" || s.typ === "ostrov"; }).map(function (s) { return s.body; });
     o.push('<clipPath id="sv-souse"><path d="' + landD + '"/></clipPath></defs>');
@@ -149,7 +156,14 @@
       o.push('<path d="' + d + '" fill="none" stroke="' + FIELD.line + '" stroke-width="' + (FIELD.line_width || .55) + '" opacity="' + (FIELD.line_opacity || .7) + '"/></pattern></defs>');
       o.push('<path d="' + pathD(a.body, true) + '" fill="url(#' + id + ')" opacity="' + (FIELD.opacity == null ? .96 : FIELD.opacity) + '"/>');
     });
-    lakes.forEach(function (s) { o.push('<path d="' + pathD(s.body, true) + '" fill="url(#sv-jp)"/>'); });
+    lakes.forEach(function (s) { if (!s.stetec) o.push('<path d="' + pathD(s.body, true) + '" fill="url(#sv-jp)"/>'); });
+    coastBrush.slice().reverse().forEach(function (s) {
+      o.push('<path d="' + pathD(s.body, true) + '" fill="' + (s.typ === "jezero" ? "url(#sv-jp)" : "#a3a66a") + '"/>');
+    });
+    var brushColors = { les: "#526d47", hory: "#8e8573", poust: "#be9b5e", ledovec: "#d9e5e2", bazin: "#68734b", louky: "#a1a36a" };
+    biomeBrush.slice().reverse().forEach(function (s) {
+      o.push('<path d="' + pathD(s.body, true) + '" fill="' + brushColors[s.typ] + '" fill-opacity=".78"/>');
+    });
     o.push("</g>");
     o.push('<g clip-path="url(#sv-souse)">');
     (D.reky || []).forEach(function (r) {
@@ -355,7 +369,9 @@
         f1 = sh ? R() * Math.PI * 2 : 0, f2 = sh ? R() * Math.PI * 2 : 0, f3 = sh ? R() * Math.PI * 2 : 0;
       for (var y = bb[1] + st * .5; y < bb[3] + st * .3; y += st * .62, row++) for (var x = bb[0] + (row % 2 ? st / 2 : 0); x < bb[2]; x += st) {
         var px = x + (R() - .5) * st * (sh ? 1.1 : .8), py = y + (R() - .5) * st * (sh ? .9 : .5);
-        if (!inPoly(px, py, a.body) || lakes.some(function (l) { return inPoly(px, py, l.body); })) continue;
+        if (!inPoly(px, py, a.body) || !isDry(px, py)) continue;
+        var paintedBiome = hitBrush(biomeBrush, px, py);
+        if (paintedBiome && (a.stetec ? paintedBiome !== a : paintedBiome.typ !== a.typ)) continue;
         if ((a.typ === "poust" || a.typ === "ledovec") && !landPolys.some(function (p) { return inPoly(px, py, p.body); })) continue;
         var edge = 1;
         if (forest) {
@@ -395,7 +411,7 @@
       for (var gy = 14; gy < H; gy += 20) for (var gx = 10; gx < W; gx += 22) {
         if (R2() > .62) continue;
         var qx = gx + (R2() - .5) * 20, qy = gy + (R2() - .5) * 16;
-        if (!land.some(function (p) { return inPoly(qx, qy, p.body); }) || lakes.some(function (l) { return inPoly(qx, qy, l.body); })) continue;
+        if (!land.some(function (p) { return inPoly(qx, qy, p.body); }) || !isDry(qx, qy) || hitBrush(biomeBrush, qx, qy)) continue;
         if ((D.oblasti || []).some(function (o2) { return o2.typ === "pole" && inPoly(qx, qy, o2.body); })) continue;
         var vO = null; (D.oblasti || []).some(function (o2) { if (o2.typ !== "pole" && inPoly(qx, qy, o2.body)) { vO = o2.typ; return true; } return false; });
         if (vO && vO !== "louky" && vO !== "poust") continue;

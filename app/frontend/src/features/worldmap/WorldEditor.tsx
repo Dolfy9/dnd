@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { MutableRefObject } from "react";
 import L from "leaflet";
-import { ClipboardCheck, Command, Images, Layers3, LocateFixed, MapPin, Pentagon, Redo2, Save, Undo2, X } from "lucide-react";
+import { ClipboardCheck, Command, Images, Layers3, LocateFixed, MapPin, Paintbrush, Pentagon, Redo2, Save, Undo2, X } from "lucide-react";
 import { get, put } from "../../api";
 import { CommandPalette, EditorDialog, ToolRail } from "../mapeditor/components/EditorChrome";
 import type { EditorTool } from "../mapeditor/components/EditorChrome";
@@ -16,16 +16,19 @@ import { affectedBorders, associatedBorders, moveBorders, moveTerritory, transla
 import AssetsPanel, { atlasAssetMime, defaultArtLayer, symbolLayer } from "./AssetsPanel";
 import type { AtlasAsset } from "./AssetsPanel";
 import type { GeometryChanges } from "./draft";
+import TerrainPanel, { type TerrainType, useTerrainBrush } from "./TerrainBrush";
 
 const tools: EditorTool[] = [
   { id: "assets", icon: <Images size={20} />, nazev: "Ilustrace", key: "I" },
   { id: "layers", icon: <Layers3 size={20} />, nazev: "Vrstvy", key: "V" },
+  { id: "terrain", icon: <Paintbrush size={20} />, nazev: "Terén", key: "B" },
   { id: "places", icon: <MapPin size={20} />, nazev: "Místa", key: "M" },
   { id: "territories", icon: <Pentagon size={20} />, nazev: "Území", key: "U" },
   { id: "audit", icon: <ClipboardCheck size={20} />, nazev: "Audit", key: "A" },
 ];
-const groups = [["Ateliér", ["assets", "layers"]], ["Atlas", ["places", "territories"]], ["Kontrola", ["audit"]]] as const;
+const groups = [["Ateliér", ["assets", "layers", "terrain"]], ["Atlas", ["places", "territories"]], ["Kontrola", ["audit"]]] as const;
 const hints = { assets: "Přidej nebo uprav malovanou ilustraci.", layers: "Uspořádej vrstvy ilustrací.",
+  terrain: "Maluj biomy, ostrovy a pobřeží.",
   places: "Vyber značku a přetáhni ji na nové místo.", territories: "Vyber zemi v mapě nebo v seznamu.", audit: "Prohlédni problémy a vyzkoušej návrhy v konceptu." };
 
 export interface WorldEditorBridge {
@@ -37,7 +40,7 @@ type Props = { id: string; map: L.Map; geo: WorldGeometry; places: WorldPlace[];
   bridge: MutableRefObject<WorldEditorBridge | null>; onClose: (saved: boolean) => void };
 export default function WorldEditor({ id, map, geo, places, corrections, catalog, preview, bridge, onClose }: Props) {
   const [source, setSource] = useState({ places, territories: geo.zeme ?? [], symbols: geo.symboly ?? [], borders: geo.hranice ?? [],
-    geometry: { symboly: geo.symboly, vrstvy: geo.vrstvy } });
+    geometry: { symboly: geo.symboly, vrstvy: geo.vrstvy, oblasti: geo.oblasti, pevnina: geo.pevnina } });
   const key = `world-map-draft:${id}`;
   const [restored] = useState(() => restoreDraft(key, source));
   const [history, setHistory] = useState(() => newHistory(restored.draft));
@@ -47,6 +50,8 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
   const [stamp, setStamp] = useState("");
   const [assetIndex, setAssetIndex] = useState<number>();
   const [layerId, setLayerId] = useState(defaultArtLayer.id);
+  const [terrainType, setTerrainType] = useState<TerrainType>("les");
+  const [radius, setRadius] = useState(28), [erase, setErase] = useState(false), [pan, setPan] = useState(false);
   const [selected, setSelected] = useState<number>();
   const [country, setCountry] = useState<number>();
   const [panel, setPanel] = useState(true);
@@ -72,8 +77,8 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
   const offset = country === undefined ? undefined : draft.offsets[country];
   const [territoryDrag, setTerritoryDrag] = useState<Point>();
   const audit = useMemo(() => tab === "audit" ? createWorldAudit({
-    ...geo, zeme: source.territories.map((z, i) => moveTerritory(z, draft.offsets[i])),
-  }, id === "montelien") : null, [geo, id, tab, source.territories, draft.offsets]);
+    ...geo, ...draft.geometry, zeme: source.territories.map((z, i) => moveTerritory(z, draft.offsets[i])),
+  }, id === "montelien") : null, [geo, id, tab, source.territories, draft.offsets, draft.geometry]);
   const findings = useMemo(() => audit?.(source.places.map((p, i) => {
     const point = draft.positions[i];
     return point ? { ...p, x: point[0], y: point[1] } : p;
@@ -84,6 +89,11 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
     return () => cancelAnimationFrame(frame);
   }, [preview, source.geometry, draft.geometry, symbols]);
   useEffect(() => () => preview(), [preview]);
+  useTerrainBrush(map, w, h, tab === "terrain" && !saving && !pan, terrainType, radius, erase, (strokes, coastal) => {
+    const key = coastal ? "pevnina" : "oblasti";
+    setHistory(old => addStep(old, { ...old.current, geometry: { ...old.current.geometry,
+      [key]: [...(old.current.geometry?.[key] ?? source.geometry[key] ?? []), ...strokes] } }));
+  });
 
   function updateSymbols(next: WorldSymbol[]) {
     setHistory(old => addStep(old, { ...old.current, symbols: {}, geometry: { ...old.current.geometry, symboly: next } }));
@@ -358,6 +368,8 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
           layers={layers} layerId={activeLayer.id} chooseLayer={setLayerId} setLayers={value =>
             setHistory(old => addStep(old, { ...old.current, geometry: { ...old.current.geometry, vrstvy: value } }))}
           disabled={saving} mode={tab} />}
+        {tab === "terrain" && <TerrainPanel type={terrainType} setType={setTerrainType} radius={radius} setRadius={setRadius}
+          erase={erase} setErase={setErase} pan={pan} setPan={setPan} />}
         {tab === "places" && <>
           <label>Místo<select aria-label="Vybrat místo" value={selected ?? ""} disabled={saving} onChange={e => selectPlace(Number(e.target.value), true)}>
             <option value="" disabled>Vyber místo…</option>

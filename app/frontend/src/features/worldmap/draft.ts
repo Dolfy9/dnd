@@ -1,7 +1,7 @@
 import type { Border, Point, Territory, WorldGeometry } from "./audit";
 import { affectedBorders } from "./territories";
 
-export type GeometryChanges = Pick<WorldGeometry, "symboly" | "vrstvy">;
+export type GeometryChanges = Pick<WorldGeometry, "symboly" | "vrstvy" | "oblasti" | "pevnina">;
 export type Draft = { positions: Record<number, Point>; symbols: Record<number, Point>; offsets: Record<number, Point>; notes: Record<number, string>; geometry?: GeometryChanges };
 export type History = { past: Draft[]; current: Draft; future: Draft[] };
 export const emptyDraft = (): Draft => ({ positions: {}, symbols: {}, offsets: {}, notes: {} });

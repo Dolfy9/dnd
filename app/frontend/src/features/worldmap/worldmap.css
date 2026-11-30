@@ -72,6 +72,12 @@
 .world-layer-row { display: flex; gap: 3px; align-items: center; }
 .world-layer-row button:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; text-align: left; }
 .world-layer-row button:disabled { opacity: .4; }
+.world-brush-mode { cursor: crosshair; touch-action: none; }
+.world-brush-mode .leaflet-marker-pane .leaflet-interactive { pointer-events: none; }
+.world-terrain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+.world-terrain-grid button { display: grid; gap: 5px; padding: 5px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel-2); }
+.world-terrain-grid button[aria-pressed="true"] { border-color: #c39951; box-shadow: inset 0 0 0 1px #c3995159; }
+.world-terrain-grid span { height: 26px; border-radius: 4px; background: radial-gradient(at 65% 20%, #faf6d866, transparent), var(--world-terrain-color); }
 @media (max-width: 650px) {
   .world-editor-head { padding-inline: 6px; gap: 4px; }
   .world-editor-head .me-savestate { font-size: 10px; }

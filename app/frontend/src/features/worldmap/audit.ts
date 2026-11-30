@@ -3,7 +3,7 @@ import type { WorldPlace } from "./places";
 export type Point = [number, number];
 export type Territory = { nazev: string; body?: Point[][]; pas?: (Point[] | Point[][])[]; pozn?: string; _uzemi?: string; barva?: string };
 export type Border = { body: Point[]; pozn?: string };
-export type Area = { typ: string; body: Point[]; zdroj?: string };
+export type Area = { typ: string; body: Point[]; zdroj?: string; stetec?: boolean };
 export type WorldSymbol = { typ: string; pozn?: string; x: number; y: number; id?: string; vrstva?: string; m?: number; rot?: number; zrcadlo?: boolean };
 export type ArtLayer = { id: string; nazev: string; viditelna: boolean; zamcena: boolean; kryti: number };
 export interface WorldGeometry { sirka: number; vyska: number; pevnina?: Area[]; zeme?: Territory[]; oblasti?: Area[]; symboly?: WorldSymbol[]; hranice?: Border[]; vrstvy?: ArtLayer[] }

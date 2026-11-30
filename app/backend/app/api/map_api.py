@@ -151,7 +151,7 @@ def map_data(mapa: str = DEFAULT_MAP, u: dict | None = Depends(security.optional
     if mapa == DEFAULT_MAP:
         mista = _places()
         geo = {}
-        for r in db.connect().execute("SELECT dataset,key,data FROM map_geo"):
+        for r in db.connect().execute("SELECT dataset,key,data FROM map_geo ORDER BY rowid"):
             geo.setdefault(r["dataset"], {}).setdefault(r["key"], []).append(db.jload(r["data"]))
         svet_g = geo.get("svet", {})
         vodstvo_g = geo.get("vodstvo", {})

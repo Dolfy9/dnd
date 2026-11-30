@@ -10,6 +10,7 @@ import EntityPicker from "../components/EntityPicker";
 import { addWorldPlaces } from "../features/worldmap/places";
 import WorldEditor, { type WorldEditorBridge } from "../features/worldmap/WorldEditor";
 import type { GeometryChanges } from "../features/worldmap/draft";
+import { satelliteBrushImage } from "../features/worldmap/satelliteBrush";
 import "../features/worldmap/worldmap.css";
 
 declare global { interface Window { L?: any; MontelienSvet?: any; MontelienMapa?: any; MontelienEditor?: any; SVET_PALETA?: any; MONTELIEN_HERALDIKA?: any; } }
@@ -131,6 +132,15 @@ export default function Mapa() {
       const atlas = L.svgOverlay(svgEl, bounds, { interactive: false, pane: "world-illustrations" });
       const vrstvy: Record<string, L.Layer> = { "Atlas (z dat)": atlas };
       const satellite = mapId === "montelien" ? L.imageOverlay(baseDir + "Montelien_satelit.webp", bounds, { pane: "world-base" }) : null;
+      const terrain = L.layerGroup();
+      let lastCoasts: GeometryChanges["pevnina"], lastBiomes: GeometryChanges["oblasti"];
+      const paintTerrain = (coasts: GeometryChanges["pevnina"], biomes: GeometryChanges["oblasti"]) => {
+        if (!satellite || (coasts === lastCoasts && biomes === lastBiomes)) return;
+        lastCoasts = coasts; lastBiomes = biomes;
+        terrain.clearLayers();
+        const png = satelliteBrushImage(W, H, coasts ?? [], biomes ?? []);
+        if (png) L.imageOverlay(png, bounds, { pane: "world-base", zIndex: 1, className: "world-terrain-image" }).addTo(terrain);
+      };
       const clouds = satellite ? L.imageOverlay(baseDir + "Montelien_oblaka.webp", bounds, { pane: "world-clouds" }) : null;
       if (satellite) vrstvy[SATELLITE] = satellite;
       const PODK_TITUL: [RegExp, string][] = [
@@ -278,8 +288,11 @@ export default function Mapa() {
       stateData = (D.zeme || []).slice().sort((a: any, b: any) => stateArea(a) - stateArea(b));
       const atlasPlaces = { sirka: W, vyska: H, mista: M.mista, separatePlaceLayer: true, illustratePlaces: !!satellite };
       window.MontelienSvet.render(svgEl, D, atlasPlaces, WEB);
+      paintTerrain(D.pevnina, D.oblasti);
       (el as any)._previewGeometry = (changes?: GeometryChanges) => {
-        window.MontelienSvet.render(svgEl, { ...D, ...changes }, atlasPlaces, WEB);
+        const next = { ...D, ...changes };
+        window.MontelienSvet.render(svgEl, next, atlasPlaces, WEB);
+        paintTerrain(next.pevnina, next.oblasti);
         refreshLabels();
       };
       refreshLabels();
@@ -337,7 +350,7 @@ export default function Mapa() {
         } else if (currentBase !== "Atlas (z dat)") {
           atlas.remove();
         }
-        for (const [layer, enabled] of [[clouds, v.oblaka], [satTerritories, v.uzemi], [satBorders, v.hranice], [satFeatures, true]] as const) {
+        for (const [layer, enabled] of [[terrain, true], [clouds, v.oblaka], [satTerritories, v.uzemi], [satBorders, v.hranice], [satFeatures, true]] as const) {
           if (layer) { if (sat && enabled) layer.addTo(map); else layer.remove(); }
         }
         worldPlaces.setVisibility(v.mista, v.popisky);
