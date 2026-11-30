@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 // @ts-ignore vitest node env
 import { readFileSync } from "node:fs";
+import { RuleDetail } from "./PriruckaHrace";
 import {
   CHAPTERS, backgroundFeat, buildHandbook, chapterHref, classSpellId, entryHref, searchHandbook, translated,
   type RuleData,
@@ -13,6 +16,7 @@ function repoData<T>(path: string): T {
 const rules = repoData<Record<string, Record<string, RuleData>>>("pravidla2024.json");
 const spells = repoData<Record<string, RuleData>>("kouzla2024.json");
 const glossary = repoData<(RuleData & { nazev: string })[]>("srd/glosar.json");
+const monsters = repoData<(RuleData & { nazev: string })[]>("srd/bestiar.json");
 const toRules = (data: Record<string, RuleData>) =>
   Object.entries(data).map(([key, data]) => ({ key, name: key, data }));
 
@@ -39,6 +43,13 @@ describe("Příručka hráče", () => {
     const wizard = book.sections.kouzla[1].children?.find(({ id }) => id === classSpellId("Wizard"));
     expect(wizard?.links?.some(({ name }) => name === "Fireball")).toBe(true);
     expect(book.sections.glosar[0].entries?.map(({ name }) => name)).toContain("Deafened");
+  });
+
+  it("zobrazuje Passive Perception ze statbloku tvora", () => {
+    const bat = monsters.find(({ nazev }) => nazev === "Bat")!;
+    const entry = { key: bat.nazev, name: bat.nazev, kind: "monster" as const, data: bat };
+    const detail = renderToStaticMarkup(createElement(RuleDetail, { entry, book, dictionary: {} }));
+    expect(detail).toContain("<dt>Passive Perception</dt><dd>11</dd>");
   });
 
   it("hledá bez diakritiky i v textu a řadí shodu názvu jako první", () => {

@@ -46,7 +46,8 @@ const fieldLabels: Record<string, string> = {
   nastroj: "Nástroj", vybava: "Výbava", feat: "Origin feat", velikost: "Velikost", rychlost: "Rychlost",
   delka_zivota: "Délka života", typ: "Typ", kategorie: "Kategorie", predpoklad: "Předpoklady",
   cena: "Cena (GP)", vaha: "Hmotnost (lb)", cr: "CR", ac: "AC", hp: "HP", xp: "XP",
-  jazyky: "Jazyky", smysly: "Smysly", zarovnani: "Přesvědčení", zachrany: "Záchranné hody",
+  jazyky: "Jazyky", smysly: "Smysly", pasivni_vnimani: "Passive Perception",
+  zarovnani: "Přesvědčení", zachrany: "Záchranné hody",
   imunity: "Immunity", odolnosti: "Resistance", iniciativa: "Initiative",
 };
 
@@ -87,7 +88,7 @@ function LevelTable({ value }: { value: unknown }) {
   </div>;
 }
 
-function RuleDetail({ entry, book, dictionary }: {
+export function RuleDetail({ entry, book, dictionary }: {
   entry: Entry; book: ReturnType<typeof buildHandbook>; dictionary: Record<string, string>;
 }) {
   const { data, kind, name } = entry;
