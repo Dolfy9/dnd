@@ -722,6 +722,209 @@
       }
     }
   },
+  "Psion": {
+    "zaklad": {
+      "1": {
+        "Spellcasting": "Psion sesílá s INT. Začíná se dvěma cantripy, čtyřmi připravenými kouzly a dvěma sloty 1. úrovně. Na 10. a 14. úrovni přibude po cantripu; nová úroveň umožňuje výměnu jednoho cantripu a jednoho připraveného kouzla. Sloty obnoví Long Rest. Psion spells vynechávají Verbal a běžné Material komponenty, nikoli však drahé nebo spotřebovávané.",
+        "Psionic Power": "Začínáš se 4d6 Psionic Energy Dice; od úrovní 5, 9, 11, 13 a 17 máš postupně 6d8, 8d8, 8d10, 10d10 a 12d12. Short Rest obnoví jednu, Long Rest všechny; DC odpovídá spell save DC. Telekinetic Propel: za Bonus Action přesuneš viditelného jiného tvora velikosti nejvýše Large do 30 ft až o pětinásobek hodu ve stopách k sobě nebo od sebe; kostku utratíš jen při nezdařeném STR save. Telepathic Connection: základní Telepathy 5 ft, za Bonus Action a kostku přidej desetinásobek hodu ve stopách na tolik minut, kolik máš úrovní Psion.",
+        "Subtle Telekinesis": "Znáš Mage Hand. Sesíláš ho bez Somatic komponenty a můžeš přivolat Invisible ruku."
+      },
+      "2": {
+        "Psionic Discipline": "Zvol dvě disciplíny, na 10. a 17. úrovni po dvou dalších. Při nové úrovni můžeš jednu vyměnit. Obvykle smíš použít jednu disciplínu jednou za tah. Biofeedback: při Necromancy či Transmutation dá 1 kostka Temporary HP ve výši hodu + INT (min. 1). Destructive Thoughts: při úspěšném save viditelného cíle proti Conjuration či Evocation dá 1 kostka stejně vypočtené Psychic damage. Devilish Tongue, Expanded Awareness a Tactical Mind: za 1 kostku přičti hod k Influence, Search či Study. Ego Whip: místo Opportunity Attack Reaction vynutí INT save; při neúspěchu utratíš kostku, tvor ztratí 10 ft Speed a od příštího hodu na zranění do konce svého příštího tahu odečte její výsledek. Id Insinuation: při Enchantment nebo Illusion za 2 kostky odečti jeden hod kostkou od save viditelného cíle. Inerrant Aim: přičti hod kostkou k minutému útoku; utratíš ji jen při zásahu. Psionic Backlash: Reaction na zásah viditelného útočníka utratí 1 kostku a sníží zranění o součet 2 hodů; při nezdařeném WIS save dostane útočník stejně Psychic damage. Psionic Guards: za 1 kostku od začátku tahu do začátku dalšího získáš Immunity vůči Charmed a Frightened, ukončíš tyto stavy a máš Advantage na INT saves; můžeš navíc použít další disciplínu. Swift Precognition: změň sesílání Abjuration nebo Divination z Action na Bonus Action za počet kostek rovný úrovni kouzla + 1.",
+        "Psionic Modes": "Za Bonus Action aktivuj na minutu (nebo do změny režimu) Attack Mode či Defense Mode. Attack Mode ignoruje Psychic Resistance u tvých zbraní, Psion spells a Psion features; při hodu na zranění kouzla můžeš utratit jednu kostku a přehodit až INT modifier kostek zranění (nejméně jednu), nový hod platí. Defense Mode dává Psychic Resistance; Reaction po neúspěšném INT, WIS či CHA save umožní přičíst hod utracenou kostkou. Dvě aktivace za Long Rest."
+      },
+      "3": {
+        "Psion Subclass": "Vyber Metamorph, Psi Warper, Psykinetic nebo Telepath. Další schopnosti získáš na úrovních 6, 10 a 14."
+      },
+      "4": {
+        "Ability Score Improvement": "Zvolíš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "5": {
+        "Psionic Restoration": "Jednou za Long Rest můžeš po Short Rest obnovit kostky až do poloviny maximální kapacity (zaokrouhleno dolů), navíc k běžné obnově."
+      },
+      "7": {
+        "Psionic Surge": "Při Initiative můžeš utratit Hit Point Die a obnovit použití Psionic Modes. Po hodu Psionic Energy Dice můžeš za jeden Hit Point Die počítat všechny výsledky 1–3 jako 4."
+      },
+      "8": {
+        "Ability Score Improvement": "Zvolíš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "10": {
+        "Psionic Discipline": "Naučíš se dvě další disciplíny, celkem čtyři."
+      },
+      "12": {
+        "Ability Score Improvement": "Zvolíš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "16": {
+        "Ability Score Improvement": "Zvolíš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "17": {
+        "Psionic Discipline": "Naučíš se dvě další disciplíny, celkem šest."
+      },
+      "19": {
+        "Epic Boon": "Získáš Epic Boon nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "20": {
+        "Enkindled Lifeforce": "Jednou za tah, když utrácíš a házíš Psionic Energy Die pro schopnost Psion či disciplínu, můžeš za dva Hit Point Dice přihodit další dvě Psionic Energy Dice a přičíst součet."
+      }
+    },
+    "podtridy": {
+      "Metamorph": {
+        "url": "https://media.dndbeyond.com/compendium-images/ua/the-psion/mXCPWlh2yy5tBKqP/UA2025-ThePsion.pdf",
+        "schopnosti": [
+          [
+            3,
+            "Metamorph Spells",
+            "Trvale připravená kouzla podle úrovně Psion: 3 Alter Self, Cure Wounds, Inflict Wounds, Lesser Restoration; 5 Aura of Vitality, Haste; 7 Polymorph, Stoneskin; 9 Contagion, Mass Cure Wounds."
+          ],
+          [
+            3,
+            "Organic Weapons",
+            "Při Attack action nebo Opportunity Attack změníš volnou ruku na zbraň pro jeden útok. Můžeš použít INT pro útok i zranění a změnit typ zranění na Psychic. Bone Blade: Simple Melee, Finesse, 1d8 Piercing a Advantage, je-li schopný spojenec do 5 ft od cíle. Flesh Maul: Simple Melee, 1d10 Bludgeoning a Disadvantage na první STR či CON save cíle před začátkem jeho dalšího tahu. Viscera Launcher: Simple Ranged 30/90 ft, 1d6 Acid a při zásahu jednou ve tvém tahu dalších 1d6 Acid."
+          ],
+          [
+            3,
+            "Extend Limbs",
+            "Za Bonus Action a jednu Psionic Energy Die získáš na minutu +5 ft k reach i Speed. Kouzlo s dosahem Touch a časem Action může mít dosah 10 ft."
+          ],
+          [
+            6,
+            "Extra Attack",
+            "Při Attack action ve svém tahu můžeš zaútočit dvakrát; jeden z útoků můžeš vyměnit za Psion cantrip s časem Action."
+          ],
+          [
+            6,
+            "Quickened Healing",
+            "Za dvě Psionic Energy Dice změníš seslání Cure Wounds na Bonus Action a smíš k obnoveným HP přičíst jeden hod Psionic Energy Die."
+          ],
+          [
+            10,
+            "Mutable Form",
+            "Extend Limbs vydrží 10 minut. Přidej Stony Epidermis (Advantage na CON saves pro Concentration a Resistance proti jednomu z Acid, Bludgeoning, Cold, Fire, Lightning, Piercing, Poison, Slashing, Thunder), Superior Stride (bez zbroje Dash jako Bonus Action a Climb i Swim Speed rovná Speed), nebo Unnatural Flexibility (+2 AC, projdeš otvorem 1 in, za 5 ft pohybu unikneš nemagickému spoutání či stavu Grappled)."
+          ],
+          [
+            14,
+            "Life-Bending Weapons",
+            "Jednou za tah po zásahu Organic Weapon můžeš utratit a hodit jednu Psionic Energy Die. Vybraným tvorům v 10ft Emanation se obnoví hod + INT modifier HP; jednomu tvorovi v Emanation udělíš také Necrotic damage ve výši hodu."
+          ]
+        ]
+      },
+      "Psi Warper": {
+        "url": "https://media.dndbeyond.com/compendium-images/ua/the-psion/mXCPWlh2yy5tBKqP/UA2025-ThePsion.pdf",
+        "schopnosti": [
+          [
+            3,
+            "Psi Warper Spells",
+            "Trvale připravená kouzla podle úrovně Psion: 3 Expeditious Retreat, Feather Fall, Misty Step, Shatter; 5 Blink, Haste; 7 Banishment, Dimension Door; 9 Steel Wind Strike, Teleportation Circle."
+          ],
+          [
+            3,
+            "Teleportation",
+            "Sesíláš Misty Step jednou bez slotu. Obnovíš po Long Rest nebo utracením jedné Psionic Energy Die bez akce."
+          ],
+          [
+            3,
+            "Warp Propel",
+            "Pokud cíl neuspěje proti Telekinetic Propel, můžeš ho namísto odstrčení teleportovat do volného viditelného prostoru na stejné výšce do 30 ft od tebe."
+          ],
+          [
+            6,
+            "Warp Space",
+            "Při seslání Shatter stojí zvětšení poloměru na 20 ft jednu Psionic Energy Die. Tvorové s neúspěšným save se přitáhnou na volné místo co nejblíže středu."
+          ],
+          [
+            6,
+            "Teleporter Combat",
+            "V téže Bonus Action po Misty Step smíš seslat Psion cantrip s časem Action."
+          ],
+          [
+            10,
+            "Duplicitous Target",
+            "Když proti tobě viditelný tvor zaútočí, použij Reaction a jednu Psionic Energy Die. Vyměň si pozici s viditelným ochotným tvorem do 30 ft bez Incapacitated; útok nově míří na něj."
+          ],
+          [
+            14,
+            "Mass Teleportation",
+            "Za Magic action a čtyři Psionic Energy Dice teleportuješ až INT modifier tvorů (min. jeden) do velikosti Huge, kteří jsou do 30 ft. Každý skončí na volném viditelném místě do 150 ft od tebe. Neochotný tvor může odolat pomocí WIS save."
+          ]
+        ]
+      },
+      "Psykinetic": {
+        "url": "https://media.dndbeyond.com/compendium-images/ua/the-psion/mXCPWlh2yy5tBKqP/UA2025-ThePsion.pdf",
+        "schopnosti": [
+          [
+            3,
+            "Psykinetic Spells",
+            "Trvale připravená kouzla podle úrovně Psion: 3 Cloud of Daggers, Levitate, Shield, Thunderwave; 5 Slow, Telekinetic Crush; 7 Otiluke’s Resilient Sphere, Stone Shape; 9 Telekinesis, Wall of Force."
+          ],
+          [
+            3,
+            "Telekinetic Techniques",
+            "K Telekinetic Propel můžeš přidat Boost (+10 ft Speed cíle do začátku tvého dalšího tahu), Disorient (cíl nedělá Opportunity Attacks do začátku vlastního dalšího tahu) nebo Telekinetic Bolt (při neúspěšném save utrpí Force damage ve výši hodu kostkou)."
+          ],
+          [
+            6,
+            "Empowered Attack Mode",
+            "V Attack Mode získáš Fly Speed 60 ft a hover. K jednomu hodu na zranění každého Psion spell smíš přičíst INT modifier."
+          ],
+          [
+            6,
+            "Rebounding Field",
+            "Pokud po zásahu sesláním Shield změníš útok na minutí, můžeš utratit jednu Psionic Energy Die a přinutit útočníka k DEX save. Hoď dvěma kostkami: při neúspěchu je součet Force damage i výše tvých Temporary HP, při úspěchu tvor dostane jen polovinu zranění."
+          ],
+          [
+            10,
+            "Enhanced Telekinetic Crush",
+            "Za jednu Psionic Energy Die při seslání Telekinetic Crush snížíš cílům Speed na polovinu do začátku svého dalšího tahu bez ohledu na výsledek save."
+          ],
+          [
+            14,
+            "Heightened Telekinesis",
+            "Za čtyři Psionic Energy Dice vydrží Telekinesis minutu bez Concentration a působí i na objekty a tvory velikosti Gargantuan."
+          ]
+        ]
+      },
+      "Telepath": {
+        "url": "https://media.dndbeyond.com/compendium-images/ua/the-psion/mXCPWlh2yy5tBKqP/UA2025-ThePsion.pdf",
+        "schopnosti": [
+          [
+            3,
+            "Telepath Spells",
+            "Trvale připravená kouzla podle úrovně Psion: 3 Bane, Command, Detect Thoughts, Mind Spike; 5 Counterspell, Speak with Plants; 7 Compulsion, Confusion; 9 Awaken, Modify Memory."
+          ],
+          [
+            3,
+            "Mind Infiltrator",
+            "Za dvě Psionic Energy Dice sesíláš Detect Thoughts bez komponent a Concentration. Když cíl neuspěje na WIS save, nepozná, že mu prohledáváš mysl."
+          ],
+          [
+            3,
+            "Telepathic Hub",
+            "Telepathy má dosah 10 ft. Po prodloužení Telepathic Connection můžeš současně kontaktovat tolik tvorů, kolik padlo na použité kostce + 1."
+          ],
+          [
+            6,
+            "Empowered Defense Mode",
+            "V Defense Mode přičítáš 1d4 ke všem saves; výhodu můžeš rozšířit i na tvory spojené přes Telepathic Connection."
+          ],
+          [
+            6,
+            "Potent Thoughts",
+            "Přičti INT modifier ke zranění způsobenému Psion cantripem."
+          ],
+          [
+            10,
+            "Telepathic Bolstering",
+            "Telepathy má dosah 30 ft. Když ty nebo jiný viditelný tvor v dosahu minete útok nebo neuspějete v checku, můžeš Reaction přičíst hod Psionic Energy Die. Kostku utratíš jen v případě, že to změní výsledek na úspěch."
+          ],
+          [
+            14,
+            "Scramble Minds",
+            "Za čtyři Psionic Energy Dice při seslání Confusion zvětšíš poloměr na 30 ft a u každého dotčeného tvora vybíráš ze dvou hodů d10, který určí jeho chování."
+          ]
+        ]
+      }
+    }
+  },
   "Vagabond": {
     "podtridy": {
       "Ronin": {

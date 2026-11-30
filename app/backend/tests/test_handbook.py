@@ -122,6 +122,17 @@ def test_mage_hand_press_class_mechanics_cover_named_base_features():
             assert set(mechanics.get(level, {})) == expected, (row["nazev"], level)
 
 
+def test_psion_mechanics_use_the_first_public_playtest_in_both_details():
+    catalog = c.get("/api/rules/class/Psion?html=true").json()["html"]
+    assert catalog == c.get("/api/prirucka/povolani/psion").json()["html"]
+    assert "Playtest (UA)" in catalog and "UA2025-ThePsion.pdf" in catalog
+    assert "12d12" in catalog and "Swift Precognition" in catalog
+    for name, capstone in (("Metamorph", "Life-Bending Weapons"), ("Psi Warper", "Mass Teleportation"),
+                           ("Psykinetic", "Heightened Telekinesis"), ("Telepath", "Scramble Minds")):
+        assert f"<summary>{name}</summary>" in catalog
+        assert f"<td>14</td><td><strong>{capstone}</strong>" in catalog
+
+
 def test_monster_hunter_is_a_partner_class_without_seeded_category():
     stored = db.connect().execute(
         "SELECT data FROM rules WHERE kind=? AND key=?", ("class", "Monster Hunter"),
