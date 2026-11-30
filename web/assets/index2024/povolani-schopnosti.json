@@ -1280,7 +1280,7 @@
           [
             17,
             "Clean Finish",
-            "Reaction může znehybnit drženého soupeře stavem Incapacitated; je-li Bloodied, může klesnout na 0 HP. Save, trvání a obnova: neověřeno."
+            "Když tvor zakončí tah v tvém Grapple, můžeš za Reaction vyvolat CON save proti DC úniku z tvého Grapple. Při neúspěchu je Incapacitated do konce svého dalšího tahu. Je-li při neúspěchu zároveň Bloodied a už Incapacitated z předchozího Clean Finish, místo toho klesne na 0 HP. Po snížení tvora na 0 HP se schopnost obnoví až po Long Rest."
           ]
         ]
       }
