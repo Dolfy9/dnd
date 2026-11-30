@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "11_Mapy" / "boje"
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,80}$")
-META = ("id", "nazev", "stav", "kampan", "quest", "sezeni", "poznamky", "vysledek", "vytvoreno", "upraveno", "mapa")
+META = ("id", "nazev", "stav", "kampan", "quest", "sezeni", "poznamky", "vysledek", "vytvoreno", "upraveno", "mapa", "hudba")
 
 
 def title(p: Path) -> str:
