@@ -26,6 +26,13 @@ def test_handbook_includes_creature_translations():
     } <= {p["key"] for p in creatures}
 
 
+def test_handbook_details_include_initiative_and_lifespan():
+    wolf = c.get("/api/prirucka/polozka/monster/Wolf").json()["html"]
+    elf = c.get("/api/prirucka/polozka/species/Elf").json()["html"]
+    assert "<b>Initiative:</b> 2" in wolf
+    assert "<b>Délka života:</b>" in elf and "750 let" in elf
+
+
 def test_handbook_search_spans_prose_catalogs_and_translations():
     def search(q, **params):
         return c.get("/api/prirucka/hledat", params={"q": q, **params}).json()

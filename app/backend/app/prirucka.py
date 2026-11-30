@@ -265,7 +265,7 @@ def _statblock(d: dict, lang: str) -> str:
     hp = str(d["hp"]) if d.get("hp") is not None else ""
     if hp and d.get("hp_vzorec"):
         hp += f" ({d['hp_vzorec']})"
-    out += _props([("AC", f"{d.get('ac', '')} {d.get('ac_detail') or ''}".strip()), ("HP", hp),
+    out += _props([("AC", f"{d.get('ac', '')} {d.get('ac_detail') or ''}".strip()), ("Initiative", d.get("iniciativa")), ("HP", hp),
                    ("Speed", sp)]) + abil
     out += _props([("Skills", ", ".join(d.get("dovednosti") or [])), ("Resistances", d.get("odolnosti")), ("Immunities", d.get("imunity")),
                    ("Senses", senses), ("Languages", d.get("jazyky") or "—"), ("CR", f"{d.get('cr', '')} (XP {d.get('xp', 0)})")])
@@ -291,7 +291,9 @@ def detail_html(kind: str, d: dict, lang: str = "cs") -> str:
         return _props([("Ability Scores", d.get("atributy")), ("Feat", d.get("feat")), ("Skill Proficiencies", d.get("dovednosti")),
                        ("Tool Proficiency", d.get("nastroj")), ("Equipment", d.get("vybava"))]) + txt(d.get("text"), lang)
     if kind == "species":
-        return _props([("Creature Type", d.get("typ")), ("Size", d.get("velikost")), ("Speed", d.get("rychlost"))]) + _rysy(d.get("rysy"), lang)
+        lifespan = "Délka života" if lang == "cs" else "Lifespan"
+        return (_props([("Creature Type", d.get("typ")), ("Size", d.get("velikost")), ("Speed", d.get("rychlost")),
+                        (lifespan, d.get("delka_zivota"))]) + _rysy(d.get("rysy"), lang))
     if kind == "subclass":
         return _rysy(d.get("rysy"), lang, uroven=True)
     if kind == "item":
