@@ -2,8 +2,9 @@ import type {MapV2,MapObject} from "./mapV2";
 import {assetSrc,assetUrl,type AssetEntry} from "../../mapeditor/assets/manifest";
 import {animationPhase,resolveAnimation} from "../components/MapMotion";
 import {toggleable} from "./sourceState";
+import type {WaterReflection} from "./waterReflections";
 
-export type FxSprite={id:string;kind:string;src:string;x:number;y:number;w:number;h:number;rot:number;flip:boolean;opacity:number;phase:number;on:boolean;replace:boolean;color?:string;blend?:AssetEntry["blend"];clip?:[number,number][];localClip?:[number,number][];mask?:string};
+export type FxSprite={id:string;kind:string;src:string;x:number;y:number;w:number;h:number;rot:number;flip:boolean;opacity:number;phase:number;on:boolean;replace:boolean;color?:string;blend?:AssetEntry["blend"];clip?:[number,number][];localClip?:[number,number][];mask?:string;reflections?:WaterReflection[]};
 export function objectFx(objects:MapObject[],assets:Record<string,AssetEntry>,dm=false):FxSprite[]{
   return [...objects].sort((a,b)=>(a.z ?? assets[a.asset]?.z ?? 0)-(b.z ?? assets[b.asset]?.z ?? 0)).flatMap(o=>{
     const a=assets[o.asset],kind=resolveAnimation({...o,zap:true},a);

@@ -1,4 +1,5 @@
 import { memo, useMemo, useRef } from "react";
+import {WaterSurface} from "./WaterSurface";
 import type { MapV2 } from "../model/mapV2";
 import type { StavBoje } from "../types";
 import { fogMemoryMap, type Fog } from "../model/fog";
@@ -33,6 +34,7 @@ export const FogMemory = memo(function FogMemory({ map, S, image, base }: {
 });
 
 export function FogMemoryArtwork({map,S,image,base}: {map:MapV2;S:Pick<StavBoje,"teren"|"dvere">;image?:string;base:string}) {
+  const {textures}=useMapManifests();
   const memory = useMemo(() => fogMemoryMap(map), [map]);
   const W = (map.mrizka[0]?.length || 1) * 24, H = map.mrizka.length * 24;
   return <>
@@ -40,6 +42,7 @@ export function FogMemoryArtwork({map,S,image,base}: {map:MapV2;S:Pick<StavBoje,
     {image && <image href={image} width={W} height={H} preserveAspectRatio="none" />}
     <TerenLayer map={memory} px={24} illustration={!!image} />
     <MapTextureLayer map={memory} /><MapPaintLayer map={memory} />
+    <WaterSurface map={memory} texture={textures["kat-water-deep"]} ledgeTexture={textures["kat-rock-ledge"]}/>
     <TerenLayer S={S} map={memory} px={24} illustration />
     <MapElevationLayer map={memory} /><MapGridLayer map={memory} W={W / 24} H={H / 24} />
     <MapDrawingLayer map={memory} /><MapRouteLayer map={memory} />

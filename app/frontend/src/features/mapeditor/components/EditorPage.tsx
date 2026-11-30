@@ -1,6 +1,7 @@
 /* /boj/mapa/:id — full-viewport editor bojové mapy (bez AppShell).
    V.k = zoom faktor (1.0 = 24 px/buňka). */
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {ElevationLabels} from "../../boj/components/ElevationArtwork";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft, Undo2, Redo2, Save, Maximize, Minimize, Swords, MousePointer2, Brush,
@@ -86,6 +87,7 @@ export default function EditorPage() {
   useEffect(() => { setManifests(assetsQ.data || {}, texQ.data || {}); }, [assetsQ.data, texQ.data]);
 
   const [tool, setTool] = useState<Tool>("select");
+  const [showElevation,setShowElevation] = useState(false);
   const [routeSettings,setRouteSettings]=useState<MapRoute>({id:"draft",druh:"cesta",pts:[],sirka:1.5,t:"t-zahradni-cesta",hladke:true,seed:17});
   const [routePoints,setRoutePoints]=useState<[number,number][]>([]);
   const [routePoint,setRoutePoint]=useState<number|null>(null);
@@ -809,6 +811,7 @@ export default function EditorPage() {
                  style={{ touchAction: "none", width: "100%", height: "100%", display: "block" }}>
               <g data-camera-group transform={`translate(${V.x},${V.y}) scale(${V.k})`}>
                 {layerVis.svetla && <MapAtmosphereLayer map={previewMap} />}
+                {showElevation&&<ElevationLabels map={map}/>}
                 {layerVis.poznamky && !playerPreview && <MapNoteLayer map={map} />}
                 {layerVis.starty && !playerPreview && START_TYPY.map(([typ]) =>
                   ((map.start as any)?.[typ] || []).map(([x, y]: [number, number], i: number) => (
@@ -892,6 +895,7 @@ export default function EditorPage() {
             {cur && <span className="me-tile-status">{TILES[map.mrizka[cur.y]?.[cur.x]]?.nazev || map.mrizka[cur.y]?.[cur.x] || "—"}</span>}
             {cur && map.textury?.[k2(cur.x, cur.y)] && <span>tex {textureById(map.textury[k2(cur.x, cur.y)])?.nazev}</span>}
             {cur && map.vyska?.[k2(cur.x, cur.y)] != null && <span>elev {map.vyska[k2(cur.x, cur.y)]} ft</span>}
+            <button className={`me-btn sm ${showElevation?"on":""}`} aria-pressed={showElevation} onClick={()=>setShowElevation(v=>!v)}>Výšky</button>
             <span className="me-sp" />
             <span>{sel.length} vybráno</span><span className="me-status-snap">Přichytit</span><div className="me-segments" aria-label="Přichytávání">{([1,.5,0] as const).map(s => <button key={s} aria-pressed={snap === s} onClick={() => setSnap(s)}>{s || "vyp"}</button>)}</div>
             <button className={`me-btn sm ${layerVis.mrizka ? "on" : ""}`} aria-label="Mřížka" aria-pressed={layerVis.mrizka} onClick={() => setLayerVis(s => ({...s,mrizka:!s.mrizka}))}><Grid2X2 size={14} /></button>

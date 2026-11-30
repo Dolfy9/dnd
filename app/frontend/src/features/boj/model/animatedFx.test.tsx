@@ -48,7 +48,7 @@ describe("canvas emitter preparation",()=>{
 
 function harness(effects:FxSprite[]=[sprite],fail=false){
   let now=0,id=0,on=true,view={x:0,y:0,k:1};const callbacks=new Map<number,FrameRequestCallback>(),listeners=new Set<()=>void>();
-  const c={setTransform:vi.fn(),clearRect:vi.fn(),save:vi.fn(),restore:vi.fn(),translate:vi.fn(),rotate:vi.fn(),scale:vi.fn(),drawImage:vi.fn<CanvasRenderingContext2D["drawImage"]>(),fillRect:vi.fn(),beginPath:vi.fn(),lineTo:vi.fn(),moveTo:vi.fn(),closePath:vi.fn(),clip:vi.fn(),createPattern:()=>({}),createRadialGradient:()=>({addColorStop:vi.fn()})};
+  const c={setTransform:vi.fn(),clearRect:vi.fn(),save:vi.fn(),restore:vi.fn(),translate:vi.fn(),rotate:vi.fn(),scale:vi.fn(),drawImage:vi.fn<CanvasRenderingContext2D["drawImage"]>(),fillRect:vi.fn(),stroke:vi.fn(),ellipse:vi.fn(),beginPath:vi.fn(),lineTo:vi.fn(),moveTo:vi.fn(),closePath:vi.fn(),clip:vi.fn(),createPattern:()=>({}),createRadialGradient:()=>({addColorStop:vi.fn()})};
   const node={width:0,height:0,dataset:{} as Record<string,string>,parentElement:{clientWidth:400,clientHeight:300},getContext:()=>c};
   const doc=Object.assign(new EventTarget(),{hidden:false,createElement:()=>({getContext:()=>c})}),motion=Object.assign(new EventTarget(),{matches:false}),win=new EventTarget();
   vi.stubGlobal("document",doc);vi.stubGlobal("window",win);vi.stubGlobal("devicePixelRatio",3);vi.stubGlobal("matchMedia",()=>motion);vi.stubGlobal("localStorage",{getItem:()=>on?"on":"off"});
@@ -67,7 +67,10 @@ describe("single canvas lifecycle",()=>{
     const h=harness();expect(h.node).toMatchObject({width:800,height:600});expect(h.callbacks.size).toBe(1);
     await h.frame(0);await h.frame(34);expect(h.c.drawImage).toHaveBeenCalled();const draws=h.node.dataset.fxDraws;
     await h.frame(40);expect(h.node.dataset.fxDraws).toBe(draws);
-    h.camera(-1000);await h.frame(50);expect(h.node.dataset.fxDraws).toBe(draws);
+    const pose=h.c.scale.mock.calls[h.c.scale.mock.calls.length-1];h.camera(25);
+    expect(h.node.dataset.fxDraws).not.toBe(draws);expect(h.c.scale.mock.calls[h.c.scale.mock.calls.length-1]).toEqual(pose);
+    h.camera(-1000);
+    const reprojected=h.node.dataset.fxDraws;await h.frame(50);expect(h.node.dataset.fxDraws).toBe(reprojected);
     await h.frame(68);expect(h.node.dataset.fxVisible).toBe("0");
     expect(h.callbacks.size).toBe(1);expect(h.c.setTransform).toHaveBeenLastCalledWith(2,0,0,2,-2000,0);
   });
@@ -99,5 +102,16 @@ describe("single canvas lifecycle",()=>{
     const h=harness([{...sprite,id:"water",kind:"water",mask:"mask.svg",src:"waves.webp",w:96,h:96,color:undefined}]);
     await h.frame(0);h.c.drawImage.mockClear();await h.frame(150);const first=h.c.drawImage.mock.calls[h.c.drawImage.mock.calls.length-1]?.[0];
     await h.frame(300);expect(h.c.drawImage.mock.calls[h.c.drawImage.mock.calls.length-1]?.[0]).not.toBe(first);expect(h.callbacks.size).toBe(1);
+  });
+  it("bakes moving emitter streaks into cached water frames, not new per-frame layers",async()=>{
+    const h=harness([{...sprite,id:"reflection",kind:"water",mask:"reflect-mask.svg",src:"reflect-waves.webp",w:96,h:96,color:undefined,reflections:[{x:96,y:96,radius:96,color:"#ffcc88",opacity:1,clip:[[0,0],[10,0],[10,10]]}]}]);
+    await h.frame(0);const strokes=h.c.stroke.mock.calls.length;expect(strokes).toBeGreaterThan(0);expect(h.c.clip).toHaveBeenCalled();
+    expect(h.c.ellipse).toHaveBeenCalledTimes(24);expect(new Set(h.c.ellipse.mock.calls.map(args=>args[2])).size).toBeGreaterThan(3);
+    await h.frame(150);await h.frame(300);expect(h.c.stroke.mock.calls).toHaveLength(strokes);expect(h.callbacks.size).toBe(1);
+  });
+  it("reprojects paused artwork on the applied camera without starting an animation loop",async()=>{
+    const h=harness();await h.frame(0);h.setOn(false);h.camera(25);
+    expect(h.c.setTransform).toHaveBeenLastCalledWith(2,0,0,2,50,0);
+    expect(h.callbacks.size).toBe(0);expect(h.node.dataset.fxRunning).toBe("false");
   });
 });

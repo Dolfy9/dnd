@@ -89,6 +89,21 @@ describe("atmosphere bitmap baking", () => {
     expect(source).toContain('<rect width="8000" height="4000"/>');
   });
 
+  it("publikuje PNG až po dekódování a při chybě dekódování uvolní jeho URL",async()=>{
+    const {revoke}=setup();let resolve!:()=>void;
+    const decoded=new Promise<void>(r=>{resolve=r;}),decode=vi.fn(()=>decoded);
+    vi.stubGlobal("Image",class {
+      onload=()=>{};decode=decode;
+      set src(_:string){queueMicrotask(()=>this.onload());}
+    });
+    let ready=false;const pending=rasterizeAtmosphere("<svg/>",20,10,1,100).then(url=>{ready=true;return url;});
+    await vi.waitFor(()=>expect(decode).toHaveBeenCalledOnce());expect(ready).toBe(false);
+    resolve();expect(await pending).toBe("blob:test-2");expect(revoke).not.toHaveBeenCalledWith("blob:test-2");
+    decode.mockRejectedValueOnce(new Error("decode failed"));
+    await expect(rasterizeAtmosphere("<svg/>",20,10,1,100)).rejects.toThrow("decode failed");
+    expect(revoke).toHaveBeenCalledWith("blob:test-4");
+  });
+
   it("shares in-flight bakes while giving each consumer independently owned URLs",async()=>{
     const {create,draw}=setup();
     const [a,b]=await Promise.all([bakeAtmosphere('<svg/>','<svg/>',100,100,1,false,'shared'),bakeAtmosphere('<svg/>','<svg/>',100,100,1,false,'shared')]);

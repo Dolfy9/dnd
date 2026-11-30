@@ -3,7 +3,11 @@ import {CameraContext} from "./MapCamera";
 import type { MapV2 } from "../model/mapV2";
 import type { StavBoje } from "../types";
 import { type AssetEntry } from "../../mapeditor/assets/manifest";
-import { terrainProp, terrainTexture } from "../model/terrainArt";
+import { terrainProp } from "../model/terrainArt";
+import {waterMask,waterPatches} from "../model/waterArtwork";
+export {waterBounds,waterMask,waterPatches} from "../model/waterArtwork";
+import {WaterSurface} from "./WaterSurface";
+import {waterReflections} from "../model/waterReflections";
 import { MapObjectLayer, useMapManifests } from "./MapV2Layers";
 import { animationPhase,FX, resolveAnimation, viewportMaskStyle } from "./MapMotion";
 import {contactShadowPlan,ContactShadowArtwork,MapContactShadows} from "./MapContactShadows";
@@ -16,50 +20,12 @@ import {visualLights} from "./MapAtmoLayers";
 import {lightBlockers,visibilityPolygon} from "../model/lightGeometry";
 import {mapWalls} from "../model/mapRoutes";
 
-const water = (id: string) => /voda|melcina|more|vlny/.test(id);
 export const flatSceneObject = (o:MapObject,a?:AssetEntry) => (o.z ?? a?.z ?? 0)<0 && o.stin===false && o.anim===false && !a?.blend && !(o.light ?? a?.light)?.intenzita && !(o.light ?? a?.light)?.bright && !(o.light ?? a?.light)?.dim;
 export function sceneObjectVisible(x:number,y:number,w:number,h:number,view:{x:number;y:number;k:number},px:number,viewport?:{width:number;height:number}) {
   if(!viewport)return true;
   const scale=view.k*px/24,r=Math.hypot(w,h)*24*.8+48;
   return (x*24+r)*scale+view.x>0 && (y*24+r)*scale+view.y>0 && (x*24-r)*scale+view.x<viewport.width && (y*24-r)*scale+view.y<viewport.height;
 }
-export function waterBounds(map:MapV2) {
-  const points:number[][]=[];
-  map.mrizka.forEach((row,y)=>[...row].forEach((c,x)=>{
-    if(water(map.textury?.[x+","+y] || terrainTexture(c,map.podklad)))points.push([x,y],[x+1,y+1]);
-  }));
-  for(const s of map.malba || [])if(water(s.t))for(const [x,y] of s.p){const pad=s.poly?0:s.b;points.push([x-pad,y-pad],[x+pad,y+pad]);}
-  if(!points.length)return;
-  const left=Math.max(0,Math.min(...points.map(p=>p[0]))*24),top=Math.max(0,Math.min(...points.map(p=>p[1]))*24);
-  return {left,top,width:Math.min((map.mrizka[0]?.length || 1)*24,Math.max(...points.map(p=>p[0]))*24)-left,height:Math.min(map.mrizka.length*24,Math.max(...points.map(p=>p[1]))*24)-top};
-}
-export function waterMask(map: MapV2, bounds?:{left:number;top:number;width:number;height:number}) {
-  const shapes: string[] = [];
-  map.mrizka.forEach((row,y) => [...row].forEach((c,x) => {
-    if (water(map.textury?.[x+","+y] || terrainTexture(c,map.podklad))) shapes.push(`<rect x="${x*24}" y="${y*24}" width="24.5" height="24.5" fill="white"/>`);
-  }));
-  if (!shapes.length && !map.malba?.some(s => water(s.t))) return "";
-  for (const s of map.malba || []) {
-    const d = s.p.map(([x,y],i) => `${i ? "L" : "M"}${x*24},${y*24}`).join(" ") + (s.poly ? "Z" : s.p.length === 1 ? "l.001,0" : "");
-    const fill = water(s.t) ? "white" : "black";
-    shapes.push(`<path d="${d}" fill="${s.poly ? fill : "none"}" stroke="${s.poly ? "none" : fill}" stroke-width="${s.b*24}" stroke-linecap="round" stroke-linejoin="round" opacity="${s.o}"/>`);
-  }
-  const W=(map.mrizka[0]?.length || 1)*24,H=map.mrizka.length*24;
-  const {left=0,top=0,width=W,height=H}=bounds || {};
-  return "url(\"data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${left} ${top} ${width} ${height}"><mask id="m" maskUnits="userSpaceOnUse" x="${left}" y="${top}" width="${width}" height="${height}"><rect x="${left}" y="${top}" width="${width}" height="${height}" fill="black"/>${shapes.join("")}</mask><rect x="${left}" y="${top}" width="${width}" height="${height}" fill="white" mask="url(#m)"/></svg>`) + "\")";
-}
-
-export function waterPatches(map:MapV2,size=192){
-  const bounds=waterBounds(map);if(!bounds)return [];
-  const patches=[];
-  for(let top=Math.floor(bounds.top/size)*size;top<bounds.top+bounds.height;top+=size){
-    for(let left=Math.floor(bounds.left/size)*size;left<bounds.left+bounds.width;left+=size){
-      patches.push({left,top,width:Math.min(size,(map.mrizka[0]?.length || 1)*24-left),height:Math.min(size,map.mrizka.length*24-top)});
-    }
-  }
-  return patches;
-}
-
 export const MapAnimatedScene = memo(function MapAnimatedScene({ map, view, px = 24, children, details, dm, terrain = true, objects = true, lights = true, routes = true, illustration = false, overrides, doors, visibilityMask, raster = false }: {
   map: MapV2; view: {x:number;y:number;k:number}; px?: number; children: ReactNode; details?: ReactNode; dm?: boolean;
   terrain?: boolean; objects?: boolean; lights?: boolean; routes?:boolean; illustration?: boolean; overrides?: StavBoje["teren"]; doors?:Record<string,boolean>; visibilityMask?: string; raster?: boolean;
@@ -79,7 +45,8 @@ export const MapAnimatedScene = memo(function MapAnimatedScene({ map, view, px =
   })):[],[terrain,map.mrizka,map.podklad,overrides,illustration,assets]);
   const effects=useMemo(()=>{
     const result:FxSprite[]=[...objectFx(objects?map.objekty || []:[],assets,dm),...objectFx(terrainObjects,assets,dm)];
-    for(const b of waterPatches(map))result.push({id:`water-${b.left},${b.top}`,kind:"water",src:FX+"vlny-tiche.webp",mask:waterMask(map,b).slice(5,-2),x:b.left+b.width/2,y:b.top+b.height/2,w:b.width,h:b.height,rot:0,flip:false,opacity:1,phase:0,on:true,replace:false});
+    const reflections=lights?waterReflections(map,assets,doors):[];
+    for(const b of waterPatches(map))result.push({id:`water-${b.left},${b.top}`,kind:"water",src:FX+"vlny-tiche.webp",mask:waterMask(map,b).slice(5,-2),x:b.left+b.width/2,y:b.top+b.height/2,w:b.width,h:b.height,rot:0,flip:false,opacity:1,phase:0,on:true,replace:false,reflections});
     if(lights){const walls=lightBlockers(mapWalls(map),doors),sources=[...(map.objekty || []),...(map.svetla || [])];
       const onMap={...map,objekty:map.objekty?.map(o=>({...o,zap:true})),svetla:map.svetla?.map(l=>({...l,zap:true}))};
       for(const l of visualLights(onMap,assets))if(l.efekt!=="zadny"&&l.radius>0&&l.intenzita>0){
@@ -100,6 +67,7 @@ export const MapAnimatedScene = memo(function MapAnimatedScene({ map, view, px =
     <div className="map-scene-board" style={{width:W,height:H,transform:`translate(${view.x}px,${view.y}px) scale(${view.k*px/24})`}}>
       <svg className="map-scene-static" width={W} height={H}><StaticMapSurface crossfade name="scene" revision={staticRevision} width={W} height={H}>
         {children}
+        {terrain&&<WaterSurface map={map} texture={textures["kat-water-deep"]} ledgeTexture={textures["kat-rock-ledge"]}/>}
         {terrainObjects.length>0&&<MapObjectLayer map={{...map,objekty:terrainObjects.map(o=>({...o,anim:false}))}} dm={dm} contactShadows={false}/>}
         {routes&&<MapRouteLayer map={map}/>}
         {objects&&<ContactShadowArtwork plan={contactPlan} width={W} height={H}/>}
@@ -111,7 +79,7 @@ export const MapAnimatedScene = memo(function MapAnimatedScene({ map, view, px =
   return <div ref={sceneRef} className="map-animated-scene" aria-hidden="true" style={viewportMaskStyle(visibilityMask,view,W,H,px)}><div className="map-scene-board" style={{
     width:W,height:H,transform:`translate(${view.x}px,${view.y}px) scale(${view.k*px/24})`,
   }}>
-    <svg className="map-scene-static" width={W} height={H}>{raster?<StaticMapSurface name="terrain" revision={staticRevision} width={W} height={H}>{children}</StaticMapSurface>:children}</svg>
+    <svg className="map-scene-static" width={W} height={H}>{raster?<StaticMapSurface name="terrain" revision={staticRevision} width={W} height={H}>{children}{terrain&&<WaterSurface map={map} texture={textures["kat-water-deep"]} ledgeTexture={textures["kat-rock-ledge"]}/>}</StaticMapSurface>:<>{children}{terrain&&<WaterSurface map={map} texture={textures["kat-water-deep"]} ledgeTexture={textures["kat-rock-ledge"]}/>}</>}</svg>
     {terrainObjects.length>0&&<svg className="map-scene-static" width={W} height={H}><StaticMapSurface name="terrain-fx-base" revision={staticRevision} width={W} height={H}><MapObjectLayer map={{...map,objekty:terrainObjects.map(o=>({...o,anim:false}))}} dm={dm} contactShadows={false}/></StaticMapSurface></svg>}
     {objects && flatObjects.length>0 && <svg className="map-scene-static" width={W} height={H} data-flat-props>
       {raster?<StaticMapSurface name="flat-props" revision={staticRevision} width={W} height={H}><MapObjectLayer map={{...map,objekty:flatObjects}} dm={dm} contactShadows={false}/></StaticMapSurface>:<MapObjectLayer map={{...map,objekty:flatObjects}} dm={dm} contactShadows={false}/>}

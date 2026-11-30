@@ -15,6 +15,7 @@ import { bakeAtmosphere } from "../model/atmosphereRaster";
 import { ObjectArtworkMask, ObjectShadowMask } from "./ObjectLightMask";
 import {objectLights} from "../model/sourceState";
 import "./mapAtmo.css";
+import {WaterDiffuseMask} from "./WaterSurface";
 
 export { GLOW } from "./MapLightProjection";
 const color = (value?: string) => value && /^#[0-9a-f]{6}$/i.test(value) ? value : "#ffb85c";
@@ -85,6 +86,7 @@ export const MapAtmosphereArtwork = memo(function MapAtmosphereArtwork({ map, do
   if (amb === 1 && !lights.length && !vignette) return null;
   return <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`} overflow="hidden" pointerEvents="none">
     <defs>
+      <WaterDiffuseMask id={uid+"ground"} map={map}/>
       <radialGradient id={uid+"vignette"} cx="50%" cy="48%" r="70%"><stop offset=".3" stopColor="#020711" stopOpacity="0"/><stop offset="1" stopColor="#020711" stopOpacity={vignette}/></radialGradient>
       {lights.map((l,i)=><ObjectShadowMask key={l.id} id={uid+"shadow"+i} shadows={shadows[i]} width={W} height={H}/>)}
       {layer!=="darkness" && <ObjectArtworkMask id={uid+"artwork"} objects={map.objekty || []} assets={assets} width={W} height={H}/>}
@@ -96,16 +98,16 @@ export const MapAtmosphereArtwork = memo(function MapAtmosphereArtwork({ map, do
       </filter>)}
       <mask id={uid + "dark"} maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}>
         <rect width={W} height={H} fill="white" />
-        {lights.map((l, i) => <g key={l.id} opacity={l.intenzita}>
+        {lights.map((l, i) => <g key={l.id} opacity={l.intenzita} mask={`url(#${uid}ground)`}>
           <LightProjection id={uid+"light"+i} light={l} filter={uid+"black"} shadowMask={uid+"shadow"+i} />
         </g>)}
       </mask>
     </defs>
     {layer !== "glow" && <g mask={darknessMask}><rect width={W} height={H} fill={color(map.atmosfera?.barva || "#101522")}
       opacity={1 - amb} mask={`url(#${uid}dark)`} /></g>}
-    {layer !== "darkness" && <g mask={`url(#${uid}artwork)`} style={{mixBlendMode:"screen"}}>{lights.map((l, i) => <g key={l.id} opacity={l.intenzita * .48} style={{mixBlendMode:"screen"}}>
+    {layer !== "darkness" && <g mask={`url(#${uid}ground)`}><g mask={`url(#${uid}artwork)`} style={{mixBlendMode:"screen"}}>{lights.map((l, i) => <g key={l.id} opacity={l.intenzita * .48} style={{mixBlendMode:"screen"}}>
       <LightProjection id={uid+"light"+i} light={l} filter={uid+"tint"+i} shadowMask={uid+"shadow"+i} />
-    </g>)}</g>}
+    </g>)}</g></g>}
     {layer !== "glow" && vignette > 0 && <rect data-map-vignette width={W} height={H} fill={`url(#${uid}vignette)`}/>}
   </svg>;
 });

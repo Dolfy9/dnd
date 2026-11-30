@@ -9,11 +9,26 @@ from mapa_katakomby import generate, HALLS, MAP_ID
 
 
 class CatacombTest(unittest.TestCase):
+    def test_flooded_crypt_organic_shore_and_source_owned_dressing(self):
+        m=generate();room=[o for o in m["objekty"] if 49<o["x"]<70 and 8<o["y"]<22]
+        self.assertFalse(any(o["asset"]=="kamen" for o in room))
+        statues=[o for o in room if o["asset"]=="kat-statue-king-top"]
+        self.assertEqual({o["v"] for o in statues},{0,1,2})
+        self.assertTrue(all(o["w"]>=2 for o in statues))
+        self.assertEqual(sum(bool(o.get("light")) for o in room),3)
+        for asset in ("kat-sarcophagus-open","kat-sarcophagus-lid-broken","schod-dolu","p3-sloup-ruina","d-listi","kat-floor-moss","kat-cobweb-grey","kat-bone-scatter"):
+            self.assertTrue(any(o["asset"]==asset for o in room),asset)
+        shore=next(p for p in m["malba"] if p["t"]=="melka-voda")
+        self.assertGreater(len(shore["p"]),15)
+        self.assertEqual(shore["o"],1)
+        self.assertNotIn("52,10",m["vyska"])
+        self.assertEqual(m["vyska"]["60,15"],-5)
+        self.assertEqual(m["mrizka"][16][66],"S")
+
     def test_purposeful_room_clusters_and_solid_altar(self):
         m=generate();objects=m["objekty"]
-        dressing=[o for o in objects if o["asset"] in ("kat-bone-scatter","kat-rubble-scatter","kat-urn-top","kat-skull-candles-top","kat-open-grimoire")]
-        halls=[o for o in dressing if any(x<o["x"]<x+w and y<o["y"]<y+h for x,y,w,h,_ in HALLS)]
-        self.assertGreater(len(halls),len(dressing)*.6)
+        for x,y,w,h,_ in HALLS:
+            self.assertGreaterEqual(sum(x<o["x"]<x+w and y<o["y"]<y+h and o["asset"]!="kat-wall-base-grime" for o in objects),40)
         altar=next(o for o in objects if o["asset"]=="kat-necro-altar")
         self.assertTrue(altar["blocks"])
         self.assertGreater(altar["vyska"],0)
@@ -36,15 +51,16 @@ class CatacombTest(unittest.TestCase):
         self.assertEqual(len(m["mrizka"]),60)
         self.assertTrue(all(len(r)==80 for r in m["mrizka"]))
         self.assertNotIn("obrazek",m)
-        self.assertGreaterEqual(len(m["objekty"]),400)
-        self.assertLessEqual(len(m["objekty"]),800)
+        self.assertGreaterEqual(len(m["objekty"]),1000)
+        self.assertLessEqual(len(m["objekty"]),1300)
+        self.assertEqual(len({o["id"] for o in m["objekty"]}),len(m["objekty"]))
         flat=[o for o in m["objekty"] if o.get("z")==-12]
         self.assertGreater(len(flat),70)
         self.assertTrue(all(o["stin"] is False and o["anim"] is False and o["blocks"] is False for o in flat))
         self.assertEqual(len(m["svetla"]),2)
         empty=sum(not any(abs(o["x"]-x-.5)<=1.5 and abs(o["y"]-y-.5)<=1.5 for o in m["objekty"])
                   for y,row in enumerate(m["mrizka"]) for x,c in enumerate(row) if c not in "#~")
-        self.assertGreater(empty,500)
+        self.assertGreater(empty,120)
         assets={a["id"]:a for a in json.loads((ROOT/"11_Mapy/bojove/assets/assety.json").read_text())["assety"]}
         textures={t["id"] for t in json.loads((ROOT/"11_Mapy/bojove/textury/textury.json").read_text())["textury"]}
         for o in m["objekty"]:
@@ -106,6 +122,30 @@ class CatacombTest(unittest.TestCase):
         for o in objects:
             if o["w"]>=.6 or not any(x+3<o["x"]<x+w-3 and y+3<o["y"]<y+h-3 for x,y,w,h,_ in HALLS):continue
             self.assertTrue(any(p["id"]!=o["id"] and abs(p["x"]-o["x"])<.85 and abs(p["y"]-o["y"])<.85 for p in objects),o)
+
+    def test_themed_rooms_corridor_coverage_and_ground_layering(self):
+        rooms=[];m=generate(rooms);new=[o for o in m["objekty"] if o["id"].startswith("kat-dressing-")]
+        for room in rooms[4:]:
+            nearby=[o for o in new if abs(o["x"]-room["x"])<2 and abs(o["y"]-room["y"])<2]
+            self.assertGreaterEqual(len(nearby),5,room)
+        themes=[("kat-sarcophagus-open","kat-sarcophagus-lid-broken"),("kat-cave-in-rubble","p3-sloup-ruina"),
+                ("kat-ossuary-niche-strip","gen2-kosti"),("kat-statue-king-top","kat-open-grimoire"),
+                ("d-seno","smiti"),("kat-floor-puddle","kat-floor-moss"),("zbroj-stojan","gen2-bedny")]
+        for i,(cx,cy) in enumerate(dict.fromkeys((r["x"],r["y"]) for r in rooms[4:])):
+            nearby={o["asset"] for o in new if abs(o["x"]-cx)<2 and abs(o["y"]-cy)<2}
+            self.assertTrue(set(themes[i%7]).issubset(nearby),(cx,cy,themes[i%7],nearby))
+        self.assertTrue(all(not o["blocks"] and not o["difficult"] and o["anim"] is False for o in new))
+        ground=[o for o in new if o["asset"] in ("kat-bone-scatter","kat-rubble-scatter","gen2-kosti","kat-floor-moss")]
+        self.assertGreater(len(ground),300)
+        self.assertTrue(all(o["z"]<0 for o in ground))
+        small=[(r["x"],r["y"]) for r in rooms[4:]]
+        for y,row in enumerate(m["mrizka"]):
+            for x,c in enumerate(row):
+                if c=="#" or x==0 or y==0 or x==79 or y==59:continue
+                if any(hx-1<x<hx+w and hy-1<y<hy+h for hx,hy,w,h,_ in HALLS):continue
+                if any(abs(x+.5-cx)<2.4 and abs(y+.5-cy)<2.4 for cx,cy in small):continue
+                if not any(m["mrizka"][y+dy][x+dx]=="#" for dx,dy in [(1,0),(-1,0),(0,1),(0,-1)]):continue
+                self.assertTrue(any((o["x"]-x-.5)**2+(o["y"]-y-.5)**2<16 for o in new),(x,y))
 
     def test_all_halls_and_corridors_connect_with_open_doors(self):
         m=generate();grid=m["mrizka"]

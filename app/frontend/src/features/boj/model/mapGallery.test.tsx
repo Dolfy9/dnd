@@ -45,7 +45,8 @@ describe("saved epic map gallery", () => {
     expect(renderToStaticMarkup(<MapWallLayer map={map} />)).toContain("wall.webp");
     expect(renderToStaticMarkup(<MapWallLayer map={{...map,steny:[]}} />)).toBe("");
     setManifests({}, {});
-    expect(renderToStaticMarkup(<MapWallLayer map={map} />)).toContain('stroke="#292524"');
+    const fallback=renderToStaticMarkup(<MapWallLayer map={map} />);
+    expect(fallback).toContain('data-joined-walls');expect(fallback).toContain('fill="#595953"');
   });
   it("paints crisp polygons directly and uses explicit alpha masks for soft paint", () => {
     setManifests({}, {floor:{id:"floor",nazev:"Podlaha",src:"floor.webp",cells:4}});
