@@ -101,9 +101,10 @@
       var brush = hitBrush(coastBrush, x, y);
       return brush ? brush.typ !== "jezero" : !lakes.some(function (a) { return inPoly(x, y, a.body); });
     }
-    var landD = (D.pevnina || []).filter(function (s) { return s.typ === "pevnina" || s.typ === "ostrov"; }).map(function (s) { return pathD(s.body, true); }).join(" ");
+    var landPaths = (D.pevnina || []).filter(function (s) { return s.typ === "pevnina" || s.typ === "ostrov"; }).map(function (s) { return pathD(s.body, true); });
+    var landD = landPaths.join(" ");
     svg._svShore = (D.pevnina || []).filter(function (s) { return s.typ === "pevnina" || s.typ === "ostrov"; }).map(function (s) { return s.body; });
-    o.push('<clipPath id="sv-souse"><path d="' + landD + '"/></clipPath></defs>');
+    o.push('<clipPath id="sv-souse">' + landPaths.map(function (d) { return '<path d="' + d + '"/>'; }).join("") + '</clipPath></defs>');
     o.push('<g data-atlas-base>');
     o.push('<image href="' + A + 'hloubka.jpg" width="' + W + '" height="' + H + '" preserveAspectRatio="none"/>');
     o.push('<rect width="' + W + '" height="' + H + '" fill="url(#sv-mp)" opacity="' + SEA.wave_opacity + '" style="mix-blend-mode:multiply"/>');

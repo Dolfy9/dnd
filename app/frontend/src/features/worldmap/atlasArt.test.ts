@@ -47,6 +47,20 @@ describe("painted atlas artwork", () => {
     expect(svg._svSpriteState!.sprites[0]).toMatchObject({ w: unit.w * 5, minScreen: unit.minScreen * 5 });
   });
 
+  it("clips rivers to a union of land rings even when a brush ring winds the other way", () => {
+    const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
+    new Function("window", "Image", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {});
+    const svg = { innerHTML: "", setAttribute() {} };
+    const { render } = renderer.MontelienSvet as { render: (element: typeof svg, geometry: object, places: object, root: string) => void };
+    render(svg, { sirka: 100, vyska: 100, rozptyl: false, pevnina: [
+      { typ: "pevnina", body: [[0, 0], [80, 0], [80, 80], [0, 80]] },
+      { typ: "pevnina", stetec: true, body: [[20, 20], [20, 40], [40, 40], [40, 20]] },
+    ], reky: [{ body: [[5, 30], [75, 30]] }] }, {}, "/");
+    const clip = svg.innerHTML.match(/<clipPath id="sv-souse">(.+?)<\/clipPath>/)?.[1];
+    expect(clip?.match(/<path /g)).toHaveLength(2);
+    expect(svg.innerHTML).toMatch(/clip-path="url\(#sv-souse\)"[^>]*><path d="M5,30/);
+  });
+
   it("retains asset and layer edits through undo and drafts and rejects an edited base", () => {
     const layer: ArtLayer = { id: "forts", nazev: "Pevnosti", viditelna: true, zamcena: false, kryti: .5 };
     const source = { places: [], territories: [], symbols: [], geometry: { symboly: [], vrstvy: [layer] } };
