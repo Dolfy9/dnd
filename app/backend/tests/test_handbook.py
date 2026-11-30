@@ -124,6 +124,26 @@ def test_index_class_mechanics_have_levels_and_subclass_sources_in_both_details(
     assert "téhož výbuchu na 15ft Cone" in catalog
 
 
+def test_index_class_preview_facts_do_not_imply_feature_levels():
+    catalog = c.get("/api/rules/class/Feywalker?html=true").json()["html"]
+    assert catalog == c.get("/api/prirucka/povolani/feywalker").json()["html"]
+    assert "Mechaniky bez ověřené úrovně" in catalog
+    assert "Feystep" in catalog
+    assert "class-drilldown-feywalker/" in catalog
+    assert "úplná tabulka postupu" in catalog
+    assert catalog.count("<td>neověřeno</td>") == 20
+    assert "<summary>Entropy</summary>" in catalog
+
+
+def test_magus_lists_all_release_subclasses_and_confirmed_feature_levels():
+    catalog = c.get("/api/rules/class/Magus?html=true").json()["html"]
+    assert catalog == c.get("/api/prirucka/povolani/magus").json()["html"]
+    assert catalog.count("<summary>") == 6
+    assert "<strong>Mystic Mark</strong>" in catalog
+    assert "<td>14</td><td><strong>Seal Fate</strong>" in catalog
+    assert "druhý neověřeno" in catalog
+
+
 @pytest.mark.parametrize(("name", "base", "subclass", "level", "feature", "source"), [
     ("Hedgewitch", "Uncanny Vitality", "Caustic Cauldron", 14, "Double, Double, Toil and Trouble", "HEDGEWITCH-5.5e-class.pdf"),
     ("Kindred", "Improved Feed", "Ventrue", 9, "Domineering Control", "ventrue-kindred-subclass-dnd-2024/"),

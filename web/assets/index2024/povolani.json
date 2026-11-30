@@ -104,7 +104,8 @@
     "rok": 2026,
     "url": "https://site.drivethrurpg.com/product/551426/Complete-Class-Compendium",
     "kategorie": "Třetí strany",
-    "licence": "Placené vydání. Otevřená licence k přetisku nebyla doložena."
+    "licence": "Placené vydání. Otevřená licence k přetisku nebyla doložena.",
+    "hit_die": 12
   },
   {
     "nazev": "Gemini",
@@ -202,7 +203,8 @@
     "rok": 2026,
     "url": "https://www.sterlingvermin.com/store/p/the-magus-class-55e",
     "kategorie": "Partnerské",
-    "licence": "Placené vydání. Otevřená licence k přetisku nebyla doložena."
+    "licence": "Placené vydání. Otevřená licence k přetisku nebyla doložena.",
+    "hit_die": 8
   },
   {
     "nazev": "Martyr",

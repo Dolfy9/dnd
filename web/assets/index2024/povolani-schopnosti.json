@@ -1314,6 +1314,203 @@
       }
     }
   },
+  "Bloodweaver": {
+    "prehled": {
+      "Bloodmakes a Bloodworkings": "Vlastní magie rozlišuje slabší Bloodmakes a silnější Bloodworkings; autor uvádí 63 voleb dohromady.",
+      "Zdroje magie": "Kouzlení často působí vlastní zranění. Postava může také proměnit HP nebo Hit Dice v další magické zdroje; směnné poměry a limity nejsou ověřené."
+    },
+    "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
+  },
+  "Diabolist": {
+    "prehled": {
+      "Povolávání": "Vedle stálých souputníků umí povolávat bytosti ke krátkým jednotlivým úkolům, místo aby každá dostala plný vlastní tah. Autor potvrzuje také rituální magii."
+    },
+    "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
+  },
+  "Doctor": {
+    "prehled": {
+      "Survival Prescriptive": "Skupina možností zaměřená na průzkum a přežití.",
+      "Manners of Fact": "Skupina možností zaměřená na společenské situace.",
+      "Léčení": "Základ třídy stojí na rychlém léčení; dosah, cena a typ akce nejsou v autorském přehledu uvedeny."
+    },
+    "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
+  },
+  "Exemplar": {
+    "prehled": {
+      "Strive points": "Body slouží k Dodge, k bonusům proti vybranému tvorovi, ke krátkodobým Temporary HP nebo k omezeným přehodům. Cena a obnova jednotlivých účinků nejsou ověřené.",
+      "Paragon features": "Výběr obranných či jiných výjimečných schopností doplňuje bojové manévry."
+    },
+    "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
+  },
+  "Feywalker": {
+    "prehled": {
+      "Feystep": "Krátká teleportace, jejíž dosah roste s úrovní.",
+      "Útoky a společník": "Třída postupně dosáhne až tří útoků a do této mechaniky zapojuje společníka podle zvolené Primal Sphere. Přesné rozdělení útoků není ověřené."
+    },
+    "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
+  },
+  "Freak": {
+    "prehled": {
+      "Adaptive Mutations a Transfigured Variations": "Dvě skupiny volitelných mutací určují další schopnosti postavy.",
+      "Odolnost": "Autor potvrzuje Hit Die d12, zvýšení AC a jednu Immunity; přesná hodnota AC a předmět Immunity nejsou ověřené."
+    },
+    "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
+  },
+  "Gemini": {
+    "prehled": {
+      "Mimikry": "Přebírá některé techniky nebo znalosti jiných tvorů.",
+      "Doublestones": "Kameny slouží k dorozumívání; další účinky závisejí na volbách.",
+      "Multiply": "Vytváření poloskutečných dvojníků nahrazuje běžný Extra Attack a spolupracuje s bojovými manévry. Na 18. úrovni lze vytvořit až devět dvojníků; při opětovném přiblížení na 10 mil + 1 míli za každý den existence se v poledne nebo o půlnoci vstřebají zpět i se vzpomínkami."
+    },
+    "omezeni": "Autor zveřejnil přehled mechanik a odkaz na úplnou ukázku. Podařilo se ověřit přehled, nikoli obsah odkazovaného PDF. Tabulka postupu a podrobnosti jednotlivých podpovolání zůstávají neověřené."
+  },
+  "Mad Scientist": {
+    "prehled": {
+      "Asistent a napodobení magie": "Začíná s věrným asistentem; účinky napodobující kouzla se později stávají nemagickými. Přesný práh není ověřený.",
+      "Scientific Gadgets, Worldly Aspirations a Voluntary Tics": "Volí přístroje, dlouhodobé projekty a zvláštní projevy. Autor uvádí přístroje pro oživování a projekty zahrnující přeměnu těla v robota."
+    },
+    "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
+  },
+  "Mechanic": {
+    "prehled": {
+      "Mechaframe": "Postava bojuje a překonává překážky pomocí upravované poháněné zbroje. Jednotlivé úpravy a jejich podmínky nejsou ověřené."
+    },
+    "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
+  },
+  "Occultist": {
+    "prehled": {
+      "Dark Strike": "Charakteristický útok doplňuje rychlejší pohyb a bojové manévry. Typ zranění a spouštěč nejsou ověřené."
+    },
+    "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
+  },
+  "Scrapper": {
+    "prehled": {
+      "Technologická zařízení": "Z rozebraných komponent staví nemagické nástroje a účinky. Získává také výhodu při návrhu vlastních melee a ranged weapons; konkrétní bonus není ověřený."
+    },
+    "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
+  },
+  "Speedster": {
+    "prehled": {
+      "Momentum a Swifts": "Focus se utrácí za mimořádná zrychlení či útoky. Počet bodů, obnova a typ akce nejsou ověřené.",
+      "Fleet Stunts a Accelerated Equilibriums": "Volitelné efekty rychlosti; autor uvádí sběr zpráv při průchodu městem či rychlé procházení knihovny."
+    },
+    "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
+  },
+  "Cartomancer": {
+    "prehled": {
+      "Card Casting": "Karty fungují jako zbraň i focus. Počet karet věnovaných z ruky ovlivňuje sílu kouzla. Vydavatel uvádí Arcane Erosion, Untouchable Ward a Bend Nature, neuvádí ale jejich náklady ani tabulku postupu."
+    },
+    "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
+  },
+  "Scourge": {
+    "prehled": {
+      "Strike Fear": "Základní nástroj třídy pro vyvolávání strachu a řízení bojiště. Veřejný komentář na stránce vydavatele uvádí použití jako Bonus Action po Attack action; přesný spouštěč, save DC, dosah a použití nejsou ověřené."
+    },
+    "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
+  },
+  "Magus": {
+    "zaklad": {
+      "1": {
+        "Esoteric Eye": "Za Bonus Action označíš viditelného tvora. Do konce příštího tahu máš proti němu Advantage na útoky s Magus spells a on má proti nim Disadvantage na saves. Použití podle INT modifieru, minimálně jedno; obnovíš jedno po Short Rest nebo všechna po Long Rest.",
+        "Weapon Mastery": "Vyber dvě zbraně, s nimiž máš proficiency; můžeš používat jejich mastery properties a výběr měnit po Long Rest."
+      },
+      "2": {
+        "Fighting Style": "Zvol Fighting Style feat nebo Mystic Warrior. Ten přidá INT modifier (minimálně +1) k CON saves na udržení Concentration. Při selhání získáš Temporary HP rovné dvojnásobku úrovně kouzla + INT modifier.",
+        "Mystic Mark": "Za Bonus Action utratíš slot pro připravené Magus spell úrovně 1+, které má casting time Action nebo Bonus Action. Vybereš Force nebo typ zranění kouzla. Aegis dá Resistance, Enspell dovolí nahradit typ zranění zbraně nebo Unarmed Strike. Současně lze mít jeden Aegis a jeden Enspell. Příslušná značka skončí po hodině nebo ji za Bonus Action uvolníš a kouzlo sešleš."
+      },
+      "3": {
+        "Magus Subclass": "Na 3. úrovni se přidáš k jednomu ze šesti řádů."
+      },
+      "5": {
+        "Arcane Ability": "Po neúspěšném ability checku přidáš INT modifier a úroveň nejvyššího neutraceného slotu. Další použití obnoví Short nebo Long Rest, nebo utracení slotu bez akce.",
+        "Sword and Sorcery": "V rámci Attack action, na kterou se neuplatní Extra Attack, můžeš seslat Magus cantrip s casting time Action. Při sesílání kouzla úrovně 1+ pomocí Magic action dovoluje vydavatel navázat jedním weapon attackem za Bonus Action."
+      },
+      "6": {
+        "Magical Recovery": "Po Short Rest obnovíš utracené sloty v součtu nejvýše poloviny úrovně Magus zaokrouhlené nahoru; žádný nesmí být úrovně 6 nebo vyšší. Jedno použití za Long Rest."
+      },
+      "9": {
+        "Rite of Return": "Pokud Mystic Mark skončí bez seslání uloženého kouzla, vrátí se utracený slot. Značku můžeš tímto způsobem ukončit za Bonus Action."
+      },
+      "10": {
+        "All-Seeing Eye": "Za Bonus Action a jedno použití Esoteric Eye získáš Truesight 60 ft na 10 minut. Během té doby můžeš Esoteric Eye používat bez utrácení jeho použití. Jednou za Long Rest."
+      },
+      "11": {
+        "Sigil Surge": "Aegis na začátku každého tvého tahu dává Temporary HP rovné úrovni utraceného slotu + INT modifier. Enspell přidá při zranění zbraní nebo Unarmed Strike 1d6 zvoleného typu."
+      },
+      "15": {
+        "Sorcerous Shielding": "Získáš Resistance k Force, Necrotic, Psychic nebo Radiant damage; volbu smíš měnit na začátku každého svého tahu. Máš Advantage na saves proti kouzlům a spell attacks proti tobě mají Disadvantage."
+      },
+      "18": {
+        "Spell Surge": "Vyber Magus spell úrovně 6. Jednou za Long Rest je sešleš bez slotu a obnovíš jeden slot nejvýše 5. úrovně."
+      },
+      "20": {
+        "Archmagus": "INT a zvolený STR nebo DEX stoupnou o 2, nejvýše na 23. Magical Recovery má dvě použití za Long Rest."
+      }
+    },
+    "omezeni": "Veřejné zdroje dokládají zde uvedené úrovně. Úplná tabulka Spellcasting a úplný seznam rysů a omezení všech řádů nejsou ověřené. Veřejný přehled si protiřečí v druhém Saving Throw Proficiency.",
+    "podtridy": {
+      "Sidereal Cabal": {
+        "url": "https://www.belloflostsouls.net/2026/10/dd-the-sidereal-cabal-magus-combat-divination-in-action.html",
+        "schopnosti": [
+          [
+            3,
+            "Starlit Sight",
+            "Získáš Darkvision 60 ft, nebo rozšíříš stávající dosah o 60 ft; získáš Perception proficiency, případně Expertise. Po Long Rest hodíš jeden d20 a jeho výsledek můžeš použít bez akce místo hodu způsobem obdobným Portent."
+          ],
+          [
+            3,
+            "Sidereal Cabal Magic",
+            "Přidává kouzla řádu včetně Bane, Bless, Augury, Mind Spike, Haste, Slow, Dream a Scrying. Úplný rozpis podle úrovní není ověřený."
+          ],
+          [
+            7,
+            "Celestial Clockwork Control",
+            "Za spell slot zvýšíš nebo snížíš D20 Test o úroveň slotu. Dosah, načasování a další omezení nejsou ověřené."
+          ],
+          [
+            14,
+            "Seal Fate",
+            "U blízkého tvora s Advantage nebo Disadvantage použiješ tři d20 namísto dvou. Advantage bere nejvyšší a Disadvantage nejnižší. Ověřená je obnova při Short Rest, nikoli přesný dosah."
+          ],
+          [
+            20,
+            "Starfinder",
+            "Seal Fate má tři použití; Short Rest vrací jedno. Selenite Spell Surge dovoluje seslat mimo jiné True Seeing. Úplný seznam a limity nejsou ověřené."
+          ]
+        ]
+      },
+      "Knights Stygian": {
+        "url": "https://www.cbr.com/dnd-5e-magus-subclasses-partnered-content/",
+        "schopnosti": [
+          [
+            3,
+            "Obsidian Mark",
+            "Řád propojuje temnou magii s posílením melee útoků a vlastním léčením za Hit Dice. Přesné náklady, spouštěče a limity nejsou ověřené."
+          ],
+          [
+            20,
+            "Darkest Knight",
+            "Zdroj potvrzuje název a úroveň; přesná mechanika není ověřená."
+          ]
+        ]
+      },
+      "Shadow Court": {
+        "url": "https://www.cbr.com/dnd-5e-magus-subclasses-partnered-content/",
+        "schopnosti": [
+          [
+            3,
+            "Shadow Court Magic",
+            "Řád získává vlastní magii; přesný seznam a změny s úrovní nejsou ověřené."
+          ],
+          [
+            20,
+            "Enshadowed Sifu",
+            "Přidává silné efekty iluzí a kontroly; konkrétní kouzla a omezení nejsou ověřené."
+          ]
+        ]
+      }
+    }
+  },
   "Legendary Samurai": {
     "zaklad": {
       "1": {

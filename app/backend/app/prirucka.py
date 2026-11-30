@@ -348,6 +348,12 @@ def _index_class_html(d: dict, lang: str) -> str:
     levels = d.get("stupne", {})
     mechanical = d.get("schopnosti_index", {})
     base = mechanical.get("zaklad", {})
+    overview = mechanical.get("prehled", {})
+    coverage = mechanical.get("omezeni")
+    overview_html = ""
+    if overview:
+        overview_title = "Mechanics without a verified level" if en else "Mechaniky bez ověřené úrovně"
+        overview_html = f"<h3>{overview_title}</h3>" + _props(list(overview.items()))
     missing = ("Detailed mechanics not verified." if en else "Podrobná mechanika není ověřená.")
     progress = []
     for level in range(1, 21):
@@ -378,6 +384,8 @@ def _index_class_html(d: dict, lang: str) -> str:
                  "Podrobná mechanika není ověřená u všech uvedených schopností.")
     return (f"<p>{label}: <strong>{esc(d['zdroj'])}</strong>.</p>"
             + f"<p>{esc(d['koncept'])}</p>" + _props(fields)
+            + (f"<p>{esc(coverage)}</p>" if coverage else "")
+            + overview_html
             + f'<h3 id="postup">{"Class progression" if en else "Postup povolání"}</h3>'
             + (f"<p>{base_note}</p>" if levels and not base else "")
             + _index_feature_table(progress, en)

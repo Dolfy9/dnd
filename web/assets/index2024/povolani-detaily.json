@@ -42,7 +42,12 @@
     "koncept": "Bloodweaver se učí zacházet s krví jako s nástrojem magie. Není nutně jen ničitelem: tento koncept zahrnuje také léčitele a postavy, které obracejí krevní magii proti nepřátelům skrze kletby. Do temné fantasy dobře zapadne otázka, jakou hranici je takový mág ochoten překročit při ochraně druhých.",
     "citace": {
       "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
-      "https://mikemyler.com/2026/01/16/class-drilldown-bloodweaver/": "Představení povolání od autora"
+      "https://mikemyler.com/2026/01/16/class-drilldown-bloodweaver/": "Autorský přehled mechanik — Mike Myler"
+    },
+    "podtridy_index": {
+      "Bloodbinder": "Léčí zranění pomocí krevní magie.",
+      "Crimson Witch": "Používá krevní magii k sesílání kleteb.",
+      "Scarlet Reaper": "Tvaruje krev jako útočnou zbraň."
     }
   },
   "Captain": {
@@ -177,50 +182,77 @@
     "koncept": "Diabolist buduje svou moc skrze dohody s obyvateli jiných sfér. Místo jediné smlouvy s patronem má v centru pozornosti síť závazků a služebníků, které může přivolat na pomoc. Nejistota, kdo v této síti opravdu drží otěže, dává postavě prostor v hororu i černé komedii.",
     "citace": {
       "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
-      "https://mikemyler.com/2026/01/17/class-drilldown-diabolist/": "Představení povolání od autora"
+      "https://mikemyler.com/2026/01/17/class-drilldown-diabolist/": "Autorský přehled mechanik — Mike Myler"
+    },
+    "podtridy_index": {
+      "Demonist": "Opírá se o bytosti z Abyss.",
+      "Infernalist": "Velí bytostem z Hell.",
+      "Psychopomp": "Provází mezi životem a smrtí.",
+      "Voidfallen": "Povolává bytosti z prostoru Beyond."
     }
   },
   "Doctor": {
     "koncept": "Doctor je ranhojič bez nutnosti božského povolání. Léčení opírá o znalost těla a o vybavení, nikoli o víru ve zvoleného patrona. Může se vyprofilovat například jako chemik, praktický lékař nebo chirurg.",
     "citace": {
-      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native"
+      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
+      "https://mikemyler.com/2026/01/18/class-drilldown-doctor/": "Autorský přehled mechanik — Mike Myler"
     },
     "podtridy_index": {
-      "Chemist": "Léčí pomocí chemických přípravků.",
-      "General Practitioner": "Zaměřuje se na všestrannou lékařskou péči.",
-      "Surgeon": "Spoléhá na chirurgické zákroky."
+      "Chemist": "Kombinuje bojové manévry s přípravou sér.",
+      "General Practitioner": "Kombinuje bojové manévry s léčením na dálku.",
+      "Surgeon": "Instaluje kybernetické náhrady a své lékařské znalosti využívá i k útoku."
     }
   },
   "Exemplar": {
     "koncept": "Exemplar míří k hrdinství v duchu eposů a mýtů. Příběh takové postavy se může točit kolem přísah, výjimečné zbraně nebo božského původu. Nejlépe vynikne v družině, která chce své postavy stavět před slavné zkoušky i před důsledky jejich slibů.",
     "citace": {
-      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native"
+      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
+      "https://mikemyler.com/2026/01/19/class-drilldown-exemplar/": "Autorský přehled mechanik — Mike Myler"
+    },
+    "podtridy_index": {
+      "Disciple": "Čerpá schopnosti z přísah.",
+      "Enchanted Warrior": "Bojuje s mocnými magickými zbraněmi.",
+      "Epic Hero": "Směřuje k polobožským schopnostem.",
+      "People’s Champion": "Jedná po boku věrného společníka.",
+      "Slayer": "Specializuje se na lov nestvůr."
     }
   },
   "Feywalker": {
     "koncept": "Feywalker staví postavu na pomezí obyčejného světa a říše víl. Některé pojetí zdůrazňuje zvířecího společníka, jiné divokou povahu vílího světa nebo živou zeleň. Dobrý příběhový háček je slib, který postava dala bytosti z druhé strany a jehož cenu teprve poznává.",
     "citace": {
-      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native"
+      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
+      "https://mikemyler.com/2026/01/20/class-drilldown-feywalker/": "Autorský přehled mechanik — Mike Myler"
+    },
+    "podtridy_index": {
+      "Beasts": "Bojuje se zvířecím společníkem.",
+      "Entropy": "Společník typu Fey se určuje náhodně; příklady autora jsou Blink Dog, Dryad a Sprite.",
+      "Plants": "Bojuje po boku rostlinného společníka."
     }
   },
   "Freak": {
     "koncept": "Freak má za sebou proměnu, po níž už jeho tělo nereaguje jako dřív. Stejný motiv dovoluje hrát děsivou mutaci i ochránce, který svou nepřirozenou sílu obrací proti větším hrozbám. Hodí se k příběhům, kde důsledky nehody či pokusu nelze jednoduše odkouzlit.",
     "citace": {
       "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
-      "https://mikemyler.com/2026/01/21/class-drilldown-freak/": "Představení povolání od autora"
+      "https://mikemyler.com/2026/01/21/class-drilldown-freak/": "Autorský přehled mechanik — Mike Myler"
     },
     "podtridy_index": {
-      "Hulking": "Rozvíjí podobu mohutného mutanta."
-    }
+      "Bizarre": "Volí neobvyklé tělesné proměny.",
+      "Frenetic": "Využívá rychlost a neklid mutantní postavy.",
+      "Hulking": "Staví na tělesné odolnosti a síle."
+    },
+    "core": {}
   },
   "Gemini": {
     "koncept": "Gemini je bojovník, jehož druhé já může jednat po jeho boku. Vztah mezi postavou a dvojníkem je dost pružný na to, aby představoval dva věky, dvě stránky povahy nebo dvě rozdílné podoby moci. V družině tak nejde jen o další meč, ale také o volbu, která tvář postavy v dané chvíli promluví.",
     "citace": {
       "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
-      "https://mikemyler.com/2026/01/22/class-drilldown-gemini/": "Představení povolání od autora"
+      "https://mikemyler.com/2026/01/22/class-drilldown-gemini/": "Autorský přehled mechanik — Mike Myler"
     },
     "podtridy_index": {
-      "Reluctant Hero": "Staví proti sobě strach a odvahu dvou podob postavy."
+      "Atavist": "Po Long Rest střídá mladou a starou podobu.",
+      "Equalist": "Staví proti sobě fyzické a mentální schopnosti.",
+      "Nychthemeron": "Střídá denní sílu a noční nenápadnost.",
+      "Reluctant Hero": "Střídá strach a odvahu; jedna z poloh odolává vnějšímu donucení."
     }
   },
   "Gunslinger": {
@@ -457,11 +489,48 @@
   "Mad Scientist": {
     "koncept": "Mad Scientist kombinuje techniku s obory, do nichž by opatrný badatel nezasahoval. Postava může být nepříjemný génius, který se přidal na správnou stranu, nebo člověk zkoušející napravit vlastní selhání. Jeho výstřední vynálezy zapadnou zvlášť dobře do pulpové či technologicky laděné fantasy.",
     "citace": {
-      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native"
+      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
+      "https://mikemyler.com/2026/01/23/class-drilldown-mad-scientist/": "Autorský přehled mechanik — Mike Myler"
+    },
+    "podtridy_index": {
+      "Engineer of Evil": "Využívá slabiny protivníka.",
+      "Fleshworker": "Mění tělo nebo obrací jeho zranitelnost proti němu.",
+      "Trickster": "Spoléhá na matení protivníka a herní výbuchy."
     }
   },
   "Magus": {
-    "koncept": "Magus je šermíř či jiný ozbrojený bojovník, který propojuje zbraň s kouzly v jednom rytmu. Mystické značky a sigily mu dávají možnost přizpůsobit magii příštímu střetu. Jeho pojetí se nemusí omezit na boj s mečem: vydavatel ukazuje směry od temné magie po astrologii."
+    "koncept": "Magus je šermíř či jiný ozbrojený bojovník, který propojuje zbraň s kouzly v jednom rytmu. Mystické značky a sigily mu dávají možnost přizpůsobit magii příštímu střetu. Jeho pojetí se nemusí omezit na boj s mečem: vydavatel ukazuje směry od temné magie po astrologii.",
+    "citace": {
+      "https://www.dndbeyond.com/forums/d-d-beyond-general/release-issues-support/244760-the-magus-class-issues-and-support-thread": "Poznámky k vydání a seznam řádů — D&D Beyond",
+      "https://dungeonsanddragonsfan.com/dnd-magus-class/": "Veřejný přehled schopností — Dungeons and Dragons Fan"
+    },
+    "core": {
+      "Primary Ability": "Intelligence",
+      "Saving Throw Proficiencies": "Intelligence; druhý neověřeno",
+      "Armor Training": "Light, Medium a Shields",
+      "Weapon Proficiencies": "Simple a Martial"
+    },
+    "stupne": {
+      "1": "Esoteric Eye, Weapon Mastery",
+      "2": "Fighting Style, Mystic Mark",
+      "3": "Magus Subclass",
+      "5": "Arcane Ability, Sword and Sorcery",
+      "6": "Magical Recovery",
+      "9": "Rite of Return",
+      "10": "All-Seeing Eye",
+      "11": "Sigil Surge",
+      "15": "Sorcerous Shielding",
+      "18": "Spell Surge",
+      "20": "Archmagus"
+    },
+    "podtridy_index": {
+      "Arcane Order": "Teleportuje se a přesměrovává útoky určené spojencům. Eldritch Eye z Mystic Insights dovoluje za Bonus Action použít jednu ze dvou voleb kouzel, které sdílejí počet použití. Přesná úroveň, kouzla a obnova nejsou ověřené.",
+      "Heaven’s Guard": "Kombinuje ochranu štítem, léčení a krátký okřídlený let. Best Offense z Heavensent vyžaduje Shield; konkrétní bonus a úroveň nejsou ověřené.",
+      "Knights Stygian": "Utrácí vlastní Hit Dice za temnou magii a obživu v boji.",
+      "Shadow Court": "Využívá Stealth, Thieves’ Tools a Unarmed Strikes pro přepady.",
+      "Sidereal Cabal": "Čte hvězdy a podle předpovědí upravuje výsledky situací.",
+      "Sylvan Circle": "Chrání přírodní tvory a doplňuje výzbroj přírodní magií. Veřejný přehled potvrzuje přeměnu v Beast na 7. úrovni a léčivou auru na 14.; poznámky D&D Beyond uvádějí Nature’s Mask, která mění trvání a Concentration kouzla, a Font of Life využívající INT modifier. Úplné účinky a omezení nejsou ověřené."
+    }
   },
   "Martyr": {
     "koncept": "Martyr bere utrpení na sebe, aby ochránil ostatní. Je to ozbrojený nositel božské moci, který vedle boje umí léčit a jehož schopnosti se točí kolem ceny za vlastní zásah. Při hře stojí za otázku, za koho je postava ochotna tuto cenu platit.",
@@ -504,7 +573,13 @@
   "Mechanic": {
     "koncept": "Mechanic je vynálezce, jehož nejvýraznějším dílem je výstroj, do níž sám nastupuje. Rozdílné druhy zbroje mění, jak chce postava v boji pomáhat. Dobře funguje jako chráněný člen první linie i jako příběh o tom, komu bude nebezpečná technologie sloužit.",
     "citace": {
-      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native"
+      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
+      "https://mikemyler.com/2026/01/24/class-drilldown-mechanic/": "Autorský přehled mechanik — Mike Myler"
+    },
+    "podtridy_index": {
+      "Light Specialization": "Upřednostňuje obratnost a pohyb v exoskeletu.",
+      "Medium Specialization": "Získává ochranu před radiací a zlepšuje kritické zásahy; přesné podmínky nejsou ověřené.",
+      "Heavy Specialization": "Mění zbroj v odolný bojový stroj."
     }
   },
   "Necromancer": {
@@ -548,7 +623,16 @@
   "Occultist": {
     "koncept": "Occultist se nezajímá o monstra jen z odstupu: láká ho stát se něčím podobným. Jeho proměny mohou mířit k nemrtvým, stínům i bytostem z jiných sfér. V gotické hře tak nabízí postavu rozkročenou mezi touhou po moci a obavou, co tato moc udělá s její lidskostí.",
     "citace": {
-      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native"
+      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
+      "https://mikemyler.com/2026/01/25/class-drilldown-occultist/": "Autorský přehled mechanik — Mike Myler"
+    },
+    "podtridy_index": {
+      "Abomination": "Přijímá podobu oživeného mrtvého.",
+      "Horror": "Využívá psionické schopnosti.",
+      "Nightmare": "Čerpá ze stínů.",
+      "Ooze": "Přetváří se v beztvarou bytost.",
+      "Vampire": "Osvojuje si schopnosti upířího predátora.",
+      "Werecreature": "Přijímá jednu z pěti forem lykantropie; jejich seznam není ověřený."
     }
   },
   "Psion": {
@@ -649,7 +733,13 @@
   "Scrapper": {
     "koncept": "Scrapper si pomáhá konstrukty a podomácku upravenou technikou. Je to postava do světa, kde se vznešená magie potkává s párou, provizorními opravami a použitelným šrotem. Na výpravě se nejlépe cítí tam, kde je třeba něco přestavět, obejít nebo rozpohybovat.",
     "citace": {
-      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native"
+      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
+      "https://mikemyler.com/2026/01/26/class-drilldown-scrapper/": "Autorský přehled mechanik — Mike Myler"
+    },
+    "podtridy_index": {
+      "Roboranger": "Specializuje se na boj s Constructs.",
+      "Trapper": "Nasazuje bojové věže.",
+      "Weaponeer": "Staví a upravuje výzbroj."
     }
   },
   "Sigilsmith": {
@@ -694,7 +784,13 @@
   "Speedster": {
     "koncept": "Speedster staví hrdinství na tom, že dorazí tam, kde je zapotřebí, dřív než ostatní. Rychlost tu není jen doplněk postavy: kolem ní se točí její bojový projev i dobrodružné situace. V klasické fantasy může jeho talent působit jako dar boha cest, v pulpové hře jako výsledek podivné nehody.",
     "citace": {
-      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native"
+      "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
+      "https://mikemyler.com/2026/01/27/class-drilldown-speedster/": "Autorský přehled mechanik — Mike Myler"
+    },
+    "podtridy_index": {
+      "Deft Dodger": "Sází na úhyb a předbíhání protivníka.",
+      "Marathoner": "Sdílí rychlost se spojenci.",
+      "Quick Killer": "Využívá rychlost k posílení útoků."
     }
   },
   "Vagabond": {
