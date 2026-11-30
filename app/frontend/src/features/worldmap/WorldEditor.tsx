@@ -488,6 +488,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
                 const applied = correctionTarget(entry, records, entry.nova);
                 const reverted = applied < 0 ? correctionTarget(entry, records, entry.puvodni) : -1;
                 const proposed = applied >= 0 ? draft[key][applied] : undefined;
+                const locked = !places && applied >= 0 && layers.some(layer => layer.id === symbolLayer(records[applied]) && layer.zamcena);
                 const status = proposed ? (samePoint(proposed, entry.puvodni) ? "Vráceno v konceptu" : "Jiný návrh v konceptu")
                   : applied >= 0 ? "Použito" : reverted >= 0 ? "Původní poloha" : "Poloha se mezitím změnila";
                 return <li key={i}>
@@ -497,7 +498,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
                   <small>{entry.duvod}</small>
                   {applied >= 0 && <div>
                     <button className="me-btn sm" aria-label={`Zobrazit: ${entry.nazev}`} onClick={() => map.panTo(toLL(proposed ?? entry.nova))}><LocateFixed size={14} /></button>
-                    <button className="me-btn sm" disabled={saving || !!proposed} onClick={() => {
+                    <button className="me-btn sm" disabled={saving || !!proposed || locked} title={locked ? "Vrstva ilustrace je zamčená" : undefined} onClick={() => {
                       if (places || !draft.geometry?.symboly) {
                         setHistory(old => addStep(old, applyPosition(old.current, applied, entry.nova, entry.puvodni, key)));
                       } else {
