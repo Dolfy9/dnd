@@ -7,7 +7,7 @@ import { useApp, isEditor } from "../store";
 import { toast, confirmDialog } from "../components/ui";
 import { Layers, Map as MapIcon, MapPinPlus, PencilLine, Plus, Ruler, Search } from "lucide-react";
 import EntityPicker from "../components/EntityPicker";
-import { addWorldPlaces } from "../features/worldmap/places";
+import { addWorldPlaces, type WorldPlace } from "../features/worldmap/places";
 import WorldEditor, { type WorldEditorBridge } from "../features/worldmap/WorldEditor";
 import type { GeometryChanges } from "../features/worldmap/draft";
 import { satelliteBrushImage } from "../features/worldmap/satelliteBrush";
@@ -71,8 +71,8 @@ export default function Mapa() {
   const [atlasEditor, setAtlasEditor] = useState(false);
   const [actionsOpen, setActionsOpen] = useState(false);
   const editorBridge = useRef<WorldEditorBridge | null>(null);
-  const previewGeometry = useCallback((changes?: GeometryChanges) => {
-    (ref.current as any)?._previewGeometry?.(changes);
+  const previewGeometry = useCallback((changes?: GeometryChanges, places?: WorldPlace[]) => {
+    (ref.current as any)?._previewGeometry?.(changes, places);
   }, []);
   const [baseNames, setBaseNames] = useState<string[]>([]);
   const [baseName, setBaseName] = useState("Atlas (z dat)");
@@ -289,12 +289,6 @@ export default function Mapa() {
       const atlasPlaces = { sirka: W, vyska: H, mista: M.mista, separatePlaceLayer: true, illustratePlaces: !!satellite };
       window.MontelienSvet.render(svgEl, D, atlasPlaces, WEB);
       paintTerrain(D.pevnina, D.oblasti);
-      (el as any)._previewGeometry = (changes?: GeometryChanges) => {
-        const next = { ...D, ...changes };
-        window.MontelienSvet.render(svgEl, next, atlasPlaces, WEB);
-        paintTerrain(next.pevnina, next.oblasti);
-        refreshLabels();
-      };
       refreshLabels();
 
       // kontext pro editor atlasu (MontelienSvet.editor)
@@ -318,19 +312,38 @@ export default function Mapa() {
           const rings = pasAreas(z).map((r) => r.map(toLL));
           if (rings.length) L.polygon(rings, { ...style, stroke: false, fillColor: stateColor(z), fillOpacity: .10, fillRule: "evenodd" }).addTo(satTerritories);
         }
-        for (const r of D.reky || []) {
+      }
+      let lastLines: GeometryChanges = {};
+      const paintLines = (next: GeometryChanges) => {
+        if (!satellite || (next.reky === lastLines.reky && next.cesty === lastLines.cesty && next.hranice === lastLines.hranice)) return;
+        lastLines = { reky: next.reky, cesty: next.cesty, hranice: next.hranice };
+        satFeatures.clearLayers(); satBorders.clearLayers();
+        for (const r of next.reky || []) {
           if (r.typ !== "hreben") L.polyline(r.body.map(toLL), { ...style, color: "#92d6dc", opacity: .85, weight: 1.45 }).addTo(satFeatures);
         }
-        for (const r of D.cesty || []) {
+        for (const r of next.cesty || []) {
           const points = r.body.map(toLL), trail = r.typ === "stezka";
           const dashArray = trail ? "3 4" : undefined;
           L.polyline(points, { ...style, color: "#31261c", opacity: .68, weight: trail ? 2 : 3.3, dashArray }).addTo(satFeatures);
           L.polyline(points, { ...style, color: r.typ === "most" ? "#f1c79a" : "#e9d091", opacity: .88, weight: trail ? 1 : 1.6, dashArray }).addTo(satFeatures);
         }
-        for (const r of D.hranice || []) {
+        for (const r of next.hranice || []) {
           L.polyline(r.body.map(toLL), { ...style, color: "#f6d498", opacity: .54, weight: 1.4, dashArray: r.carkovana || r.navrh ? "4 5" : undefined }).addTo(satBorders);
         }
-      }
+      };
+      paintLines(D);
+      let lastPlaces = M.mista;
+      (el as any)._previewGeometry = (changes?: GeometryChanges, places?: WorldPlace[]) => {
+        const next = { ...D, ...changes }, records = places ?? M.mista;
+        if (records !== lastPlaces) {
+          lastPlaces = records;
+          worldPlaces.setItems(records);
+        }
+        window.MontelienSvet.render(svgEl, next, { ...atlasPlaces, mista: records }, WEB);
+        paintTerrain(next.pevnina, next.oblasti);
+        paintLines(next);
+        refreshLabels();
+      };
       byName.current = {};
       (M.mista || []).forEach((m: any) => {
         byName.current[m.nazev.toLowerCase()] = { m };

@@ -2,7 +2,7 @@ import L from "leaflet";
 
 export interface WorldPlace {
   nazev: string; x: number; y: number; typ: string; jistota: string;
-  odkaz?: string; pozn?: string; hlavni_mesto?: boolean; popisek?: object;
+  odkaz?: string; pozn?: string; hlavni_mesto?: boolean; popisek?: { text?: string; skryt?: boolean };
 }
 
 export function placeKind({ typ, nazev, hlavni_mesto, pozn }: WorldPlace) {
@@ -59,17 +59,19 @@ const minZoom: Record<string, number> = { capital: 0, castle: 0, town: 0, port: 
 
 export function addWorldPlaces(map: L.Map, items: WorldPlace[], height: number, onSelect: (p: WorldPlace) => void) {
   const markers = L.layerGroup().addTo(map), labels = L.layerGroup().addTo(map);
-  const points = items.map((p, id) => {
+  function makePoints(records: WorldPlace[]) { return records.map((p, id) => {
     const kind = placeKind(p), ll: L.LatLngTuple = [height - p.y, p.x];
     const pin = L.marker(ll, { icon: placeIcon(p), title: p.nazev, alt: p.nazev, zIndexOffset: kind === "village" ? 0 : 100 });
     if (kind !== "territory") pin.addTo(markers).on("click", () => onSelect(p));
     const text = document.createElement("span");
     text.className = `world-label-text world-label-${kind}`;
-    text.textContent = kind === "territory" ? p.nazev.toLocaleUpperCase("cs") : p.nazev;
+    const caption = p.popisek?.text || p.nazev;
+    text.textContent = kind === "territory" ? caption.toLocaleUpperCase("cs") : caption;
     const label = L.marker(ll, { icon: L.divIcon({ html: text, className: "world-label", iconSize: [0, 0] }),
       interactive: false, keyboard: false, pane: "world-labels" });
     return { p, id, kind, ll, pin, text, label };
-  });
+  }); }
+  let points = makePoints(items);
   let shown = true, names = true;
   let fitZoom = 0;
   const widths = new Map<number, [number, number]>();
@@ -88,7 +90,7 @@ export function addWorldPlaces(map: L.Map, items: WorldPlace[], height: number, 
       const { x, y } = map.latLngToContainerPoint(ll), radius = kind === "village" ? 8 : kind === "territory" ? 0 : 11;
       if (x < -12 || y < -12 || x > size.x + 12 || y > size.y + 12) continue;
       if (radius) boxes.push([x - radius, y - radius, x + radius, y + radius]);
-      if (zoom + .01 < minZoom[kind] || (kind === "village" && p.nazev === "Sídlo (bez jména)")) continue;
+      if (p.popisek?.skryt || zoom + .01 < minZoom[kind] || (kind === "village" && p.nazev === "Sídlo (bez jména)" && !p.popisek?.text)) continue;
       let dimensions = widths.get(id);
       if (!dimensions) {
         measure.replaceChildren(text.cloneNode(true));
@@ -112,6 +114,11 @@ export function addWorldPlaces(map: L.Map, items: WorldPlace[], height: number, 
   document.fonts?.addEventListener("loadingdone", onFonts);
   map.once("unload", () => document.fonts?.removeEventListener("loadingdone", onFonts));
   return {
+    setItems(records: WorldPlace[]) {
+      widths.clear(); markers.clearLayers();
+      points = makePoints(records);
+      update();
+    },
     setVisibility(places: boolean, popisky: boolean) {
       shown = places; names = popisky;
       if (shown) markers.addTo(map); else markers.remove();

@@ -1,8 +1,9 @@
 import type { Border, Point, Territory, WorldGeometry } from "./audit";
+import type { WorldPlace } from "./places";
 import { affectedBorders } from "./territories";
 
-export type GeometryChanges = Pick<WorldGeometry, "symboly" | "vrstvy" | "oblasti" | "pevnina">;
-export type Draft = { positions: Record<number, Point>; symbols: Record<number, Point>; offsets: Record<number, Point>; notes: Record<number, string>; geometry?: GeometryChanges };
+export type GeometryChanges = Pick<WorldGeometry, "symboly" | "vrstvy" | "oblasti" | "pevnina" | "hranice" | "cesty" | "reky">;
+export type Draft = { positions: Record<number, Point>; symbols: Record<number, Point>; offsets: Record<number, Point>; notes: Record<number, string>; geometry?: GeometryChanges; placeList?: WorldPlace[] };
 export type History = { past: Draft[]; current: Draft; future: Draft[] };
 export const emptyDraft = (): Draft => ({ positions: {}, symbols: {}, offsets: {}, notes: {} });
 export const newHistory = (current = emptyDraft()): History => ({ current, past: [], future: [] });
@@ -47,7 +48,8 @@ function recordBase(source: DraftSource, layer: RecordLayer, index: number) {
   if (layer !== "offsets" || !record) return JSON.stringify(record);
   const territory = territoryGeometry(source.territories[index]);
   const borders = affectedBorders(source.borders ?? [], territory.nazev);
-  return JSON.stringify([territory, borders.map(border => JSON.stringify(border.body)).sort()]);
+  return JSON.stringify([territory, borders.map(border => JSON.stringify(border.junctionStart || border.junctionEnd
+    ? { body: border.body, junctionStart: border.junctionStart, junctionEnd: border.junctionEnd } : border.body)).sort()]);
 }
 
 function savedRecordBase(layer: RecordLayer, base: unknown) {
@@ -56,7 +58,8 @@ function savedRecordBase(layer: RecordLayer, base: unknown) {
     const [record, borders] = JSON.parse(base);
     return JSON.stringify([territoryGeometry(record), borders.map((border: string) => {
       const geometry = JSON.parse(border);
-      return Array.isArray(geometry) ? border : JSON.stringify(geometry.body);
+      return Array.isArray(geometry) ? border : JSON.stringify(geometry.junctionStart || geometry.junctionEnd
+        ? { body: geometry.body, junctionStart: geometry.junctionStart, junctionEnd: geometry.junctionEnd } : geometry.body);
     }).sort()]);
   } catch {
     return base;
@@ -69,7 +72,7 @@ export function serializeDraft(source: DraftSource, draft: Draft) {
   ]));
   const geometryBases = Object.fromEntries(Object.keys(draft.geometry ?? {}).map(key =>
     [key, baseSignature(source.geometry?.[key as keyof GeometryChanges] ?? [])]));
-  return JSON.stringify({ bases, draft, geometryBases });
+  return JSON.stringify({ bases, draft, geometryBases, placeBase: draft.placeList ? baseSignature(source.places) : undefined });
 }
 
 export function restoreDraft(key: string, source: DraftSource): { draft: Draft; stale: number } {
@@ -95,6 +98,14 @@ export function restoreDraft(key: string, source: DraftSource): { draft: Draft; 
       if (Array.isArray(value) && saved.geometryBases?.[layer] === baseSignature(source.geometry?.[layer] ?? [])) {
         draft.geometry = { ...draft.geometry, [layer]: value };
       } else stale++;
+    }
+    if (Array.isArray(saved?.draft?.placeList)) {
+      if (saved.placeBase === baseSignature(source.places)) {
+        draft.placeList = saved.draft.placeList;
+        stale -= Object.keys(saved.draft.positions ?? {}).length - Object.keys(draft.positions).length;
+        draft.positions = saved.draft.positions ?? {};
+      }
+      else stale++;
     }
     return { draft, stale };
     function restoreLayer<K extends RecordLayer>(layer: K): Draft[K] {

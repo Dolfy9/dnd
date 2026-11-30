@@ -37,9 +37,9 @@ describe("map audit suggestions", () => {
 describe("territory translations", () => {
   it("keeps all three borders at the Khearaz junction attached", () => {
     const borders: Border[] = [
-      { pozn: "hranice Khearaz / Mönohen", body: [[1457, 689], [1604, 484]] },
-      { pozn: "hranice Khearaz / Banerbo", body: [[1499, 459], [1603, 484]] },
-      { pozn: "hranice Mönohen / Banerbo", body: [[1604, 484], [1650, 450], [1716, 413]] },
+      { pozn: "hranice Khearaz / Mönohen", junctionEnd: "triple", body: [[1457, 689], [1604, 484]] },
+      { pozn: "hranice Khearaz / Banerbo", junctionEnd: "triple", body: [[1499, 459], [1604, 484]] },
+      { pozn: "hranice Mönohen / Banerbo", junctionStart: "triple", body: [[1604, 484], [1650, 450], [1716, 413]] },
     ];
     const translated = moveBorders(borders, [{ nazev: "Khearaz" }], { 0: [10, 20] });
     expect(translated.map(b => b.body)).toEqual([
@@ -48,14 +48,14 @@ describe("territory translations", () => {
     expect(borders[2].body[0]).toEqual([1604, 484]);
   });
   it("clips the passed vertices when Khearaz moves seven pixels north", () => {
-    const direct: Border = { pozn: "hranice Khearaz / Mönohen", body: [[1457, 689], [1604, 484]] };
-    const neighbour: Border = { pozn: "hranice Mönohen / Banerbo",
+    const direct: Border = { pozn: "hranice Khearaz / Mönohen", junctionEnd: "triple", body: [[1457, 689], [1604, 484]] };
+    const neighbour: Border = { pozn: "hranice Mönohen / Banerbo", junctionStart: "triple",
       body: [[1604, 484], [1604, 484], [1604, 483], [1604, 482], [1604, 477], [1605, 477], [1606, 476], [1716, 413]] };
     const countries = [{ nazev: "Khearaz" }];
     const offset: Record<number, [number, number]> = { 0: [0, -7] };
     const expected = [[1604, 477], [1605, 477], [1606, 476], [1716, 413]];
     expect(moveBorders([direct, neighbour], countries, offset)[1].body).toEqual(expected);
-    expect(moveBorders([direct, { ...neighbour, body: [...neighbour.body].reverse() }], countries, offset)[1].body)
+    expect(moveBorders([direct, { ...neighbour, junctionStart: undefined, junctionEnd: "triple", body: [...neighbour.body].reverse() }], countries, offset)[1].body)
       .toEqual([...expected].reverse());
   });
   it("moves named shared lines once, preserves unrelated lines and refuses conflicting offsets", () => {
@@ -104,8 +104,8 @@ describe("local world editor history", () => {
       .toEqual({ draft: { ...emptyDraft(), positions: { 2: [5, 5] } }, stale: 2 });
   });
   it("restores territory offsets only when direct and neighbouring junction borders still match", () => {
-    const direct: Border = { pozn: "hranice A / B", body: [[10, 10], [20, 20]] };
-    const neighbour: Border = { pozn: "hranice B / C", body: [[20, 20], [30, 30]] };
+    const direct: Border = { pozn: "hranice A / B", junctionEnd: "triple", body: [[10, 10], [20, 20]] };
+    const neighbour: Border = { pozn: "hranice B / C", junctionStart: "triple", body: [[20, 20], [30, 30]] };
     const unrelated: Border = { pozn: "hranice C / D", body: [[80, 90], [100, 100]] };
     const source = { places: [], territories: [{ nazev: "A", pozn: "původní poznámka", body: [direct.body] }],
       symbols: [], borders: [direct, neighbour, unrelated] };
