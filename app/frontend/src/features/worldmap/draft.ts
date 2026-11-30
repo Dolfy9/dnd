@@ -1,13 +1,24 @@
 import type { Border, Point, Territory, WorldGeometry } from "./audit";
 import type { WorldPlace } from "./places";
-import { affectedBorders } from "./territories";
+import { affectedBorders, moveBorders } from "./territories";
 
 export type GeometryChanges = Pick<WorldGeometry, "symboly" | "vrstvy" | "oblasti" | "pevnina" | "hranice" | "cesty" | "reky">;
-export type Draft = { positions: Record<number, Point>; symbols: Record<number, Point>; offsets: Record<number, Point>; notes: Record<number, string>; geometry?: GeometryChanges; placeList?: WorldPlace[] };
+export type Draft = { positions: Record<number, Point>; symbols: Record<number, Point>; offsets: Record<number, Point>; notes: Record<number, string>; geometry?: GeometryChanges; placeList?: WorldPlace[]; borderOffsets?: Record<number, Point> };
 export type History = { past: Draft[]; current: Draft; future: Draft[] };
 export const emptyDraft = (): Draft => ({ positions: {}, symbols: {}, offsets: {}, notes: {} });
 export const newHistory = (current = emptyDraft()): History => ({ current, past: [], future: [] });
 export const dirty = (draft: Draft) => Object.values(draft).some(items => items && Object.keys(items).length);
+
+export function draftBorders(draft: Draft, base: Border[], territories: Territory[], offsets = draft.offsets) {
+  const previous = draft.borderOffsets ?? {};
+  const delta: Record<number, Point> = {};
+  for (const key of new Set([...Object.keys(offsets), ...Object.keys(previous)])) {
+    const i = Number(key), [x,y] = offsets[i] ?? [0,0], [oldX,oldY] = previous[i] ?? [0,0];
+    if (x !== oldX || y !== oldY) delta[i] = [x - oldX, y - oldY];
+  }
+  const borders = draft.geometry?.hranice ?? base;
+  return Object.keys(delta).length ? moveBorders(borders, territories, delta) : borders;
+}
 
 export function addStep(history: History, next: Draft): History {
   if (JSON.stringify(history.current) === JSON.stringify(next)) return history;
@@ -95,8 +106,11 @@ export function restoreDraft(key: string, source: DraftSource): { draft: Draft; 
       + Object.keys(saved?.draft?.[layer] ?? {}).length - Object.keys(draft[layer]).length, 0);
     for (const [key, value] of Object.entries(saved?.draft?.geometry ?? {})) {
       const layer = key as keyof GeometryChanges;
-      if (Array.isArray(value) && saved.geometryBases?.[layer] === baseSignature(source.geometry?.[layer] ?? [])) {
+      const borderOffsets = layer === "hranice" ? saved.draft.borderOffsets : undefined;
+      const offsetsMatch = !borderOffsets || baseSignature(saved.draft.offsets) === baseSignature(draft.offsets);
+      if (Array.isArray(value) && offsetsMatch && saved.geometryBases?.[layer] === baseSignature(source.geometry?.[layer] ?? [])) {
         draft.geometry = { ...draft.geometry, [layer]: value };
+        if (borderOffsets) draft.borderOffsets = borderOffsets;
       } else stale++;
     }
     if (Array.isArray(saved?.draft?.placeList)) {

@@ -9,10 +9,10 @@ import "../mapeditor/editor.css";
 import "../mapeditor/editorPro.css";
 import { correctionTarget, createWorldAudit, samePoint } from "./audit";
 import type { Correction, Point, WorldGeometry, WorldLine, WorldSymbol } from "./audit";
-import { addStep, applyPosition, baseSignature, dirty, emptyDraft, newHistory, redo, restoreDraft, serializeDraft, undo } from "./draft";
+import { addStep, applyPosition, baseSignature, dirty, draftBorders, emptyDraft, newHistory, redo, restoreDraft, serializeDraft, undo } from "./draft";
 import { placeIcon } from "./places";
 import type { WorldPlace } from "./places";
-import { affectedBorders, associatedBorders, moveBorders, moveTerritory, translate } from "./territories";
+import { affectedBorders, associatedBorders, moveTerritory, translate } from "./territories";
 import AssetsPanel, { atlasAssetMime, defaultArtLayer, symbolLayer } from "./AssetsPanel";
 import type { AtlasAsset } from "./AssetsPanel";
 import type { GeometryChanges } from "./draft";
@@ -94,13 +94,14 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
   const findings = useMemo(() => audit?.(displayedPlaces) ?? [], [audit, displayedPlaces]);
   const baseBorders = draft.geometry?.hranice ?? source.borders;
   const borders = useMemo(() => {
-    try { return moveBorders(baseBorders, source.territories, draft.offsets); }
+    try { return draftBorders(draft, source.borders, source.territories); }
     catch { return baseBorders; }
-  }, [baseBorders, source.territories, draft.offsets]);
-  const lineData = { hranice: baseBorders, cesty: draft.geometry?.cesty ?? source.geometry.cesty ?? [],
+  }, [baseBorders, source.borders, source.territories, draft]);
+  const lineData = { hranice: borders, cesty: draft.geometry?.cesty ?? source.geometry.cesty ?? [],
     reky: draft.geometry?.reky ?? source.geometry.reky ?? [] };
   const editLine = useCallback((key: LineLayer, records: WorldLine[]) => {
-    setHistory(old => addStep(old, { ...old.current, geometry: { ...old.current.geometry, [key]: records } }));
+    setHistory(old => addStep(old, { ...old.current, geometry: { ...old.current.geometry, [key]: records },
+      ...(key === "hranice" ? { borderOffsets: old.current.offsets } : {}) }));
   }, []);
 
   useEffect(() => {
@@ -238,8 +239,8 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
         const offsets = { ...draft.offsets };
         if (delta[0] || delta[1]) offsets[country] = delta; else delete offsets[country];
         try {
-          return moveBorders(baseBorders, source.territories, offsets)
-            .filter((b, i) => b !== baseBorders[i] && affected.has(baseBorders[i]))
+          return draftBorders(draft, source.borders, source.territories, offsets)
+            .filter((b, i) => b !== source.borders[i] && affected.has(baseBorders[i]))
             .map(b => b.body.map(toLL));
         } catch {
           return [];
@@ -323,7 +324,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
     }
     return () => { group.remove(); };
   // Výběr, konec tažení a historie mění vrstvy; průběžná aktualizace panelu ne.
-  }, [map, tab, territory, country, offset, selected, draft.offsets, draft.positions, draft.symbols, placeList, source.symbols, baseBorders, source.territories, h, w, saving]);
+  }, [map, tab, territory, country, offset, selected, draft.offsets, draft.borderOffsets, draft.positions, draft.symbols, placeList, source.symbols, source.borders, baseBorders, source.territories, h, w, saving]);
 
   async function save() {
     if (!changed || saving) return;
@@ -345,7 +346,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
           (movedTerritories && baseSignature(latest.svet.hranice ?? []) !== baseSignature(source.borders))) {
         throw new Error("Mapa se mezitím změnila. Zkontroluj koncept v aktuální verzi před uložením.");
       }
-      const borders = movedTerritories ? moveBorders(baseBorders, source.territories, draft.offsets) : baseBorders;
+      const borders = draftBorders(draft, source.borders, source.territories);
       const issue = (movedTerritories || geometry.hranice ? validateLines(borders, source.borders, true) : undefined)
         ?? (geometry.cesty && validateLines(geometry.cesty, source.geometry.cesty ?? [], false))
         ?? (geometry.reky && validateLines(geometry.reky, source.geometry.reky ?? [], false));
@@ -361,7 +362,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
       if (editedTerritories || Object.keys(geometry).length) {
         const updated = editedTerritories ? source.territories.map((z, i) => moveTerritory(i in draft.notes ? { ...z, pozn: draft.notes[i] } : z, draft.offsets[i])) : source.territories;
         await put("/api/map/soubor", { mapa: id, soubor: "svet.json",
-          obsah: JSON.stringify({ ...geometry, ...(editedTerritories ? { zeme: updated } : {}), ...(movedTerritories ? { hranice: borders } : {}) }) });
+          obsah: JSON.stringify({ ...geometry, ...(editedTerritories ? { zeme: updated } : {}), ...(movedTerritories || geometry.hranice ? { hranice: borders } : {}) }) });
         setSource(s => ({ ...s, territories: updated, borders, symbols: geometry.symboly ?? s.symbols, geometry: { ...s.geometry, ...geometry, hranice: borders } }));
         setSaved(true);
         setHistory(newHistory(emptyDraft()));

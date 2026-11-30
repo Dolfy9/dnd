@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { correctionTarget, nearestPoint, ringContains } from "./audit";
 import type { Border, Correction } from "./audit";
 import { associatedBorders, moveBorders, moveTerritory } from "./territories";
-import { addStep, applyPosition, baseSignature, emptyDraft, newHistory, redo, restoreDraft, serializeDraft, undo } from "./draft";
+import { addStep, applyPosition, baseSignature, draftBorders, emptyDraft, newHistory, redo, restoreDraft, serializeDraft, undo } from "./draft";
 
 vi.mock("leaflet", () => ({ default: {} }));
 import { placeKind, placeLabels } from "./places";
@@ -35,6 +35,24 @@ describe("map audit suggestions", () => {
 });
 
 describe("territory translations", () => {
+  it("shows, restores and saves a vertex edited after translating its territory without adding the offset again", () => {
+    const hranice: Border[] = [{ pozn: "hranice Briria / Nölien", body: [[10,20],[30,40]] }];
+    const territories = [{ nazev: "Briria" }];
+    const source = { places: [], territories, symbols: [], borders: hranice, geometry: { hranice } };
+    const offsets = { 0: [0, -5] as [number, number] };
+    const moved = { ...emptyDraft(), offsets };
+    const drawn = draftBorders(moved, hranice, territories);
+    expect(drawn[0].body).toEqual([[10,15],[30,35]]);
+    const geometry = { hranice: [{ ...drawn[0], body: [[11,14], drawn[0].body[1]] as Border["body"] }] };
+    const draft = { ...moved, geometry, borderOffsets: offsets };
+    expect(draftBorders(draft, hranice, territories)).toEqual(geometry.hranice);
+    expect(draftBorders(draft, hranice, territories, { 0: [0,-7] })[0].body).toEqual([[11,12],[30,33]]);
+    vi.stubGlobal("localStorage", { getItem: () => serializeDraft(source, draft) });
+    try {
+      expect(restoreDraft("atlas", source)).toEqual({ draft, stale: 0 });
+    } finally { vi.unstubAllGlobals(); }
+  });
+
   it("keeps all three borders at the Khearaz junction attached", () => {
     const borders: Border[] = [
       { pozn: "hranice Khearaz / Mönohen", junctionEnd: "triple", body: [[1457, 689], [1604, 484]] },
