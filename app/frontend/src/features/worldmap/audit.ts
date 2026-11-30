@@ -1,10 +1,11 @@
 import type { WorldPlace } from "./places";
 
 export type Point = [number, number];
-export type Territory = { nazev: string; body?: Point[][]; pozn?: string; _uzemi?: string; barva?: string };
+export type Territory = { nazev: string; body?: Point[][]; pas?: (Point[] | Point[][])[]; pozn?: string; _uzemi?: string; barva?: string };
+export type Border = { body: Point[]; pozn?: string };
 export type Area = { typ: string; body: Point[]; zdroj?: string };
 export type WorldSymbol = { typ: string; pozn?: string; x: number; y: number };
-export interface WorldGeometry { sirka: number; vyska: number; pevnina?: Area[]; zeme?: Territory[]; oblasti?: Area[]; symboly?: WorldSymbol[] }
+export interface WorldGeometry { sirka: number; vyska: number; pevnina?: Area[]; zeme?: Territory[]; oblasti?: Area[]; symboly?: WorldSymbol[]; hranice?: Border[] }
 export type Correction = {
   vrstva: "mista" | "symboly"; nazev: string; typ: string; puvodni: Point; nova: Point; duvod: string; vzdalenost: number;
 };

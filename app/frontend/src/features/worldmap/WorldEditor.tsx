@@ -8,10 +8,11 @@ import type { EditorTool } from "../mapeditor/components/EditorChrome";
 import "../mapeditor/editor.css";
 import "../mapeditor/editorPro.css";
 import { correctionTarget, createWorldAudit, samePoint } from "./audit";
-import type { Correction, Point, Territory, WorldGeometry } from "./audit";
+import type { Correction, Point, WorldGeometry } from "./audit";
 import { addStep, applyPosition, baseSignature, dirty, emptyDraft, newHistory, redo, restoreDraft, serializeDraft, undo } from "./draft";
 import { placeIcon } from "./places";
 import type { WorldPlace } from "./places";
+import { associatedBorders, moveBorders, moveTerritory, translate } from "./territories";
 
 const tools: EditorTool[] = [
   { id: "places", icon: <MapPin size={20} />, nazev: "Místa", key: "M" },
@@ -27,13 +28,8 @@ export interface WorldEditorBridge {
 }
 type Props = { id: string; map: L.Map; geo: WorldGeometry; places: WorldPlace[]; corrections: Correction[];
   bridge: MutableRefObject<WorldEditorBridge | null>; onClose: (saved: boolean) => void };
-const translate = (rings: Point[][], [dx, dy]: Point): Point[][] =>
-  rings.map(ring => ring.map(([x, y]) => [x + dx, y + dy]));
-const moveTerritory = (item: Territory, offset?: Point) =>
-  offset && item.body ? { ...item, body: translate(item.body, offset) } : item;
-
 export default function WorldEditor({ id, map, geo, places, corrections, bridge, onClose }: Props) {
-  const [source, setSource] = useState({ places, territories: geo.zeme ?? [], symbols: geo.symboly ?? [] });
+  const [source, setSource] = useState({ places, territories: geo.zeme ?? [], symbols: geo.symboly ?? [], borders: geo.hranice ?? [] });
   const key = `world-map-draft:${id}`;
   const [history, setHistory] = useState(() => newHistory(restoreDraft(key, source)));
   const draft = history.current, changed = dirty(draft);
@@ -108,16 +104,22 @@ export default function WorldEditor({ id, map, geo, places, corrections, bridge,
   useEffect(() => {
     const group = L.layerGroup().addTo(map);
     const rings = territory?.body;
-    if (tab === "territories" && country !== undefined && rings?.some(r => r.length)) {
+    if (tab === "territories" && country !== undefined && territory && rings?.some(r => r.length)) {
       const originalRings = rings.map(ring => ring.map(toLL));
+      const borders = associatedBorders(source.borders, territory.nazev).map(b => b.body);
+      const moved = (lines: Point[][], delta: Point) => lines.map(line => translate(line, delta).map(toLL));
       const ghost = L.polygon(originalRings, {
         color: "#ffdf9e", weight: 2, fill: false, dashArray: "6 4", interactive: false, opacity: offset ? 1 : 0,
       }).addTo(group);
-      const proposal = L.polygon(translate(rings, offset ?? [0, 0]).map(ring => ring.map(toLL)), {
+      const proposal = L.polygon(moved(rings, offset ?? [0, 0]), {
         color: "#89f2e6", weight: 2.5, fillOpacity: .17, interactive: false,
+      }).addTo(group);
+      const borderPreview = L.polyline(moved(borders, offset ?? [0, 0]), {
+        color: "#89f2e6", weight: 3, dashArray: "4 4", interactive: false, opacity: offset ? 1 : 0,
       }).addTo(group);
       const bounds = L.latLngBounds(originalRings.flat());
       const center = bounds.getCenter(), [dx, dy] = offset ?? [0, 0];
+      bounds.extend(borders.flat().map(toLL));
       const handle = L.marker([center.lat - dy, center.lng + dx], {
         title: "Přetáhnout území", draggable: !saving, zIndexOffset: 1300,
         icon: L.divIcon({ className: "world-pin world-proposal", iconSize: [24, 24], html: "<span aria-hidden='true'>✥</span>" }),
@@ -132,7 +134,8 @@ export default function WorldEditor({ id, map, geo, places, corrections, bridge,
       handle.on("drag", () => {
         const next = displacement();
         setTerritoryDrag(next);
-        ghost.setStyle({ opacity: 1 }); proposal.setLatLngs(translate(rings, next).map(ring => ring.map(toLL)));
+        ghost.setStyle({ opacity: 1 }); proposal.setLatLngs(moved(rings, next));
+        borderPreview.setStyle({ opacity: 1 }); borderPreview.setLatLngs(moved(borders, next));
       });
       handle.on("dragend", () => {
         const next = displacement();
@@ -182,7 +185,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, bridge,
     }
     return () => { group.remove(); };
   // Výběr, konec tažení a historie mění vrstvy; průběžná aktualizace panelu ne.
-  }, [map, tab, territory, country, offset, selected, draft.positions, draft.symbols, source.places, source.symbols, h, w, saving]);
+  }, [map, tab, territory, country, offset, selected, draft.positions, draft.symbols, source.places, source.symbols, source.borders, h, w, saving]);
 
   async function save() {
     if (!changed || saving) return;
@@ -192,12 +195,15 @@ export default function WorldEditor({ id, map, geo, places, corrections, bridge,
       const latest = await get<{ mista_raw: WorldPlace[]; svet: WorldGeometry }>(`/api/map/data${url}`);
       const moved = !!Object.keys(draft.positions).length;
       const movedSymbols = !!Object.keys(draft.symbols).length;
-      const editedTerritories = Object.keys(draft.notes).length || Object.keys(draft.offsets).length;
+      const movedTerritories = !!Object.keys(draft.offsets).length;
+      const editedTerritories = Object.keys(draft.notes).length || movedTerritories;
       if ((moved && baseSignature(latest.mista_raw) !== baseSignature(source.places)) ||
           (movedSymbols && baseSignature(latest.svet.symboly ?? []) !== baseSignature(source.symbols)) ||
-          (editedTerritories && baseSignature(latest.svet.zeme ?? []) !== baseSignature(source.territories))) {
+          (editedTerritories && baseSignature(latest.svet.zeme ?? []) !== baseSignature(source.territories)) ||
+          (movedTerritories && baseSignature(latest.svet.hranice ?? []) !== baseSignature(source.borders))) {
         throw new Error("Mapa se mezitím změnila. Zkontroluj koncept v aktuální verzi před uložením.");
       }
+      const borders = movedTerritories ? moveBorders(source.borders, source.territories, draft.offsets) : source.borders;
       if (movedSymbols) {
         const updated = source.symbols.map((symbol, i) => draft.symbols[i] ? { ...symbol, x: draft.symbols[i][0], y: draft.symbols[i][1] } : symbol);
         await put(`/api/map/geo${url}`, { dataset: "svet", key: "symboly", items: updated });
@@ -214,8 +220,9 @@ export default function WorldEditor({ id, map, geo, places, corrections, bridge,
       }
       if (editedTerritories) {
         const updated = source.territories.map((z, i) => moveTerritory(i in draft.notes ? { ...z, pozn: draft.notes[i] } : z, draft.offsets[i]));
-        await put(`/api/map/geo${url}`, { dataset: "svet", key: "zeme", items: updated });
-        setSource(s => ({ ...s, territories: updated }));
+        await put("/api/map/soubor", { mapa: id, soubor: "svet.json",
+          obsah: JSON.stringify({ zeme: updated, ...(movedTerritories ? { hranice: borders } : {}) }) });
+        setSource(s => ({ ...s, territories: updated, borders }));
         setSaved(true);
         setHistory(newHistory(emptyDraft()));
       }

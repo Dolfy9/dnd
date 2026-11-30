@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { correctionTarget, nearestPoint } from "./audit";
 import type { Correction } from "./audit";
+import { associatedBorders, moveBorders, moveTerritory } from "./territories";
 import { addStep, applyPosition, baseSignature, emptyDraft, newHistory, redo, restoreDraft, serializeDraft, undo } from "./draft";
 
 vi.mock("leaflet", () => ({ default: {} }));
@@ -26,6 +27,21 @@ describe("map audit suggestions", () => {
   it("chooses by Euclidean distance rather than the first occupied square ring", () => {
     expect(nearestPoint(10, 10, 30, 30, (x, y) => (x === 13 && y === 13) || (x === 14 && y === 10))).toEqual([14, 10]);
     expect(nearestPoint(2, 2, 5, 5, () => false)).toBeUndefined();
+  });
+});
+
+describe("territory translations", () => {
+  it("moves named shared lines once, preserves unrelated lines and refuses conflicting offsets", () => {
+    const countries = [{ nazev: "Briria" }, { nazev: "Nöet" }];
+    const shared = { pozn: "hranice Briria / Nöet (mapa hranic DM)", body: [[5, 10], [7, 20]] as [number, number][] };
+    const unrelated = { ...shared, pozn: "jižní hranice DM: čárkovaný úsek v moři" };
+    expect(associatedBorders([shared, unrelated], "Nöet")).toEqual([shared]);
+    expect(moveBorders([shared, unrelated], countries, { 0: [2, -3], 1: [2, -3] }))
+      .toEqual([{ ...shared, body: [[7, 7], [9, 17]] }, unrelated]);
+    expect(moveBorders([shared], countries, { 1: [1, 1] })[0].body[0]).toEqual([6, 11]);
+    expect(() => moveBorders([shared], countries, { 0: [2, -3], 1: [2, 3] })).toThrow("Společnou hranici");
+    expect(moveTerritory({ nazev: "Briria", body: [shared.body], pas: [shared.body] }, [2, -3]))
+      .toEqual({ nazev: "Briria", body: [[[7, 7], [9, 17]]], pas: [[[7, 7], [9, 17]]] });
   });
 });
 
