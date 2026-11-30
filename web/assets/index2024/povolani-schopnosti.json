@@ -1736,7 +1736,7 @@
     "zaklad": {
       "1": {
         "Armor of Faith": "Anointed Armor dává Medium armor a při nošení zbroje dovolí počítat do AC WIS místo DEX. Unarmored Defense nastaví AC na 10 + DEX + WIS modifier i se Shieldem, pokud nenosíš zbroj.",
-        "Spellcasting": "Martyr sesílá připravená kouzla s WIS a za seslání utrácí použití i HP jako Radiant damage. Sloty 1–5 stojí 5, 10, 20, 30 a 40 zranění. Na začátku máš dvě připravená kouzla a dvě použití; maximální slot vzroste na 2. na 5. úrovni a pak na 3./4./5. na úrovních 9/13/17.",
+        "Spellcasting": "Martyr sesílá připravená kouzla s WIS a za seslání utrácí použití i HP jako Radiant damage. Cena obchází Resistance, Immunity i Temporary HP a nevyvolává CON save pro udržení Concentration. Sloty 1–5 stojí 5, 10, 20, 30 a 40 zranění. Na začátku máš dvě připravená kouzla a dvě použití; maximální slot vzroste na 2. na 5. úrovni a pak na 3./4./5. na úrovních 9/13/17.",
         "Weapon Mastery": "Vyber dvě zbraně, se kterými máš proficienci; k oběma můžeš použít jejich mastery. Zbraně lze změnit po Long Rest."
       },
       "2": {
