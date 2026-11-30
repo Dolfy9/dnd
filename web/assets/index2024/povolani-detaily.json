@@ -575,7 +575,7 @@
     "koncept": "Pugilist je rváč, který se prosazuje pěstmi a tvrdohlavostí spíš než školenou mystikou. Pod tlakem se nevzdává; Moxie vystihuje rezervu, ze které v těžkém střetu znovu čerpá. Podpovolání umožňují mít za vzor zápasníka, ochránce ulice nebo třeba bojovníka se psem.",
     "citace": {
       "https://www.dndbeyond.com/posts/2130-the-pugilist-class-comes-brawling-onto-d-d-beyond": "Postup povolání a ukázková postava — D&D Beyond",
-      "https://runerollers.com/apps/platform/library/classes/pugilist-pugilist2024": "Hit Die a záchranné hody — RuneRollers",
+      "https://runerollers.com/apps/platform/library/classes/pugilist-pugilist2024": "Základní údaje a schopnosti povolání a podpovolání — RuneRollers",
       "https://dungeonmister.com/guides/classes-in-dungeons-dragons/pugilist-subclass-guide-dnd-2024/": "Přehled podpovolání — Dungeon Mister",
       "https://www.sterlingvermin.com/store/p/the-pugilist-class": "Vydavatel a podpovolání samostatné edice"
     },
@@ -584,7 +584,8 @@
       "Hand of Dread": "Přidává ke rvačce vliv zlověstné nadpřirozené moci.",
       "Piss and Vinegar": "Brání se nečistými triky a znejišťuje soupeře.",
       "Squared Circle": "Specializuje se na zápas a ovládnutí soupeře zblízka.",
-      "Street Saint": "Používá svou odolnost v roli ochránce utlačovaných."
+      "Street Saint": "Používá svou odolnost v roli ochránce utlačovaných.",
+      "Sweet Science": "Boxuje holými pěstmi, odráží rány protiútokem a hledá příležitost ke knockoutu."
     },
     "hit_die": 10,
     "core": {

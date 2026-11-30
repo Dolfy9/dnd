@@ -17,6 +17,8 @@ from markdown.extensions.toc import slugify_unicode, unique
 from . import book_index, db, render
 from .config import ROOT
 from .catalog_images import rule_images
+from .item_aliases import ITEM_ALIASES
+from .item_prices import item_price, price_label
 
 A = ROOT / "web" / "assets"
 PHB_TRIDY = ["Barbarian", "Bard", "Cleric", "Druid", "Fighter", "Monk", "Paladin",
@@ -156,6 +158,8 @@ def _rows(kind: str) -> list[tuple[str, str, dict]]:
     for r in db.connect().execute("SELECT key,name,data FROM rules WHERE kind=? ORDER BY name", (kind,)):
         d = db.jload(r["data"]) or {}
         if allowed(d):
+            if kind == "item":
+                d = item_price(r["name"], d)
             out.append((r["key"], r["name"], d))
     if kind in ("monster", "class"):
         existing = {book_index.name_key(name) for _, name, _ in out}
@@ -171,6 +175,8 @@ def _row(kind: str, key: str):
             return next((row for row in book_index.rows(kind) if row[0] == key), None)
         return None
     d = db.jload(r["data"]) or {}
+    if kind == "item":
+        d = item_price(r["name"], d)
     return (r["key"], r["name"], d) if allowed(d) else None
 
 
@@ -207,7 +213,7 @@ _CATALOG_FIELDS = {
     "monster": ("velikost", "typ", "hp", "ac", "zarovnani", "rychlost", "xp", "iniciativa", "hp_vzorec",
                 "ac_detail", "atributy", "zachrany", "dovednosti", "jazyky", "imunity", "odolnosti", "zranitelnosti",
                 "smysly", "pasivni_vnimani"),
-    "item": ("kategorie", "druh", "typ", "cena", "vzacnost", "vaha", "attunement", "hmotnost", "naladeni"),
+    "item": ("kategorie", "druh", "typ", "cena", "cena_odhad", "cena_bezcenny", "vzacnost", "vaha", "attunement", "hmotnost", "naladeni"),
     "species": ("velikost", "typ", "rychlost", "delka_zivota", "edice", "rok", "vydavatel", "legacy", "alternativa_2024", "overeno"),
     "class": ("hit_die", "core", "rok", "vydavatel", "overeno"),
     "background": ("feat", "atributy", "dovednosti", "nastroj", "vybava"),
@@ -250,7 +256,7 @@ def _podtitul(kind: str, d: dict) -> str:
     if kind == "species":
         return " · ".join(x for x in (d.get("typ"), d.get("velikost")) if x and x != "neověřeno")
     if kind == "item":
-        return " · ".join(x for x in (d.get("kategorie"), f"{d['cena']} GP" if d.get("cena") else "") if x)
+        return " · ".join(x for x in (d.get("kategorie"), price_label(d)) if x)
     if kind == "monster":
         return f"{d.get('velikost', '')} {d.get('typ', '')}, CR {d.get('cr', '')}"
     if kind == "glossary":
@@ -404,7 +410,7 @@ def detail_html(kind: str, d: dict, lang: str = "cs") -> str:
         return _rysy(d.get("rysy"), lang, uroven=True)
     if kind == "item":
         att = d.get("attunement") not in (None, "", "False", False)
-        return (_props([("Category", d.get("kategorie")), ("Cost", f"{d['cena']} GP" if d.get("cena") else ""),
+        return (_props([("Category", d.get("kategorie")), ("Cost" if lang == "en" else "Cena", price_label(d, lang)),
                         ("Weight", f"{d['vaha']} lb." if d.get("vaha") else ""), ("Attunement", "yes" if att else "")])
                 + txt(d.get("text"), lang))
     if kind == "monster":
@@ -623,6 +629,11 @@ def hledat(q: str, offset: int = 0, lang: str = "cs") -> dict:
                 if (kind, key) not in seen and _matches(kind, name, data, vyber):
                     seen.add((kind, key))
                     add(_url(kap, sek, "i-" + key), name, f"{context} · {s['nazev']}", _search_text(data, dictionary))
+
+    for key, name, data in rows.get("item", []):
+        if not data.get("vlastni") and name in ITEM_ALIASES and ("item", key) not in seen:
+            title, alias = ITEM_ALIASES[name]
+            add("/katalog/predmety#" + quote(key, safe=""), title, "Katalog · Magické předměty", name, alias)
 
     results = [r for _, r in sorted(matches, key=lambda match: -match[0])]
     return {"items": results[offset:offset + 25], "total": len(results)}

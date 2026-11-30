@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useLocation, useParams, Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { BookA } from "lucide-react";
 import { get } from "../api";
 import { PageHeader } from "../components/ui";
 import CatalogView from "../components/CatalogView";
 import { catalogCategory } from "../components/catalogCategories";
-import { catalogColumns, type CatalogValues } from "../components/catalogColumns";
+import { catalogColumns, itemPriceNote, itemPriceText, type CatalogValues } from "../components/catalogColumns";
 import { catalogIcon } from "../components/catalogIcons";
 import Markdown from "../components/Markdown";
 import NewEntityDialog from "../components/NewEntityDialog";
@@ -15,6 +15,8 @@ import itemSchema from "../../../schemas/predmet.json";
 
 type Row = CatalogValues;
 const ruleData = (r: Row) => (r.data || {}) as Row;
+const displayName = (r: Row) => String(r.alias || r.name);
+const sourceName = (r: Row) => typeof r.alias === "string" ? `SRD: ${r.name}` : undefined;
 const BOOK_NOTICE = "Plný text v knize";
 const itemFields = itemSchema.sections.flatMap(section => section.fields);
 
@@ -53,13 +55,14 @@ function RuleDetail({ rule, row, close, prefill }: { rule: string; row: Row; clo
   });
   const fields = rule === "monster"
     ? [["Typ", facts.typ], ["Velikost", facts.velikost], ["CR", facts.cr]]
-    : [["Kategorie", facts.kategorie], ["Vzácnost", facts.vzacnost], ["Attunement", facts.attunement ? "Ano" : "Ne"]];
+    : [["Kategorie", facts.kategorie], ["Vzácnost", facts.vzacnost], ["Attunement", facts.attunement ? "Ano" : "Ne"],
+      ["Cena", itemPriceNote(facts) ? `${itemPriceText(facts)} (${itemPriceNote(facts)})` : itemPriceText(facts)]];
   return <dialog className="catalog-detail card" ref={dialog} onClose={close} aria-labelledby="catalog-detail-title">
     <header className="catalog-toolbar justify-between">
-      <h2 id="catalog-detail-title" className="font-head text-xl">{String(row.name)}</h2>
+      <h2 id="catalog-detail-title" className="font-head text-xl">{displayName(row)}</h2>
       <button type="button" className="btn" onClick={() => dialog.current?.close()}>Zavřít</button>
     </header>
-    {typeof row.alias === "string" && <p className="text-sm text-[var(--ink-2)]">Dříve {row.alias}.</p>}
+    {sourceName(row) && <p className="text-sm text-[var(--ink-2)]">{sourceName(row)}</p>}
     {indexCard ? <div className="space-y-3">
       <p>{BOOK_NOTICE}: <strong>{String(facts.zdroj)}</strong>{typeof facts.strana === "number" && `, str. ${facts.strana}`}.</p>
       <dl>{fields.map(([label, value]) => <div className="flex gap-2" key={String(label)}>
@@ -81,6 +84,7 @@ export default function Catalog() {
 }
 
 function CatalogPage({ kind }: { kind: string }) {
+  const { hash } = useLocation();
   const def = Object.prototype.hasOwnProperty.call(KINDS, kind) ? KINDS[kind] : undefined;
   const [q, setQ] = useState("");
   const [qInput, setQInput] = useState("");
@@ -98,9 +102,21 @@ function CatalogPage({ kind }: { kind: string }) {
     enabled: !!def,
     placeholderData: (prev) => prev,
   });
+  const linked = kind === "predmety" && hash ? data.data?.items.find(row =>
+    `#${encodeURIComponent(String(row.key))}` === hash) : undefined;
+  useEffect(() => {
+    if (linked) setSelected(linked);
+  }, [linked]);
+  const shown = useMemo(() => {
+    const items = data.data?.items ?? [];
+    const needle = qInput.trim().toLocaleLowerCase("cs");
+    if (def?.rule !== "item" || !needle || (q === qInput && !data.isPlaceholderData)) return items;
+    return items.filter(row => [row.name, row.alias, row.alias_cs].some(value =>
+      typeof value === "string" && value.toLocaleLowerCase("cs").includes(needle)));
+  }, [data.data?.items, data.isPlaceholderData, def, q, qInput]);
   if (!def) return <div className="p-8 font-ui text-[var(--ink-3)]">Neznámý katalog „{kind}“.</div>;
   const dataOf = def.rule ? ruleData : (row: Row) => row;
-  const columns = catalogColumns(def.rule || kind, def.nameLabel, row => row.name, dataOf);
+  const columns = catalogColumns(def.rule || kind, def.nameLabel, displayName, dataOf);
   return (
     <div className="p-6 max-w-6xl mx-auto fade-in">
       <PageHeader icon={<BookA size={20} />} title={def.label}
@@ -113,16 +129,15 @@ function CatalogPage({ kind }: { kind: string }) {
           <Link key={k} to={`/katalog/${k}`} className={k === kind ? "on" : ""}>{v.label}</Link>
         ))}
       </div>
-      <CatalogView storageKey={`katalog:${kind}`} items={data.data?.items || []} columns={columns}
+      <CatalogView storageKey={`katalog:${kind}`} items={shown} columns={columns}
         category={catalogCategory(def.rule || kind, dataOf, row => String(row.name))}
         loading={data.isLoading} error={data.error?.message} describe={row => ({
-          id: String(row.id ?? row.key), title: String(row.name), kind: def.rule || kind,
+          id: String(row.id ?? row.key), title: displayName(row), subtitle: sourceName(row), kind: def.rule || kind,
           href: typeof row.url === "string" ? row.url : undefined,
           open: def.rule ? () => setSelected(row) : undefined,
           images: (row.nahledy || row.obrazky) as string[] | undefined ||
             (row.portret ? [`/repo${encodeURI(String(row.portret))}`] : undefined),
           icon: catalogIcon(def.rule || kind, ruleData(row).skola || ruleData(row).typ || ruleData(row).kategorie || row.typ),
-          badge: typeof row.alias === "string" ? <span className="chip">Dříve {row.alias}</span> : undefined,
         })} />
       {selected && def.rule && <RuleDetail key={String(selected.key)} rule={def.rule} row={selected}
         close={() => setSelected(undefined)}

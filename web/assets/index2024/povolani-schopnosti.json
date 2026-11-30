@@ -1159,8 +1159,14 @@
       "16": {
         "Ability Score Improvement": "Vybereš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
       },
+      "18": {
+        "Fighting Spirit": "Když bys klesl na 0 HP bez okamžité smrti, můžeš místo toho zůstat na 1 HP. Získáš Temporary HP ve výši poloviny maxima HP, obnovíš všechny Moxie Points a na minutu máš Resistance proti všem typům zranění kromě Force. Obnova: Long Rest."
+      },
       "19": {
         "Epic Boon": "Získáš Epic Boon nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "20": {
+        "Peak Physical Condition": "Hale and Hearty: STR a CON se zvýší o 2, nejvýše na 23. Sleep It Off: Long Rest odstraní všechny úrovně Exhaustion. Vim and Vigor: Short Rest ti obnoví HP ve výši dvojnásobku úrovně Pugilist."
       }
     },
     "podtridy": {
@@ -1282,6 +1288,28 @@
             "Clean Finish",
             "Když tvor zakončí tah v tvém Grapple, můžeš za Reaction vyvolat CON save proti DC úniku z tvého Grapple. Při neúspěchu je Incapacitated do konce svého dalšího tahu. Je-li při neúspěchu zároveň Bloodied a už Incapacitated z předchozího Clean Finish, místo toho klesne na 0 HP. Po snížení tvora na 0 HP se schopnost obnoví až po Long Rest."
           ]
+        ]
+      },
+      "Street Saint": {
+        "url": "https://runerollers.com/apps/platform/library/classes/pugilist-pugilist2024",
+        "schopnosti": [
+          [3, "Channel Divinity", "Jedním použitím spustíš buď Fists of Faith, nebo Grace of the Gods. Obnova: Short nebo Long Rest."],
+          [3, "Fists of Faith", "Za Bonus Action na minutu posílíš Unarmed Strikes o 1d4 Radiant damage; proti Fiend nebo Undead je bonus 2d4."],
+          [3, "Grace of the Gods", "Za Bonus Action získáš na minutu Resistance proti Necrotic damage a ke každému saving throw můžeš přihodit 1d4."],
+          [3, "Lay On Hands", "Zásoba léčení odpovídá trojnásobku úrovně Pugilist a obnoví ji Long Rest. Za Bonus Action dotykem vyléčíš sebe nebo jiného tvora až do zbytku zásoby. Za 5 bodů můžeš místo léčení odstranit Poisoned."],
+          [6, "Ravaged But Resolute", "Při Bloodied but Unbowed můžeš doplnit celou zásobu Lay On Hands. Obnova: Long Rest."],
+          [11, "Aura of Resilience", "Při použití Dig Deep můžeš na 10 minut vytvořit neviditelnou 10ft Emanation. Spojenci v ní mají Resistance proti Bludgeoning, Piercing a Slashing damage. Aura nefunguje, pokud jsi Incapacitated. Obnova: Long Rest."],
+          [17, "Hallowed Hands", "Jednou ve vlastním tahu, když zasáhneš tvora pomocí Unarmed Strike nebo Pugilist weapon, můžeš utratit body z Lay On Hands až do výše úrovně Pugilist. Za každý bod přidáš 1 Radiant damage, proti Fiend nebo Undead 2."]
+        ]
+      },
+      "Sweet Science": {
+        "url": "https://runerollers.com/apps/platform/library/classes/pugilist-pugilist2024",
+        "schopnosti": [
+          [3, "Bare Knuckle Boxer", "Unarmed Strikes mohou způsobit Critical Hit při přirozené 19 i 20."],
+          [3, "Cross Counter", "Když tě zraní melee attack, za Reaction a 1 Moxie Point snížíš zranění o 1d10 + STR modifier + úroveň Pugilist. Snížíš-li ho na nulu, součástí téže Reaction může být Unarmed Strike nebo útok s Pugilist weapon na tvora v dosahu."],
+          [6, "Combo Maker", "Po zranění tvora pomocí Unarmed Strike můžeš místo Grapple či Shove z Heavy Hitter získat Advantage na útoky proti témuž tvorovi do začátku svého dalšího tahu."],
+          [11, "Combo Breaker", "Když Cross Counter sníží zranění na nulu, obnovíš 1 Moxie Point."],
+          [17, "Knock Out", "Coldcock: po tvém Critical Hit musí tvor uspět v CON save (DC 8 + STR modifier + Proficiency Bonus), jinak je Unconscious na minutu nebo do utrpění zranění. Uppercut: při zásahu pomocí Unarmed Strike můžeš za Reaction a 1 Moxie Point proměnit zásah v Critical Hit. Uppercut obnoví Short nebo Long Rest."]
         ]
       }
     }

@@ -3,6 +3,14 @@ import type { CatalogColumn } from "./CatalogView";
 import { catalogItemRarity } from "./catalogCategories";
 
 export type CatalogValues = Record<string, unknown>;
+export const itemPriceText = (row: CatalogValues) => {
+  if (row.cena_bezcenny) return "Nevyčíslitelná";
+  if (row.cena == null || row.cena === "") return "—";
+  const value = String(row.cena);
+  return /^\d+(?:\.\d+)?$/.test(value) ? `${value} GP` : value;
+};
+export const itemPriceNote = (row: CatalogValues) => row.cena_odhad === "rarity" ? "odhad dle vzácnosti"
+  : row.cena_odhad === "scribe" ? "podle nákladů na přepis" : undefined;
 type Column = Omit<CatalogColumn<CatalogValues>, "value"> & {
   value: (row: CatalogValues, title: unknown) => unknown;
 };
@@ -139,7 +147,8 @@ const fields: Record<string, Column[]> = {
   item: [
     field("druh", "Typ", true), { ...field("kategorie", "Kategorie", true), cardText: indexText() },
     { label: "Vzácnost", value: catalogItemRarity, badge: true, cardIcon: Gem, cardMark: "gem" },
-    field("cena", "Cena", true, "cost"), fallback("Váha (lb.)", ["vaha", "hmotnost"], false, "number"),
+    { label: "Cena", value: itemPriceText, sort: "cost", sortValue: row => row.cena, badge: true, cardText: text => text,
+      tooltip: itemPriceNote }, fallback("Váha (lb.)", ["vaha", "hmotnost"], false, "number"),
     { ...flag("attunement", "Attunement", r => r.attunement ?? r.naladeni), badge: true,
       cardText: indexText(text => `Naladění: ${text.toLowerCase()}`) }, source,
   ],
@@ -149,8 +158,9 @@ const fields: Record<string, Column[]> = {
 
 export function catalogColumns<T>(kind: string, nameLabel: string, title: (r: T) => unknown,
                                   data: (r: T) => CatalogValues): CatalogColumn<T>[] {
-  return [{ label: nameLabel, value: title }, ...(fields[kind] || []).map(({ value, sortValue, cardText, ...column }) => ({
+  return [{ label: nameLabel, value: title }, ...(fields[kind] || []).map(({ value, sortValue, cardText, tooltip, ...column }) => ({
     ...column, value: (row: T) => value(data(row), title(row)), sortValue: sortValue && ((row: T) => sortValue(data(row))),
     cardText: cardText && ((text: string, row: T) => cardText(text, data(row))),
+    tooltip: tooltip && ((row: T) => tooltip(data(row))),
   }))];
 }

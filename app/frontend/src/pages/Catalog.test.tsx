@@ -14,8 +14,38 @@ vi.mock("../store", () => ({
 }));
 const query = vi.mocked(useQuery);
 afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); vi.clearAllMocks(); });
-const mount = (kind = "druhy") => create(<MemoryRouter initialEntries={[`/katalog/${kind}`]}><Routes><Route path="/katalog/:kind" element={<Catalog />} /></Routes></MemoryRouter>);
+const mount = (kind = "druhy", hash = "") => create(<MemoryRouter initialEntries={[`/katalog/${kind}${hash}`]}><Routes><Route path="/katalog/:kind" element={<Catalog />} /></Routes></MemoryRouter>);
 const response = { data: { items: [{ id: 1, name: "Elf", url: "/p/Elf", obrazky: ["elf.webp"], velikost: "Medium" }], total: 134, pages: 3 }, isLoading: false, error: null };
+
+it("shows Deck of Many Things on cards, in the table and at its canonical detail link", () => {
+  const deck = { key: "Mysterious Deck", name: "Mysterious Deck", alias: "Deck of Many Things",
+    alias_cs: "Balíček mnoha věcí",
+    data: { kategorie: "Wondrous Item", vzacnost: "Legendary", cena: 200000, cena_odhad: "rarity" } };
+  query.mockReturnValue({ ...response, data: { total: 3, items: [
+    deck, { key: "Deck of Illusions", name: "Deck of Illusions", data: { kategorie: "Wondrous Item", vzacnost: "Uncommon" } },
+    { key: "Potion of Healing", name: "Potion of Healing", data: { kategorie: "Potion", vzacnost: "Common" } },
+  ] } } as ReturnType<typeof useQuery>);
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = mount("predmety"); });
+  const click = (label: string) => act(() => tree.root.findAllByType("button")
+    .find(button => button.children.some(child => typeof child === "string" && child.trim() === label))!.props.onClick());
+  click("Magické předměty");
+  click("Balíčky karet");
+  expect(tree.root.findAllByType("article")).toHaveLength(2);
+  for (const value of ["deck of many things", "balíček"]) {
+    act(() => tree.root.findByType("input").props.onChange({ target: { value } }));
+    const card = tree.root.findByType("article");
+    expect(card.findByType("strong").children).toEqual(["Deck of Many Things"]);
+    expect(card.findByProps({ className: "catalog-card-subtitle" }).children).toEqual(["SRD: Mysterious Deck"]);
+    expect(card.findByProps({ title: "Cena: 200000 GP (odhad dle vzácnosti)" }).children).toEqual(["200000 GP"]);
+  }
+  click("Tabulka");
+  expect(tree.root.findByType("tbody").findByType("button").children).toContain("Deck of Many Things");
+  act(() => tree.unmount());
+  act(() => { tree = mount("predmety", "#Mysterious%20Deck"); });
+  expect(tree.root.findByType("dialog").findByType("h2").children).toEqual(["Deck of Many Things"]);
+  act(() => tree.unmount());
+});
 
 it("defaults to cards, persists table choice, and shares search, sort and paging", () => {
   vi.useFakeTimers();

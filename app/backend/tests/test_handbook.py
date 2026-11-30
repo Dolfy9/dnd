@@ -18,7 +18,7 @@ def test_slash_in_spell_key_opens_catalog_and_linked_handbook_details():
     assert c.get("/api/rules/srd/bestiar/Wolf").json()["kind"] == "monster"
 
 
-@pytest.mark.parametrize("query", ["Deck of Many Things", " many things ", "Mysterious Deck"])
+@pytest.mark.parametrize("query", ["Deck of Many Things", " many things ", "Mysterious Deck", "balíček"])
 def test_catalog_finds_srd_deck_under_both_names(query):
     response = c.get("/api/rules/list/item", params={"q": query, "katalog": True})
     assert response.status_code == 200
@@ -27,6 +27,13 @@ def test_catalog_finds_srd_deck_under_both_names(query):
     detail = c.get("/api/rules/item/Mysterious%20Deck?html=true")
     assert detail.status_code == 200
     assert "twenty-two" in detail.json()["html"]
+
+
+@pytest.mark.parametrize("query", ["deck of many things", "balíček"])
+def test_handbook_search_links_to_srd_deck_in_magic_item_catalog(query):
+    results = c.get("/api/prirucka/hledat", params={"q": query}).json()["items"]
+    assert any(row["nazev"] == "Deck of Many Things" and row["url"] == "/katalog/predmety#Mysterious%20Deck"
+               for row in results)
 
 
 @pytest.mark.parametrize("kind,name,url_part,metadata", [
@@ -114,7 +121,7 @@ def test_index_class_mechanics_have_levels_and_subclass_sources_in_both_details(
     assert "které sám uvaříš, mají dvě dávky" in catalog
     assert "Na cantripy se tento limit nevztahuje." in catalog
     assert "Explosive Missile — po Attack action s Bomb" in catalog
-    assert "Fire Eater — po Attack action, při níž použiješ Explode" in catalog
+    assert "téhož výbuchu na 15ft Cone" in catalog
 
 
 def test_mage_hand_press_class_mechanics_cover_named_base_features():
@@ -160,7 +167,7 @@ def test_psion_mechanics_use_the_first_public_playtest_in_both_details():
         assert f"<td>14</td><td><strong>{capstone}</strong>" in catalog
 
 
-def test_pugilist_mechanics_include_options_and_preserve_unverified_subclasses():
+def test_pugilist_mechanics_include_options_and_all_six_subclasses():
     catalog = c.get("/api/rules/class/Pugilist?html=true").json()["html"]
     assert catalog == c.get("/api/prirucka/povolani/pugilist").json()["html"]
     assert "One-Two Punch" in catalog and "Dig Deeper" in catalog
@@ -169,9 +176,13 @@ def test_pugilist_mechanics_include_options_and_preserve_unverified_subclasses()
     assert "v Light armor či bez zbroje a bez Shield" in catalog
     assert "základní AC 12 + CON modifier" in catalog
     assert "Pocket Sand je samostatná Bonus Action bez předchozího zásahu" in catalog
+    assert "DC záchranných hodů je 8 + CON modifier + Proficiency Bonus" in catalog
     assert "Když zranění způsobí psovi Bloodied nebo ho zraní, když už je Bloodied, můžeš použít Reaction." in catalog
     assert "<summary>Street Saint</summary>" in catalog
-    assert "Podrobná mechanika není ověřená." in catalog
+    assert "<summary>Sweet Science</summary>" in catalog
+    assert "<td>17</td><td><strong>Hallowed Hands</strong>" in catalog
+    assert "<td>17</td><td><strong>Knock Out</strong>" in catalog
+    assert "Fighting Spirit" in catalog and "Peak Physical Condition" in catalog
 
 
 def test_monster_hunter_is_a_partner_class_without_seeded_category():
@@ -243,7 +254,7 @@ def test_book_index_suppresses_a_custom_copy_only_when_visible():
     with con:
         con.execute(
             "INSERT INTO rules(kind,key,name,data) VALUES(?,?,?,?)",
-            ("item", key, name, db.jdump({"vlastni": True})),
+            ("item", key, name, db.jdump({"vlastni": True, "cena": "12 sp"})),
         )
     try:
         for source in ("", "vlastni", "oficialni"):
@@ -254,9 +265,36 @@ def test_book_index_suppresses_a_custom_copy_only_when_visible():
             assert row["name"] == name
             assert row["vlastni"] == (source != "oficialni")
             assert bool(row["data"].get("index_knihy")) == (source == "oficialni")
+            assert row["data"]["cena"] == (400 if source == "oficialni" else "12 sp")
     finally:
         with con:
             con.execute("DELETE FROM rules WHERE kind=? AND key=?", ("item", key))
+
+
+@pytest.mark.parametrize(("name", "price", "method"), [
+    ("Torch", "0.01", None),
+    ("Potion of Healing", "50.00", None),
+    ("Oil of Slipperiness", 200, "rarity"),
+    ("Elemental Gem", 200, "rarity"),
+    ("Plate Armor (+1)", 5500, "rarity"),
+    ("Mysterious Deck", 200000, "rarity"),
+    ("Spell Scroll of Fireball", 300, "scribe"),
+    ("Potions of Healing", None, None),
+])
+def test_item_catalog_resolves_prices(name, price, method):
+    rows = c.get("/api/rules/list/item", params={"q": name, "katalog": True}).json()["items"]
+    data = next(row["data"] for row in rows if row["name"] == name)
+    assert data["cena"] == price
+    assert data.get("cena_odhad") == method
+    if method == "rarity":
+        detail = c.get(f"/api/rules/item/{name}", params={"html": True}).json()["html"]
+        assert "odhad dle vzácnosti" in detail
+
+
+def test_artifact_value_is_priceless():
+    row, = c.get("/api/rules/list/item", params={"q": "Dragon Orb", "katalog": True}).json()["items"]
+    assert row["data"]["cena"] is None
+    assert row["data"]["cena_bezcenny"] is True
 
 
 def test_catalog_hides_legacy_subclasses_from_list_and_detail():

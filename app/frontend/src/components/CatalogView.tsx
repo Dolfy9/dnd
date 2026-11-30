@@ -15,10 +15,12 @@ export type CatalogColumn<T> = {
   cardIcon?: LucideIcon;
   cardMark?: CardMark;
   cardText?: (text: string, row: T) => string | undefined;
+  tooltip?: (row: T) => string | undefined;
 };
 export type CatalogEntry = {
   id: string;
   title: string;
+  subtitle?: string;
   kind?: string;
   href?: string;
   open?: () => void;
@@ -87,21 +89,21 @@ function Card<T>({ row, entry, columns }: { row: T; entry: CatalogEntry; columns
   const current = index % (count || 1);
   const image = entry.images?.[current];
   const hasImage = !!image && !failed.includes(image);
-  const stats = columns.flatMap(({ value, label, badge, cardIcon: Icon = Tag, cardMark, cardText }) => {
+  const stats = columns.flatMap(({ value, label, badge, cardIcon: Icon = Tag, cardMark, cardText, tooltip }) => {
     if (!badge) return [];
     const text = asText(value(row)).trim();
-    return text && text !== "—" ? [{ label, text, Icon, cardMark, cardText }] : [];
+    return text && text !== "—" ? [{ label, text, Icon, cardMark, cardText, note: tooltip?.(row) }] : [];
   });
   const marks = stats.flatMap(({ cardMark, label, text }) => cardMark
     ? [<span className="catalog-token" key={label} title={`${label}: ${text}`}>
       <CatalogPictogram mark={cardMark} value={text} />
       <small aria-hidden="true">{cardMark === "gem" ? text : label}</small>
     </span>] : []);
-  const facts = stats.flatMap(({ label, text, cardText }) => {
+  const facts = stats.flatMap(({ label, text, cardText, note }) => {
     const compact = !/^neověřeno$/i.test(text) && cardText?.(text, row);
-    return compact ? [<span key={label} title={`${label}: ${text}`}>{compact}</span>] : [];
+    return compact ? [<span key={label} title={`${label}: ${text}${note ? ` (${note})` : ""}`}>{compact}</span>] : [];
   });
-  const description = stats.map(({ label, text }) => `${label}: ${text}`).join("; ");
+  const description = stats.map(({ label, text, note }) => `${label}: ${text}${note ? ` (${note})` : ""}`).join("; ");
   const statsId = description ? `${titleId}-stats` : undefined;
   const step = (delta: number) => setIndex(index => (index + count + delta) % count);
   return <article data-kind={entry.kind} className={`catalog-card card kampan-card${hasImage ? "" : " catalog-card-compact"}`}
@@ -127,6 +129,7 @@ function Card<T>({ row, entry, columns }: { row: T; entry: CatalogEntry; columns
           {entry.badge}
         </span>}
         <strong id={titleId} title={entry.title}>{entry.title}</strong>
+        {entry.subtitle && <span className="catalog-card-subtitle">{entry.subtitle}</span>}
         <span className="catalog-card-marks">{marks}{facts.length > 0 && <span className="catalog-card-facts">{facts}</span>}</span>
       </span>
     </EntryControl>
@@ -277,9 +280,9 @@ function Collection<T>({ storageKey, items, columns, describe, pageSize = 50, lo
               if (entry.href) navigate(entry.href);
               else entry.open?.();
             }}>
-              {columns.map(({ label, value }, i) => <td key={label}>{i === 0
+              {columns.map(({ label, value, tooltip }, i) => <td key={label}>{i === 0
                 ? <EntryControl entry={entry} className="catalog-entry-name">{entry.title}{entry.badge}</EntryControl>
-                : <span className="catalog-cell">{asText(value(row)) || "—"}</span>}</td>)}
+                : <span className="catalog-cell" title={tooltip?.(row)}>{asText(value(row)) || "—"}</span>}</td>)}
             </tr>;
           })}</tbody>
         </table>

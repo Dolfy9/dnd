@@ -126,6 +126,7 @@
 }
 .catalog-placeholder svg { width: 54%; height: 54%; stroke-width: 1; }
 .catalog-card-body { position: relative; display: grid; gap: .1rem; min-width: 0; text-shadow: 0 1px 3px #120901; }
+.catalog-card-subtitle { color: #fff5e1; font: .65rem/1.1 var(--font-ui); }
 .catalog-card-body strong {
   overflow: hidden;
   text-overflow: ellipsis;
