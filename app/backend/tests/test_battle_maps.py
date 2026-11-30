@@ -103,6 +103,23 @@ def test_atlas_correction_log_is_editor_only(editor, player, tmp_path, monkeypat
     assert player.get("/api/map/data").json()["presuny"] == []
 
 
+def test_moving_a_place_keeps_its_atlas_art_identity(editor, tmp_path, monkeypatch):
+    monkeypatch.setattr(map_api, "MAPY", tmp_path)
+    original = {"nazev": "Město", "typ": "mesto", "x": 200, "y": 150}
+    pid = editor.post("/api/map/places", json=original).json()["id"]
+    try:
+        for x in (240, 270):
+            response = editor.put(f"/api/map/places/{pid}", json={**original, "x": x})
+            assert response.status_code == 200, response.text
+            data = editor.get("/api/map/data").json()
+            for places in (data["mista"], data["mista_raw"]):
+                place = next(p for p in places if p["nazev"] == original["nazev"])
+                assert place["x"] == x
+                assert place["ilustraceId"] == '["Město",200,150]'
+    finally:
+        editor.delete(f"/api/map/places/{pid}")
+
+
 def test_image_validation(editor, tmp_map):
     mid = tmp_map
     r = editor.post(f"/api/map/bojove/{mid}/obrazek",

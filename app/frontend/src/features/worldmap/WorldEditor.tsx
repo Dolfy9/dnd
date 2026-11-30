@@ -10,7 +10,7 @@ import "../mapeditor/editorPro.css";
 import { correctionTarget, createWorldAudit, samePoint } from "./audit";
 import type { Correction, Point, WorldGeometry, WorldLine, WorldSymbol } from "./audit";
 import { addStep, applyPosition, baseSignature, dirty, emptyDraft, newHistory, redo, restoreDraft, serializeDraft, undo } from "./draft";
-import { placeIcon } from "./places";
+import { placeArtId, placeIcon } from "./places";
 import type { WorldPlace } from "./places";
 import AssetsPanel, { atlasAssetMime, defaultArtLayer, symbolLayer } from "./AssetsPanel";
 import type { AtlasAsset } from "./AssetsPanel";
@@ -84,7 +84,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
   const placeList = draft.placeList ?? source.places;
   const displayedPlaces = useMemo(() => placeList.map((p, i) => {
     const point = draft.positions[i];
-    return point ? { ...p, x: point[0], y: point[1] } : p;
+    return point ? { ...p, ilustraceId: placeArtId(p), x: point[0], y: point[1] } : p;
   }), [placeList, draft.positions]);
   const original = selected === undefined ? undefined : placeList[selected];
   const selectedPoint: Point | undefined = original && (dragging ?? draft.positions[selected!] ?? [original.x, original.y]);
@@ -184,7 +184,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
       const x = Math.round(e.latlng.lng), y = Math.round(h - e.latlng.lat);
       if (x < 0 || x >= w || y < 0 || y >= h) return;
       setHistory(old => addStep(old, { ...old.current, placeList: [...(old.current.placeList ?? source.places),
-        { nazev: "Nové místo", typ: "misto", jistota: "odhad", x, y }] }));
+        { nazev: "Nové místo", typ: "misto", jistota: "odhad", x, y, ilustraceId: atlasId() }] }));
       setSelected(placeList.length); setPlacing(false); setDragging(undefined); setPanel(true);
     };
     box.classList.add("world-stamp-mode"); map.on("click", add);
@@ -193,7 +193,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
 
   function updatePlace(patch: Partial<WorldPlace>) {
     setHistory(old => addStep(old, { ...old.current, placeList: (old.current.placeList ?? source.places).map((p, i) =>
-      i === selected ? { ...p, ...patch } : p) }));
+      i === selected ? { ...p, ilustraceId: placeArtId(p), ...patch } : p) }));
   }
 
   useEffect(() => {

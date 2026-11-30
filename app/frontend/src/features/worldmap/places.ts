@@ -2,8 +2,10 @@ import L from "leaflet";
 
 export interface WorldPlace {
   nazev: string; x: number; y: number; typ: string; jistota: string;
-  odkaz?: string; pozn?: string; hlavni_mesto?: boolean; popisek?: { text?: string; skryt?: boolean };
+  odkaz?: string; pozn?: string; hlavni_mesto?: boolean; popisek?: { text?: string; skryt?: boolean }; ilustraceId?: string;
 }
+
+export const placeArtId = (place: WorldPlace) => place.ilustraceId ?? JSON.stringify([place.nazev, place.x, place.y]);
 
 export function placeKind({ typ, nazev, hlavni_mesto, pozn }: WorldPlace) {
   if (typ === "zeme") return "territory";

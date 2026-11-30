@@ -189,7 +189,7 @@ def map_data(mapa: str = DEFAULT_MAP, u: dict | None = Depends(security.optional
 
 # ---------------- zrcadlení mista.json (výchozí mapa) ----------------
 
-def _dump_mista() -> None:
+def _dump_mista(previous_place=None) -> None:
     """map_places → 11_Mapy/mista.json (zrcadlo). Zachová pole navíc z původního souboru."""
     f = MAPY / "mista.json"
     meta = {}
@@ -207,7 +207,11 @@ def _dump_mista() -> None:
         if r["popisek"]:
             m["popisek"] = r["popisek"]
         # pole navíc (hlavni_mesto apod.) ze souboru zachovat
-        prev = old.get((r["nazev"], r["x"], r["y"]), {})
+        if previous_place is not None and r["id"] == previous_place["id"]:
+            prev = old.get((previous_place["nazev"], previous_place["x"], previous_place["y"]), {})
+            m["ilustraceId"] = _place_art_id({**dict(previous_place), **prev})
+        else:
+            prev = old.get((r["nazev"], r["x"], r["y"]), {})
         for k, v in prev.items():
             if k not in m:
                 m[k] = v
@@ -246,6 +250,13 @@ class PlaceBody(BaseModel):
     hlavni_mesto: bool | None = None
 
 
+def _place_art_id(place: dict) -> str:
+    if place.get("ilustraceId"):
+        return place["ilustraceId"]
+    coords = [int(v) if v == int(v) else v for v in (place["x"], place["y"])]
+    return json.dumps([place["nazev"], *coords], ensure_ascii=False, separators=(",", ":"))
+
+
 def _mista_extra(nazev: str, x: float, y: float, key: str, val) -> None:
     """Doplňkové pole (hlavni_mesto apod.) do 11_Mapy/mista.json — DB ho neukládá."""
     f = MAPY / "mista.json"
@@ -275,6 +286,8 @@ def _file_place_write(d, body: PlaceBody, idx: int | None, delete: bool = False)
         _jwrite(d, "mista.json", data)
         return {"ok": True}
     m = dict(mista[idx]) if isinstance(mista[idx], dict) else {}
+    if m:
+        m["ilustraceId"] = _place_art_id(m)
     for k in ("nazev", "x", "y", "typ", "jistota", "odkaz", "pozn"):
         m[k] = getattr(body, k)
     if body.popisek:
@@ -312,13 +325,14 @@ def put_place(pid: int, b: PlaceBody, mapa: str = DEFAULT_MAP, u: dict = Depends
         db.audit(u["login"], "map.place.save", f"{mapa}:{b.nazev}")
         return _file_place_write(d, b, pid)
     con = db.connect()
-    cur = con.execute(
+    previous = con.execute("SELECT id,nazev,x,y FROM map_places WHERE id=?", (pid,)).fetchone()
+    if not previous:
+        raise HTTPException(404, "místo nenalezeno")
+    con.execute(
         "UPDATE map_places SET nazev=?,x=?,y=?,typ=?,jistota=?,odkaz=?,pozn=?,popisek=? WHERE id=?",
         (b.nazev, b.x, b.y, b.typ, b.jistota, b.odkaz, b.pozn, db.jdump(b.popisek), pid))
-    if not cur.rowcount:
-        raise HTTPException(404, "místo nenalezeno")
     con.commit()
-    _dump_mista()
+    _dump_mista(previous)
     if b.hlavni_mesto is not None:
         _mista_extra(b.nazev, b.x, b.y, "hlavni_mesto", b.hlavni_mesto)
     db.audit(u["login"], "map.place.save", b.nazev)

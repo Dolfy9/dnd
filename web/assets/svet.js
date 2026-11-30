@@ -5,6 +5,7 @@
   var topologyUrl = script && new URL("svet_topology.js", script.src);
   if (topologyUrl) topologyUrl.search = new URL(script.src).search;
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function placeArtId(place) { return place.ilustraceId || JSON.stringify([place.nazev, place.x, place.y]); }
   function rng(seed) { var s = seed >>> 0 || 1; return function () { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 100000) / 100000; }; }
   function noiseHash(x, y, seed) {
     var n = (Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ seed) >>> 0;
@@ -475,8 +476,21 @@
         : /přístav/i.test(m.pozn || "") ? "pristav" : m.hlavni_mesto ? "velkomesto" : "mesto";
       var size = m.typ === "sidlo" ? (M.illustratePlaces ? 26 : 16) : SPR[name].w;
       var y = M.illustratePlaces ? m.y - 8 : m.y + 6;
-      items.push([y, spr(name, m.x, y, size, Math.round(m.x) % 2 === 0, 0, false, null,
-        m.typ === "mesto" ? (m.hlavni_mesto ? 32 : 24) : 0)]);
+      var painted = spr(name, m.x, y, size, Math.round(m.x) % 2 === 0, 0, false, null,
+        m.typ === "mesto" ? (m.hlavni_mesto ? 32 : 24) : 0);
+      if (!painted) return;
+      var id = placeArtId(m);
+      painted.generated = "misto:" + id;
+      // Starší koncepty používaly název spritu a polohu, odlišnou pro obě zobrazení.
+      var origin;
+      try { origin = JSON.parse(id); } catch (_) { origin = null; }
+      if (Array.isArray(origin)) {
+        var px = origin[1], py = origin[2];
+        if (["mesto", "velkomesto", "hrad", "pevnost", "pristav", "vesnice", "vesnice2"].some(function (variant) {
+          return replacements.has([variant, px, py - 8, 0].join(":")) || replacements.has([variant, px, py + 6, 0].join(":"));
+        })) return;
+      }
+      items.push([y, painted]);
     });
     var sprites = [];
     o.push('</g><g data-atlas-art>');
@@ -486,9 +500,11 @@
       var s = i[1];
       if (typeof s === "string") { o.push(s); return; }
       if (s.symbol === undefined) {
-        var key = [s.n, s.x, s.y].join(":"), count = generated.get(key) || 0;
-        generated.set(key, count + 1);
-        s.generated = key + ":" + count;
+        if (!s.generated) {
+          var key = [s.n, s.x, s.y].join(":"), count = generated.get(key) || 0;
+          generated.set(key, count + 1);
+          s.generated = key + ":" + count;
+        }
         if (replacements.has(s.generated) || defaultLayer && !defaultLayer.viditelna) return;
         if (defaultLayer) s.opacity = defaultLayer.kryti;
       }
@@ -996,7 +1012,7 @@
       }
       else if (f.kind === "sym") { var q = pt(lay.getLatLng()); f.obj.x = q[0]; f.obj.y = q[1]; }
       else if (f.kind === "pop") { var q2 = pt(lay.getLatLng()), p = f.obj.popisek; p.dx = q2[0] - f.obj.x; p.dy = q2[1] - f.obj.y; }
-      else if (f.kind === "misto") { var q3 = pt(lay.getLatLng()); f.obj.x = q3[0]; f.obj.y = q3[1]; }
+      else if (f.kind === "misto") { var q3 = pt(lay.getLatLng()); f.obj.ilustraceId = placeArtId(f.obj); f.obj.x = q3[0]; f.obj.y = q3[1]; }
       mark();
     }
     function hook(lay) {

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { filterAssets } from "./AssetsPanel";
 import { atlasId } from "./editorId";
+import { placeArtId } from "./places";
 import { addStep, emptyDraft, newHistory, restoreDraft, serializeDraft, undo } from "./draft";
 import type { ArtLayer } from "./audit";
 import type { Border, Point } from "./audit";
@@ -91,6 +92,28 @@ describe("painted atlas artwork", () => {
     expect(svg._svSpriteState!.sprites).toHaveLength(1);
     render(svg, { ...geo, symboly: [castle] }, places, "/");
     expect(svg._svSpriteState!.sprites.some(s => s.generated === original.generated)).toBe(true);
+  });
+
+  it("keeps place artwork replacements across place moves and atlas views", () => {
+    const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
+    new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);
+    const svg = { setAttribute() {} } as { _svSpriteState?: { sprites: { generated?: string; symbol?: number }[] } };
+    const { render } = renderer.MontelienSvet as { render: (element: typeof svg, geometry: object, places: object, root: string) => void };
+    const place = { typ: "mesto", nazev: "Pevnost", x: 200, y: 150, jistota: "odhad" };
+    const moved = { ...place, nazev: "Město", x: 270, ilustraceId: placeArtId(place) };
+    const paint = (record = place, illustratePlaces = false, symboly: object[] = []) => {
+      render(svg, { sirka: 400, vyska: 300, rozptyl: false, symboly }, { illustratePlaces, mista: [record] }, "/");
+      return svg._svSpriteState!.sprites;
+    };
+    const [original] = paint(place, true);
+    expect(paint()[0].generated).toBe(original.generated);
+    expect(paint(moved)[0].generated).toBe(original.generated);
+    for (const key of [original.generated, "pevnost:200:142:0", "mesto:200:156:0"]) {
+      const replacement = { typ: "pevnost", x: 200, y: 142,
+        puvodniSprite: { klic: key, sirka: 38, minNaObrazovce: 24, kotva: [.5, 1] } };
+      expect(paint(moved, true, [{ ...replacement, skryt: true }])).toEqual([]);
+      expect(paint(moved, false, [replacement])).toEqual([expect.objectContaining({ symbol: 0 })]);
+    }
   });
 
   it("keeps connected borders in sync in the drawing editor", () => {
