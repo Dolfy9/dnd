@@ -81,39 +81,47 @@ function Badges({ p }: { p: { treti_strana?: boolean; vlastni?: boolean; zdroj?:
 function Hledani({ lang }: { lang: "cs" | "en" }) {
   const [text, setText] = useState("");
   const [query, setQuery] = useState("");
-  const [offset, setOffset] = useState(0);
   const q = text.trim();
   useEffect(() => {
     const t = setTimeout(() => setQuery(q), 200);
     return () => clearTimeout(t);
   }, [q]);
-  const ready = q.length >= 2 && q === query;
-  const vysledky = useQuery({
-    queryKey: ["prirucka-hledat", query, offset, lang],
-    queryFn: () => get<Vysledky>(`/api/prirucka/hledat?${new URLSearchParams({ q: query, offset: String(offset), lang })}`),
-    enabled: ready,
-  });
   return (
     <div className="px-2 mb-3" role="search">
       <label htmlFor="pr-hledat" className="block mb-1">Hledat v příručce</label>
       <input className="input w-full !py-1" id="pr-hledat" type="search" maxLength={120} value={text}
-        onChange={(e) => { setText(e.target.value); setOffset(0); }} />
-      {ready && (vysledky.isPending ? <p role="status">Hledám…</p>
-        : vysledky.isError ? <p role="status">Vyhledávání se nezdařilo.</p>
-        : vysledky.data.items.length ? <>
-          <ul className="mt-1">
-            {vysledky.data.items.map((item) => <li key={item.url}>
-              <Link className="block py-1" to={item.url} onClick={() => { setText(""); setQuery(""); setOffset(0); }}>
-                {item.nazev}<small className="block text-[var(--ink-3)]">{item.kontext}</small>
-              </Link>
-            </li>)}
-          </ul>
-          <div className="flex flex-wrap gap-1">
-            {offset > 0 && <button className="btn sm" onClick={() => setOffset(offset - 25)}>Předchozí</button>}
-            {offset + 25 < vysledky.data.total && <button className="btn sm" onClick={() => setOffset(offset + 25)}>Další</button>}
-          </div>
-        </> : <p role="status">Nic nenalezeno.</p>)}
+        onChange={(e) => setText(e.target.value)} />
+      {q.length >= 2 && q === query && (
+        <HledaniVysledky key={`${lang}:${query}`} lang={lang} query={query}
+          onSelect={() => { setText(""); setQuery(""); }} />
+      )}
     </div>
+  );
+}
+
+function HledaniVysledky({ lang, query, onSelect }: { lang: "cs" | "en"; query: string; onSelect: () => void }) {
+  const [offset, setOffset] = useState(0);
+  const vysledky = useQuery({
+    queryKey: ["prirucka-hledat", query, offset, lang],
+    queryFn: () => get<Vysledky>(`/api/prirucka/hledat?${new URLSearchParams({ q: query, offset: String(offset), lang })}`),
+  });
+  if (vysledky.isPending) return <p role="status">Hledám…</p>;
+  if (vysledky.isError) return <p role="status">Vyhledávání se nezdařilo.</p>;
+  if (!vysledky.data.items.length) return <p role="status">Nic nenalezeno.</p>;
+  return (
+    <>
+      <ul className="mt-1">
+        {vysledky.data.items.map((item) => <li key={item.url}>
+          <Link className="block py-1" to={item.url} onClick={onSelect}>
+            {item.nazev}<small className="block text-[var(--ink-3)]">{item.kontext}</small>
+          </Link>
+        </li>)}
+      </ul>
+      <div className="flex flex-wrap gap-1">
+        {offset > 0 && <button className="btn sm" onClick={() => setOffset(offset - 25)}>Předchozí</button>}
+        {offset + 25 < vysledky.data.total && <button className="btn sm" onClick={() => setOffset(offset + 25)}>Další</button>}
+      </div>
+    </>
   );
 }
 
