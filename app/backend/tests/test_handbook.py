@@ -74,6 +74,17 @@ def test_class_index_agrees_across_catalog_handbook_and_details():
     assert prirucka.kalkulacka({"tridy": [{"trida": "Psion", "uroven": 1}]})["chyby"]
 
 
+def test_monster_hunter_is_a_partner_class_without_seeded_category():
+    stored = db.connect().execute(
+        "SELECT data FROM rules WHERE kind=? AND key=?", ("class", "Monster Hunter"),
+    ).fetchone()
+    assert "kategorie" not in db.jload(stored["data"])
+    row, = c.get("/api/rules/list/class", params={"q": "Monster Hunter", "katalog": True}).json()["items"]
+    assert row["data"]["kategorie"] == "Partnerské"
+    handbook = c.get("/api/prirucka/povolani/prehled").json()["polozky"]
+    assert next(row for row in handbook if row["key"] == "Monster Hunter")["meta"]["kategorie"] == "Partnerské"
+
+
 def test_custom_class_is_not_categorized_as_official():
     name, key = "Custom Class Test", "povolani:custom-class-test"
     con = db.connect()

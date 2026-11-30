@@ -195,7 +195,11 @@ def _glossary_tag(name: str, d: dict) -> str:
 def class_category(data: dict) -> str:
     if data.get("vlastni"):
         return "Vlastní"
-    return data.get("kategorie") or ("Třetí strany" if data.get("treti_strana") else "Oficiální")
+    if category := data.get("kategorie"):
+        return category
+    if data.get("zdroj") == "Grim Hollow: Player’s Guide (2025)":
+        return "Partnerské"
+    return "Třetí strany" if data.get("treti_strana") else "Oficiální"
 
 
 _CATALOG_FIELDS = {
