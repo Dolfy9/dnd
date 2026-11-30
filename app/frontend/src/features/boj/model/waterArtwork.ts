@@ -17,7 +17,11 @@ export function waterMask(map:MapV2,bounds?:{left:number;top:number;width:number
   if(!shapes.length&&!map.malba?.some(s=>waterTexture(s.t)))return "";
   for(const s of map.malba||[]){
     if(!s.p.length||s.p.some(p=>!p.every(Number.isFinite)))continue;
-    const d=s.p.map(([x,y],i)=>`${i?"L":"M"}${x*24},${y*24}`).join(" ")+(s.poly?"Z":s.p.length===1?"l.001,0":"");
+    let d=s.p.map(([x,y],i)=>`${i?"L":"M"}${x*24},${y*24}`).join(" ")+(s.poly?"Z":s.p.length===1?"l.001,0":"");
+    if(s.poly&&s.h<.5&&waterTexture(s.t)&&s.p.length>2){
+      const mid=(a:number[],b:number[])=>`${(a[0]+b[0])*12},${(a[1]+b[1])*12}`;
+      d="M"+mid(s.p[s.p.length-1],s.p[0])+s.p.map((p,i)=>`Q${p[0]*24},${p[1]*24} ${mid(p,s.p[(i+1)%s.p.length])}`).join("")+"Z";
+    }
     const fill=waterTexture(s.t)?"white":"black";
     shapes.push(`<path d="${d}" fill="${s.poly?fill:"none"}" stroke="${s.poly?"none":fill}" stroke-width="${s.b*24}" stroke-linecap="round" stroke-linejoin="round" opacity="${Math.max(0,Math.min(1,s.o))}"/>`);
   }

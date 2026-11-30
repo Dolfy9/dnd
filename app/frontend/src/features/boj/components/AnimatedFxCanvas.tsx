@@ -43,22 +43,27 @@ export const AnimatedFxCanvas=memo(function AnimatedFxCanvas({effects,view,px=24
           const wave=document.createElement("canvas");wave.width=wave.height=96;const waveContext=wave.getContext("2d");if(!waveContext)return;waveContext.drawImage(texture,0,0,96,96);
           for(let i=0;i<8;i++){
             const tile=document.createElement("canvas");tile.width=f.w;tile.height=f.h;const ctx=tile.getContext("2d");if(!ctx)continue;
-            const pattern=ctx.createPattern(wave,"repeat");if(!pattern)continue;ctx.fillStyle=pattern;ctx.globalAlpha=.17;ctx.save();ctx.translate(i*12,i*12);ctx.fillRect(-96,-96,f.w+192,f.h+192);ctx.restore();
+            const pattern=ctx.createPattern(wave,"repeat");if(!pattern)continue;ctx.fillStyle=pattern;ctx.globalAlpha=.32;ctx.save();ctx.translate(i*12,i*12);ctx.fillRect(-96,-96,f.w+192,f.h+192);ctx.restore();
             ctx.globalAlpha=1;ctx.save();ctx.translate(-f.x+f.w/2,-f.y+f.h/2);
             for(const l of f.reflections||[]){
               if(Math.abs(l.x-f.x)>l.radius+f.w/2||Math.abs(l.y-f.y)>l.radius+f.h/2)continue;
               ctx.save();
               if(l.clip?.length){ctx.beginPath();l.clip.forEach(([x,y],j)=>j?ctx.lineTo(x*24,y*24):ctx.moveTo(x*24,y*24));ctx.closePath();ctx.clip();}
               ctx.strokeStyle=l.color;ctx.lineCap="round";
+              for(let ring=0;ring<3;ring++){
+                const phase=(i/8+ring/3)%1,r=9+phase*36;
+                ctx.globalAlpha=l.opacity*(1-phase)*.28;ctx.lineWidth=.8;
+                ctx.beginPath();ctx.ellipse(l.x,l.y,r,r*.42,0,0,Math.PI*2);ctx.stroke();
+              }
               for(let j=-12;j<=12;j++){
-                const yy=(j/16+Math.sin(j*9.1)*.026)*l.radius,t=i*Math.PI/4+j*1.7,span=l.radius*.38*Math.pow(Math.max(0,1-Math.abs(j)/13),1.6)*(1+.2*Math.sin(t));
-                ctx.lineWidth=.7+(1+Math.sin(t*2))*.5;
-                const xx=l.x+Math.sin(t)*span*.3;
-                for(let segment=0;segment<3;segment++){
+                const yy=(j/16+Math.sin(j*9.1)*.026)*l.radius,t=i*Math.PI/4+j*1.7,span=l.radius*.38*Math.pow(Math.max(0,1-Math.abs(j)/13),1.6)*(.7+.3*Math.sin(j*12.3))*(1+.2*Math.sin(t));
+                ctx.lineWidth=1.1+(1+Math.sin(t*2))*.7;
+                const xx=l.x+Math.sin(t)*span*.3+Math.sin(j*6.9)*l.radius*.09;
+                for(let segment=0;segment<5;segment++){
                   const shimmer=.4+.6*(1+Math.sin(t+segment*2))/2;
                   ctx.globalAlpha=Math.min(.95,l.opacity*2.2*Math.pow(1-Math.abs(j)/13,1.5))*shimmer;
-                  const start=xx-span+span*2*segment/3,gap=.12+.15*(1+Math.sin(j*3+segment))/2;
-                  ctx.beginPath();ctx.moveTo(start,l.y+yy);ctx.lineTo(start+span*2/3*(1-gap),l.y+yy+Math.sin(t)*.6);ctx.stroke();
+                  const start=xx-span+span*2*segment/5,gap=.25+.3*(1+Math.sin(j*3+segment))/2;
+                  ctx.beginPath();ctx.moveTo(start,l.y+yy);ctx.lineTo(start+span*2/5*(1-gap),l.y+yy+Math.sin(t)*.6);ctx.stroke();
                 }
               }
               ctx.restore();

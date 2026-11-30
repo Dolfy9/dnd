@@ -29,3 +29,10 @@ it("prázdná nebo chybná výška nepřidá výtvarnou vrstvu",()=>{
   expect(renderToStaticMarkup(<ElevationArtwork map={map}/>)).toBe("");
   expect(elevationBands({...map,vyska:{"0,0":NaN,"bad":10,"1,0":0}})).toEqual([]);
 });
+it("přenechá zatopený záporný okraj vodnímu obrysu bez změny kladných teras",()=>{
+  const m={...map,mrizka:[".~~."],vyska:{"0,0":5,"1,0":-5}},before=JSON.stringify(m);
+  const html=renderToStaticMarkup(<ElevationArtwork map={m}/>);
+  expect(html).toMatch(/data-elevation-height="-5" mask="url\(#[^"]+dryledges\)"/);
+  expect(html).toContain('data-elevation-height="5"><defs>');
+  expect(JSON.stringify(m)).toBe(before);
+});

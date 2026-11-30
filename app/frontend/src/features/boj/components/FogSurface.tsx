@@ -42,7 +42,7 @@ export function FogMemoryArtwork({map,S,image,base}: {map:MapV2;S:Pick<StavBoje,
     {image && <image href={image} width={W} height={H} preserveAspectRatio="none" />}
     <TerenLayer map={memory} px={24} illustration={!!image} />
     <MapTextureLayer map={memory} /><MapPaintLayer map={memory} />
-    <WaterSurface map={memory} texture={textures["kat-water-deep"]}/>
+    <WaterSurface map={memory} texture={textures["kat-water-deep"]} ledgeTexture={textures["kat-rock-ledge"]}/>
     <TerenLayer S={S} map={memory} px={24} illustration />
     <MapElevationLayer map={memory} /><MapGridLayer map={memory} W={W / 24} H={H / 24} />
     <MapDrawingLayer map={memory} /><MapRouteLayer map={memory} />

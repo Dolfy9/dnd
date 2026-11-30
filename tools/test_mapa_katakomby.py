@@ -9,6 +9,22 @@ from mapa_katakomby import generate, HALLS, MAP_ID
 
 
 class CatacombTest(unittest.TestCase):
+    def test_flooded_crypt_organic_shore_and_source_owned_dressing(self):
+        m=generate();room=[o for o in m["objekty"] if 49<o["x"]<70 and 8<o["y"]<22]
+        self.assertFalse(any(o["asset"]=="kamen" for o in room))
+        statues=[o for o in room if o["asset"]=="kat-statue-king-top"]
+        self.assertEqual({o["v"] for o in statues},{0,1,2})
+        self.assertTrue(all(o["w"]>=2 for o in statues))
+        self.assertEqual(sum(bool(o.get("light")) for o in room),3)
+        for asset in ("kat-sarcophagus-open","kat-sarcophagus-lid-broken","schod-dolu","p3-sloup-ruina","d-listi","kat-floor-moss","kat-cobweb-grey","kat-bone-scatter"):
+            self.assertTrue(any(o["asset"]==asset for o in room),asset)
+        shore=next(p for p in m["malba"] if p["t"]=="melka-voda")
+        self.assertGreater(len(shore["p"]),15)
+        self.assertEqual(shore["o"],1)
+        self.assertNotIn("52,10",m["vyska"])
+        self.assertEqual(m["vyska"]["60,15"],-5)
+        self.assertEqual(m["mrizka"][16][66],"S")
+
     def test_purposeful_room_clusters_and_solid_altar(self):
         m=generate();objects=m["objekty"]
         dressing=[o for o in objects if o["asset"] in ("kat-bone-scatter","kat-rubble-scatter","kat-urn-top","kat-skull-candles-top","kat-open-grimoire")]

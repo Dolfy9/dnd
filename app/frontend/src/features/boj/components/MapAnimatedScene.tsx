@@ -67,7 +67,7 @@ export const MapAnimatedScene = memo(function MapAnimatedScene({ map, view, px =
     <div className="map-scene-board" style={{width:W,height:H,transform:`translate(${view.x}px,${view.y}px) scale(${view.k*px/24})`}}>
       <svg className="map-scene-static" width={W} height={H}><StaticMapSurface crossfade name="scene" revision={staticRevision} width={W} height={H}>
         {children}
-        {terrain&&<WaterSurface map={map} texture={textures["kat-water-deep"]}/>}
+        {terrain&&<WaterSurface map={map} texture={textures["kat-water-deep"]} ledgeTexture={textures["kat-rock-ledge"]}/>}
         {terrainObjects.length>0&&<MapObjectLayer map={{...map,objekty:terrainObjects.map(o=>({...o,anim:false}))}} dm={dm} contactShadows={false}/>}
         {routes&&<MapRouteLayer map={map}/>}
         {objects&&<ContactShadowArtwork plan={contactPlan} width={W} height={H}/>}
@@ -79,7 +79,7 @@ export const MapAnimatedScene = memo(function MapAnimatedScene({ map, view, px =
   return <div ref={sceneRef} className="map-animated-scene" aria-hidden="true" style={viewportMaskStyle(visibilityMask,view,W,H,px)}><div className="map-scene-board" style={{
     width:W,height:H,transform:`translate(${view.x}px,${view.y}px) scale(${view.k*px/24})`,
   }}>
-    <svg className="map-scene-static" width={W} height={H}>{raster?<StaticMapSurface name="terrain" revision={staticRevision} width={W} height={H}>{children}{terrain&&<WaterSurface map={map} texture={textures["kat-water-deep"]}/>}</StaticMapSurface>:<>{children}{terrain&&<WaterSurface map={map} texture={textures["kat-water-deep"]}/>}</>}</svg>
+    <svg className="map-scene-static" width={W} height={H}>{raster?<StaticMapSurface name="terrain" revision={staticRevision} width={W} height={H}>{children}{terrain&&<WaterSurface map={map} texture={textures["kat-water-deep"]} ledgeTexture={textures["kat-rock-ledge"]}/>}</StaticMapSurface>:<>{children}{terrain&&<WaterSurface map={map} texture={textures["kat-water-deep"]} ledgeTexture={textures["kat-rock-ledge"]}/>}</>}</svg>
     {terrainObjects.length>0&&<svg className="map-scene-static" width={W} height={H}><StaticMapSurface name="terrain-fx-base" revision={staticRevision} width={W} height={H}><MapObjectLayer map={{...map,objekty:terrainObjects.map(o=>({...o,anim:false}))}} dm={dm} contactShadows={false}/></StaticMapSurface></svg>}
     {objects && flatObjects.length>0 && <svg className="map-scene-static" width={W} height={H} data-flat-props>
       {raster?<StaticMapSurface name="flat-props" revision={staticRevision} width={W} height={H}><MapObjectLayer map={{...map,objekty:flatObjects}} dm={dm} contactShadows={false}/></StaticMapSurface>:<MapObjectLayer map={{...map,objekty:flatObjects}} dm={dm} contactShadows={false}/>}

@@ -2,9 +2,10 @@ import {useId,useMemo} from "react";
 import type {MapV2} from "../model/mapV2";
 import {elevationBands,elevationShadow} from "../model/elevationArtwork";
 import {assetUrl,type TextureEntry,type AssetEntry} from "../../mapeditor/assets/manifest";
+import {waterMask} from "../model/waterArtwork";
 
 export function ElevationArtwork({map,texture,assets={}}:{map:MapV2;texture?:TextureEntry;assets?:Record<string,AssetEntry>}){
-  const uid=useId().replace(/:/g,""),bands=useMemo(()=>elevationBands(map),[map.vyska]);
+  const uid=useId().replace(/:/g,""),bands=useMemo(()=>elevationBands(map),[map.vyska]),water=useMemo(()=>waterMask(map),[map]);
   if(!bands.length)return null;
   const W=(map.mrizka[0]?.length||1)*24,H=map.mrizka.length*24;
   const entries=Object.keys(map.vyska||{}).map(k=>k.split(",").map(Number));
@@ -13,6 +14,7 @@ export function ElevationArtwork({map,texture,assets={}}:{map:MapV2;texture?:Tex
     <defs>
       {texture&&<pattern id={uid+"rock"} width={texture.cells*24} height={texture.cells*24} patternUnits="userSpaceOnUse"><image href={assetUrl(texture.src)} width={texture.cells*24} height={texture.cells*24}/></pattern>}
       <filter id={uid+"soft"} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
+      {water&&<><filter id={uid+"watercut"} x="-10%" y="-10%" width="120%" height="120%"><feMorphology operator="dilate" radius="24"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter><mask id={uid+"dryledges"} maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}><rect width={W} height={H} fill="white"/><image href={water.slice(5,-2)} width={W} height={H} filter={`url(#${uid}watercut)`}/></mask></>}
       <mask id={uid+"stairs"} maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}>
         <rect width={W} height={H} fill="white"/>
         {map.mrizka.flatMap((row,y)=>[...row].flatMap((c,x)=>c==="S"?[<rect key={`${x},${y}`} x={x*24-2} y={y*24-2} width={28} height={28} fill="black"/>]:[]))}
@@ -21,7 +23,7 @@ export function ElevationArtwork({map,texture,assets={}}:{map:MapV2;texture?:Tex
     </defs>
     <g mask={`url(#${uid}stairs)`}>{bands.map((b,i)=>{
       const id=uid+i,sunken=b.height<0,band=Math.min(11,3+Math.sqrt(b.difference)*1.5),shadow=elevationShadow(map,x,y,b.difference,assets);
-      return <g key={i} data-elevation-height={b.height}>
+      return <g key={i} data-elevation-height={b.height} mask={sunken&&water?`url(#${uid}dryledges)`:undefined}>
         <defs>
           <path id={id+"shape"} d={b.path} fillRule="evenodd"/>
           <clipPath id={id+"inside"}><use href={"#"+id+"shape"} clipRule="evenodd"/></clipPath>

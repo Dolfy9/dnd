@@ -279,6 +279,52 @@ def generate(audit=None):
             o["anim"]="ohen"
         if o["asset"].startswith("kat-floor-") or o["asset"] in ("kat-cobweb-grey","kat-bone-scatter"):
             o.update(stin=False,z=-12)
+    shore = [(52,12),(53.2,10.6),(55.8,11),(57.4,10.2),(60.3,10.9),(62.9,10.4),
+             (65.2,11.4),(66.8,11.1),(67.5,13.6),(66.7,15),(67.1,17.5),(65.7,19.5),
+             (63.4,19),(61.4,20.2),(58.5,19.4),(56.4,20),(54.9,18.7),(52.7,18.9),
+             (51.8,17),(52.4,14.8),(51.4,13.5)]
+    deep = [(55,13),(58,12),(61,12.6),(64.8,12.5),(65.5,15.7),(63,18),(59,18.4),(55.6,17)]
+    for paint in s.m["malba"]:
+        if paint["t"] in ("melka-voda","hluboka-voda"):
+            paint["p"]=[list(p) for p in (shore if paint["t"]=="melka-voda" else deep)]
+            paint["o"]=1
+    for y in range(9,21):
+        for x in range(51,68):
+            s.m["vyska"].pop(f"{x},{y}",None)
+            s.grid[y][x]="."
+            if inside(x+.5,y+.5,shore):
+                s.grid[y][x]="~" if inside(x+.5,y+.5,deep) else ","
+                s.m["vyska"][f"{x},{y}"]=-5
+    old_objects = list(s.m["objekty"])
+    def crypt_prop(asset,x,y,w,h=None,rot=0,**options):
+        return prop(asset,x,y,w,h,rot,**options)
+    for x,y,rot,v in [(61.3,9.5,20,0),(66.7,19.7,195,1),(68.1,12.8,250,2)]:
+        o=crypt_prop("kat-statue-king-top",x,y,2,2,rot,cover=3,
+                     **({"light":dict(bright=15,dim=22,color="#9cb9d9",intenzita=.95,efekt="zadny",stiny=False)} if v==1 else {}))
+        o["v"]=v
+    for x,y,rot in [(53.5,16.8,-17),(64,11.3,76),(61.2,18.6,-62)]:
+        crypt_prop("kat-sarcophagus-open",x,y,1.55,2.65,rot,cover=2,opacity=.85)
+        crypt_prop("kat-sarcophagus-lid-broken",x+1,y+.5,1.25,1.9,rot+38,opacity=.62)
+    for x,y,rot in [(53.2,16.2,-15),(64.1,10.8,77)]:
+        candle=crypt_prop("kat-skull-candles-top",x,y,1.05,1.05,rot,
+                          light=dict(bright=12,dim=18,color="#ffd49a",intenzita=.95,efekt="zadny",stiny=False))
+        candle["anim"]="ohen"
+    crypt_prop("p3-sloup-ruina",55.7,12.3,3.5,1.3,36,cover=2,opacity=.8,v=0)
+    crypt_prop("schod-dolu",66.2,16.5,2.5,2.8,90,opacity=.68,v=0)
+    for y in (15,16,17):
+        s.grid[y][66]="S"
+    for x,y,rot in [(53,12,18),(56.6,10.5,-12),(60,10.5,62),(65.7,12,20),(67.1,14.1,44),
+                    (66.4,18.4,-20),(63.3,19.4,80),(58.5,19.7,25),(54.5,18.9,52),(52,14.6,80)]:
+        crypt_prop("kat-sarcophagus-lid-broken",x,y,.95,.65,rot,opacity=.9,v=1)
+        s.obj("kat-floor-moss",x+.18,y+.25,1.5,.9,rot,blocks=False,stin=False,anim=False,z=-12,opacity=.8)
+    for x,y,rot in [(54,18.8,20),(52.2,16.7,10),(64.8,10.2,80)]:
+        s.obj("kat-bone-scatter",x,y,1.35,1,rot,blocks=False,stin=False,anim=False,z=-12,opacity=.9)
+    for x,y,rot in [(55.1,15,20),(60.8,17.7,70),(64.8,14.8,120),(56.6,17.5,10)]:
+        s.obj("d-listi",x,y,1.5,.8,rot,blocks=False,stin=False,anim=False,z=-11,opacity=.7,v=0)
+        crypt_prop("kat-sarcophagus-lid-broken",x+.5,y-.25,.7,.35,rot+25,opacity=.5,v=2)
+    for x,y,rot in [(50,9,0),(69,9,90),(50,21,270),(69,21,180)]:
+        s.obj("kat-cobweb-grey",x,y,2.3,1.7,rot,blocks=False,stin=False,anim=False,z=-12,opacity=.7)
+    s.m["objekty"]=[o for o in old_objects if not (49<o["x"]<70 and 8<o["y"]<22)]+s.m["objekty"][len(old_objects):]
     s.m["mrizkaStyl"].update(opacita=.09)
     s.starts([(4,4),(5,4),(4,5),(5,5)],[(57,45),(65,46)])
     s.m["osvetleni"] = "Šero kostnice; vlastní teplá světla voskovic, bledé žárovnice a zaprášené průduchy. Směrové stíny hlavních zdrojů. Fog of war při založení boje zapnut."
