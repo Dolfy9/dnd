@@ -96,8 +96,11 @@ def build(docs: Path):
     pozadi = w("phb/pozadi.md", page("Pozadí (Backgrounds)", b))
     srdf = {x["nazev"]: x for x in json.load(open(A / "srd/puvod_a_featy.json", encoding="utf-8")) if x.get("druh") == "feat"}
     b = ""
-    for n, f in sorted(p["featy"].items()):
-        b += f"### {n}\n\n" + para(f.get("text", "")) + "\n\n"
+    for kat_f in ["Origin", "General", "Fighting Style", "Epic Boon"]:
+        b += f"## {kat_f} featy\n\n"
+        for n, f in sorted(p["featy"].items()):
+            if f.get("kategorie") == kat_f:
+                b += f"### {n}\n\n" + para(f.get("text", "")) + "\n\n"
     featy = w("phb/featy.md", page("Featy", b))
 
     def kat(rel, title, intro, typ, pole="", hod=""):
@@ -109,15 +112,26 @@ def build(docs: Path):
         t = t.replace("\n# ", "\n## ", 0)
         return w(f"kap/{slug}.md", t + LIC)
     toolbox = [{x["nazev"]: kap(x["slug"])} for x in K if x["skupina"]]
-    phb_kap = [{"Pravidla hry": kap("pravidla_hry")}, {"Tvorba postavy a level up": kap("tvorba_postavy")}]
-    phb = phb_kap + [{"Povolání": cls_nav}, {"Druhy (Species)": druhy}, {"Pozadí (Backgrounds)": pozadi}, {"Featy": featy},
-           {"Výbava": [
+    vybava = [
                {"Zbraně": kat("phb/zbrane.md", "Zbraně", "Zbraně a střelivo (SRD 5.2.1).", "predmety", "kategorie|druh", "Weapon,Ammunition|běžný")},
                {"Zbroje a štíty": kat("phb/zbroje.md", "Zbroje a štíty", "Zbroje a štíty (SRD 5.2.1).", "predmety", "kategorie|druh", "Armor|běžný")},
                {"Dobrodružná výbava": kat("phb/vybava.md", "Dobrodružná výbava", "Výbava, balíčky a ohniska (SRD 5.2.1).", "predmety", "kategorie", "Adventuring Gear,Equipment Pack,Spellcasting Focus")},
                {"Nástroje": kat("phb/nastroje.md", "Nástroje", "Nástroje (SRD 5.2.1).", "predmety", "kategorie", "Tools")},
-               {"Zvířata a dopravní prostředky": kat("phb/doprava.md", "Zvířata a dopravní prostředky", "Jízdní zvířata a vozidla (SRD 5.2.1).", "predmety", "kategorie", "Mount,Land Vehicle,Waterborne Vehicle")}]},
-           {"Kouzla": "kouzla.md"}, {"Glosář pravidel": "glosar.md"}]
+               {"Zvířata a dopravní prostředky": kat("phb/doprava.md", "Zvířata a dopravní prostředky", "Jízdní zvířata a vozidla (SRD 5.2.1).", "predmety", "kategorie", "Mount,Land Vehicle,Waterborne Vehicle")}]
+    # pořadí kapitol PHB 2024 – sdílená struktura s aplikací (srd/prirucka.json)
+    struktura = json.load(open(A / "srd/prirucka.json", encoding="utf-8"))["kapitoly"]
+    uvod = next(s for k in struktura if k["id"] == "uvod" for s in k["sekce"])
+    obsah = {
+        "uvod": w("phb/uvod.md", page("Příručka hráče", uvod["md"] + "\n\nInteraktivní verze se záložkami, poznámkami a filtry je v aplikaci na adrese `/prirucka`.\n")),
+        "hra": kap("pravidla_hry"), "tvorba": kap("tvorba_postavy"), "povolani": cls_nav,
+        "puvod": [{"Pozadí (Backgrounds)": pozadi}, {"Druhy (Species)": druhy}], "featy": featy, "vybava": vybava,
+        "kouzla": "kouzla.md", "multivesmir": "01_Svet/Kosmologie_Ferien.md", "tvorove": "pravidla/mm/beast.md", "glosar": "glosar.md",
+    }
+
+    def kap_nazev(k):
+        pre = f"Kapitola {k['cislo']}: " if k.get("cislo") else f"Příloha {k['priloha']}: " if k.get("priloha") else ""
+        return pre + k["nazev"]
+    phb = [{kap_nazev(k): obsah[k["id"]]} for k in struktura if k["id"] in obsah]
     rar = ["Common", "Uncommon", "Rare", "Very Rare", "Legendary", "Artifact"]
     dmg = [{"Nástroje PJ": toolbox}, {"Pravidla kouzelných předmětů": kap("kouzelne_predmety_pravidla")}, {"Kouzelné předměty (vše)": kat("dmg/kouzelne_predmety.md", "Kouzelné předměty", "Všechny kouzelné předměty ze SRD 5.2.1.", "predmety", "druh", "kouzelný")}]
     dmg += [{f"Vzácnost: {r}": kat(f"dmg/predmety_{slug(r).lower()}.md", f"Kouzelné předměty – {r}", f"Kouzelné předměty vzácnosti {r}.", "predmety", "vzacnost", r)} for r in rar]

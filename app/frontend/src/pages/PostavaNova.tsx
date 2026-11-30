@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { post } from "../api";
 import { PageHeader, toast } from "../components/ui";
 import ContentPicker, { useObsah, type ObsahItem } from "../components/ContentPicker";
@@ -19,6 +19,8 @@ const set = (d: Data, k: string, v: any) => { const n = { ...d }; if (v === unde
 
 export default function PostavaNova() {
   const nav = useNavigate();
+  /* předvyplnění z Příručky hráče: ?druh=&trida=&podtrida=&pozadi= */
+  const [sp] = useSearchParams();
   const [krok, setKrok] = useState(0);
   /* živý náhled: na úzkém displeji sbalený do <details> */
   const [wide, setWide] = useState(() => window.innerWidth > 1100);
@@ -30,8 +32,8 @@ export default function PostavaNova() {
   }, []);
   const [d, setD] = useState<Data>({
     jmeno: "", titul: "", hrac: false, slozka: "04_Postavy",
-    druh: "", druh_volby: "", pozadi: "",
-    tridy: [{ trida: "", uroven: 1, podtrida: "" }],
+    druh: sp.get("druh") || "", druh_volby: "", pozadi: sp.get("pozadi") || "",
+    tridy: [{ trida: sp.get("trida") || "", uroven: sp.get("podtrida") ? 3 : 1, podtrida: sp.get("podtrida") || "" }],
     metoda: "standard", atributy_zaklad: {}, bonusy_pozadi: {},
     asi_pozadi_rezim: "2+1", asi_pozadi: {} as Record<string, number>,
     dovednosti: [] as string[], featy: [] as any[], volby: {} as Record<string, string>,

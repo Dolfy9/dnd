@@ -59,6 +59,7 @@ export function GraphPage() {
 
 export function ZnalostiPage() {
   const items = [
+    ["/prirucka", "Příručka hráče (PHB 2024)"],
     ["/katalog/druhy", "Druhy (Species)"],
     ["/katalog/povolani", "Povolání (Classes)"],
     ["/katalog/podtridy", "Podtřídy (Subclasses)"],

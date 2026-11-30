@@ -3,7 +3,7 @@ import {
   Castle, Store, Users, LibraryBig, Map, Compass, Dna, Hammer, GitBranch,
   Sparkles, Wand, Skull, Package, BookA, Scale, Inbox, HelpCircle,
   LayoutTemplate, Network, Shield, UserCog, ListChecks, Settings,
-  BookMarked, ClipboardList, Crown, Folder, FileText, File, Globe,
+  BookMarked, BookOpenText, ClipboardList, Crown, Folder, FileText, File, Globe,
   type LucideIcon,
 } from "lucide-react";
 
@@ -16,7 +16,7 @@ export const NAV_ICONS: Record<string, LucideIcon> = {
   "svet-historie": Landmark, mista: MapPin, zeme: Flag, mesta: Castle,
   obchody: Store, postavy: Users, frakce: Crown, knihy: LibraryBig, mapy: Map,
   // znalosti
-  znalosti: Compass, druhy: Dna, povolani: Hammer, podtridy: GitBranch,
+  znalosti: Compass, prirucka: BookOpenText, druhy: Dna, povolani: Hammer, podtridy: GitBranch,
   pozadi: Landmark, featy: Sparkles, kouzla: Wand, bestiar: Skull,
   predmety: Package, glosar: BookA, pravidla: Scale,
   // správa

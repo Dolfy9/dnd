@@ -599,10 +599,13 @@ def compute(c: dict) -> dict:
         lvx = next(x["_uroven"] for x in d["casting"] if x["_div"])
         clx = lvx if single[0] == 1 else (-(-lvx // single[0]))
     else:
+        # PHB 2024: plní celé úrovně, half-caster (Paladin, Ranger, Artificer) polovinu
+        # zaokrouhleně NAHORU, third-caster (Eldritch Knight, Arcane Trickster) třetinu DOLŮ
         clx = 0
         for x in d["casting"]:
-            if x["_div"]:
-                clx += x["_uroven"] // x["_div"]
+            if not x["_div"]:
+                continue
+            clx += -(-x["_uroven"] // 2) if x["_div"] == 2 else x["_uroven"] // x["_div"]
     d["slots"] = MULTI[min(clx, 20)] if d["casting"] else []
     dc_bonus = bonus("dc_kouzel")
     atk_bonus = bonus("utok_kouzel")

@@ -28,6 +28,7 @@ import Editor, { EditorRedirect } from "./pages/Editor";
 import Category from "./pages/Category";
 import PostavaNova from "./pages/PostavaNova";
 import Obsah from "./pages/Obsah";
+import Prirucka from "./pages/Prirucka";
 
 function BojGuard() {
   const [sp] = useSearchParams();
@@ -86,6 +87,8 @@ export default function App() {
           <Route path="/editor" element={<EditorRedirect />} />
           <Route path="/katalog/:kind" element={<Catalog />} />
           <Route path="/pravidla" element={<ZnalostiPage />} />
+          <Route path="/prirucka" element={<Prirucka />} />
+          <Route path="/prirucka/:kap/:sek" element={<Prirucka />} />
           <Route path="/znalosti" element={<ZnalostiPage />} />
           <Route path="/k/:sec" element={<Category />} />
           <Route path="/postava/nova" element={editor ? <PostavaNova /> : <Dashboard />} />

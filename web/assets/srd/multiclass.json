@@ -1,0 +1,51 @@
+{
+ "_zdroj": "SRD 5.2.1 (CC-BY 4.0) – Classes, 'As a Multiclass Character'",
+ "Barbarian": [
+  "Gain the following traits from the Core Barbarian Traits table: Hit Point Die, proficiency with Martial weapons, and training with Shields.",
+  "Gain the Barbarian's level 1 features, which are listed in the Barbarian Features table."
+ ],
+ "Bard": [
+  "Gain the following traits from the Core Bard Traits table: Hit Point Die, proficiency in one skill of your choice, proficiency with one Musical Instrument of your choice, and training with Light armor.",
+  "Gain the Bard's level 1 features, which are listed in the Bard Features table. See the multiclassing rules in \"Character Creation\" to determine your available spell slots."
+ ],
+ "Cleric": [
+  "Gain the following traits from the Core Cleric Traits table: Hit Point Die and training with Light and Medium armor and Shields.",
+  "Gain the Cleric's level 1 features, which are listed in the Cleric Features table. See the multiclassing rules in \"Character Creation\" to determine your available spell slots."
+ ],
+ "Druid": [
+  "Gain the following traits from the Core Druid Traits table: Hit Point Die and training with Light armor and Shields.",
+  "Gain the Druid's level 1 features, which are listed in the Druid Features table. See the multiclassing rules in \"Character Creation\" to determine your available spell slots."
+ ],
+ "Fighter": [
+  "Gain the following traits from the Core Fighter Traits table: Hit Point Die, proficiency with Martial weapons, and training with Light and Medium armor and Shields.",
+  "Gain the Fighter's level 1 features, which are listed in the Fighter Features table."
+ ],
+ "Monk": [
+  "Gain the Hit Point Die trait from the Core Monk Traits table.",
+  "Gain the Monk's level 1 features, which are listed in the Monk Features table."
+ ],
+ "Paladin": [
+  "Gain the following traits from the Core Paladin Traits table: Hit Point Die, proficiency with Martial weapons, and training with Light and Medium armor and Shields.",
+  "Gain the Paladin's level 1 features, which are listed in the Paladin Features table. See the multiclassing rules in \"Character Creation\" to determine your available spell slots."
+ ],
+ "Ranger": [
+  "Gain the following traits from the Core Ranger Traits table: Hit Point Die, proficiency with Martial weapons, proficiency in one skill of your choice from the Ranger's skill list, and training with Light and Medium armor and Shields.",
+  "Gain the Ranger's level 1 features, which are listed in the Ranger Features table. See the multiclassing rules in \"Character Creation\" to determine your available spell slots."
+ ],
+ "Rogue": [
+  "Gain the following traits from the Core Rogue Traits table: Hit Point Die, proficiency in one skill of your choice from the Rogue's skill list, proficiency with Thieves' Tools, and training with Light armor.",
+  "Gain the Rogue's level 1 features, which are listed in the Rogue Features table."
+ ],
+ "Sorcerer": [
+  "Gain the Hit Point Die from the Core Sorcerer Traits table.",
+  "Gain the Sorcerer's level 1 features, which are listed in the Sorcerer Features table. See the multiclassing rules in \"Character Creation\" to determine your available spell slots."
+ ],
+ "Warlock": [
+  "Gain the following traits from the Core Warlock Traits table: Hit Point Die and training with Light armor.",
+  "Gain the Warlock's level 1 features, which are listed in the Warlock Features table. See the multiclassing rules in \"Character Creation\" to determine your available spell slots."
+ ],
+ "Wizard": [
+  "Gain the Hit Point Die from the Core Wizard Traits table.",
+  "Gain the Wizard's level 1 features, which are listed in the Wizard Features table. See the multiclassing rules in \"Character Creation\" to determine your available spell slots."
+ ]
+}
