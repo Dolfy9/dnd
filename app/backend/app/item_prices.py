@@ -8,8 +8,11 @@ RARITY_VALUES = {"common": 100, "uncommon": 400, "rare": 4000, "very rare": 4000
 SCROLL_COSTS = (15, 25, 100, 150, 1000, 1500, 10000, 12500, 15000, 50000)
 CONSUMABLES = {
     "Bag of Beans", "Bead of Force", "Bead of Nourishment", "Bead of Refreshment", "Candle of Invocation",
-    "Deck of Illusions", "Dust of Disappearance", "Dust of Dryness", "Dust of Sneezing and Choking",
-    "Elemental Gem", "Manual of Golems", "Sovereign Glue", "Universal Solvent", "Walloping Ammunition",
+    "Chime of Opening", "Deck of Illusions", "Dust of Disappearance", "Dust of Dryness",
+    "Dust of Sneezing and Choking", "Efreeti Bottle", "Elemental Gem", "Helm of Brilliance",
+    "Manual of Golems", "Necklace of Fireballs", "Ring of Three Wishes", "Rod of Absorption",
+    "Scarab of Protection", "Sovereign Glue", "Talisman of Pure Good", "Talisman of Ultimate Evil",
+    "Universal Solvent", "Walloping Ammunition",
 }
 
 
