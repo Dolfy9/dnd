@@ -60,10 +60,6 @@ const categoryOrder: Record<string, string[]> = {
   class: ["Oficiální", "Partnerské", "Třetí strany", "Playtest"],
 };
 
-export function catalogSourceNotice(data: CatalogValues) {
-  if (data.index_knihy === true) return data.kategorie === "Playtest" ? "Playtest (UA)" : "Plný text v knize";
-}
-
 export type CatalogCategory<T> = {
   label: string;
   fields: string[];

@@ -7,7 +7,7 @@ import { useApp, isEditor } from "../store";
 import Markdown from "../components/Markdown";
 import MulticlassKalkulacka from "../components/MulticlassKalkulacka";
 import CatalogView from "../components/CatalogView";
-import { catalogCategory, catalogSourceNotice } from "../components/catalogCategories";
+import { catalogCategory } from "../components/catalogCategories";
 import { catalogColumns, type CatalogValues } from "../components/catalogColumns";
 import { catalogIcon } from "../components/catalogIcons";
 
@@ -280,7 +280,6 @@ function Seznam({ d, lang, secUrl, ctx }: { d: SekData; lang: string; secUrl: st
         href: p.url || (active ? `/prirucka/kouzla/popisy#i-${encodeURIComponent(p.key)}` : undefined),
         open: () => toggle(p), expanded: !!open[p.key],
         icon: catalogIcon(p.kind, p.meta.skola || p.meta.typ || p.meta.kategorie),
-        sourceNotice: catalogSourceNotice(p.meta),
         badge: <><Badges p={p} />{ctx.zalozky.some(z => z.url === `${secUrl}#i-${encodeURIComponent(p.key)}`) &&
           <Star size={12} className="text-[var(--accent)]" fill="currentColor" aria-label="V záložkách" />}</>,
       })} />

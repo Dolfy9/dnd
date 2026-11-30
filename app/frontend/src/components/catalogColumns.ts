@@ -64,6 +64,11 @@ const abilities = ["STR", "DEX", "CON", "INT", "WIS", "CHA"].map(label =>
   ({ label, sort: "number" as const, value: (r: CatalogValues) => prop(r.atributy, label) }));
 const traits = (key: string, label: string): Column => ({ label, value: r => names(r[key]) });
 const core = (key: string, label: string, badge = false): Column => ({ label, badge, value: r => prop(r.core, key) });
+const shortAbilities = (text: string) => text
+  .replace(/\b(?:Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma)\b/gi, ability => ability.slice(0, 3).toUpperCase())
+  .replace(/\s+or\s+/gi, "/").replace(/,?\s+and\s+/gi, ", ");
+const indexText = (format: (text: string) => string = text => text) =>
+  (text: string, row: CatalogValues) => row.index_knihy === true ? format(text) : undefined;
 const entityName = (key: string, label: string, badge = false): Column =>
   ({ label, badge, value: r => prop(r[key], "title") });
 const entityNames = (key: string, label: string, badge = false): Column =>
@@ -96,8 +101,9 @@ const fields: Record<string, Column[]> = {
   zeme: [{ ...tags, badge: true }, { ...status, badge: true }],
   class: [
     { ...fallback("Hit Die", ["hit_die", "hit-die", "kostka"], true, "number"), cardIcon: Dice6, cardMark: "die" },
-    core("Primary Ability", "Hlavní atribut", true),
-    core("Saving Throw Proficiencies", "Záchranné hody"), core("Skill Proficiencies", "Dovednosti"),
+    { ...core("Primary Ability", "Hlavní atribut", true), cardText: text => `Atribut: ${shortAbilities(text)}` },
+    { ...core("Saving Throw Proficiencies", "Záchranné hody", true), cardText: text => `Hody: ${shortAbilities(text)}` },
+    core("Skill Proficiencies", "Dovednosti"),
     core("Weapon Proficiencies", "Zbraně"), core("Tool Proficiencies", "Nástroje"), core("Armor Training", "Zbroje"),
     core("Starting Equipment", "Počáteční vybavení"), traits("rysy", "Schopnosti"), source, year, publisher, thirdParty, verified,
   ],
@@ -121,7 +127,7 @@ const fields: Record<string, Column[]> = {
   monster: [
     { ...num("cr", "CR", true), cardIcon: Swords, cardMark: "medal" },
     { ...num("hp", "HP", true), cardIcon: Heart, cardMark: "heart" }, { ...num("ac", "AC", true), cardIcon: Shield, cardMark: "shield" },
-    { ...type, badge: true }, size,
+    { ...type, badge: true, cardText: indexText() }, { ...size, cardText: indexText() },
     field("zarovnani", "Přesvědčení"), speedColumn, num("xp", "XP"), num("iniciativa", "Initiative"),
     field("hp_vzorec", "Hit Dice"), field("ac_detail", "Detail AC"), ...abilities,
     field("zachrany", "Záchranné hody"), field("dovednosti", "Dovednosti"), field("jazyky", "Jazyky"),
@@ -131,10 +137,11 @@ const fields: Record<string, Column[]> = {
     traits("reakce", "Reakce"), traits("legendarni", "Legendární akce"), source,
   ],
   item: [
-    field("druh", "Typ", true), field("kategorie", "Kategorie", true),
+    field("druh", "Typ", true), { ...field("kategorie", "Kategorie", true), cardText: indexText() },
     { label: "Vzácnost", value: catalogItemRarity, badge: true, cardIcon: Gem, cardMark: "gem" },
     field("cena", "Cena", true, "cost"), fallback("Váha (lb.)", ["vaha", "hmotnost"], false, "number"),
-    flag("attunement", "Attunement", r => r.attunement ?? r.naladeni), source,
+    { ...flag("attunement", "Attunement", r => r.attunement ?? r.naladeni), badge: true,
+      cardText: indexText(text => `Naladění: ${text.toLowerCase()}`) }, source,
   ],
   species: [size, speedColumn, type, lifespan, traits("rysy", "Schopnosti"), source, edition, year, publisher, legacy, alternative, thirdParty, verified],
   glossary: [field("stitek", "Štítek", true), source],
@@ -142,7 +149,8 @@ const fields: Record<string, Column[]> = {
 
 export function catalogColumns<T>(kind: string, nameLabel: string, title: (r: T) => unknown,
                                   data: (r: T) => CatalogValues): CatalogColumn<T>[] {
-  return [{ label: nameLabel, value: title }, ...(fields[kind] || []).map(({ value, sortValue, ...column }) => ({
+  return [{ label: nameLabel, value: title }, ...(fields[kind] || []).map(({ value, sortValue, cardText, ...column }) => ({
     ...column, value: (row: T) => value(data(row), title(row)), sortValue: sortValue && ((row: T) => sortValue(data(row))),
+    cardText: cardText && ((text: string, row: T) => cardText(text, data(row))),
   }))];
 }

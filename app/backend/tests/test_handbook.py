@@ -86,7 +86,11 @@ def test_index_class_details_distinguish_documented_features_from_unknowns():
     assert "Doctor je ranhojič bez nutnosti božského povolání." in doctor
     assert "<td>20</td><td>neověřeno</td>" in doctor and "Surgeon" in doctor
     overview = c.get("/api/rules/list/class", params={"q": "Craftsman", "katalog": True}).json()["items"]
-    assert overview[0]["data"]["hit_die"] == 10
+    handbook = c.get("/api/prirucka/povolani/prehled").json()["polozky"]
+    for data in (overview[0]["data"], next(row["meta"] for row in handbook if row["name"] == "Craftsman")):
+        assert data["hit_die"] == 10
+        assert data["core"]["Primary Ability"] == "Strength or Dexterity"
+        assert data["core"]["Saving Throw Proficiencies"] == "Constitution and Intelligence"
 
 
 def test_monster_hunter_is_a_partner_class_without_seeded_category():

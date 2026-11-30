@@ -89,9 +89,15 @@ it.each([
   act(() => { tree = mount(kind); });
   const button = (text: string) => tree.root.findAllByType("button").find(b => b.children.includes(text));
   const card = tree.root.findByType("article");
-  expect(card.findByProps({ className: "catalog-card-source" }).children).toEqual(["Plný text v knize"]);
+  expect(card.findAllByProps({ className: "catalog-card-source" })).toHaveLength(0);
+  const facts = card.findByProps({ className: "catalog-card-facts" });
+  expect(facts.findAllByType("span").slice(1).flatMap(span => span.children))
+    .toEqual(monster ? ["Elemental", "Medium"] : [category.trim(), "Naladění: ne"]);
+  if (monster) expect(card.findByProps({ "data-mark": "medal" })).toBeDefined();
+  if (rarity) expect(card.findByProps({ "data-mark": "gem" })).toBeDefined();
   act(() => card.findByType("button").props.onClick());
   const dialog = tree.root.findByType("dialog");
+  expect(dialog.findByType("p").children[0]).toBe("Plný text v knize");
   expect(dialog.findByType("a").props.href).toBe(url);
   expect(JSON.stringify(tree.toJSON())).toContain(monster ? "str. 10" : "str. 227");
   expect(query.mock.calls[query.mock.calls.length - 1][0].enabled).toBe(false);

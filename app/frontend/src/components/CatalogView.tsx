@@ -14,6 +14,7 @@ export type CatalogColumn<T> = {
   badge?: boolean;
   cardIcon?: LucideIcon;
   cardMark?: CardMark;
+  cardText?: (text: string, row: T) => string | undefined;
 };
 export type CatalogEntry = {
   id: string;
@@ -25,7 +26,6 @@ export type CatalogEntry = {
   images?: string[];
   icon?: ReactNode;
   badge?: ReactNode;
-  sourceNotice?: string;
 };
 const collator = new Intl.Collator("cs", { numeric: true, sensitivity: "base" });
 const asText = (value: unknown): string => {
@@ -87,17 +87,21 @@ function Card<T>({ row, entry, columns }: { row: T; entry: CatalogEntry; columns
   const current = index % (count || 1);
   const image = entry.images?.[current];
   const hasImage = !!image && !failed.includes(image);
-  const stats = columns.flatMap(({ value, label, badge, cardIcon: Icon = Tag, cardMark }) => {
+  const stats = columns.flatMap(({ value, label, badge, cardIcon: Icon = Tag, cardMark, cardText }) => {
     if (!badge) return [];
     const text = asText(value(row)).trim();
-    return text && text !== "—" ? [{ label, text, Icon, cardMark }] : [];
+    return text && text !== "—" ? [{ label, text, Icon, cardMark, cardText }] : [];
   });
   const marks = stats.flatMap(({ cardMark, label, text }) => cardMark
     ? [<span className="catalog-token" key={label} title={`${label}: ${text}`}>
       <CatalogPictogram mark={cardMark} value={text} />
       <small aria-hidden="true">{cardMark === "gem" ? text : label}</small>
     </span>] : []);
-  const description = [entry.sourceNotice, ...stats.map(({ label, text }) => `${label}: ${text}`)].filter(Boolean).join("; ");
+  const facts = stats.flatMap(({ label, text, cardText }) => {
+    const compact = !/^neověřeno$/i.test(text) && cardText?.(text, row);
+    return compact ? [<span key={label} title={`${label}: ${text}`}>{compact}</span>] : [];
+  });
+  const description = stats.map(({ label, text }) => `${label}: ${text}`).join("; ");
   const statsId = description ? `${titleId}-stats` : undefined;
   const step = (delta: number) => setIndex(index => (index + count + delta) % count);
   return <article data-kind={entry.kind} className={`catalog-card card kampan-card${hasImage ? "" : " catalog-card-compact"}`}
@@ -113,7 +117,6 @@ function Card<T>({ row, entry, columns }: { row: T; entry: CatalogEntry; columns
       <i /><i /><i /><i />
     </span>
     <EntryControl entry={entry} className="catalog-card-open" labelId={titleId} descriptionId={statsId}>
-      {entry.sourceNotice && <span className="catalog-card-source" aria-hidden="true">{entry.sourceNotice}</span>}
       {!hasImage && <span aria-hidden="true" className="catalog-placeholder">{entry.icon || <BookOpen />}</span>}
       <span className="catalog-card-body">
         {(stats.length > 0 || entry.badge) && <span className="catalog-card-reveal">
@@ -124,7 +127,7 @@ function Card<T>({ row, entry, columns }: { row: T; entry: CatalogEntry; columns
           {entry.badge}
         </span>}
         <strong id={titleId} title={entry.title}>{entry.title}</strong>
-        {marks.length > 0 && <span className="catalog-card-marks">{marks}</span>}
+        <span className="catalog-card-marks">{marks}{facts.length > 0 && <span className="catalog-card-facts">{facts}</span>}</span>
       </span>
     </EntryControl>
     {statsId && <span id={statsId} hidden>{description}</span>}
@@ -275,9 +278,7 @@ function Collection<T>({ storageKey, items, columns, describe, pageSize = 50, lo
               else entry.open?.();
             }}>
               {columns.map(({ label, value }, i) => <td key={label}>{i === 0
-                ? <EntryControl entry={entry} className="catalog-entry-name">{entry.title}{entry.badge}
-                    {entry.sourceNotice && <span className="chip">{entry.sourceNotice}</span>}
-                  </EntryControl>
+                ? <EntryControl entry={entry} className="catalog-entry-name">{entry.title}{entry.badge}</EntryControl>
                 : <span className="catalog-cell">{asText(value(row)) || "—"}</span>}</td>)}
             </tr>;
           })}</tbody>
