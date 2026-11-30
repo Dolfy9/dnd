@@ -1980,7 +1980,7 @@
   "Craftsman": {
     "zaklad": {
       "1": {
-        "Expert Crafting": "Crafting Tools za 75 GP zastoupí libovolné Artisan’s Tools. Utilize může dodat vhodnou dosud nezapsanou nemagickou výbavu do 50 GP, ne však zbraně, zbroj ani Shield. Za Long Rest lze s nástroji a materiálem zpracovat nemagickou výbavu s cenou do desetinásobku úrovně Craftsman v GP; dražší kus rozlož mezi několik odpočinků.",
+        "Expert Crafting": "Crafting Tools za 75 GP zastoupí libovolné Artisan’s Tools. Utilize může dodat vhodnou dosud nezapsanou nemagickou výbavu do 50 GP, ne však zbraně, zbroj, Shield ani lektvar. Takto získaný předmět po Long Rest zmizí. Instant Crafting má dvě použití; Short Rest obnoví jedno a Long Rest obě. Za Long Rest lze s nástroji a materiálem zpracovat nemagickou výbavu s cenou do desetinásobku úrovně Craftsman v GP; dražší kus rozlož mezi několik odpočinků.",
         "Weapon Mastery": "Získáš mastery dvou Simple či Martial weapons; počet roste na tři na 4. a na čtyři na 10. úrovni. Po Long Rest můžeš jednu zbraň vyměnit.",
         "Masterwork Weapons": "Po Long Rest upravíš zbraň s Crafting Tools a materiálem za 50+ GP. Bonus k útoku i zranění je +1, od 5. úrovně +2, od 11. +3 a od 17. +4; jiné bonusy téhož druhu se nesčítají. Připoj jednu mastery s odpovídajícími předpoklady. Jiný držitel získá polovinu bonusu zaokrouhlenou nahoru; pokud mastery ovládá, smí použít jen jednu za tah."
       },
