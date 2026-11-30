@@ -438,7 +438,7 @@ def presmerovani(chapter: str, anchor: str) -> str:
         return _url(kap, sek)
     if kap == "kouzla" and anchor.startswith("seznam-"):
         name = anchor.removeprefix("seznam-")
-        if any(name in _split(d.get("tridy")) for _, _, d in _rows("spell")):
+        if name in _spell_lists(_rows("spell")):
             return _url(kap, "seznamy", slug(name))
     if kap == "povolani":
         prefix, _, name = anchor.partition("-")
@@ -550,7 +550,7 @@ def _trida_html(key: str, lang: str) -> str:
     mc = _multiclass().get(key)
     if mc:
         out += f"<h2>{'Multiclass' if lang == 'en' else 'Jako multiclass postava'}</h2>" + "".join(f"<p>{esc(x)}</p>" for x in mc)
-    if any(key in _split(spell.get("tridy")) for _, _, spell in _rows("spell")):
+    if key in _spell_lists(_rows("spell")):
         label = "Spell list" if lang == "en" else "Seznam kouzel"
         out = _related(_url("kouzla", "seznamy", slug(key)), f"{label}: {name}") + out
     return out
@@ -839,8 +839,12 @@ def kalkulacka(data: dict) -> dict:
 def _spell_lists(rows: list[tuple[str, str, dict]]) -> dict[str, dict[int, list[tuple[str, str]]]]:
     by: dict[str, dict[int, list[tuple[str, str]]]] = {}
     for key, name, d in rows:
+        try:
+            level = int(d.get("uroven") or 0)
+        except (TypeError, ValueError, OverflowError):
+            continue
         for t in _split(d.get("tridy")):
-            by.setdefault(t, {}).setdefault(int(d.get("uroven") or 0), []).append((key, name))
+            by.setdefault(t, {}).setdefault(level, []).append((key, name))
     return by
 
 

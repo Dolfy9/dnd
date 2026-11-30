@@ -1,6 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
+from app import prirucka
 from app.main import app
 
 c = TestClient(app)
@@ -59,6 +60,23 @@ def test_handbook_search_finds_class_spell_list_anchors(query, name):
     assert f"/prirucka/kouzla/seznamy#{name}" in {item["url"] for item in items}
     html = c.get("/api/prirucka/kouzla/seznamy").json()["html"]
     assert f'<h3 id="{name}">' in html
+
+
+def test_handbook_search_ignores_invalid_custom_spell_level_in_class_lists(monkeypatch):
+    rows = prirucka._rows
+    spell = ("Custom Spell", "Custom Spell", {"uroven": "invalid", "tridy": ["Wizard", "Fighter"], "vlastni": True})
+    monkeypatch.setattr(prirucka, "_rows", lambda kind: [*rows(kind), spell] if kind == "spell" else rows(kind))
+
+    items = c.get("/api/prirucka/hledat", params={"q": "Wizard"}).json()["items"]
+    assert "/prirucka/kouzla/seznamy#wizard" in {item["url"] for item in items}
+    items = c.get("/api/prirucka/hledat", params={"q": "Custom Spell"}).json()["items"]
+    assert items[0]["url"] == "/prirucka/kouzla/popisy#i-Custom%20Spell"
+    html = c.get("/api/prirucka/kouzla/seznamy").json()["html"]
+    assert "Fireball" in html and "Custom Spell" not in html
+    fighter = c.get("/api/prirucka/povolani/fighter").json()["html"]
+    assert 'href="/prirucka/kouzla/seznamy#fighter"' not in fighter
+    redirect = c.get("/api/prirucka/presmerovani", params={"chapter": "kouzla", "anchor": "seznam-Fighter"})
+    assert redirect.json()["url"] == "/prirucka/kouzla/sesilani"
 
 
 def test_handbook_related_links_and_conditions():
