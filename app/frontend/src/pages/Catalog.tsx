@@ -4,130 +4,29 @@ import { useQuery } from "@tanstack/react-query";
 import { BookA } from "lucide-react";
 import { get } from "../api";
 import { PageHeader } from "../components/ui";
-import CatalogView, { type CatalogColumn } from "../components/CatalogView";
+import CatalogView from "../components/CatalogView";
+import { catalogColumns, type CatalogValues } from "../components/catalogColumns";
 import { catalogIcon } from "../components/catalogIcons";
 import Markdown from "../components/Markdown";
 
-type Row = Record<string, unknown>;
-type Col = CatalogColumn<Row>;
+type Row = CatalogValues;
+const ruleData = (r: Row) => (r.data || {}) as Row;
 
-const d = (r: Row, k: string) => (r.data as Row | undefined)?.[k];
-
-const KINDS: Record<string, { label: string; api: string; cols: Col[]; rule?: string }> = {
-  postavy: {
-    label: "Postavy", api: "/api/catalog/postavy",
-    cols: [
-      { label: "Jméno", value: (r) => r.name },
-      { label: "Titul", value: (r) => r.titul },
-      { label: "Druh", value: (r) => r.druh },
-      { label: "Povolání", value: (r) => r.tridy },
-      { label: "Úroveň", sort: "number", value: (r) => r.uroven },
-      { label: "Vazeb", sort: "number", value: (r) => r["zmínky"] },
-    ],
-  },
-  obchody: {
-    label: "Obchody", api: "/api/catalog/obchody",
-    cols: [
-      { label: "Název", value: (r) => r.name },
-      { label: "Typ", value: (r) => r.typ },
-      { label: "Město", value: (r) => (r.mesto as Row)?.title || "" },
-      { label: "Majitel", value: (r) => ((r.majitel as Row[]) || []).map((m) => m.name).join(", ") },
-      { label: "Čtvrť", value: (r) => r.ctvrt },
-    ],
-  },
-  druhy: {
-    label: "Druhy", api: "/api/catalog/druhy",
-    cols: [
-      { label: "Druh", value: (r) => r.name },
-      { label: "Velikost", value: (r) => r.velikost },
-      { label: "Rychlost", sort: "number", value: (r) => r.rychlost },
-      { label: "Zdroj", value: (r) => r.zdroj },
-    ],
-  },
-  frakce: {
-    label: "Frakce", api: "/api/catalog/entity/frakce",
-    cols: [
-      { label: "Název", value: (r) => r.name },
-      { label: "Štítky", value: (r) => ((r.tags as string[]) || []).join(", ") },
-    ],
-  },
-  mesta: {
-    label: "Města", api: "/api/catalog/entity/mesto",
-    cols: [
-      { label: "Název", value: (r) => r.name },
-      { label: "Štítky", value: (r) => ((r.tags as string[]) || []).join(", ") },
-    ],
-  },
-  zeme: {
-    label: "Země", api: "/api/catalog/entity/zeme",
-    cols: [
-      { label: "Název", value: (r) => r.name },
-      { label: "Štítky", value: (r) => ((r.tags as string[]) || []).join(", ") },
-    ],
-  },
-  povolani: {
-    label: "Povolání (Classes)", api: "/api/rules/list/class", rule: "class",
-    cols: [
-      { label: "Název", value: (r) => r.name },
-      { label: "Hit Die", sort: "number", value: (r) => d(r, "hit_die") || d(r, "hit-die") || d(r, "kostka") },
-    ],
-  },
-  podtridy: {
-    label: "Podtřídy", api: "/api/rules/list/subclass", rule: "subclass",
-    cols: [
-      { label: "Název", value: (r) => r.name },
-      { label: "Třída", value: (r) => d(r, "class") || d(r, "trida") },
-    ],
-  },
-  pozadi: {
-    label: "Pozadí", api: "/api/rules/list/background", rule: "background",
-    cols: [
-      { label: "Název", value: (r) => r.name },
-      { label: "Feat", value: (r) => d(r, "feat") || d(r, "origin_feat") },
-    ],
-  },
-  featy: {
-    label: "Featy", api: "/api/rules/list/feat", rule: "feat",
-    cols: [
-      { label: "Název", value: (r) => r.name },
-      { label: "Kategorie", value: (r) => d(r, "kategorie") || d(r, "category") },
-    ],
-  },
-  kouzla: {
-    label: "Kouzla", api: "/api/rules/list/spell", rule: "spell",
-    cols: [
-      { label: "Kouzlo", value: (r) => r.name },
-      { label: "Úroveň", sort: "level", value: (r) => d(r, "uroven") },
-      { label: "Škola", value: (r) => d(r, "skola") },
-      { label: "Sesílání", value: (r) => d(r, "cas") },
-      { label: "Dosah", sort: "distance", value: (r) => d(r, "dosah") },
-    ],
-  },
-  bestiar: {
-    label: "Bestiář", api: "/api/rules/list/monster", rule: "monster",
-    cols: [
-      { label: "Netvor", value: (r) => r.name },
-      { label: "CR", sort: "number", value: (r) => d(r, "cr") },
-      { label: "HP", sort: "number", value: (r) => d(r, "hp") },
-      { label: "AC", sort: "number", value: (r) => d(r, "ac") },
-    ],
-  },
-  predmety: {
-    label: "Předměty", api: "/api/rules/list/item", rule: "item",
-    cols: [
-      { label: "Předmět", value: (r) => r.name },
-      { label: "Typ", value: (r) => d(r, "druh") || d(r, "kategorie") },
-      { label: "Vzácnost", value: (r) => d(r, "vzacnost") },
-      { label: "Cena", sort: "cost", value: (r) => d(r, "cena") },
-    ],
-  },
-  glosar: {
-    label: "Glosář", api: "/api/rules/list/glossary", rule: "glossary",
-    cols: [
-      { label: "Pojem", value: (r) => r.name },
-      { label: "Štítek", value: (r) => d(r, "stitek") },
-    ],
-  },
+const KINDS: Record<string, { label: string; api: string; nameLabel: string; rule?: string }> = {
+  postavy: { label: "Postavy", api: "/api/catalog/postavy", nameLabel: "Jméno" },
+  obchody: { label: "Obchody", api: "/api/catalog/obchody", nameLabel: "Název" },
+  druhy: { label: "Druhy", api: "/api/catalog/druhy", nameLabel: "Druh" },
+  frakce: { label: "Frakce", api: "/api/catalog/entity/frakce", nameLabel: "Název" },
+  mesta: { label: "Města", api: "/api/catalog/entity/mesto", nameLabel: "Název" },
+  zeme: { label: "Země", api: "/api/catalog/entity/zeme", nameLabel: "Název" },
+  povolani: { label: "Povolání (Classes)", api: "/api/rules/list/class", nameLabel: "Název", rule: "class" },
+  podtridy: { label: "Podtřídy", api: "/api/rules/list/subclass", nameLabel: "Název", rule: "subclass" },
+  pozadi: { label: "Pozadí", api: "/api/rules/list/background", nameLabel: "Název", rule: "background" },
+  featy: { label: "Featy", api: "/api/rules/list/feat", nameLabel: "Název", rule: "feat" },
+  kouzla: { label: "Kouzla", api: "/api/rules/list/spell", nameLabel: "Kouzlo", rule: "spell" },
+  bestiar: { label: "Bestiář", api: "/api/rules/list/monster", nameLabel: "Netvor", rule: "monster" },
+  predmety: { label: "Předměty", api: "/api/rules/list/item", nameLabel: "Předmět", rule: "item" },
+  glosar: { label: "Glosář", api: "/api/rules/list/glossary", nameLabel: "Pojem", rule: "glossary" },
 };
 
 function RuleDetail({ rule, row, close }: { rule: string; row: Row; close: () => void }) {
@@ -170,6 +69,7 @@ function CatalogPage({ kind }: { kind: string }) {
     placeholderData: (prev) => prev,
   });
   if (!def) return <div className="p-8 font-ui text-[var(--ink-3)]">Neznámý katalog „{kind}“.</div>;
+  const columns = catalogColumns<Row>(def.rule || kind, def.nameLabel, row => row.name, def.rule ? ruleData : row => row);
   return (
     <div className="p-6 max-w-6xl mx-auto fade-in">
       <PageHeader icon={<BookA size={20} />} title={def.label}
@@ -182,14 +82,14 @@ function CatalogPage({ kind }: { kind: string }) {
           <Link key={k} to={`/katalog/${k}`} className={k === kind ? "on" : ""}>{v.label}</Link>
         ))}
       </div>
-      <CatalogView storageKey={`katalog:${kind}`} items={data.data?.items || []} columns={def.cols}
+      <CatalogView storageKey={`katalog:${kind}`} items={data.data?.items || []} columns={columns}
         loading={data.isLoading} error={data.error?.message} describe={row => ({
           id: String(row.id ?? row.key), title: String(row.name),
           href: typeof row.url === "string" ? row.url : undefined,
           open: def.rule ? () => setSelected(row) : undefined,
           images: (row.nahledy || row.obrazky) as string[] | undefined ||
             (row.portret ? [`/repo${encodeURI(String(row.portret))}`] : undefined),
-          icon: catalogIcon(def.rule || kind, d(row, "skola") || d(row, "typ") || d(row, "kategorie") || row.typ),
+          icon: catalogIcon(def.rule || kind, ruleData(row).skola || ruleData(row).typ || ruleData(row).kategorie || row.typ),
         })} />
       {selected && def.rule && <RuleDetail key={String(selected.key)} rule={def.rule} row={selected} close={() => setSelected(undefined)} />}
     </div>

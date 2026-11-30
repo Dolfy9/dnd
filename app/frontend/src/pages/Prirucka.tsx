@@ -6,7 +6,8 @@ import { get } from "../api";
 import { useApp, isEditor } from "../store";
 import Markdown from "../components/Markdown";
 import MulticlassKalkulacka from "../components/MulticlassKalkulacka";
-import CatalogView, { type CatalogColumn } from "../components/CatalogView";
+import CatalogView from "../components/CatalogView";
+import { catalogColumns, type CatalogValues } from "../components/catalogColumns";
 import { catalogIcon } from "../components/catalogIcons";
 
 type Sek = { id: string; nazev: string; en?: string; typ?: string; treti_strana?: boolean; trida?: string };
@@ -14,7 +15,7 @@ type Kap = { id: string; nazev: string; en?: string; cislo?: number; priloha?: s
 type Pol = {
   kind: string; key: string; name: string; podtitul: string; zdroj: string;
   treti_strana: boolean; vlastni: boolean; stranka?: string | null;
-  meta: Record<string, string | string[] | number | null>; nahledy?: string[]; url?: string | null;
+  meta: CatalogValues; nahledy?: string[]; url?: string | null;
 };
 type Ref = { kap: string; sek: string; nazev: string } | null;
 type SekData = {
@@ -199,19 +200,6 @@ function Polozka({ p, lang, open, onToggle, secUrl, ctx }: {
   );
 }
 
-type MetaColumn = [string, string, CatalogColumn<Pol>["sort"]?];
-const listColumns: Record<string, MetaColumn[]> = {
-  class: [["Hit Die", "hit_die", "number"]],
-  subclass: [["Povolání", "trida"]],
-  spell: [["Úroveň", "uroven", "level"], ["Škola", "skola"], ["Sesílání", "cas"], ["Dosah", "dosah", "distance"]],
-  item: [["Kategorie", "kategorie"], ["Vzácnost", "vzacnost"], ["Cena", "cena", "cost"]],
-  monster: [["Typ", "typ"], ["CR", "cr", "number"], ["HP", "hp", "number"], ["AC", "ac", "number"]],
-  species: [["Typ", "typ"], ["Velikost", "velikost"], ["Rychlost", "rychlost", "number"]],
-  background: [["Feat", "feat"]],
-  feat: [["Kategorie", "kategorie"]],
-  glossary: [["Štítek", "stitek"]],
-};
-
 function Seznam({ d, lang, secUrl, ctx }: { d: SekData; lang: string; secUrl: string; ctx: ReturnType<typeof usePrirucka> }) {
   const loc = useLocation();
   const [q, setQ] = useState("");
@@ -251,11 +239,7 @@ function Seznam({ d, lang, secUrl, ctx }: { d: SekData; lang: string; secUrl: st
       }));
   }, [items, q, f, bez3, targetKey]);
   const kind = items[0]?.kind || "";
-  const columns: CatalogColumn<Pol>[] = [
-    { label: "Název", value: (p) => p.name },
-    ...(listColumns[kind] || []).map(([label, field, sort]) => ({ label, sort, value: (p: Pol) => p.meta[field] })),
-    { label: "Zdroj", value: (p) => p.zdroj },
-  ];
+  const columns = catalogColumns<Pol>(kind, "Název", p => p.name, p => p.meta);
   const toggle = (p: Pol) => {
     setOpen((prev) => ({ ...prev, [p.key]: !prev[p.key] }));
     if (!open[p.key]) requestAnimationFrame(() => document.getElementById(`i-${p.key}`)?.scrollIntoView({ block: "start", behavior: "smooth" }));
@@ -289,7 +273,7 @@ function Seznam({ d, lang, secUrl, ctx }: { d: SekData; lang: string; secUrl: st
         )}
       </div>
       <CatalogView storageKey={secUrl} items={shown} columns={columns} describe={(p) => ({
-        id: p.key, title: p.name, subtitle: p.podtitul, images: p.nahledy,
+        id: p.key, title: p.name, images: p.nahledy,
         href: p.url || (active ? `/prirucka/kouzla/popisy#i-${encodeURIComponent(p.key)}` : undefined),
         open: () => toggle(p), expanded: !!open[p.key],
         icon: catalogIcon(p.kind, p.meta.skola || p.meta.typ || p.meta.kategorie),

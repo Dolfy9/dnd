@@ -17,6 +17,11 @@ from .listing import paginate
 router = APIRouter(prefix="/api/catalog", tags=["catalog"])
 
 FACETS = {"zeme": "02_Zeme/", "mesta": "03_Mesta/", "frakce": "05_Frakce/", "kampane": "07_Kampane/"}
+_POSTAVA_FIELDS = ("pozadi", "zarovnani", "pohlavi", "vek", "velikost", "jazyky", "dovednosti",
+                   "expertiza", "nastroje", "featy", "xp", "atributy", "hp_rucne", "ac_rucne",
+                   "rychlost_rucne", "zbroj", "zbrane", "utoky", "mastery", "vybava", "penize", "kouzla",
+                   "naladeni", "smysly", "zachrany_navic", "odolnosti", "imunity", "zranitelnosti")
+_DRUH_FIELDS = ("delka_zivota", "rok", "vydavatel", "alternativa_2024", "treti_strana", "overeno")
 
 
 def _portrait(path: str, data: dict) -> str:
@@ -54,6 +59,7 @@ def postavy(q: str = "", sort: str = "name", order: str = "asc",
         linked = {r["src"] for r in con.execute(
             "SELECT src FROM links WHERE dst=? AND kind IN ('link','fm')", (e["path"],))}
         items.append({
+            **{key: data[key] for key in _POSTAVA_FIELDS if key in data},
             "id": e["id"], "path": e["path"], "url": render.page_url(e["path"]),
             "name": e["name"], "titul": data.get("titul", ""), "druh": data.get("druh", ""),
             "tridy": tridy, "statblok": data.get("statblok", ""),
@@ -119,11 +125,12 @@ def druhy(q: str = "", sort: str = "name", order: str = "asc",
         d = db.jload(e["data"])
         stem = Path(e["path"]).stem
         items.append({
+            **{key: d[key] for key in _DRUH_FIELDS if key in d},
             "id": e["id"], "path": e["path"], "url": render.page_url(e["path"]),
             "name": d.get("nazev") or e["name"], "zdroj": d.get("zdroj", ""),
             "edice": d.get("edice", ""), "legacy": bool(d.get("legacy")),
             "velikost": d.get("velikost", ""), "rychlost": d.get("rychlost", ""),
-            "typ": d.get("typ", ""), "status": e["status"],
+            "typ": d.get("typ", ""), "status": e["status"], "tags": db.jload(e["tags"], []),
             "obrazek": (ROOT / "13_Druhy" / "obrazky" / (stem + ".webp")).is_file(),
         })
     result = paginate(items, q=q, q_fields=("name", "zdroj", "typ", "velikost"),

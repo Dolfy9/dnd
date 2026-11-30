@@ -2,12 +2,13 @@ import { act, create } from "react-test-renderer";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, it, vi } from "vitest";
 import CatalogView, { sortCatalog } from "./CatalogView";
+import { catalogColumns } from "./catalogColumns";
 
 afterEach(() => vi.unstubAllGlobals());
 
 it("sorts spell ranges by feet, placing special ranges sensibly in both directions", () => {
   const items = ["1 mile", "500 feet", "Unlimited", "Touch", "Self (15-foot Cone)", "Sight", "60 ft.", "Special"];
-  const column = { label: "Dosah", value: (value: string) => value, sort: "distance" as const };
+  const column = catalogColumns<string>("spell", "Kouzlo", value => value, dosah => ({ dosah })).find(c => c.label === "Dosah")!;
   expect(sortCatalog(items, column, false)).toEqual(["Self (15-foot Cone)", "Touch", "60 ft.", "500 feet", "1 mile", "Sight", "Unlimited", "Special"]);
   expect(sortCatalog(items, column, true)).toEqual(["Unlimited", "Sight", "1 mile", "500 feet", "60 ft.", "Touch", "Self (15-foot Cone)", "Special"]);
 });
@@ -20,6 +21,43 @@ it("sorts fractions, levels, coin values and Czech names", () => {
   expect(sorted(["Level 10", "Level 2", "Cantrip"], "level")).toEqual(["Cantrip", "Level 2", "Level 10"]);
   expect(sorted(["2 gp", "3 sp", "1,5", "4 cp", "10"], "cost")).toEqual(["4 cp", "3 sp", "1,5", "2 gp", "10"]);
   expect(sorted(["Chrt", "Čáp", "Cvrček", "Havran", "Ibis"])).toEqual(["Cvrček", "Čáp", "Havran", "Chrt", "Ibis"]);
+});
+
+it("labels compact monster card badges and makes the extra table fields sortable", () => {
+  const items = [{ name: "Aboleth", hp: 150, cr: 10, ac: 17, xp: 5900, rychlost: { walk: 10, swim: 40 }, typ: "aberration" }];
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<MemoryRouter><CatalogView storageKey="monster-test" items={items}
+    columns={catalogColumns<(typeof items)[number]>("monster", "Netvor", r => r.name, r => r)}
+    describe={r => ({ id: r.name, title: r.name })} /></MemoryRouter>); });
+  const article = tree.root.findByType("article");
+  expect(article.props.className).toContain("catalog-card-compact");
+  const badges = article.findAllByProps({ className: "chip" });
+  expect(badges.find(b => b.findByType("b").children[0] === "HP")?.children[2]).toBe("150");
+  act(() => tree.root.findAllByType("button").find(b => b.children.includes("Tabulka"))!.props.onClick());
+  const headers = tree.root.findAllByType("th");
+  for (const label of ["Netvor", "Typ", "Velikost", "Přesvědčení", "Rychlost", "XP"]) {
+    const button = headers.map(th => th.findByType("button")).find(b => b.children.includes(label));
+    expect(button?.props.onClick).toBeTypeOf("function");
+  }
+  const speed = headers.find(th => th.findByType("button").children.includes("Rychlost"))!;
+  act(() => speed.findByType("button").props.onClick());
+  expect(speed.props["aria-sort"]).toBe("ascending");
+  expect(JSON.stringify(tree.toJSON())).toContain("10 ft. (walk), 40 ft. (swim)");
+  act(() => tree.unmount());
+});
+
+it("exposes spell components, duration, ritual, concentration and classes as columns", () => {
+  const detection = { name: "Detect Magic", cas: "Action or Ritual", trvani: "Concentration, up to 10 minutes", slozky: "V, S", tridy: ["Wizard"] };
+  const fireball = { name: "Fireball", cas: "Action", trvani: "Instantaneous" };
+  const list = catalogColumns<typeof detection | typeof fireball>("spell", "Kouzlo", x => x.name, x => x);
+  const value = (label: string, row: typeof detection | typeof fireball) => list.find(c => c.label === label)?.value(row);
+  expect(value("Složky", detection)).toBe("V, S");
+  expect(value("Trvání", detection)).toContain("10 minutes");
+  expect(value("Povolání", detection)).toEqual(["Wizard"]);
+  for (const label of ["Concentration", "Ritual"]) {
+    expect(value(label, detection)).toBe("Ano");
+    expect(value(label, fireball)).toBe("Ne");
+  }
 });
 
 it("persists table mode and sorts the full collection before slicing pages", () => {

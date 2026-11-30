@@ -7,11 +7,12 @@ export type CatalogColumn<T> = {
   label: string;
   value: (item: T) => unknown;
   sort?: "number" | "level" | "cost" | "distance";
+  sortValue?: (item: T) => unknown;
+  badge?: boolean;
 };
 export type CatalogEntry = {
   id: string;
   title: string;
-  subtitle?: string;
   href?: string;
   open?: () => void;
   expanded?: boolean;
@@ -20,7 +21,13 @@ export type CatalogEntry = {
   badge?: ReactNode;
 };
 const collator = new Intl.Collator("cs", { numeric: true, sensitivity: "base" });
-const asText = (value: unknown): string => Array.isArray(value) ? value.join(", ") : String(value ?? "");
+const asText = (value: unknown): string => {
+  if (value == null) return "";
+  if (Array.isArray(value)) return value.map(asText).filter(Boolean).join(", ");
+  if (typeof value === "object") return Object.entries(value).map(([key, v]) => `${key}: ${asText(v)}`).join(", ");
+  if (typeof value === "boolean") return value ? "Ano" : "Ne";
+  return String(value);
+};
 const coin = { cp: .01, sp: .1, ep: .5, gp: 1, pp: 10 };
 const feet = { ft: 1, foot: 1, feet: 1, yd: 3, yard: 3, yards: 3, mi: 5280, mile: 5280, miles: 5280 };
 
@@ -44,7 +51,7 @@ function magnitude(text: string, sort: CatalogColumn<unknown>["sort"]): number |
 
 export function sortCatalog<T>(items: T[], column: CatalogColumn<T>, descending: boolean): T[] {
   return items.map(item => {
-    const text = asText(column.value(item)).trim();
+    const text = asText((column.sortValue || column.value)(item)).trim();
     return { item, text, number: column.sort ? magnitude(text, column.sort) : undefined };
   }).sort((a, b) => {
     if (!a.text || !b.text) return Number(!a.text) - Number(!b.text);
@@ -56,14 +63,6 @@ export function sortCatalog<T>(items: T[], column: CatalogColumn<T>, descending:
   }).map(({ item }) => item);
 }
 
-function Artwork({ entry, index }: { entry: CatalogEntry; index: number }) {
-  const source = entry.images?.[index];
-  const [failed, setFailed] = useState(false);
-  return source && !failed
-    ? <img src={source} alt="" loading="lazy" decoding="async" onError={() => setFailed(true)} />
-    : <span aria-hidden="true" className="catalog-placeholder">{entry.icon || <BookOpen />}</span>;
-}
-
 function EntryControl({ entry, children, className }: { entry: CatalogEntry; children: ReactNode; className?: string }) {
   return entry.href ? <Link className={className} to={entry.href}>{children}</Link>
     : entry.open ? <button type="button" className={className} aria-expanded={entry.expanded} onClick={entry.open}>{children}</button>
@@ -72,18 +71,25 @@ function EntryControl({ entry, children, className }: { entry: CatalogEntry; chi
 
 function Card<T>({ row, entry, columns }: { row: T; entry: CatalogEntry; columns: CatalogColumn<T>[] }) {
   const [index, setIndex] = useState(0);
+  const [failed, setFailed] = useState<string[]>([]);
   const count = entry.images?.length || 0;
   const current = index % (count || 1);
-  return <article className="catalog-card card">
+  const image = entry.images?.[current];
+  const hasImage = !!image && !failed.includes(image);
+  return <article className={`catalog-card card${hasImage ? "" : " catalog-card-compact"}`}>
     <EntryControl entry={entry} className="catalog-card-open">
-      <span className="catalog-art"><Artwork key={entry.images?.[current]} entry={entry} index={current} /></span>
+      {hasImage && <span className="catalog-art">
+        <img src={image} alt="" loading="lazy" decoding="async" onError={() => setFailed(list => [...list, image])} />
+      </span>}
       <span className="catalog-card-body">
-        <strong>{entry.title}</strong>
-        {entry.subtitle && <span className="text-xs text-[var(--ink-3)]">{entry.subtitle}</span>}
+        <span className="catalog-card-heading">
+          {!hasImage && <span aria-hidden="true" className="catalog-placeholder">{entry.icon || <BookOpen />}</span>}
+          <strong>{entry.title}</strong>
+        </span>
         <span className="catalog-chips">
-          {columns.slice(1).map(({ value, label }) => {
-            const text = asText(value(row));
-            return text && text !== "—" ? <span className="chip" key={label} title={label}>{text}</span> : null;
+          {columns.filter(column => column.badge).map(({ value, label }) => {
+            const text = asText(value(row)).trim();
+            return text && text !== "—" ? <span className="chip" key={label}><b>{label}</b> {text}</span> : null;
           })}
           {entry.badge}
         </span>
@@ -149,7 +155,7 @@ function Collection<T>({ storageKey, items, columns, describe, pageSize, loading
       : !rows.length ? <p className="p-4 text-[var(--ink-3)]">Nic nenalezeno.</p>
       : view === "cards" ? <div className="catalog-grid">
         {rows.map(row => { const entry = describe(row); return <Card key={entry.id} row={row} entry={entry} columns={columns} />; })}
-      </div> : <div className="card overflow-x-auto">
+      </div> : <div className="card catalog-table-scroll" role="region" aria-label="Tabulka katalogu" tabIndex={0}>
         <table className="catalog-table">
           <thead><tr>{columns.map(({ label }, i) => {
             const Indicator = index !== i ? ArrowUpDown : sort.descending ? ArrowDown : ArrowUp;
@@ -166,7 +172,7 @@ function Collection<T>({ storageKey, items, columns, describe, pageSize, loading
             }}>
               {columns.map(({ label, value }, i) => <td key={label}>{i === 0
                 ? <EntryControl entry={entry} className="catalog-entry-name">{entry.title}{entry.badge}</EntryControl>
-                : asText(value(row)) || "—"}</td>)}
+                : <span className="catalog-cell">{asText(value(row)) || "—"}</span>}</td>)}
             </tr>;
           })}</tbody>
         </table>

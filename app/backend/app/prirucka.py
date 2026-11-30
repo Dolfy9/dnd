@@ -186,29 +186,36 @@ def _glossary_tag(name: str, d: dict) -> str:
     return d.get("stitek") or ("Condition" if name in UNTAGGED_CONDITIONS else "")
 
 
+_CATALOG_FIELDS = {
+    "spell": ("skola", "cas", "dosah", "slozky", "trvani", "koncentrace", "ritual", "vyssi_urovne"),
+    "monster": ("velikost", "typ", "hp", "ac", "zarovnani", "rychlost", "xp", "iniciativa", "hp_vzorec",
+                "ac_detail", "atributy", "zachrany", "dovednosti", "jazyky", "imunity", "odolnosti", "zranitelnosti",
+                "smysly", "pasivni_vnimani"),
+    "item": ("kategorie", "druh", "cena", "vzacnost", "vaha", "attunement"),
+    "species": ("velikost", "typ", "rychlost", "delka_zivota", "edice", "rok", "vydavatel", "legacy", "alternativa_2024", "overeno"),
+    "class": ("hit_die", "core", "rok", "vydavatel", "overeno"),
+    "background": ("feat", "atributy", "dovednosti", "nastroj", "vybava"),
+    "feat": ("kategorie", "predpoklad"),
+    "subclass": ("trida", "rok", "vydavatel", "revize", "oznameno", "poznamka", "legacy", "alternativa_2024", "overeno"),
+}
+
+
 def _meta(kind: str, name: str, d: dict) -> dict:
-    m = {"zdroj": d.get("zdroj") or ("Vlastní" if d.get("vlastni") else "")}
+    m = {key: d[key] for key in _CATALOG_FIELDS.get(kind, ()) if key in d}
+    m.update(zdroj=d.get("zdroj") or ("Vlastní" if d.get("vlastni") else ""),
+             treti_strana=d.get("treti_strana"))
+    for field in ("rysy", "akce", "bonusove_akce", "reakce", "legendarni"):
+        value = d.get(field)
+        if isinstance(value, dict):
+            m[field] = list(value)
+        elif isinstance(value, list):
+            m[field] = [item.get("nazev") if isinstance(item, dict) else item for item in value]
     if kind == "spell":
-        m.update(uroven=_uroven(d), skola=d.get("skola", ""), tridy=_split(d.get("tridy")),
-                 cas=d.get("cas", ""), dosah=d.get("dosah", ""))
-    elif kind in ("species", "monster"):
-        m.update(velikost=d.get("velikost", ""), typ=d.get("typ", ""), cr=str(d.get("cr", "")) if kind == "monster" else "")
-    elif kind in ("feat", "item"):
-        m.update(kategorie=d.get("kategorie", ""), druh=d.get("druh", ""))
-    if kind == "item":
-        m.update(cena=d.get("cena"), vzacnost=d.get("vzacnost", ""))
+        m.update(uroven=_uroven(d), tridy=_split(d.get("tridy")))
     elif kind == "monster":
-        m.update(hp=d.get("hp"), ac=d.get("ac"))
-    elif kind == "species":
-        m.update(rychlost=d.get("rychlost", ""))
-    elif kind == "class":
-        m.update(hit_die=d.get("hit_die"))
-    elif kind == "background":
-        m.update(feat=d.get("feat", ""))
+        m["cr"] = str(d.get("cr", ""))
     elif kind == "glossary":
         m.update(stitek=_glossary_tag(name, d) or "—")
-    elif kind == "subclass":
-        m.update(trida=d.get("trida", ""))
     return m
 
 

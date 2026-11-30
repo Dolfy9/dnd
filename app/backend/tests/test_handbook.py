@@ -93,7 +93,16 @@ def test_handbook_catalogs_expose_class_links_and_sortable_spell_fields():
     assert "Fireball" in wizard_spells["klice"]
     fireball = next(row for row in spell_lists["polozky"] if row["key"] == "Fireball")
     assert fireball["meta"]["uroven"] == "Level 3"
+    assert fireball["meta"]["slozky"].startswith("V, S, M")
+    assert fireball["meta"]["tridy"] == ["Sorcerer", "Wizard"]
+    detection = next(row["meta"] for row in spell_lists["polozky"] if row["key"] == "Detect Magic")
+    assert detection["trvani"].startswith("Concentration")
+    assert detection["cas"].endswith("Ritual")
     assert c.get("/api/rules/spell/Fireball", params={"html": "true"}).json()["html"]
+    beasts = c.get("/api/prirucka/tvorove/zvirata").json()["polozky"]
+    wolf = next(row["meta"] for row in beasts if row["key"] == "Wolf")
+    assert wolf["rychlost"] == {"walk": 40}
+    assert wolf["xp"] == 50
 
 
 def test_handbook_pager_visits_class_overview_before_first_class():
