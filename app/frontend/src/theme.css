@@ -370,8 +370,8 @@ a:hover { text-decoration: underline; }
 /* gradient: 0 % dole = plný panel, od ~62 % výšky nahoru plně průhledný */
 .kampan-card-grad { position: absolute; inset: 0;
   background: linear-gradient(to top,
-    var(--panel) 0%, color-mix(in srgb, var(--panel) 92%, transparent) 34%,
-    color-mix(in srgb, var(--panel) 45%, transparent) 48%, transparent 62%); }
+    var(--cover-shade, var(--panel)) 0%, color-mix(in srgb, var(--cover-shade, var(--panel)) 92%, transparent) 34%,
+    color-mix(in srgb, var(--cover-shade, var(--panel)) 45%, transparent) 48%, transparent 62%); }
 .kampan-card-body { position: relative; display: flex; flex-direction: column;
   min-height: 240px; padding: 14px 16px 12px; }
 .kampan-card-body > .spacer { flex: 1; }

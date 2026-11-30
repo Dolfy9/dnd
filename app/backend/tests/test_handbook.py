@@ -1,7 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from app import prirucka
+from app import catalog_images, prirucka
 from app.main import app
 
 c = TestClient(app)
@@ -45,6 +45,23 @@ def test_handbook_includes_creature_translations():
         "Bat", "Cat", "Crab", "Deer", "Eagle", "Frog", "Giant Badger", "Giant Crab", "Giant Spider",
         "Hawk", "Owl", "Rat", "Raven", "Spider", "Venomous Snake", "Weasel", "Wolf",
     } <= {p["key"] for p in creatures}
+
+
+def test_srd_bestiary_cover_is_optional_and_shared_with_handbook(tmp_path, monkeypatch):
+    monkeypatch.setattr(catalog_images, "ROOT", tmp_path)
+    asset = "web/assets/srd/obrazky/bestiar/Netvor_Venomous_Snake.webp"
+    key = "Venomous Snake"
+
+    def cover_urls():
+        catalog = c.get("/api/rules/list/monster", params={"katalog": "true", "q": key}).json()["items"]
+        handbook = c.get("/api/prirucka/tvorove/zvirata").json()["polozky"]
+        return [next(row["nahledy"] for row in items if row["key"] == key) for items in (catalog, handbook)]
+
+    assert cover_urls() == [[], []]
+    path = tmp_path / asset
+    path.parent.mkdir(parents=True)
+    path.touch()
+    assert cover_urls() == [[f"/repo/{asset}"], [f"/repo/{asset}"]]
 
 
 def test_handbook_details_include_initiative_and_lifespan():

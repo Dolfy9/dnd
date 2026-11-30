@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowDown, ArrowUp, ArrowUpDown, BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, BookOpen, ChevronLeft, ChevronRight, Tag, type LucideIcon } from "lucide-react";
 import "./catalogView.css";
 
 export type CatalogColumn<T> = {
@@ -9,10 +9,13 @@ export type CatalogColumn<T> = {
   sort?: "number" | "level" | "cost" | "distance";
   sortValue?: (item: T) => unknown;
   badge?: boolean;
+  cardIcon?: LucideIcon;
+  cardSeal?: boolean;
 };
 export type CatalogEntry = {
   id: string;
   title: string;
+  kind?: string;
   href?: string;
   open?: () => void;
   expanded?: boolean;
@@ -76,21 +79,26 @@ function Card<T>({ row, entry, columns }: { row: T; entry: CatalogEntry; columns
   const current = index % (count || 1);
   const image = entry.images?.[current];
   const hasImage = !!image && !failed.includes(image);
-  return <article className={`catalog-card card${hasImage ? "" : " catalog-card-compact"}`}>
+  const stats = columns.flatMap(({ value, label, badge, cardIcon: Icon = Tag, cardSeal }) => {
+    if (!badge) return [];
+    const text = asText(value(row)).trim();
+    return text && text !== "—" ? [{ label, text, Icon, cardSeal }] : [];
+  });
+  const seal = stats.find(stat => stat.cardSeal);
+  const statContent = ({ label, text, Icon }: typeof stats[number]) =>
+    <><b>{label}</b> {text}<Icon size={13} aria-hidden="true" /></>;
+  return <article data-kind={entry.kind} className={`catalog-card card kampan-card${hasImage ? "" : " catalog-card-compact"}`}>
+    {hasImage && <img className="cover" src={image} alt="" loading="lazy" decoding="async"
+      onError={() => setFailed(list => [...list, image])} />}
+    <span className="kampan-card-grad" aria-hidden="true" />
     <EntryControl entry={entry} className="catalog-card-open">
-      {hasImage && <span className="catalog-art">
-        <img src={image} alt="" loading="lazy" decoding="async" onError={() => setFailed(list => [...list, image])} />
-      </span>}
+      {!hasImage && <span aria-hidden="true" className="catalog-placeholder">{entry.icon || <BookOpen />}</span>}
+      {seal && <span className="catalog-card-seal">{statContent(seal)}</span>}
       <span className="catalog-card-body">
-        <span className="catalog-card-heading">
-          {!hasImage && <span aria-hidden="true" className="catalog-placeholder">{entry.icon || <BookOpen />}</span>}
-          <strong>{entry.title}</strong>
-        </span>
+        <strong>{entry.title}</strong>
         <span className="catalog-chips">
-          {columns.filter(column => column.badge).map(({ value, label }) => {
-            const text = asText(value(row)).trim();
-            return text && text !== "—" ? <span className="chip" key={label}><b>{label}</b> {text}</span> : null;
-          })}
+          {stats.filter(stat => stat !== seal).map(stat =>
+            <span className="chip" key={stat.label}>{statContent(stat)}</span>)}
           {entry.badge}
         </span>
       </span>

@@ -84,7 +84,7 @@ function CatalogPage({ kind }: { kind: string }) {
       </div>
       <CatalogView storageKey={`katalog:${kind}`} items={data.data?.items || []} columns={columns}
         loading={data.isLoading} error={data.error?.message} describe={row => ({
-          id: String(row.id ?? row.key), title: String(row.name),
+          id: String(row.id ?? row.key), title: String(row.name), kind: def.rule || kind,
           href: typeof row.url === "string" ? row.url : undefined,
           open: def.rule ? () => setSelected(row) : undefined,
           images: (row.nahledy || row.obrazky) as string[] | undefined ||

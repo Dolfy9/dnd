@@ -68,6 +68,8 @@ it("labels compact monster card badges and makes the extra table fields sortable
   expect(article.props.className).toContain("catalog-card-compact");
   const badges = article.findAllByProps({ className: "chip" });
   expect(badges.find(b => b.findByType("b").children[0] === "HP")?.children[2]).toBe("150");
+  expect(article.findByProps({ className: "catalog-card-seal" }).findByType("b").children).toEqual(["CR"]);
+  expect(article.findByProps({ className: "catalog-placeholder" }).props["aria-hidden"]).toBe("true");
   act(() => tree.root.findAllByType("button").find(b => b.children.includes("Tabulka"))!.props.onClick());
   const headers = tree.root.findAllByType("th");
   for (const label of ["Netvor", "Typ", "Velikost", "Přesvědčení", "Rychlost", "XP"]) {
@@ -108,6 +110,8 @@ it("persists table mode and sorts the full collection before slicing pages", () 
   const name = () => tree.root.findByType("tbody").findAllByType("td")[0].findByType("button").children[0];
   act(() => { tree = create(view()); });
   expect(tree.root.findByType("img").props.src).toBe("/A.webp");
+  expect(tree.root.findByType("article").props.className).toContain("kampan-card");
+  expect(tree.root.findByType("img").props.className).toBe("cover");
   act(() => tree.root.findByProps({ "aria-label": "Další obrázek: A" }).props.onClick());
   expect(tree.root.findByType("img").props.src).toBe("/B.webp");
   click("Tabulka");

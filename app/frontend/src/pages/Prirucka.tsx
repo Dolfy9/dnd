@@ -273,7 +273,7 @@ function Seznam({ d, lang, secUrl, ctx }: { d: SekData; lang: string; secUrl: st
         )}
       </div>
       <CatalogView storageKey={secUrl} items={shown} columns={columns} describe={(p) => ({
-        id: p.key, title: p.name, images: p.nahledy,
+        id: p.key, title: p.name, kind: p.kind, images: p.nahledy,
         href: p.url || (active ? `/prirucka/kouzla/popisy#i-${encodeURIComponent(p.key)}` : undefined),
         open: () => toggle(p), expanded: !!open[p.key],
         icon: catalogIcon(p.kind, p.meta.skola || p.meta.typ || p.meta.kategorie),
