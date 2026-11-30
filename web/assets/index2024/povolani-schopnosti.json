@@ -859,7 +859,7 @@
     "zaklad": {
       "1": {
         "Spellcasting": "INT určuje sesílání. Začínáš se třemi cantripy, čtyřmi připravenými kouzly 1. úrovně a dvěma sloty; na úrovních 4 a 10 přibývá po cantripu. Po Long Rest máš znovu sloty a můžeš obměnit připravená kouzla.",
-        "Charnel Touch": "Po Long Rest máš 5 bodů za úroveň Necromancer. Za Magic action utratíš až pětinásobek Proficiency Bonusu a zkusíš melee spell attack; při zásahu způsobíš podle bodů Necrotic damage. Svého Undead můžeš místo toho léčit o utracené body bez hodu."
+        "Charnel Touch": "Po Long Rest máš 5 bodů za úroveň Necromancer. Za Magic action zvol až pětinásobek Proficiency Bonusu bodů a proveď melee spell attack. Při zásahu utratíš zvolené body a udělíš stejně Necrotic damage (při Critical Hit dvojnásobek bez dalších bodů); při minutí se body neutratí. Svého Undead můžeš místo toho léčit o utracené body bez hodu."
       },
       "2": {
         "Thralls": "Za 10 minut včetně Short Rest můžeš do 30 ft oživit pozůstatky Small či Medium Humanoids. Všichni thrallové se řídí bez akce, hrají před tebou či po tobě, sdílejí jednu Bonus Action a jednu Reaction a používají tvůj spell attack modifier i DC. Kapacita roste z jednoho na šest, povolené CR z 1/4 na 4 podle úrovně. Magic action může tvé pouto ukončit.",
