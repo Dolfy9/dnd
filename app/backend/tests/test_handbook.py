@@ -138,6 +138,13 @@ def test_mage_hand_press_listed_subclasses_have_mechanics_and_publisher_sources(
     assert "<td>17</td><td><strong>Unbreakable Sentinel</strong>" in catalog
 
 
+def test_vagabond_detail_includes_maneuvers_at_each_choice_tier():
+    catalog = c.get("/api/rules/class/Vagabond?html=true").json()["html"]
+    assert catalog == c.get("/api/prirucka/povolani/vagabond").json()["html"]
+    for maneuver in ("Battle Edge", "Wounding Strike", "Whirlwind"):
+        assert f"{maneuver}:" in catalog
+
+
 def test_psion_mechanics_use_the_first_public_playtest_in_both_details():
     catalog = c.get("/api/rules/class/Psion?html=true").json()["html"]
     assert catalog == c.get("/api/prirucka/povolani/psion").json()["html"]
