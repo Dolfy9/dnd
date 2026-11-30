@@ -1,7 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from app import catalog_images, prirucka
+from app import catalog_images, db, prirucka
 from app.main import app
 
 c = TestClient(app)
@@ -62,6 +62,28 @@ def test_book_index_item_looks_up_its_own_art(tmp_path, monkeypatch):
     path.touch()
     row, = c.get("/api/rules/list/item", params={"q": "Alchemy Jug", "katalog": True}).json()["items"]
     assert row["nahledy"] == [f"/repo/{asset}"]
+
+
+def test_book_index_suppresses_a_custom_copy_only_when_visible():
+    name, key = "Alchemy Jug", "predmet:alchemy-jug-test"
+    con = db.connect()
+    with con:
+        con.execute(
+            "INSERT INTO rules(kind,key,name,data) VALUES(?,?,?,?)",
+            ("item", key, name, db.jdump({"vlastni": True})),
+        )
+    try:
+        for source in ("", "vlastni", "oficialni"):
+            response = c.get("/api/rules/list/item", params={"katalog": True, "q": name, "zdroj": source})
+            assert response.status_code == 200
+            assert response.json()["total"] == 1
+            row, = response.json()["items"]
+            assert row["name"] == name
+            assert row["vlastni"] == (source != "oficialni")
+            assert bool(row["data"].get("index_knihy")) == (source == "oficialni")
+    finally:
+        with con:
+            con.execute("DELETE FROM rules WHERE kind=? AND key=?", ("item", key))
 
 
 def test_catalog_hides_legacy_subclasses_from_list_and_detail():

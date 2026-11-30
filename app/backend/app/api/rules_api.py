@@ -56,18 +56,17 @@ def list_rules(kind: str, q: str = "", sort: str = "name", order: str = "asc",
             item["alias"] = _ITEM_ALIASES[r["name"]]
         items.append(item)
     q_fields = ("name", "alias")
-    index_items = []
     if katalog and zdroj != "vlastni" and kind in book_index.FILES:
-        existing = {book_index.name_key(r["name"]) for r in rows}
+        if q:
+            items = paginate(items, q=q, q_fields=q_fields, sort="")["items"]
+        existing = {book_index.name_key(item["name"]) for item in items}
         search = book_index.name_key(q)
         for facts in book_index.entries(kind):
             name = facts["nazev"]
             normalized = book_index.name_key(name)
             if normalized not in existing and search in normalized:
-                index_items.append({"key": name, "name": name, "vlastni": False,
-                                    "stranka": None, "data": {**facts, "index_knihy": True}})
-    if index_items:
-        items = paginate(items, q=q, q_fields=q_fields, sort="")["items"] + index_items
+                items.append({"key": name, "name": name, "vlastni": False,
+                              "stranka": None, "data": {**facts, "index_knihy": True}})
         q = ""
     result = paginate(items, q=q, q_fields=q_fields, sort=sort, order=order, page=page, size=size)
     if katalog:
