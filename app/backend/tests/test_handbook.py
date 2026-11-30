@@ -74,6 +74,21 @@ def test_class_index_agrees_across_catalog_handbook_and_details():
     assert prirucka.kalkulacka({"tridy": [{"trida": "Psion", "uroven": 1}]})["chyby"]
 
 
+def test_index_class_details_distinguish_documented_features_from_unknowns():
+    dancer = c.get("/api/rules/class/Dancer?html=true").json()["html"]
+    assert dancer.count("<tr>") == 21
+    assert "Dancer mění choreografii v taktiku." in dancer
+    assert "<td>1</td><td>Finesse Fighting, Unarmored Defense, Weapon Mastery</td>" in dancer
+    assert "<td>20</td><td>Grand Finale</td>" in dancer
+    assert "Záchranné hody" in dancer and "Dexterity and Charisma" in dancer
+    assert "Courtesan" in dancer and "magehandpress.com" in dancer
+    doctor = c.get("/api/prirucka/povolani/doctor").json()["html"]
+    assert "Doctor je ranhojič bez nutnosti božského povolání." in doctor
+    assert "<td>20</td><td>neověřeno</td>" in doctor and "Surgeon" in doctor
+    overview = c.get("/api/rules/list/class", params={"q": "Craftsman", "katalog": True}).json()["items"]
+    assert overview[0]["data"]["hit_die"] == 10
+
+
 def test_monster_hunter_is_a_partner_class_without_seeded_category():
     stored = db.connect().execute(
         "SELECT data FROM rules WHERE kind=? AND key=?", ("class", "Monster Hunter"),

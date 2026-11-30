@@ -11,3 +11,5 @@ Pravidla obou knih vydává Wizards of the Coast. Tento rejstřík ani jeho ilus
 ## Povolání pro D&D 2024
 
 `povolani.json` přidává fakta o samostatných povoláních pro D&D 2024 (5.5e) a samostatně označeném playtestu Psion. Každá karta odkazuje na zdroj a uvádí dostupnost a stav licence. Rok, Hit Die a hlavní atribut se uvádějí jen tam, kde jsou veřejně doložené pro tuto edici; u aktualizace Valda’s Spire of Secrets je rokem rok vydání celé aktualizace. Rejstřík nepřebírá text pravidel.
+
+`povolani-detaily.json` doplňuje vlastní české představení, doložené zdatnosti, názvy schopností podle úrovně a přehled doložených podpovolání. Zdroje jsou v detailech karet. Chybějící údaj se zobrazí jako „neověřeno“; pomlčka v postupu znamená, že doložená tabulka na dané úrovni novou schopnost neuvádí. U Psiona jde o první zveřejněnou verzi UA, ne o směs různých revizí.

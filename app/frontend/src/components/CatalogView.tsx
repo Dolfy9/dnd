@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ArrowDown, ArrowUp, ArrowUpDown, BookOpen, ChevronLeft, ChevronRight, Tag, type LucideIcon } from "lucide-react";
 import type { CatalogCategory } from "./catalogCategories";
 import CatalogPictogram, { type CardMark } from "./CatalogPictogram";
+import ImageArrows from "./ImageArrows";
 import "./catalogView.css";
 
 export type CatalogColumn<T> = {
@@ -98,7 +99,13 @@ function Card<T>({ row, entry, columns }: { row: T; entry: CatalogEntry; columns
     </span>] : []);
   const description = [entry.sourceNotice, ...stats.map(({ label, text }) => `${label}: ${text}`)].filter(Boolean).join("; ");
   const statsId = description ? `${titleId}-stats` : undefined;
-  return <article data-kind={entry.kind} className={`catalog-card card kampan-card${hasImage ? "" : " catalog-card-compact"}`}>
+  const step = (delta: number) => setIndex(index => (index + count + delta) % count);
+  return <article data-kind={entry.kind} className={`catalog-card card kampan-card${hasImage ? "" : " catalog-card-compact"}`}
+    onKeyDown={count > 1 ? e => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      step(e.key === "ArrowLeft" ? -1 : 1);
+    } : undefined}>
     {hasImage && <img className="cover" src={image} alt="" loading="lazy" decoding="async"
       onError={() => setFailed(list => [...list, image])} />}
     <span className="kampan-card-grad" aria-hidden="true" />
@@ -121,12 +128,7 @@ function Card<T>({ row, entry, columns }: { row: T; entry: CatalogEntry; columns
       </span>
     </EntryControl>
     {statsId && <span id={statsId} hidden>{description}</span>}
-    {count > 1 && <div className="catalog-card-carousel" role="group" aria-label={`Obrázky: ${entry.title}`}>
-      <button type="button" aria-label={`Předchozí obrázek: ${entry.title}`} onClick={() => setIndex((current + count - 1) % count)}><ChevronLeft size={14} /></button>
-      {entry.images?.map((_, i) => <button type="button" key={i} aria-label={`Obrázek ${i + 1}: ${entry.title}`}
-        aria-pressed={i === current} onClick={() => setIndex(i)}>●</button>)}
-      <button type="button" aria-label={`Další obrázek: ${entry.title}`} onClick={() => setIndex((current + 1) % count)}><ChevronRight size={14} /></button>
-    </div>}
+    {count > 1 && <ImageArrows name={entry.title} step={step} />}
   </article>;
 }
 

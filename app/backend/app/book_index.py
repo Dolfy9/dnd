@@ -15,7 +15,12 @@ def entries(kind: str) -> tuple[dict, ...]:
     if kind not in FILES:
         return ()
     path = ROOT / "web/assets/index2024" / f"{FILES[kind]}.json"
-    return tuple(json.loads(path.read_text(encoding="utf-8")))
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    if kind == "class":
+        details = json.loads(path.with_name("povolani-detaily.json").read_text(encoding="utf-8"))
+        rows = [{**row, **details[row["nazev"]], "core": {**row.get("core", {}), **details[row["nazev"]].get("core", {})}}
+                for row in rows]
+    return tuple(rows)
 
 
 def rows(kind: str):

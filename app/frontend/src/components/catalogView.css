@@ -190,21 +190,6 @@
 .catalog-pictogram-rim { fill: var(--cover-shade); stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
 .catalog-pictogram-facets { fill: none; stroke: currentColor; stroke-width: .75; opacity: .36; }
 .catalog-pictogram text { fill: #fff0c7; stroke: #221206; stroke-width: 2.5; paint-order: stroke; font-family: var(--font-ui); font-weight: 800; }
-.catalog-card-carousel {
-  position: absolute;
-  z-index: 1;
-  inset: .6rem .55rem auto auto;
-  display: flex;
-  align-items: center;
-  max-width: 61%;
-  overflow: auto;
-  background: var(--cover-shade);
-  border: 1px solid color-mix(in srgb, var(--catalog-gold) 52%, transparent);
-  border-radius: var(--radius);
-  font-size: .7rem;
-}
-.catalog-card-carousel button { flex: none; padding: .2rem; color: #f5ead5; }
-.catalog-card-carousel button[aria-pressed="true"] { color: var(--catalog-gold); }
 @media (max-width: 480px) {
   .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
   .catalog-categories { flex-wrap: nowrap; max-height: none; }

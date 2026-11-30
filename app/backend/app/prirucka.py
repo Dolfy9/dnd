@@ -322,18 +322,37 @@ def _statblock(d: dict, lang: str) -> str:
     return out
 
 
+def _index_class_html(d: dict, lang: str) -> str:
+    en = lang == "en"
+    unknown = "Unverified" if en else "neověřeno"
+    label = "Playtest (UA)" if d.get("kategorie") == "Playtest" else ("Full text in book" if en else "Plný text v knize")
+    core = d["core"]
+    fields = [("Publisher" if en else "Vydavatel", d["vydavatel"]),
+              ("Hit Die", f"d{d['hit_die']}" if d.get("hit_die") else unknown)]
+    for key, cs in (("Primary Ability", "Hlavní atribut"), ("Saving Throw Proficiencies", "Záchranné hody"),
+                    ("Armor Training", "Zbroje"), ("Weapon Proficiencies", "Zbraně"), ("Tool Proficiencies", "Nástroje")):
+        fields.append((key if en else cs, core.get(key) or unknown))
+    levels = d.get("stupne", {})
+    progress = "".join(f"<tr><td>{level}</td><td>{esc(levels.get(str(level), unknown))}</td></tr>" for level in range(1, 21))
+    subclasses = d.get("podtridy_index", {})
+    subclass_html = ("<ul>" + "".join(f"<li><strong>{esc(name)}</strong> – {esc(summary)}</li>"
+                                      for name, summary in subclasses.items()) + "</ul>"
+                     if subclasses else f"<p>{unknown}</p>")
+    sources = "".join(_related(H.escape(url), title) for url, title in d.get("citace", {}).items())
+    return (f"<p>{label}: <strong>{esc(d['zdroj'])}</strong>.</p>"
+            + f"<p>{esc(d['koncept'])}</p>" + _props(fields)
+            + f'<h3 id="postup">{"Class progression" if en else "Postup povolání"}</h3>'
+            + f"<table class='pr-level'><thead><tr><th>{'Level' if en else 'Úroveň'}</th>"
+            + f"<th>{'Features' if en else 'Schopnosti'}</th></tr></thead><tbody>{progress}</tbody></table>"
+            + f'<h3 id="podtridy">{"Verified subclasses" if en else "Doložená podpovolání"}</h3>' + subclass_html
+            + f'<h3 id="zdroje">{"Sources" if en else "Zdroje"}</h3>' + f"<p>{esc(d['licence'])}</p>"
+            + _related(H.escape(d["url"]), "Open source" if en else "Otevřít zdroj") + sources)
+
+
 def detail_html(kind: str, d: dict, lang: str = "cs") -> str:
     loc = lambda: d.get("cs") if lang == "cs" and d.get("cs") else d.get("text", "")
     if kind == "class" and d.get("index_knihy"):
-        label = "Playtest (UA)" if d.get("kategorie") == "Playtest" else (
-            "Full text in book" if lang == "en" else "Plný text v knize")
-        link = "Open source" if lang == "en" else "Otevřít zdroj"
-        return (f"<p>{label}: <strong>{esc(d['zdroj'])}</strong>.</p>"
-                + _props([("Publisher" if lang == "en" else "Vydavatel", d.get("vydavatel")),
-                          ("Hit Die", f"d{d['hit_die']}" if d.get("hit_die") else ""),
-                          ("Primary Ability" if lang == "en" else "Hlavní atribut", (d.get("core") or {}).get("Primary Ability"))])
-                + f"<p>{esc(d['licence'])}</p>"
-                + _related(H.escape(d["url"]), link))
+        return _index_class_html(d, lang)
     if kind == "spell":
         return (f"<p class='pr-sub'><i>{esc(d.get('typ') or _uroven(d))}</i></p>"
                 + _props([("Casting Time", d.get("cas")), ("Range", d.get("dosah")), ("Components", d.get("slozky")), ("Duration", d.get("trvani"))])

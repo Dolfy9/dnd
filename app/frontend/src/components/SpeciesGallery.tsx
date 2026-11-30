@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import ImageArrows from "./ImageArrows";
 
 export type SpeciesImages = { obrazky?: string[]; nahledy?: string[] };
 
@@ -26,17 +27,17 @@ export default function SpeciesGallery({ name, obrazky = [], nahledy = [] }: Spe
       <SpeciesImage src={nahledy[i] || src} name={`${name} – obrázek ${i + 1}`} />
     </button>)}</div>
     <dialog ref={dialog} className="druh-lightbox" aria-label={`Galerie: ${name}`} onCancel={() => setSelected(null)} onClose={() => setSelected(null)} onClick={e => { if (e.target === e.currentTarget) setSelected(null); }} onKeyDown={e => {
-      if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
-      if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+      if (obrazky.length < 2 || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+      e.preventDefault();
+      step(e.key === "ArrowLeft" ? -1 : 1);
     }}>
       <div className="druh-lightbox-toolbar">
         <span aria-live="polite">{name} · {(current ?? 0) + 1} / {obrazky.length}</span>
         <button type="button" className="btn" onClick={() => setSelected(null)} autoFocus>Zavřít</button>
       </div>
-      {current !== null && <SpeciesImage key={obrazky[current]} src={obrazky[current]} name={`${name} – obrázek ${current + 1}`} />}
-      {obrazky.length > 1 && <div className="druh-lightbox-toolbar">
-        <button type="button" className="btn" onClick={() => step(-1)}>← Předchozí</button>
-        <button type="button" className="btn" onClick={() => step(1)}>Další →</button>
+      {current !== null && <div className="druh-lightbox-image">
+        <SpeciesImage key={obrazky[current]} src={obrazky[current]} name={`${name} – obrázek ${current + 1}`} />
+        {obrazky.length > 1 && <ImageArrows name={name} step={step} />}
       </div>}
     </dialog>
   </section>;
