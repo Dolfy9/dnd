@@ -877,9 +877,7 @@ def _seznamy_kouzel(by: dict[str, dict[int, list[tuple[str, str]]]]) -> str:
 
 def sekce(kap_id: str, sek_id: str, lang: str = "cs") -> dict | None:
     st = struktura()
-    if kap_id == "povolani" and sek_id == _PREHLED_TRID["id"]:
-        st = [{**k, "sekce": [_PREHLED_TRID, *k["sekce"]]} if k["id"] == kap_id else k for k in st]
-    flat = [(k, s) for k in st for s in k["sekce"]]
+    flat = [(k, s) for k in st for s in ([_PREHLED_TRID, *k["sekce"]] if k["id"] == "povolani" else k["sekce"])]
     idx = next((i for i, (k, s) in enumerate(flat) if k["id"] == kap_id and s["id"] == sek_id), None)
     if idx is None:
         return None

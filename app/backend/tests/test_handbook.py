@@ -96,6 +96,16 @@ def test_handbook_catalogs_expose_class_links_and_sortable_spell_fields():
     assert c.get("/api/rules/spell/Fireball", params={"html": "true"}).json()["html"]
 
 
+def test_handbook_pager_visits_class_overview_before_first_class():
+    calculator = c.get("/api/prirucka/tvorba/kalkulacka").json()
+    overview = c.get("/api/prirucka/povolani/prehled").json()
+    barbarian = c.get("/api/prirucka/povolani/barbarian").json()
+    assert (calculator["next"]["kap"], calculator["next"]["sek"]) == ("povolani", "prehled")
+    assert (overview["prev"]["kap"], overview["prev"]["sek"]) == ("tvorba", "kalkulacka")
+    assert (overview["next"]["kap"], overview["next"]["sek"]) == ("povolani", "barbarian")
+    assert (barbarian["prev"]["kap"], barbarian["prev"]["sek"]) == ("povolani", "prehled")
+
+
 def test_handbook_search_ignores_invalid_custom_spell_level_in_class_lists(monkeypatch):
     rows = prirucka._rows
     spell = ("Custom Spell", "Custom Spell", {"uroven": "invalid", "tridy": ["Wizard", "Fighter"], "vlastni": True})
