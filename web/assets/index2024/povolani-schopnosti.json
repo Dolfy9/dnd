@@ -1314,6 +1314,267 @@
       }
     }
   },
+  "Legendary Samurai": {
+    "zaklad": {
+      "1": {
+        "Iaijutsu": "Při Attack action tasíš jednoruční Slashing weapon z pochvy a počítáš zranění, jako bys ji držel obouruč. Za Reaction a 1 Spirit dostaneš Advantage na attack roll. Na úrovních 1, 5, 9, 13 a 17 volíš Iaijutsu Technique, z nichž můžeš na úder uplatnit jen jednu. Save DC je 8 + PB + CHA modifier.",
+        "Samurai Subclass": "Cestu volíš na 1. úrovni podle tabulky Legendary Games; další schopnosti dostaneš na 7., 15. a 18. úrovni.",
+        "Spirit": "Získáváš po 1 Spirit při hodu na Initiative, při zranění tvora pomocí Iaijutsu Strike a při obdržení zranění z útoku tvora. Každý zdroj funguje nejvýše jednou za kolo a pouze v boji. Obvyklé maximum je CHA modifier, nejméně 1. Mimo boj se zásoba po minutě vynuluje."
+      },
+      "2": {
+        "Challenge": "Za Bonus Action a 1 Spirit označíš jediného viditelného tvora do konce boje nebo dokud nezemře či není Unconscious. Tvé melee weapon attacks proti němu mají +2 ke zranění (+3 od úrovně 9, +4 od 16). Útoky ostatních tvorů proti tobě mají Advantage; jejich útoky proti označenému cíli ho mají, jen když stojíš vedle něj.",
+        "Resolve": "Každá volba stojí 1 Spirit. Determined (Action) ukončí Frightened či Poisoned, od 8. úrovně též Charmed či Paralyzed; při trvání delším než hodinu je pouze potlačí na hodinu. Resolute (Reaction) dá Advantage na CON nebo WIS save. Unstoppable (Reaction) tě při život ohrožujícím poklesu HP stabilizuje při vědomí, pokud jsi nezemřel; zranění nebo provedení Action stále mohou vést k neúspěšnému Death Save."
+      },
+      "3": {"Kiai Arts": "Pokud není uvedeno jinak, výkřiky vyžadují verbální komponentu. Duty’s Call: za Action a 1 Spirit nebo Bonus Action a 2 Spirit se dotkni sousedního Frightened spojence; zopakuje save s bonusem podle tvého CHA modifier. Když uspěje, můžeš za Reaction a další 1 Spirit převzít účinek a během 1 minuty ho předat melee weapon attackem s původním save DC. Follow My Lead: po zásahu cíle Challenge můžeš za Reaction a 1 Spirit dát spojencům do 60 ft svůj bonus ke zranění proti cíli na CHA modifier kol, nejméně jedno."},
+      "4": {"Ability Score Improvement": "Zvyš jeden Ability Score o 2 nebo dva o 1, nejvýše na 20."},
+      "5": {"Iaijutsu Technique": "Naučíš se další techniku. Bloody Slash je od této úrovně dostupná a přidá zásahu 2d6 + CHA modifier zranění."},
+      "6": {"Kiai Arts": "Duty’s Call, Charm rozšiřuje Duty’s Call na Charmed. Ghost Blade (Reaction, 1 Spirit) umožní držené zbrani obcházet Resistance a Immunity vůči nemagickému zranění na CHA modifier kol a ignorovat Disadvantage na útoky proti cíli Challenge. Za 2 Spirit ignoruješ Disadvantage proti všem cílům. To Your Last Breath (Bonus Action, 1 Spirit) dá Temporary HP ve výši úrovně + CHA modifier na CHA modifier kol; dokud je máš, ignoruješ účinky Exhaustion. Za 2 Spirit navíc na začátku každého tahu přidáš Temporary HP podle poloviny úrovně; tato dodatečná hodnota se sčítá s původní, ne sama se sebou."},
+      "8": {"Ability Score Improvement": "Zvyš jeden Ability Score o 2 nebo dva o 1, nejvýše na 20."},
+      "9": {"Iaijutsu Technique": "Přidáš další techniku k výběru; na jednotlivý Iaijutsu Strike stále připadá nejvýše jedna."},
+      "10": {"Kiai Arts": "Duty’s Call, Possession dovolí zopakovat save proti magickému posednutí, ale účinek nelze převzít. Regroup: za Action a 1 Spirit dostaneš účinek Freedom of Movement na CHA modifier kol. Nepotřebuje verbální komponentu; spojenci do 60 ft se mohou posunout až o 60 ft, pokud skončí blíž k tobě. Další varianta Regroup: neověřeno."},
+      "11": {"Iaijutsu Mastery": "Zdvojnásob zranění cíle z Iaijutsu Strike; při Critical Hit nejprve vyhodnoť všechny kostky zranění."},
+      "12": {"Ability Score Improvement": "Zvyš jeden Ability Score o 2 nebo dva o 1, nejvýše na 20."},
+      "13": {"Iaijutsu Technique": "Přidáš další techniku k výběru; na jednotlivý Iaijutsu Strike stále připadá nejvýše jedna."},
+      "14": {"Kiai Arts": "Rebuke Sorcery (Reaction, 2 Spirit) přidá tobě i spojencům do 60 ft tvůj CHA modifier k saves proti kouzlům na 1 kolo za úroveň. Yojimbo’s Presence (Bonus Action, 2 Spirit) ti do začátku příštího tahu umožní za Reaction vyměnit si místo se spojencem do 60 ft, pokud na něj cílí attack roll. Další podmínky výměny: neověřeno."},
+      "16": {"Ability Score Improvement": "Zvyš jeden Ability Score o 2 nebo dva o 1, nejvýše na 20."},
+      "17": {"Iaijutsu Technique": "Přidáš další techniku k výběru; na jednotlivý Iaijutsu Strike stále připadá nejvýše jedna."},
+      "19": {"Ability Score Improvement": "Zvyš jeden Ability Score o 2 nebo dva o 1, nejvýše na 20."},
+      "20": {
+        "Kiai Arts": "Tabulka uvádí poslední sadu na 20. úrovni, ale popis schopnosti ji řadí na 19.; rozpor zdroje není ověřený proti tištěnému vydání.",
+        "Last Stand": "Za Bonus Action a 1 Spirit vyhlásíš Last Stand. Další účinky, trvání a limity: neověřeno."
+      }
+    },
+    "podtridy": {
+      "Ancestral Inheritor": {
+        "url": "https://www.5esrd.com/database/classoption/ancestral-inheritor-samurai-5-5-subclass/",
+        "schopnosti": [
+          [1, "Spiritual Guardian", "Duch předka má velikost Medium, AC 10 + tvůj CHA modifier, tvé Ability Scores i PB, polovinu tvého maxima HP, rychlost 30 ft a proficiency se Simple a Martial weapons. Poslouchá tě. Na 0 HP zmizí; náhrada stojí 24 hodin a 50 GP za úroveň."],
+          [7, "Protective Resolve", "Předek do 60 ft může použít Resolve z tvého Spirit. Unstoppable pro něj stojí 1 Spirit za každé další kolo; poté bez vyléčení nad 0 HP zmizí. Ty získáš Resistance vůči Necrotic damage."],
+          [15, "Spectral Challenge", "Duch přebírá tvůj bonus ke zranění proti cíli označenému pomocí Challenge."],
+          [18, "Spectral Iaijutsu", "Předek může provádět Iaijutsu Strikes s tvými technikami. Ty získáš Immunity vůči Necrotic damage."]
+        ]
+      },
+      "Master Striker": {
+        "url": "https://www.5esrd.com/database/classoption/master-striker-samurai-5-5-subclass/",
+        "schopnosti": [
+          [1, "Honored Fist", "Unarmed Strikes mají kostku d4, mohou používat CHA pro zásah i zranění a mohou nést Iaijutsu. Bez zbroje i Shield máš AC 10 + DEX modifier + CHA modifier."],
+          [7, "Iron Fist", "Kostka Unarmed Strike je d6 a úder je magický pro překonání Resistance a Immunity vůči nemagickému zranění."],
+          [15, "Bare Knuckle", "Kostka Unarmed Strike je d8 a Critical Hit padá na 19 nebo 20."],
+          [18, "Sacred Fist", "Kostka Unarmed Strike je d10 a každý úder přidá 1d6 Radiant damage."]
+        ]
+      },
+      "Oni Warrior": {
+        "url": "https://www.5esrd.com/database/classoption/oni-warrior-samurai-5-5-subclass/",
+        "schopnosti": [
+          [1, "Smashing Technique", "Pro Iaijutsu můžeš místo jednoruční Slashing weapon použít libovolnou Bludgeoning weapon."],
+          [7, "Critical Smash", "Při útoku Bludgeoning weapon zaznamenáš Critical Hit na 19 i 20."],
+          [15, "Raging Challenge", "Při Challenge máš Resistance vůči Bludgeoning, Piercing a Slashing damage od označeného tvora."],
+          [18, "Oni Transformation", "Při aktivní Challenge získáš Resistance vůči Acid a Fire damage. Při Attack action smíš za Bonus Action udeřit rohem za 1d4 + STR modifier Piercing damage."]
+        ]
+      },
+      "Ronin": {
+        "url": "https://www.5esrd.com/database/classoption/ronin-samurai-5-5-subclass/",
+        "schopnosti": [
+          [1, "Honorless Tactics", "Dostaneš Sneak Attack jako Rogue na 1. úrovni (1d6), který může použít libovolnou jednoruční Slashing weapon."],
+          [7, "Poison Trick", "Sneak Attack roste na 2d6. Za Bonus Action naneseš jed na čepel; při zásahu ve stejném tahu vyvolá CON save proti DC 8 + PB + CHA modifier. Neúspěch způsobí Poisoned na minutu s opakováním save na konci každého tahu cíle."],
+          [15, "Uncanny Dodge", "Když tě zasáhne útokem tvor, kterého vidíš, můžeš za Reaction snížit jeho zranění na polovinu."],
+          [18, "Improved Poison Trick", "Při Poison Trick můžeš zvolit silnější jed; neúspěšný save způsobí Stunned na minutu, s opakováním save na konci každého tahu cíle."]
+        ]
+      },
+      "Soul Blade": {
+        "url": "https://www.5esrd.com/database/classoption/soul-blade-samurai-5-5-subclass/",
+        "schopnosti": [
+          [1, "Spirit Weapon", "Po hodině meditace vybereš inteligentní zbraň, s níž můžeš používat CHA pro zásah i zranění. Mluvíš s ní telepaticky do 100 ft; za Action vidíš do 60 ft od ní jako pomocí Darkvision, ale sám jsi mezitím Blinded."],
+          [7, "Kiai Resonance", "Když utratíš Spirit za Kiai Art, příští útok proti tvorovi přidá 1d6 Thunder damage."],
+          [15, "Spirit Store", "Za Bonus Action během boje můžeš uložit 1 Spirit do zbraně. Zůstane tam po boji až do použití."],
+          [18, "Teleporting Blade", "Za Bonus Action přivoláš zbraň z téhož plánu do ruky nebo pochvy. Příští útok během 1 kola má Advantage."]
+        ]
+      },
+      "Steed Lord": {
+        "url": "https://www.5esrd.com/database/classoption/steed-lord-samurai-5-5-subclass/",
+        "schopnosti": [
+          [1, "Mount", "Riding Horse má HP podle vyššího z 4 × úroveň a poloviny tvého maxima. Přidává tvé PB k AC, zásahům a zranění, používá lepší z vlastního a tvého save bonusu a ignoruje nemagický Difficult Terrain. Jedná na tvé Initiative; Bonus Action mu dovolí vybrat Attack, Dash, Dodge, Disengage nebo Help. Na 0 HP hází Death Saves. Náhrada vyžaduje osmihodinový obřad."],
+          [7, "Noble Steed", "Tvůj kůň nemůže být Charmed ani Frightened."],
+          [15, "Charge", "Když před tvým útokem kůň urazí nejméně 10 ft rovně a ty na něm jedeš, Critical Hit padá na 18–20."],
+          [18, "Rider’s Bond", "Kdyby HP tvého koně kleslo pod nulu, můžeš mu za Reaction věnovat libovolný počet vlastních HP."]
+        ]
+      },
+      "Yojimbo": {
+        "url": "https://www.5esrd.com/database/classoption/yojimbo-samurai-5-5-subclass/",
+        "schopnosti": [
+          [1, "Bonded Challenge", "Při Challenge vyber spojence do 60 ft. Proti kouzlům a schopnostem označeného tvora má Advantage na saves a označený tvor má proti němu Disadvantage na útoky."],
+          [7, "Bonded Resolve", "Chráněný spojenec může použít Resolve z tvého Spirit. Za každé kolo, kdy má zůstat při vědomí díky Unstoppable, platíš 1 Spirit."],
+          [15, "Guardian’s Toughness", "Při Challenge dostane chráněný spojenec Temporary HP rovné tvé úrovni Legendary Samurai + CHA modifier."],
+          [18, "Sentinel’s Imposition", "Při útoku na chráněného spojence si s ním za Reaction vyměníš místo a převezmeš útok. Pokud utrpíš zranění, Warrior’s Guard ti dá 2 Spirit."]
+        ]
+      },
+      "Yumi Sniper": {
+        "url": "https://www.5esrd.com/database/classoption/yumi-sniper-samurai-5-5-subclass/",
+        "schopnosti": [
+          [1, "Archer’s Technique", "Iaijutsu Strikes i Techniques lze použít se Shortbow nebo Longbow bez požadavku na zbraň v pochvě."],
+          [7, "Archery Fighting Style", "Získáš +2 na attack rolls se Shortbow a Longbow."],
+          [15, "Dual Shot", "Při Attack action vystřelíš dva šípy na stejný cíl a oba útoky vyhodnotíš jediným attack roll."],
+          [18, "Rain of Arrows", "Vystřelíš deset šípů do oblasti o průměru 10 ft. Každý tvor v ní utrpí zranění jako při zásahu nebo polovinu při úspěšném DEX save proti 8 + PB + CHA modifier."]
+        ]
+      }
+    }
+  },
+  "Legendary Yakuza": {
+    "zaklad": {
+      "1": {
+        "Gang War": "Po Long Rest vyber počet tvorů podle CHA modifier a z nich jednoho enforcera; smíš vybrat sebe. Bodyguard může za Reaction doběhnout k členovi a převzít zranění zásahu zbraní; Healer při léčení člena hází jedničky znovu a bere nový výsledek. Scout dovolí členům převzít jeho Stealth check, pokud hází společně. Tactician může za Action nabídnout členovi pohyb do jeho Speed bez Opportunity Attacks.",
+        "Thieves’ Cant": "Tabulka uvádí znalost Thieves’ Cant; zvláštní odchylka od standardního jazyka: neověřeno."
+      },
+      "2": {
+        "Gang": "Připojíš se ke gangu a získáš jeho schopnosti zde a na úrovních 5, 9, 13 a 17. Při porušení kodexu (posuzuje GM) ztrácíš výhody z gangu na 24 hodin.",
+        "Sneak Attack": "Jednou za tah při zásahu Finesse nebo Ranged weapon přidáš při Advantage 1d6. Advantage nepotřebuješ, pokud je do 5 ft od cíle jeho jiný nepřítel, který není Incapacitated, a nemáš Disadvantage. Zranění stoupá na 2d6, 3d6, 4d6, 5d6, 6d6 a 7d6 na úrovních 5, 8, 11, 14, 17 a 20."
+      },
+      "3": {
+        "Ki Focus": "Máš tolik Ki Points, kolik máš úrovní Yakuza; obnovují se po Short nebo Long Rest s nejméně 30 minutami meditace. DC je 8 + PB + CHA modifier. Quick Escape (1 bod, Bonus Action) je Dash nebo Disengage a dvojnásobná Speed na tento tah. Shadow Clone (1 bod, Reaction, když na tebe cílí útok) dá útoku Disadvantage; po minutí smíš za další bod ihned provést protiútok s možností Sneak Attack. Vanish (Action) funguje jako Invisibility, trvá tolik kol, kolik bodů zaplatíš, nebo do útoku či seslání kouzla."
+      },
+      "4": {
+        "Ability Score Improvement": "Zvyš jeden Ability Score o 2 nebo dva o 1, nejvýše na 20."
+      },
+      "6": {
+        "Home Turf": "Ve městě zdvojnásob PB u CHA a INT checks využívajících dovednost, v níž máš proficiency. Ty i členové Gang War ignorujete městský Difficult Terrain typu dav a neztratíte se. Zásah cíle v tamním Difficult Terrain může přidat Sneak Attack. Po 24 hodinách ve městě najdeš podsvětní kontakty a máš Advantage na CHA (Persuasion) vůči zločincům a zkorumpovaným úředníkům."
+      },
+      "7": {
+        "Tattooed Rank": "Členové Gang War do 30 ft mají Advantage na saves proti vzniku Frightened. Za Action a 1 Ki Point vynutíš WIS save u nepřátel do 10 ft. Při selhání jsou Frightened z tebe jednu minutu a opakují save na konci svých tahů."
+      },
+      "8": {
+        "Ability Score Improvement": "Zvyš jeden Ability Score o 2 nebo dva o 1, nejvýše na 20."
+      },
+      "10": {
+        "Uncanny Flanker": "Když se člen Gang War i ty nacházíte vedle stejného nepřítele a člen ho zasáhne melee weapon attackem, můžeš mu za Reaction k zásahu přidat zranění svého Sneak Attack."
+      },
+      "11": {
+        "Gang Leader": "Podrobná mechanika: neověřeno."
+      },
+      "12": {
+        "Ability Score Improvement": "Zvyš jeden Ability Score o 2 nebo dva o 1, nejvýše na 20."
+      },
+      "14": {
+        "Mystic Luck": "Při přirozené 1 na D20 Test můžeš hodit znovu a použiješ nový výsledek. Při přirozené 20 ji můžeš odložit, hodit znovu a použít nový výsledek; odloženou 20 můžeš použít na pozdější d20 hod. Přesná platnost odloženého hodu a limit uložení: neověřeno."
+      },
+      "15": {
+        "Gang Warlord": "Podrobná mechanika: neověřeno."
+      },
+      "16": {
+        "Ability Score Improvement": "Zvyš jeden Ability Score o 2 nebo dva o 1, nejvýše na 20."
+      },
+      "18": {
+        "Never Defeated": "Když by tě zranění srazilo pod 0 HP, můžeš je za Reaction a 3 Ki Points celé zrušit. Jednou za Long Rest."
+      },
+      "19": {
+        "Ability Score Improvement": "Zvyš jeden Ability Score o 2 nebo dva o 1, nejvýše na 20."
+      },
+      "20": {
+        "Grand Oyabun": "Podrobná mechanika: neověřeno."
+      }
+    },
+    "podtridy": {
+      "Absent Bansho": {
+        "url": "https://www.5esrd.com/database/classoption/absent-bansho-legendary-yakuza-gang/",
+        "schopnosti": [
+          [2, "Subtle Sneak Attack", "Při útoku způsobilém pro Sneak Attack v městském davu se můžeš v davu skrýt pomocí DEX (Stealth) proti WIS (Perception) cíle."],
+          [5, "Dual Identity", "Změna na nenápadnou druhou identitu trvá minutu v soukromí. Nová identita po prozrazení vyžaduje týden a nahradí starou. Získáš proficiency v Deception, nebo dvojnásobný PB, pokud ji máš."],
+          [9, "Extraordinary Expertise", "Při přechodu na druhou identitu vyber jednu dovednost, v níž máš proficiency; v této identitě máš pro ni dvojnásobný PB."],
+          [13, "Unexpected Transformation", "Za Reaction a 1 Ki Point přepneš identitu. Svědci si spojení identit pamatují jen při úspěšném WIS save. Při změně na identitu Yakuza do konce příštího tahu tvé útoky splňují podmínky Sneak Attack a zásahy jsou Critical Hits."],
+          [17, "Wipe Memory", "Za Action se dotkni tvora a utrať Ki Points. Pokud neuspěje ve WIS save, zapomene tolik předchozích minut, kolik bodů stojí použití. Po pokusu je tvor vůči této schopnosti 24 hodin imunní."]
+        ]
+      },
+      "Black Rain": {
+        "url": "https://www.5esrd.com/database/classoption/black-rain-legendary-yakuza-gang/",
+        "schopnosti": [
+          [2, "Critical Sneak Attack", "Zásah způsobilý pro Sneak Attack je Critical Hit proti nepříteli, který o tobě neví nebo tě pokládá za spojence."],
+          [5, "Friendly Shadow", "Máš Advantage na DEX (Sleight of Hand) a DEX (Stealth) proti nepříteli, který o tobě neví nebo tě považuje za spojence."],
+          [9, "Friendly Whispers", "Po úspěšném CHA (Persuasion) můžeš za 1 Ki Point na stejného tvora použít účinek Suggestion."],
+          [13, "Friendly Slaughter", "Za 1 Ki Point nastavíš kostky Sneak Attack na maximum, pokud o tobě nepřítel neví nebo tě považuje za spojence."],
+          [17, "Friendly Deception", "Za 1 Ki Point při útoku způsobilém pro Sneak Attack proti tvorovi, který o tobě neví nebo tě považuje za spojence, vynutíš WIS save. Při neúspěchu tvor do konce tvého příštího tahu věří, že útočil jiný tvor vedle něj. Stejný cíl lze ovlivnit jednou za 24 hodin."]
+        ]
+      },
+      "Blood Tong": {
+        "url": "https://www.5esrd.com/database/classoption/blood-tong-legendary-yakuza-gang/",
+        "schopnosti": [
+          [2, "Vengeful Sneak Attack", "Jakmile tě nepřítel zraní, tvoje zásahy proti němu až do konce příštího tahu splňují podmínku pro Sneak Attack."],
+          [5, "Oath Breaker", "Máš Advantage na útoky proti tvorovi, který v posledním měsíci porušil přísahu danou tobě nebo jinému členu Blood Tong."],
+          [9, "Blood Pact", "Při dohodě stvrdíš pakt za Action a 1 Ki Point. Porušení způsobí trvalý Bestow Curse do použití Remove Curse; do té doby máš Advantage na D20 Tests proti narušiteli. Pakt je pozastaven mezi různými plány. Maximem aktivních paktů je CHA modifier; porušené se nepočítají. Zdroj uvádí, že při vytvoření dalšího paktu se starý ukončí, ale jeho formulace o souběhu není jednoznačná."],
+          [13, "Death Oath", "Při smrti dlužníka přejde nesplněný Blood Pact na podřízeného nebo příbuzného, jinak na posledního tvora, s nímž jednal, mimo členy Blood Tong. Oba se dozvíte o přechodu; účastník paktu je do vypořádání pod účinkem Geas."],
+          [17, "Blood Debt", "Po porušení paktu znáš polohu narušitele 24 hodin. Během té doby můžeš za Action a 3 Ki Points seslat Teleport a objevit se do 30 ft od něj. Poté máš proti němu na útoky Advantage po dobu minuty."]
+        ]
+      },
+      "Dragon Lords": {
+        "url": "https://www.5esrd.com/database/classoption/dragon-lords-legendary-yakuza-gang/",
+        "schopnosti": [
+          [2, "Favored Sneak Attack", "Vyber jeden typ tvorů mimo Humanoid, nebo dvě Species typu Humanoid. Proti vybraným cílům dostaneš další kostku Sneak Attack a text proti nim ruší omezení jednoho Sneak Attack za kolo."],
+          [5, "Superb Loyalty", "Za Bonus Action dáš sousednímu spojenci Advantage na jeho příští attack roll."],
+          [9, "Dynamic Teamwork", "Za Reaction použiješ Quick Escape, Shadow Clone nebo Vanish na člena skupiny Gang War. U Shadow Clone může za další 1 Ki Point provést protiútok, ale bez tvého bonusu Sneak Attack. Počet použití je CHA modifier za Short nebo Long Rest."],
+          [13, "Perfect Sync", "Když provedeš Attack action, můžeš za Reaction a 1 Ki Point umožnit sousednímu spojenci provést Attack action."],
+          [17, "Dragon’s Bond", "Za 5 Ki Points sešleš Revivify bez materiálních komponent na člena Gang War. Oživený smí ihned utratit až polovinu maxima svých Hit Dice na vyléčení. Jednou za Long Rest."]
+        ]
+      },
+      "Flying Foxes": {
+        "url": "https://www.5esrd.com/database/classoption/flying-foxes-legendary-yakuza-gang/",
+        "schopnosti": [
+          [2, "Unarmed Sneak Attack", "Unarmed Strikes působí 1d4 Slashing damage, používají CHA místo STR pro zásah i zranění a mohou spouštět Sneak Attack. Po takovém úderu v rámci Attack action můžeš přidat jeden za Bonus Action."],
+          [5, "Brazen Attacks", "Získáš proficiency v Performance. Za Reaction a 1 Ki Point můžeš přimět nepřítele do 30 ft k WIS (Insight) checku proti DC 8 + tvůj CHA (Performance) modifier. Při neúspěchu na něj útočíš s Advantage do konce příštího tahu."],
+          [9, "Swoop", "K High Jump a Long Jump přičti úroveň Yakuza ve ft. Při High Jump můžeš změnit směr a skočit na tvora na vzdálenost svého Long Jump; po dopadu končí pohyb a po toto kolo máš Advantage na útoky a proti tobě platí Disadvantage."],
+          [13, "Slashing Stoop", "Po zásahu při Swoop můžeš za 1 Ki Point posunout tvora až o 30 ft libovolným směrem, pokud neuspěje ve STR save. Přesuneš se vedle něj."],
+          [17, "Aerial Ace", "Létáš jako s Fly celkem tolik minut denně, kolik máš úrovní Yakuza, po celých minutách. Ve vzduchu můžeš použít Swoop i Slashing Stoop, s dosahem dvojnásobku Fly Speed."]
+        ]
+      },
+      "Jade Triad": {
+        "url": "https://www.5esrd.com/database/classoption/jade-triad-legendary-yakuza-gang/",
+        "schopnosti": [
+          [2, "Frightening Sneak Attack", "Vyměň jednu kostku Sneak Attack za WIS save proti 8 + PB + CHA modifier. Neúspěch způsobí Frightened z tebe na minutu s opakováním save na konci každého tahu cíle."],
+          [5, "Fearful Fang", "Máš Advantage na attack rolls proti Frightened tvorům."],
+          [9, "Terror Bite", "Při Frightening Sneak Attack překonáš Immunity vůči Frightened za 1 Ki Point."],
+          [13, "Nightmare Blade", "Při Sneak Attack proti Frightened tvorovi můžeš přehodit jedničky na kostkách jeho bonusového zranění. Za 1 Ki Point smíš přehodit také dvojky. Nové výsledky platí."],
+          [17, "Killer Dread", "Při zásahu Frightened tvora přidáš 3d6 Psychic damage a jeho příští save proti ukončení Frightened má Disadvantage."]
+        ]
+      },
+      "Ocean Wokou": {
+        "url": "https://www.5esrd.com/database/classoption/ocean-wokou-legendary-yakuza-gang/",
+        "schopnosti": [
+          [2, "Ocean’s Sneak Attack", "Při plavání se tvé melee weapon attacks proti tvorům bez Swim Speed kvalifikují pro Sneak Attack."],
+          [5, "Sea Smuggler", "Máš Advantage na ability checks při předstírání role poctivého obchodníka i na STR (Athletics) při Swim."],
+          [9, "Proficient Crew", "Členové zvolení do Gang War získají proficiency na STR (Athletics) a na ability checks spojené s obsluhou lodi včetně kormidlování."],
+          [13, "Underwater Master", "Za Action a 1 Ki Point můžeš jednu minutu dýchat pod vodou a získáš Swim Speed 30 ft. Za každý další bod dostane stejný účinek jeden člen Gang War."],
+          [17, "Captain’s Curse", "Za Action a 1 Ki Point vynutíš u jednoho tvora WIS save. Při neúspěchu má minutu poloviční Speed a Disadvantage na CON saves a attack rolls. Dosah: neověřeno."]
+        ]
+      },
+      "Serpent Chemist": {
+        "url": "https://www.5esrd.com/database/classoption/serpent-chemist-legendary-yakuza-gang/",
+        "schopnosti": [
+          [2, "Poisonous Sneak Attack", "Při útoku způsobilém pro Sneak Attack můžeš za 1 Ki Point otrávit zbraň. Tvor musí uspět v CON save, jinak je minutu Poisoned. Save opakuje na konci vlastních tahů."],
+          [5, "Poison Dabbler", "Získáš proficiency v Poisoner’s Kit; pokud ji už máš, pro checks s touto soupravou zdvojnásob PB."],
+          [9, "Poison Savant", "Za 2 Ki Points při Sneak Attack přidáš 1d10 Poison damage a účinek Poisoned. Úspěšný save zranění půlí a zabrání stavu."],
+          [13, "Paralyzing Poison", "Po zásahu Poisoned tvora můžeš za 1 Ki Point vyvolat CON save; neúspěch znamená Paralyzed na 1 kolo."],
+          [17, "Poison Master", "Poison Savant zvyšuje zranění na 2d10. Za 1 Ki Point také můžeš otrávit sousedního tvora: DEX (Sleight of Hand) proti WIS (Perception) určí, zda si tě všimne. Nezávisle na tom utrpí 2d10 Poison damage nebo polovinu při úspěšném CON save."]
+        ]
+      },
+      "Tattooed Ones": {
+        "url": "https://www.5esrd.com/database/classoption/tattooed-ones-legendary-yakuza-gang/",
+        "schopnosti": [
+          [2, "Marked Sneak Attack", "Při Sneak Attack můžeš snížit celé zranění na 0 a vyvolat CHA save. Neúspěch označí tvora skrytým tetováním, jehož polohu můžeš sledovat do 1 míle."],
+          [5, "Living Tattoos", "Za Action sešleš Minor Image za 1 Ki Point nebo Major Image za 2 Ki Points."],
+          [9, "Dancing Ink", "Za 2 Ki Points přiměješ nepřátele do 30 ft k WIS save. Při neúspěchu jsou Charmed a stojí na místě; jejich zranění nebo úspěšný save na konci tahu stav ukončí. Jednou za Long Rest."],
+          [13, "Powerful Tattoos", "Za Action a 3 Ki Points vyvoláš 20ft Emanation. Každý tvor v ní při neúspěšném DEX save utrpí 8d6 Force damage."],
+          [17, "Pain Tolerance", "Když utrpíš zranění, můžeš za Reaction a 1 Ki Point zranění snížit na polovinu."]
+        ]
+      },
+      "White Tigers": {
+        "url": "https://www.5esrd.com/database/classoption/white-tigers-legendary-yakuza-gang/",
+        "schopnosti": [
+          [2, "Outflanked Sneak Attack", "Na útok máš Advantage, pokud do 5 ft od cíle stojí jeho jiný nepřítel, který není Incapacitated. Každý další sousední nepřítel cíle mimo tebe přidá jednu kostku Sneak Attack."],
+          [5, "Kneecap", "Při Sneak Attack sniž Speed cíle o 5 ft na CHA modifier kol, nejméně jedno. Za 1 Ki Point snížíš místo toho jeho Speed na polovinu maxima."],
+          [9, "No Escape", "Za 1 Ki Point při Sneak Attack zakážeš cíli Dash a Disengage na počet kol podle CHA modifier, nejméně jedno."],
+          [13, "Cornering Predator", "Za 2 Ki Points při Sneak Attack snížíš Speed cíle na 0 ft a vynutíš CON save; neúspěch znamená Stunned na jedno kolo. Doba snížení Speed: neověřeno."],
+          [17, "No Mercy", "Tvé útoky proti tvorovi zpomalenému pomocí Kneecap nebo Cornering Predator mají Advantage a jeho útoky proti tobě Disadvantage."]
+        ]
+      }
+    }
+  },
   "Hedgewitch": {
     "zaklad": {
       "1": {

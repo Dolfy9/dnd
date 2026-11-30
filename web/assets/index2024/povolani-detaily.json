@@ -366,10 +366,16 @@
   "Legendary Samurai": {
     "koncept": "Legendary Samurai se soustředí na okamžik, kdy se z klidného postoje stane rozhodný úder. Iaijutsu, osobní výzvy a soustředění umožňují hrát duelanta, který plánuje, komu se postaví a kdy tasí. Ve zdroji jsou i jiné cesty než duel s mečem, například ochrana svěřence nebo střelba z luku.",
     "citace": {
-      "https://makeyourgamelegendary.com/new-dd-5-5e-classes-the-samurai-and-yakuza/": "Představení obou povolání — Legendary Games"
+      "https://makeyourgamelegendary.com/new-dd-5-5e-classes-the-samurai-and-yakuza/": "Představení obou povolání — Legendary Games",
+      "https://www.5esrd.com/database/classoptiontype/samurai-5-5-subclass/": "Veřejný rejstřík podpovolání — 5eSRD"
     },
     "podtridy_index": {
       "Ancestral Inheritor": "Povolává duchy předků, aby bojovali po jeho boku.",
+      "Master Striker": "Využívá Iaijutsu i při boji beze zbraně.",
+      "Oni Warrior": "Staví na drtivých úderech a proměně při osobním souboji.",
+      "Ronin": "Těží z nestřežených okamžiků a nanáší na čepel jed.",
+      "Soul Blade": "Spojuje se s inteligentní zbraní a ukládá do ní Spirit.",
+      "Steed Lord": "Trénuje boj ve dvojici se svým jezdeckým koněm.",
       "Yojimbo": "Chrání konkrétního svěřence jako osobní stráž.",
       "Yumi Sniper": "Staví svůj bojový styl na přesné střelbě z luku."
     },
@@ -404,7 +410,20 @@
   "Legendary Yakuza": {
     "koncept": "Legendary Yakuza se soustředí na vztahy v podsvětí a na vliv, který z nich postava získává. V boji se opírá o vlastní gang a o útok ve vhodném okamžiku spíše než o čestný duel. Hodí se do městského příběhu, kde je domácí území i okruh spojenců skutečně důležitý.",
     "citace": {
-      "https://www.5esrd.com/database/class/legendary-yakuza/": "Veřejná tabulka povolání — 5eSRD"
+      "https://www.5esrd.com/database/class/legendary-yakuza/": "Veřejná tabulka povolání — 5eSRD",
+      "https://www.5esrd.com/database/classoptiontype/legendary-yakuza-gang/": "Rejstřík deseti gangů — 5eSRD"
+    },
+    "podtridy_index": {
+      "Absent Bansho": "Ukrývá se za druhou identitou a manipuluje se vzpomínkami svědků.",
+      "Black Rain": "Útočí na nepřipravené cíle a využívá jejich důvěry.",
+      "Blood Tong": "Vymáhá dluhy pomocí přísah a nadpřirozených paktů.",
+      "Dragon Lords": "Přizpůsobuje útoky vybraným protivníkům a koordinuje členy gangu.",
+      "Flying Foxes": "Spojuje boj beze zbraně s akrobatickými přepady.",
+      "Jade Triad": "Těží ze strachu a vyvolává ho i u odolných protivníků.",
+      "Ocean Wokou": "Vede námořní družinu a získává výhody ve vodě.",
+      "Serpent Chemist": "Specializuje se na herní jedy a omezuje pohyb otrávených tvorů.",
+      "Tattooed Ones": "Ovládá magická tetování pro sledování, iluze i obranu.",
+      "White Tigers": "Obkličuje protivníky, zpomaluje je a brání úniku."
     },
     "core": {
       "Saving Throw Proficiencies": "Charisma, Dexterity",
@@ -415,7 +434,7 @@
     "stupne": {
       "1": "Gang War, Thieves’ Cant",
       "2": "Gang, Sneak Attack",
-      "3": "Ki Pool",
+      "3": "Ki Focus",
       "4": "Ability Score Improvement",
       "5": "Gang Feature",
       "6": "Home Turf",
