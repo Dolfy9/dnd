@@ -9,10 +9,9 @@ import "../mapeditor/editor.css";
 import "../mapeditor/editorPro.css";
 import { correctionTarget, createWorldAudit, samePoint } from "./audit";
 import type { Correction, Point, WorldGeometry, WorldLine, WorldSymbol } from "./audit";
-import { addStep, applyPosition, baseSignature, dirty, draftBorders, emptyDraft, newHistory, redo, restoreDraft, serializeDraft, undo } from "./draft";
+import { addStep, applyPosition, baseSignature, dirty, emptyDraft, newHistory, redo, restoreDraft, serializeDraft, undo } from "./draft";
 import { placeIcon } from "./places";
 import type { WorldPlace } from "./places";
-import { affectedBorders, associatedBorders, moveTerritory, translate } from "./territories";
 import AssetsPanel, { atlasAssetMime, defaultArtLayer, symbolLayer } from "./AssetsPanel";
 import type { AtlasAsset } from "./AssetsPanel";
 import type { GeometryChanges } from "./draft";
@@ -86,22 +85,15 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
   const original = selected === undefined ? undefined : placeList[selected];
   const selectedPoint: Point | undefined = original && (dragging ?? draft.positions[selected!] ?? [original.x, original.y]);
   const territory = country === undefined ? undefined : source.territories[country];
-  const offset = country === undefined ? undefined : draft.offsets[country];
-  const [territoryDrag, setTerritoryDrag] = useState<Point>();
   const audit = useMemo(() => tab === "audit" ? createWorldAudit({
-    ...geo, ...draft.geometry, zeme: source.territories.map((z, i) => moveTerritory(z, draft.offsets[i])),
-  }, id === "montelien") : null, [geo, id, tab, source.territories, draft.offsets, draft.geometry]);
+    ...geo, ...draft.geometry,
+  }, id === "montelien") : null, [geo, id, tab, draft.geometry]);
   const findings = useMemo(() => audit?.(displayedPlaces) ?? [], [audit, displayedPlaces]);
-  const baseBorders = draft.geometry?.hranice ?? source.borders;
-  const borders = useMemo(() => {
-    try { return draftBorders(draft, source.borders, source.territories); }
-    catch { return baseBorders; }
-  }, [baseBorders, source.borders, source.territories, draft]);
+  const borders = draft.geometry?.hranice ?? source.borders;
   const lineData = { hranice: borders, cesty: draft.geometry?.cesty ?? source.geometry.cesty ?? [],
     reky: draft.geometry?.reky ?? source.geometry.reky ?? [] };
   const editLine = useCallback((key: LineLayer, records: WorldLine[]) => {
-    setHistory(old => addStep(old, { ...old.current, geometry: { ...old.current.geometry, [key]: records },
-      ...(key === "hranice" ? { borderOffsets: old.current.offsets } : {}) }));
+    setHistory(old => addStep(old, { ...old.current, geometry: { ...old.current.geometry, [key]: records } }));
   }, []);
 
   useEffect(() => {
@@ -230,63 +222,6 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
   }
   useEffect(() => {
     const group = L.layerGroup().addTo(map);
-    const rings = territory?.body;
-    if (tab === "territories" && country !== undefined && territory && rings?.some(r => r.length)) {
-      const originalRings = rings.map(ring => ring.map(toLL));
-      const borders = associatedBorders(baseBorders, territory.nazev).map(b => b.body);
-      const affected = new Set(affectedBorders(baseBorders, territory.nazev));
-      const borderPaths = (delta: Point) => {
-        const offsets = { ...draft.offsets };
-        if (delta[0] || delta[1]) offsets[country] = delta; else delete offsets[country];
-        try {
-          return draftBorders(draft, source.borders, source.territories, offsets)
-            .filter((b, i) => b !== source.borders[i] && affected.has(baseBorders[i]))
-            .map(b => b.body.map(toLL));
-        } catch {
-          return [];
-        }
-      };
-      const moved = (lines: Point[][], delta: Point) => lines.map(line => translate(line, delta).map(toLL));
-      const ghost = L.polygon(originalRings, {
-        color: "#ffdf9e", weight: 2, fill: false, dashArray: "6 4", interactive: false, opacity: offset ? 1 : 0,
-      }).addTo(group);
-      const proposal = L.polygon(moved(rings, offset ?? [0, 0]), {
-        color: "#89f2e6", weight: 2.5, fillOpacity: .17, interactive: false,
-      }).addTo(group);
-      const borderPreview = L.polyline(borderPaths(offset ?? [0, 0]), {
-        color: "#89f2e6", weight: 3, dashArray: "4 4", interactive: false, opacity: offset ? 1 : 0,
-      }).addTo(group);
-      const bounds = L.latLngBounds(originalRings.flat());
-      const center = bounds.getCenter(), [dx, dy] = offset ?? [0, 0];
-      bounds.extend(borders.flat().map(toLL));
-      const handle = L.marker([center.lat - dy, center.lng + dx], {
-        title: "Přetáhnout území", draggable: !saving, zIndexOffset: 1300,
-        icon: L.divIcon({ className: "world-pin world-proposal", iconSize: [24, 24], html: "<span aria-hidden='true'>✥</span>" }),
-      }).addTo(group);
-      function displacement(): Point {
-        const ll = handle.getLatLng();
-        return [
-          Math.round(Math.min(w - bounds.getEast(), Math.max(-bounds.getWest(), ll.lng - center.lng))),
-          Math.round(Math.min(h - (h - bounds.getSouth()), Math.max(-(h - bounds.getNorth()), center.lat - ll.lat))),
-        ];
-      }
-      handle.on("drag", () => {
-        const next = displacement();
-        setTerritoryDrag(next);
-        ghost.setStyle({ opacity: 1 }); proposal.setLatLngs(moved(rings, next));
-        borderPreview.setStyle({ opacity: 1 }); borderPreview.setLatLngs(borderPaths(next));
-      });
-      handle.on("dragend", () => {
-        const next = displacement();
-        setTerritoryDrag(undefined);
-        handle.setLatLng([center.lat - next[1], center.lng + next[0]]);
-        setHistory(prev => {
-          const offsets = { ...prev.current.offsets };
-          if (next[0] || next[1]) offsets[country] = next; else delete offsets[country];
-          return addStep(prev, { ...prev.current, offsets });
-        });
-      });
-    }
     const indices = new Set(Object.keys(draft.positions).map(Number));
     if (selected !== undefined && tab === "places") indices.add(selected);
     for (const i of indices) {
@@ -324,7 +259,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
     }
     return () => { group.remove(); };
   // Výběr, konec tažení a historie mění vrstvy; průběžná aktualizace panelu ne.
-  }, [map, tab, territory, country, offset, selected, draft.offsets, draft.borderOffsets, draft.positions, draft.symbols, placeList, source.symbols, source.borders, baseBorders, source.territories, h, w, saving]);
+  }, [map, tab, selected, draft.positions, draft.symbols, placeList, source.symbols, h, w, saving]);
 
   async function save() {
     if (!changed || saving) return;
@@ -335,19 +270,16 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
       const moved = !!Object.keys(draft.positions).length || !!draft.placeList;
       const movedSymbols = !!Object.keys(draft.symbols).length;
       const geometry = { ...draft.geometry, ...(movedSymbols ? { symboly: symbols } : {}) };
-      const movedTerritories = !!Object.keys(draft.offsets).length;
-      const editedTerritories = Object.keys(draft.notes).length || movedTerritories;
+      const editedTerritories = Object.keys(draft.notes).length;
       if ((moved && baseSignature(latest.mista_raw) !== baseSignature(source.places)) ||
           Object.keys(geometry).some(k => {
             const key = k as keyof GeometryChanges;
             return baseSignature(latest.svet[key] ?? []) !== baseSignature(source.geometry[key] ?? []);
           }) ||
-          (editedTerritories && baseSignature(latest.svet.zeme ?? []) !== baseSignature(source.territories)) ||
-          (movedTerritories && baseSignature(latest.svet.hranice ?? []) !== baseSignature(source.borders))) {
+          (editedTerritories && baseSignature(latest.svet.zeme ?? []) !== baseSignature(source.territories))) {
         throw new Error("Mapa se mezitím změnila. Zkontroluj koncept v aktuální verzi před uložením.");
       }
-      const borders = draftBorders(draft, source.borders, source.territories);
-      const issue = (movedTerritories || geometry.hranice ? validateLines(borders, source.borders, true) : undefined)
+      const issue = (geometry.hranice ? validateLines(borders, source.borders, true) : undefined)
         ?? (geometry.cesty && validateLines(geometry.cesty, source.geometry.cesty ?? [], false))
         ?? (geometry.reky && validateLines(geometry.reky, source.geometry.reky ?? [], false));
       if (issue) throw new Error(issue);
@@ -360,9 +292,9 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
         setHistory(previous => newHistory({ ...previous.current, positions: {}, placeList: undefined }));
       }
       if (editedTerritories || Object.keys(geometry).length) {
-        const updated = editedTerritories ? source.territories.map((z, i) => moveTerritory(i in draft.notes ? { ...z, pozn: draft.notes[i] } : z, draft.offsets[i])) : source.territories;
+        const updated = editedTerritories ? source.territories.map((z, i) => i in draft.notes ? { ...z, pozn: draft.notes[i] } : z) : source.territories;
         await put("/api/map/soubor", { mapa: id, soubor: "svet.json",
-          obsah: JSON.stringify({ ...geometry, ...(editedTerritories ? { zeme: updated } : {}), ...(movedTerritories || geometry.hranice ? { hranice: borders } : {}) }) });
+          obsah: JSON.stringify({ ...geometry, ...(editedTerritories ? { zeme: updated } : {}) }) });
         setSource(s => ({ ...s, territories: updated, borders, symbols: geometry.symboly ?? s.symbols, geometry: { ...s.geometry, ...geometry, hranice: borders } }));
         setSaved(true);
         setHistory(newHistory(emptyDraft()));
@@ -450,10 +382,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
           </select></label>
           {territory ? <>
             <p>{territory.body?.length ?? 0} prstenců · {territory._uzemi === "navrh" ? "Návrh hranic" : "Vrstva atlasu"}</p>
-            {!!territory.body?.some(ring => ring.length) && <>
-              <div className="world-position"><strong>Posun oproti původnímu</strong><span>{(territoryDrag ?? offset ?? [0, 0]).join(", ")} px</span></div>
-              <p>Přetáhni úchyt ✥. Přerušovaný obrys ukazuje původní území.</p>
-            </>}
+            <button className="me-btn sm" onClick={() => pickTab("lines")}>Upravit vrcholy hranic</button>
             <label>Poznámka k území<textarea key={country} rows={4} disabled={saving} value={draft.notes[country!] ?? territory.pozn ?? ""}
               onChange={e => { const value = e.target.value; setHistory(prev => {
                 const notes = { ...prev.current.notes };

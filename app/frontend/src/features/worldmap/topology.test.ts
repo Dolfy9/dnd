@@ -1,9 +1,8 @@
 // @ts-ignore Vitest Node environment
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import type { Border, Territory } from "./audit";
+import type { Border } from "./audit";
 import { attachJunction, junctions, moveVertex, validateLines } from "./topology";
-import { moveBorders } from "./territories";
 
 describe("atlas border topology", () => {
   it("moves shared vertices by ID and never moves a coincident unlinked endpoint", () => {
@@ -36,17 +35,14 @@ describe("atlas border topology", () => {
     expect(moveVertex([bridge], 0, 3, [3,1])[0].body).toEqual([[0,0],[2,0],[4,0],[3,1]]);
   });
 
-  it("moves Briria five pixels north without crossing Nölien–Divoký Sever", () => {
-    const { hranice, zeme } = JSON.parse(readFileSync(new URL("../../../../../11_Mapy/svet.json", import.meta.url), "utf8")) as
-      { hranice: Border[]; zeme: Territory[] };
-    const moved = moveBorders(hranice, zeme, { [zeme.findIndex(z => z.nazev === "Briria")]: [0,-5] });
-    expect(junctions(moved).get("briria-nolien-sever")?.map(e => e.point)).toEqual([[940,601],[940,601],[940,601]]);
-    expect(validateLines(moved, hranice, true)).toBeUndefined();
+  it("moves the Briria junction five pixels north without crossing Nölien–Divoký Sever", () => {
+    const { hranice } = JSON.parse(readFileSync(new URL("../../../../../11_Mapy/svet.json", import.meta.url), "utf8")) as
+      { hranice: Border[] };
     const endpoint = junctions(hranice).get("briria-nolien-sever")![0];
     const direct = moveVertex(hranice, endpoint.line, endpoint.vertex, [940,601]);
     expect(junctions(direct).get("briria-nolien-sever")?.map(e => e.point)).toEqual([[940,601],[940,601],[940,601]]);
     expect(direct.map(b => b.body.length)).toEqual(hranice.map(b => b.body.length));
-    expect(validateLines(direct, hranice, true)).toContain("Křížení");
+    expect(validateLines(direct, hranice, true)).toBeUndefined();
   });
 
   it("distinguishes crossing at shared interior vertices from touching", () => {

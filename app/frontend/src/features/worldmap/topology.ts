@@ -47,23 +47,6 @@ export function moveVertex<T extends Border>(lines: T[], i: number, j: number, p
   });
 }
 
-export function reconnectEndpoint(line: Point[], point: Point, neighbours: Border[] = []): Point[] {
-  let i = 0;
-  for (; i < line.length - 2; i++) {
-    const [x, y] = line[i], [nx, ny] = line[i + 1];
-    const dx = nx - x, dy = ny - y;
-    if ((dx || dy) && !samePoint(point, line[i + 1])
-      && (point[0] - nx) * dx + (point[1] - ny) * dy <= 0) break;
-  }
-  const initial = i, check = Math.min(line.length - 1, i + 48);
-  const siblingSegments = neighbours.map(segments);
-  for (; i < check; i++) {
-    const candidate = segments({ body: [point, ...line.slice(i + 1, check + 1)] });
-    if (!siblingSegments.some(sibling => crossingPairs(candidate, sibling, false).length)) break;
-  }
-  return [point, ...line.slice((i < check ? i : initial) + 1)];
-}
-
 export function attachJunction(lines: Border[], first: [number,number], second: [number,number], createId: () => string): Border[] {
   const [a, v] = first, [b, w] = second;
   const aKey = junctionAt(lines[a], v), bKey = junctionAt(lines[b], w);
