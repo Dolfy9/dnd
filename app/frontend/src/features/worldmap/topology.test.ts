@@ -1,7 +1,8 @@
 // @ts-ignore Vitest Node environment
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import type { Border } from "./audit";
+import type { Border, Territory } from "./audit";
+import { updateTerritoryBorders } from "./territoryBorders";
 import { attachJunction, junctions, moveVertex, validateLines } from "./topology";
 
 describe("atlas border topology", () => {
@@ -36,13 +37,28 @@ describe("atlas border topology", () => {
   });
 
   it("moves the Briria junction five pixels north without crossing Nölien–Divoký Sever", () => {
-    const { hranice } = JSON.parse(readFileSync(new URL("../../../../../11_Mapy/svet.json", import.meta.url), "utf8")) as
-      { hranice: Border[] };
+    const { hranice, zeme } = JSON.parse(readFileSync(new URL("../../../../../11_Mapy/svet.json", import.meta.url), "utf8")) as
+      { hranice: Border[]; zeme: Territory[] };
     const endpoint = junctions(hranice).get("briria-nolien-sever")![0];
     const direct = moveVertex(hranice, endpoint.line, endpoint.vertex, [940,601]);
     expect(junctions(direct).get("briria-nolien-sever")?.map(e => e.point)).toEqual([[940,601],[940,601],[940,601]]);
     expect(direct.map(b => b.body.length)).toEqual(hranice.map(b => b.body.length));
     expect(validateLines(direct, hranice, true)).toBeUndefined();
+    const updated = updateTerritoryBorders(zeme, hranice, direct);
+    expect(updated.filter((z, i) => z !== zeme[i]).map(z => z.nazev)).toEqual(["Nölien", "Briria", "Divoký Sever"]);
+  });
+
+  it("updates both sides of an edited border, including a vertex inside a longer polygon edge", () => {
+    const base: Border[] = [{ pozn: "hranice A / B (návrh)", body: [[0,0],[5,0],[10,0]] }];
+    const territories: Territory[] = [
+      { nazev: "A", body: [[[0,0],[10,0],[10,10],[0,10]]] },
+      { nazev: "B", body: [[[10,0],[0,0],[0,-10],[10,-10]]] },
+      { nazev: "C", body: [[[0,1],[5,1],[10,1],[5,2]]] },
+    ];
+    const updated = updateTerritoryBorders(territories, base, moveVertex(base, 0, 1, [5,2]));
+    expect(updated[0].body?.[0]).toEqual([[0,0],[5,2],[10,0],[10,10],[0,10]]);
+    expect(updated[1].body?.[0]).toEqual([[10,0],[5,2],[0,0],[0,-10],[10,-10]]);
+    expect(updated[2]).toBe(territories[2]);
   });
 
   it("distinguishes crossing at shared interior vertices from touching", () => {

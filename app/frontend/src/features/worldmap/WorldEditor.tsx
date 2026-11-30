@@ -18,6 +18,7 @@ import type { GeometryChanges } from "./draft";
 import TerrainPanel, { type TerrainType, useTerrainBrush } from "./TerrainBrush";
 import LineEditor, { type LineLayer } from "./LineEditor";
 import { validateLines } from "./topology";
+import { updateTerritoryBorders } from "./territoryBorders";
 import { atlasId } from "./editorId";
 
 const tools: EditorTool[] = [
@@ -85,11 +86,13 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
   const original = selected === undefined ? undefined : placeList[selected];
   const selectedPoint: Point | undefined = original && (dragging ?? draft.positions[selected!] ?? [original.x, original.y]);
   const territory = country === undefined ? undefined : source.territories[country];
-  const audit = useMemo(() => tab === "audit" ? createWorldAudit({
-    ...geo, ...draft.geometry,
-  }, id === "montelien") : null, [geo, id, tab, draft.geometry]);
-  const findings = useMemo(() => audit?.(displayedPlaces) ?? [], [audit, displayedPlaces]);
   const borders = draft.geometry?.hranice ?? source.borders;
+  const territories = useMemo(() => updateTerritoryBorders(source.territories, source.borders, borders),
+    [source.territories, source.borders, borders]);
+  const audit = useMemo(() => tab === "audit" ? createWorldAudit({
+    ...geo, ...draft.geometry, zeme: territories,
+  }, id === "montelien") : null, [geo, id, tab, draft.geometry, territories]);
+  const findings = useMemo(() => audit?.(displayedPlaces) ?? [], [audit, displayedPlaces]);
   const lineData = { hranice: borders, cesty: draft.geometry?.cesty ?? source.geometry.cesty ?? [],
     reky: draft.geometry?.reky ?? source.geometry.reky ?? [] };
   const editLine = useCallback((key: LineLayer, records: WorldLine[]) => {
@@ -270,7 +273,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
       const moved = !!Object.keys(draft.positions).length || !!draft.placeList;
       const movedSymbols = !!Object.keys(draft.symbols).length;
       const geometry = { ...draft.geometry, ...(movedSymbols ? { symboly: symbols } : {}) };
-      const editedTerritories = Object.keys(draft.notes).length;
+      const editedTerritories = !!Object.keys(draft.notes).length || territories !== source.territories;
       if ((moved && baseSignature(latest.mista_raw) !== baseSignature(source.places)) ||
           Object.keys(geometry).some(k => {
             const key = k as keyof GeometryChanges;
@@ -292,7 +295,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
         setHistory(previous => newHistory({ ...previous.current, positions: {}, placeList: undefined }));
       }
       if (editedTerritories || Object.keys(geometry).length) {
-        const updated = editedTerritories ? source.territories.map((z, i) => i in draft.notes ? { ...z, pozn: draft.notes[i] } : z) : source.territories;
+        const updated = territories.map((z, i) => i in draft.notes ? { ...z, pozn: draft.notes[i] } : z);
         await put("/api/map/soubor", { mapa: id, soubor: "svet.json",
           obsah: JSON.stringify({ ...geometry, ...(editedTerritories ? { zeme: updated } : {}) }) });
         setSource(s => ({ ...s, territories: updated, borders, symbols: geometry.symboly ?? s.symbols, geometry: { ...s.geometry, ...geometry, hranice: borders } }));
