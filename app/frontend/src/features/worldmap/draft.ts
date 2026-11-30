@@ -1,4 +1,5 @@
-import type { Point } from "./audit";
+import type { Border, Point, Territory } from "./audit";
+import { affectedBorders } from "./territories";
 
 export type Draft = { positions: Record<number, Point>; symbols: Record<number, Point>; offsets: Record<number, Point>; notes: Record<number, string> };
 export type History = { past: Draft[]; current: Draft; future: Draft[] };
@@ -32,12 +33,19 @@ export function baseSignature(value: unknown) {
   return `${s.length}:${h.toString(36)}`;
 }
 
-type DraftSource = { places: unknown[]; territories: unknown[]; symbols: unknown[] };
+type DraftSource = { places: unknown[]; territories: Territory[]; symbols: unknown[]; borders?: Border[] };
 const recordsFor = { positions: "places", symbols: "symbols", offsets: "territories", notes: "territories" } as const;
+
+function recordBase(source: DraftSource, layer: keyof Draft, index: number) {
+  const record = source[recordsFor[layer]][index];
+  if (layer !== "offsets" || !record) return JSON.stringify(record);
+  const borders = affectedBorders(source.borders ?? [], source.territories[index].nazev);
+  return JSON.stringify([record, borders.map(border => JSON.stringify(border)).sort()]);
+}
 
 export function serializeDraft(source: DraftSource, draft: Draft) {
   const bases = Object.fromEntries((Object.keys(recordsFor) as (keyof Draft)[]).map(layer => [
-    layer, Object.fromEntries(Object.keys(draft[layer]).map(index => [index, JSON.stringify(source[recordsFor[layer]][Number(index)])])),
+    layer, Object.fromEntries(Object.keys(draft[layer]).map(index => [index, recordBase(source, layer, Number(index))])),
   ]));
   return JSON.stringify({ bases, draft });
 }
@@ -53,11 +61,11 @@ export function restoreDraft(key: string, source: DraftSource): Draft {
     }
     const { places, territories, symbols } = source;
     if (saved?.signature === baseSignature({ places, territories, symbols }) && saved.draft?.positions && saved.draft?.notes) {
-      return { ...emptyDraft(), ...saved.draft };
+      return { ...emptyDraft(), ...saved.draft, offsets: {} };
     }
     function restoreLayer<K extends keyof Draft>(layer: K): Draft[K] {
       const result: Draft[K] = {};
-      const candidates = source[recordsFor[layer]].map(record => JSON.stringify(record));
+      const candidates = source[recordsFor[layer]].map((_, i) => recordBase(source, layer, i));
       for (const [index, base] of Object.entries(saved.bases[layer] ?? {})) {
         const match = candidates.indexOf(base as string);
         if (match !== -1 && match === candidates.lastIndexOf(base as string) && index in (saved.draft[layer] ?? {})) {

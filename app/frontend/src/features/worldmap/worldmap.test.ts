@@ -85,12 +85,26 @@ describe("local world editor history", () => {
     expect(restoreDraft("atlas", { ...source, places: [2, 1] })).toEqual(emptyDraft());
   });
   it("restores each matching change even if another place or layer changed", () => {
-    const source = { places: [{ x: 1 }, { x: 2 }], territories: [{ name: "A" }], symbols: [] };
+    const source = { places: [{ x: 1 }, { x: 2 }], territories: [{ nazev: "A" }], symbols: [] };
     const draft = { ...emptyDraft(), positions: { 0: [5, 5], 1: [6, 6] }, notes: { 0: "poznámka" } } as const;
     const editable = { ...draft, positions: { 0: [5, 5], 1: [6, 6] } } as Parameters<typeof serializeDraft>[1];
     cache.set("atlas", serializeDraft(source, editable));
     expect(restoreDraft("atlas", { ...source, places: [{ x: 3 }, { x: 4 }, { x: 1 }], territories: [] }))
       .toEqual({ ...emptyDraft(), positions: { 2: [5, 5] } });
+  });
+  it("restores territory offsets only when direct and neighbouring junction borders still match", () => {
+    const direct: Border = { pozn: "hranice A / B", body: [[10, 10], [20, 20]] };
+    const neighbour: Border = { pozn: "hranice B / C", body: [[20, 20], [30, 30]] };
+    const unrelated: Border = { pozn: "hranice C / D", body: [[80, 90], [100, 100]] };
+    const source = { places: [], territories: [{ nazev: "A" }], symbols: [], borders: [direct, neighbour, unrelated] };
+    const draft = { ...emptyDraft(), offsets: { 0: [2, 5] as [number, number] }, notes: { 0: "poznámka" } };
+    cache.set("atlas", serializeDraft(source, draft));
+    expect(restoreDraft("atlas", { ...source, borders: [neighbour, direct] })).toEqual(draft);
+    expect(restoreDraft("atlas", { ...source, borders: [direct, { ...neighbour, body: [[20, 20], [31, 31]] }] }))
+      .toEqual({ ...draft, offsets: {} });
+    expect(restoreDraft("atlas", { ...source, borders: [neighbour] })).toEqual({ ...draft, offsets: {} });
+    cache.set("atlas", JSON.stringify({ bases: { offsets: { 0: JSON.stringify(source.territories[0]) } }, draft }));
+    expect(restoreDraft("atlas", source).offsets).toEqual({});
   });
   it("reverts only the matching approved illustration in an undoable draft", () => {
     const entry: Correction = { vrstva: "symboly", typ: "pristav", nazev: "Přístaviště",
