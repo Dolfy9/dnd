@@ -39,4 +39,13 @@ describe("atlas border topology", () => {
     const endpoint = junctions(hranice).get("briria-nolien-sever")![0];
     expect(validateLines(moveVertex(hranice, endpoint.line, endpoint.vertex, [940,601]), hranice, true)).toBeUndefined();
   });
+
+  it("distinguishes crossing at shared interior vertices from touching", () => {
+    const a: Border = { body: [[0,2],[2,2],[4,2]] };
+    const crossing: Border = { body: [[2,0],[2,2],[2,4]] };
+    const touching: Border = { body: [[1,0],[2,2],[3,0]] };
+    expect(validateLines([a, crossing], [a, touching], true)).toContain("Křížení");
+    expect(validateLines([a, touching], [a, crossing], true)).toBeUndefined();
+    expect(validateLines([a, crossing], [{ body: [[0,2],[4,2]] }, { body: [[2,0],[2,4]] }], true)).toBeUndefined();
+  });
 });

@@ -98,11 +98,38 @@ function crossingPoint(a: Point, b: Point, c: Point, d: Point): Point {
 }
 function crossingPairs(a: Segment[], b: Segment[], sameLine: boolean) {
   const found: Crossing[] = [];
-  for (let i = 0; i < a.length; i++) for (let j = sameLine ? i + 1 : 0; j < b.length; j++) {
-    if (!crosses(...a[i], ...b[j])) continue;
-    const point = crossingPoint(...a[i], ...b[j]);
+  const add = (point: Point, i: number, j: number) => {
     const hit = found.find(crossing => near(crossing.point, point));
     if (hit) hit.segments.push([i,j]); else found.push({ point, segments: [[i,j]] });
+  };
+  for (let i = 0; i < a.length; i++) for (let j = sameLine ? i + 1 : 0; j < b.length; j++) {
+    if (!crosses(...a[i], ...b[j])) continue;
+    add(crossingPoint(...a[i], ...b[j]), i, j);
+  }
+  const vertices = new Map<string, { point: Point; before: Point; after: Point; index: number }[]>();
+  for (let i = 1; i < a.length; i++) {
+    const point = a[i][0];
+    if (samePoint(a[i-1][0], point)) continue;
+    let next = i;
+    while (a[next] && samePoint(a[next][1], point)) next++;
+    if (!a[next]) continue;
+    const key = point.join(",");
+    vertices.set(key, [...(vertices.get(key) ?? []), { point, before: a[i-1][0], after: a[next][1], index: i }]);
+  }
+  for (let j = 1; j < b.length; j++) {
+    const point = b[j][0], before = b[j-1][0], others = vertices.get(point.join(","));
+    if (!others || samePoint(before, point)) continue;
+    let next = j;
+    while (b[next] && samePoint(b[next][1], point)) next++;
+    if (!b[next]) continue;
+    for (const other of others) {
+      if (sameLine && j <= other.index) continue;
+      const rays = [other.before, other.after, before, b[next][1]].map(([x,y], i) =>
+        ({ angle: (Math.atan2(y - point[1], x - point[0]) + 2 * Math.PI) % (2 * Math.PI), line: i < 2 }));
+      rays.sort((u,v) => u.angle - v.angle);
+      if (rays.every((ray, i) => ray.line !== rays[(i+1) % 4].line)
+        && rays.every((ray, i) => i === 0 || ray.angle > rays[i-1].angle)) add(point, other.index, j);
+    }
   }
   return found;
 }
