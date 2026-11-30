@@ -123,6 +123,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
   useEffect(() => {
     if (tab !== "assets" || saving) return;
     const container = map.getContainer();
+    container.classList.add("world-asset-mode");
     const group = L.layerGroup().addTo(map);
     const place = (type: string, ll: L.LatLng) => {
       if (!catalog.some(item => item.id === type) || activeLayer.zamcena || !activeLayer.viditelna) return;
@@ -160,7 +161,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
     return () => {
       group.remove(); map.off("click", click);
       container.removeEventListener("dragover", dragover); container.removeEventListener("drop", drop);
-      container.classList.remove("world-stamp-mode");
+      container.classList.remove("world-stamp-mode", "world-asset-mode");
     };
   }, [tab, map, h, w, stamp, assetIndex, symbols, layers, activeLayer, catalog, saving]);
   useEffect(() => {
