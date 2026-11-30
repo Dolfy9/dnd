@@ -7,6 +7,17 @@ from app.main import app
 c = TestClient(app)
 
 
+def test_slash_in_spell_key_opens_catalog_and_linked_handbook_details():
+    key = "Enlarge%2FReduce"
+    for endpoint in (f"/api/rules/spell/{key}?html=true", f"/api/prirucka/polozka/spell/{key}"):
+        response = c.get(endpoint)
+        assert response.status_code == 200
+        assert response.json()["name"] == "Enlarge/Reduce"
+        assert response.json()["html"]
+    assert f"#i-{key}" in c.get("/api/prirucka/kouzla/seznamy").json()["html"]
+    assert c.get("/api/rules/srd/bestiar/Wolf").json()["kind"] == "monster"
+
+
 def test_handbook_separates_player_chapters_from_dm_tools():
     chapters = {k["id"]: k for k in c.get("/api/prirucka").json()["kapitoly"]}
     assert {s["id"] for s in chapters["hra"]["sekce"]} >= {"d20-tests", "combat"}

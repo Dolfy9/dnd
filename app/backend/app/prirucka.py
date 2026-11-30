@@ -870,7 +870,7 @@ def _seznamy_kouzel(by: dict[str, dict[int, list[tuple[str, str]]]]) -> str:
     for t in by:
         out += f'<h3 id="{slug(t)}">{esc(t)}</h3>'
         for lv in sorted(by[t]):
-            links = ", ".join(f'<a href="/prirucka/kouzla/popisy#i-{quote(k)}">{esc(n)}</a>' for k, n in sorted(by[t][lv], key=lambda x: x[1]))
+            links = ", ".join(f'<a href="{_url("kouzla", "popisy", "i-" + k)}">{esc(n)}</a>' for k, n in sorted(by[t][lv], key=lambda x: x[1]))
             out += f"<p><b>{'Cantrips' if lv == 0 else f'Level {lv}'}:</b> {links}</p>"
     return out
 

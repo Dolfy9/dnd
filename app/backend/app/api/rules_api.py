@@ -58,7 +58,17 @@ def list_rules(kind: str, q: str = "", sort: str = "name", order: str = "asc",
     return result
 
 
-@router.get("/{kind}/{key}")
+# alias pro SRD kotvy (#srd-bestiar-Ghoul → monster/Ghoul)
+SRD_MAP = {"bestiar": "monster", "predmety": "item", "glosar": "glossary"}
+
+
+@router.get("/srd/{typ}/{key:path}")
+def srd_detail(typ: str, key: str, u: dict | None = Depends(security.optional)):
+    kind = SRD_MAP.get(typ, typ)
+    return rule_detail(kind, key.replace("_", " "), u=u)
+
+
+@router.get("/{kind}/{key:path}")
 def rule_detail(kind: str, key: str, html: bool = False, u: dict | None = Depends(security.optional)):
     r = db.connect().execute("SELECT kind,key,name,data FROM rules WHERE kind=? AND key=?",
                              (kind, key)).fetchone()
@@ -74,13 +84,3 @@ def rule_detail(kind: str, key: str, html: bool = False, u: dict | None = Depend
     if html:
         result["html"] = prirucka.detail_html(kind, data)
     return result
-
-
-# alias pro SRD kotvy (#srd-bestiar-Ghoul → monster/Ghoul)
-SRD_MAP = {"bestiar": "monster", "predmety": "item", "glosar": "glossary"}
-
-
-@router.get("/srd/{typ}/{key}")
-def srd_detail(typ: str, key: str, u: dict | None = Depends(security.optional)):
-    kind = SRD_MAP.get(typ, typ)
-    return rule_detail(kind, key.replace("_", " "), u=u)
