@@ -1372,7 +1372,7 @@
       },
       "5": {
         "Extra Attack": "Při Attack action ve svém tahu můžeš zaútočit dvakrát místo jednou.",
-        "Interrupt": "Proti nepříteli do 5 ft můžeš před jakýmkoli D20 Test použít Reaction a zrušit jednu složku akce, jako je jeden útok z Multiattack. Použití 3, od úrovní 9/13/17 postupně 4/5/6. Short Rest vrátí jedno a Long Rest všechna."
+        "Interrupt": "Když nepřítel do 5 ft použije akci s více útoky nebo dílčími schopnostmi, jako je Multiattack, můžeš před prvním D20 Test této akce použít Reaction a zrušit jeden útok či jednu dílčí schopnost. Použití 3, od úrovní 9/13/17 postupně 4/5/6. Short Rest vrátí jedno a Long Rest všechna."
       },
       "7": {
         "Mettle": "Pokud CON save běžně půlí zranění, úspěch ho zde zcela vyruší a neúspěch sníží na polovinu. Neplatí při Incapacitated."
