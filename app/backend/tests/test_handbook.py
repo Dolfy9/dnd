@@ -124,6 +124,22 @@ def test_index_class_mechanics_have_levels_and_subclass_sources_in_both_details(
     assert "téhož výbuchu na 15ft Cone" in catalog
 
 
+@pytest.mark.parametrize(("name", "base", "subclass", "level", "feature", "source"), [
+    ("Hedgewitch", "Uncanny Vitality", "Caustic Cauldron", 14, "Double, Double, Toil and Trouble", "HEDGEWITCH-5.5e-class.pdf"),
+    ("Kindred", "Improved Feed", "Ventrue", 9, "Domineering Control", "ventrue-kindred-subclass-dnd-2024/"),
+    ("Sigilsmith", "Sigil Doubling", "Trapsmith", 6, "Shifting Sigils", "Sigilsmith-DnD-class-by-Autumn-Bauman.pdf"),
+])
+def test_enriched_class_mechanics_render_in_catalog_and_handbook(name, base, subclass, level, feature, source):
+    catalog = c.get(f"/api/rules/class/{name}?html=true").json()["html"]
+    assert catalog == c.get(f"/api/prirucka/povolani/{name.lower()}").json()["html"]
+    assert f"<strong>{base}</strong>" in catalog
+    assert f"<summary>{subclass}</summary>" in catalog
+    assert f"<td>{level}</td><td><strong>{feature}</strong>" in catalog
+    assert source in catalog
+    row = next(row for row in book_index.entries("class") if row["nazev"] == name)
+    assert set(row["schopnosti_index"]["podtridy"]) == set(row["podtridy_index"])
+
+
 def test_mage_hand_press_class_mechanics_cover_named_base_features():
     publisher_classes = [row for row in book_index.entries("class") if row["vydavatel"] == "Mage Hand Press"]
     assert len(publisher_classes) == 12

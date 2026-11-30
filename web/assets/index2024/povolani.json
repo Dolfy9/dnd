@@ -135,7 +135,8 @@
     "rok": 2024,
     "url": "https://autumnbauman.com/hedgewitch-a-new-dd-class/",
     "kategorie": "Třetí strany",
-    "licence": "Veřejně čitelné. Otevřená licence k přetisku nebyla doložena."
+    "licence": "Veřejně čitelné. Otevřená licence k přetisku nebyla doložena.",
+    "hit_die": 8
   },
   {
     "nazev": "Investigator",
@@ -293,7 +294,8 @@
     "rok": 2025,
     "url": "https://autumnbauman.com/sigilsmith-a-new-dd-class/",
     "kategorie": "Třetí strany",
-    "licence": "Veřejně čitelné. Otevřená licence k přetisku nebyla doložena."
+    "licence": "Veřejně čitelné. Otevřená licence k přetisku nebyla doložena.",
+    "hit_die": 8
   },
   {
     "nazev": "Speedster",

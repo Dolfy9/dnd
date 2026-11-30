@@ -1314,6 +1314,232 @@
       }
     }
   },
+  "Hedgewitch": {
+    "zaklad": {
+      "1": {
+        "Spellcasting": "INT určuje spell save DC a spell attack modifier. Začínáš se třemi cantripy, čtyřmi kouzly 1. úrovně v Spellbook a dvěma spell slots. Připravuješ si počet kouzel rovný úrovni Hedgewitch + INT modifier (nejméně jedno), výběr měníš po Long Rest. Při další úrovni zapíšeš dvě dostupná kouzla zdarma. Ritual lze seslat z knihy i bez přípravy a jeho zápis stojí polovinu času a GP.",
+        "Coven Initiation": "V tomto autorském vydání vybíráš Coven už na 1. úrovni. Další schopnosti získáš na 6., 14. a 18. úrovni."
+      },
+      "2": {"Component Scavenger": "Z mrtvoly tvora můžeš získat složky pro sesílání. Uspěješ-li v INT (Investigation) proti DC 20 − polovina CR nebo úrovně tvora zaokrouhlená dolů, DM určí druh a množství; vždy najdeš nejméně jednu složku."},
+      "3": {
+        "Witching Circles": "Deset minut kreslíš a připravuješ jeden Circle, vybereš kouzlo 1. úrovně nebo vyšší a zaplatíš Hit Dice. Efekt platí pro další seslání téhož kouzla do Long Rest nebo nahrazení kruhu stejné kategorie. Na začátku znáš dvě Major a tři Minor volby; současně lze udržovat jeden kruh z každé kategorie a kouzlo může dostat jen jeden efekt.",
+        "Uncanny Vitality": "Po Long Rest obnovíš všechny Hit Dice. Maximum se zvýší o 1 na 3. úrovni, o 2 na 7., o 3 na 11., o 4 na 15. a o 5 na 19."
+      },
+      "4": {"Ability Score Improvement": "Zvyš jeden Ability Score o 2 nebo dva o 1, nejvýše na 20."},
+      "6": {"Quirky Curio": "Vyrobíš předmět podle Coven, aktivovat ho může jen jeho tvůrce a nevyžaduje Attunement. Zvláštnost vybereš nebo hodíš d12. Ztracený či zničený kus nahradíš za 8 hodin a materiál za 100 GP."},
+      "8": {"Ability Score Improvement": "Zvyš jeden Ability Score o 2 nebo dva o 1, nejvýše na 20."},
+      "10": {"Witching Circle improvement: Minor": "Naučíš se další Minor Circle. Circle of Travel například zdvojnásobí vhodnému kouzlu dosah za 1 Hit Die za úroveň kouzla; Circle of Hours za stejnou cenu zdvojnásobí trvání kouzla s délkou alespoň 1 minutu."},
+      "12": {"Ability Score Improvement": "Zvyš jeden Ability Score o 2 nebo dva o 1, nejvýše na 20."},
+      "13": {"Witching Circle improvement: Major": "Naučíš se další Major Circle; jsou přístupné Circle of Bounty pro materiální komponenty a Circle of Mirrors pro kouzlo s jediným cílem."},
+      "16": {"Ability Score Improvement": "Zvyš jeden Ability Score o 2 nebo dva o 1, nejvýše na 20."},
+      "17": {"Witching Circle improvement: Major": "Naučíš se další Major Circle; lze vybírat i Circle of Concentration nebo Circle of Forebearance, který dovoluje sesílat vybrané kouzlo nejvýše 5. úrovně jako Ritual."},
+      "19": {"Ability Score Improvement": "Zvyš jeden Ability Score o 2 nebo dva o 1, nejvýše na 20."},
+      "20": {"Versed Circles": "Můžeš udržovat dva Major a dva Minor Circles a stejné kouzlo může těžit z jednoho z každé kategorie. Tělo dál stárne, ale bez negativních účinků stáří a neumíráš stářím."}
+    },
+    "podtridy": {
+      "Baleful Bargains": {
+        "url": "https://autumnbauman.com/wp-content/uploads/2024/10/HEDGEWITCH-5.5e-class.pdf#page=9",
+        "schopnosti": [
+          [1, "Baleful Séance", "Naučíš se Infernal. Hodinový obřad spojí účastníky s podobou ďábla podle volby DM, obvykle nejvýše s CR rovným úrovni Hedgewitch. Můžete vyjednat magicky závaznou dohodu, ale ďábel nemusí souhlasit ani zůstat."],
+          [1, "Coven Spells", "Volby pro Spellbook podle úrovně: 1 Hellish Rebuke, Protection from Evil and Good; 3 Warding Bond, See Invisibility; 5 Spirit Guardians, Summon Lesser Demon; 7 Shadow of Moil, Summon Greater Demon; 9 Danse Macabre, Infernal Calling."],
+          [6, "Curio: Soul Bag", "Do 1 minuty po smrti zlého tvora, který není ďábel, můžeš za Bonus Action uložit jeho duši. Vak pojme jedinou duši. Za Action ji odešleš a získáš na 24 hodin Darkvision 60 ft i v magické tmě, proficiency s dovedností či nástrojem, jazyk nebo +10 ft k rychlosti chůze. Od 12. úrovně vybereš dva účinky, případně dvakrát tentýž."],
+          [14, "Friends from Below", "Při Summon Lesser Demon nebo Summon Greater Demon můžeš místo démonů přivolat ďábly. Ti jsou vůči tobě přátelští i při ztrátě kontroly a vůči spojencům neutrální."],
+          [18, "Baleful Transformation", "Získáš Advantage na saves proti kouzlům a dalším magickým efektům a na hody využívající CHA při jednání s ďábly. Po smrti získáš zvláštní postavení v Nine Hells."]
+        ]
+      },
+      "Caustic Cauldron": {
+        "url": "https://autumnbauman.com/wp-content/uploads/2024/10/HEDGEWITCH-5.5e-class.pdf#page=11",
+        "schopnosti": [
+          [1, "Cauldron Adept", "Získáš proficiency s Alchemist’s Supplies a Poisoner’s Kit."],
+          [1, "Coven Spells", "Volby pro Spellbook podle úrovně: 1 Detect Poison and Disease, Ray of Sickness; 3 Melf’s Acid Arrow, Protection from Poison; 5 Gaseous Form, Stinking Cloud; 7 Otiluke’s Resilient Sphere, Sickening Radiance; 9 Cloudkill, Creation."],
+          [6, "Curio: Hungry Cauldron", "Jednou za 24 hodin během hodiny uvaříš Uncanny Brew z receptové báze a spotřebovaných složek. Potency Die podle vložené ceny: 1 GP d4, 25 GP d6, 50 GP d8 (od 9. úrovně), 75 GP d10 (11), 100 GP d12 (13), 250 GP d20 (15). Vybereš recept do hozené hodnoty. Přerušení zničí složky a hotový lektvar po třech dnech ztratí účinek. Potion můžeš vypít za Bonus Action."],
+          [14, "Double, Double, Toil and Trouble", "Uncanny Brew můžeš připravit dvakrát denně a k hodu každé Potency Die můžeš přidat 1d4."],
+          [18, "Master of the Cauldron", "Získáš Immunity vůči Poison damage i Poisoned a tvé Uncanny Brews už po třech dnech nepřicházejí o účinek."]
+        ]
+      },
+      "Gnarled Grove": {
+        "url": "https://autumnbauman.com/wp-content/uploads/2024/10/HEDGEWITCH-5.5e-class.pdf#page=12",
+        "schopnosti": [
+          [1, "Feywild Familiar", "Naučíš se Sylvan. Při Find Familiar můžeš kromě běžných podob přivolat Faerie Dragon (červený, žlutý nebo oranžový), Sprite nebo Quickling. Zvláštní podoby mají typ Fey."],
+          [1, "Coven Spells", "Volby pro Spellbook podle úrovně: 1 Beast Bond, Ensnaring Strike; 3 Beast Sense, Spike Growth; 5 Conjure Animals, Speak with Plants; 7 Conjure Woodland Beings, Dominate Beast; 9 Awaken, Tree Stride."],
+          [6, "Curio: Thurible of Fey Incense", "Za Bonus Action vytvoříš na minutu pohyblivou kouli dýmu o průměru 20 ft. Vyvolaný Beast či Fey na 0 HP se na konci tvého dalšího tahu vrátí s 1 HP, pokud je v dýmu jiný při vědomí ze stejného kouzla; nejvýše jeden za tah a vykuřovadlo se obnoví za úsvitu. Druhá volba spotřebuje kadidlo za 25 GP a na 10 minut láká Beasts nebo Fey podle rozhodnutí DM."],
+          [14, "Beast Possession", "Do Spellbook můžeš zdarma přidat Dominate Beast; jednou denně jej sešleš na 7. úrovni bez spell slotu, i když jej nemáš připravené."],
+          [18, "Potent Incense", "Při použití Fey Incense se tví vyvolaní Beasts či Fey, kteří skončí tah v dýmu, stanou Invisible. Účinek skončí, pokud zaútočí, sešlou kouzlo nebo dým opustí."]
+        ]
+      },
+      "Malefic Hexes": {
+        "url": "https://autumnbauman.com/wp-content/uploads/2024/10/HEDGEWITCH-5.5e-class.pdf#page=13",
+        "schopnosti": [
+          [1, "Disfigure", "Za Action změníš na hodinu vlastní tvář nebo tvář Humanoid do 60 ft, kterou vidíš; druhý tvor může odolat pomocí CON save. Cíl má Advantage na Intimidation a Disadvantage na ostatní CHA checks. Účinek ukončí Remove Curse."],
+          [1, "Coven Spells", "Volby pro Spellbook podle úrovně: 1 Bane, Hex; 3 Crown of Madness, Heat Metal; 5 Enemies Abound, Remove Curse; 7 Compulsion, Elemental Bane; 9 Dominate Person, Modify Memory."],
+          [6, "Curio: Straw-Filled Poppet", "Jednou denně pomocí vzorku z Humanoid spojíš figurku s cílem. Na stejném plánu se na cíl přenesou seslaná neubližující Enchantment a Transmutation kouzla s jediným cílem; působení na figurku může přenést i slabý vjem, ale ne zranění."],
+          [14, "Ill Fortune", "Když sesíláš Hedgewitch kouzlo, můžeš za Reaction dát Disadvantage na save tvorovi, kterého vidíš do 30 ft. Jednou za Short nebo Long Rest."],
+          [18, "Evil Eye", "Když viditelný tvor sešle kouzlo pouze na tebe, můžeš ho za Reaction obrátit proti němu se svými kouzelnickými statistikami. Jednou za Short nebo Long Rest."]
+        ]
+      },
+      "Shrewd Kitsune": {
+        "url": "https://autumnbauman.com/wp-content/uploads/2024/10/HEDGEWITCH-5.5e-class.pdf#page=14",
+        "schopnosti": [
+          [1, "Kitsune Familiar", "Liščí duch je tvůj Familiar. Když se vzdáš své Attack action, může použít jednu ze svých útočných možností. Na 0 HP zmizí do úsvitu, nebo ho znovu přivoláš pomocí Find Familiar; namísto něj nemůžeš kouzlem získat jiného Familiar."],
+          [1, "Coven Spells", "Volby pro Spellbook podle úrovně: 1 Color Spray, Silent Image; 3 Mirror Image, Phantasmal Force; 5 Enemies Abound, Hypnotic Pattern; 7 Hallucinatory Terrain, Phantasmal Killer; 9 Mislead, Seeming."],
+          [6, "Curio: Shimmering Fox Mask", "Za Action změníš na hodinu velikost a podobu na Small či Medium bez výměny statistik. Máš Advantage na CHA checks k udržení převleku, ale důkladné fyzické zkoumání ho může odhalit. Jednou za Short nebo Long Rest."],
+          [14, "Cunning Illusion", "Po seslání Illusion kouzla 1. úrovně či vyšší učiníš za Bonus Action jeho nemagickou součást hmotnou do konce příštího tahu. Dalšími Actions ji udržíš. Má AC 10 a 10 HP, nemůže útočit ani přímo ubližovat a podléhá omezením kouzla. Jednou za Short nebo Long Rest."],
+          [18, "Fox Magic", "Za Action napodobí Kitsune spojence do 30 ft na nejvýše 1 minutu s Concentration. Přebírá statistiky a schopnosti, ale výbava není magická, má polovinu maxima HP předlohy a nejvýše jeden útok za tah. Sesílá z tvých slotů a telepaticky ho řídíš do 100 ft. Jednou za Long Rest."]
+        ]
+      }
+    }
+  },
+  "Sigilsmith": {
+    "zaklad": {
+      "1": {
+        "Sigilsmithing": "Se Sigilwheel a za Action zapíšeš značku na převážně rovný povrch, kterého se dotýkáš. Značky se nesmějí překrývat a druhá značka téhož jména zruší první. Značka má 1 HP a AC rovné spell save DC; vlastní značku můžeš zrušit za Reaction. Investigation proti spell save DC ji může objevit ze vzdálenosti do 30 ft.",
+        "Spellcasting": "Začínáš se dvěma cantripy, dvěma známými kouzly 1. úrovně a dvěma spell slots. INT určuje spell save DC i spell attack modifier; sloty se obnovují po Long Rest. Při získání úrovně lze vyměnit jeden cantrip a jedno známé kouzlo.",
+        "Stage I Sigils": "Sigilwheel zpočátku obsahuje dvě formule Stage I. Nabídka zahrnuje například Magnetized Sigil, Sigil of Force a Sigil of Respite. Při postupu můžeš vyměnit jednu formuli za jinou ze stejné Stage, pokud splňuješ podmínky."
+      },
+      "2": {"Sigilology": "Můžeš použít Spell Scroll do 5. úrovně i mimo seznam Sigilsmith; u takového kouzla navíc potřebuješ INT (Arcana) proti DC 12 + úroveň kouzla."},
+      "3": {"Sigil Foundry": "Zvolíš Sigilforger, Trapsmith nebo Warden. Jejich schopnosti přibývají na 3., 6., 10. a 14. úrovni."},
+      "4": {"Ability Score Improvement": "Zvyš jeden Ability Score o 2 nebo dva o 1, nejvýše na 20."},
+      "7": {"Stage II Sigils": "Můžeš se učit a zapisovat formule Stage II, například Sigil of Teleportation. Znáš pět formulí celkem."},
+      "8": {"Ability Score Improvement": "Zvyš jeden Ability Score o 2 nebo dva o 1, nejvýše na 20."},
+      "11": {"Advanced Sigilology": "Pokud ještě neovládáš Arcana, získáš v ní proficiency. Dokážeš opisovat vlastní Spell Scrolls i u kouzel mimo seznam povolání."},
+      "12": {"Ability Score Improvement": "Zvyš jeden Ability Score o 2 nebo dva o 1, nejvýše na 20."},
+      "15": {"Stage III Sigils": "Máš přístup k formulím Stage III, například Sigil of Giants a Sigil of Antimagic. Znáš devět formulí celkem."},
+      "16": {"Ability Score Improvement": "Zvyš jeden Ability Score o 2 nebo dva o 1, nejvýše na 20."},
+      "18": {"Symbol": "Naučíš se Symbol a jednou za Long Rest jej můžeš seslat bez slotu; materiální komponenty zůstávají nutné."},
+      "19": {"Ability Score Improvement": "Zvyš jeden Ability Score o 2 nebo dva o 1, nejvýše na 20."},
+      "20": {"Sigil Doubling": "Za Action můžeš jednou za Long Rest zdvojit aktivní značku. Kopie musí přiléhat k originálu a potřebuje vhodný rovný povrch."}
+    },
+    "podtridy": {
+      "Sigilforger": {
+        "url": "https://autumnbauman.com/wp-content/uploads/2025/08/Sigilsmith-DnD-class-by-Autumn-Bauman.pdf#page=13",
+        "schopnosti": [
+          [3, "Foundry Spells", "Dvojice podle úrovně: 3 Thunderous Smite a Zephyr Strike; 5 Cordon of Arrows a Magic Weapon; 9 Lightning Arrow a Elemental Weapon; 13 Staggering Smite a Stoneskin; 17 Steel Wind Strike a Swift Quiver."],
+          [3, "Weapon Adept", "Získáš proficiency s Martial weapons a Smith’s Tools."],
+          [3, "Sigilforged Weapon", "Za 1 minutu očaruješ zbraň. K jejím hodům na zranění můžeš přičítat Proficiency Bonus, dokud očarování nezruší magie nebo neočaruješ jinou zbraň."],
+          [6, "Extra Attack", "Při Attack action ve svém tahu provedeš dva útoky místo jednoho."],
+          [10, "Sigil of Retaliation", "Za 1 hodinu označíš zbroj. Při zásahu jejího nositele útokem na blízko značka způsobí útočníkovi 4d6 Force damage a vyčerpá se. Obnoví se po Short nebo Long Rest; novým použitím nahradíš původní značku."],
+          [14, "Advanced Sigilforged Weapon", "Hodinová úprava dá zbrani 3 charges. Za charge můžeš při zásahu znevýhodnit příští save cíle před jeho dalším tahem, vyvolat Blinded na minutu (CON save, opakování na konci tahu), nebo na minutu podmínit jeho sesílání úspěchem v INT save (úspěch dá hodinovou imunitu). Proti zasaženému tvorovi s Concentration můžeš vynutit Concentration save s Disadvantage. Při Critical Hit lze místo toho přidat 10 Force damage. Za úsvitu se obnoví 1d3 + 1 charges, ale vyčerpání poslední značku zruší."]
+        ]
+      },
+      "Trapsmith": {
+        "url": "https://autumnbauman.com/wp-content/uploads/2025/08/Sigilsmith-DnD-class-by-Autumn-Bauman.pdf#page=14",
+        "schopnosti": [
+          [3, "Foundry Spells", "Dvojice podle úrovně: 3 Bane a Grease; 5 Hold Person a Find Traps; 9 Major Image a Blink; 13 Confusion a Hallucinatory Terrain; 17 Hold Monster a Mislead."],
+          [3, "Sigil of Surprise", "Značka na 1 minutu pokryje 10ft čtverec nebo 20ft Line. Vstup či začátek tahu vyvolá DEX save. Při neúspěchu způsobí PB × 1d6 Lightning damage a Stunned do začátku příštího tahu cíle; při úspěchu polovina bez Stunned. Každého tvora může stejná značka zranit jen jednou a nezabírá místo mezi známými formulemi."],
+          [6, "Shifting Sigils", "Za Reaction přeměníš již položenou jinou značku na Sigil of Surprise při zachování jejích rozměrů. Jednou za Short nebo Long Rest."],
+          [10, "Trap Sense", "Máš Advantage na ability checks k zneškodnění pastí a Resistance proti zranění z pastí."],
+          [14, "Setting the Trap", "Při vytvoření značky ji za Bonus Action skryješ před běžným zrakem. Odhalí ji například Detect Magic či Truesight; první save tvora proti takové značce má Disadvantage."]
+        ]
+      },
+      "Warden": {
+        "url": "https://autumnbauman.com/wp-content/uploads/2025/08/Sigilsmith-DnD-class-by-Autumn-Bauman.pdf#page=15",
+        "schopnosti": [
+          [3, "Foundry Spells", "Dvojice podle úrovně: 3 Bless a Sanctuary; 5 Aid a Enhance Ability; 9 Beacon of Hope a Revivify; 13 Death Ward a Stoneskin; 17 Greater Restoration a Wall of Light."],
+          [3, "Sigil of Vigor", "Značka pokrývá 5ft čtverec po dobu nejvýše 1 minuty. Bonus Action vyléčí jednoho tvora stojícího na značce o PB × 1d8 HP a značku spotřebuje. Dvě použití za Short nebo Long Rest; nezabírá místo mezi známými formulemi."],
+          [6, "Ground of Sanctuary", "Spojenec, který začne tah na některé tvé značce, získá Temporary HP ve výši tvého INT modifier."],
+          [10, "Sigil of Restoration", "Tato značka pokrývá 15ft čtverec nebo 30ft Line. Za Bonus Action vyléčí všechny tvory, kteří na ní stojí, o PB × 1d8 HP a poté zmizí. Jednou za Long Rest; nezabírá místo mezi známými formulemi."],
+          [14, "Sigil of Vim and Vigor", "Ty a spojenci stojící na tvé Sigil of Vigor máte Advantage na saves proti kouzlům a jiným magickým schopnostem."]
+        ]
+      }
+    }
+  },
+  "Kindred": {
+    "zaklad": {
+      "1": {
+        "Feed": "Na vhodném tvorovi se můžeš nakrmit bez attack roll, například když ho držíš v Grapple. Feed Dice a CON modifier určují zranění; podle okolností ti nakrmení může obnovit HP nebo Blood Points. Přesné podmínky jednotlivých variant a postup Feed Dice: neověřeno.",
+        "The Beast": "Dokážeš na krátkou dobu získat Advantage na D20 Tests. Neúspěšný hod tě může přivést k Blood Frenzy, pokud hlad nepotlačíš pomocí Blood Points. Použití se obnovuje i po Short Rest.",
+        "Blood Potency": "Blood Points pohánějí schopnosti klanu a Kindred featy. Za Bonus Action se z nich můžeš léčit o 1d10 + úroveň Kindred. Zásoba začíná na 1 bodu a na 10. úrovni dosahuje 6 bodů.",
+        "Kindred Biology": "Máš Darkvision 60 ft, nestárneš, nepotřebuješ obvyklé jídlo ani pití a automaticky uspěješ v Death Saves. Pro účinek Long Rest potřebuješ Blood Point. Fire a Radiant damage jsou tvou slabinou a mohou tě při poklesu na 0 HP zabít; škodí ti přímé slunce. Dřevěná bodná zbraň tě za určitých okolností může Paralyze. U Kindred kouzel nepotřebuješ V, S ani bezplatné M komponenty; zranění ti nepřerušuje Concentration."
+      },
+      "5": {
+        "Bestial Fury": "Bestial Flurry umožní během The Beast zaútočit dvakrát při Attack action. Jiná možnost Bestial Fury spotřebuje použití The Beast k opakovanému hodu na zranění.",
+        "Improved Feed": "Feed lze použít za Bonus Action, takže ve stejném tahu můžeš cíl nejprve chytit a pak se nakrmit. Schopnost také pomáhá udržet Grapple."
+      },
+      "10": {
+        "Vampiric Will": "Lépe odoláváš Charmed a efektu Turn Undead; přesné podmínky záchrany: neověřeno."
+      },
+      "14": {
+        "Efficient Feeding": "Při Feed získáš možnost přehodit zranění. Nejde o nový attack roll, protože Feed hod na zásah nepotřebuje."
+      },
+      "20": {
+        "Ancient Awakening": "Zvýšíš několik Ability Scores podle výběru. Přesné přírůstky, počet atributů a nový strop: neověřeno."
+      }
+    },
+    "podtridy": {
+      "Brujah": {
+        "url": "https://dungeonmister.com/guides/classes-in-dungeons-dragons/brujah-kindred-subclass-dnd-2024/",
+        "schopnosti": [
+          [3, "Brujah Bane", "Potlačení Blood Frenzy stojí víc Blood Points než u běžného Kindred."],
+          [3, "Fighting Fury", "Za 1 Blood Point dočasně získáš proficiency a Weapon Mastery s Martial weapons, Advantage na jeden útok za tah a možnost použít Dash nebo Dodge jako Bonus Action."],
+          [6, "Fearsome", "Získáš Advantage na Intimidation a můžeš seslat Fear za 1 Blood Point."],
+          [9, "Fleetness", "Za 3 Blood Points můžeš použít Haste bez obvyklého postihu po skončení kouzla."],
+          [11, "Burning Wrath", "Posiluje zranění z Unarmed Strikes; hodnota bonusu a jeho podmínky: neověřeno."],
+          [15, "Rouse Emotions", "Za 3 Blood Points volíš posílené Charm Person (až šest cílů, Disadvantage na save), Fear bez Concentration s Disadvantage na save, nebo Confusion upravené tak, aby zasažený útočil na jiné tvory ve svém okolí místo pohybu."],
+          [18, "Puissant Might", "Zvyšuje STR i její běžný strop a přidává dvě kostky zranění k útokům; přesné podmínky bonusu: neověřeno."]
+        ]
+      },
+      "Gangrel": {
+        "url": "https://dungeonmister.com/guides/classes-in-dungeons-dragons/gangrel-subclass-dnd-2024/",
+        "schopnosti": [
+          [3, "Gangrel Bane", "Když se projeví zvířecí stránka klanu, máš Disadvantage na Persuasion a Deception. Zda postih odvrátí utišení hladu Blood Pointem, není v přehledu potvrzeno."],
+          [3, "Gifts of the Beast", "Prodlouží Darkvision a umožní za Bonus Action a 1 Blood Point posílit zranění Unarmed Strikes."],
+          [6, "Feral Spirit", "Umožní seslat Animal Friendship a telepaticky oslovovat Beasts. Hlad může posílit údery a dovolí použít Grapple na většího tvora."],
+          [9, "Gifts of Survival", "Za Reaction můžeš snížit utrpěné zranění. Získáš variantu Meld into Stone, která pracuje s jinými povrchy a dává Tremorsense."],
+          [11, "Corporeal Mastery", "Za Blood Points se můžeš pomocí Action proměnit v jednu z určených zvířecích podob a získat Temporary HP. Cena závisí na zvolené podobě; přesný seznam podob a ceny: neověřeno."],
+          [15, "Command the Beast", "Získáš Dominate Beast. Rouse dovolí za Reaction a Blood Point pomoci spojenci s The Beast při saving throw; spojenec přitom spotřebuje své použití The Beast."],
+          [18, "Protean Rewards", "Získáš Gaseous Form. Za Action a 2 Blood Points můžeš posílit snížení zranění z Gifts of Survival na dvojnásobek."]
+        ]
+      },
+      "Lasombra": {
+        "url": "https://dungeonmister.com/guides/classes-in-dungeons-dragons/lasombra-kindred-subclass-dnd-2024/",
+        "schopnosti": [
+          [3, "Lasombra Bane", "Přirozená 1 při D20 Test může spustit slabinu klanu; přesný následek: neověřeno."],
+          [3, "Taste of Oblivion", "Vidíš v nemagické i magické tmě, zlepšuje se tvůj Stealth a za určitých podmínek se můžeš skrýt za Bonus Action."],
+          [6, "Shadow Mastery", "Získáš Darkness a Black Tentacles. První může zakrýt prostor, ve kterém vidíš i bez světla, druhé zraňuje a může cíle zadržet pomocí Restrained."],
+          [9, "Force of Will", "Získáš Suggestion a uspávací schopnost Shhh bez Concentration. Charmed či spící cíl pak může za splnění podmínek posloužit k Feed."],
+          [11, "Abyssal Strength", "Za Bonus Action můžeš posílit STR, a tím i útoky, Grapple a saves využívající tento atribut. Přesná hodnota a trvání: neověřeno."],
+          [15, "Crush Weakness", "Dvě možnosti za Reaction a 2 Blood Points dovolují zranit jiného tvora při splnění podmínky dané volby; přesné spouštěče a poškození: neověřeno."],
+          [18, "Tenebrous Form", "Přeměna za Action a Blood Points zvyšuje AC, přidává Temporary HP a prodlužuje dosah i zranění Unarmed Strikes. Přesné hodnoty: neověřeno."]
+        ]
+      },
+      "Nosferatu": {
+        "url": "https://dungeonmister.com/guides/classes-in-dungeons-dragons/nosferatu-kindred-subclass-dnd-2024/",
+        "schopnosti": [
+          [3, "Hidden in Plain Sight", "Můžeš libovolně sesílat Disguise Self a získáváš použití Invisibility, která nestojí Blood Points."],
+          [3, "Nosferatu Bane", "Znetvořená podoba klanu je nevýhodou, pokud ji druhý tvor dokáže spatřit. Disguise Self může pravou podobu skrýt; přesný postih: neověřeno."],
+          [6, "Monstrous Gifts", "Posiluje Unarmed Strikes, přidává Blindsight, umožňuje klouzat vzduchem a pomáhá omezit zranění pádem i z některých útoků. Zahrnuje také možnost vyvolat Frightened."],
+          [9, "Inhuman Strength", "Zvyšuje STR o 2 a dovoluje překročit běžný strop. Dalším utracením Blood Points můžeš posílit Unarmed Strikes."],
+          [11, "The Concealing", "Můžeš skrýt předmět a ovlivnit, zda si ho někdo pamatuje. Použitím Blood Points lze také rozšířit Invisibility na více tvorů pod jednou Concentration."],
+          [15, "Greater Monstrous Gifts", "Zlepšuje Unarmed Strikes, Feed a Blindsight; dovoluje létat a zahrnuje možnost získat dvě Resistance. Blight i Insect Plague stojí po 2 Blood Points."],
+          [18, "What Goes Bump in the Night", "Přidává možnost využít drobná zvířata a sesílat Greater Invisibility bez utrácení Blood Points. Přesný počet použití: neověřeno."]
+        ]
+      },
+      "Toreador": {
+        "url": "https://dungeonmister.com/guides/classes-in-dungeons-dragons/toreador-kindred-subclass-dnd-2024/",
+        "schopnosti": [
+          [3, "An Artist’s Soul", "Získáš Advantage na Investigation a Perception, delší Darkvision, dvě dovednostní proficiency a jednu nástrojovou proficiency. Dřívější proficiency můžeš u odpovídajících voleb místo toho posílit na Expertise."],
+          [3, "Toreador Bane", "Nízký přirozený hod na Investigation nebo Perception tě může dočasně nechat Restrained. Podmínku lze ukončit saving throw; přesné prahy: neověřeno."],
+          [6, "Depth of Feelings", "Aura Sight zjišťuje informace o vnitřním stavu jiné postavy. Součástí schopnosti jsou také kouzla pro očarování."],
+          [9, "Live Fast, Be a Good Looking Corpse", "Zvýší DEX o 2 nad běžný strop. Rapidity se aktivuje za 1 Blood Point a využívá Proficiency Bonus k omezení počtu dílčích použití."],
+          [11, "Visionary", "Získáš tři Expertise. Spirit’s Touch ti umožní zkoumat minulost předmětu dotykem."],
+          [15, "Truly Majestic", "Získáš Advantage na Deception a Persuasion; cíle mají Disadvantage proti příslušným očarováním. Za 3 Blood Points můžeš seslat Sanctuary, které nepřeruší tvé útočné chování."],
+          [18, "Magnum Opus", "Přidává Flicker, možnosti získávat informace pomocí Telepathy, Clairvoyance a Scrying a rozšířené Mass Suggestion za 3 Blood Points."]
+        ]
+      },
+      "Ventrue": {
+        "url": "https://dungeonmister.com/guides/classes-in-dungeons-dragons/ventrue-kindred-subclass-dnd-2024/",
+        "schopnosti": [
+          [3, "Voice of Authority", "Získáš Command, Suggestion a Advantage na WIS saves."],
+          [3, "Ventrue Bane", "Zvolíš vlastnost upřednostňované kořisti. Feed na tvorovi, který jí neodpovídá, poskytuje omezené účinky."],
+          [6, "Dare Not Falter", "Zvýšíš maximum HP o 1 za úroveň a můžeš opakovat neúspěšné saves proti Charmed, Frightened a Stunned."],
+          [9, "Domineering Control", "Hypnotic Pattern stojí 1 Blood Point a cíle mají Disadvantage na save. Pod samostatné možnosti spadá zastrašení a očarování založené na Intimidation nebo Persuasion, nikoli na spell save DC."],
+          [11, "Mass Manipulation", "Umožňuje seslat Mass Suggestion až na 12 tvorů; Feed na ovlivněném cíli účinek kouzla pro tohoto tvora přeruší."],
+          [15, "Sanguine Fortification", "Draught of Endurance může dát Temporary HP jinému Kindred, který se napije tvé Vitae. Flesh of Marble za Blood Points chrání před zraněním."],
+          [18, "Lordly Power", "Imposing Aura tě chrání před útoky na krátkou vzdálenost a ztěžuje odpor proti tvým očarováním. Summon umožňuje přivolat tvora, ale nezaručuje ochotu skutečně pomoci."]
+        ]
+      }
+    }
+  },
   "Vagabond": {
     "podtridy": {
       "Houndmaster": {

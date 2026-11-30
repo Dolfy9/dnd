@@ -635,6 +635,37 @@
   },
   "Sigilsmith": {
     "koncept": "Sigilsmith chápe bojiště jako síť polí, na která může zapsat magické vzory. Záleží mu na tom, kudy se kdo pohne a zda šlápne na značku připravenou pro něj. Podle podpovolání se může pustit do očarování výzbroje, pastí nebo ochrany místa a spojenců.",
+    "citace": {
+      "https://autumnbauman.com/wp-content/uploads/2025/08/Sigilsmith-DnD-class-by-Autumn-Bauman.pdf": "Autorský dokument pro 5.0 a 5.5 (PDF)"
+    },
+    "core": {
+      "Primary Ability": "Intelligence",
+      "Saving Throw Proficiencies": "Intelligence, Dexterity",
+      "Armor Training": "Light armor, Medium armor, Shields",
+      "Weapon Proficiencies": "Simple weapons"
+    },
+    "stupne": {
+      "1": "Sigilsmithing, Spellcasting, Stage I Sigils",
+      "2": "Sigilology",
+      "3": "Sigil Foundry",
+      "4": "Ability Score Improvement",
+      "5": "—",
+      "6": "Foundry Feature",
+      "7": "Stage II Sigils",
+      "8": "Ability Score Improvement",
+      "9": "—",
+      "10": "Foundry Feature",
+      "11": "Advanced Sigilology",
+      "12": "Ability Score Improvement",
+      "13": "—",
+      "14": "Foundry Feature",
+      "15": "Stage III Sigils",
+      "16": "Ability Score Improvement",
+      "17": "—",
+      "18": "Symbol",
+      "19": "Ability Score Improvement",
+      "20": "Sigil Doubling"
+    },
     "podtridy_index": {
       "Sigilforger": "Vkládá značky do zbraní a zbrojí.",
       "Trapsmith": "Láká nepřátele do skrytých značek a pastí.",
