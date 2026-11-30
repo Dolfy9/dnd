@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowDown, ArrowUp, ArrowUpDown, BookOpen, ChevronLeft, ChevronRight, Tag, type LucideIcon } from "lucide-react";
 import type { CatalogCategory } from "./catalogCategories";
@@ -12,7 +12,6 @@ export type CatalogColumn<T> = {
   sortValue?: (item: T) => unknown;
   badge?: boolean;
   cardIcon?: LucideIcon;
-  cardSeal?: boolean;
   cardMark?: CardMark;
 };
 export type CatalogEntry = {
@@ -69,33 +68,30 @@ export function sortCatalog<T>(items: T[], column: CatalogColumn<T>, descending:
   }).map(({ item }) => item);
 }
 
-function EntryControl({ entry, children, className }: { entry: CatalogEntry; children: ReactNode; className?: string }) {
-  return entry.href ? <Link className={className} to={entry.href}>{children}</Link>
-    : entry.open ? <button type="button" className={className} aria-expanded={entry.expanded} onClick={entry.open}>{children}</button>
+function EntryControl({ entry, children, className, labelId }: { entry: CatalogEntry; children: ReactNode; className?: string; labelId?: string }) {
+  return entry.href ? <Link className={className} aria-labelledby={labelId} to={entry.href}>{children}</Link>
+    : entry.open ? <button type="button" className={className} aria-labelledby={labelId} aria-expanded={entry.expanded} onClick={entry.open}>{children}</button>
       : <span className={className}>{children}</span>;
 }
 
 function Card<T>({ row, entry, columns }: { row: T; entry: CatalogEntry; columns: CatalogColumn<T>[] }) {
+  const titleId = useId();
   const [index, setIndex] = useState(0);
   const [failed, setFailed] = useState<string[]>([]);
   const count = entry.images?.length || 0;
   const current = index % (count || 1);
   const image = entry.images?.[current];
   const hasImage = !!image && !failed.includes(image);
-  const stats = columns.flatMap(({ value, label, badge, cardIcon: Icon = Tag, cardSeal, cardMark }) => {
+  const stats = columns.flatMap(({ value, label, badge, cardIcon: Icon = Tag, cardMark }) => {
     if (!badge) return [];
     const text = asText(value(row)).trim();
-    return text && text !== "—" ? [{ label, text, Icon, cardSeal, cardMark }] : [];
+    return text && text !== "—" ? [{ label, text, Icon, cardMark }] : [];
   });
-  const seal = stats.find(stat => stat.cardSeal);
-  const statContent = ({ label, text, Icon }: typeof stats[number]) =>
-    <><b>{label}</b> {text}<Icon size={12} aria-hidden="true" /></>;
-  const stat = (value: typeof stats[number]) => value.cardMark
-    ? <span className="catalog-token" title={`${value.label}: ${value.text}`}>
-      <CatalogPictogram mark={value.cardMark} value={value.text} />
-      <small aria-hidden="true">{value.cardMark === "gem" ? value.text : value.label}</small>
-      <span className="chip">{statContent(value)}</span>
-    </span> : <span className="chip" title={`${value.label}: ${value.text}`}>{statContent(value)}</span>;
+  const marks = stats.flatMap(({ cardMark, label, text }) => cardMark
+    ? [<span className="catalog-token" key={label} title={`${label}: ${text}`}>
+      <CatalogPictogram mark={cardMark} value={text} />
+      <small aria-hidden="true">{cardMark === "gem" ? text : label}</small>
+    </span>] : []);
   return <article data-kind={entry.kind} className={`catalog-card card kampan-card${hasImage ? "" : " catalog-card-compact"}`}>
     {hasImage && <img className="cover" src={image} alt="" loading="lazy" decoding="async"
       onError={() => setFailed(list => [...list, image])} />}
@@ -103,15 +99,18 @@ function Card<T>({ row, entry, columns }: { row: T; entry: CatalogEntry; columns
     <span className="catalog-card-frame" aria-hidden="true">
       <i /><i /><i /><i />
     </span>
-    <EntryControl entry={entry} className="catalog-card-open">
+    <EntryControl entry={entry} className="catalog-card-open" labelId={titleId}>
       {!hasImage && <span aria-hidden="true" className="catalog-placeholder">{entry.icon || <BookOpen />}</span>}
-      {seal && <span className="catalog-card-seal">{stat(seal)}</span>}
       <span className="catalog-card-body">
-        <strong title={entry.title}>{entry.title}</strong>
-        <span className="catalog-chips">
-          {stats.filter(stat => stat !== seal).map(value => <span className="catalog-stat" key={value.label}>{stat(value)}</span>)}
+        {(stats.length > 0 || entry.badge) && <span className="catalog-card-reveal">
+          <span className="catalog-card-reveal-title" aria-hidden="true">{entry.title}</span>
+          {stats.map(({ label, text, Icon }) => <span className="chip" key={label}>
+            <b>{label}</b> {text}<Icon size={12} aria-hidden="true" />
+          </span>)}
           {entry.badge}
-        </span>
+        </span>}
+        <strong id={titleId} title={entry.title}>{entry.title}</strong>
+        {marks.length > 0 && <span className="catalog-card-marks">{marks}</span>}
       </span>
     </EntryControl>
     {count > 1 && <div className="catalog-card-carousel" role="group" aria-label={`Obrázky: ${entry.title}`}>

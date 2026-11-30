@@ -30,6 +30,6 @@ export default function CatalogPictogram({ mark, value }: { mark: CardMark; valu
     <path className="catalog-pictogram-rim" d={shape.outline} />
     {shape.facets && <path className="catalog-pictogram-facets" d={shape.facets} />}
     {mark !== "gem" && <text x="20" y="20" dy=".33em" textAnchor="middle"
-      fontSize={glyph.length > 2 ? 12 : 16}>{glyph}</text>}
+      fontSize={die ? 23 : glyph.length > 2 ? 15 : 19}>{glyph}</text>}
   </svg>;
 }

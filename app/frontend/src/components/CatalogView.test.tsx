@@ -155,9 +155,13 @@ it("labels compact monster card badges and makes the extra table fields sortable
     describe={r => ({ id: r.name, title: r.name })} /></MemoryRouter>); });
   const article = tree.root.findByType("article");
   expect(article.props.className).toContain("catalog-card-compact");
-  const badges = article.findAllByProps({ className: "chip" });
+  const reveal = article.findByProps({ className: "catalog-card-reveal" });
+  const badges = reveal.findAllByProps({ className: "chip" });
   expect(badges.find(b => b.findByType("b").children[0] === "HP")?.children[2]).toBe("150");
-  expect(article.findByProps({ className: "catalog-card-seal" }).findByType("b").children).toEqual(["CR"]);
+  expect(badges.find(b => b.findByType("b").children[0] === "Rychlost")?.children[2]).toBe("10 ft. (walk), 40 ft. (swim)");
+  const marks = article.findByProps({ className: "catalog-card-marks" });
+  expect(marks.findAllByType("svg").map(svg => svg.props["data-mark"])).toEqual(["medal", "heart", "shield"]);
+  expect(marks.findAllByType("small").map(label => label.children[0])).toEqual(["CR", "HP", "AC"]);
   expect(article.findByProps({ className: "catalog-placeholder" }).props["aria-hidden"]).toBe("true");
   act(() => tree.root.findAllByType("button").find(b => b.children.includes("Tabulka"))!.props.onClick());
   const headers = tree.root.findAllByType("th");

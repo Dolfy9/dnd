@@ -92,7 +92,7 @@ const fields: Record<string, Column[]> = {
   mesta: [{ ...tags, badge: true }, { ...status, badge: true }],
   zeme: [{ ...tags, badge: true }, { ...status, badge: true }],
   class: [
-    { ...fallback("Hit Die", ["hit_die", "hit-die", "kostka"], true, "number"), cardIcon: Dice6, cardSeal: true, cardMark: "die" },
+    { ...fallback("Hit Die", ["hit_die", "hit-die", "kostka"], true, "number"), cardIcon: Dice6, cardMark: "die" },
     core("Primary Ability", "Hlavní atribut", true),
     core("Saving Throw Proficiencies", "Záchranné hody"), core("Skill Proficiencies", "Dovednosti"),
     core("Weapon Proficiencies", "Zbraně"), core("Tool Proficiencies", "Nástroje"), core("Armor Training", "Zbroje"),
@@ -108,7 +108,7 @@ const fields: Record<string, Column[]> = {
   ],
   feat: [fallback("Kategorie", ["kategorie", "category"], true), field("predpoklad", "Předpoklady", true), source],
   spell: [
-    { ...field("uroven", "Úroveň", true, "level"), cardIcon: Sparkles, cardSeal: true, cardMark: "rune" },
+    { ...field("uroven", "Úroveň", true, "level"), cardIcon: Sparkles, cardMark: "rune" },
     { ...field("skola", "Škola", true), cardIcon: WandSparkles }, field("cas", "Sesílání"),
     field("dosah", "Dosah", false, "distance"), field("slozky", "Složky"), field("trvani", "Trvání"),
     flag("koncentrace", "Concentration", r => r.koncentrace ?? match("trvani", /\bconcentration\b/i)(r)),
@@ -116,7 +116,7 @@ const fields: Record<string, Column[]> = {
     field("tridy", "Povolání"), field("vyssi_urovne", "Vyšší úrovně"), source,
   ],
   monster: [
-    { ...num("cr", "CR", true), cardIcon: Swords, cardSeal: true, cardMark: "medal" },
+    { ...num("cr", "CR", true), cardIcon: Swords, cardMark: "medal" },
     { ...num("hp", "HP", true), cardIcon: Heart, cardMark: "heart" }, { ...num("ac", "AC", true), cardIcon: Shield, cardMark: "shield" },
     { ...type, badge: true }, size,
     field("zarovnani", "Přesvědčení"), speedColumn, num("xp", "XP"), num("iniciativa", "Initiative"),
@@ -129,7 +129,7 @@ const fields: Record<string, Column[]> = {
   ],
   item: [
     field("druh", "Typ", true), field("kategorie", "Kategorie", true),
-    { ...field("vzacnost", "Vzácnost", true), cardIcon: Gem, cardSeal: true, cardMark: "gem" },
+    { ...field("vzacnost", "Vzácnost", true), cardIcon: Gem, cardMark: "gem" },
     field("cena", "Cena", true, "cost"), fallback("Váha (lb.)", ["vaha", "hmotnost"], false, "number"),
     flag("attunement", "Attunement", r => r.attunement ?? r.naladeni), source,
   ],
