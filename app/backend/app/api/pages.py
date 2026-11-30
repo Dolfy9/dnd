@@ -10,6 +10,7 @@ from .. import charsheet, db, render, security
 from ..config import CONTENT_DIRS, ENTITY_KEY, ROOT, TYPE_LABELS
 from ..ingest import importer, markdown as M
 from ..ingest.links import FM_RELS
+from ..species_images import species_images
 
 router = APIRouter(prefix="/api", tags=["pages"])
 
@@ -88,6 +89,8 @@ def _entity_card(path: str, u: dict | None):
             out["sheet"] = charsheet.compute(data)
         except Exception as ex:
             out["sheet_error"] = str(ex)
+    if e["type"] == "druh":
+        out.update(species_images(path))
     return out
 
 

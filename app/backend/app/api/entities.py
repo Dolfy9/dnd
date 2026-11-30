@@ -12,6 +12,7 @@ from .. import db, render, schemas, security
 from ..config import ROOT, TYPE_LABELS
 from ..ingest import importer, mirror
 from ..ingest.markdown import split_front
+from ..species_images import species_images
 from .listing import paginate
 from .pages import safe_path
 
@@ -75,7 +76,8 @@ def _entity_payload(e, u: dict | None):
     return {"id": e["id"], "type": e["type"], "type_label": TYPE_LABELS.get(e["type"], e["type"]),
             "path": e["path"], "slug": e["slug"], "name": e["name"], "data": data,
             "status": e["status"], "tags": db.jload(e["tags"], []),
-            "url": render.page_url(e["path"]), "editable": security.can_edit(u)}
+            "url": render.page_url(e["path"]), "editable": security.can_edit(u),
+            **(species_images(e["path"]) if e["type"] == "druh" else {})}
 
 
 class EntityData(BaseModel):
