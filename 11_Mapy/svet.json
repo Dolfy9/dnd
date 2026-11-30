@@ -54016,29 +54016,29 @@
   },
   {
    "typ": "vesnice2",
-   "x": 1005,
-   "y": 708,
+   "x": 983,
+   "y": 685,
    "m": 0.45,
    "pozn": "Kop Aram – sklady a domy na okraji ostrova (kresba DM)"
   },
   {
    "typ": "vesnice",
-   "x": 1104,
-   "y": 714,
+   "x": 1082,
+   "y": 746,
    "m": 0.45,
    "pozn": "Kop Aram – tržní domy na okraji ostrova (kresba DM)"
   },
   {
    "typ": "pristav",
-   "x": 993,
-   "y": 682,
+   "x": 990,
+   "y": 678,
    "m": 0.4,
    "pozn": "Kop Aram – přístaviště na okraji ostrova (kresba DM)"
   },
   {
    "typ": "pristav",
-   "x": 1114,
-   "y": 695,
+   "x": 1124,
+   "y": 677,
    "m": 0.4,
    "pozn": "Kop Aram – přístaviště na okraji ostrova (kresba DM)"
   },
@@ -54624,7 +54624,7 @@
   },
   {
    "typ": "pevnost",
-   "x": 1050,
+   "x": 1051,
    "y": 1080,
    "m": 0.6,
    "pozn": "nárožní pevnost jižní hradby (kresba DM)"
