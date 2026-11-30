@@ -8,7 +8,7 @@ from pathlib import Path
 
 from fastapi import APIRouter, Depends
 
-from .. import db, render, security
+from .. import charsheet, db, render, security
 from ..catalog_images import page_images
 from ..config import ROOT
 from ..species_images import species_images
@@ -58,9 +58,13 @@ def postavy(q: str = "", sort: str = "name", order: str = "asc",
                 for t in (data.get(facet) or []) if isinstance(t, str) and t.startswith(prefix)]
         linked = {r["src"] for r in con.execute(
             "SELECT src FROM links WHERE dst=? AND kind IN ('link','fm')", (e["path"],))}
+        try:
+            abilities = charsheet.compute(data)["atributy"]
+        except Exception:
+            abilities = None
         items.append({
             **{key: data[key] for key in _POSTAVA_FIELDS if key in data},
-            "atributy": data.get("atributy_zaklad") or data.get("atributy", {}),
+            "atributy": abilities,
             "id": e["id"], "path": e["path"], "url": render.page_url(e["path"]),
             "name": e["name"], "titul": data.get("titul", ""), "druh": data.get("druh", ""),
             "tridy": tridy, "statblok": data.get("statblok", ""),

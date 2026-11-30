@@ -228,9 +228,15 @@ def test_priloha_svg_jako_attachment(client_editor, tmp_repo):
     assert "attachment" in g.headers["content-disposition"]
 
 
-def test_character_catalog_uses_wizard_base_abilities(client_anon):
+@pytest.mark.parametrize(("data", "strength"), [
+    ({"atributy": {"STR": 10}, "atributy_zaklad": {"STR": 16, "DEX": 14},
+      "bonusy_pozadi": {"STR": 2}, "postup": [{"uroven": 4, "asi": {"STR": 1}}]}, 19),
+    ({"atributy": {"STR": 19, "DEX": 14}}, 19),
+])
+def test_character_catalog_matches_character_sheet_abilities(client_anon, data, strength):
+    from app import charsheet
+
     path = "04_Postavy/Postava_Katalogovy_Test.md"
-    data = {"atributy": {"STR": 10}, "atributy_zaklad": {"STR": 16, "DEX": 14}}
     con = db.connect()
     con.execute("INSERT INTO entities(type,path,slug,name,data,status,tags,"
                 "created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)",
@@ -239,7 +245,8 @@ def test_character_catalog_uses_wizard_base_abilities(client_anon):
     con.commit()
     try:
         row = client_anon.get("/api/catalog/postavy", params={"q": "Katalogový test"}).json()["items"][0]
-        assert row["atributy"] == data["atributy_zaklad"]
+        assert row["atributy"]["STR"] == strength
+        assert row["atributy"] == charsheet.compute(data)["atributy"]
     finally:
         con.execute("DELETE FROM entities WHERE path=?", (path,))
         con.commit()
