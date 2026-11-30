@@ -1,42 +1,14 @@
 """Knihovna pravidel: katalogy (kouzla, bestiář, předměty, glosář, druhy,
 povolání, podtřídy, pozadí, featy) + detail pro popovery (#srd-…)."""
-import json
-
 from fastapi import APIRouter, Depends, HTTPException
 
-from .. import db, render, security
-from ..config import ROOT
+from .. import db, security
 from .listing import paginate
 
 router = APIRouter(prefix="/api/rules", tags=["rules"])
 
 KINDS = ("spell", "monster", "item", "glossary", "species", "class", "subclass",
          "background", "feat", "background_srd", "feat_srd", "species_srd")
-
-ASSETS = ROOT / "web" / "assets"
-
-
-def _handbook_translations(name: str) -> dict[str, str]:
-    try:
-        return json.loads((ASSETS / "preklad" / name).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
-
-
-HANDBOOK_TRANSLATIONS = {
-    **_handbook_translations("bestiar_cs.json"),
-    **_handbook_translations("pravidla_cs.json"),
-}
-
-
-@router.get("/handbook/chapters")
-def handbook_chapters():
-    chapters = {}
-    for name in ("pravidla_hry", "tvorba_postavy"):
-        path = f"web/assets/srd/kapitoly/{name}.md"
-        chapters[name] = render.render_markdown(path, (ROOT / path).read_text(encoding="utf-8"))
-    return {"chapters": chapters, "translations": HANDBOOK_TRANSLATIONS}
-
 
 @router.get("/kinds")
 def kinds(u: dict | None = Depends(security.optional)):

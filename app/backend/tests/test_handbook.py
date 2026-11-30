@@ -1,23 +1,126 @@
+import pytest
 from fastapi.testclient import TestClient
 
+from app import prirucka
 from app.main import app
+
+c = TestClient(app)
 
 
 def test_handbook_separates_player_chapters_from_dm_tools():
-    with TestClient(app) as client:
-        response = client.get("/api/rules/handbook/chapters")
-        assert response.status_code == 200
-        payload = response.json()
-        chapters = payload["chapters"]
-        assert set(chapters) == {"pravidla_hry", "tvorba_postavy"}
-        assert '<h2 id="d20-tests">' in chapters["pravidla_hry"]
-        assert '<h2 id="multiclassing">' in chapters["tvorba_postavy"]
-        assert "<table>" in chapters["tvorba_postavy"]
-        assert payload["translations"]
+    chapters = {k["id"]: k for k in c.get("/api/prirucka").json()["kapitoly"]}
+    assert {s["id"] for s in chapters["hra"]["sekce"]} >= {"d20-tests", "combat"}
+    assert "multiclassing" in {s["id"] for s in chapters["tvorba"]["sekce"]}
+    assert "<table>" in c.get("/api/prirucka/tvorba/multiclassing").json()["html"]
+    assert not any("nastroje_pj" in s["id"] for k in chapters.values() for s in k["sekce"])
 
 
 def test_handbook_includes_creature_translations():
-    with TestClient(app) as client:
-        payload = client.get("/api/rules/handbook/chapters").json()
-        flyby = "The owl doesn't provoke Opportunity Attacks when it flies out of an enemy's reach."
-        assert payload["translations"][flyby] == "Sova nevyvolává Opportunity Attacks, když odlétá z dosahu nepřítele."
+    owl = c.get("/api/prirucka/polozka/monster/Owl").json()["html"]
+    assert "Sova nevyvolává Opportunity Attacks, když odlétá z dosahu nepřítele." in owl
+    assert "Passive Perception 11" in c.get("/api/prirucka/polozka/monster/Bat").json()["html"]
+    assert "5 (2d4)" in c.get("/api/prirucka/polozka/monster/Venomous Snake").json()["html"]
+    creatures = c.get("/api/prirucka/tvorove/zvirata").json()["polozky"]
+    assert {
+        "Bat", "Cat", "Crab", "Deer", "Eagle", "Frog", "Giant Badger", "Giant Crab", "Giant Spider",
+        "Hawk", "Owl", "Rat", "Raven", "Spider", "Venomous Snake", "Weasel", "Wolf",
+    } <= {p["key"] for p in creatures}
+
+
+def test_handbook_details_include_initiative_and_lifespan():
+    wolf = c.get("/api/prirucka/polozka/monster/Wolf").json()["html"]
+    elf = c.get("/api/prirucka/polozka/species/Elf").json()["html"]
+    assert "<b>Initiative:</b> 2" in wolf
+    assert "<b>Délka života:</b>" in elf and "750 let" in elf
+
+
+def test_handbook_search_spans_prose_catalogs_and_translations():
+    def search(q, **params):
+        return c.get("/api/prirucka/hledat", params={"q": q, **params}).json()
+
+    assert search("fireball")["items"][0]["url"] == "/prirucka/kouzla/popisy#i-Fireball"
+    assert search("   ")["items"] == []
+    assert "/prirucka/kouzla/popisy#i-Fireball" in {r["url"] for r in search("jasna cara")["items"]}
+    assert "/prirucka/kouzla/popisy#i-Fireball" not in {r["url"] for r in search("jasna cara", lang="en")["items"]}
+    assert "/prirucka/hra/combat#mounted-combat" in {r["url"] for r in search("mounted combat")["items"]}
+    first, second = search("saving throw"), search("saving throw", offset=25)
+    assert first["total"] == second["total"] > 25
+    assert not {r["url"] for r in first["items"]} & {r["url"] for r in second["items"]}
+
+
+@pytest.mark.parametrize("query", ["prubeh hry", "rhythm of play"])
+def test_handbook_search_finds_prose_heading_in_both_languages(query):
+    items = c.get("/api/prirucka/hledat", params={"q": query}).json()["items"]
+    assert items[0]["url"] == "/prirucka/hra/rhythm-of-play"
+
+
+@pytest.mark.parametrize("query,name", [("Wizard", "wizard"), ("paladin spell list", "paladin")])
+def test_handbook_search_finds_class_spell_list_anchors(query, name):
+    items = c.get("/api/prirucka/hledat", params={"q": query}).json()["items"]
+    assert f"/prirucka/kouzla/seznamy#{name}" in {item["url"] for item in items}
+    html = c.get("/api/prirucka/kouzla/seznamy").json()["html"]
+    assert f'<h3 id="{name}">' in html
+
+
+def test_handbook_search_ignores_invalid_custom_spell_level_in_class_lists(monkeypatch):
+    rows = prirucka._rows
+    spell = ("Custom Spell", "Custom Spell", {"uroven": "invalid", "tridy": ["Wizard", "Fighter"], "vlastni": True})
+    monkeypatch.setattr(prirucka, "_rows", lambda kind: [*rows(kind), spell] if kind == "spell" else rows(kind))
+
+    items = c.get("/api/prirucka/hledat", params={"q": "Wizard"}).json()["items"]
+    assert "/prirucka/kouzla/seznamy#wizard" in {item["url"] for item in items}
+    items = c.get("/api/prirucka/hledat", params={"q": "Custom Spell"}).json()["items"]
+    assert items[0]["url"] == "/prirucka/kouzla/popisy#i-Custom%20Spell"
+    html = c.get("/api/prirucka/kouzla/seznamy").json()["html"]
+    assert "Fireball" in html and "Custom Spell" not in html
+    fighter = c.get("/api/prirucka/povolani/fighter").json()["html"]
+    assert 'href="/prirucka/kouzla/seznamy#fighter"' not in fighter
+    redirect = c.get("/api/prirucka/presmerovani", params={"chapter": "kouzla", "anchor": "seznam-Fighter"})
+    assert redirect.json()["url"] == "/prirucka/kouzla/sesilani"
+
+
+def test_handbook_related_links_and_conditions():
+    wizard = c.get("/api/prirucka/povolani/wizard").json()["html"]
+    fighter = c.get("/api/prirucka/povolani/fighter").json()["html"]
+    acolyte = c.get("/api/prirucka/polozka/background/Acolyte").json()["html"]
+    champion = c.get("/api/prirucka/polozka/subclass/Champion").json()["html"]
+    assert 'href="/prirucka/kouzla/seznamy#wizard"' in wizard
+    assert 'href="/prirucka/kouzla/seznamy#fighter"' not in fighter
+    assert 'href="/prirucka/featy/origin#i-Magic%20Initiate"' in acolyte
+    assert 'href="/prirucka/povolani/fighter">Povolání: Fighter' in champion
+    conditions = c.get("/api/prirucka/glosar/stavy").json()["polozky"]
+    assert {"Deafened", "Incapacitated", "Paralyzed"} <= {p["name"] for p in conditions}
+    assert {p["meta"]["stitek"] for p in conditions} == {"Condition"}
+
+
+def test_handbook_explains_source_gaps_without_hiding_existing_content():
+    assert "souvislý text kapitoly PHB" in c.get("/api/prirucka/vybava/zbrane").json()["html"]
+    spells = c.get("/api/prirucka/kouzla/sesilani").json()["html"]
+    assert "Souvislá pravidla sesílání" in spells and 'id="concentration"' in spells
+    assert 'href="/prirucka/glosar/glosar#i-Concentration"' in spells
+    cosmos = c.get("/api/prirucka/multivesmir/kosmologie").json()
+    assert "přehled multiverza a rovin existence" in cosmos["html"] and cosmos["stranka_url"]
+    assert "nikoli o úplný dodatek PHB" in c.get("/api/prirucka/tvorove/zvirata").json()["html"]
+
+
+@pytest.mark.parametrize("chapter,anchor,url", [
+    ("", "", "/prirucka"),
+    ("nezname", "", "/prirucka"),
+    ("hrani-hry", "", "/prirucka/hra/rhythm-of-play"),
+    ("hrani-hry", "d20-tests", "/prirucka/hra/d20-tests"),
+    ("hrani-hry", "ability-checks_1", "/prirucka/hra/social-interaction#ability-checks"),
+    ("tvorba-postavy", "multiclassing", "/prirucka/tvorba/multiclassing"),
+    ("povolani", "class-Wizard", "/prirucka/povolani/wizard"),
+    ("povolani", "subclass-Champion", "/prirucka/povolani/fighter#i-Champion"),
+    ("puvod-postavy", "background-Acolyte", "/prirucka/puvod/pozadi#i-Acolyte"),
+    ("odbornosti", "epicke", "/prirucka/featy/epic-boon"),
+    ("vybaveni", "item-Shield", "/prirucka/vybava/zbroje#i-Shield"),
+    ("kouzla", "seznam-Wizard", "/prirucka/kouzla/seznamy#wizard"),
+    ("kouzla", "spell-Fireball", "/prirucka/kouzla/popisy#i-Fireball"),
+    ("multiverzum", "", "/prirucka/multivesmir/kosmologie"),
+    ("tvorove", "monster-Venomous Snake", "/prirucka/tvorove/zvirata#i-Venomous%20Snake"),
+    ("glosar", "stavy", "/prirucka/glosar/stavy"),
+])
+def test_legacy_handbook_links(chapter, anchor, url):
+    response = c.get("/api/prirucka/presmerovani", params={"chapter": chapter, "anchor": anchor})
+    assert response.json() == {"url": url}

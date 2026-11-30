@@ -10,7 +10,6 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import PageView from "./pages/PageView";
 import Catalog from "./pages/Catalog";
-import PriruckaHrace from "./pages/PriruckaHrace";
 import Omnibox from "./components/Omnibox";
 import { AdminUsers, AdminAudit, AdminSystem } from "./pages/Admin";
 import Mapa from "./pages/Mapa";
@@ -29,7 +28,7 @@ import Editor, { EditorRedirect } from "./pages/Editor";
 import Category from "./pages/Category";
 import PostavaNova from "./pages/PostavaNova";
 import Obsah from "./pages/Obsah";
-import Prirucka from "./pages/Prirucka";
+import Prirucka, { PriruckaRedirect } from "./pages/Prirucka";
 
 function BojGuard() {
   const [sp] = useSearchParams();
@@ -87,7 +86,7 @@ export default function App() {
           <Route path="/upravit/*" element={editor ? <Editor /> : <Dashboard />} />
           <Route path="/editor" element={<EditorRedirect />} />
           <Route path="/katalog/:kind" element={<Catalog />} />
-          <Route path="/prirucka-hrace/:chapter?" element={<PriruckaHrace />} />
+          <Route path="/prirucka-hrace/*" element={<PriruckaRedirect />} />
           <Route path="/pravidla" element={<ZnalostiPage />} />
           <Route path="/prirucka" element={<Prirucka />} />
           <Route path="/prirucka/:kap/:sek" element={<Prirucka />} />
