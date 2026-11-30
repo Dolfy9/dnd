@@ -1108,7 +1108,7 @@
   "Pugilist": {
     "zaklad": {
       "1": {
-        "Fisticuffs": "Bonus Action umožní jeden Unarmed Strike. Namísto běžné kostky zranění Unarmed Strike a Pugilist weapons použij 1d8; od 5. úrovně 1d10, od 11. 1d12 a od 17. 2d6. Improvised weapons můžeš používat se Sap mastery.",
+        "Fisticuffs": "Schopnost funguje jen bez zbraně nebo výhradně s Pugilist weapons (Simple Melee Weapons a Improvised Weapons), v Light armor či bez zbroje a bez Shield. Bonus Action umožní jeden Unarmed Strike. Namísto běžné kostky zranění Unarmed Strike a Pugilist weapons použij 1d8; od 5. úrovně 1d10, od 11. 1d12 a od 17. 2d6. Improvised weapons můžeš používat se Sap mastery.",
         "Iron Chin": "Bez Shieldu a v Light armor nebo bez zbroje můžeš při výpočtu AC upřednostnit CON před DEX."
       },
       "2": {
