@@ -274,6 +274,7 @@
   },
   {
     "nazev": "Scourge",
+    "hit_die": 10,
     "zdroj": "The Scourge Class – DND 5.5E",
     "vydavatel": "booda",
     "url": "https://itsbooda.itch.io/the-scourge-class-dnd-55e",

@@ -1360,9 +1360,14 @@
     "prehled": {
       "Mimikry": "Přebírá některé techniky nebo znalosti jiných tvorů.",
       "Doublestones": "Kameny slouží k dorozumívání; další účinky závisejí na volbách.",
-      "Multiply": "Vytváření poloskutečných dvojníků nahrazuje běžný Extra Attack a spolupracuje s bojovými manévry. Na 18. úrovni lze vytvořit až devět dvojníků; při opětovném přiblížení na 10 mil + 1 míli za každý den existence se v poledne nebo o půlnoci vstřebají zpět i se vzpomínkami."
+      "Multiply": "Vytváření poloskutečných dvojníků nahrazuje běžný Extra Attack a spolupracuje s bojovými manévry."
     },
-    "omezeni": "Autor zveřejnil přehled mechanik a odkaz na úplnou ukázku. Podařilo se ověřit přehled, nikoli obsah odkazovaného PDF. Tabulka postupu a podrobnosti jednotlivých podpovolání zůstávají neověřené."
+    "zaklad": {
+      "18": {
+        "Dvojníci na 18. úrovni": "Můžeš vytvořit až devět dvojníků. Když jsou v poledne nebo o půlnoci do vzdálenosti 10 mil + 1 míle za každý den od vzniku, vstřebají se do tebe i se svými vzpomínkami. Oficiální název tohoto rysu a postup tvorby dvojníků nejsou v přehledu uvedeny."
+      }
+    },
+    "omezeni": "Autorský přehled výslovně dokládá mechaniku dvojníků na 18. úrovni; zbytek tabulky postupu a podrobnosti podpovolání zůstávají neověřené. Odkazované PDF se nepodařilo otevřít. Veřejná pravidla staršího vydání nepoužíváme jako náhradu pro rok 2024."
   },
   "Mad Scientist": {
     "prehled": {
@@ -1403,15 +1408,72 @@
     "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
   },
   "Scourge": {
-    "prehled": {
-      "Strike Fear": "Základní nástroj třídy pro vyvolávání strachu a řízení bojiště. Veřejný komentář na stránce vydavatele uvádí použití jako Bonus Action po Attack action; přesný spouštěč, save DC, dosah a použití nejsou ověřené."
+    "zaklad": {
+      "1": {
+        "Great Weapon Warrior": "Scourge weapon je melee zbraň s vlastností Heavy, Two-Handed nebo Versatile. Když ji držíš oběma rukama, máš Advantage na D20 Tests proti odzbrojení a výsledek každé kostky zranění nižší než tvůj Proficiency Bonus podle úrovně Scourge nahradíš tímto bonusem.",
+        "Strike Fear": "Za Bonus Action vyber viditelného tvora v dosahu své Scourge weapon. Pokud neuspěje ve Wisdom save proti Terror DC (8 + Proficiency Bonus + STR modifier), má Frightened do konce tvého příštího tahu. Jestli jsi jej v tomto tahu zasáhl Scourge weapon, hází save s Disadvantage; předchozí zásah není podmínkou použití.",
+        "Weapon Mastery": "Vyber dva druhy Simple nebo Martial Melee weapons; jejich mastery properties můžeš používat a po Long Rest smíš změnit jednu volbu. Na 4. úrovni máš tři volby, od 10. čtyři."
+      },
+      "2": {
+        "Dreadnought": "V Heavy armor bez Shieldu získáš +1 AC a Advantage na saves proti odstrčení a stavu Prone. Dokud nejsi Incapacitated, vytváříš kolem sebe Aura of Dread (10 ft Emanation); tvorům s Frightened uvnitř klesne Speed na 0.",
+        "Imposing Figure": "V Heavy armor bez Shieldu můžeš k Charisma skill checks přičíst STR modifier."
+      },
+      "3": {
+        "Scourge Subclass": "Vybereš jedno ze znamení; jeho další schopnosti získáš na úrovních 6, 10, 14 a 18."
+      },
+      "4": {
+        "Ability Score Improvement": "Vyber Ability Score Improvement nebo jiný feat, jehož podmínky splňuješ. Stejnou volbu máš i na 8., 12. a 16. úrovni."
+      },
+      "5": {
+        "Extra Attack": "Když ve svém tahu provedeš Attack action, můžeš zaútočit dvakrát.",
+        "Fearmonger": "Immunity vůči Frightened nechrání proti tvým schopnostem Scourge. Místo ní má tvor Advantage na saves k odvrácení či ukončení tohoto stavu."
+      },
+      "7": {
+        "Undaunted": "Získáš Immunity vůči Frightened a Advantage na saves k odvrácení či ukončení Charmed."
+      },
+      "9": {
+        "Dreadnought Improvement": "Aura of Dread se zvětší na 15 ft, bonus k AC stoupne na +2 a místo Advantage už nemůžeš získat Prone ani být nedobrovolně přemístěn po zemi."
+      },
+      "11": {
+        "Spreading Terror": "Když Scourge weapon způsobíš Critical Hit nebo jí snížíš tvorovy HP na 0, vyber libovolné tvory v Aura of Dread. Každý, kdo neuspěje ve Wisdom save proti Terror DC, má Frightened do konce tvého příštího tahu."
+      },
+      "13": {
+        "Grim Endurance": "Když klesneš na 0 HP, ale nezemřeš okamžitě, můžeš hodit CON save s DC 10. Při úspěchu máš místo toho HP rovné dvojnásobku své úrovně Scourge. Každé další použití zvyšuje DC o 5; Short nebo Long Rest ho vrátí na 10."
+      },
+      "15": {
+        "Malefic Mettle": "Proti efektu, který vidíš nebo slyšíš, můžeš při Dexterity save použít Constitution místo Dexterity. Pokud efekt při úspěšném Dexterity save normálně působí poloviční zranění, při úspěchu ti nezpůsobí žádné a při neúspěchu jen polovinu."
+      },
+      "17": {
+        "Dreadnought Improvement": "Frightened tvor v Aura of Dread se bez tvého svolení nemůže teleportovat ani být přemístěn magií. Bonus k AC je +3 a tvoje AC nelze snížit. Nelze tě nedobrovolně přemístit ani teleportovat."
+      },
+      "19": {
+        "Epic Boon": "Vyber Epic Boon nebo jiný feat, jehož podmínky splňuješ."
+      },
+      "20": {
+        "Hand of Cruelty": "Každý zásah tvým melee útokem proti tvorovi s Frightened je Critical Hit."
+      }
     },
-    "omezeni": "Veřejný zdroj dokládá jen zde uvedené mechaniky; úplná tabulka postupu a podrobnosti jednotlivých podpovolání pro toto vydání zůstávají neověřené."
+    "omezeni": "Autorská ukázka dokládá celý postup povolání a schopnosti Mark of the Dread Order. Rysy ostatních čtyř znamení nejsou v ukázce a zůstávají neověřené.",
+    "podtridy": {
+      "Mark of the Dread Order": {
+        "url": "https://itsbooda.itch.io/the-scourge-class-dnd-55e",
+        "schopnosti": [
+          [3, "Face of Fear", "Získáš proficiency v Deception, Persuasion nebo Intimidation. K Charisma checks s kteroukoli z těchto tří dovedností můžeš přičíst svůj bonus Ironclad."],
+          [3, "Fearsome", "Při Strike Fear můžeš zacílit jednoho dalšího tvora."],
+          [3, "Terrifying Presence", "Tvor s Frightened, který začne svůj tah uvnitř tvé Aura of Dread, utrpí 1d8 Psychic damage."],
+          [6, "Tormenting Assault", "Jednou ve svém tahu po útoku Scourge weapon můžeš stejnou zbraní zaútočit na jiného tvora v jejím dosahu, pokud je nejvýše 5 ft od původního cíle. První útok nemusí zasáhnout."],
+          [10, "Terrifying Might", "Terrifying Presence nyní působí 1d10 Psychic damage a Strike Fear může zasáhnout dva další cíle místo jednoho."],
+          [14, "Crippling Fright", "Opportunity Attack můžeš provést i při pohybu tvora uvnitř svého dosahu. Tvor, kterého zasáhneš pomocí Opportunity Attack, musí uspět ve Wisdom save proti Terror DC, jinak má Frightened do konce tvého příštího tahu."],
+          [18, "Dreadlord", "Terrifying Presence nyní působí 1d12 Psychic damage, Strike Fear může zacílit tři další tvory a tvorové nemohou získat Advantage na saves proti strachu z tebe."]
+        ]
+      }
+    }
   },
   "Magus": {
     "zaklad": {
       "1": {
         "Esoteric Eye": "Za Bonus Action označíš viditelného tvora. Do konce příštího tahu máš proti němu Advantage na útoky s Magus spells a on má proti nim Disadvantage na saves. Použití podle INT modifieru, minimálně jedno; obnovíš jedno po Short Rest nebo všechna po Long Rest.",
+        "Spellcasting": "Sesíláš pomocí Intelligence. Začínáš se dvěma Magus cantrips a dvěma připravenými kouzly 1. úrovně. Třetí cantrip získáš na 10. úrovni Magus; u čtvrtého se text a tabulka liší (přesná úroveň neověřena). Počet připravených kouzel roste o jedno na každé úrovni až po 20 na 19. úrovni. Vyšší sloty se poprvé odemknou na 5. (sloty 2. úrovně), 9. (3.), 13. (4.) a 17. úrovni (5.).",
         "Weapon Mastery": "Vyber dvě zbraně, s nimiž máš proficiency; můžeš používat jejich mastery properties a výběr měnit po Long Rest."
       },
       "2": {
@@ -1447,65 +1509,108 @@
         "Archmagus": "INT a zvolený STR nebo DEX stoupnou o 2, nejvýše na 23. Magical Recovery má dvě použití za Long Rest."
       }
     },
-    "omezeni": "Veřejné zdroje dokládají zde uvedené úrovně. Úplná tabulka Spellcasting a úplný seznam rysů a omezení všech řádů nejsou ověřené. Veřejný přehled si protiřečí v druhém Saving Throw Proficiency.",
+    "omezeni": "Přehled Dungeon Mister a komunitní reference se shodují na Constitution jako druhém Saving Throw Proficiency; starší recenze uvádí Wisdom. U čtvrtého cantripu a některých podmínek rysů řádů se veřejné zdroje rozcházejí nebo neposkytují úplný rozpis.",
     "podtridy": {
-      "Sidereal Cabal": {
-        "url": "https://www.belloflostsouls.net/2026/10/dd-the-sidereal-cabal-magus-combat-divination-in-action.html",
+      "Arcane Order": {
+        "url": "https://dungeonmister.com/guides/classes-in-dungeons-dragons/arcane-order-magus-dnd-2024/",
         "schopnosti": [
-          [
-            3,
-            "Starlit Sight",
-            "Získáš Darkvision 60 ft, nebo rozšíříš stávající dosah o 60 ft; získáš Perception proficiency, případně Expertise. Po Long Rest hodíš jeden d20 a jeho výsledek můžeš použít bez akce místo hodu způsobem obdobným Portent."
+          [3, "Amethyst Mark", "Aegis ti umožní za Reaction vyměnit si teleportací místo s ochotným tvorem zasaženým útokem a převzít zásah. S Enspell můžeš po zásahu přemístit cíl vodorovně až o 10 ft, pokud neuspěje v Charisma save."],
+          [3, "Arcane Order Magic", "Kouzla podle úrovně Magus: 3 — Demiplanar Pitch, Shocking Grasp, Find Familiar, Magic Missile; 5 — Arcanist’s Magic Aura, Misty Step; 9 — Dispel Magic, Waypoint; 13 — Banishment, Private Sanctum; 17 — Reflect Magic, Teleportation Circle."],
+          [3, "Mystic Insights", "Naučíš se dva Wizard cantrips mimo běžný limit a získáš Arcana proficiency, případně Expertise. Eldritch Eye umožní za Bonus Action seslat Detect Magic nebo Identify; obě kouzla sdílejí počet použití podle INT modifieru (nejméně jedno). Obnova po Long Rest."],
+          [7, "Lesser Spell Surge", "Sešleš připravené Magus spell bez spotřeby slotu na úrovni nejvyššího slotu, který můžeš používat; například na 7. úrovni Magus je to slot 2. úrovně."],
+          [7, "Occult Savant", "Přidáš dvě kouzla ze seznamu Wizard jako Magus spells."],
+          [14, "Arcane Vortex", "Za Magic action vytvoříš Sphere s poloměrem 20 ft kolem viditelného bodu do 60 ft. Ty a spojenci uvnitř se každý můžete teleportovat až 30 ft směrem, který zvolíš. Ostatní tvorové házejí Strength save proti spell save DC: při neúspěchu utrpí 6d8 Force damage, přitáhneš je až o 15 ft a nemohou se od středu vzdálit pomocí své Speed do začátku tvého příštího tahu. Při úspěchu utrpí jen polovinu zranění. Obnova po Long Rest."],
+          [20, "Master of the Arcane", "Amethyst Spell Surge může seslat Chain Lightning nebo Contingency, ale nevrací slot jako základní Spell Surge. Vexing Vortices dovolí častěji použít Arcane Vortex."]
+        ]
+      },
+      "Heaven’s Guard": {
+        "url": "https://dungeonmister.com/guides/classes-in-dungeons-dragons/heavens-guard-magus-dnd-2024/",
+        "schopnosti": [
+          [3, "Alabaster Mark", "Aegis dovolí za Reaction chránit tvora do 30 ft: útoky proti němu mají Disadvantage do začátku tvého příštího tahu. Enspell může po zásahu dát cíli Disadvantage na útoky proti komukoli kromě tebe po stejnou dobu."],
+          [3, "Heaven’s Guard Magic", "Kouzla podle úrovně Magus: 3 — Cure Wounds, Give Life, Guiding Bolt, Righteous Incitement; 5 — Animate Shield, Gentle Repose; 9 — Mass Healing Word, Revivify; 13 — Death Ward, Stoneskin; 17 — Mass Cure Wounds, Raise Dead."],
+          [3, "Heavensent", "Best Offense dává +2 k hodům na zranění zbraní a Unarmed Strike, dokud používáš Shield. Gifted Healer utrácí Hit Dice ke zvýšení léčení kouzlem. Heaven’s Hand může změnit zranění Magus spell na Radiant."],
+          [7, "Guardian’s Wings", "Za Bonus Action přeletíš až dvojnásobek své Speed. Po přistání můžeš léčit zvolené tvory do 10 ft; přesná hodnota léčení není ověřená z recenze."],
+          [14, "Cloak of Radiance", "Za Bonus Action zahalíš jiného viditelného tvora do 30 ft a dáš mu Temporary HP. Dokud část těchto HP zbývá, tvor svítí a má přístup ke krátkému letu, zatímco útočníci bez Immunity vůči Blinded proti němu mají Disadvantage. Zdroje uvádějí 5d10 Temporary HP, komunitní reference přičítá i úroveň Magus."],
+          [20, "Bright as Dawn", "Rozšiřuje Spell Surge o Heal a Sunbeam bez obnovení slotu. Umožní častěji použít Cloak of Radiance, obnovovat Hit Dice za Bonus Action a utrácet je za léčení a zranění při zásahu."]
+        ]
+      },
+      "Sylvan Circle": {
+        "url": "https://dungeonmister.com/guides/classes-in-dungeons-dragons/sylvan-circle-magus-dnd-2024/",
+        "schopnosti": [
+          [3, "Agrestal Spirit", "Získáš dva další cantrips a Nature proficiency (nebo Expertise, pokud ji už máš). Wild Instincts dovolí provést Disengage za Bonus Action a získat +15 ft Speed a Advantage na Athletics a Acrobatics checks. Veřejné zdroje se liší, zda nové cantrips vybíráš jen z Druid nebo i z Magus."],
+          [3, "Emerald Mark", "Aegis umožňuje za Reaction přidat bonus k neúspěšnému save spojence. Enspell po zásahu donutí tvora považovat prostor, kterým se pohybuje, za Difficult Terrain; nejde o plošnou změnu terénu pro ostatní."],
+          [3, "Sylvan Circle Spells", "Kouzla podle úrovně Magus: 3 — Entangle, Speak with Animals, Thorn Whip, Thornhold; 5 — Lesser Restoration, Moonbeam; 9 — Conjure Animals, Speak with Plants; 13 — Conjure Woodland Beings, Polymorph; 17 — Greater Restoration, Reincarnate."],
+          [7, "Nature’s Mask", "Jednou za Short Rest můžeš seslat Polymorph bez slotu a bez Concentration až na 8 hodin."],
+          [14, "Font of Life", "Za Bonus Action vytvoříš 15 ft Emanation na 1 minutu. Když ji vyvoláš a poté na začátku svých tahů, zvolení tvorové v auře si obnoví 1d8 + INT modifier HP; v auře mají také Advantage na saves. Aura může skončit dřív, pokud ji zrušíš nebo získáš Incapacitated. Obnova po Long Rest."],
+          [20, "Sylvan Savant", "Emerald Spell Surge může seslat Conjure Fey nebo Wall of Thorns bez obnovení slotu. Font Overflowing dovolí častěji použít Font of Life."]
+        ]
+      },
+    "Sidereal Cabal": {
+      "url": "https://www.belloflostsouls.net/2026/10/dd-the-sidereal-cabal-magus-combat-divination-in-action.html",
+      "schopnosti": [
+        [3, "Selenite Mark", "Pokud viditelný ochotný tvor do 30 ft neuspěje v save, můžeš mu s Aegis za Reaction přičíst INT modifier (nejméně +1). Enspell dovolí jednou za tah přehodit s Advantage nezdařený útok zbraní nebo Unarmed Strike proti tvorovi."],
+        [
+          3,
+          "Starlit Sight",
+          "Získáš Darkvision 60 ft nebo rozšíříš stávající dosah o 60 ft; získáš Perception proficiency, případně Expertise. Po Long Rest hodíš jeden d20. Jeho výsledek můžeš jednou použít namísto svého nebo viditelného tvorova D20 Test; rozhodni se ještě před hodem. Nevyužitý výsledek propadne po dalším Long Rest."
           ],
           [
             3,
             "Sidereal Cabal Magic",
-            "Přidává kouzla řádu včetně Bane, Bless, Augury, Mind Spike, Haste, Slow, Dream a Scrying. Úplný rozpis podle úrovní není ověřený."
+          "Kouzla podle úrovně Magus: 3 — Misfortune Missile, Overexposure, Bane, Bless; 5 — Augury, Mind Spike; 9 — Haste, Slow; 13 — Cascade of Hours, Divination; 17 — Dream, Scrying."
           ],
           [
             7,
             "Celestial Clockwork Control",
-            "Za spell slot zvýšíš nebo snížíš D20 Test o úroveň slotu. Dosah, načasování a další omezení nejsou ověřené."
+          "Poté, co viditelný tvor do 60 ft provede D20 Test, můžeš utratit spell slot a zvýšit či snížit výsledek o úroveň slotu. Další použití je možné od začátku tvého příštího tahu."
           ],
           [
             14,
             "Seal Fate",
-            "U blízkého tvora s Advantage nebo Disadvantage použiješ tři d20 namísto dvou. Advantage bere nejvyšší a Disadvantage nejnižší. Ověřená je obnova při Short Rest, nikoli přesný dosah."
+          "U viditelného tvora do 60 ft s Advantage nebo Disadvantage použiješ tři d20 namísto dvou. Advantage bere nejvyšší a Disadvantage nejnižší. Obnova po Short nebo Long Rest."
           ],
           [
             20,
             "Starfinder",
-            "Seal Fate má tři použití; Short Rest vrací jedno. Selenite Spell Surge dovoluje seslat mimo jiné True Seeing. Úplný seznam a limity nejsou ověřené."
+          "Seal Fate má tři použití; Short Rest vrací jedno a Long Rest všechna. Selenite Spell Surge dovoluje seslat First Speech nebo True Seeing bez obnovení slotu."
           ]
         ]
       },
-      "Knights Stygian": {
-        "url": "https://www.cbr.com/dnd-5e-magus-subclasses-partnered-content/",
-        "schopnosti": [
-          [
-            3,
-            "Obsidian Mark",
-            "Řád propojuje temnou magii s posílením melee útoků a vlastním léčením za Hit Dice. Přesné náklady, spouštěče a limity nejsou ověřené."
-          ],
-          [
-            20,
-            "Darkest Knight",
-            "Zdroj potvrzuje název a úroveň; přesná mechanika není ověřená."
+    "Knights Stygian": {
+      "url": "https://dungeonmister.com/guides/classes-in-dungeons-dragons/knights-stygian-magus-dnd-2024/",
+      "schopnosti": [
+        [3, "Doombringer", "Deathsight rozpozná Bloodied a umožní vidět Invisible tvora, pokud je Bloodied. Unnatural Vitality za Bonus Action vymění slot za obnovení dvojnásobku jeho úrovně v Hit Dice. Jednou za tah můžeš při zásahu utratit Hit Die pro současné léčení a dodatečné zranění."],
+        [
+          3,
+          "Obsidian Mark",
+          "Pokud útok zasáhne viditelného ochotného tvora do 30 ft, Aegis ti dovolí za Reaction vynutit CON save útočníka. Při jeho neúspěchu utrpí Necrotic damage ve výši poloviny zranění svého útoku. Enspell jednou za tah při zásahu zbraní nebo Unarmed Strike přidá 1d4 Necrotic damage, nebo 2d4 proti Bloodied cíli."
+        ],
+        [3, "Knights Stygian Magic", "Kouzla podle úrovně Magus: 3 — Bitter Wind, Hateful Haunting, Grave Bolt, Grave Grasp; 5 — Carrionette, Web; 9 — Animate Dead, Mortal Terror; 13 — Black Tentacles, Stygian Blast; 17 — Contagion, Insect Plague. V citované recenzi se nepodařilo ověřit pravidla Mortal Terror a Stygian Blast."],
+        [7, "Face of Dread", "Získáš Immunity vůči Frightened. Při seslání Necromancy spell úrovně 1+ nebo kouzla z Knights Stygian Magic můžeš nechat viditelného tvora do 60 ft házet Wisdom save proti spell save DC; při neúspěchu je Frightened do začátku tvého příštího tahu. Necrotic damage z Magus kouzel či rysů můžeš změnit na Psychic."],
+        [14, "Open the Iron Gates", "Za Bonus Action vytvoříš 30 ft Emanation na 1 minutu. Tvorovi, který v ní začne tah, můžeš způsobit 1d6 Necrotic damage, nebo 3d6, pokud je Bloodied. Za Bonus Action vybraní Bloodied tvorové uvnitř házejí Wisdom save proti spell save DC; při neúspěchu jsou Frightened do začátku tvého příštího tahu. Obnova po Long Rest."],
+        [
+          20,
+          "Darkest Knight",
+          "Obsidian Spell Surge dovolí seslat Circle of Death nebo Create Undead bez obnovení slotu. Stygian Sentinel dovolí častěji použít Open the Iron Gates."
           ]
         ]
       },
-      "Shadow Court": {
-        "url": "https://www.cbr.com/dnd-5e-magus-subclasses-partnered-content/",
-        "schopnosti": [
-          [
-            3,
-            "Shadow Court Magic",
-            "Řád získává vlastní magii; přesný seznam a změny s úrovní nejsou ověřené."
-          ],
-          [
-            20,
-            "Enshadowed Sifu",
-            "Přidává silné efekty iluzí a kontroly; konkrétní kouzla a omezení nejsou ověřené."
+    "Shadow Court": {
+      "url": "https://dungeonmister.com/guides/classes-in-dungeons-dragons/shadow-court-magus-dnd-2024/",
+      "schopnosti": [
+        [3, "Hand and Foot Training", "Získáš proficiency se Stealth a Thieves’ Tools; již získanou Stealth proficiency nahradí Expertise. Pro Unarmed Strike můžeš použít DEX a kostku zranění 1d6; za Bonus Action můžeš ze stínu vytvořit některé vybavení pro infiltraci."],
+        [3, "Jade Mark", "Když útok zasáhne spojence, Aegis ho může za Reaction učinit Invisible. Enspell po zásahu může vystavit cíl účinku, při němž proti němu padá Critical Hit i na 19."],
+        [
+          3,
+          "Shadow Court Magic",
+          "Kouzla podle úrovně Magus: 3 — Disguise Self, Forced Hesitation, Phantasmal Feint, Obscuring Prick; 5 — Darkness, Invisibility; 9 — Hypnotic Pattern, Major Image; 13 — Greater Invisibility, Phantasmal Killer; 17 — Mislead, Seeming."
+        ],
+        [7, "Broken Mirror Jutsu", "Mirror Image máš stále připravené a můžeš ho seslat za Bonus Action bez slotu. Při zničení takto vytvořeného obrazu hází útočník INT save proti spell save DC; při neúspěchu utrpí Psychic damage ve výši úrovně Magus + INT modifier. Obnova po Long Rest nebo utracením slotu 2. či vyšší úrovně bez akce."],
+        [14, "False Body Jutsu", "Při zásahu můžeš za Reaction snížit zranění útoku na 1, získat Invisible na 1 minutu a teleportovat se na volné místo do 300 ft. Na původním místě zůstane neškodný předmět. Obnova po Long Rest."],
+        [
+          20,
+          "Enshadowed Sifu",
+          "Spell Surge může seslat Eyebite nebo Programmed Illusion bez obnovení slotu. Shadow Puppeteer dovolí častěji použít False Body Jutsu."
           ]
         ]
       }

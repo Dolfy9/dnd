@@ -248,6 +248,9 @@
       "https://www.geeknative.com/225356/is-superheroic-fantasy-dds-future-a-complete-class-compendium-conversation/": "Přehled povolání a rozhovor s autorem — Geek Native",
       "https://mikemyler.com/2026/01/22/class-drilldown-gemini/": "Autorský přehled mechanik — Mike Myler"
     },
+    "stupne": {
+      "18": "Doložené rozšíření tvorby dvojníků; název rysu neověřen"
+    },
     "podtridy_index": {
       "Atavist": "Po Long Rest střídá mladou a starou podobu.",
       "Equalist": "Staví proti sobě fyzické a mentální schopnosti.",
@@ -502,34 +505,45 @@
     "koncept": "Magus je šermíř či jiný ozbrojený bojovník, který propojuje zbraň s kouzly v jednom rytmu. Mystické značky a sigily mu dávají možnost přizpůsobit magii příštímu střetu. Jeho pojetí se nemusí omezit na boj s mečem: vydavatel ukazuje směry od temné magie po astrologii.",
     "citace": {
       "https://www.dndbeyond.com/forums/d-d-beyond-general/release-issues-support/244760-the-magus-class-issues-and-support-thread": "Poznámky k vydání a seznam řádů — D&D Beyond",
-      "https://dungeonsanddragonsfan.com/dnd-magus-class/": "Veřejný přehled schopností — Dungeons and Dragons Fan"
+      "https://dungeonsanddragonsfan.com/dnd-magus-class/": "Veřejný přehled schopností — Dungeons and Dragons Fan",
+      "https://dungeonmister.com/guides/classes-in-dungeons-dragons/magus-dnd-2024/": "Přehled základních rysů — Dungeon Mister",
+      "https://ttrpg.shinkan42.art/rule/dnd_5r/brief_ref/class/magus.html": "Tabulka postupu a doplňující mechaniky — komunitní reference Role Initiative"
     },
     "core": {
       "Primary Ability": "Intelligence",
-      "Saving Throw Proficiencies": "Intelligence; druhý neověřeno",
+      "Saving Throw Proficiencies": "Constitution a Intelligence",
       "Armor Training": "Light, Medium a Shields",
       "Weapon Proficiencies": "Simple a Martial"
     },
     "stupne": {
-      "1": "Esoteric Eye, Weapon Mastery",
+      "1": "Esoteric Eye, Spellcasting, Weapon Mastery",
       "2": "Fighting Style, Mystic Mark",
       "3": "Magus Subclass",
+      "4": "Ability Score Improvement",
       "5": "Arcane Ability, Sword and Sorcery",
       "6": "Magical Recovery",
+      "7": "Subclass Feature",
+      "8": "Ability Score Improvement",
       "9": "Rite of Return",
       "10": "All-Seeing Eye",
       "11": "Sigil Surge",
+      "12": "Ability Score Improvement",
+      "13": "—",
+      "14": "Subclass Feature",
       "15": "Sorcerous Shielding",
+      "16": "Ability Score Improvement",
+      "17": "—",
       "18": "Spell Surge",
-      "20": "Archmagus"
+      "19": "Epic Boon",
+      "20": "Archmagus, Subclass Feature"
     },
     "podtridy_index": {
-      "Arcane Order": "Teleportuje se a přesměrovává útoky určené spojencům. Eldritch Eye z Mystic Insights dovoluje za Bonus Action použít jednu ze dvou voleb kouzel, které sdílejí počet použití. Přesná úroveň, kouzla a obnova nejsou ověřené.",
-      "Heaven’s Guard": "Kombinuje ochranu štítem, léčení a krátký okřídlený let. Best Offense z Heavensent vyžaduje Shield; konkrétní bonus a úroveň nejsou ověřené.",
+      "Arcane Order": "Teleportuje spojence i protivníky, přesměrovává útoky a rozšiřuje Magus Spellcasting o kouzla Wizard.",
+      "Heaven’s Guard": "Kombinuje ochranu štítem, léčení a krátký okřídlený let.",
       "Knights Stygian": "Utrácí vlastní Hit Dice za temnou magii a obživu v boji.",
       "Shadow Court": "Využívá Stealth, Thieves’ Tools a Unarmed Strikes pro přepady.",
       "Sidereal Cabal": "Čte hvězdy a podle předpovědí upravuje výsledky situací.",
-      "Sylvan Circle": "Chrání přírodní tvory a doplňuje výzbroj přírodní magií. Veřejný přehled potvrzuje přeměnu v Beast na 7. úrovni a léčivou auru na 14.; poznámky D&D Beyond uvádějí Nature’s Mask, která mění trvání a Concentration kouzla, a Font of Life využívající INT modifier. Úplné účinky a omezení nejsou ověřené."
+      "Sylvan Circle": "Chrání divočinu, mění podobu pomocí Polymorph a léčí družinu pomocí Font of Life."
     }
   },
   "Martyr": {
@@ -719,15 +733,44 @@
   },
   "Scourge": {
     "koncept": "Scourge stojí vpředu a mění strach v nástroj, kterým omezuje protivníky. Zakázaná moc je pro něj prostředkem, ne nutně důvodem hrát padoucha. Charakter lze vést jako děsivého strážce nebo jako někoho, kdo se teprve učí nést cenu zvoleného znamení.",
+    "citace": {
+      "https://itsbooda.itch.io/the-scourge-class-dnd-55e": "Autorská ukázka na itch.io — strany 2–4 a 7 v galerii"
+    },
+    "stupne": {
+      "1": "Great Weapon Warrior, Strike Fear, Weapon Mastery",
+      "2": "Dreadnought, Imposing Figure",
+      "3": "Scourge Subclass",
+      "4": "Ability Score Improvement",
+      "5": "Extra Attack, Fearmonger",
+      "6": "Subclass Feature",
+      "7": "Undaunted",
+      "8": "Ability Score Improvement",
+      "9": "Dreadnought Improvement",
+      "10": "Subclass Feature",
+      "11": "Spreading Terror",
+      "12": "Ability Score Improvement",
+      "13": "Grim Endurance",
+      "14": "Subclass Feature",
+      "15": "Malefic Mettle",
+      "16": "Ability Score Improvement",
+      "17": "Dreadnought Improvement",
+      "18": "Subclass Feature",
+      "19": "Epic Boon",
+      "20": "Hand of Cruelty"
+    },
     "podtridy_index": {
       "Mark of the Aberrant Host": "Motivem je soužití s cizorodou silou.",
       "Mark of the Cursebearer": "Staví postavu kolem nesené kletby.",
-      "Mark of the Dread Order": "Váže postavu k obávanému řádu.",
+      "Mark of the Dread Order": "Rytíř obávaného řádu rozšiřuje Strike Fear na více cílů a trestá tvory, kteří se bojí v jeho Aura of Dread.",
       "Mark of the Hellbound": "Spojuje její schopnosti s pekelnou mocí.",
       "Mark of the Soul Broker": "Pracuje s motivem obchodování s dušemi."
     },
     "core": {
-      "Armor Training": "Heavy"
+      "Primary Ability": "Strength a Constitution",
+      "Saving Throw Proficiencies": "Strength a Constitution",
+      "Armor Training": "Light, Medium a Heavy",
+      "Weapon Proficiencies": "Simple a Martial",
+      "Tool Proficiencies": "Žádné"
     }
   },
   "Scrapper": {

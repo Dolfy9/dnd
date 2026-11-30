@@ -141,7 +141,32 @@ def test_magus_lists_all_release_subclasses_and_confirmed_feature_levels():
     assert catalog.count("<summary>") == 6
     assert "<strong>Mystic Mark</strong>" in catalog
     assert "<td>14</td><td><strong>Seal Fate</strong>" in catalog
-    assert "druhý neověřeno" in catalog
+    assert "Constitution a Intelligence" in catalog
+    assert "<td>14</td><td><strong>Arcane Vortex</strong>" in catalog
+    assert "<td>7</td><td><strong>Guardian’s Wings</strong>" in catalog
+    assert "<td>7</td><td><strong>Nature’s Mask</strong>" in catalog
+    assert "<td>neověřeno</td>" not in catalog
+
+
+def test_scourge_publisher_preview_covers_progression_and_dread_order():
+    catalog = c.get("/api/rules/class/Scourge?html=true").json()["html"]
+    assert catalog == c.get("/api/prirucka/povolani/scourge").json()["html"]
+    assert "d10" in catalog
+    assert "8 + Proficiency Bonus + STR modifier" in catalog
+    assert "předchozí zásah není podmínkou" in catalog
+    assert "<td>neověřeno</td>" not in catalog
+    assert "<summary>Mark of the Dread Order</summary>" in catalog
+    assert "<td>18</td><td><strong>Dreadlord</strong>" in catalog
+    assert catalog.count("Podrobná mechanika není ověřená.") == 4
+    assert "strany 2–4 a 7 v galerii" in catalog
+
+
+def test_gemini_author_detail_confirms_only_level_eighteen():
+    catalog = c.get("/api/rules/class/Gemini?html=true").json()["html"]
+    assert catalog == c.get("/api/prirucka/povolani/gemini").json()["html"]
+    assert "<td>18</td><td>Doložené rozšíření tvorby dvojníků" in catalog
+    assert "až devět dvojníků" in catalog
+    assert catalog.count("<td>neověřeno</td>") == 19
 
 
 @pytest.mark.parametrize(("name", "base", "subclass", "level", "feature", "source"), [
