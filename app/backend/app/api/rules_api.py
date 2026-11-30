@@ -10,6 +10,7 @@ router = APIRouter(prefix="/api/rules", tags=["rules"])
 
 KINDS = ("spell", "monster", "item", "glossary", "species", "class", "subclass",
          "background", "feat", "background_srd", "feat_srd", "species_srd")
+_ITEM_ALIASES = {"Mysterious Deck": "Deck of Many Things"}
 
 @router.get("/kinds")
 def kinds(u: dict | None = Depends(security.optional)):
@@ -30,10 +31,13 @@ def list_rules(kind: str, q: str = "", sort: str = "name", order: str = "asc",
     if kind not in KINDS:
         raise HTTPException(404, "neznámý druh")
     con = db.connect()
+    q = q.strip()
     if q:
+        alias_names = [name for name, alias in _ITEM_ALIASES.items() if q.casefold() in alias.casefold()] if kind == "item" else []
+        alias_clause = " OR name IN (" + ",".join("?" for _ in alias_names) + ")" if alias_names else ""
         rows = con.execute(
-            "SELECT key,name,data FROM rules WHERE kind=? AND name LIKE ? ORDER BY name LIMIT 2000",
-            (kind, f"%{q}%")).fetchall()
+            "SELECT key,name,data FROM rules WHERE kind=? AND (name LIKE ?" + alias_clause + ") ORDER BY name LIMIT 2000",
+            (kind, f"%{q}%", *alias_names)).fetchall()
     else:
         rows = con.execute("SELECT key,name,data FROM rules WHERE kind=? ORDER BY name", (kind,)).fetchall()
     items = []
@@ -46,9 +50,12 @@ def list_rules(kind: str, q: str = "", sort: str = "name", order: str = "asc",
             continue
         if zdroj == "oficialni" and vlastni:
             continue
-        items.append({"key": r["key"], "name": r["name"], "vlastni": vlastni,
-                      "stranka": data.get("stranka"), "data": data})
-    result = paginate(items, q=q, q_fields=("name",), sort=sort, order=order, page=page, size=size)
+        item = {"key": r["key"], "name": r["name"], "vlastni": vlastni,
+                "stranka": data.get("stranka"), "data": data}
+        if kind == "item" and not vlastni and r["name"] in _ITEM_ALIASES:
+            item["alias"] = _ITEM_ALIASES[r["name"]]
+        items.append(item)
+    result = paginate(items, q=q, q_fields=("name", "alias"), sort=sort, order=order, page=page, size=size)
     if katalog:
         for item in result["items"]:
             path = item["stranka"]

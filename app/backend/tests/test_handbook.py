@@ -18,6 +18,17 @@ def test_slash_in_spell_key_opens_catalog_and_linked_handbook_details():
     assert c.get("/api/rules/srd/bestiar/Wolf").json()["kind"] == "monster"
 
 
+@pytest.mark.parametrize("query", ["Deck of Many Things", " many things ", "Mysterious Deck"])
+def test_catalog_finds_srd_deck_under_both_names(query):
+    response = c.get("/api/rules/list/item", params={"q": query, "katalog": True})
+    assert response.status_code == 200
+    deck = next(row for row in response.json()["items"] if row["name"] == "Mysterious Deck")
+    assert deck["alias"] == "Deck of Many Things"
+    detail = c.get("/api/rules/item/Mysterious%20Deck?html=true")
+    assert detail.status_code == 200
+    assert "twenty-two" in detail.json()["html"]
+
+
 def test_catalog_hides_legacy_subclasses_from_list_and_detail():
     items = c.get("/api/rules/list/subclass?katalog=true").json()["items"]
     assert "Champion" in {row["key"] for row in items}

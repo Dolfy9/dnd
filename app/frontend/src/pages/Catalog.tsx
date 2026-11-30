@@ -42,6 +42,7 @@ function RuleDetail({ rule, row, close }: { rule: string; row: Row; close: () =>
       <h2 id="catalog-detail-title" className="font-head text-xl">{String(row.name)}</h2>
       <button type="button" className="btn" onClick={() => dialog.current?.close()}>Zavřít</button>
     </header>
+    {typeof row.alias === "string" && <p className="text-sm text-[var(--ink-2)]">Dříve {row.alias}.</p>}
     {query.error ? <p role="alert">{query.error.message}</p>
       : query.isLoading ? <p role="status">Načítám…</p>
       : query.data?.html ? <Markdown html={query.data.html} /> : <p>Podrobnosti nejsou k dispozici.</p>}
@@ -93,6 +94,7 @@ function CatalogPage({ kind }: { kind: string }) {
           images: (row.nahledy || row.obrazky) as string[] | undefined ||
             (row.portret ? [`/repo${encodeURI(String(row.portret))}`] : undefined),
           icon: catalogIcon(def.rule || kind, ruleData(row).skola || ruleData(row).typ || ruleData(row).kategorie || row.typ),
+          badge: typeof row.alias === "string" ? <span className="chip">Dříve {row.alias}</span> : undefined,
         })} />
       {selected && def.rule && <RuleDetail key={String(selected.key)} rule={def.rule} row={selected} close={() => setSelected(undefined)} />}
     </div>
