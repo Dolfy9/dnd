@@ -51,7 +51,7 @@ export function translated(text: string, dictionary: Record<string, string>): st
 
 const sampleCreatures = new Set([
   "Bat", "Cat", "Crab", "Deer", "Eagle", "Frog", "Giant Badger", "Giant Crab", "Giant Spider",
-  "Hawk", "Owl", "Poisonous Snake", "Rat", "Raven", "Spider", "Weasel", "Wolf",
+  "Hawk", "Owl", "Rat", "Raven", "Spider", "Venomous Snake", "Weasel", "Wolf",
 ]);
 
 function handbookEntry(kind: RuleKind, entry: Rule): boolean {

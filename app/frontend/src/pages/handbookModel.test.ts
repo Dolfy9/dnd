@@ -25,6 +25,7 @@ describe("Příručka hráče", () => {
     class: toRules(rules.tridy), subclass: toRules(rules.podtridy), feat: toRules(rules.featy),
     species: toRules(rules.druhy), background: toRules(rules.pozadi), spell: toRules(spells),
     glossary: glossary.map((data) => ({ key: data.nazev, name: data.nazev, data })),
+    monster: monsters.map((data) => ({ key: data.nazev, name: data.nazev, data })),
   });
 
   it("používá pořadí jádra PHB včetně dodatků a odděluje starší a rozšiřující obsah", () => {
@@ -50,6 +51,12 @@ describe("Příručka hráče", () => {
     const entry = { key: bat.nazev, name: bat.nazev, kind: "monster" as const, data: bat };
     const detail = renderToStaticMarkup(createElement(RuleDetail, { entry, book, dictionary: {} }));
     expect(detail).toContain("<dt>Passive Perception</dt><dd>11</dd>");
+  });
+
+  it("najde všech 17 tvorů dodatku v SRD včetně Venomous Snake", () => {
+    const names = book.sections.tvorove[0].entries?.map(({ name }) => name);
+    expect(names).toHaveLength(17);
+    expect(names).toContain("Venomous Snake");
   });
 
   it("hledá bez diakritiky i v textu a řadí shodu názvu jako první", () => {
