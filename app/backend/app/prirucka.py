@@ -16,6 +16,7 @@ from markdown.extensions.toc import slugify_unicode, unique
 
 from . import db, render
 from .config import ROOT
+from .catalog_images import rule_images
 
 A = ROOT / "web" / "assets"
 PHB_TRIDY = ["Barbarian", "Bard", "Cleric", "Druid", "Fighter", "Monk", "Paladin",
@@ -188,11 +189,22 @@ def _glossary_tag(name: str, d: dict) -> str:
 def _meta(kind: str, name: str, d: dict) -> dict:
     m = {"zdroj": d.get("zdroj") or ("Vlastní" if d.get("vlastni") else "")}
     if kind == "spell":
-        m.update(uroven=_uroven(d), skola=d.get("skola", ""), tridy=_split(d.get("tridy")))
+        m.update(uroven=_uroven(d), skola=d.get("skola", ""), tridy=_split(d.get("tridy")),
+                 cas=d.get("cas", ""), dosah=d.get("dosah", ""))
     elif kind in ("species", "monster"):
         m.update(velikost=d.get("velikost", ""), typ=d.get("typ", ""), cr=str(d.get("cr", "")) if kind == "monster" else "")
     elif kind in ("feat", "item"):
         m.update(kategorie=d.get("kategorie", ""), druh=d.get("druh", ""))
+    if kind == "item":
+        m.update(cena=d.get("cena"), vzacnost=d.get("vzacnost", ""))
+    elif kind == "monster":
+        m.update(hp=d.get("hp"), ac=d.get("ac"))
+    elif kind == "species":
+        m.update(rychlost=d.get("rychlost", ""))
+    elif kind == "class":
+        m.update(hit_die=d.get("hit_die"))
+    elif kind == "background":
+        m.update(feat=d.get("feat", ""))
     elif kind == "glossary":
         m.update(stitek=_glossary_tag(name, d) or "—")
     elif kind == "subclass":
@@ -231,7 +243,9 @@ def polozky(kind: str, vyber: dict | None = None) -> list[dict]:
             continue
         out.append({"kind": kind, "key": key, "name": name, "podtitul": _podtitul(kind, d),
                     "zdroj": d.get("zdroj") or "", "treti_strana": bool(d.get("treti_strana")),
-                    "vlastni": bool(d.get("vlastni")), "stranka": d.get("stranka"), "meta": _meta(kind, name, d)})
+                    "vlastni": bool(d.get("vlastni")), "stranka": d.get("stranka"), "meta": _meta(kind, name, d),
+                    "nahledy": rule_images(kind, key, d),
+                    "url": _url("povolani", slug(key)) if kind == "class" else None})
     return out
 
 
@@ -347,6 +361,8 @@ def _tridy() -> list[tuple[str, str, dict]]:
     rows = _rows("class")
     return sorted(rows, key=lambda r: (r[0] not in PHB_TRIDY, PHB_TRIDY.index(r[0]) if r[0] in PHB_TRIDY else 0, r[1]))
 
+_PREHLED_TRID = {"id": "prehled", "nazev": "Přehled povolání", "typ": "seznam_trid"}
+
 
 def _expand(sek: dict) -> list[dict]:
     if sek["typ"] == "kapitola":
@@ -370,7 +386,8 @@ def _kap_head(k: dict) -> dict:
 
 def obsah() -> dict:
     return {"kapitoly": [{**_kap_head(k), "sekce": [
-        {x: s.get(x) for x in ("id", "nazev", "en", "typ", "treti_strana", "trida") if s.get(x) is not None} for s in k["sekce"]]}
+        {x: s.get(x) for x in ("id", "nazev", "en", "typ", "treti_strana", "trida") if s.get(x) is not None} for s in k["sekce"]],
+        **({"prehled": _PREHLED_TRID} if k["id"] == "povolani" else {})}
         for k in struktura()]}
 
 
@@ -848,11 +865,9 @@ def _spell_lists(rows: list[tuple[str, str, dict]]) -> dict[str, dict[int, list[
     return by
 
 
-def _seznamy_kouzel() -> str:
-    by = _spell_lists(_rows("spell"))
-    order = [k for k, _, _ in _tridy()]
+def _seznamy_kouzel(by: dict[str, dict[int, list[tuple[str, str]]]]) -> str:
     out = ""
-    for t in sorted(by, key=lambda t: (order.index(t) if t in order else 99, t)):
+    for t in by:
         out += f'<h3 id="{slug(t)}">{esc(t)}</h3>'
         for lv in sorted(by[t]):
             links = ", ".join(f'<a href="/prirucka/kouzla/popisy#i-{quote(k)}">{esc(n)}</a>' for k, n in sorted(by[t][lv], key=lambda x: x[1]))
@@ -862,6 +877,8 @@ def _seznamy_kouzel() -> str:
 
 def sekce(kap_id: str, sek_id: str, lang: str = "cs") -> dict | None:
     st = struktura()
+    if kap_id == "povolani" and sek_id == _PREHLED_TRID["id"]:
+        st = [{**k, "sekce": [_PREHLED_TRID, *k["sekce"]]} if k["id"] == kap_id else k for k in st]
     flat = [(k, s) for k in st for s in k["sekce"]]
     idx = next((i for i, (k, s) in enumerate(flat) if k["id"] == kap_id and s["id"] == sek_id), None)
     if idx is None:
@@ -891,8 +908,17 @@ def sekce(kap_id: str, sek_id: str, lang: str = "cs") -> dict | None:
                                 + detail_html("glossary", {**d, "stitek": ""}, lang)
                                 + _related(_url("glosar", "glosar", "i-" + key), f"{label}: {h}"))
     elif typ == "seznamy_kouzel":
-        out["html"] = _seznamy_kouzel()
+        lists = _spell_lists(_rows("spell"))
+        order = {key: index for index, (key, _, _) in enumerate(_tridy())}
+        lists = dict(sorted(lists.items(), key=lambda x: (order.get(x[0], len(order)), x[0])))
+        out["html"] = _seznamy_kouzel(lists)
+        out["skupiny"] = [{"id": slug(name), "nazev": name, "klice": [key for level in levels.values() for key, _ in level]}
+                         for name, levels in lists.items()]
     kind, vyber = _section_rules(s)
+    if typ == "seznam_trid":
+        kind = "class"
+    elif typ == "seznamy_kouzel":
+        kind = "spell"
     if kind:
         out["polozky"] = polozky(kind, vyber)
         out["filtry"] = _filtry(out["polozky"], ["zdroj"] if typ == "trida" else s.get("filtry") or [])

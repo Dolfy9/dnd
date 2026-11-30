@@ -1,0 +1,169 @@
+import { useState, type ReactNode } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowDown, ArrowUp, ArrowUpDown, BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
+import "./catalogView.css";
+
+export type CatalogColumn<T> = {
+  label: string;
+  value: (item: T) => unknown;
+  sort?: "number" | "level" | "cost";
+};
+export type CatalogEntry = {
+  id: string;
+  title: string;
+  subtitle?: string;
+  href?: string;
+  open?: () => void;
+  expanded?: boolean;
+  images?: string[];
+  icon?: ReactNode;
+  badge?: ReactNode;
+};
+const collator = new Intl.Collator("cs", { numeric: true, sensitivity: "base" });
+const asText = (value: unknown): string => Array.isArray(value) ? value.join(", ") : String(value ?? "");
+const coin = { cp: .01, sp: .1, ep: .5, gp: 1, pp: 10 };
+
+function magnitude(text: string, sort: CatalogColumn<unknown>["sort"]): number | undefined {
+  if (sort === "level" && /^cantrip$/i.test(text)) return 0;
+  const match = text.match(/^(?:Level\s+)?([+-]?\d+(?:[.,]\d+)?)(?:\s*\/\s*(\d+))?(?:\s+(.*))?$/i);
+  if (!match) return undefined;
+  const [, number, denominator, unit] = match;
+  const factor = sort === "cost" && unit ? coin[unit.toLowerCase() as keyof typeof coin] : 1;
+  const result = Number(number.replace(",", ".")) / (denominator ? Number(denominator) : 1) * factor;
+  return Number.isFinite(result) ? result : undefined;
+}
+
+export function sortCatalog<T>(items: T[], column: CatalogColumn<T>, descending: boolean): T[] {
+  return items.map(item => {
+    const text = asText(column.value(item)).trim();
+    return { item, text, number: column.sort ? magnitude(text, column.sort) : undefined };
+  }).sort((a, b) => {
+    if (!a.text || !b.text) return Number(!a.text) - Number(!b.text);
+    const order = a.number !== undefined && b.number !== undefined ? a.number - b.number
+      : (Number(a.number === undefined) - Number(b.number === undefined)) || collator.compare(a.text, b.text);
+    return descending ? -order : order;
+  }).map(({ item }) => item);
+}
+
+function Artwork({ entry, index }: { entry: CatalogEntry; index: number }) {
+  const source = entry.images?.[index];
+  const [failed, setFailed] = useState(false);
+  return source && !failed
+    ? <img src={source} alt="" loading="lazy" decoding="async" onError={() => setFailed(true)} />
+    : <span aria-hidden="true" className="catalog-placeholder">{entry.icon || <BookOpen />}</span>;
+}
+
+function EntryControl({ entry, children, className }: { entry: CatalogEntry; children: ReactNode; className?: string }) {
+  return entry.href ? <Link className={className} to={entry.href}>{children}</Link>
+    : entry.open ? <button type="button" className={className} aria-expanded={entry.expanded} onClick={entry.open}>{children}</button>
+      : <span className={className}>{children}</span>;
+}
+
+function Card<T>({ row, entry, columns }: { row: T; entry: CatalogEntry; columns: CatalogColumn<T>[] }) {
+  const [index, setIndex] = useState(0);
+  const count = entry.images?.length || 0;
+  const current = index % (count || 1);
+  return <article className="catalog-card card">
+    <EntryControl entry={entry} className="catalog-card-open">
+      <span className="catalog-art"><Artwork key={entry.images?.[current]} entry={entry} index={current} /></span>
+      <span className="catalog-card-body">
+        <strong>{entry.title}</strong>
+        {entry.subtitle && <span className="text-xs text-[var(--ink-3)]">{entry.subtitle}</span>}
+        <span className="catalog-chips">
+          {columns.slice(1).map(({ value, label }) => {
+            const text = asText(value(row));
+            return text && text !== "—" ? <span className="chip" key={label} title={label}>{text}</span> : null;
+          })}
+          {entry.badge}
+        </span>
+      </span>
+    </EntryControl>
+    {count > 1 && <div className="catalog-card-carousel" role="group" aria-label={`Obrázky: ${entry.title}`}>
+      <button type="button" aria-label={`Předchozí obrázek: ${entry.title}`} onClick={() => setIndex((current + count - 1) % count)}><ChevronLeft size={14} /></button>
+      {entry.images?.map((_, i) => <button type="button" key={i} aria-label={`Obrázek ${i + 1}: ${entry.title}`}
+        aria-pressed={i === current} onClick={() => setIndex(i)}>●</button>)}
+      <button type="button" aria-label={`Další obrázek: ${entry.title}`} onClick={() => setIndex((current + 1) % count)}><ChevronRight size={14} /></button>
+    </div>}
+  </article>;
+}
+
+export default function CatalogView<T>({ storageKey, items, columns, describe, pageSize = 50, loading, error }: {
+  storageKey: string; items: T[]; columns: CatalogColumn<T>[]; describe: (item: T) => CatalogEntry;
+  pageSize?: number; loading?: boolean; error?: string;
+}) {
+  return <Collection key={storageKey} {...{ storageKey, items, columns, describe, pageSize, loading, error }} />;
+}
+
+function Collection<T>({ storageKey, items, columns, describe, pageSize, loading, error }: {
+  storageKey: string; items: T[]; columns: CatalogColumn<T>[]; describe: (item: T) => CatalogEntry;
+  pageSize: number; loading?: boolean; error?: string;
+}) {
+  const navigate = useNavigate();
+  const key = storageKey === "katalog:druhy" ? "druhy-view" : `catalog-view:${storageKey}`;
+  const [view, setView] = useState(() => {
+    try { return localStorage.getItem(key) === "table" ? "table" : "cards"; }
+    catch { return "cards"; }
+  });
+  const [sort, setSort] = useState({ index: 0, descending: false });
+  const [pagination, setPagination] = useState({ items, page: 1 });
+  const index = sort.index < columns.length ? sort.index : 0;
+  const ordered = sortCatalog(items, columns[index], sort.descending);
+  const pages = Math.max(1, Math.ceil(items.length / pageSize));
+  const page = pagination.items === items ? Math.min(pages, pagination.page) : 1;
+  const rows = ordered.slice((page - 1) * pageSize, page * pageSize);
+  const selectPage = (next: number) => setPagination({ items, page: next });
+  const selectSort = (next: number, descending = next === index && !sort.descending) => {
+    setSort({ index: next, descending });
+    selectPage(1);
+  };
+  const selectView = (mode: "cards" | "table") => {
+    setView(mode);
+    try { localStorage.setItem(key, mode); } catch { /* soukromé prohlížení */ }
+  };
+  return <section className="catalog-view font-ui">
+    <div className="catalog-toolbar">
+      <div className="seg" role="group" aria-label="Zobrazení katalogu">
+        <button type="button" className={view === "cards" ? "on" : ""} aria-pressed={view === "cards"} onClick={() => selectView("cards")}>Karty</button>
+        <button type="button" className={view === "table" ? "on" : ""} aria-pressed={view === "table"} onClick={() => selectView("table")}>Tabulka</button>
+      </div>
+      {view === "cards" && <>
+        <label>Řadit podle <select className="input !w-auto" value={index} onChange={e => selectSort(Number(e.target.value), false)}>
+          {columns.map((column, i) => <option value={i} key={column.label}>{column.label}</option>)}
+        </select></label>
+        <button type="button" className="btn" onClick={() => selectSort(index)}>{sort.descending ? "Sestupně ↓" : "Vzestupně ↑"}</button>
+      </>}
+    </div>
+    {error ? <p className="p-4 text-red-400" role="alert">{error}</p>
+      : loading ? <p className="p-4" role="status">Načítám…</p>
+      : !rows.length ? <p className="p-4 text-[var(--ink-3)]">Nic nenalezeno.</p>
+      : view === "cards" ? <div className="catalog-grid">
+        {rows.map(row => { const entry = describe(row); return <Card key={entry.id} row={row} entry={entry} columns={columns} />; })}
+      </div> : <div className="card overflow-x-auto">
+        <table className="catalog-table">
+          <thead><tr>{columns.map(({ label }, i) => {
+            const Indicator = index !== i ? ArrowUpDown : sort.descending ? ArrowDown : ArrowUp;
+            return <th key={label} scope="col" aria-sort={index !== i ? "none" : sort.descending ? "descending" : "ascending"}>
+              <button type="button" onClick={() => selectSort(i)}>{label}<Indicator aria-hidden="true" size={13} /></button>
+            </th>;
+          })}</tr></thead>
+          <tbody>{rows.map(row => {
+            const entry = describe(row);
+            return <tr key={entry.id} className={entry.href || entry.open ? "catalog-clickable" : undefined} onClick={e => {
+              if ((e.target as HTMLElement).closest("a, button")) return;
+              if (entry.href) navigate(entry.href);
+              else entry.open?.();
+            }}>
+              {columns.map(({ label, value }, i) => <td key={label}>{i === 0
+                ? <EntryControl entry={entry} className="catalog-entry-name">{entry.title}{entry.badge}</EntryControl>
+                : asText(value(row)) || "—"}</td>)}
+            </tr>;
+          })}</tbody>
+        </table>
+      </div>}
+    {pages > 1 && <div className="catalog-pager">
+      <button type="button" className="btn" aria-label="Předchozí strana" disabled={page <= 1} onClick={() => selectPage(page - 1)}><ChevronLeft size={14} /></button>
+      <span>{page} / {pages}</span>
+      <button type="button" className="btn" aria-label="Další strana" disabled={page >= pages} onClick={() => selectPage(page + 1)}><ChevronRight size={14} /></button>
+    </div>}
+  </section>;
+}

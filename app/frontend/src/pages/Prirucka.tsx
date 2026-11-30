@@ -6,18 +6,22 @@ import { get } from "../api";
 import { useApp, isEditor } from "../store";
 import Markdown from "../components/Markdown";
 import MulticlassKalkulacka from "../components/MulticlassKalkulacka";
+import CatalogView, { type CatalogColumn } from "../components/CatalogView";
+import { catalogIcon } from "../components/catalogIcons";
 
 type Sek = { id: string; nazev: string; en?: string; typ?: string; treti_strana?: boolean; trida?: string };
-type Kap = { id: string; nazev: string; en?: string; cislo?: number; priloha?: string; sekce: Sek[] };
+type Kap = { id: string; nazev: string; en?: string; cislo?: number; priloha?: string; sekce: Sek[]; prehled?: Sek };
 type Pol = {
   kind: string; key: string; name: string; podtitul: string; zdroj: string;
-  treti_strana: boolean; vlastni: boolean; stranka?: string | null; meta: Record<string, string | string[]>;
+  treti_strana: boolean; vlastni: boolean; stranka?: string | null;
+  meta: Record<string, string | string[] | number | null>; nahledy?: string[]; url?: string | null;
 };
 type Ref = { kap: string; sek: string; nazev: string } | null;
 type SekData = {
   kapitola: Omit<Kap, "sekce">; sekce: Sek & { zdroj?: string }; prev: Ref; next: Ref;
   html: string; toc: { id: string; title: string }[];
   polozky?: Pol[]; filtry?: { pole: string; nazev: string; hodnoty: string[] }[];
+  skupiny?: { id: string; nazev: string; klice: string[] }[];
   akce?: { trida: string }; stranka_url?: string;
 };
 type Zalozka = { url: string; title: string; sub: string };
@@ -138,7 +142,7 @@ function Toc({ kapitoly, kap, sek, zalozky, lang }: { kapitoly: Kap[]; kap?: str
             <ChevronRight size={12} className={open[k.id] ? "rotate-90" : ""} />
             <span>{kapLabel(k) && <small>{kapLabel(k)}</small>}{k.nazev}</span>
           </button>
-          {open[k.id] && k.sekce.map((s) => (
+          {open[k.id] && (k.prehled ? [k.prehled, ...k.sekce] : k.sekce).map((s) => (
             <Link key={s.id} to={`/prirucka/${k.id}/${s.id}`}
               className={"pr-toc-sek" + (k.id === kap && s.id === sek ? " on" : "")}>{s.nazev}</Link>
           ))}
@@ -195,6 +199,19 @@ function Polozka({ p, lang, open, onToggle, secUrl, ctx }: {
   );
 }
 
+type MetaColumn = [string, string, CatalogColumn<Pol>["sort"]?];
+const listColumns: Record<string, MetaColumn[]> = {
+  class: [["Hit Die", "hit_die", "number"]],
+  subclass: [["Povolání", "trida"]],
+  spell: [["Úroveň", "uroven", "level"], ["Škola", "skola"], ["Sesílání", "cas"], ["Dosah", "dosah", "number"]],
+  item: [["Kategorie", "kategorie"], ["Vzácnost", "vzacnost"], ["Cena", "cena", "cost"]],
+  monster: [["Typ", "typ"], ["CR", "cr", "number"], ["HP", "hp", "number"], ["AC", "ac", "number"]],
+  species: [["Typ", "typ"], ["Velikost", "velikost"], ["Rychlost", "rychlost", "number"]],
+  background: [["Feat", "feat"]],
+  feat: [["Kategorie", "kategorie"]],
+  glossary: [["Štítek", "stitek"]],
+};
+
 function Seznam({ d, lang, secUrl, ctx }: { d: SekData; lang: string; secUrl: string; ctx: ReturnType<typeof usePrirucka> }) {
   const loc = useLocation();
   const [q, setQ] = useState("");
@@ -214,7 +231,12 @@ function Seznam({ d, lang, secUrl, ctx }: { d: SekData; lang: string; secUrl: st
     return () => clearTimeout(t);
   }, [loc.hash, d]);
 
-  const items = d.polozky || [];
+  const anchors = d.skupiny;
+  const active = anchors?.find((g) => g.id === readHash(loc.hash)) || anchors?.[0];
+  const items = useMemo(() => {
+    const keys = active && new Set(active.klice);
+    return (d.polozky || []).filter((p) => !keys || keys.has(p.key));
+  }, [d.polozky, active]);
   const targetKey = loc.hash.startsWith("#i-") ? readHash(loc.hash).slice(2) : "";
   const has3 = items.some((p) => p.treti_strana);
   const shown = useMemo(() => {
@@ -228,9 +250,25 @@ function Seznam({ d, lang, secUrl, ctx }: { d: SekData; lang: string; secUrl: st
         return Array.isArray(m) ? m.includes(v) : m === v;
       }));
   }, [items, q, f, bez3, targetKey]);
+  const kind = items[0]?.kind || "";
+  const columns: CatalogColumn<Pol>[] = [
+    { label: "Název", value: (p) => p.name },
+    ...(listColumns[kind] || []).map(([label, field, sort]) => ({ label, sort, value: (p: Pol) => p.meta[field] })),
+    { label: "Zdroj", value: (p) => p.zdroj },
+  ];
+  const toggle = (p: Pol) => {
+    setOpen((prev) => ({ ...prev, [p.key]: !prev[p.key] }));
+    if (!open[p.key]) requestAnimationFrame(() => document.getElementById(`i-${p.key}`)?.scrollIntoView({ block: "start", behavior: "smooth" }));
+  };
 
   return (
     <div className="pr-list">
+      {active && <div className="mb-3">
+        <nav className="seg flex-wrap font-ui" aria-label="Seznamy kouzel podle povolání">
+          {anchors?.map((g) => <Link key={g.id} to={`${secUrl}#${g.id}`} className={g === active ? "on" : ""} aria-current={g === active}>{g.nazev}</Link>)}
+        </nav>
+        <h2 className="pr-h2 mt-4" id={active.id}>{active.nazev}</h2>
+      </div>}
       <div className="pr-filters font-ui">
         <input className="input !w-56 !py-1 !text-sm" placeholder="Hledat…" value={q} onChange={(e) => setQ(e.target.value)} />
         {(d.filtry || []).map((x) => (
@@ -250,11 +288,18 @@ function Seznam({ d, lang, secUrl, ctx }: { d: SekData; lang: string; secUrl: st
           <button className="btn sm" onClick={() => setOpen({})}><X size={12} /> Sbalit vše</button>
         )}
       </div>
-      {shown.map((p) => (
+      <CatalogView storageKey={secUrl} items={shown} columns={columns} describe={(p) => ({
+        id: p.key, title: p.name, subtitle: p.podtitul, images: p.nahledy,
+        href: p.url || (active ? `/prirucka/kouzla/popisy#i-${encodeURIComponent(p.key)}` : undefined),
+        open: () => toggle(p), expanded: !!open[p.key],
+        icon: catalogIcon(p.kind, p.meta.skola || p.meta.typ || p.meta.kategorie),
+        badge: <><Badges p={p} />{ctx.zalozky.some(z => z.url === `${secUrl}#i-${encodeURIComponent(p.key)}`) &&
+          <Star size={12} className="text-[var(--accent)]" fill="currentColor" aria-label="V záložkách" />}</>,
+      })} />
+      {shown.filter(p => open[p.key]).map((p) => (
         <Polozka key={p.key} p={p} lang={lang} secUrl={secUrl} ctx={ctx}
-          open={!!open[p.key]} onToggle={() => setOpen({ ...open, [p.key]: !open[p.key] })} />
+          open onToggle={() => toggle(p)} />
       ))}
-      {!shown.length && <div className="p-4 text-sm text-[var(--ink-3)] font-ui">Nic nenalezeno.</div>}
     </div>
   );
 }
@@ -291,7 +336,7 @@ function Sekce({ kap, sek, ctx, tridy }: { kap: string; sek: string; ctx: Return
   if (q.error || !q.data) return <div className="p-8 font-ui text-red-400">{q.error?.message || "Sekce nenalezena."}</div>;
   const d = q.data;
   const zal = ctx.zalozky.some((z) => z.url === secUrl);
-  const isList = d.sekce.typ === "seznam" || d.sekce.typ === "trida";
+  const isList = !!d.polozky;
 
   return (
     <article className="pr-article fade-in">
@@ -332,14 +377,14 @@ function Sekce({ kap, sek, ctx, tridy }: { kap: string; sek: string; ctx: Return
         <textarea className="input pr-note" rows={4} placeholder="Tvoje poznámky k této sekci (ukládají se v tomto prohlížeči)…"
           value={draft} onChange={(e) => setDraft(e.target.value)} />
       )}
-      {d.toc.length > 2 && (
+      {!d.skupiny && d.toc.length > 2 && (
         <div className="pr-subtoc font-ui">
           {d.toc.map((t) => <a key={t.id} href={`#${t.id}`} onClick={(e) => {
             e.preventDefault(); document.getElementById(t.id)?.scrollIntoView({ block: "start", behavior: "smooth" });
           }}>{t.title}</a>)}
         </div>
       )}
-      {d.html && <Markdown html={d.html} />}
+      {d.html && !d.skupiny && <Markdown html={d.html} />}
       {d.stranka_url && <p className="font-ui"><Link className="btn" to={d.stranka_url}>Otevřít stránku →</Link></p>}
       {d.sekce.typ === "kalkulacka" && <MulticlassKalkulacka tridy={tridy} />}
       {d.sekce.typ === "trida" && d.akce && (
@@ -375,7 +420,7 @@ function Titul({ kapitoly, ctx }: { kapitoly: Kap[]; ctx: ReturnType<typeof useP
         {kapitoly.map((k) => (
           <div key={k.id} className="card p-4">
             <div className="font-ui text-[11px] uppercase tracking-wider text-[var(--ink-3)]">{kapLabel(k) || "\u00a0"}</div>
-            <Link to={`/prirucka/${k.id}/${k.sekce[0]?.id}`} className="pr-cover-t">{k.nazev}</Link>
+            <Link to={`/prirucka/${k.id}/${k.prehled?.id || k.sekce[0]?.id}`} className="pr-cover-t">{k.nazev}</Link>
             {k.en && <div className="font-ui text-[12px] text-[var(--ink-3)] mb-2">{k.en}</div>}
             <div className="flex flex-wrap gap-x-3 gap-y-1 font-ui text-[12px]">
               {k.sekce.slice(0, 14).map((s) => <Link key={s.id} to={`/prirucka/${k.id}/${s.id}`}>{s.nazev}</Link>)}

@@ -9,6 +9,7 @@ from pathlib import Path
 from fastapi import APIRouter, Depends
 
 from .. import db, render, security
+from ..catalog_images import page_images
 from ..config import ROOT
 from ..species_images import species_images
 from .listing import paginate
@@ -95,8 +96,11 @@ def obchody(q: str = "", sort: str = "name", order: str = "asc",
             "tags": d.get("stitky") or [], "status": e["status"],
             "nabidka": d.get("nabidka") or [], "sluzby": d.get("sluzby") or [],
         })
-    return paginate(items, q=q, q_fields=("name", "typ", "ctvrt", "tags"),
-                    sort=sort, order=order, page=page, size=size)
+    result = paginate(items, q=q, q_fields=("name", "typ", "ctvrt", "tags"),
+                      sort=sort, order=order, page=page, size=size)
+    for item in result["items"]:
+        item["nahledy"] = page_images(item["path"])
+    return result
 
 
 @router.get("/druhy")
@@ -142,5 +146,8 @@ def by_type(type_: str, q: str = "", sort: str = "name", order: str = "asc",
         {"id": e["id"], "path": e["path"], "url": render.page_url(e["path"]), "name": e["name"],
          "status": e["status"], "tags": db.jload(e["tags"], [])}
         for e in rows if not e["secret"] or editor]
-    return paginate(items, q=q, q_fields=("name", "tags"),
-                    sort=sort, order=order, page=page, size=size)
+    result = paginate(items, q=q, q_fields=("name", "tags"),
+                      sort=sort, order=order, page=page, size=size)
+    for item in result["items"]:
+        item["nahledy"] = page_images(item["path"])
+    return result

@@ -6,7 +6,7 @@ import pytest
 from fastapi import HTTPException, UploadFile
 from fastapi.testclient import TestClient
 
-from app import db, species_images
+from app import catalog_images, db, species_images
 from app.api import catalogs, media, pages
 from app.ingest import importer
 from app.main import app
@@ -27,6 +27,17 @@ def species(tmp_path, monkeypatch):
     (base / "sada").mkdir(parents=True)
     yield path, base, TestClient(app)
     importer.delete_page(path)
+
+
+def test_handbook_species_matches_art_with_punctuation(tmp_path, monkeypatch):
+    monkeypatch.setattr(species_images, "ROOT", tmp_path)
+    base = tmp_path / "13_Druhy" / "obrazky"
+    base.mkdir(parents=True)
+    (base / "Druh_Dhakaani_Ghaal_dar.webp").touch()
+    (base / "Druh_Dhakaani_Ghaal_dar.thumb.webp").touch()
+    assert catalog_images.rule_images("species", "Dhakaani Ghaal’dar", {}) == [
+        "/repo/13_Druhy/obrazky/Druh_Dhakaani_Ghaal_dar.thumb.webp",
+    ]
 
 
 def test_images_order_sparse_slots_and_optional_thumbnails(species):

@@ -30,14 +30,18 @@ it("defaults to cards, persists table choice, and shares search, sort and paging
   act(() => button("Karty").props.onClick());
   act(() => tree!.root.findByType("input").props.onChange({ target: { value: "Elf" } }));
   act(() => { vi.advanceTimersByTime(250); });
-  act(() => tree!.root.findByType("select").props.onChange({ target: { value: "zdroj" } }));
+  const items = Array.from({ length: 51 }, (_, i) => ({ id: i, name: `Elf ${i}`, url: `/p/Elf-${i}`, zdroj: `Zdroj ${i}` }));
+  query.mockReturnValue({ ...response, data: { items, total: items.length, pages: 2 } } as ReturnType<typeof useQuery>);
+  act(() => tree!.update(<MemoryRouter initialEntries={["/katalog/druhy"]}><Routes><Route path="/katalog/:kind" element={<Catalog />} /></Routes></MemoryRouter>));
+  act(() => tree!.root.findByType("select").props.onChange({ target: { value: "3" } }));
   act(() => button("Vzestupně ↑").props.onClick());
   const buttons = tree!.root.findAllByType("button");
   act(() => buttons[buttons.length - 1].props.onClick());
+  expect(tree!.root.findByType("article").findByType("strong").children).toEqual(["Elf 0"]);
   const opts = query.mock.calls[query.mock.calls.length - 1][0];
-  expect(opts.queryKey).toEqual(["catalog", "druhy", "Elf", "zdroj", "desc", 2]);
+  expect(opts.queryKey).toEqual(["catalog", "druhy", "Elf"]);
   (opts.queryFn as () => unknown)();
-  expect(get).toHaveBeenCalledWith("/api/catalog/druhy?q=Elf&sort=zdroj&order=desc&page=2&size=50");
+  expect(get).toHaveBeenCalledWith("/api/catalog/druhy?q=Elf");
   act(() => tree!.unmount());
 });
 

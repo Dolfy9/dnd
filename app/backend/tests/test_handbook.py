@@ -62,6 +62,20 @@ def test_handbook_search_finds_class_spell_list_anchors(query, name):
     assert f'<h3 id="{name}">' in html
 
 
+def test_handbook_catalogs_expose_class_links_and_sortable_spell_fields():
+    classes = c.get("/api/prirucka/povolani/prehled").json()["polozky"]
+    wizard = next(row for row in classes if row["key"] == "Wizard")
+    assert wizard["url"] == "/prirucka/povolani/wizard"
+    assert wizard["meta"]["hit_die"] == 6
+
+    spell_lists = c.get("/api/prirucka/kouzla/seznamy").json()
+    wizard_spells = next(group for group in spell_lists["skupiny"] if group["id"] == "wizard")
+    assert "Fireball" in wizard_spells["klice"]
+    fireball = next(row for row in spell_lists["polozky"] if row["key"] == "Fireball")
+    assert fireball["meta"]["uroven"] == "Level 3"
+    assert c.get("/api/rules/spell/Fireball", params={"html": "true"}).json()["html"]
+
+
 def test_handbook_search_ignores_invalid_custom_spell_level_in_class_lists(monkeypatch):
     rows = prirucka._rows
     spell = ("Custom Spell", "Custom Spell", {"uroven": "invalid", "tridy": ["Wizard", "Fighter"], "vlastni": True})

@@ -2,7 +2,8 @@
 povolání, podtřídy, pozadí, featy) + detail pro popovery (#srd-…)."""
 from fastapi import APIRouter, Depends, HTTPException
 
-from .. import db, security
+from .. import db, prirucka, render, security
+from ..catalog_images import rule_images
 from .listing import paginate
 
 router = APIRouter(prefix="/api/rules", tags=["rules"])
@@ -19,7 +20,7 @@ def kinds(u: dict | None = Depends(security.optional)):
 
 @router.get("/list/{kind}")
 def list_rules(kind: str, q: str = "", sort: str = "name", order: str = "asc",
-               page: int = 1, size: int = 0, zdroj: str = "",
+               page: int = 1, size: int = 0, zdroj: str = "", katalog: bool = False,
                u: dict | None = Depends(security.optional)):
     """Sloučený seznam oficiálního + vlastního obsahu.
 
@@ -45,11 +46,20 @@ def list_rules(kind: str, q: str = "", sort: str = "name", order: str = "asc",
             continue
         items.append({"key": r["key"], "name": r["name"], "vlastni": vlastni,
                       "stranka": data.get("stranka"), "data": data})
-    return paginate(items, q=q, q_fields=("name",), sort=sort, order=order, page=page, size=size)
+    result = paginate(items, q=q, q_fields=("name",), sort=sort, order=order, page=page, size=size)
+    if katalog:
+        for item in result["items"]:
+            path = item["stranka"]
+            item["nahledy"] = rule_images(kind, item["key"], item["data"])
+            if path:
+                item["url"] = render.page_url(path)
+            elif kind == "class" and prirucka.allowed(item["data"]):
+                item["url"] = "/prirucka/povolani/" + prirucka.slug(item["key"])
+    return result
 
 
 @router.get("/{kind}/{key}")
-def rule_detail(kind: str, key: str, u: dict | None = Depends(security.optional)):
+def rule_detail(kind: str, key: str, html: bool = False, u: dict | None = Depends(security.optional)):
     r = db.connect().execute("SELECT kind,key,name,data FROM rules WHERE kind=? AND key=?",
                              (kind, key)).fetchone()
     if not r:
@@ -59,7 +69,11 @@ def rule_detail(kind: str, key: str, u: dict | None = Depends(security.optional)
             (kind, key.replace("_", " "))).fetchone()
     if not r:
         raise HTTPException(404, "položka nenalezena")
-    return {"kind": r["kind"], "key": r["key"], "name": r["name"], "data": db.jload(r["data"])}
+    data = db.jload(r["data"])
+    result = {"kind": r["kind"], "key": r["key"], "name": r["name"], "data": data}
+    if html:
+        result["html"] = prirucka.detail_html(kind, data)
+    return result
 
 
 # alias pro SRD kotvy (#srd-bestiar-Ghoul → monster/Ghoul)
@@ -69,4 +83,4 @@ SRD_MAP = {"bestiar": "monster", "predmety": "item", "glosar": "glossary"}
 @router.get("/srd/{typ}/{key}")
 def srd_detail(typ: str, key: str, u: dict | None = Depends(security.optional)):
     kind = SRD_MAP.get(typ, typ)
-    return rule_detail(kind, key.replace("_", " "), u)
+    return rule_detail(kind, key.replace("_", " "), u=u)
