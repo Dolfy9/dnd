@@ -6,6 +6,19 @@ import { catalogColumns } from "./catalogColumns";
 
 afterEach(() => vi.unstubAllGlobals());
 
+it("displays and sorts SRD and custom item weights and keeps false attunement values", () => {
+  const custom = { name: "Custom", hmotnost: 2, naladeni: true };
+  const srd = { name: "SRD", vaha: 10, attunement: false, naladeni: true };
+  const columns = catalogColumns<typeof custom | typeof srd>("item", "Název", row => row.name, row => row);
+  const weight = columns.find(c => c.label === "Váha (lb.)")!;
+  const attunement = columns.find(c => c.label === "Attunement")!;
+  expect(weight.value(custom)).toBe(2);
+  expect(sortCatalog([srd, custom], weight, false)).toEqual([custom, srd]);
+  expect(attunement.value(custom)).toBe("Ano");
+  expect(attunement.value(srd)).toBe("Ne");
+  expect(attunement.value({ ...custom, naladeni: false })).toBe("Ne");
+});
+
 it("sorts spell ranges by feet, placing special ranges sensibly in both directions", () => {
   const items = ["1 mile", "500 feet", "Unlimited", "Touch", "Self (15-foot Cone)", "Sight", "60 ft.", "Special"];
   const column = catalogColumns<string>("spell", "Kouzlo", value => value, dosah => ({ dosah })).find(c => c.label === "Dosah")!;

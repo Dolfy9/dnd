@@ -105,7 +105,8 @@ const fields: Record<string, Column[]> = {
   ],
   item: [
     field("druh", "Typ", true), field("kategorie", "Kategorie", true), field("vzacnost", "Vzácnost", true),
-    field("cena", "Cena", true, "cost"), num("vaha", "Váha (lb.)"), flag("attunement", "Attunement"), source,
+    field("cena", "Cena", true, "cost"), fallback("Váha (lb.)", ["vaha", "hmotnost"], false, "number"),
+    flag("attunement", "Attunement", r => r.attunement ?? r.naladeni), source,
   ],
   species: [size, speedColumn, type, lifespan, traits("rysy", "Schopnosti"), source, edition, year, publisher, legacy, alternative, thirdParty, verified],
   glossary: [field("stitek", "Štítek", true), source],

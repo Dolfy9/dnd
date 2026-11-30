@@ -115,6 +115,16 @@ def test_handbook_pager_visits_class_overview_before_first_class():
     assert (barbarian["prev"]["kap"], barbarian["prev"]["sek"]) == ("povolani", "prehled")
 
 
+def test_handbook_catalog_preserves_custom_item_weight_and_attunement(monkeypatch):
+    from app.ingest.rules import normalize_custom
+
+    item = normalize_custom("predmet", {"nazev": "Custom Item", "hmotnost": 2, "naladeni": False}, "Custom_Item.md")
+    monkeypatch.setattr(prirucka, "_rows", lambda kind: [("Custom Item", "Custom Item", item)] if kind == "item" else [])
+    meta = prirucka.polozky("item")[0]["meta"]
+    assert meta["hmotnost"] == 2
+    assert meta["naladeni"] is False
+
+
 def test_handbook_search_ignores_invalid_custom_spell_level_in_class_lists(monkeypatch):
     rows = prirucka._rows
     spell = ("Custom Spell", "Custom Spell", {"uroven": "invalid", "tridy": ["Wizard", "Fighter"], "vlastni": True})
