@@ -106,7 +106,9 @@ def test_atlas_correction_log_is_editor_only(editor, player, tmp_path, monkeypat
 def test_moving_a_place_keeps_its_atlas_art_identity(editor, tmp_path, monkeypatch):
     monkeypatch.setattr(map_api, "MAPY", tmp_path)
     original = {"nazev": "Město", "typ": "mesto", "x": 200, "y": 150}
-    pid = editor.post("/api/map/places", json=original).json()["id"]
+    response = editor.post("/api/map/places", json=original)
+    assert response.status_code == 200, response.text
+    pid = next(p["id"] for p in editor.get("/api/map/data").json()["mista"] if p["nazev"] == original["nazev"])
     try:
         for x in (240, 270):
             response = editor.put(f"/api/map/places/{pid}", json={**original, "x": x})

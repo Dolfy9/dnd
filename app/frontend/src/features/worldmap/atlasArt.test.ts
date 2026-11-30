@@ -11,6 +11,7 @@ import { readFileSync } from "node:fs";
 
 const assets = new URL("../../../../../web/assets/", import.meta.url);
 const read = (file: string): string => readFileSync(new URL(file, assets), "utf8");
+vi.mock("leaflet", () => ({ default: {} }));
 
 describe("painted atlas artwork", () => {
   it("creates a UUID on HTTP origins without randomUUID", () => {
