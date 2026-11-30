@@ -79,6 +79,8 @@
     var SYM = window.SVET_SYMBOLY || {}, OBL = window.SVET_OBLASTI || {}, SPR = window.SVET_SPRITY || {}, META = window.SVET_SPRITY_META || {},
       PAL = window.SVET_PALETA || {}, SEA = PAL.sea || {}, LAND = PAL.land || {}, AP = PAL.areas || {}, FIELD = PAL.fields || {}, W = D.sirka, H = D.vyska, o = [];
     var A = base + "assets/svet/";
+    var layers = D.vrstvy || [];
+    var layerIds = layers.map(function (layer) { return layer.id; });
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     svg.setAttribute("preserveAspectRatio", "none");
     var LABEL = PAL.labels || {};
@@ -412,13 +414,19 @@
     }
     (D.symboly || []).forEach(function (s, si) {
       if (s.typ === "utes_velky" && (D.utesy || []).some(function (line) { return distanceToLine(s.x, s.y, line.body) < 8; })) return;
+      var layerIndex = layerIds.indexOf(s.vrstva || "ilustrace"), layer = layers[layerIndex];
+      if (layer && !layer.viditelna) return;
       var sp = SPR[s.typ];
       if (sp) {
         var city = (M.mista || []).find(function (m) { return m.typ === "mesto" && Math.abs(m.x - s.x) < 2 && Math.abs(m.y - s.y) < 2; });
         var settlement = /^(mesto|velkomesto|hrad|pevnost|pristav|kop_aram|zricenina)$/.test(s.typ);
-        items.push([s.y, spr(sp.spr[Math.floor(Math.abs(s.x * 7 + s.y * 13)) % sp.spr.length], s.x, s.y, sp.w * (s.m || 1), !!s.zrcadlo, s.typ === "ledovy_utes" ? 0 : (s.rot || 0), false, sp.kotva, city ? (city.hlavni_mesto ? 32 : 24) : M.illustratePlaces && settlement ? 21 : 0)]);
+        var painted = spr(sp.spr[Math.floor(Math.abs(s.x * 7 + s.y * 13)) % sp.spr.length], s.x, s.y, sp.w * (s.m || 1), !!s.zrcadlo, s.rot || 0, false, sp.kotva, city ? (city.hlavni_mesto ? 32 : 24) : M.illustratePlaces && settlement ? 21 : 0);
+        if (painted) {
+          painted.opacity = layer ? layer.kryti : 1;
+          items.push([s.y + Math.max(0, layerIndex + 1) * (H + 1), painted]);
+        }
       }
-      else if (SYM[s.typ]) items.push([s.y, '<use href="#sv-' + s.typ + '" transform="translate(' + s.x + "," + s.y + ") rotate(" + (s.rot || 0) + ") scale(" + (s.m || 1) + ')"/>']);
+      else if (SYM[s.typ]) items.push([s.y + Math.max(0, layerIndex + 1) * (H + 1), '<use href="#sv-' + s.typ + '" opacity="' + (layer ? Number(layer.kryti) : 1) + '" transform="translate(' + s.x + "," + s.y + ") rotate(" + (s.rot || 0) + ") scale(" + (s.m || 1) + ')"/>']);
     });
     if (!M.separatePlaceLayer || M.illustratePlaces) (M.mista || []).forEach(function (m) {
       if (m.typ !== "sidlo" && m.typ !== "mesto") return;
@@ -790,7 +798,7 @@
       if (s.x + drawWidth * (1 - ax) < left || s.x - drawWidth * ax > right
         || s.y + h * (1 - ay) < top || s.y - h * ay > bottom) return;
       var k = drawWidth / m.w;
-      ctx.save(); ctx.translate(s.x, s.y); if (s.r) ctx.rotate(s.r * Math.PI / 180); ctx.scale(s.f ? -k : k, k);
+      ctx.save(); ctx.globalAlpha = s.opacity == null ? 1 : s.opacity; ctx.translate(s.x, s.y); if (s.r) ctx.rotate(s.r * Math.PI / 180); ctx.scale(s.f ? -k : k, k);
       if (s.minScreen) { ctx.shadowColor = "rgba(255,247,220,.85)"; ctx.shadowBlur = Math.max(1, 2 * (window.devicePixelRatio || 1)); }
       ctx.drawImage(img, -m.w * ax, -m.h * ay + 2, m.w, m.h); ctx.restore();
     });
@@ -923,5 +931,19 @@
     });
     load();
   }
-  window.MontelienSvet = { render: render, editor: editor };
+  function assetCatalog(base) {
+    var painted = window.SVET_SPRITY || {}, symbols = window.SVET_SYMBOLY || {};
+    var meta = window.SVET_SPRITY_META || {};
+    var assets = Object.keys(painted).filter(function (key) { return meta[painted[key].spr[0]]; }).map(function (key) {
+      var entry = painted[key], sprite = entry.spr[0];
+      var group = /mesto|vesnice|hrad|pevnost|pristav|kop_aram|vez/.test(key) ? "Sídla"
+        : /hora|led|utes|sopka|skala|hreben/.test(key) ? "Reliéf"
+        : /strom|palma|palmy|kaktus|oaza/.test(key) ? "Vegetace"
+        : /lod|vrak|vir|vlna|vlny/.test(key) ? "Vodstvo" : "Dekorace";
+      return { id: key, name: entry.nazev || symbols[key] && symbols[key].nazev || key, group: group,
+        image: base + "assets/svet/" + sprite + ".webp" };
+    });
+    return assets;
+  }
+  window.MontelienSvet = { render: render, editor: editor, assetCatalog: assetCatalog };
 })();

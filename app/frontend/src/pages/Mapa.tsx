@@ -9,6 +9,7 @@ import { Layers, Map as MapIcon, MapPinPlus, PencilLine, Plus, Ruler, Search } f
 import EntityPicker from "../components/EntityPicker";
 import { addWorldPlaces } from "../features/worldmap/places";
 import WorldEditor, { type WorldEditorBridge } from "../features/worldmap/WorldEditor";
+import type { GeometryChanges } from "../features/worldmap/draft";
 import "../features/worldmap/worldmap.css";
 
 declare global { interface Window { L?: any; MontelienSvet?: any; MontelienMapa?: any; MontelienEditor?: any; SVET_PALETA?: any; MONTELIEN_HERALDIKA?: any; } }
@@ -69,6 +70,9 @@ export default function Mapa() {
   const [atlasEditor, setAtlasEditor] = useState(false);
   const [actionsOpen, setActionsOpen] = useState(false);
   const editorBridge = useRef<WorldEditorBridge | null>(null);
+  const previewGeometry = useCallback((changes?: GeometryChanges) => {
+    (ref.current as any)?._previewGeometry?.(changes);
+  }, []);
   const [baseNames, setBaseNames] = useState<string[]>([]);
   const [baseName, setBaseName] = useState("Atlas (z dat)");
   const [prekryv, setPrekryv] = useState(0);
@@ -274,6 +278,10 @@ export default function Mapa() {
       stateData = (D.zeme || []).slice().sort((a: any, b: any) => stateArea(a) - stateArea(b));
       const atlasPlaces = { sirka: W, vyska: H, mista: M.mista, separatePlaceLayer: true, illustratePlaces: !!satellite };
       window.MontelienSvet.render(svgEl, D, atlasPlaces, WEB);
+      (el as any)._previewGeometry = (changes?: GeometryChanges) => {
+        window.MontelienSvet.render(svgEl, { ...D, ...changes }, atlasPlaces, WEB);
+        refreshLabels();
+      };
       refreshLabels();
 
       // kontext pro editor atlasu (MontelienSvet.editor)
@@ -594,6 +602,7 @@ export default function Mapa() {
         <div ref={ref} className={"absolute inset-0" + (crop ? " mapa-vyrez" : "")} />
         {atlasEditor && mapRef.current && mapData.current && <WorldEditor key={mapId} id={mapId} map={mapRef.current}
           geo={{ sirka: mapData.current.sirka, vyska: mapData.current.vyska, ...mapData.current.svet }}
+          catalog={window.MontelienSvet.assetCatalog(WEB)} preview={previewGeometry}
           places={mapData.current.mista_raw} corrections={mapData.current.presuny ?? []} bridge={editorBridge} onClose={(saved) => {
             setAtlasEditor(false);
             if (saved) window.location.reload();

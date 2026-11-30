@@ -1,4 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { filterAssets } from "./AssetsPanel";
+import { addStep, emptyDraft, newHistory, restoreDraft, serializeDraft, undo } from "./draft";
+import type { ArtLayer } from "./audit";
 // @ts-ignore Vitest Node environment
 import { readFileSync } from "node:fs";
 
@@ -28,5 +31,23 @@ describe("painted atlas artwork", () => {
       expect.objectContaining({ n: "zricenina", x: 100 }),
       expect.objectContaining({ n: "kop_aram", x: 200 }),
     ]);
+    const catalog = (renderer.MontelienSvet as { assetCatalog: (root: string) => Parameters<typeof filterAssets>[0] }).assetCatalog("/");
+    expect(filterAssets(catalog, "Dekorace", "zricenina")).toContainEqual(expect.objectContaining({
+      id: "zricenina", image: "/assets/svet/zricenina.webp",
+    }));
+  });
+
+  it("retains asset and layer edits through undo and drafts and rejects an edited base", () => {
+    const layer: ArtLayer = { id: "forts", nazev: "Pevnosti", viditelna: true, zamcena: false, kryti: .5 };
+    const source = { places: [], territories: [], symbols: [], geometry: { symboly: [], vrstvy: [layer] } };
+    const draft = { ...emptyDraft(), geometry: { symboly: [{ typ: "hrad", id: "keep", vrstva: layer.id, x: 50, y: 60, m: 1.8, rot: 30 }] } };
+    const old = newHistory();
+    expect(undo(addStep(old, draft))).toEqual({ ...old, future: [draft] });
+    vi.stubGlobal("localStorage", { getItem: () => serializeDraft(source, draft) });
+    try {
+      expect(restoreDraft("atlas", source)).toEqual({ draft, stale: 0 });
+      expect(restoreDraft("atlas", { ...source, geometry: { ...source.geometry, symboly: [{ typ: "hrad", x: 1, y: 4 }] } }))
+        .toEqual({ draft: emptyDraft(), stale: 1 });
+    } finally { vi.unstubAllGlobals(); }
   });
 });

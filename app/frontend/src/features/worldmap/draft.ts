@@ -1,11 +1,12 @@
-import type { Border, Point, Territory } from "./audit";
+import type { Border, Point, Territory, WorldGeometry } from "./audit";
 import { affectedBorders } from "./territories";
 
-export type Draft = { positions: Record<number, Point>; symbols: Record<number, Point>; offsets: Record<number, Point>; notes: Record<number, string> };
+export type GeometryChanges = Pick<WorldGeometry, "symboly" | "vrstvy">;
+export type Draft = { positions: Record<number, Point>; symbols: Record<number, Point>; offsets: Record<number, Point>; notes: Record<number, string>; geometry?: GeometryChanges };
 export type History = { past: Draft[]; current: Draft; future: Draft[] };
 export const emptyDraft = (): Draft => ({ positions: {}, symbols: {}, offsets: {}, notes: {} });
 export const newHistory = (current = emptyDraft()): History => ({ current, past: [], future: [] });
-export const dirty = (draft: Draft) => Object.values(draft).some(items => Object.keys(items).length);
+export const dirty = (draft: Draft) => Object.values(draft).some(items => items && Object.keys(items).length);
 
 export function addStep(history: History, next: Draft): History {
   if (JSON.stringify(history.current) === JSON.stringify(next)) return history;
@@ -33,14 +34,15 @@ export function baseSignature(value: unknown) {
   return `${s.length}:${h.toString(36)}`;
 }
 
-type DraftSource = { places: unknown[]; territories: Territory[]; symbols: unknown[]; borders?: Border[] };
+type DraftSource = { places: unknown[]; territories: Territory[]; symbols: unknown[]; borders?: Border[]; geometry?: GeometryChanges };
 const recordsFor = { positions: "places", symbols: "symbols", offsets: "territories", notes: "territories" } as const;
+type RecordLayer = keyof typeof recordsFor;
 
 function territoryGeometry({ nazev, body, pas }: Territory) {
   return { nazev, body, pas };
 }
 
-function recordBase(source: DraftSource, layer: keyof Draft, index: number) {
+function recordBase(source: DraftSource, layer: RecordLayer, index: number) {
   const record = source[recordsFor[layer]][index];
   if (layer !== "offsets" || !record) return JSON.stringify(record);
   const territory = territoryGeometry(source.territories[index]);
@@ -48,7 +50,7 @@ function recordBase(source: DraftSource, layer: keyof Draft, index: number) {
   return JSON.stringify([territory, borders.map(border => JSON.stringify(border.body)).sort()]);
 }
 
-function savedRecordBase(layer: keyof Draft, base: unknown) {
+function savedRecordBase(layer: RecordLayer, base: unknown) {
   if (layer !== "offsets" || typeof base !== "string") return base;
   try {
     const [record, borders] = JSON.parse(base);
@@ -62,10 +64,12 @@ function savedRecordBase(layer: keyof Draft, base: unknown) {
 }
 
 export function serializeDraft(source: DraftSource, draft: Draft) {
-  const bases = Object.fromEntries((Object.keys(recordsFor) as (keyof Draft)[]).map(layer => [
+  const bases = Object.fromEntries((Object.keys(recordsFor) as RecordLayer[]).map(layer => [
     layer, Object.fromEntries(Object.keys(draft[layer]).map(index => [index, recordBase(source, layer, Number(index))])),
   ]));
-  return JSON.stringify({ bases, draft });
+  const geometryBases = Object.fromEntries(Object.keys(draft.geometry ?? {}).map(key =>
+    [key, baseSignature(source.geometry?.[key as keyof GeometryChanges] ?? [])]));
+  return JSON.stringify({ bases, draft, geometryBases });
 }
 
 export function restoreDraft(key: string, source: DraftSource): { draft: Draft; stale: number } {
@@ -83,11 +87,17 @@ export function restoreDraft(key: string, source: DraftSource): { draft: Draft; 
         draft = { ...emptyDraft(), ...saved.draft, offsets: {} };
       }
     }
-    const layers = Object.keys(recordsFor) as (keyof Draft)[];
-    const stale = layers.reduce((count, layer) => count
+    const layers = Object.keys(recordsFor) as RecordLayer[];
+    let stale = layers.reduce((count, layer) => count
       + Object.keys(saved?.draft?.[layer] ?? {}).length - Object.keys(draft[layer]).length, 0);
+    for (const [key, value] of Object.entries(saved?.draft?.geometry ?? {})) {
+      const layer = key as keyof GeometryChanges;
+      if (Array.isArray(value) && saved.geometryBases?.[layer] === baseSignature(source.geometry?.[layer] ?? [])) {
+        draft.geometry = { ...draft.geometry, [layer]: value };
+      } else stale++;
+    }
     return { draft, stale };
-    function restoreLayer<K extends keyof Draft>(layer: K): Draft[K] {
+    function restoreLayer<K extends RecordLayer>(layer: K): Draft[K] {
       const result: Draft[K] = {};
       const candidates = source[recordsFor[layer]].map((_, i) => recordBase(source, layer, i));
       for (const [index, base] of Object.entries(saved.bases[layer] ?? {})) {
