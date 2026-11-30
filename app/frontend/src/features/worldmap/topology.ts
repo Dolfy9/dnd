@@ -83,13 +83,26 @@ export function attachJunction(lines: Border[], first: [number,number], second: 
 }
 
 type Segment = [Point,Point];
-const segments = (line?: WorldLine): Segment[] => line?.body.slice(1)
-  .map((p, i): Segment => [line.body[i], p]).filter(([a,b]) => !samePoint(a,b)) ?? [];
+const segments = (line?: WorldLine): Segment[] => line?.body.slice(1).map((p, i): Segment => [line.body[i], p]) ?? [];
+type Crossing = { point: Point; segments: [number, number][] };
+const near = (a: Point, b: Point) => Math.abs(a[0] - b[0]) < 1e-7 && Math.abs(a[1] - b[1]) < 1e-7;
+function crossingPoint(a: Point, b: Point, c: Point, d: Point): Point {
+  const ac = turn(a,b,c), ad = turn(a,b,d);
+  if (ac === ad) {
+    return [a,b,c,d].filter(p => between(a[0], p[0], b[0]) && between(a[1], p[1], b[1])
+      && between(c[0], p[0], d[0]) && between(c[1], p[1], d[1]))
+      .sort((p,q) => p[0] - q[0] || p[1] - q[1])[0];
+  }
+  const t = ac / (ac - ad);
+  return [c[0] + t * (d[0] - c[0]), c[1] + t * (d[1] - c[1])];
+}
 function crossingPairs(a: Segment[], b: Segment[], sameLine: boolean) {
-  const found = new Set<string>();
+  const found: Crossing[] = [];
   for (let i = 0; i < a.length; i++) for (let j = sameLine ? i + 1 : 0; j < b.length; j++) {
     if (!crosses(...a[i], ...b[j])) continue;
-    found.add([a[i], b[j]].map(segment => segment.map(p => p.join(",")).sort().join("-")).sort().join("/"));
+    const point = crossingPoint(...a[i], ...b[j]);
+    const hit = found.find(crossing => near(crossing.point, point));
+    if (hit) hit.segments.push([i,j]); else found.push({ point, segments: [[i,j]] });
   }
   return found;
 }
@@ -104,10 +117,25 @@ export function validateLines(lines: Border[], base: Border[], borders: boolean,
     if (edited[i] && new Set(lines[i].body.map(p => p.join(","))).size < 2) return "Linie musí mít nejméně dva různé body.";
     for (let j = i; j < (checkBetween ? lines.length : i + 1); j++) {
       if (!edited[i] && !edited[j]) continue;
-      const next = crossingPairs(segments(lines[i]), segments(lines[j]), i === j);
-      if (!next.size) continue;
-      const original = crossingPairs(segments(base[i]), segments(base[j]), i === j);
-      if ([...next].some(hit => !original.has(hit))) return `Křížení nebo překryv: ${lines[i].pozn || i+1} / ${lines[j].pozn || j+1}.`;
+      const left = segments(lines[i]), right = segments(lines[j]);
+      const next = crossingPairs(left, right, i === j);
+      if (!next.length) continue;
+      const oldLeft = segments(base[i]), oldRight = segments(base[j]);
+      const original = crossingPairs(oldLeft, oldRight, i === j);
+      const remaining = next.filter(hit => {
+        const match = original.findIndex(old => near(old.point, hit.point));
+        if (match < 0) return true;
+        original.splice(match, 1);
+        return false;
+      });
+      const matches = (old: Crossing, hit: Crossing) => left.length === oldLeft.length && right.length === oldRight.length
+        && hit.segments.some(([a,b]) => old.segments.some(([c,d]) => a === c && b === d));
+      if (remaining.some(hit => {
+        const match = original.findIndex(old => matches(old, hit));
+        if (match < 0) return true;
+        original.splice(match, 1);
+        return false;
+      })) return `Křížení nebo překryv: ${lines[i].pozn || i+1} / ${lines[j].pozn || j+1}.`;
     }
   }
   return undefined;
