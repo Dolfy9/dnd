@@ -1190,7 +1190,7 @@
           [
             17,
             "Off the Chain",
-            "Když je pes Bloodied, získá Temporary HP, zrychlí a může útočit bez tvé Bonus Action. Hodnoty a trvání: neověřeno."
+            "Když zranění způsobí psovi Bloodied nebo ho zraní, když už je Bloodied, můžeš použít Reaction. Pes dostane Temporary HP ve výši pětinásobku tvé úrovně Pugilist; na minutu má o 15 ft vyšší Speed a povel k Bite tě nestojí Bonus Action. Schopnost obnoví Long Rest nebo 3 Moxie Points bez akce."
           ]
         ]
       },
