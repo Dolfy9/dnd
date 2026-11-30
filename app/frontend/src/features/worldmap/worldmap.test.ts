@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { nearestPoint } from "./audit";
+import { correctionTarget, nearestPoint } from "./audit";
+import type { Correction } from "./audit";
 import { addStep, applyPosition, baseSignature, emptyDraft, newHistory, redo, restoreDraft, undo } from "./draft";
 
 vi.mock("leaflet", () => ({ default: {} }));
@@ -49,5 +50,20 @@ describe("local world editor history", () => {
     cache.set("atlas", JSON.stringify({ signature, draft }));
     expect(restoreDraft("atlas", signature)).toEqual(draft);
     expect(restoreDraft("atlas", baseSignature([2, 1]))).toEqual(emptyDraft());
+  });
+  it("reverts only the matching approved illustration in an undoable draft", () => {
+    const entry: Correction = { vrstva: "symboly", typ: "pristav", nazev: "Přístaviště",
+      puvodni: [10, 5], nova: [11, 5], duvod: "Kotva ve vodě", vzdalenost: 1 };
+    const other = { typ: entry.typ, pozn: entry.nazev, x: 20, y: 5 };
+    const applied = { ...other, x: 11 };
+    expect(correctionTarget(entry, [other, applied, applied], entry.nova)).toBe(-1);
+    expect(correctionTarget(entry, [other], entry.nova)).toBe(-1);
+    const index = correctionTarget(entry, [other, applied], entry.nova);
+    expect(index).toBe(1);
+    const history = addStep(newHistory(), applyPosition(emptyDraft(), index, entry.nova, entry.puvodni, "symbols"));
+    expect(history.current.positions).toEqual({});
+    expect(history.current.symbols).toEqual({ 1: [10, 5] });
+    expect(redo(undo(history)).current.symbols).toEqual({ 1: [10, 5] });
+    expect(applied.x).toBe(11);
   });
 });

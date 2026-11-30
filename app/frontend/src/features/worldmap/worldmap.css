@@ -49,6 +49,8 @@
 .world-audit-list { display: grid; gap: 9px; list-style: none; margin: 0; padding: 0; }
 .world-audit-list li { display: grid; gap: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); padding: 8px; }
 .world-audit-list li > div { display: flex; gap: 4px; flex-wrap: wrap; }
+.world-audit-applied { margin-top: 12px; }
+.world-audit-applied summary { font-weight: 700; cursor: pointer; }
 .world-editor-discard { margin-top: 10px; }
 .world-editor-error { position: absolute; top: 50px; left: 62px; z-index: 1; margin: 3px; padding: 8px; border-radius: 6px; background: #801d20; color: #fff; }
 @media (max-width: 650px) {

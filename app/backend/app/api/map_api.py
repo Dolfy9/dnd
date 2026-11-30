@@ -174,6 +174,7 @@ def map_data(mapa: str = DEFAULT_MAP, u: dict | None = Depends(security.optional
         "vyska": mista_file.get("vyska") or svet.get("vyska", 1440),
         "mista": mista,
         "mista_raw": mista_file.get("mista", []),
+        "presuny": _jread(d, "presuny_atlasu.json", []) if mapa == DEFAULT_MAP and security.can_edit(u) else [],
         "popis_mista": mista_file.get("_popis", ""),
         "svet": svet_g,
         "vodstvo": vodstvo_g,
@@ -380,9 +381,7 @@ def _sync_default() -> None:
     """Po přímém zápisu mista.json/svet.json/vodstvo.json přesyncuj DB zrcadlo."""
     from ..ingest.importer import Importer
     imp = Importer()
-    imp._mista()
-    imp._geo("svet", MAPY / "svet.json")
-    imp._geo("vodstvo", MAPY / "vodstvo.json")
+    imp.ingest_map_geometry()
     imp.con.commit()
 
 

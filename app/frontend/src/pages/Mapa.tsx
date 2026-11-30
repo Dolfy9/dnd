@@ -583,7 +583,7 @@ export default function Mapa() {
         <div ref={ref} className={"absolute inset-0" + (crop ? " mapa-vyrez" : "")} />
         {atlasEditor && mapRef.current && mapData.current && <WorldEditor key={mapId} id={mapId} map={mapRef.current}
           geo={{ sirka: mapData.current.sirka, vyska: mapData.current.vyska, ...mapData.current.svet }}
-          places={mapData.current.mista_raw} bridge={editorBridge} onClose={(saved) => {
+          places={mapData.current.mista_raw} corrections={mapData.current.presuny ?? []} bridge={editorBridge} onClose={(saved) => {
             setAtlasEditor(false);
             if (saved) window.location.reload();
           }} />}

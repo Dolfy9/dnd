@@ -3,7 +3,18 @@ import type { WorldPlace } from "./places";
 export type Point = [number, number];
 export type Territory = { nazev: string; body?: Point[][]; pozn?: string; _uzemi?: string; barva?: string };
 export type Area = { typ: string; body: Point[]; zdroj?: string };
-export interface WorldGeometry { sirka: number; vyska: number; pevnina?: Area[]; zeme?: Territory[]; oblasti?: Area[] }
+export type WorldSymbol = { typ: string; pozn?: string; x: number; y: number };
+export interface WorldGeometry { sirka: number; vyska: number; pevnina?: Area[]; zeme?: Territory[]; oblasti?: Area[]; symboly?: WorldSymbol[] }
+export type Correction = {
+  vrstva: "mista" | "symboly"; nazev: string; typ: string; puvodni: Point; nova: Point; duvod: string; vzdalenost: number;
+};
+export const samePoint = ([x, y]: Point, [xx, yy]: Point) => x === xx && y === yy;
+
+export function correctionTarget(entry: Correction, records: readonly (WorldSymbol & { nazev?: string })[], point: Point) {
+  const matches = records.flatMap((r, i) => r.typ === entry.typ &&
+    (entry.vrstva === "mista" ? r.nazev : r.pozn) === entry.nazev && samePoint([r.x, r.y], point) ? [i] : []);
+  return matches.length === 1 ? matches[0] : -1;
+}
 export type Finding = { index: number; issues: string[]; actual: string[]; expected?: string; proposal?: Point };
 type Contains = (x: number, y: number) => boolean;
 

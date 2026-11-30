@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 from fastapi import Request
 
 from app import security
+from app.api import map_api
 from app.main import app
 from app.config import ROOT
 
@@ -91,6 +92,15 @@ def test_player_filter(editor, player, tmp_map):
     assert m["steny"][0]["typ"] == "wall"          # secret → wall
     assert [o["id"] for o in m["objekty"]] == ["o2"]
     assert m.get("kresby", []) == []
+
+
+def test_atlas_correction_log_is_editor_only(editor, player, tmp_path, monkeypatch):
+    monkeypatch.setattr(map_api, "MAPY", tmp_path)
+    entry = {"vrstva": "symboly", "typ": "pristav", "nazev": "Přístaviště", "puvodni": [1, 2],
+             "nova": [2, 2], "vzdalenost": 1, "duvod": "Kotva ve vodě"}
+    (tmp_path / "presuny_atlasu.json").write_text(json.dumps([entry]), encoding="utf-8")
+    assert editor.get("/api/map/data").json()["presuny"] == [entry]
+    assert player.get("/api/map/data").json()["presuny"] == []
 
 
 def test_image_validation(editor, tmp_map):

@@ -7,8 +7,8 @@ import { CommandPalette, EditorDialog, ToolRail } from "../mapeditor/components/
 import type { EditorTool } from "../mapeditor/components/EditorChrome";
 import "../mapeditor/editor.css";
 import "../mapeditor/editorPro.css";
-import { createWorldAudit } from "./audit";
-import type { Point, Territory, WorldGeometry } from "./audit";
+import { correctionTarget, createWorldAudit, samePoint } from "./audit";
+import type { Correction, Point, Territory, WorldGeometry } from "./audit";
 import { addStep, applyPosition, baseSignature, dirty, emptyDraft, newHistory, redo, restoreDraft, undo } from "./draft";
 import { placeIcon } from "./places";
 import type { WorldPlace } from "./places";
@@ -25,15 +25,15 @@ export interface WorldEditorBridge {
   selectPlace: (p: WorldPlace) => void;
   selectTerritory: (name: string) => void;
 }
-type Props = { id: string; map: L.Map; geo: WorldGeometry; places: WorldPlace[];
+type Props = { id: string; map: L.Map; geo: WorldGeometry; places: WorldPlace[]; corrections: Correction[];
   bridge: MutableRefObject<WorldEditorBridge | null>; onClose: (saved: boolean) => void };
 const translate = (rings: Point[][], [dx, dy]: Point): Point[][] =>
   rings.map(ring => ring.map(([x, y]) => [x + dx, y + dy]));
 const moveTerritory = (item: Territory, offset?: Point) =>
   offset && item.body ? { ...item, body: translate(item.body, offset) } : item;
 
-export default function WorldEditor({ id, map, geo, places, bridge, onClose }: Props) {
-  const [source, setSource] = useState({ places, territories: geo.zeme ?? [] });
+export default function WorldEditor({ id, map, geo, places, corrections, bridge, onClose }: Props) {
+  const [source, setSource] = useState({ places, territories: geo.zeme ?? [], symbols: geo.symboly ?? [] });
   const signature = useMemo(() => baseSignature(source), [source]);
   const key = `world-map-draft:${id}`;
   const [history, setHistory] = useState(() => newHistory(restoreDraft(key, signature)));
@@ -171,9 +171,17 @@ export default function WorldEditor({ id, map, geo, places, bridge, onClose }: P
         marker.setLatLng(toLL([Math.min(w - 1, Math.max(0, Math.round(ll.lng))), Math.min(h - 1, Math.max(0, Math.round(h - ll.lat)))]));
       });
     }
+    for (const [index, point] of Object.entries(draft.symbols)) {
+      const symbol = source.symbols[Number(index)];
+      if (!symbol) continue;
+      const original = toLL([symbol.x, symbol.y]), proposed = toLL(point);
+      L.polyline([original, proposed], { color: "#fff0af", dashArray: "5 5", weight: 2.5, interactive: false }).addTo(group);
+      L.circleMarker(original, { radius: 13, color: "#f5d79b", fill: false, dashArray: "3 3", interactive: false }).addTo(group);
+      L.circleMarker(proposed, { radius: 10, color: "#89f2e6", fill: false, interactive: false }).addTo(group);
+    }
     return () => { group.remove(); };
   // Výběr, konec tažení a historie mění vrstvy; průběžná aktualizace panelu ne.
-  }, [map, tab, territory, country, offset, selected, draft.positions, source.places, h, w, saving]);
+  }, [map, tab, territory, country, offset, selected, draft.positions, draft.symbols, source.places, source.symbols, h, w, saving]);
 
   async function save() {
     if (!changed || saving) return;
@@ -182,17 +190,26 @@ export default function WorldEditor({ id, map, geo, places, bridge, onClose }: P
     try {
       const latest = await get<{ mista_raw: WorldPlace[]; svet: WorldGeometry }>(`/api/map/data${url}`);
       const moved = !!Object.keys(draft.positions).length;
+      const movedSymbols = !!Object.keys(draft.symbols).length;
       const editedTerritories = Object.keys(draft.notes).length || Object.keys(draft.offsets).length;
       if ((moved && baseSignature(latest.mista_raw) !== baseSignature(source.places)) ||
+          (movedSymbols && baseSignature(latest.svet.symboly ?? []) !== baseSignature(source.symbols)) ||
           (editedTerritories && baseSignature(latest.svet.zeme ?? []) !== baseSignature(source.territories))) {
         throw new Error("Mapa se mezitím změnila. Zkontroluj koncept v aktuální verzi před uložením.");
+      }
+      if (movedSymbols) {
+        const updated = source.symbols.map((symbol, i) => draft.symbols[i] ? { ...symbol, x: draft.symbols[i][0], y: draft.symbols[i][1] } : symbol);
+        await put(`/api/map/geo${url}`, { dataset: "svet", key: "symboly", items: updated });
+        setSource(s => ({ ...s, symbols: updated }));
+        setSaved(true);
+        setHistory(previous => newHistory({ ...previous.current, symbols: {} }));
       }
       if (moved) {
         const updated = source.places.map((p, i) => draft.positions[i] ? { ...p, x: draft.positions[i][0], y: draft.positions[i][1] } : p);
         await put("/api/map/soubor", { mapa: id, soubor: "mista.json", obsah: JSON.stringify({ mista: updated }) });
         setSource(s => ({ ...s, places: updated }));
         setSaved(true);
-        setHistory(newHistory({ ...draft, positions: {} }));
+        setHistory(previous => newHistory({ ...previous.current, positions: {} }));
       }
       if (editedTerritories) {
         const updated = source.territories.map((z, i) => moveTerritory(i in draft.notes ? { ...z, pozn: draft.notes[i] } : z, draft.offsets[i]));
@@ -296,6 +313,34 @@ export default function WorldEditor({ id, map, geo, places, bridge, onClose }: P
               </li>;
             })}
           </ol>
+          {!!corrections.length && <details className="world-audit-applied" open>
+            <summary>Schválené přesuny ({corrections.length})</summary>
+            <p>Vrácení zapíše původní polohu jen do konceptu. Uložený atlas změní až tlačítko Uložit.</p>
+            <ol className="world-audit-list">
+              {corrections.map((entry, i) => {
+                const places = entry.vrstva === "mista", key = places ? "positions" : "symbols";
+                const records = places ? source.places : source.symbols;
+                const applied = correctionTarget(entry, records, entry.nova);
+                const reverted = applied < 0 ? correctionTarget(entry, records, entry.puvodni) : -1;
+                const proposed = applied >= 0 ? draft[key][applied] : undefined;
+                const status = proposed ? (samePoint(proposed, entry.puvodni) ? "Vráceno v konceptu" : "Jiný návrh v konceptu")
+                  : applied >= 0 ? "Použito" : reverted >= 0 ? "Původní poloha" : "Poloha se mezitím změnila";
+                return <li key={i}>
+                  <b>{entry.nazev}</b>
+                  <small>{places ? "Místo" : "Ilustrace"} · {status}</small>
+                  <small>{entry.puvodni.join(", ")} → {entry.nova.join(", ")} · {entry.vzdalenost.toLocaleString("cs")} px</small>
+                  <small>{entry.duvod}</small>
+                  {applied >= 0 && <div>
+                    <button className="me-btn sm" aria-label={`Zobrazit: ${entry.nazev}`} onClick={() => map.panTo(toLL(proposed ?? entry.nova))}><LocateFixed size={14} /></button>
+                    <button className="me-btn sm" disabled={saving || !!proposed} onClick={() => {
+                      setHistory(old => addStep(old, applyPosition(old.current, applied, entry.nova, entry.puvodni, key)));
+                      map.panTo(toLL(entry.puvodni), { animate: false });
+                    }}>Vrátit přesun</button>
+                  </div>}
+                </li>;
+              })}
+            </ol>
+          </details>}
         </>}
         {changed && <button className="me-btn sm ghost world-editor-discard" disabled={saving} onClick={() => setDiscard(true)}>Zahodit místní koncept</button>}
       </div>
