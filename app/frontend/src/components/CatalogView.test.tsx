@@ -129,6 +129,14 @@ it("combines magic item families and rarity while keeping mundane gear separate"
   act(() => tree.unmount());
 });
 
+it("includes the base Potion of Healing under Common without assigning the whole family a rarity", () => {
+  const category = catalogCategory<CatalogValues>("item", row => row, row => String(row.nazev))!;
+  const healing = { nazev: "Potion of Healing", kategorie: "Potion", vzacnost: "" };
+  expect(category.item?.(healing)).toEqual({ magic: true, rarity: "Common", family: "Lektvary" });
+  expect(category.item?.({ ...healing, nazev: "Potions of Healing" })?.rarity).toBe("Různá vzácnost");
+  expect(category.item?.({ ...healing, vzacnost: "Rare" })?.rarity).toBe("Rare");
+});
+
 it("displays and sorts SRD and custom item weights and keeps false attunement values", () => {
   const custom = { name: "Custom", hmotnost: 2, naladeni: true };
   const srd = { name: "SRD", vaha: 10, attunement: false, naladeni: true };

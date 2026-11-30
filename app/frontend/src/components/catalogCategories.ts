@@ -9,7 +9,8 @@ const creatures: Record<string, string> = {
 
 type Definition = { label: string; keys: string[]; format?: (raw: string) => string };
 const itemKeys = ["kategorie", "druh", "typ"];
-const variableMagic = /^(ioun stone|spell scroll|potions? of healing|potion of giant strength)$/i;
+const variableMagic = /^(ioun stone|spell scroll|potions of healing|potion of giant strength)$/i;
+const baseRarities = new Map([["potion of healing", "Common"]]);
 const itemTypes: Record<string, string> = {
   weapon: "Magické zbraně", armor: "Magické zbroje", potion: "Lektvary", scroll: "Svitky",
   ring: "Prsteny", wand: "Hůlky, hole a žezla", staff: "Hůlky, hole a žezla", rod: "Hůlky, hole a žezla",
@@ -63,8 +64,8 @@ export function catalogCategory<T>(kind: string, data: (row: T) => CatalogValues
     order: kind === "monster" ? Object.values(creatures) : undefined,
     item: kind === "item" ? item => {
       const row = data(item);
-      const title = name?.(item) || "";
-      const rarity = fieldText(row.vzacnost);
+      const title = name?.(item).trim() || "";
+      const rarity = fieldText(row.vzacnost) || baseRarities.get(title.toLowerCase()) || "";
       const magic = !!rarity || variableMagic.test(title);
       const type = itemKeys.map(key => fieldText(row[key]).toLowerCase())
         .find(key => Object.prototype.hasOwnProperty.call(itemTypes, key));
