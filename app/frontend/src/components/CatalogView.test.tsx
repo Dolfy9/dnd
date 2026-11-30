@@ -5,6 +5,13 @@ import CatalogView, { sortCatalog } from "./CatalogView";
 
 afterEach(() => vi.unstubAllGlobals());
 
+it("sorts spell ranges by feet, placing special ranges sensibly in both directions", () => {
+  const items = ["1 mile", "500 feet", "Unlimited", "Touch", "Self (15-foot Cone)", "Sight", "60 ft.", "Special"];
+  const column = { label: "Dosah", value: (value: string) => value, sort: "distance" as const };
+  expect(sortCatalog(items, column, false)).toEqual(["Self (15-foot Cone)", "Touch", "60 ft.", "500 feet", "1 mile", "Sight", "Unlimited", "Special"]);
+  expect(sortCatalog(items, column, true)).toEqual(["Unlimited", "Sight", "1 mile", "500 feet", "60 ft.", "Touch", "Self (15-foot Cone)", "Special"]);
+});
+
 it("sorts fractions, levels, coin values and Czech names", () => {
   const sorted = (items: string[], sort?: "number" | "level" | "cost", desc = false) =>
     sortCatalog(items, { label: "Hodnota", value: x => x, sort }, desc);

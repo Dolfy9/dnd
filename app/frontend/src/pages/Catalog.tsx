@@ -100,7 +100,7 @@ const KINDS: Record<string, { label: string; api: string; cols: Col[]; rule?: st
       { label: "Úroveň", sort: "level", value: (r) => d(r, "uroven") },
       { label: "Škola", value: (r) => d(r, "skola") },
       { label: "Sesílání", value: (r) => d(r, "cas") },
-      { label: "Dosah", sort: "number", value: (r) => d(r, "dosah") },
+      { label: "Dosah", sort: "distance", value: (r) => d(r, "dosah") },
     ],
   },
   bestiar: {

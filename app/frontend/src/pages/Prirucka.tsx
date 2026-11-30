@@ -203,7 +203,7 @@ type MetaColumn = [string, string, CatalogColumn<Pol>["sort"]?];
 const listColumns: Record<string, MetaColumn[]> = {
   class: [["Hit Die", "hit_die", "number"]],
   subclass: [["Povolání", "trida"]],
-  spell: [["Úroveň", "uroven", "level"], ["Škola", "skola"], ["Sesílání", "cas"], ["Dosah", "dosah", "number"]],
+  spell: [["Úroveň", "uroven", "level"], ["Škola", "skola"], ["Sesílání", "cas"], ["Dosah", "dosah", "distance"]],
   item: [["Kategorie", "kategorie"], ["Vzácnost", "vzacnost"], ["Cena", "cena", "cost"]],
   monster: [["Typ", "typ"], ["CR", "cr", "number"], ["HP", "hp", "number"], ["AC", "ac", "number"]],
   species: [["Typ", "typ"], ["Velikost", "velikost"], ["Rychlost", "rychlost", "number"]],

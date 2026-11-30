@@ -6,7 +6,7 @@ import "./catalogView.css";
 export type CatalogColumn<T> = {
   label: string;
   value: (item: T) => unknown;
-  sort?: "number" | "level" | "cost";
+  sort?: "number" | "level" | "cost" | "distance";
 };
 export type CatalogEntry = {
   id: string;
@@ -22,13 +22,22 @@ export type CatalogEntry = {
 const collator = new Intl.Collator("cs", { numeric: true, sensitivity: "base" });
 const asText = (value: unknown): string => Array.isArray(value) ? value.join(", ") : String(value ?? "");
 const coin = { cp: .01, sp: .1, ep: .5, gp: 1, pp: 10 };
+const feet = { ft: 1, foot: 1, feet: 1, yd: 3, yard: 3, yards: 3, mi: 5280, mile: 5280, miles: 5280 };
 
 function magnitude(text: string, sort: CatalogColumn<unknown>["sort"]): number | undefined {
   if (sort === "level" && /^cantrip$/i.test(text)) return 0;
+  if (sort === "distance") {
+    if (/^self\b/i.test(text)) return 0;
+    if (/^touch\b/i.test(text)) return .5;
+    if (/^sight\b/i.test(text)) return Number.MAX_SAFE_INTEGER - 1;
+    if (/^unlimited\b/i.test(text)) return Number.MAX_SAFE_INTEGER;
+  }
   const match = text.match(/^(?:Level\s+)?([+-]?\d+(?:[.,]\d+)?)(?:\s*\/\s*(\d+))?(?:\s+(.*))?$/i);
   if (!match) return undefined;
   const [, number, denominator, unit] = match;
-  const factor = sort === "cost" && unit ? coin[unit.toLowerCase() as keyof typeof coin] : 1;
+  const unitKey = unit?.toLowerCase().replace(/\.$/, "");
+  const factor = sort === "cost" && unitKey ? coin[unitKey as keyof typeof coin]
+    : sort === "distance" && unitKey ? feet[unitKey as keyof typeof feet] : 1;
   const result = Number(number.replace(",", ".")) / (denominator ? Number(denominator) : 1) * factor;
   return Number.isFinite(result) ? result : undefined;
 }
@@ -39,6 +48,8 @@ export function sortCatalog<T>(items: T[], column: CatalogColumn<T>, descending:
     return { item, text, number: column.sort ? magnitude(text, column.sort) : undefined };
   }).sort((a, b) => {
     if (!a.text || !b.text) return Number(!a.text) - Number(!b.text);
+    if (column.sort === "distance" && (a.number === undefined) !== (b.number === undefined))
+      return Number(a.number === undefined) - Number(b.number === undefined);
     const order = a.number !== undefined && b.number !== undefined ? a.number - b.number
       : (Number(a.number === undefined) - Number(b.number === undefined)) || collator.compare(a.text, b.text);
     return descending ? -order : order;
