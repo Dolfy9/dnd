@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { correctionTarget, nearestPoint } from "./audit";
 import type { Correction } from "./audit";
-import { addStep, applyPosition, baseSignature, emptyDraft, newHistory, redo, restoreDraft, undo } from "./draft";
+import { addStep, applyPosition, baseSignature, emptyDraft, newHistory, redo, restoreDraft, serializeDraft, undo } from "./draft";
 
 vi.mock("leaflet", () => ({ default: {} }));
 import { placeKind, placeLabels } from "./places";
@@ -45,11 +45,20 @@ describe("local world editor history", () => {
     expect(applyPosition(after, 8, [10, 15], [10, 15])).toEqual(before);
   });
   it("does not apply a saved draft to reordered or modified source records", () => {
-    const signature = baseSignature([1, 2]);
+    const source = { places: [1, 2], territories: [], symbols: [] };
+    const signature = baseSignature(source);
     const draft = applyPosition(emptyDraft(), 1, [5, 7], [6, 7]);
     cache.set("atlas", JSON.stringify({ signature, draft }));
-    expect(restoreDraft("atlas", signature)).toEqual(draft);
-    expect(restoreDraft("atlas", baseSignature([2, 1]))).toEqual(emptyDraft());
+    expect(restoreDraft("atlas", source)).toEqual(draft);
+    expect(restoreDraft("atlas", { ...source, places: [2, 1] })).toEqual(emptyDraft());
+  });
+  it("restores each matching change even if another place or layer changed", () => {
+    const source = { places: [{ x: 1 }, { x: 2 }], territories: [{ name: "A" }], symbols: [] };
+    const draft = { ...emptyDraft(), positions: { 0: [5, 5], 1: [6, 6] }, notes: { 0: "poznámka" } } as const;
+    const editable = { ...draft, positions: { 0: [5, 5], 1: [6, 6] } } as Parameters<typeof serializeDraft>[1];
+    cache.set("atlas", serializeDraft(source, editable));
+    expect(restoreDraft("atlas", { ...source, places: [{ x: 3 }, { x: 4 }, { x: 1 }], territories: [] }))
+      .toEqual({ ...emptyDraft(), positions: { 2: [5, 5] } });
   });
   it("reverts only the matching approved illustration in an undoable draft", () => {
     const entry: Correction = { vrstva: "symboly", typ: "pristav", nazev: "Přístaviště",

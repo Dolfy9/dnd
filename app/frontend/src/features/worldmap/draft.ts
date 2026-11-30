@@ -32,10 +32,40 @@ export function baseSignature(value: unknown) {
   return `${s.length}:${h.toString(36)}`;
 }
 
-export function restoreDraft(key: string, signature: string): Draft {
+type DraftSource = { places: unknown[]; territories: unknown[]; symbols: unknown[] };
+const recordsFor = { positions: "places", symbols: "symbols", offsets: "territories", notes: "territories" } as const;
+
+export function serializeDraft(source: DraftSource, draft: Draft) {
+  const bases = Object.fromEntries((Object.keys(recordsFor) as (keyof Draft)[]).map(layer => [
+    layer, Object.fromEntries(Object.keys(draft[layer]).map(index => [index, JSON.stringify(source[recordsFor[layer]][Number(index)])])),
+  ]));
+  return JSON.stringify({ bases, draft });
+}
+
+export function restoreDraft(key: string, source: DraftSource): Draft {
   try {
     const saved = JSON.parse(localStorage.getItem(key) || "null");
-    if (saved?.signature === signature && saved.draft?.positions && saved.draft?.notes) return { ...emptyDraft(), ...saved.draft };
+    if (saved?.bases && saved.draft) {
+      return {
+        positions: restoreLayer("positions"), symbols: restoreLayer("symbols"),
+        offsets: restoreLayer("offsets"), notes: restoreLayer("notes"),
+      };
+    }
+    const { places, territories, symbols } = source;
+    if (saved?.signature === baseSignature({ places, territories, symbols }) && saved.draft?.positions && saved.draft?.notes) {
+      return { ...emptyDraft(), ...saved.draft };
+    }
+    function restoreLayer<K extends keyof Draft>(layer: K): Draft[K] {
+      const result: Draft[K] = {};
+      const candidates = source[recordsFor[layer]].map(record => JSON.stringify(record));
+      for (const [index, base] of Object.entries(saved.bases[layer] ?? {})) {
+        const match = candidates.indexOf(base as string);
+        if (match !== -1 && match === candidates.lastIndexOf(base as string) && index in (saved.draft[layer] ?? {})) {
+          result[match] = saved.draft[layer][index];
+        }
+      }
+      return result;
+    }
   } catch { /* */ }
   return emptyDraft();
 }

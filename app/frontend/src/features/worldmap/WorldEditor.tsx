@@ -9,7 +9,7 @@ import "../mapeditor/editor.css";
 import "../mapeditor/editorPro.css";
 import { correctionTarget, createWorldAudit, samePoint } from "./audit";
 import type { Correction, Point, Territory, WorldGeometry } from "./audit";
-import { addStep, applyPosition, baseSignature, dirty, emptyDraft, newHistory, redo, restoreDraft, undo } from "./draft";
+import { addStep, applyPosition, baseSignature, dirty, emptyDraft, newHistory, redo, restoreDraft, serializeDraft, undo } from "./draft";
 import { placeIcon } from "./places";
 import type { WorldPlace } from "./places";
 
@@ -34,10 +34,10 @@ const moveTerritory = (item: Territory, offset?: Point) =>
 
 export default function WorldEditor({ id, map, geo, places, corrections, bridge, onClose }: Props) {
   const [source, setSource] = useState({ places, territories: geo.zeme ?? [], symbols: geo.symboly ?? [] });
-  const signature = useMemo(() => baseSignature(source), [source]);
   const key = `world-map-draft:${id}`;
-  const [history, setHistory] = useState(() => newHistory(restoreDraft(key, signature)));
+  const [history, setHistory] = useState(() => newHistory(restoreDraft(key, source)));
   const draft = history.current, changed = dirty(draft);
+  const hadDraft = useRef(changed);
   const [tab, setTab] = useState("places");
   const [selected, setSelected] = useState<number>();
   const [country, setCountry] = useState<number>();
@@ -66,11 +66,12 @@ export default function WorldEditor({ id, map, geo, places, corrections, bridge,
 
   useEffect(() => {
     try {
-      if (changed) localStorage.setItem(key, JSON.stringify({ signature, draft }));
-      else localStorage.removeItem(key);
+      if (changed) localStorage.setItem(key, serializeDraft(source, draft));
+      else if (hadDraft.current) localStorage.removeItem(key);
+      hadDraft.current = changed;
       setLocalError(false);
     } catch { setLocalError(true); }
-  }, [key, signature, changed, draft]);
+  }, [key, source, changed, draft]);
 
   function selectPlace(index: number, focus = false) {
     const p = source.places[index];
