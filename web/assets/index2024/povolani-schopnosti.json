@@ -60,13 +60,43 @@
             "Když v Prime Bomb utratíš plný počet Reagents povolený tvojí úrovní, do účinku bomby se započtou ještě dva Reagents zdarma."
           ]
         ]
+      },
+      "Mutagenist": {
+        "url": "https://magehandpress.com/2025/02/mutagenist-5e2024/",
+        "schopnosti": [
+          [
+            3,
+            "Bonus Proficiencies",
+            "Získáš proficiency v Acrobatics a Athletics."
+          ],
+          [
+            3,
+            "Mutagens",
+            "Za Bonus Action si na minutu zvýšíš jeden atribut o 3 do maxima 23; další injekce původní účinek ukončí. STR: získáš přírodní zbraň pro Unarmed Strike (1d8 + STR nebo DEX, podle zbraně Bludgeoning, Piercing či Slashing). DEX: +10 ft Speed. CON: namísto zvýšení HP dostaneš Temporary HP ve výši své úrovně za každý bod, o který vzrostl CON modifier."
+          ],
+          [
+            6,
+            "Shared Mutagen",
+            "Za Bonus Action a 1 Reagent dej mutagen spojenci do 5 ft. Tvor může mít nanejvýš jeden mutagen a dalšího spojence můžeš ošetřit až po ukončení účinku u předchozího."
+          ],
+          [
+            10,
+            "Advanced Mutation",
+            "Při vlastní injekci zvol Hyperelastic (+5 ft reach a Advantage proti Grappled a Restrained), Mucilaginous (Climb Speed rovná Speed a pohyb po stěnách i stropech s volnýma rukama), nebo Polybrachia (jeden pár dalších plně funkčních rukou pro výbavu i Somatic komponenty, ale žádné akce navíc)."
+          ],
+          [
+            14,
+            "Mutated Blood",
+            "Jeden z atributů STR, DEX nebo CON stoupne o 2 do maxima 22; mutagen pro tento atribut má maximum 25. Po Long Rest smíš vybrat jiný atribut."
+          ]
+        ]
       }
     },
     "zaklad": {
       "1": {
         "Bombs": "Získáš proficienci a mastery Explode pro vlastní bomby. Zásah bombou z dosahu 30/90 ft působí 1d10 Fire + DEX modifier. Jednou za tah můžeš v Attack action zaměnit útok za výbuch v poloměru 5 ft kolem bodu do 30 ft. Tvorové uvnitř házejí DEX save (DC 8 + STR nebo DEX modifier + Proficiency Bonus). Při neúspěchu platí zranění bomby bez kladného modifieru, při úspěchu polovina.",
         "Reagents": "Začínáš se dvěma Reagents, maximální počet roste o dva za úroveň. Short Rest obnoví jeden, Long Rest všechny.",
-        "Potion Brewing": "Vaření za Reagents zabere 10 minut, třeba během Short Rest. Najednou můžeš mít tolik účinných lektvarů, kolik činí INT modifier (nejméně 1); bez využití propadnou po Long Rest. Během vaření lze existující lektvar rozložit a získat použité Reagents zpět do standardního maxima."
+        "Potion Brewing": "Vaření za Reagents zabere 10 minut, třeba během Short Rest. Najednou můžeš mít tolik účinných lektvarů, kolik činí INT modifier (nejméně 1); bez využití propadnou po Long Rest. Během vaření lze existující lektvar rozložit a získat použité Reagents zpět do standardního maxima. Od 1. úrovně: Potion of Climbing (1), Potion of Diminution (1), Potion of Growth (2), Potion of Healing (1), Potion of Resistance (1), Potion of Water Breathing (1). Čísla jsou ceny v Reagents."
       },
       "2": {
         "Prime Bomb": "Jednou za tah při zásahu či použití Explode přidej 1d10 zranění za každý utracený Reagent. Limity jsou 1 na 2. úrovni, 2 na 5., 3 na 9., 4 na 13. a 5 na 17. Explode může rozšířit svůj poloměr až o 5 ft za každý použitý Reagent.",
@@ -78,7 +108,7 @@
       },
       "4": {
         "Ability Score Improvement": "Získáš Ability Score Improvement nebo jiný feat, na který splňuješ podmínky. Další příležitosti jsou na úrovních 8, 12 a 16.",
-        "Potions": "Nové možnosti vaření se otevírají na úrovních 4, 8, 12 a 16. Cena závisí na receptu: například Potion of Greater Healing stojí dva Reagents od 4. úrovně, Potion of Superior Healing tři od 8. a Potion of Flying pět od 12."
+        "Potions": "Nově dostupné recepty na této úrovni: Potion of Greater Healing (2), Potion of Invisibility (2), Sovereign Glue (1 oz., 1), Universal Solvent (1 oz., 1). Čísla jsou ceny v Reagents."
       },
       "5": {
         "Discovery": "Vybereš objev podle předpokladů; další volby přijdou na úrovních 9, 13 a 17.",
@@ -89,7 +119,7 @@
       },
       "8": {
         "Ability Score Improvement": "Získáš Ability Score Improvement nebo jiný feat, na který splňuješ podmínky. Další příležitosti jsou na úrovních 8, 12 a 16.",
-        "Potions": "Nové možnosti vaření se otevírají na úrovních 4, 8, 12 a 16. Cena závisí na receptu: například Potion of Greater Healing stojí dva Reagents od 4. úrovně, Potion of Superior Healing tři od 8. a Potion of Flying pět od 12."
+        "Potions": "Nově dostupné recepty na této úrovni: Potion of Heroism (3), Potion of Hill Giant Strength (3), Potion of Superior Healing (3). Čísla jsou ceny v Reagents."
       },
       "9": {
         "Discovery": "Vybereš objev podle předpokladů; další volby přijdou na úrovních 9, 13 a 17."
@@ -99,7 +129,7 @@
       },
       "12": {
         "Ability Score Improvement": "Získáš Ability Score Improvement nebo jiný feat, na který splňuješ podmínky. Další příležitosti jsou na úrovních 8, 12 a 16.",
-        "Potions": "Nové možnosti vaření se otevírají na úrovních 4, 8, 12 a 16. Cena závisí na receptu: například Potion of Greater Healing stojí dva Reagents od 4. úrovně, Potion of Superior Healing tři od 8. a Potion of Flying pět od 12."
+        "Potions": "Nově dostupné recepty na této úrovni: Potion of Flying (5), Potion of Frost Giant Strength nebo Potion of Stone Giant Strength (4), Potion of Invulnerability (6). Čísla jsou ceny v Reagents."
       },
       "13": {
         "Discovery": "Vybereš objev podle předpokladů; další volby přijdou na úrovních 9, 13 a 17."
@@ -109,7 +139,7 @@
       },
       "16": {
         "Ability Score Improvement": "Získáš Ability Score Improvement nebo jiný feat, na který splňuješ podmínky. Další příležitosti jsou na úrovních 8, 12 a 16.",
-        "Potions": "Nové možnosti vaření se otevírají na úrovních 4, 8, 12 a 16. Cena závisí na receptu: například Potion of Greater Healing stojí dva Reagents od 4. úrovně, Potion of Superior Healing tři od 8. a Potion of Flying pět od 12."
+        "Potions": "Nově dostupné recepty na této úrovni: Potion of Fire Giant Strength (7), Potion of Speed (9). Čísla jsou ceny v Reagents."
       },
       "17": {
         "Discovery": "Vybereš objev podle předpokladů; další volby přijdou na úrovních 9, 13 a 17."
@@ -157,6 +187,62 @@
             "Bonus Action udělí spojencům do 30 ft, kteří tě slyší nebo vidí, Advantage na jejich příští D20 Test do začátku tvého dalšího tahu. Počet použití určuje CHA modifier, obnovuje je Long Rest."
           ]
         ]
+      }
+    },
+    "zaklad": {
+      "1": {
+        "Battle Tactics": "Manévry utrácejí Battle Dice: 2d6 na začátku, 3d6 od 5., 3d8 od 9., 4d8 od 13. a 5d8 od 17. úrovně. Všechny obnoví Initiative, Short Rest i Long Rest. Save DC = 8 + STR nebo DEX modifier + Proficiency Bonus.",
+        "Weapon Mastery": "Vyber dvě zbraně, se kterými máš proficienci; k oběma můžeš použít jejich mastery. Zbraně lze změnit po Long Rest."
+      },
+      "2": {
+        "Cohort": "Po osmihodinovém přijetí, které se vejde do Long Rest, získáš jednoho Cohorta dle zvoleného profilu. Ve střetu si každý cyklus určíš, zda hraje hned před tebou, či po tobě. Počítá tvůj CHA modifier k útokům a zranění, DC 8 + CHA modifier + Proficiency Bonus a používá tvůj Proficiency Bonus. Profil se zlepšuje na úrovních 5, 9, 13 a 18.",
+        "Fighting Style": "Vybereš Fighting Style feat. Při získání další úrovně tohoto povolání ho můžeš nahradit jiným Fighting Style featem."
+      },
+      "3": {
+        "Captain Subclass": "Zvolíš podpovolání; další vlastnosti z něj získáš na úrovních 6, 10 a 14."
+      },
+      "4": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "5": {
+        "Blitz": "Jednou ve svém tahu urči svého Cohorta nebo spojence do 60 ft, který tě vidí či slyší. Příjemce může za Reaction buď ujít až svou Speed, nebo jednou zaútočit zbraní či Unarmed Strike.",
+        "Cohort": "Po osmihodinovém přijetí, které se vejde do Long Rest, získáš jednoho Cohorta dle zvoleného profilu. Ve střetu si každý cyklus určíš, zda hraje hned před tebou, či po tobě. Počítá tvůj CHA modifier k útokům a zranění, DC 8 + CHA modifier + Proficiency Bonus a používá tvůj Proficiency Bonus. Profil se zlepšuje na úrovních 5, 9, 13 a 18."
+      },
+      "7": {
+        "Valiant Surge": "Když ty nebo Cohort způsobíte Critical Hit nebo snížíte HP nepřítele na 0, obnov jeden utracený Battle Die."
+      },
+      "8": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "9": {
+        "Cohort": "Po osmihodinovém přijetí, které se vejde do Long Rest, získáš jednoho Cohorta dle zvoleného profilu. Ve střetu si každý cyklus určíš, zda hraje hned před tebou, či po tobě. Počítá tvůj CHA modifier k útokům a zranění, DC 8 + CHA modifier + Proficiency Bonus a používá tvůj Proficiency Bonus. Profil se zlepšuje na úrovních 5, 9, 13 a 18."
+      },
+      "11": {
+        "Coordinated Strike": "Jednou za tah při zásahu zbraní v Attack action přidej 2d8 jejího typu zranění, pokud tentýž cíl utrpěl zranění od Cohorta od konce tvého minulého tahu."
+      },
+      "12": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "13": {
+        "Cohort": "Po osmihodinovém přijetí, které se vejde do Long Rest, získáš jednoho Cohorta dle zvoleného profilu. Ve střetu si každý cyklus určíš, zda hraje hned před tebou, či po tobě. Počítá tvůj CHA modifier k útokům a zranění, DC 8 + CHA modifier + Proficiency Bonus a používá tvůj Proficiency Bonus. Profil se zlepšuje na úrovních 5, 9, 13 a 18."
+      },
+      "15": {
+        "Lead by Example": "Když ty nebo Cohort způsobíte Critical Hit, dej Heroic Inspiration libovolným vybraným spojencům do 30 ft."
+      },
+      "16": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "17": {
+        "Teamwork Maneuvers": "Pokud manévrem cílíš na spojence, můžeš stejným Battle Die zasáhnout druhého spojence v dosahu."
+      },
+      "18": {
+        "Cohort": "Po osmihodinovém přijetí, které se vejde do Long Rest, získáš jednoho Cohorta dle zvoleného profilu. Ve střetu si každý cyklus určíš, zda hraje hned před tebou, či po tobě. Počítá tvůj CHA modifier k útokům a zranění, DC 8 + CHA modifier + Proficiency Bonus a používá tvůj Proficiency Bonus. Profil se zlepšuje na úrovních 5, 9, 13 a 18."
+      },
+      "19": {
+        "Epic Boon": "Získáš Epic Boon nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "20": {
+        "Legendary Commander": "Ihned po tahu jiného tvora přiděl sobě nebo spojenci do 60 ft, který tě vidí či slyší, jednu Legendary Action: jeden útok, Dash, Disengage, Dodge, Hide, Magic pro jeden cantrip nebo Utilize. Jeden tvor ji smí získat nejvýše jednou za kolo. Tři použití obnoví Short nebo Long Rest. Dash a Disengage potom trvají do konce příštího tahu příjemce."
       }
     }
   },
@@ -415,7 +501,7 @@
       },
       "2": {
         "Critical Shot": "Ranged weapon má Critical Hit při 19–20 na d20, od 9. úrovně při 18–20 a od 17. při 17–20.",
-        "Risk": "Manévry spotřebovávají Risk Dice. Začínáš se čtyřmi d8, na 6. úrovni máš pět d8, na 10. pět d10 a na 15. šest d10. Vše obnoví Short či Long Rest. Save DC manévru je 8 + DEX modifier + Proficiency Bonus."
+        "Risk": "Manévry spotřebovávají Risk Dice. Začínáš se čtyřmi d8, na 6. úrovni máš pět d8, na 10. pět d10 a na 15. šest d10. Vše obnoví Short či Long Rest. Save DC manévru je 8 + DEX modifier + Proficiency Bonus. Každý základní manévr stojí jeden Risk Die. Bite the Bullet: za Bonus Action dočasné HP ve výši hodu + úroveň Gunslinger. Blindfire: za Bonus Action Blindsight 30 ft do konce tahu. Dodge Roll: Bonus Action k pohybu až 15 ft bez Opportunity Attacks a příplatku za Difficult Terrain a k nabití držené Ranged weapon. Grazing Shot: jednou za tah po minutém ranged útoku bez akce zranění typu zbraně rovné hodu + DEX modifier (nejméně 1). Maverick Spirit: jednou za tah přičti kostku k neúspěšnému INT, WIS nebo CHA checku či save. Skin of Your Teeth: v Reaction na zásah viditelného tvora si zvyš AC proti tomuto zásahu o výsledek hodu."
       },
       "3": {
         "Gunslinger Subclass": "Zvolíš podpovolání a další schopnosti z něj získáš na 6., 10. a 14. úrovni."
@@ -497,6 +583,64 @@
           ]
         ]
       }
+    },
+    "zaklad": {
+      "1": {
+        "Ritualist": "Grimoire začíná se čtyřmi kouzly Investigator 1. úrovně a přidá dvě při každé nové úrovni povolání. Pro čtené Rituals používáš INT; označené Bonus Rituals se pro tebe počítají jako Ritual. Strop úrovně kouzel je 1, od 3. úrovně povolání 2, od 5. 3, od 7. 4, od 9. 5 a od 11. 6.",
+        "Weapon Mastery": "Vyber dvě zbraně, se kterými máš proficienci; k oběma můžeš použít jejich mastery. Zbraně lze změnit po Long Rest."
+      },
+      "2": {
+        "Expertise": "Na 2. úrovni vyber dvě dovednosti, v nichž už máš Proficiency; dostaneš v nich Expertise. Na 9. úrovni vyber další dvě.",
+        "Finisher": "Jednou za tah můžeš při způsobení zranění Bloodied cíli přidat 1d8 zranění typu zbraně, od 11. úrovně 2d8 a od 17. 3d8.",
+        "Rushed Incantation": "Kouzlo v grimoire běžně sesílané jako Action nebo Bonus Action můžeš seslat jako Bonus Action. Materiál není potřeba s výjimkou specifikované ceny alespoň 100 GP. Počet použití roste z 3 na 10 podle úrovně; Short Rest obnoví jedno, Long Rest všechna."
+      },
+      "3": {
+        "Investigator Subclass": "Zvolíš podpovolání; další vlastnosti z něj získáš na úrovních 6, 10 a 14.",
+        "Trinkets": "Podpovolání určí možnosti, z nichž při aktivaci vždy volíš jednu. Zpočátku dvě použití, na úrovních 5, 9, 13 a 17 přibývá po jednom; Short Rest obnoví jedno, Long Rest všechna."
+      },
+      "4": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "5": {
+        "Exploit Weakness": "Jednou za tah po útoku zbraní cíl do začátku tvého příštího tahu ztratí Resistance, včetně spouštěcího zásahu. Pro jeden typ zranění má při tomto zásahu Vulnerability, pokud vůči němu není Immune; zranění navíc z kouzel či jiných povolání se tím nezdvojnásobuje."
+      },
+      "7": {
+        "Holy Trinkets": "Každá volba stojí Bonus Action a jedno použití Trinkets, dosah 60 ft. Amulet of Warding přidá INT modifier (nejméně +1) k AC i saves do začátku tvého příštího tahu. Restorative Ankh vyléčí úroveň Investigator + INT modifier HP. Rune of Banishment po nezdařeném CHA save viditelný cíl dočasně odstraní do Ethereal Plane, kde má Speed 0 a Incapacitated; vrátí se na začátku tvého příštího tahu."
+      },
+      "8": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "9": {
+        "Expertise": "Na 2. úrovni vyber dvě dovednosti, v nichž už máš Proficiency; dostaneš v nich Expertise. Na 9. úrovni vyber další dvě."
+      },
+      "11": {
+        "Improved Finisher": "V Attack action na vlastním tahu může Finisher zasáhnout i cíl, který není Bloodied, za 1d8 navíc; od úrovně 17 za 2d8."
+      },
+      "12": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "13": {
+        "Enigma Arcane": "Každé vybrané kouzlo má jedno seslání bez slotu za Long Rest: na úrovni 13 z Mirage Arcane, Plane Shift, Reverse Gravity, Sequester nebo Teleport; na 15. z Antimagic Field, Glibness, Maze nebo Mind Blank; na 17. z Astral Projection, Gate nebo Weird."
+      },
+      "15": {
+        "Enigma Arcane": "Každé vybrané kouzlo má jedno seslání bez slotu za Long Rest: na úrovni 13 z Mirage Arcane, Plane Shift, Reverse Gravity, Sequester nebo Teleport; na 15. z Antimagic Field, Glibness, Maze nebo Mind Blank; na 17. z Astral Projection, Gate nebo Weird."
+      },
+      "16": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "17": {
+        "Enigma Arcane": "Každé vybrané kouzlo má jedno seslání bez slotu za Long Rest: na úrovni 13 z Mirage Arcane, Plane Shift, Reverse Gravity, Sequester nebo Teleport; na 15. z Antimagic Field, Glibness, Maze nebo Mind Blank; na 17. z Astral Projection, Gate nebo Weird.",
+        "Improved Finisher": "V Attack action na vlastním tahu může Finisher zasáhnout i cíl, který není Bloodied, za 1d8 navíc; od úrovně 17 za 2d8."
+      },
+      "18": {
+        "Supernatural Resolve": "Máš Advantage na saves proti kouzlům a dalším magickým účinkům, ne však při Incapacitated."
+      },
+      "19": {
+        "Epic Boon": "Získáš Epic Boon nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "20": {
+        "Spellbinder": "Pět kouzel Investigator z vlastního grimoire na úrovni 1–3 s časem Action či Bonus Action lze sesílat přes Rushed Incantation bez spotřeby použití a bez čtení. Po Long Rest můžeš jedno vyměnit."
+      }
     }
   },
   "Necromancer": {
@@ -530,6 +674,51 @@
             "Navíc k Lichdom získáš Resistance na Bludgeoning, Piercing a Slashing a tři útoky v Attack action. Necrotic damage z Charnel Touch a tvých Necromancer spellů obchází Resistance i Immunity."
           ]
         ]
+      }
+    },
+    "zaklad": {
+      "1": {
+        "Spellcasting": "INT určuje sesílání. Začínáš se třemi cantripy, čtyřmi připravenými kouzly 1. úrovně a dvěma sloty; na úrovních 4 a 10 přibývá po cantripu. Po Long Rest máš znovu sloty a můžeš obměnit připravená kouzla.",
+        "Charnel Touch": "Po Long Rest máš 5 bodů za úroveň Necromancer. Za Magic action utratíš až pětinásobek Proficiency Bonusu a zkusíš melee spell attack; při zásahu způsobíš podle bodů Necrotic damage. Svého Undead můžeš místo toho léčit o utracené body bez hodu."
+      },
+      "2": {
+        "Thralls": "Za 10 minut včetně Short Rest můžeš do 30 ft oživit pozůstatky Small či Medium Humanoids. Všichni thrallové se řídí bez akce, hrají před tebou či po tobě, sdílejí jednu Bonus Action a jednu Reaction a používají tvůj spell attack modifier i DC. Kapacita roste z jednoho na šest, povolené CR z 1/4 na 4 podle úrovně. Magic action může tvé pouto ukončit.",
+        "Dead Space": "Vybraný předmět spojuje úložiště pro nejvýše dvanáct mrtvých těl, kosterních hromad nebo Undead nejvýše Medium; ukládání a vyjímání je Magic action. Výměna předmětu vyžaduje hodinový rituál, který lze provést při Short Rest."
+      },
+      "3": {
+        "Necromancer subclass": "Zvolíš podpovolání; další vlastnosti z něj získáš na úrovních 6, 10 a 20.",
+        "Dark Arcana": "Za Bonus Action a jeden slot obnov Charnel Touch o INT modifier + 1d8 za každou úroveň slotu, nejvýše do kapacity."
+      },
+      "4": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "5": {
+        "Animate Dead": "Animate Dead je trvale připravené a místo minuty jej sesíláš za Action; navíc tak můžeš vytvořit Spirit.",
+        "Critical Spellcasting": "Spell attack kriticky zasáhne na 19–20. Přirozená 1 při save proti tvému kouzlu znamená automatický neúspěch a pro dotyčného dvojnásobný počet kostek zranění, pokud kouzlo zraňuje."
+      },
+      "7": {
+        "Improved Thralls": "Thrallové dostanou nulu místo poloviny zranění při úspěšném save a polovinu při neúspěšném. Jejich Bludgeoning, Piercing či Slashing můžeš změnit na Necrotic. Nemohou být Charmed, Frightened ani turned."
+      },
+      "8": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "12": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "14": {
+        "Improved Critical Spellcasting": "Critical Failure při save proti tvým kouzlům nastává na 1–2, zatímco spell attack kriticky zasahuje na 18–20."
+      },
+      "16": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "18": {
+        "Undying Servitude": "Při poklesu thralla na 0 HP můžeš Reaction ponechat 1 HP a obnovit další HP rovné dvojnásobku úrovně Necromancer. Obnoví Long Rest nebo slot 3+ utracený bez akce."
+      },
+      "19": {
+        "Epic Boon": "Získáš Epic Boon nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "20": {
+        "Lichdom": "Třicetidenním rituálem připoutáš duši k Spirit Jar a staneš se Undead odolným vůči účinkům, které Undead zahánějí; získáš Truesight na 120 ft a bonusy podpovolání. Při 0 HP se tělo rozpadne, za 1d4 + 1 dní vznikne bez výbavy do 5 ft od nádoby s plnými HP."
       }
     }
   },
@@ -565,6 +754,63 @@
           ]
         ]
       }
+    },
+    "zaklad": {
+      "1": {
+        "Secret": "Zvol jednu minulost. Avenger: CON k Initiative (nejméně +1), proti až pěti jmenovaným tvorům +1d8 k zásahu. Cursed: vybraný magický předmět musí být do 5 ft, jinak máš Disadvantage na D20 Tests. Dying: při Initiative můžeš snížit HP na polovinu maxima, máš Advantage na Death Saving Throws. Faction Agent: Expertise i Proficiency v jedné dovednosti, jeden nástroj a jazyk. False Identity: Disguise Self bez slotu či komponent, jen pro druhou identitu; jeden zvolený klam bez Deception checku. Fugitive: +5 ft Speed, jednou za tah Disadvantage na příchozí Opportunity Attack. Heretic: Arcana, Religion a dva Warlock cantripy (INT, WIS nebo CHA). Monstrous: Darkvision 60 ft nebo +60 ft, v Bloodied velikost Large a Advantage na STR checks/saves. Nobility: History, Persuasion a Influence jako Bonus Action.",
+        "Battle Tactics": "Začínáš se 2d6 Battle Dice a třemi manévry; kapacita roste až na 8d12 a deset manévrů. Všechny kostky obnoví Initiative nebo Short či Long Rest. Save DC = 8 + STR nebo DEX modifier + Proficiency Bonus. Při nové úrovni můžeš jeden manévr vyměnit.",
+        "Weapon Mastery": "Začínáš se dvěma mastery, na 4. a 10. úrovni kapacita vzroste o jednu."
+      },
+      "2": {
+        "Breather": "Za Action utratíš jeden Hit Point Die a obnovíš hod + CON modifier HP, nejméně 1.",
+        "Desperate Attack": "V Bloodied máš Advantage na attack rolls."
+      },
+      "3": {
+        "Vagabond Subclass": "Zvolíš podpovolání; další vlastnosti z něj získáš na úrovních 6, 10 a 14.",
+        "Overexertion": "Když nemáš Battle Dice, můžeš čerpat jednu kostku rovnou do manévru nebo schopnosti Vagabond; cena je její hod v Necrotic, mimo Resistance, Immunity a Temporary HP."
+      },
+      "4": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "5": {
+        "Extra Attack": "Při Attack action ve svém tahu můžeš zaútočit dvakrát místo jednou."
+      },
+      "7": {
+        "Mettle": "Pokud CON save běžně půlí zranění, úspěch ho zde zcela vyruší a neúspěch sníží na polovinu. Neplatí při Incapacitated."
+      },
+      "8": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "9": {
+        "Last Stand": "Jednou za Long Rest můžeš proti poklesu na 0 HP bez okamžité smrti zůstat na 1 HP a obnovit další dvojnásobek úrovně Vagabond."
+      },
+      "11": {
+        "Desperate Fury": "V Bloodied působí zásahy zbraní i Unarmed Strike dalších 1d8 zranění stejného typu."
+      },
+      "12": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "13": {
+        "Tenacity": "Neúspěšný save proti stavu můžeš zopakovat za jeden Battle Die přičtený k novému hodu. Druhý výsledek je závazný."
+      },
+      "15": {
+        "Desperate Survival": "V Bloodied kritické zásahy proti tobě místo zásahu minou, pokud nejsi Incapacitated."
+      },
+      "16": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "17": {
+        "Deft Maneuver": "V každém svém tahu získáš jednu Bonus Action navíc použitelnou jen na manévr."
+      },
+      "18": {
+        "Wayworn": "Pro schopnosti Vagabond se stále počítáš jako Bloodied."
+      },
+      "19": {
+        "Epic Boon": "Získáš Epic Boon nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "20": {
+        "Martial Recovery": "Bonus Action obnoví všechny Battle Dice. Jednou za Short nebo Long Rest."
+      }
     }
   },
   "Warden": {
@@ -599,6 +845,63 @@
           ]
         ]
       }
+    },
+    "zaklad": {
+      "1": {
+        "Fighting Style": "Vybereš Fighting Style feat. Při získání další úrovně tohoto povolání ho můžeš nahradit jiným Fighting Style featem.",
+        "Sentinel’s Stand": "Vyber Stalwart Spirit (proficiency v jednom save), Steadfast Toughness (+CON modifier a úroveň Warden k maximálním HP) nebo Tower Shield (Shield dává +3 AC, od 10. +4). Volbu lze měnit při nové úrovni.",
+        "Weapon Mastery": "Vybereš mastery dvou Simple nebo Martial Melee weapons. Na 4. a 10. úrovni přibude po jedné. Po Long Rest můžeš jednu vyměnit."
+      },
+      "2": {
+        "Guardian Tactics": "Bonus Action vybere Block (viditelný spojenec do 5 ft může používat tvé vyšší AC), Challenge (nepřítel, který tě vnímá, má do 5 ft Disadvantage proti jiným tvorům), nebo Grasp (v 5ft Emanation se tvor nevzdálí dobrovolně bez Disengage). Trvá do začátku tvého příštího tahu nebo do Incapacitated.",
+        "Unyielding Resolve": "V Bloodied získáš Resistance vůči Bludgeoning, Piercing a Slashing."
+      },
+      "3": {
+        "Warden Subclass": "Zvolíš podpovolání; další vlastnosti z něj získáš na úrovních 6, 10 a 17."
+      },
+      "4": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "5": {
+        "Extra Attack": "Při Attack action ve svém tahu můžeš zaútočit dvakrát místo jednou.",
+        "Interrupt": "Proti nepříteli do 5 ft můžeš před jakýmkoli D20 Test použít Reaction a zrušit jednu složku akce, jako je jeden útok z Multiattack. Použití 3, od úrovní 9/13/17 postupně 4/5/6. Short Rest vrátí jedno a Long Rest všechna."
+      },
+      "7": {
+        "Mettle": "Pokud CON save běžně půlí zranění, úspěch ho zde zcela vyruší a neúspěch sníží na polovinu. Neplatí při Incapacitated."
+      },
+      "8": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "9": {
+        "Survive": "Jednou do Long Rest můžeš při poklesu na 0 HP bez okamžité smrti namísto toho zůstat na 1 HP a obnovit dvojnásobek úrovně Warden."
+      },
+      "11": {
+        "Sentinel’s Strike": "Po Long Rest zvol Interdict (melee útok při Interrupt a jedno Interrupt při Initiative), Shield Slam (jednou za tah po zásahu zblízka v Attack action s nasazeným Shieldem 1d8 + bonus Shieldu k AC jako Bludgeoning), nebo Sweep (místo dvou útoků jednou na každého zvoleného tvora do 5 ft při Attack action s Melee weapon)."
+      },
+      "12": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "13": {
+        "Font of Life": "Na začátku svého tahu můžeš bez akce ukončit Blinded, Charmed, Deafened, Frightened, Paralyzed, Poisoned, Stunned nebo Restrained. Dvě použití; Short Rest obnoví jedno a Long Rest obě."
+      },
+      "14": {
+        "Extended Tactics": "Dosah Block a Challenge i poloměr Grasp se zvětší z 5 ft na 10 ft."
+      },
+      "15": {
+        "Improved Resolve": "V Bloodied odoláš všem typům zranění kromě Force, Necrotic, Psychic a Radiant."
+      },
+      "16": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "18": {
+        "Sentinel’s Soul": "Po Long Rest vyber All-Seeing (Blindsight 30 ft nebo +30 ft), Fortified (útoky proti tobě nemají Advantage mimo Incapacitated), nebo Unstoppable (pohyb skrz tvory bez příplatku, bez zastavení v jejich prostoru; při vstupu srazíš stejně velké a menší tvory do Prone)."
+      },
+      "19": {
+        "Epic Boon": "Získáš Epic Boon nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "20": {
+        "Legendary Resistance": "Třikrát za Long Rest můžeš po neúspěšném save zvolit úspěch."
+      }
     }
   },
   "Warmage": {
@@ -632,6 +935,50 @@
             "Jednou za tah můžeš u zranění Warmage cantripem změnit jednu jeho kostku na maximum."
           ]
         ]
+      }
+    },
+    "zaklad": {
+      "1": {
+        "Spellcasting": "Sesíláš cantripy s INT. Začínáš se čtyřmi z vlastní nabídky, další získáš podle tabulky až do deseti. Při nové úrovni můžeš volbu cantripu obměnit.",
+        "Arcane Initiation": "Z původu získáš dva cantripy a jednu proficienci: Adventurer (Mage Hand, Ray of Frost; Perception), Arcane Event (Acid Splash, Message; Insight), Circus Performer (Minor Illusion, Starry Wisp; Acrobatics), Mercenary (Mending, True Strike; Athletics), Temple Initiate (Sacred Flame, Spare the Dying; Religion), Tower Apprentice (Prestidigitation, Shocking Grasp; Arcana), Self-Taught (Fire Bolt, Light; jedna volná dovednost) nebo Survivalist (Druidcraft, Shillelagh; Survival).",
+        "Warmage Edge": "Jednou za tah přidej INT modifier do jednoho hodu na zranění Warmage cantripu, pokud už tam není. Kostky navíc: 1 od úrovně 5, 2 od 11., 3 od 17. a 4 na 20."
+      },
+      "2": {
+        "Reliable Cantrip": "Minutý útok cantripem nebo úspěšný save cíle způsobí nejnižší možné zranění místo nuly; další účinky se neuplatní. Warmage Edge lze přidat v minimální hodnotě, ne však spouštět Warmage Tricks.",
+        "Warmage Tricks": "Zvol dva triky splňující předpoklady, další přibývají až na deset. Při nové úrovni můžeš jeden vyměnit; jeden trik nelze zvolit vícekrát."
+      },
+      "3": {
+        "Warmage Subclass": "Zvolíš podpovolání; další vlastnosti z něj získáš na úrovních 7, 10, 15 a 18."
+      },
+      "4": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "5": {
+        "Arcane Surge": "Jednou ve svém tahu můžeš zdvojnásobit kostky zraňujícího Warmage cantripu, nebo je při Critical Hit ztrojnásobit proti obvyklému počtu před kritikou. Dvě použití, od 11. úrovně tři; Short Rest obnoví jedno, Long Rest všechna."
+      },
+      "6": {
+        "Tactical Insight": "Ke všem saves proti magii kromě INT saves přičti INT modifier (nejméně +1)."
+      },
+      "8": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "11": {
+        "Arcane Surge Improvement": "Kapacita Arcane Surge se zvýší ze dvou na tři použití."
+      },
+      "12": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "14": {
+        "Strategic Deflection": "Při save proti zraňujícímu kouzlu můžeš reagovat. Uspěješ-li, viditelný jiný tvor do 30 ft a v dosahu kouzla, klidně původní sesilatel, hází proti tvému spell save DC. Při neúspěchu dostane účinek jako původní cíl. Obnoví Short nebo Long Rest."
+      },
+      "16": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "19": {
+        "Epic Boon": "Získáš Epic Boon nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "20": {
+        "Master Warmage": "Když hodíš Initiative bez použití Arcane Surge, jedno se obnoví."
       }
     }
   },
@@ -737,6 +1084,64 @@
           ]
         ]
       }
+    },
+    "zaklad": {
+      "1": {
+        "Armor of Faith": "Anointed Armor dává Medium armor a při nošení zbroje dovolí počítat do AC WIS místo DEX. Unarmored Defense nastaví AC na 10 + DEX + WIS modifier i se Shieldem, pokud nenosíš zbroj.",
+        "Spellcasting": "Martyr sesílá připravená kouzla s WIS a za seslání utrácí použití i HP jako Radiant damage. Sloty 1–5 stojí 5, 10, 20, 30 a 40 zranění. Na začátku máš dvě připravená kouzla a dvě použití; maximální slot vzroste na 2. na 5. úrovni a pak na 3./4./5. na úrovních 9/13/17.",
+        "Weapon Mastery": "Vyber dvě zbraně, se kterými máš proficienci; k oběma můžeš použít jejich mastery. Zbraně lze změnit po Long Rest."
+      },
+      "2": {
+        "Miraculous Healing": "Bonus Action spotřebuje nejvýše polovinu úrovně Martyr (dolů) v Hit Point Dice. Za každou kostku obnovíš hod + CON modifier HP.",
+        "Reprisal": "Když tě zraní viditelný tvor do 5 ft, Reaction půlí zranění a tvor dostane zvolený Necrotic nebo Radiant 1d6; na 5., 11. a 17. úrovni přibude vždy 1d6."
+      },
+      "3": {
+        "Martyr Subclass": "Zvolíš podpovolání; další vlastnosti z něj získáš na úrovních 6, 14 a 18.",
+        "Sacrifice": "Po zranění Melee weapon nebo Unarmed Strike smíš Bonus Action zaplatit 5 Radiant za 10 Radiant cíli. Jednou za tah po neúspěšném D20 Test můžeš za 10 Radiant zvýšit hod o +5, bez ceny, pokud stejně neuspěješ. Cena ignoruje Resistance, Immunity i Temporary HP."
+      },
+      "4": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "5": {
+        "Extra Attack": "Při Attack action ve svém tahu můžeš zaútočit dvakrát místo jednou."
+      },
+      "7": {
+        "Sacrifice Foe": "Pokud útok vylepšený Sacrifice sníží HP nepřítele na 0, vynech vlastní Radiant cenu této schopnosti."
+      },
+      "8": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "9": {
+        "Divine Respite": "Jednou do Long Rest můžeš při Short Rest obnovit až 3 Hit Point Dice, od 13. úrovně 6 a od 17. 10."
+      },
+      "10": {
+        "Undying": "Pokud bys klesl na 0 HP, ale nezemřel rovnou, jednou za Long Rest můžeš setrvat na 1 HP a bez akce spustit Miraculous Healing."
+      },
+      "11": {
+        "Improved Sacrificial Strike": "U Sacrificial Strike můžeš za 10 vlastního Radiant způsobit dalších 20 Radiant. Od 17. úrovně první použití ve tvém tahu nevyžaduje Bonus Action."
+      },
+      "12": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "13": {
+        "Divine Respite": "Jednou do Long Rest můžeš při Short Rest obnovit až 3 Hit Point Dice, od 13. úrovně 6 a od 17. 10."
+      },
+      "15": {
+        "March Unto Destiny": "Nedostáváš Exhaustion za nedostatek jídla ani vody a nemůžeš být Paralyzed, Petrified ani Stunned."
+      },
+      "16": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "17": {
+        "Divine Respite": "Jednou do Long Rest můžeš při Short Rest obnovit až 3 Hit Point Dice, od 13. úrovně 6 a od 17. 10.",
+        "Improved Sacrificial Strike": "U Sacrificial Strike můžeš za 10 vlastního Radiant způsobit dalších 20 Radiant. Od 17. úrovně první použití ve tvém tahu nevyžaduje Bonus Action."
+      },
+      "19": {
+        "Epic Boon": "Získáš Epic Boon nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "20": {
+        "Final Martyrdom": "Magic action spustí 10 minut Advantage na D20 Tests a Immunity vůči zranění a stavům mimo Grappled, Invisible, Prone a Unconscious. Můžeš seslat Wish jednou bez slotu a bez jeho obvyklé zátěže. Na konci zemřeš, bez možnosti oživení; smrti může zabránit jen Clericův Divine Intervention."
+      }
     }
   },
   "Witch": {
@@ -770,6 +1175,124 @@
             "Při sesílání Witch spellu úrovně 1+ s Acid, Cold, Fire, Lightning nebo Thunder damage utratíš další slot stejné či vyšší úrovně. Kouzlo na tahu seslání udělí maximální zranění. Jednou za Long Rest."
           ]
         ]
+      }
+    },
+    "zaklad": {
+      "1": {
+        "Spellcasting": "Sesíláš s CHA; jako focus slouží Arcane Focus. Začínáš se dvěma cantripy a dvěma připravenými kouzly. Na nové úrovni lze vyměnit jeden cantrip a jedno připravené kouzlo. Sloty obnoví Long Rest, počet volných příprav roste až na 22.",
+        "Witch’s Curse": "Vyber jednu kletbu. Burned: Fire Resistance, Produce Flame navíc. Drowned: dýchání pod vodou, Swim Speed rovná Speed. Feral: Survival a bez zbroje AC 13 + DEX. Hideous: Intimidation a při Initiative zastrašení viditelného cíle do 30 ft proti WIS save. Hollow: při doražení nepřítele tebou či familiarem Temporary HP rovné CHA modifier + úroveň, nejméně 1. Infested: Beasts mají Disadvantage proti tobě; od úrovně 2 může být familiar Swarm of Insects nebo Swarm of Rats. Loveless: Immunity vůči Charmed. Possessed: jedno připravené kouzlo navíc, od 3. úrovně dvě a od 5. tři. Starving: žádný Exhaustion z hladu či žízně, Poison Resistance a obrana proti Poisoned. Visions: CHA modifier k Initiative (nejméně +1). Whispers: Telepathy 60 ft.",
+        "Hexes": "Dva Hex cantripy nad běžný limit, třetí na úrovni 4 a čtvrtý na 10. Při každé úrovni můžeš jeden vyměnit."
+      },
+      "2": {
+        "Cackle": "Za Bonus Action s Verbal složkou prodluž jeden Hex o kolo, pokud je cíl v dosahu Hexu.",
+        "Familiar": "Find Familiar je trvale připravené, trvá 10 minut a nevyžaduje slot ani komponenty. Familiar má navíc dvojnásobek úrovně Witch v HP a využije tvé spell attack, DC a Proficiency Bonus. Hraje hned před tebou či po tobě. Za Action či Bonus Action mu jednou za tah povelíš k jednomu útoku. Pokud je do 100 ft, může Reaction doručit kouzlo s dosahem jiným než Self ze své pozice. Vedle běžných forem lze zvolit Death Snail, Flying Book, Homunculus, Mock, Moon Jelly, Pet Rock, Pseudodragon bez Sting, Rag Doll, Tin Soldier nebo Winter Wolf Pup."
+      },
+      "3": {
+        "Witch Subclass": "Zvolíš podpovolání; další vlastnosti z něj získáš na úrovních 6, 10 a 14."
+      },
+      "4": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "5": {
+        "Insidious Spell": "Po neúspěšném save proti tvému Hexu má cíl Disadvantage na saves proti Witch spells do konce tvého dalšího tahu; obdobně neúspěch proti Witch spell dává stejný postih na Hexes."
+      },
+      "7": {
+        "Improved Familiar": "Familiar může zvolit Force namísto obvyklého typu při útoku. Přibývají formy Fright, Grep, Imp, Quasit, Sprite a Yarn Golem."
+      },
+      "8": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "9": {
+        "Hastened Hex": "Jednou za tah lze v Magic action, kterou sesíláš Hex, také seslat jeden ne-Hex Witch cantrip s časem Action."
+      },
+      "11": {
+        "Grand Hex": "Zvol jednu možnost na 11. úrovni, další na 13., 15. a 17. Při každém postupu můžeš jednu obměnit."
+      },
+      "12": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "13": {
+        "Grand Hex": "Zvol jednu možnost na 11. úrovni, další na 13., 15. a 17. Při každém postupu můžeš jednu obměnit."
+      },
+      "15": {
+        "Grand Hex": "Zvol jednu možnost na 11. úrovni, další na 13., 15. a 17. Při každém postupu můžeš jednu obměnit."
+      },
+      "16": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "17": {
+        "Grand Hex": "Zvol jednu možnost na 11. úrovni, další na 13., 15. a 17. Při každém postupu můžeš jednu obměnit."
+      },
+      "18": {
+        "Vengeful Curse": "Když viditelný nepřítel do 60 ft zraněním způsobí Bloodied tobě nebo viditelnému spojenci do 60 ft, Reaction mu dá Disadvantage na D20 Tests do konce tvého dalšího tahu. Obnoví Long Rest."
+      },
+      "19": {
+        "Epic Boon": "Získáš Epic Boon nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "20": {
+        "Hexmaster": "Když tvůj Hex dovoluje save, jeden cíl může automaticky neuspět. Počet použití je CHA modifier, nejméně jedno; všechna obnoví Long Rest."
+      }
+    }
+  },
+  "Craftsman": {
+    "zaklad": {
+      "1": {
+        "Expert Crafting": "Crafting Tools za 75 GP zastoupí libovolné Artisan’s Tools. Utilize může dodat vhodnou dosud nezapsanou nemagickou výbavu do 50 GP, ne však zbraně, zbroj ani Shield. Za Long Rest lze s nástroji a materiálem zpracovat nemagickou výbavu s cenou do desetinásobku úrovně Craftsman v GP; dražší kus rozlož mezi několik odpočinků.",
+        "Weapon Mastery": "Získáš mastery dvou Simple či Martial weapons; počet roste na tři na 4. a na čtyři na 10. úrovni. Po Long Rest můžeš jednu zbraň vyměnit.",
+        "Masterwork Weapons": "Po Long Rest upravíš zbraň s Crafting Tools a materiálem za 50+ GP. Bonus k útoku i zranění je +1, od 5. úrovně +2, od 11. +3 a od 17. +4; jiné bonusy téhož druhu se nesčítají. Připoj jednu mastery s odpovídajícími předpoklady. Jiný držitel získá polovinu bonusu zaokrouhlenou nahoru; pokud mastery ovládá, smí použít jen jednu za tah."
+      },
+      "2": {
+        "Fighting Style": "Vybereš Fighting Style feat. Při získání další úrovně tohoto povolání ho můžeš nahradit jiným Fighting Style featem.",
+        "Masterwork Armor": "Po Long Rest zpracuješ s Crafting Tools a materiálem za 50+ GP jednu zbroj, nikoli Shield. Tobě dává k AC polovinu Masterwork Bonusu zaokrouhlenou nahoru."
+      },
+      "3": {
+        "Craftsman Subclass": "Zvolíš podpovolání; další vlastnosti z něj získáš na úrovních 6, 10 a 14."
+      },
+      "4": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "5": {
+        "Extra Attack": "Při Attack action ve svém tahu můžeš zaútočit dvakrát místo jednou.",
+        "Folded Steel": "Po Long Rest můžeš s Crafting Tools změnit typ zranění Masterwork zbraně na Bludgeoning, Cold, Fire, Lightning, Piercing nebo Slashing, pokud se tím neporuší předpoklady její mastery."
+      },
+      "6": {
+        "Customize Armor": "Po Long Rest uprav jednu Masterwork zbroj. Cast-Off: svlékání za Utilize; Climbing a Diving: Climb nebo Swim Speed rovná Speed, u Diving i dýchání pod vodou; Integrated: integrovanou zbraň nebo Shield nelze vyrazit a Shield nasadíš či sundáš bez akce jednou ve svém tahu; Sleek: bez postihu za zbroj na DEX (Stealth)."
+      },
+      "7": {
+        "Fortify Arsenal": "Práce 10 minut, i v Short Rest: buď pět zbraní získá Advantage do prvního způsobeného zranění, nebo pět zbrojí přidá Resistance vůči Bludgeoning, Piercing a Slashing do prvního utrpěného zranění těchto typů."
+      },
+      "8": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "9": {
+        "Eye for Quality": "Identify a Locate Object sesíláš bez slotu a komponent. Identify zároveň prozradí tržní cenu předmětu v GP."
+      },
+      "11": {
+        "Weapon Enchantment": "Po Long Rest uprav Masterwork zbraň jedním efektem pro sebe: Blessed +1d4 Radiant, proti Fiend/Undead +1d10; Elemental +1d6 z Acid, Cold, Fire, Lightning či Thunder; Vampiric +1d4 Necrotic se stejnou obnovou HP při zásahu nepřítele; Venomous +1d8 Poison. Efekt trvá do náhrady."
+      },
+      "12": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "13": {
+        "Armor Enchantment": "Po Long Rest nastav na Masterwork zbroji jeden efekt pro sebe: Adamantine změní kritický zásah na běžný, Cloaking dává Hide jako Bonus Action a v boji Advantage na jeho DEX (Stealth), Resistance chrání proti zvolenému Acid, Cold, Fire, Lightning, Poison či Thunder, Winged dá Bonus Action Fly Speed rovnou Speed do konce tahu."
+      },
+      "15": {
+        "Fabrication": "Fabricate můžeš seslat bez slotu nebo komponent."
+      },
+      "16": {
+        "Ability Score Improvement": "Na úrovních 4, 8, 12 a 16 vybíráš Ability Score Improvement nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "17": {
+        "Improved Masterwork": "Weapon Enchantment uděluje dvě kostky namísto jedné. Zbraň může dostat třetí mastery a používat ji můžeš jen ty; zbraň musíš mít zvolenou ve Weapon Mastery."
+      },
+      "18": {
+        "Spellwrought Armor": "Ve zbroji Masterwork můžeš přidat svůj celý Masterwork Bonus k saves."
+      },
+      "19": {
+        "Epic Boon": "Získáš Epic Boon nebo jiný feat, jehož předpoklady splňuješ."
+      },
+      "20": {
+        "Magnum Opus": "Jednou vyrobíš předmět Very Rare nebo Legendary. Případné Attunement je okamžité, nepočítá se do limitu a ignoruje předpoklady; za tvého života se k němu jiní nenaladí. Na stejné pláni ho můžeš Bonus Action přivolat k sobě do ruky nebo na sebe."
       }
     }
   }

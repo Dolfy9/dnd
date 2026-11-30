@@ -1,7 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from app import catalog_images, db, prirucka
+from app import book_index, catalog_images, db, prirucka
 from app.main import app
 
 c = TestClient(app)
@@ -107,6 +107,19 @@ def test_index_class_mechanics_have_levels_and_subclass_sources_in_both_details(
     assert "<td>10</td><td><strong>Blast Shield</strong>" in catalog
     assert "https://magehandpress.com/2025/02/mad-bomber-5e2024/" in catalog
     assert "nejsou schválená vydavatelstvím Mage Hand Press" in catalog
+    assert "<summary>Mutagenist</summary>" in catalog
+    assert "<td>6</td><td><strong>Shared Mutagen</strong>" in catalog
+    assert "Potion of Speed (9)" in catalog
+
+
+def test_mage_hand_press_class_mechanics_cover_named_base_features():
+    publisher_classes = [row for row in book_index.entries("class") if row["vydavatel"] == "Mage Hand Press"]
+    assert len(publisher_classes) == 12
+    for row in publisher_classes:
+        mechanics = row["schopnosti_index"]["zaklad"]
+        for level, names in row["stupne"].items():
+            expected = {name for name in names.split(", ") if name.casefold() not in {"—", "subclass feature"}}
+            assert set(mechanics.get(level, {})) == expected, (row["nazev"], level)
 
 
 def test_monster_hunter_is_a_partner_class_without_seeded_category():
