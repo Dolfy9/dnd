@@ -43,6 +43,28 @@ Pro veřejný Vite preview nastav případně
 `__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=.preview.devinapps.com`.
 Watcher sleduje zápisy a přejmenování obsahu, nikoli samotné čtení.
 
+### Náhled obnovy obrysů států
+
+Když hranice v atlasu nesedí na zvýraznění, lze z aktuálních hranic a pobřeží
+připravit nové obrysy. Příkazy spusť z kořene repozitáře:
+
+```sh
+python -m pip install "shapely>=2,<3"
+python tools/obnovit_obrysy.py 11_Mapy/svet.json 11_Mapy/mista.json
+python tools/obnovit_obrysy.py 11_Mapy/svet.json 11_Mapy/mista.json --vystup svet_nahled.json
+```
+
+První běh vypíše jen výsledky. Druhý vytvoří novou kopii a odmítne přepsat
+existující soubor. Porovnej ji v oddělené kopii atlasu, kde ji můžeš použít
+jako `11_Mapy/svet.json`. Až po kontrole si původní mapu zazálohuj a nahraď ji
+náhledem. Nástroj mění jen obrysy území, nikoli čáry hranic ani popisky.
+
+Popisky určují vlastníky uzavřených ploch. Když hranice nenavazují nebo v jedné
+ploše leží více popisků, nástroj nevymýšlí novou hranici: nejednoznačné obrysy
+ponechá. Takové hranice nejprve dopoj v editoru a spusť náhled znovu.
+Statistika měří vzdálenost od pojmenovaných čar hranic k obrysu; pomlčka
+znamená, že území nemá pojmenovanou hranici.
+
 ### Místní doplněk: Tasha's Cauldron of Everything (Legacy)
 
 Máš-li vlastní 194stránkové PDF s textovou vrstvou, spusť z `app/backend`
