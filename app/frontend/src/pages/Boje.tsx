@@ -90,7 +90,7 @@ export default function Boje() {
             {rows.map((b: any) => (
               <tr key={b.id}>
                 <td><Link to={`/boj?boj=${b.id}`}>{b.name}</Link>{b.shared ? " 📡" : ""}</td>
-                <td><span className={"chip text-[11px]" + (b.status === "aktivni" ? " chip-accent" : "")}>{b.status}</span></td>
+                <td><span className={"chip text-[11px]" + (b.status === "aktivni" ? " chip-accent" : "")}>{STATUS_LABELS[b.status] ?? "Neznámý stav"}</span></td>
                 <td className="text-[var(--ink-3)]">
                   {battleKampane(b).map((k, i) => (
                     <span key={k}>

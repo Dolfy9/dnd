@@ -54,7 +54,7 @@ const TOOLS: { id: Tool; icon: React.ReactElement; nazev: string; key: string }[
   { id: "select", icon: <MousePointer2 size={18} />, nazev: "Výběr / přesun", key: "V" },
   { id: "teren", icon: <Brush size={18} />, nazev: "Terén", key: "B" },
   { id: "fill", icon: <Square size={18} />, nazev: "Výplň obdélníkem", key: "Shift+B" },
-  { id: "flood", icon: <PaintBucket size={18} />, nazev: "Flood fill", key: "G" },
+  { id: "flood", icon: <PaintBucket size={18} />, nazev: "Souvislá výplň", key: "G" },
   { id: "textura", icon: <Layers3 size={18} />, nazev: "Textura", key: "X" },
   { id: "malba", icon: <PaintRoller size={18} />, nazev: "Malovat texturou", key: "K" },
   { id: "mistnost", icon: <House size={18} />, nazev: "Místnost", key: "R" },
