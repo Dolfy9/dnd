@@ -22,9 +22,18 @@ export default function BorderRecoveryPanel({ map, height, borders, coasts = emp
   const [selected, setSelected] = useState<ReadonlySet<number>>(new Set());
   const [focused, setFocused] = useState<number>();
   const [previewError, setPreviewError] = useState(false);
+  const [skippedFilter, setSkippedFilter] = useState("");
   const recovery = preview?.borders === borders && preview.coasts === coasts && preview.territories === territories &&
     preview.places === places ? preview.recovery : undefined;
   const result = useMemo(() => recovery?.preview(selected), [recovery, selected]);
+  const changes = result?.territories.flatMap((z, index) => {
+    if (z === territories[index] || result.overrides.some(option => option.index === index)) return [];
+    const before = territoryArea(territories[index]), after = territoryArea(z);
+    return [{ z, index, before, after, offset: contourOffset(territories[index], z) ?? 0 }];
+  }).sort((a, b) => Math.abs(b.after - b.before) - Math.abs(a.after - a.before)) ?? [];
+  const isSignificant = (change: typeof changes[number]) => Math.abs(change.after - change.before) >= change.before * .01 || change.offset >= 2;
+  const skipped = result?.skipped.filter(face => !skippedFilter || (face.reason || "Bez přiřazení") === skippedFilter)
+    .sort((a, b) => b.area - a.area) ?? [];
   const toLL = ([x, y]: Point): L.LatLngTuple => [height - y, x];
   const zoom = (p: Point) => map.setView(toLL(p), Math.min(map.getMaxZoom(), Math.max(map.getZoom(), 3)), { animate: false });
   const focusConnection = (p: Connection) => zoom([(p.from.point[0] + p.to[0]) / 2, (p.from.point[1] + p.to[1]) / 2]);
@@ -99,7 +108,7 @@ export default function BorderRecoveryPanel({ map, height, borders, coasts = emp
         result.overrides.some(option => selected.has(option.index) && !option.impact && !option.error)}
         onClick={() => apply(result.territories)}>Použít obrysy v konceptu</button>
       {!!result.overrides.length && <>
-        <h3>Území vynechaná při automatické obnově</h3>
+        <h3>Nejdřív zkontrolovat: blokované a sporné obrysy</h3>
         <ol className="world-audit-list">{result.overrides.map(({ index, impact, error }) => <li key={index}>
           <button className="me-btn sm" aria-pressed={focused === index}
             onClick={() => focusTerritory(index)}>{territories[index].nazev}</button>
@@ -125,14 +134,23 @@ export default function BorderRecoveryPanel({ map, height, borders, coasts = emp
             : <small>Tento návrh nelze použít bez překryvu území.</small>}
         </li>)}</ol>
       </>}
-      <ol className="world-audit-list">{result.territories.map((z, i) => z === territories[i] ||
-        result.overrides.some(option => option.index === i) ? null : <li key={i}>
-        <button className="me-btn sm" aria-pressed={focused === i} onClick={() => focusTerritory(i)}>{z.nazev}</button>
-        <small>{format(territoryArea(territories[i]))} → {format(territoryArea(z))} px² · Odchylka: {format(contourOffset(territories[i], z) ?? 0)} px</small>
-      </li>)}</ol>
+      {[true, false].map(significant => {
+        const group = changes.filter(change => isSignificant(change) === significant);
+        return !!group.length && <details key={String(significant)} open={significant || undefined}>
+          <summary>{significant ? "Výrazné změny (alespoň 1 % plochy nebo 2 px)" : "Drobné odchylky"} ({group.length})</summary>
+          <ol className="world-audit-list">{group.map(({ z, index, before, after, offset }) => <li key={index}>
+            <button className="me-btn sm" aria-pressed={focused === index} onClick={() => focusTerritory(index)}>{z.nazev}</button>
+            <small>{format(before)} → {format(after)} px² · {after >= before ? "+" : "−"}{format(Math.abs(after - before))} px² · Odchylka: {format(offset)} px</small>
+          </li>)}</ol>
+        </details>;
+      })}
       <details>
         <summary>Vynechané plochy ({result.skipped.length})</summary>
-        <ol className="world-audit-list">{result.skipped.map((face, i) => <li key={i}>
+        <label>Důvod vynechání<select value={skippedFilter} onChange={e => setSkippedFilter(e.target.value)}>
+          <option value="">Všechny důvody</option>
+          {[...new Set(result.skipped.map(face => face.reason || "Bez přiřazení"))].map(reason => <option key={reason}>{reason}</option>)}
+        </select></label>
+        <ol className="world-audit-list">{skipped.map((face, i) => <li key={i}>
           <button className="me-btn sm" onClick={() => zoom(face.point)}><LocateFixed size={14} />
             {face.labels.join(", ") || "Bez popisku"} · {format(face.area)} px²{face.reason && ` · ${face.reason}`}</button>
         </li>)}</ol>

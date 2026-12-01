@@ -70,6 +70,23 @@ export default function Mapa() {
   const [newMap, setNewMap] = useState(false);
   const [editOn, setEditOn] = useState(false);
   const [atlasEditor, setAtlasEditor] = useState(false);
+  const [focusMode, setFocusMode] = useState(false);
+  const [draftAvailable, setDraftAvailable] = useState(false);
+  const refreshDraft = useCallback(() => {
+    try { setDraftAvailable(localStorage.getItem(`world-map-draft:${mapId}`) !== null); }
+    catch { setDraftAvailable(false); }
+  }, [mapId]);
+  useEffect(() => {
+    refreshDraft();
+    window.addEventListener("storage", refreshDraft);
+    return () => window.removeEventListener("storage", refreshDraft);
+  }, [refreshDraft]);
+  useEffect(() => {
+    if (!ready || !ref.current) return;
+    const observer = new ResizeObserver(() => mapRef.current?.invalidateSize({ pan: false }));
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [ready, mapId]);
   const [actionsOpen, setActionsOpen] = useState(false);
   const editorBridge = useRef<WorldEditorBridge | null>(null);
   const previewGeometry = useCallback((changes?: GeometryChanges & Pick<WorldGeometry, "zeme">, places?: WorldPlace[], showArt?: boolean) => {
@@ -596,7 +613,7 @@ export default function Mapa() {
   };
 
   return (
-    <div className="h-full flex flex-col relative">
+    <div className="h-full flex flex-col relative" data-atlas-focus={editor && atlasEditor && focusMode ? "" : undefined}>
       {!crop && (
         <div className="mapa-toolbar flex items-center gap-2 px-3 py-1.5 border-b border-[var(--line)] font-ui flex-wrap text-xs relative">
           <b className="mapa-title text-sm mr-1 flex items-center gap-1.5"><MapIcon size={15} />{mapList.find((m) => m.id === mapId)?.nazev || "Atlas Montelienu"}</b>
@@ -647,7 +664,8 @@ export default function Mapa() {
             {editor && ready && !editOn && !atlasEditor && <>
               <button className="btn sm chip-accent" onClick={() => {
                 setActionsOpen(false); setSel(null); setAddMode(false); setMerOn(false); mer.stop(); setAtlasEditor(true);
-              }} title="Editor atlasu"><PencilLine size={13} className="inline -mt-0.5" /> <span className="mapa-act-txt">Editor</span></button>
+              }} title="Editor atlasu"><PencilLine size={13} className="inline -mt-0.5" /> <span className="mapa-act-txt">{draftAvailable ? "Pokračovat v konceptu" : "Editor"}</span></button>
+              {draftAvailable && <span className="chip" role="status">Zobrazená je uložená mapa · koncept v prohlížeči</span>}
               <button className="btn sm" onClick={startLegacyEditor} title="Kreslení oblastí, řek, cest a symbolů">
                 Vrstvy kresby
               </button>
@@ -657,11 +675,13 @@ export default function Mapa() {
       )}
       <div className="flex-1 relative isolate overflow-hidden">
         <div ref={ref} className={"absolute inset-0" + (crop ? " mapa-vyrez" : "")} />
-        {atlasEditor && mapRef.current && mapData.current && <Suspense fallback={<p className="absolute right-4 top-4 z-[950] card p-3">Načítám editor…</p>}><WorldEditor key={mapId} id={mapId} map={mapRef.current}
+        {editor && atlasEditor && mapRef.current && mapData.current && <Suspense fallback={<p className="absolute right-4 top-4 z-[950] card p-3">Načítám editor…</p>}><WorldEditor key={mapId} id={mapId} map={mapRef.current}
           geo={{ sirka: mapData.current.sirka, vyska: mapData.current.vyska, ...mapData.current.svet }}
           catalog={window.MontelienSvet.assetCatalog(WEB)} preview={previewGeometry} hitAsset={hitAsset}
-          places={mapData.current.mista_raw} corrections={mapData.current.presuny ?? []} bridge={editorBridge} onClose={(saved) => {
+          places={mapData.current.mista_raw} corrections={mapData.current.presuny ?? []} bridge={editorBridge}
+          focusMode={focusMode} toggleFocus={() => setFocusMode(v => !v)} onClose={(saved) => {
             setAtlasEditor(false);
+            refreshDraft();
             if (saved) window.location.reload();
           }} /></Suspense>}
         {err && <div className="absolute inset-0 flex items-center justify-center text-sm text-[#a33] font-ui p-8">Mapu se nepodařilo načíst: {err}</div>}

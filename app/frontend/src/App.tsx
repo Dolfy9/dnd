@@ -55,7 +55,8 @@ export default function App() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      if (!e.defaultPrevented && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" &&
+          !document.querySelector("[data-editor-shortcuts]")) {
         e.preventDefault();
         setOmnibox(true);
       }

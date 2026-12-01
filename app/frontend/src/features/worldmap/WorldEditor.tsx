@@ -48,8 +48,9 @@ export interface WorldEditorBridge {
 type Props = { id: string; map: L.Map; geo: WorldGeometry; places: WorldPlace[]; corrections: Correction[];
   catalog: AtlasAsset[]; preview: (changes?: GeometryChanges & Pick<WorldGeometry, "zeme">, places?: WorldPlace[], showArt?: boolean) => void;
   hitAsset: (x: number, y: number, clientX: number, clientY: number) => number | WorldSymbol | undefined;
-  bridge: MutableRefObject<WorldEditorBridge | null>; onClose: (saved: boolean) => void };
-export default function WorldEditor({ id, map, geo, places, corrections, catalog, preview, hitAsset, bridge, onClose }: Props) {
+  bridge: MutableRefObject<WorldEditorBridge | null>; onClose: (saved: boolean) => void;
+  focusMode: boolean; toggleFocus: () => void };
+export default function WorldEditor({ id, map, geo, places, corrections, catalog, preview, hitAsset, bridge, focusMode, toggleFocus, onClose }: Props) {
   const [source, setSource] = useState({ places, territories: geo.zeme ?? [], symbols: geo.symboly ?? [], borders: geo.hranice ?? [],
     geometry: { symboly: geo.symboly, vrstvy: geo.vrstvy, oblasti: geo.oblasti, pevnina: geo.pevnina,
       hranice: geo.hranice, cesty: geo.cesty, reky: geo.reky } });
@@ -335,12 +336,13 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
   const pickTab = (value: string) => { setPanel(true); setTab(value); if (value !== "places") setPlacing(false); };
   useEffect(() => {
     function keydown(e: KeyboardEvent) {
-      if (e.defaultPrevented || saving || palette || discard || (e.target as Element)?.closest?.("input,textarea,select,[contenteditable]")) return;
+      if (e.defaultPrevented || saving || palette || discard) return;
       const k = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && k === "k") { e.preventDefault(); setPalette(true); return; }
+      if ((e.target as Element)?.closest?.("input,textarea,select,[contenteditable]")) return;
       if (e.ctrlKey || e.metaKey) {
         if (k === "s") { e.preventDefault(); void save(); }
         if (k === "z" || k === "y") { e.preventDefault(); setHistory(k === "y" || e.shiftKey ? redo : undo); }
-        if (k === "k") { e.preventDefault(); setPalette(true); }
       } else if (!e.altKey) {
         const tool = tools.find(t => t.key.toLowerCase() === k);
         if (tool) { e.preventDefault(); pickTab(tool.id); }
@@ -350,13 +352,14 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
     return () => window.removeEventListener("keydown", keydown);
   });
 
-  return <div className="world-editor">
+  return <div className="world-editor" data-editor-shortcuts>
     <header className="me-ed-head world-editor-head">
       <strong>Editor atlasu</strong>
       <span className={`me-savestate ${changed ? "dirty" : ""}`} role="status">
         {saving ? "Ukládám…" : localError ? "Koncept nelze uložit v prohlížeči" : changed ? "Místní koncept" : saved ? "Uloženo" : ""}
       </span>
       <div className="me-sp" />
+      <button className="me-btn sm" aria-pressed={focusMode} onClick={toggleFocus}>Jen mapa</button>
       <button className="me-btn sm" aria-label="Zpět" title="Zpět (Ctrl+Z)" disabled={saving || !history.past.length} onClick={() => setHistory(undo)}><Undo2 size={15} /></button>
       <button className="me-btn sm" aria-label="Znovu" title="Znovu (Ctrl+Y)" disabled={saving || !history.future.length} onClick={() => setHistory(redo)}><Redo2 size={15} /></button>
       <button className="me-btn sm world-command" aria-label="Rychlé příkazy" title="Rychlé příkazy (Ctrl+K)" onClick={() => setPalette(true)}><Command size={15} /></button>
