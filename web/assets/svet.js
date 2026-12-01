@@ -543,6 +543,8 @@
         i[2] = defaultIndex;
         if (defaultLayer) s.opacity = defaultLayer.kryti;
       }
+      s.satelliteOpacity = s.symbol === undefined ? (s.generated.startsWith("misto:") ? 1 : 0) :
+        /^(?:hora|hreben|kopec|masiv|skala|balvan|utes|list_|jehl|strom|dzung_|palma|palmy|ker|kaktus|such|ledovy|ledova)/.test(D.symboly[s.symbol].typ) ? .38 : 1;
     });
     items.sort(function (a, b) { return (a[2] ?? defaultIndex) - (b[2] ?? defaultIndex); }).forEach(function (i) {
       var s = i[1];
@@ -725,14 +727,16 @@
     var map = state.map, bounds = map && map.getBounds ? map.getBounds() : null;
     var left = bounds ? bounds.getWest() : 0, right = bounds ? bounds.getEast() : state.W;
     var top = bounds ? state.H - bounds.getNorth() : 0, bottom = bounds ? state.H - bounds.getSouth() : state.H;
+    var scale = map && map.getZoomScale ? map.getZoomScale(map.getZoom(), 0) : 1, dpr = Math.max(1, window.devicePixelRatio || 1);
+    var pixelScale = scale * dpr, previous = state.drawnView;
+    if (previous && previous.pixelScale === pixelScale && left >= previous.left && right <= previous.right &&
+        top >= previous.top && bottom <= previous.bottom) return;
     var margin = (window.SVET_PALETA.viewport_sprites || {}).margin_ratio || .22;
     var mx = (right - left) * margin, my = (bottom - top) * margin;
     left = Math.max(0, left - mx); right = Math.min(state.W, right + mx);
     top = Math.max(0, top - my); bottom = Math.min(state.H, bottom + my);
     var canvases = state.svg.querySelectorAll("[data-art-canvas]");
     if (!canvases.length || right <= left || bottom <= top) return;
-    var scale = map && map.getZoomScale ? map.getZoomScale(map.getZoom(), 0) : 1, dpr = Math.max(1, window.devicePixelRatio || 1);
-    var pixelScale = scale * dpr;
     var contexts = Array.from(canvases, function (fo) {
       fo.setAttribute("x", left); fo.setAttribute("y", top);
       fo.setAttribute("width", right - left); fo.setAttribute("height", bottom - top);
@@ -751,7 +755,7 @@
     }
     var scaleNow = Math.max(.25, scale), line = 1 / scaleNow;
     var vectors = (window.SVET_PALETA || {}).terrain_vectors || {};
-    (state.areas || []).forEach(function (area, index) {
+    (state.satelliteRelief ? [] : state.areas || []).forEach(function (area, index) {
       if (area.typ !== "ledovec" && area.typ !== "poust") return;
       var pts = area.body || [];
       if (pts.length < 3) return;
@@ -915,6 +919,8 @@
     visible.sort(function (a, b) { return a - b; });
     visible.forEach(function (i) {
       var s = state.sprites[i], img = state.images[s.n + (s.tmavy ? "#tmavy" : "")], m = state.meta[s.n];
+      var opacity = (s.opacity == null ? 1 : s.opacity) * (state.satelliteRelief ? s.satelliteOpacity : 1);
+      if (opacity <= 0) return;
       var ctx = contexts[s.canvas];
       var ax = s.ax == null ? .5 : s.ax, ay = s.ay == null ? 1 : s.ay;
       if (!img || !m) return;
@@ -923,10 +929,12 @@
       if (s.x + drawWidth * (1 - ax) < left || s.x - drawWidth * ax > right
         || s.y + h * (1 - ay) < top || s.y - h * ay > bottom) return;
       var k = drawWidth / m.w;
-      ctx.save(); ctx.globalAlpha = s.opacity == null ? 1 : s.opacity; ctx.translate(s.x, s.y); if (s.r) ctx.rotate(s.r * Math.PI / 180); ctx.scale(s.f ? -k : k, k);
+      ctx.save(); ctx.globalAlpha = opacity; ctx.translate(s.x, s.y); if (s.r) ctx.rotate(s.r * Math.PI / 180); ctx.scale(s.f ? -k : k, k);
       if (s.minScreen) { ctx.shadowColor = "rgba(255,247,220,.85)"; ctx.shadowBlur = Math.max(1, 2 * (window.devicePixelRatio || 1)); }
       ctx.drawImage(img, -m.w * ax, -m.h * ay + 2, m.w, m.h); ctx.restore();
     });
+    state.drawnView = { left: left === 0 ? -Infinity : left, right: right === state.W ? Infinity : right,
+      top: top === 0 ? -Infinity : top, bottom: bottom === state.H ? Infinity : bottom, pixelScale: pixelScale };
   }
   function kresliSprity(svg, sprites, A, W, H, META) {
     var state = svg._svSpriteState;
@@ -939,6 +947,7 @@
       if (state.map && state.map.on) state.map.on("moveend zoomend resize", state.schedule);
     }
     state.token = (state.token || 0) + 1;
+    state.drawnView = null;
     var token = state.token, config = (window.SVET_PALETA || {}).viewport_sprites || {};
     state.sprites = sprites; state.meta = META; state.W = W; state.H = H;
     state.areas = svg._svAreas || []; state.shore = svg._svShore || [];
@@ -954,8 +963,17 @@
       if (state.token !== token) return;
       state.images = {};
       images.forEach(function (entry) { state.images[entry[0]] = entry[1]; });
+      state.drawnView = null;
       state.schedule();
     });
+  }
+
+  function setSatelliteRelief(svg, enabled) {
+    var state = svg._svSpriteState;
+    if (!state || state.satelliteRelief === enabled) return;
+    state.satelliteRelief = enabled;
+    state.drawnView = null;
+    state.schedule();
   }
 
   function hitAsset(svg, x, y, clientX, clientY) {
@@ -976,7 +994,7 @@
     for (var i = state.sprites.length - 1; i >= 0; i--) {
       var s = state.sprites[i], meta = state.meta[s.n];
       if (vector && s.order < Number(vector.dataset.artOrder)) return Number(vector.dataset.assetIndex);
-      if (!meta || s.opacity === 0) continue;
+      if (!meta || s.opacity === 0 || (state.satelliteRelief && !s.satelliteOpacity)) continue;
       var w = Math.max(s.w, s.minScreen / scale), h = w * meta.h / meta.w;
       var angle = s.r * Math.PI / 180, cos = Math.cos(angle), sin = Math.sin(angle);
       var dx = x - s.x, dy = y - s.y;
@@ -1184,5 +1202,5 @@
     });
     return assets;
   }
-  window.MontelienSvet = { render: render, editor: editor, assetCatalog: assetCatalog, syncBorderBody: syncBorderBody, removeBorder: removeBorder, hitAsset: hitAsset };
+  window.MontelienSvet = { render: render, editor: editor, assetCatalog: assetCatalog, syncBorderBody: syncBorderBody, removeBorder: removeBorder, hitAsset: hitAsset, setSatelliteRelief: setSatelliteRelief };
 })();

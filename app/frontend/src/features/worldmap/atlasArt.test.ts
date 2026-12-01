@@ -51,6 +51,54 @@ describe("painted atlas artwork", () => {
     expect(svg._svSpriteState!.sprites[0]).toMatchObject({ w: unit.w * 5, minScreen: unit.minScreen * 5 });
   });
 
+  it("keeps procedural terrain editable when the satellite relief replaces its artwork", () => {
+    const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
+    new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);
+    const svg = { setAttribute() {} } as { _svSpriteState?: { satelliteRelief: boolean; sprites: { satelliteOpacity: number; symbol?: number; generated?: string }[] } };
+    const { render, setSatelliteRelief } = renderer.MontelienSvet as {
+      render: (element: typeof svg, geometry: object, places: object, root: string) => void;
+      setSatelliteRelief: (element: typeof svg, enabled: boolean) => void;
+    };
+    const body = [[0, 0], [190, 0], [190, 190], [0, 190]];
+    render(svg, { sirka: 200, vyska: 200, pevnina: [{ typ: "pevnina", body }], oblasti: [{ typ: "les", body }],
+      symboly: [{ typ: "hora", x: 25, y: 25 }, { typ: "hrad", x: 50, y: 50 }] }, {}, "/");
+    const state = svg._svSpriteState!;
+    setSatelliteRelief(svg, true);
+    expect(state.satelliteRelief).toBe(true);
+    expect(state.sprites).toEqual(expect.arrayContaining([
+      expect.objectContaining({ generated: expect.any(String), satelliteOpacity: 0 }),
+      expect.objectContaining({ symbol: 0, satelliteOpacity: .38 }),
+      expect.objectContaining({ symbol: 1, satelliteOpacity: 1 }),
+    ]));
+    setSatelliteRelief(svg, false);
+    expect(state.satelliteRelief).toBe(false);
+  });
+
+  it("reuses the painted viewport on small pans and redraws when the viewport leaves it", () => {
+    let x = 40;
+    const frames: (() => void)[] = [];
+    const canvas = { getContext: () => ({ setTransform() {} }) };
+    const setAttribute = vi.fn();
+    const svg = { setAttribute() {}, querySelectorAll: () => [{ setAttribute, querySelector: () => canvas }],
+      _svSpriteState: undefined as { schedule: () => void } | undefined };
+    const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")),
+      MontelienMapa: { on() {}, getBounds: () => ({ getWest: () => x, getEast: () => x + 80,
+        getNorth: () => 160, getSouth: () => 80 }) } } as Record<string, unknown>;
+    new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))
+      (renderer, class {}, (f: () => void) => frames.push(f));
+    const { render } = renderer.MontelienSvet as { render: (element: typeof svg, geometry: object, places: object, root: string) => void };
+    render(svg, { sirka: 200, vyska: 200 }, {}, "/");
+    const draw = () => { svg._svSpriteState!.schedule(); frames.shift()!(); };
+    draw();
+    expect(setAttribute).toHaveBeenCalledTimes(4);
+    x += 10;
+    draw();
+    expect(setAttribute).toHaveBeenCalledTimes(4);
+    x += 30;
+    draw();
+    expect(setAttribute).toHaveBeenCalledTimes(8);
+  });
+
   it("clips rivers to a union of land rings even when a brush ring winds the other way", () => {
     const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
     new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);

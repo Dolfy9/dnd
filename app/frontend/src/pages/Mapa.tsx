@@ -386,6 +386,7 @@ export default function Mapa() {
         }
         const sat = currentBase === SATELLITE;
         const vector = atlas === vrstvy[currentBase];
+        window.MontelienSvet.setSatelliteRelief?.(svgEl, sat && !previewDetail);
         const showTrails = previewDetail || map.getZoom() - map.getBoundsZoom(bounds as any, false) >= trailMinZoom;
         el.classList.toggle("world-hide-trails", !showTrails);
         svgEl.classList.toggle("world-atlas-art-only", !vector);
