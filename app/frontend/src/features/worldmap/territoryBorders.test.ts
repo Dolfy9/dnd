@@ -23,4 +23,14 @@ describe("Montelien territory contours", () => {
     expect(after).toContainEqual([1604,486]);
     expect(ringContains(after, point)).toBe(ringContains(before, point));
   });
+
+  it("keeps both edited Laertmund borders when their contour spans overlap", () => {
+    const first: Point = [1224,1219], second: Point = [1226,1238];
+    let lines = borders;
+    for (const vertex of [57, 58, 59]) lines = moveVertex(lines, 53, vertex, first);
+    lines = moveVertex(lines, 52, 0, second);
+    const after = zone("Laertmund", edit(lines)).body![0];
+    expect(after).toContainEqual(first);
+    expect(after).toContainEqual(second);
+  });
 });

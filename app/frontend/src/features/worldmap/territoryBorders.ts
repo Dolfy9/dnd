@@ -134,7 +134,7 @@ export function replaceTerritoryContours(territories: Territory[], borders: Bord
       const after = (i: number, start: number) => (i - start + length) % length;
       const inside = (i: number, { from, to }: Change) =>
         after(i, from) > epsilon && after(i, from) < after(to, from) - epsilon;
-      const start = changes.find(span => inside(0, span))?.from ?? 0;
+      const start = [0, ...changes.map(span => span.from)].find(i => !changes.some(span => inside(i, span))) ?? 0;
       const ordered = changes.sort((a, b) => after(a.from, start) - after(b.from, start));
       const result: Point[] = [];
       const append = (points: Point[]) => points.forEach(p => {
@@ -143,10 +143,9 @@ export function replaceTerritoryContours(territories: Territory[], borders: Bord
       let end = -Infinity, vertex = Math.ceil(start);
       for (const span of ordered) {
         const from = start + after(span.from, start);
-        if (from < end - epsilon) continue;
         while (vertex < from - epsilon) append([ring[vertex++ % length]]);
         append(span.points);
-        end = from + after(span.to, span.from);
+        end = Math.max(end, from + after(span.to, span.from));
         vertex = Math.floor(end + epsilon) + 1;
       }
       while (vertex < start + length - epsilon) append([ring[vertex++ % length]]);
