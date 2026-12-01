@@ -287,6 +287,10 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
 
   async function save() {
     if (!changed || saving) return;
+    if (draft.needsTerritoryRecovery) {
+      setError("Upravené hranice zůstaly v konceptu. Před uložením znovu obnov území v nástroji Mezery hranic.");
+      return;
+    }
     setSaving(true); setError("");
     const url = `?mapa=${encodeURIComponent(id)}`;
     try {
@@ -361,7 +365,9 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
       <button className="me-btn sm" aria-label="Zavřít editor" disabled={saving} onClick={() => onClose(saved)}><X size={16} /></button>
     </header>
     <div className="world-editor-rail"><ToolRail tools={tools} active={panel ? tab : ""} groups={groups} hints={hints} onPick={pickTab} /></div>
-    {(error || restored.stale > 0) && <p className="world-editor-error" role="alert">{error || `Změny neobnovené z konceptu: ${restored.stale}. Podkladová mapa se změnila nebo koncept pochází ze starší verze editoru.`}</p>}
+    {(error || draft.needsTerritoryRecovery || restored.stale > 0) && <p className="world-editor-error" role="alert">
+      {error || (draft.needsTerritoryRecovery ? "Upravené hranice zůstaly v konceptu, ale uložený náhled území už neodpovídá mapě. Obnov území v nástroji Mezery hranic."
+        : `Změny neobnovené z konceptu: ${restored.stale}. Podkladová mapa se změnila nebo koncept pochází ze starší verze editoru.`)}</p>}
     {panel && <aside className="world-editor-panel" aria-label="Panel editoru atlasu">
       <header><h2>{tools.find(t => t.id === tab)?.nazev}</h2><button className="me-btn sm" aria-label="Skrýt panel" onClick={() => setPanel(false)}><X size={15} /></button></header>
       <div className="world-editor-panel-body">

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { correctionTarget, nearestPoint, ringContains } from "./audit";
 import type { Border, Correction } from "./audit";
-import { addStep, applyLineEdit, applyPosition, baseSignature, emptyDraft, newHistory, persistDraft, redo, restoreDraft, serializeDraft, undo } from "./draft";
+import { addStep, applyLineEdit, applyPosition, applyTerritoryRecovery, baseSignature, emptyDraft, newHistory, persistDraft, redo, restoreDraft, serializeDraft, undo } from "./draft";
 import { removeVertices } from "./topology";
 
 vi.mock("leaflet", () => ({ default: {} }));
@@ -125,6 +125,22 @@ describe("local world editor history", () => {
     cache.set("atlas", serializeDraft(source, draft));
     expect(restoreDraft("atlas", source)).toEqual({ draft, stale: 0 });
     expect(restoreDraft("atlas", { ...source, territories: [] })).toEqual({ draft: emptyDraft(), stale: 1 });
+  });
+  it("keeps manual border edits and invalidates only rebuilt contours after a city is added", () => {
+    const hranice: Border[] = [{ body: [[0, 0], [10, 0]] }];
+    const source = { places: [], symbols: [], geometry: { hranice }, territories: [{ nazev: "A" }] };
+    const edited: Border[] = [{ body: [[0, 0], [10, 1]] }];
+    const before = applyTerritoryRecovery(emptyDraft(), edited, [{ nazev: "A", body: [[[0, 0], [10, 1], [0, 10]]] }]);
+    cache.set("atlas", serializeDraft(source, before));
+    const latest = { ...source, places: [{ nazev: "Nové město", typ: "mesto" }] };
+    const { draft } = restoreDraft("atlas", latest);
+    expect(draft.geometry?.hranice).toEqual(edited);
+    expect(draft.territoryContours).toBeUndefined();
+    expect(draft.rebuiltFrom).toBeUndefined();
+    expect(draft.needsTerritoryRecovery).toBe(true);
+    const next = { ...draft, notes: { 0: "Poznámka" } };
+    persistDraft("atlas", latest, next, draft);
+    expect(restoreDraft("atlas", latest).draft).toEqual(next);
   });
   it("reverts only the matching approved illustration in an undoable draft", () => {
     const entry: Correction = { vrstva: "symboly", typ: "pristav", nazev: "Přístaviště",

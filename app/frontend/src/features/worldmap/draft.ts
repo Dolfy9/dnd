@@ -6,7 +6,7 @@ import { lineId } from "./topology";
 
 export type GeometryChanges = Pick<WorldGeometry, "symboly" | "vrstvy" | "oblasti" | "pevnina" | "hranice" | "cesty" | "reky">;
 export type LineLayer = "hranice" | "cesty" | "reky";
-export type Draft = { positions: Record<number, Point>; symbols: Record<number, Point>; notes: Record<number, string>; geometry?: GeometryChanges; placeList?: WorldPlace[]; borderSpans?: BorderSpans; territoryContours?: Territory[]; rebuiltFrom?: { borders: Border[]; territories: Territory[] } };
+export type Draft = { positions: Record<number, Point>; symbols: Record<number, Point>; notes: Record<number, string>; geometry?: GeometryChanges; placeList?: WorldPlace[]; borderSpans?: BorderSpans; territoryContours?: Territory[]; rebuiltFrom?: { borders: Border[]; territories: Territory[] }; needsTerritoryRecovery?: true };
 export type History = { past: Draft[]; current: Draft; future: Draft[] };
 export const emptyDraft = (): Draft => ({ positions: {}, symbols: {}, notes: {} });
 export const newHistory = (current = emptyDraft()): History => ({ current, past: [], future: [] });
@@ -48,7 +48,7 @@ export function applyLineEdit(draft: Draft, source: { borders: Border[]; territo
 }
 
 export function applyTerritoryRecovery(draft: Draft, borders: Border[], territories: Territory[]): Draft {
-  return { ...draft, geometry: { ...draft.geometry, hranice: borders }, territoryContours: territories,
+  return { ...draft, needsTerritoryRecovery: undefined, geometry: { ...draft.geometry, hranice: borders }, territoryContours: territories,
     borderSpans: trackBorderSpans(borders, borders, borders), rebuiltFrom: { borders, territories } };
 }
 
@@ -129,7 +129,9 @@ export function restoreDraft(key: string, source: DraftSource): { draft: Draft; 
         stale++;
         continue;
       }
-      if (layer === "hranice" && (translatedBorders || !spans || saved.territoryBase !== baseSignature(source.territories))) {
+      const territoryChanged = saved.territoryBase !== baseSignature(source.territories);
+      if (layer === "hranice" && (translatedBorders || !spans ||
+          (territoryChanged && !saved.draft.rebuiltFrom && !saved.draft.needsTerritoryRecovery))) {
         const { borders, complete } = restoreBorderStyles(source.geometry?.hranice ?? [], value);
         if (borders) draft.geometry = { ...draft.geometry, hranice: borders };
         if (!complete || translatedBorders || (Array.isArray(contours) && baseSignature(contours) !== baseSignature(source.territories))) stale++;
@@ -138,10 +140,10 @@ export function restoreDraft(key: string, source: DraftSource): { draft: Draft; 
       draft.geometry = { ...draft.geometry, [layer]: value };
       if (layer === "hranice") draft.borderSpans = spans;
       if (layer === "hranice") {
-        if (saved.draft.rebuiltFrom && saved.recoveryBase !== baseSignature([source.places, source.geometry?.pevnina ?? []])) {
-          delete draft.geometry.hranice;
-          delete draft.borderSpans;
-          stale++;
+        if (saved.draft.needsTerritoryRecovery || saved.draft.rebuiltFrom && (territoryChanged ||
+            saved.recoveryBase !== baseSignature([source.places, source.geometry?.pevnina ?? []]))) {
+          draft.needsTerritoryRecovery = true;
+          draft.borderSpans = { active: (value as Border[]).map(() => []), frozen: [] };
           continue;
         }
         if (Array.isArray(contours)) draft.territoryContours = contours;
