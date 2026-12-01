@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { post } from "../api";
-import { PageHeader, toast } from "../components/ui";
+import { confirmDialog, PageHeader, toast } from "../components/ui";
 import ContentPicker, { useObsah, type ObsahItem } from "../components/ContentPicker";
+import { useApp } from "../store";
+import { characterDraftStore, restoreDraftData, type CharacterDraft, type DraftOption } from "./characterDraft";
 
 const AB = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];
 const SKILLS = ["Acrobatics", "Animal Handling", "Arcana", "Athletics", "Deception", "History",
@@ -15,13 +17,107 @@ const KROKY = ["Základ", "Druh", "Povolání", "Pozadí", "Atributy", "Dovednos
   "Featy a volby", "Kouzla", "Výbava", "Shrnutí"];
 
 type Data = any;
-const set = (d: Data, k: string, v: any) => { const n = { ...d }; if (v === undefined || v === "") delete n[k]; else n[k] = v; return n; };
+const set = (d: Data, k: string, v: any) => {
+  const n = { ...d };
+  if (k === "pozadi") n[k] = v ?? "";
+  else if (v === undefined || v === "") delete n[k];
+  else n[k] = v;
+  return n;
+};
 
 export default function PostavaNova() {
-  const nav = useNavigate();
-  /* předvyplnění z Příručky hráče: ?druh=&trida=&podtrida=&pozadi= */
   const [sp] = useSearchParams();
-  const [krok, setKrok] = useState(0);
+  const userId = useApp(s => s.user?.id);
+  return <DraftChooser key={JSON.stringify([userId, ...["druh", "trida", "podtrida", "pozadi"].map(key => sp.get(key))])}
+    userId={userId} sp={sp} />;
+}
+
+type DraftStore = ReturnType<typeof characterDraftStore>;
+type ActiveDraft = NonNullable<Awaited<ReturnType<DraftStore["claim"]>>>;
+
+function DraftChooser({ userId, sp }: { userId: number | undefined; sp: URLSearchParams }) {
+  const [store] = useState(() => {
+    try { return characterDraftStore(localStorage, sessionStorage, navigator.locks, userId, sp); }
+    catch { return null; }
+  });
+  const [active, setActive] = useState<ActiveDraft>();
+  const [choices, setChoices] = useState<DraftOption[]>();
+  const [error, setError] = useState("");
+  const [unavailable, setUnavailable] = useState(false);
+  const [opening, setOpening] = useState(false);
+  const lifecycle = useRef<{ accept: boolean; draft?: ActiveDraft }>();
+  useEffect(() => {
+    const life: NonNullable<typeof lifecycle.current> = { accept: true };
+    lifecycle.current = life;
+    void (async () => {
+      try {
+        if (!store) throw new Error();
+        await store.prepare();
+        if (!life.accept) return;
+        const mapped = store.mapped();
+        const draft = mapped ? await store.claim(mapped) : null;
+        if (!life.accept) { draft?.release(); return; }
+        if (draft) { life.draft = draft; setActive(draft); return; }
+        const options = await store.options();
+        if (!life.accept) return;
+        if (options.length) { setChoices(options); return; }
+        const fresh = await store.start();
+        if (!life.accept) { fresh?.release(); return; }
+        if (!fresh) throw new Error();
+        life.draft = fresh; setActive(fresh);
+      } catch { if (life.accept) setUnavailable(true); }
+    })();
+    const releaseOnExit = (event: PageTransitionEvent) => {
+      if (!event.persisted) life.draft?.release();
+    };
+    window.addEventListener("pagehide", releaseOnExit);
+    return () => {
+      window.removeEventListener("pagehide", releaseOnExit);
+      life.accept = false;
+      life.draft?.release();
+    };
+  }, [store]);
+
+  const open = async (id?: string) => {
+    const life = lifecycle.current;
+    if (!store || !life?.accept || opening) return;
+    setOpening(true);
+    setError("");
+    try {
+      const draft = id ? await store.claim(id) : await store.start();
+      if (!life.accept) { draft?.release(); return; }
+      if (draft) { life.draft = draft; setActive(draft); return; }
+      const options = await store.options();
+      if (life.accept) { setChoices(options); setError("Koncept už není dostupný. Vyber jiný nebo začni novou postavu."); }
+    } catch { if (life.accept) setUnavailable(true); }
+    finally { if (life.accept) setOpening(false); }
+  };
+
+  const persistence = useMemo(() => active && store ? {
+    saveDraft: (draft: CharacterDraft<Data>) => store.save(active.id, draft),
+    clearDraft: () => store.clear(active.id),
+  } : {}, [active, store]);
+  if (active && store) return <CharacterWizard sp={sp} draft={active.draft} {...persistence} />;
+  if (unavailable) return <CharacterWizard sp={sp} draft={null} />;
+  return <div className="p-6 max-w-6xl mx-auto">
+    <PageHeader icon="🧝" title="Nová postava" />
+    {!choices ? <p role="status">Načítám koncepty…</p> : <>
+      {error && <p role="alert">{error}</p>}
+      {!!choices.length && <><h2 className="mb-2">Pokračovat v rozpracované postavě</h2>
+        <ul className="space-y-2 mb-3">{choices.map((option, index) => <li key={option.id}>
+          <button type="button" className={`btn ${index === 0 ? "btn-primary" : ""}`} disabled={opening} onClick={() => void open(option.id)}>
+            Pokračovat: {option.name || "Postava bez jména"} · {new Date(option.updatedAt).toLocaleString("cs")}
+          </button>
+        </li>)}</ul></>}
+      <button type="button" className="btn" disabled={opening} onClick={() => void open()}>Začít novou postavu</button>
+    </>}
+  </div>;
+}
+
+function CharacterWizard({ sp, draft, saveDraft, clearDraft: removeDraft }: {
+  sp: URLSearchParams; draft: ActiveDraft["draft"]; saveDraft?: (draft: CharacterDraft<Data>) => void; clearDraft?: () => void;
+}) {
+  const nav = useNavigate();
   /* živý náhled: na úzkém displeji sbalený do <details> */
   const [wide, setWide] = useState(() => window.innerWidth > 1100);
   useEffect(() => {
@@ -30,7 +126,7 @@ export default function PostavaNova() {
     m.addEventListener("change", f);
     return () => m.removeEventListener("change", f);
   }, []);
-  const [d, setD] = useState<Data>({
+  const [initial] = useState<Data>(() => ({
     jmeno: "", titul: "", hrac: false, slozka: "04_Postavy",
     druh: sp.get("druh") || "", druh_volby: "", pozadi: sp.get("pozadi") || "",
     tridy: [{ trida: sp.get("trida") || "", uroven: sp.get("podtrida") ? 3 : 1, podtrida: sp.get("podtrida") || "" }],
@@ -38,15 +134,37 @@ export default function PostavaNova() {
     asi_pozadi_rezim: "2+1", asi_pozadi: {} as Record<string, number>,
     dovednosti: [] as string[], featy: [] as any[], volby: {} as Record<string, string>,
     kouzla: [] as any[], vybava: [] as any[],
-  });
+  }));
+  const [restored] = useState(() => restoreDraftData(draft, {
+    ...initial, druh: "", pozadi: "", tridy: [{ trida: "", uroven: 1, podtrida: "" }],
+  }, KROKY.length));
+  const [d, setD] = useState<Data>(restored?.data || initial);
+  const [krok, setKrok] = useState(restored?.step || 0);
+  const [roll, setRoll] = useState<number[][] | null>(restored?.roll || null);
+  const [draftError, setDraftError] = useState(!saveDraft);
+  const hasDraft = d !== initial || krok > 0 || roll !== null;
+  useEffect(() => {
+    if (!hasDraft || !saveDraft) return;
+    try { saveDraft({ data: d, step: krok, roll }); setDraftError(false); }
+    catch { setDraftError(true); }
+  }, [d, hasDraft, krok, roll, saveDraft]);
+  useEffect(() => {
+    if (!draftError || !hasDraft) return;
+    const warn = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ""; };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [draftError, hasDraft]);
+  const clearDraft = () => {
+    try { removeDraft?.(); } catch { /* */ }
+  };
   const up = (k: string, v: any) => setD((p: Data) => set(p, k, v));
-  const [roll, setRoll] = useState<number[][] | null>(null);
   const [nahled, setNahled] = useState<any>(null);
   const [busy, setBusy] = useState(false);
 
   const spQ = useObsah("species");
   const clQ = useObsah("class");
   const bgQ = useObsah("background");
+  const backgroundReady = !d.pozadi || bgQ.isSuccess;
   const ftQ = useObsah("feat");
   const items = (x: any): ObsahItem[] => (x?.items || x || []);
 
@@ -91,6 +209,7 @@ export default function PostavaNova() {
   const finalData = useMemo(() => {
     const o: Data = { ...d };
     delete o.metoda; delete o.slozka; delete o.asi_pozadi_rezim; delete o.asi_pozadi;
+    if (!o.pozadi) delete o.pozadi;
     o.jmeno = d.jmeno;
     o.tridy = (d.tridy || []).filter((t: any) => t.trida).map((t: any) =>
       ({ trida: t.trida, uroven: Number(t.uroven) || 1, ...(t.podtrida ? { podtrida: t.podtrida } : {}) }));
@@ -101,8 +220,7 @@ export default function PostavaNova() {
     o.featy = (d.featy || []).map((f: any) => (typeof f === "object" ? f : { nazev: f }));
     o.kouzla = (d.kouzla || []).map((k: any) => (typeof k === "object" ? k : { nazev: k }));
     return o;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [d]);
+  }, [d, pozadiAtributy]);
 
   /* živý náhled – debounce nad finálními daty (pravý panel mini-sheetu) */
   useEffect(() => {
@@ -158,6 +276,7 @@ export default function PostavaNova() {
   };
 
   const spocitej = async () => {
+    if (!backgroundReady) return;
     setBusy(true);
     try { setNahled(await post("/api/postava/nahled", { data: finalData })); }
     catch (e) { toast(e instanceof Error ? e.message : "Náhled selhal", "err"); }
@@ -165,13 +284,14 @@ export default function PostavaNova() {
   };
 
   const vytvor = async () => {
-    if (!krokValid(0)) return;
+    if (!krokValid(0) || !backgroundReady) return;
     setBusy(true);
     try {
       const r = await post<{ ok: boolean; url: string }>("/api/entities", {
         type: "postava", dir: d.slozka, name: d.jmeno, data: finalData,
         template: "_Sablony/Sablona_Postava.md",
       });
+      clearDraft();
       toast("Postava vytvořena.", "ok");
       nav(r.url);
     } catch (e) {
@@ -180,12 +300,15 @@ export default function PostavaNova() {
     }
   };
 
-  const F = ({ l, children, hint }: { l: string; children: React.ReactNode; hint?: string }) => (
-    <div className="wi-f"><span className="wi-l">{l}</span>{children}
-      {hint && <small className="wi-hint">{hint}</small>}</div>);
-
   return (
     <div className="p-6 max-w-6xl mx-auto fade-in">
+      {hasDraft && <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <p role={draftError ? "alert" : "status"}>{draftError ? "Koncept nelze uložit v tomto prohlížeči." : "Rozpracovaná postava je uložená v tomto prohlížeči."}</p>
+        <button type="button" className="btn" disabled={busy} onClick={async () => {
+          if (!await confirmDialog({ title: "Zahodit rozepsanou postavu?", okLabel: "Zahodit koncept", danger: true })) return;
+          clearDraft(); setD(initial); setKrok(0); setRoll(null); setNahled(null); setDraftError(!saveDraft);
+        }}>Zahodit koncept</button>
+      </div>}
       <PageHeader icon="🧝" title="Nová postava" subtitle="Průvodce vytvořením postavy podle pravidel 2024." />
       <ol className="wi-steps">
         {KROKY.map((k, i) => (
@@ -197,12 +320,15 @@ export default function PostavaNova() {
       <div className="wi-cols">
       <div className="card p-4">
         {krok === 0 && <>
-          <F l="Jméno"><input className="inp" value={d.jmeno} onChange={(e) => up("jmeno", e.target.value)} /></F>
+          <F l="Jméno (povinné)"><input className="inp" aria-label="Jméno postavy" required value={d.jmeno ?? ""} onChange={(e) => up("jmeno", e.target.value)} /></F>
           <F l="Titul"><input className="inp" value={d.titul} onChange={(e) => up("titul", e.target.value)} /></F>
           <F l="Typ"><label className="cs-echeck"><input type="radio" checked={!d.hrac} onChange={() => up("hrac", false)} /> NPC</label>
             <label className="cs-echeck"><input type="radio" checked={!!d.hrac} onChange={() => up("hrac", true)} /> hráčská postava</label></F>
-          <F l="Složka" hint="Kam se soubor uloží (pod 04_Postavy).">
-            <input className="inp" value={d.slozka} onChange={(e) => up("slozka", e.target.value)} /></F>
+          <details open={!d.slozka || undefined}>
+            <summary>Pokročilé možnosti</summary>
+            <F l="Složka (povinná)" hint="Složka pro uložení postavy se předvyplní automaticky.">
+              <input className="inp" aria-label="Složka pro uložení postavy" required value={d.slozka ?? ""} onChange={(e) => up("slozka", e.target.value)} /></F>
+          </details>
         </>}
 
         {krok === 1 && <>
@@ -399,7 +525,10 @@ export default function PostavaNova() {
 
         {krok === 9 && <>
           <div className="flex gap-2 mb-2">
-            <button className="btn" onClick={spocitej} disabled={busy}>{busy ? "…" : "Spočítat náhled"}</button>
+            <button className="btn" onClick={spocitej} disabled={busy || !backgroundReady}>{busy ? "…" : "Spočítat náhled"}</button>
+            {!backgroundReady && (bgQ.isError
+              ? <p role="alert">Pozadí se nepodařilo načíst. <button className="btn" onClick={() => void bgQ.refetch()}>Zkusit znovu</button></p>
+              : <p role="status">Načítám pravidla pro pozadí…</p>)}
           </div>
           {nahled && (
             <div className="card-in text-[13px]">
@@ -457,10 +586,21 @@ export default function PostavaNova() {
 
       <div className="wi-nav flex justify-between mt-3">
         <button className="btn" onClick={back} disabled={krok === 0}>← Zpět</button>
+        {!krokValid(krok) && <p className="text-sm text-[var(--ink-2)]" role="status">{
+          [!d.jmeno?.trim() ? "Vyplň jméno postavy." : "Vyplň složku pro uložení.",
+            "Vyber druh a dokonči jeho povinné volby.", "Vyber povolání a zadej jeho úroveň.",
+            "Dokonči zvýšení atributů z pozadí.", "Zkontroluj hodnoty atributů a rozpočet bodů.",
+            "Vyber požadovaný počet dovedností."][krok]
+        }</p>}
         {krok < KROKY.length - 1
           ? <button className="btn btn-primary" onClick={next} disabled={!krokValid(krok)}>Další →</button>
-          : <button className="btn btn-primary" onClick={vytvor} disabled={busy || !krokValid(0)}>Vytvořit postavu</button>}
+          : <button className="btn btn-primary" onClick={vytvor} disabled={busy || !krokValid(0) || !backgroundReady}>Vytvořit postavu</button>}
       </div>
     </div>
   );
+}
+
+function F({ l, children, hint }: { l: string; children: React.ReactNode; hint?: string }) {
+  return <div className="wi-f"><span className="wi-l">{l}</span>{children}
+    {hint && <small className="wi-hint">{hint}</small>}</div>;
 }
