@@ -68,16 +68,23 @@ describe("local world editor history", () => {
   it("discards retired territory offsets and baked borders but preserves compatible edits", () => {
     const hranice: Border[] = [{ body: [[10,10],[20,20]] }];
     const source = { places: [{ x: 2 }], territories: [{ nazev: "A" }], symbols: [], geometry: { hranice } };
-    const draft = { ...emptyDraft(), positions: { 0: [5,7] as [number, number] }, notes: { 0: "poznámka" },
+    const draft = { ...emptyDraft(), positions: { 0: [5,7] as [number, number] }, notes: { 0: "poznámka" }, borderTracks: {},
       geometry: { hranice: [{ ...hranice[0], body: [[10,12],[20,22]] as Border["body"] }] } };
     const legacy = JSON.parse(serializeDraft(source, draft));
     legacy.draft.offsets = { 0: [0,2] };
     legacy.draft.borderOffsets = { 0: [0,2] };
     cache.set("atlas", JSON.stringify(legacy));
-    expect(restoreDraft("atlas", source)).toEqual({ draft: { ...draft, geometry: undefined }, stale: 2 });
+    expect(restoreDraft("atlas", source)).toEqual({ draft: { ...draft, geometry: undefined, borderTracks: undefined }, stale: 2 });
     delete legacy.draft.borderOffsets;
     cache.set("atlas", JSON.stringify(legacy));
     expect(restoreDraft("atlas", source)).toEqual({ draft, stale: 1 });
+  });
+  it("does not restore older border edits whose contour correspondence is unknown", () => {
+    const hranice: Border[] = [{ body: [[0,0],[5,0]] }];
+    const source = { places: [], symbols: [], territories: [{ nazev: "A" }], geometry: { hranice } };
+    const oldDraft = { ...emptyDraft(), notes: { 0: "poznámka" }, geometry: { hranice: [{ body: [[1,0],[5,0]] as Border["body"] }] } };
+    cache.set("atlas", serializeDraft(source, oldDraft));
+    expect(restoreDraft("atlas", source)).toEqual({ draft: { ...emptyDraft(), notes: oldDraft.notes }, stale: 1 });
   });
   it("restores border changes with their contour edits only against the matching territory base", () => {
     const hranice: Border[] = [{ body: [[0,0],[5,0],[10,0]] }];
