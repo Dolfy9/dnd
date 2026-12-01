@@ -70,7 +70,7 @@ def list_rules(kind: str, q: str = "", sort: str = "name", order: str = "asc",
         search = book_index.name_key(q)
         for key, name, data in book_index.rows(kind, include_features=False):
             normalized = book_index.name_key(name)
-            if normalized not in existing and search in normalized:
+            if prirucka.allowed(data, legacy) and normalized not in existing and search in normalized:
                 if kind == "item":
                     data = item_price(name, data)
                 items.append({"key": key, "name": name, "vlastni": False,
