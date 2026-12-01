@@ -37,6 +37,7 @@ const hints = { assets: "Přidej nebo uprav malovanou ilustraci.", layers: "Uspo
   places: "Vyber značku a přetáhni ji na nové místo.", territories: "Vyber zemi v mapě nebo v seznamu.", audit: "Prohlédni problémy a vyzkoušej návrhy v konceptu." };
 
 export interface WorldEditorBridge {
+  canHoverTerritories: boolean;
   selectPlace: (p: WorldPlace) => void;
   selectTerritory: (name: string) => void;
 }
@@ -88,9 +89,9 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
   }), [placeList, draft.positions]);
   const original = selected === undefined ? undefined : placeList[selected];
   const selectedPoint: Point | undefined = original && (dragging ?? draft.positions[selected!] ?? [original.x, original.y]);
-  const territory = country === undefined ? undefined : source.territories[country];
   const borders = draft.geometry?.hranice ?? source.borders;
   const territories = draft.territoryContours ?? source.territories;
+  const territory = country === undefined ? undefined : territories[country];
   const contourMatches = useMemo(() => matchTerritoryContours(source.territories, source.borders), [source.territories, source.borders]);
   const audit = useMemo(() => tab === "audit" ? createWorldAudit({
     ...geo, ...draft.geometry, zeme: territories,
@@ -216,6 +217,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
   }
   useEffect(() => {
     bridge.current = {
+      canHoverTerritories: !placing && !saving && (tab === "territories" || tab === "lines" || tab === "places" || tab === "audit"),
       selectPlace(p) {
         if (tab !== "places" && tab !== "audit" && tab !== "territories") return;
         const index = displayedPlaces.findIndex(q => q.nazev === p.nazev && q.x === p.x && q.y === p.y && q.typ === p.typ);
@@ -223,7 +225,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
       },
       selectTerritory(name) {
         if (placing || tab !== "places" && tab !== "audit" && tab !== "territories") return;
-        const i = source.territories.findIndex(z => z.nazev === name);
+        const i = territories.findIndex(z => z.nazev === name);
         if (i >= 0) {
           setTab("territories"); setSelected(undefined); setCountry(i); setPanel(true);
         }
@@ -392,11 +394,11 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
         {tab === "territories" && <>
           <label>Území<select aria-label="Vybrat území" disabled={saving} value={country ?? ""} onChange={e => {
             const i = Number(e.target.value); setCountry(i);
-            const pts = source.territories[i]?.body?.flat().map(toLL);
+            const pts = territories[i]?.body?.flat().map(toLL);
             if (pts?.length) map.fitBounds(L.latLngBounds(pts), { padding: [35, 35] });
           }}>
             <option value="" disabled>Vyber území…</option>
-            {source.territories.map((z, i) => <option key={i} value={i}>{z.nazev}</option>)}
+            {territories.map((z, i) => <option key={i} value={i}>{z.nazev}</option>)}
           </select></label>
           {territory ? <>
             <p>{territory.body?.length ?? 0} prstenců · {territory._uzemi === "navrh" ? "Návrh hranic" : "Vrstva atlasu"}</p>

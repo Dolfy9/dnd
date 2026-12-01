@@ -1,13 +1,15 @@
 """Bojové mapy API: CRUD, upload obrázku, byte-identický round-trip, player filtr."""
 import json
+import threading
 from io import BytesIO
 
 import pytest
 from fastapi.testclient import TestClient
 from fastapi import Request
 
-from app import security
+from app import db, security
 from app.api import map_api
+from app.ingest import importer
 from app.main import app
 from app.config import ROOT
 
@@ -101,6 +103,29 @@ def test_atlas_correction_log_is_editor_only(editor, player, tmp_path, monkeypat
     (tmp_path / "presuny_atlasu.json").write_text(json.dumps([entry]), encoding="utf-8")
     assert editor.get("/api/map/data").json()["presuny"] == [entry]
     assert player.get("/api/map/data").json()["presuny"] == []
+
+
+def test_saved_border_and_territory_contour_are_served_on_atlas_reload(editor, player, tmp_path, monkeypatch):
+    maps = tmp_path / "11_Mapy"
+    maps.mkdir()
+    monkeypatch.setattr(map_api, "MAPY", maps)
+    monkeypatch.setattr(importer, "ROOT", tmp_path)
+    monkeypatch.setattr(db, "DB_PATH", tmp_path / "atlas.db")
+    monkeypatch.setattr(db, "_local", threading.local())
+    db.init_schema()
+    old = {"body": [[0, 0], [20, 0]]}
+    new = {"body": [[0, 0], [10, 8], [20, 0]]}
+    initial = {"hranice": [old], "zeme": [{"nazev": "Mönohen", "body": [[*old["body"], [20, 20], [0, 20]]]}]}
+    edited = {"hranice": [new], "zeme": [{"nazev": "Mönohen", "body": [[*new["body"], [20, 20], [0, 20]]]}]}
+    (maps / "svet.json").write_text(json.dumps(initial), encoding="utf-8")
+    importer.Importer().ingest_map_geometry()
+    db.connect().commit()
+    assert player.get("/api/map/data").json()["svet"] == initial
+
+    response = editor.put("/api/map/soubor", json={"soubor": "svet.json", "obsah": json.dumps(edited)})
+    assert response.status_code == 200, response.text
+    assert json.loads((maps / "svet.json").read_text(encoding="utf-8")) == edited
+    assert player.get("/api/map/data").json()["svet"] == edited
 
 
 def test_moving_a_place_keeps_its_atlas_art_identity(editor, tmp_path, monkeypatch):

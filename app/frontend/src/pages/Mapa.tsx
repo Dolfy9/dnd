@@ -205,6 +205,7 @@ export default function Mapa() {
       const stateHighlight = L.layerGroup().addTo(map);
       let stateTip: L.Tooltip | null = null, activeState: any = null;
       let pinnedState: any = null; // kliknutý stát drží highlight + kartu do kliku na prázdné místo
+      let hoverAt: L.LatLng | null = null;
       let stateData: Territory[] = [];
       const baseTerritories: Territory[] = D.zeme || [];
       const ringArea = (r: number[][]) => {
@@ -247,7 +248,10 @@ export default function Mapa() {
         if (stateTip) { map.removeLayer(stateTip); stateTip = null; }
       };
       const showState = (z: any, latlng: L.LatLng | null, pin = false) => {
-        if (activeState === z && !pin) return;
+        if (activeState === z && !pin && !!stateTip === !!latlng) {
+          if (latlng) stateTip?.setLatLng(latlng);
+          return;
+        }
         activeState = z; stateHighlight.clearLayers();
         // zvýraznění = celé území (body – stejná data jako hit-test,
         // takže svítí přesně stát pod kurzorem; jen výplň, bez obrysu)
@@ -267,12 +271,20 @@ export default function Mapa() {
       };
       // hit-test: even-odd parita přes všechny prsteny státu (díry nesvítí)
       const pickState = (x: number, y: number) => territoryAt(stateData, [x, y]);
+      const updateHover = () => {
+        if (pinnedState) return;
+        const editing = editorBridge.current;
+        const canHover = !crop && (!editing || (editing.canHoverTerritories &&
+          !el.matches(".world-stamp-mode, .world-line-box-mode")));
+        const found = canHover && hoverAt && pickState(hoverAt.lng, H - hoverAt.lat);
+        if (found) showState(found, hoverAt);
+        else if (stateTip || (canHover && hoverAt && activeState)) clearState();
+      };
       map.on("mousemove", (e) => {
-        if (crop || !stateData.length || pinnedState || editorBridge.current) return;
-        const found = pickState(e.latlng.lng, H - e.latlng.lat);
-        if (found) showState(found, e.latlng); else if (activeState) clearState();
+        hoverAt = e.originalEvent.buttons ? null : e.latlng;
+        updateHover();
       });
-      el.addEventListener("mouseleave", () => { if (!pinnedState) clearState(); });
+      el.addEventListener("mouseleave", () => { hoverAt = null; if (!pinnedState) clearState(); });
 
       // --- atlas render ---
       // menší území (ostrovy, enklávy) mají u hit-testu přednost
@@ -304,11 +316,11 @@ export default function Mapa() {
         if (zones === lastTerritories) return;
         lastTerritories = zones;
         stateData = territoryOrder.map(i => zones?.[i] ?? baseTerritories[i]);
-        if (activeState) {
+        if (activeState && !stateTip) {
           const shown = stateData.find(z => z.nazev === activeState.nazev);
           if (shown && shown !== activeState) {
-            if (pinnedState) { pinnedState = shown; showState(shown, null, true); }
-            else showState(shown, stateTip?.getLatLng() ?? null);
+            if (pinnedState) pinnedState = shown;
+            showState(shown, null, !!pinnedState);
           }
         }
         if (!satellite) return;
@@ -352,6 +364,8 @@ export default function Mapa() {
         paintTerrain(next.pevnina, next.oblasti);
         paintLines(next);
         paintTerritories(next.zeme);
+        if (editorBridge.current && pinnedState) { pinnedState = null; clearState(); }
+        updateHover();
         refreshLabels();
       };
       byName.current = {};
