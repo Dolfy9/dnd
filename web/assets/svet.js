@@ -541,11 +541,16 @@
     o.push('<g data-sv-layer="hranice">');
     (D.hranice || []).forEach(function (r) {
       var d = pathD(r.body, false);
+      var width = Number(r.sirka);
+      if (r.carkovana === false) {
+        o.push('<path d="' + d + '" fill="none" stroke="#7a2416" stroke-width="' + (width || 2.2) + '" opacity=".9"/>');
+        return;
+      }
       if (r.carkovana) o.push('<path d="' + d + '" fill="none" stroke="#3a2412" stroke-width="' + (Number(r.sirka) || 1.2) + '" stroke-dasharray="6 4" vector-effect="non-scaling-stroke" data-map-dashed-border="1" opacity=".9"/>');
       else if (r.typ === "statni" && r.navrh)
-        o.push('<path d="' + d + '" fill="none" stroke="#f3e6c4" stroke-width="4" opacity=".4"/><path d="' + d + '" fill="none" stroke="#7a2416" stroke-width="1.8" stroke-dasharray="2 4" opacity=".65"/>');
+        o.push('<path d="' + d + '" fill="none" stroke="#f3e6c4" stroke-width="' + (width ? width * 2 : 4) + '" opacity=".4"/><path d="' + d + '" fill="none" stroke="#7a2416" stroke-width="' + (width || 1.8) + '" stroke-dasharray="2 4" opacity=".65"/>');
       else if (r.typ === "statni")
-        o.push('<path d="' + d + '" fill="none" stroke="#f3e6c4" stroke-width="5" opacity=".55"/><path d="' + d + '" fill="none" stroke="#7a2416" stroke-width="2.2" stroke-dasharray="9 3 2 3" opacity=".9"/>');
+        o.push('<path d="' + d + '" fill="none" stroke="#f3e6c4" stroke-width="' + (width ? width * 2 : 5) + '" opacity=".55"/><path d="' + d + '" fill="none" stroke="#7a2416" stroke-width="' + (width || 2.2) + '" stroke-dasharray="9 3 2 3" opacity=".9"/>');
       else o.push('<path d="' + d + '" fill="none" stroke="#f3e6c4" stroke-width="' + (Math.max(2, Number(r.sirka) || 4)) + '" opacity=".5"/><path d="' + d + '" fill="none" stroke="#7a2416" stroke-width="' + (Math.max(.8, (Number(r.sirka) || 1.6) * .4)) + '" stroke-dasharray="9 3 2 3" opacity=".85"/>');
     });
     o.push('</g>');

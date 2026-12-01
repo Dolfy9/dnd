@@ -71,9 +71,13 @@ describe("painted atlas artwork", () => {
     const svg = { innerHTML: "", setAttribute() {} };
     const { render } = renderer.MontelienSvet as { render: (element: typeof svg, geometry: object, places: object, root: string) => void };
     render(svg, { sirka: 100, vyska: 100, rozptyl: false, reky: [{ body: [[5, 20], [75, 20]], sirka: 4, carkovana: true }],
-      cesty: [{ body: [[5, 40], [75, 40]], typ: "stezka", sirka: 6, carkovana: true }] }, {}, "/");
+      cesty: [{ body: [[5, 40], [75, 40]], typ: "stezka", sirka: 6, carkovana: true }],
+      hranice: [{ body: [[5, 60], [75, 60]], typ: "statni", sirka: 7, carkovana: false },
+        { body: [[5, 70], [75, 70]], typ: "statni", sirka: 9 }] }, {}, "/");
     expect(svg.innerHTML).toMatch(/stroke-width="6.4"[^>]*stroke-dasharray="8 5"/);
     expect(svg.innerHTML).toMatch(/stroke-width="6"[^>]*stroke-dasharray="8 5"/);
+    expect(svg.innerHTML).toMatch(/stroke="#7a2416" stroke-width="7" opacity=".9"/);
+    expect(svg.innerHTML).toMatch(/stroke="#7a2416" stroke-width="9" stroke-dasharray="9 3 2 3"/);
   });
 
   it("keeps vector terrain, borders and parchment out of the elevated artwork preview", () => {
