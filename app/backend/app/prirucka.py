@@ -12,6 +12,7 @@ from fractions import Fraction
 from functools import lru_cache
 from urllib.parse import quote
 
+import markdown
 from markdown.extensions.toc import slugify_unicode, unique
 
 from . import book_index, db, render
@@ -123,6 +124,14 @@ def txt(t, lang: str = "cs", translate: bool = True) -> str:
         out.append("<p>" + _LEAD.sub(r"<b><i>\1.</i></b> ", esc(s), count=1) + "</p>")
         i += 1
     return "".join(out)
+
+
+def _item_text(text) -> str:
+    source = _CTRL.sub("", str(text or "").replace("\r\n", "\n").replace("\r", "\n"))
+    source = source.replace("&", "&amp;").replace("<", "&lt;")
+    source = re.sub(r"(?m)^(>[^\n|]+)\n(?=>[ \t]*\|[^\n]+\n>[ \t]*\|[ \t]*:?-)", r"\1\n>\n", source)
+    source = re.sub(r"(?m)^(Table:[^\n]+)\n(?=[ \t]*\|[^\n]+\n[ \t]*\|[ \t]*:?-)", r"\1\n\n", source)
+    return markdown.markdown(source, extensions=["tables", "nl2br"])
 
 
 def _props(pairs) -> str:
@@ -420,7 +429,7 @@ def detail_html(kind: str, d: dict, lang: str = "cs") -> str:
         att = d.get("attunement") not in (None, "", "False", False)
         return (_props([("Category", d.get("kategorie")), ("Cost" if lang == "en" else "Cena", price_label(d, lang)),
                         ("Weight", f"{d['vaha']} lb." if d.get("vaha") else ""), ("Attunement", "yes" if att else "")])
-                + txt(d.get("text"), lang))
+                + _item_text(d.get("text")))
     if kind == "monster":
         if d.get("index_knihy"):
             label = "Full text in book" if lang == "en" else "Plný text v knize"
