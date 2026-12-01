@@ -70,24 +70,27 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
         setPending(old => old.length && old[old.length - 1].every((v,i) => v === p[i]) ? old : [...old,p]);
       }
     };
-    const toLatLng = ([x, y]: Point): L.LatLngTuple => [height - y, x];
+    const boxing = !disabled && mode === "box" && !!line;
+    const restorePan = boxing && map.dragging.enabled();
+    if (restorePan) map.dragging.disable();
+    if (boxing) container.classList.add("world-line-box-mode");
     let boxStart: Point | undefined;
     const selectBox = mode === "box" && line ? L.rectangle([[0, 0], [0, 0]], {
       color: "#ffe09e", weight: 1, dashArray: "4 3", fillOpacity: .08, opacity: 0, interactive: false,
     }).addTo(group) : undefined;
     const boxBegin = (e: L.LeafletMouseEvent) => {
-      if (disabled || mode !== "box" || !line) return;
+      if (!boxing || e.originalEvent.button !== 0) return;
       boxStart = pt(map.containerPointToLatLng(e.containerPoint));
       selectBox?.setBounds(L.latLngBounds(e.latlng, e.latlng)).setStyle({ opacity: 1 });
     };
     const boxMove = (e: L.LeafletMouseEvent) => {
-      if (boxStart && selectBox) selectBox.setBounds(L.latLngBounds(toLatLng(boxStart), e.latlng));
+      if (boxStart && selectBox) selectBox.setBounds(L.latLngBounds(ll(boxStart), e.latlng));
     };
     const boxEnd = (e: L.LeafletMouseEvent) => {
       if (!boxStart || !line) return;
       const end = pt(map.containerPointToLatLng(e.containerPoint));
       setVertices(selectVerticesInBox([line], boxStart, end).map(ref => ref.vertex));
-      setGrouping(true); boxStart = undefined; selectBox?.setStyle({ opacity: 0 });
+      setGrouping(true); selectVertex(undefined); boxStart = undefined; setMode("select");
     };
     container.classList.toggle("world-stamp-mode", mode === "draw" || !!activeCurve);
     map.on("click", add);
@@ -114,7 +117,7 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
       const lineColor = record.typ === "reka" ? colors.reky : record.typ === "stezka" ? "#edc276" : color;
       L.polyline(record.body.map(ll), { color: lineColor, weight: record.sirka ?? (active ? 4 : 7),
         dashArray: record.carkovana ? "8 5" : undefined, opacity: active ? 1 : .23, bubblingMouseEvents: false,
-        interactive: !activeCurve }).addTo(group)
+        interactive: !activeCurve && !boxing }).addTo(group)
         .on("click", (e: L.LeafletMouseEvent) => {
           if (disabled) return;
           choose(i);
@@ -161,6 +164,8 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
     return () => {
       map.off("click", add); map.off("mousedown", boxBegin); map.off("mousemove", boxMove); map.off("mouseup", boxEnd);
       map.off("mousemove", previewCurve); group.remove(); container.classList.remove("world-stamp-mode");
+      if (restorePan) map.dragging.enable();
+      if (boxing) container.classList.remove("world-line-box-mode");
     };
   }, [map, width, height, layer, lines, pending, mode, selected, vertex, join, joinEnds, disabled, edit, grouping, vertices, activeCurve]);
 
