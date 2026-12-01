@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480">
+  <defs>
+    <radialGradient id="bg"><stop stop-color="#344b48"/><stop offset="1" stop-color="#151b22"/></radialGradient>
+    <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#f4d89a"/><stop offset="1" stop-color="#8a6537"/></linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h360v480H0z"/>
+  <g fill="none" stroke="#bd9865">
+    <rect x="24" y="24" width="312" height="432" rx="12" opacity=".65"/>
+    <circle cx="180" cy="240" r="116" opacity=".36"/>
+    <circle cx="180" cy="240" r="103" stroke-dasharray="1 8"/>
+    <path d="M180 109v24m0 214v24M49 240h24m214 0h24"/>
+  </g>
+  <path fill="#161f22" stroke="url(#metal)" stroke-width="4" d="m180 146 63 56-18 94-45 45-45-45-18-94z"/>
+  <path fill="#4b8b80" stroke="url(#metal)" stroke-width="3" d="m180 167 44 42-15 75-29 33-29-33-15-75z"/>
+  <path fill="#82b1a2" d="m180 167 19 65-19 85-29-33-15-75z"/>
+  <path fill="#c1d3b0" d="m180 167-20 69 20 81-29-33-15-75z"/>
+  <path fill="#f5dc9d" d="m239 127 4 15 15 4-15 4-4 15-4-15-15-4 15-4zM106 300l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/>
+</svg>

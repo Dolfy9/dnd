@@ -96,6 +96,22 @@ def test_supplemental_deck_cards_require_legacy_catalog(name, book, page):
     assert c.get("/api/rules/list/item", params={"q": name, "legacy": True}).json()["total"] == 0
 
 
+@pytest.mark.parametrize("name,book,page,legacy", [
+    ("Crystal Blade", "Fizban's Treasury of Dragons", 22, True),
+    ("Portal Compass", "Sigil and the Outlands", 13, True),
+    ("Manifold Tool", "Eberron: Forge of the Artificer", 112, False),
+])
+def test_expanded_item_index_uses_book_metadata_and_era(name, book, page, legacy):
+    params = {"q": name, "katalog": True, "zdroj": "oficialni"}
+    assert c.get("/api/rules/list/item", params=params).json()["total"] == (0 if legacy else 1)
+    row, = c.get("/api/rules/list/item", params={**params, "legacy": True}).json()["items"]
+    facts = row["data"]
+    assert (facts["zdroj"], facts["strana"], facts["legacy"]) == (book, page, legacy)
+    assert facts["shrnuti"] and facts["url"].startswith("https://www.dndbeyond.com/magic-items/")
+    assert facts["cena"] > 0 and row["nahledy"] == ["/repo/web/assets/index2024/relikvie.svg"]
+    assert c.get("/api/rules/list/item", params={"q": name, "legacy": True}).json()["total"] == 0
+
+
 def test_class_index_agrees_across_catalog_handbook_and_details():
     catalog = c.get("/api/rules/list/class?katalog=true").json()["items"]
     handbook = c.get("/api/prirucka/povolani/prehled").json()["polozky"]

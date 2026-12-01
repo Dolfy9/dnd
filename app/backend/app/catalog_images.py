@@ -47,7 +47,8 @@ def rule_images(kind: str, key: str, data: dict) -> list[str]:
         url = _image_url(ROOT / "web/assets/srd/obrazky" / directory / f"{prefix}_{stem}.webp")
         if url:
             return [url]
-        if kind == "item" and data.get("ilustrace") == "karty":
-            url = _image_url(ROOT / "web/assets/index2024/karty.svg")
+        art = data.get("ilustrace")
+        if kind == "item" and art in ("karty", "relikvie"):
+            url = _image_url(ROOT / "web/assets/index2024" / f"{art}.svg")
             return [url] if url else []
     return page_images(path) if path else []
