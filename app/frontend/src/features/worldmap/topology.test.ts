@@ -3,9 +3,39 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Border, Territory } from "./audit";
 import { updateTerritoryBorders } from "./territoryBorders";
-import { attachJunction, junctions, moveVertex, validateLines } from "./topology";
+import { alignBaseLines, attachJunction, curveSegment, deleteLine, joinLineEnds, junctions, moveVertex, moveVertexGroup, removeVertices, reverseLine, selectVerticesInBox, simplifyLine, snapPoint, splitLine, validateLines } from "./topology";
 
 describe("atlas border topology", () => {
+  it("moves selected vertices together, preserving the shared junction and map bounds", () => {
+    const a: Border = { body: [[2,2],[4,4],[7,2]], junctionStart: "shared" };
+    const b: Border = { body: [[2,2],[0,0]], junctionStart: "shared" };
+    const moved = moveVertexGroup([a,b], 0, 0, [1], [9,6], [10,10]);
+    expect(moved[0].body).toEqual([[9,6],[4,4],[7,2]]);
+    const grouped = moveVertexGroup([a,b], 0, 0, [0,2], [9,6], [10,10]);
+    expect(grouped[0].body).toEqual([[5,6],[4,4],[10,6]]);
+    expect(grouped[1].body[0]).toEqual([5,6]);
+  });
+
+  it("curves one segment through the requested point, without changing its endpoints", () => {
+    const line: Border = { body: [[0,0],[8,0],[12,0]], junctionStart: "shared" };
+    const next = curveSegment(line, 0, [4,4], [12,12]);
+    expect(next.body[4]).toEqual([4,4]);
+    expect(next.body[0]).toBe(line.body[0]);
+    expect(next.body.slice(-2)).toEqual(line.body.slice(1));
+    expect(next.junctionStart).toBe("shared");
+  });
+
+  it("keeps surviving borders matched to their base after deletion", () => {
+    const a: Border = { body: [[0,0],[6,0]], junctionStart: "orphan" };
+    const b: Border = { body: [[0,0],[5,5]], junctionStart: "orphan" };
+    const c: Border = { body: [[0,5],[5,0]] };
+    const retained = deleteLine([a,b,c], 0);
+    expect(retained[0].junctionStart).toBeUndefined();
+    expect(alignBaseLines(retained, [a,b,c])).toEqual([b,c]);
+    expect(validateLines(retained, alignBaseLines(retained, [a,b,c]), true)).toBeUndefined();
+    const territory: Territory = { nazev: "A", body: [[[0,0],[5,5],[7,0]]] };
+    expect(updateTerritoryBorders([territory], [a,b,c], retained)).toEqual([territory]);
+  });
   it("moves shared vertices by ID and never moves a coincident unlinked endpoint", () => {
     const a: Border = { body: [[0,0],[4,0]] }, b: Border = { body: [[4,0],[7,1]] };
     const nearby: Border = { body: [[4,0],[5,-2]] };
@@ -68,5 +98,48 @@ describe("atlas border topology", () => {
     expect(validateLines([a, crossing], [a, touching], true)).toContain("Křížení");
     expect(validateLines([a, touching], [a, crossing], true)).toBeUndefined();
     expect(validateLines([a, crossing], [{ body: [[0,2],[4,2]] }, { body: [[2,0],[2,4]] }], true)).toBeUndefined();
+  });
+
+  it("supports box selection, snapping, simplification, reversal and vertex removal", () => {
+    const lines: Border[] = [{ id: "a", body: [[0,0],[5,1],[10,0],[15,0]] }, { body: [[10,4],[10,8]] }];
+    expect(selectVerticesInBox(lines, [0,-1], [6,2])).toEqual([{ line: 0, vertex: 0 }, { line: 0, vertex: 1 }]);
+    expect(snapPoint([9,1], lines, { line: 0, vertex: 0 }, 3)).toEqual([10,0]);
+    expect(simplifyLine(lines[0], 2).body).toEqual([[0,0],[15,0]]);
+    expect(reverseLine(lines[0]).body).toEqual([[15,0],[10,0],[5,1],[0,0]]);
+    expect(removeVertices(lines, [{ line: 0, vertex: 1 }])[0].body).toEqual([[0,0],[10,0],[15,0]]);
+  });
+
+  it("splits and joins line ends without losing geometry", () => {
+    const line: Border = { id: "route", body: [[0,0],[5,0],[10,0]] };
+    const split = splitLine([line], 0, 1, () => "new");
+    expect(split.map(x => x.body)).toEqual([[[0,0],[5,0]], [[5,0],[10,0]]]);
+    expect(joinLineEnds(split, [0,1], [1,0], () => "joined")[0].body).toEqual([[0,0],[5,0],[10,0]]);
+  });
+
+  it("keeps territory geometry unchanged when a border is reversed, split or extended by a join", () => {
+    const a: Border = { body: [[0,0],[5,0],[10,0]] };
+    const b: Border = { body: [[14,0],[20,0]] };
+    const c: Border = { body: [[0,0],[0,10]] };
+    const base = [a,b,c];
+    const territories: Territory[] = [{ nazev: "A", body: [[[0,0],[10,0],[10,10],[0,10]]] }];
+    const split = splitLine(base, 0, 1, () => "piece");
+    expect(alignBaseLines(split, base)).toEqual([a,undefined,b,c]);
+    const joined = joinLineEnds(base, [0,2], [1,0], () => "joined");
+    expect(alignBaseLines(joined, base)).toEqual([c,a]);
+    expect(joined[1].body).toEqual([[0,0],[5,0],[10,0],[14,0],[20,0]]);
+    for (const edited of [[reverseLine(a),b,c], split, joined]) {
+      expect(updateTerritoryBorders(territories, base, edited)).toBe(territories);
+    }
+  });
+
+  it("keeps the outer shared nodes after joining reversed ends", () => {
+    const a: Border = { body: [[5,0],[0,0]], junctionEnd: "west" };
+    const b: Border = { body: [[10,0],[5,0]], junctionStart: "east" };
+    const c: Border = { body: [[0,0],[0,5]], junctionStart: "west" };
+    const d: Border = { body: [[10,0],[10,5]], junctionStart: "east" };
+    const joined = joinLineEnds([a,b,c,d], [0,0], [1,1], () => "join");
+    expect(joined[2]).toMatchObject({ junctionStart: "west", junctionEnd: "east", body: [[0,0],[5,0],[10,0]] });
+    expect(moveVertex(joined, 0, 0, [0,1])[2].body[0]).toEqual([0,1]);
+    expect(moveVertex(joined, 1, 0, [10,1])[2].body[2]).toEqual([10,1]);
   });
 });
