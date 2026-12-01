@@ -190,7 +190,7 @@ export function contourOffset(before: Territory, after: Territory) {
   return distances.length ? distances.reduce((sum, n) => sum + n, 0) / distances.length : undefined;
 }
 
-export function rebuildTerritories(zones: Territory[], borders: Border[], areas: Area[], places: WorldPlace[]) {
+export function prepareTerritoryRecovery(zones: Territory[], borders: Border[], areas: Area[], places: WorldPlace[]) {
   const { coast, dry, side } = landNetwork(areas);
   const edges = splitEdges([...coast, ...borders.flatMap(b => segments(b.body))]);
   const vertices = new Map<string, { point: Point; next: string[] }>();
@@ -244,21 +244,28 @@ export function rebuildTerritories(zones: Territory[], borders: Border[], areas:
     const rings = territoryRings(z).filter(r => r.length >= 3);
     return rings.length ? clipping.xor([rings[0]], ...rings.slice(1).map(r => [r])) : [];
   });
-  const assigned = zones.map(() => [] as Polygon[]);
-  const skipped: { point: Point; labels: string[]; area: number; reason?: string }[] = [];
+  const candidates = zones.map(() => [] as Polygon[]);
+  const ambiguous = new Set<number>();
+  const skippedFaces: { point: Point; labels: string[]; area: number; reason?: string }[] = [];
   for (const f of faces) {
     const body = [f.ring, ...f.holes];
-    const owners = [...new Set(labels.filter(p => inside(body, [p.x, p.y])).map(p => p.nazev))];
+    const claims = labels.filter(p => inside(body, [p.x, p.y]));
+    const owners = [...new Set(claims.map(p => p.nazev))];
     if (owners.length !== 1) {
-      skipped.push({ point: f.sample, labels: owners, area: f.area });
+      skippedFaces.push({ point: f.sample, labels: owners, area: f.area });
       continue;
     }
-    assigned[zones.findIndex(z => z.nazev === owners[0])].push(body);
+    const owner = zones.findIndex(z => z.nazev === owners[0]);
+    if (claims.length !== 1) ambiguous.add(owner);
+    candidates[owner].push(body);
   }
+  const merged = candidates.map(faces => faces.length ? clipping.union(faces) : []);
+  const assigned = [...candidates];
+  const skipped = [...skippedFaces];
   let rebuilt: MultiPolygon[], updated: MultiPolygon[];
   const rejectedTerritories = new Set<number>();
   while (true) {
-    rebuilt = assigned.map(faces => faces.length ? clipping.union(faces) : []);
+    rebuilt = assigned.map((faces, i) => faces.length ? merged[i] : []);
     const owned = rebuilt.flat();
     updated = old.map((parts, i) => {
       const fallback = assigned[i].length ? parts.filter(p => !labels.some(label =>
@@ -303,5 +310,73 @@ export function rebuildTerritories(zones: Territory[], borders: Border[], areas:
     if (rejectedTerritories.has(i) || !assigned[i].length && totalArea(old[i]) - totalArea(updated[i]) < epsilon) return zone;
     return { ...zone, pas: undefined, body: updated[i].flat().map(ring => ring.slice(0, -1)) };
   });
-  return { territories, skipped, rebuilt: assigned.filter(r => r.length).length };
+  const baseline = { territories, skipped, rebuilt: assigned.filter(r => r.length).length };
+  const basePolygons = updated.map((parts, i) => territories[i] === zones[i] ? old[i] : parts);
+  const flagged = [...rejectedTerritories].filter(i => merged[i].length && !ambiguous.has(i));
+  const fallback = (parts: MultiPolygon, i: number) => parts.filter(p => !labels.some(label =>
+    label.nazev === zones[i].nazev && inside(p, [label.x, label.y])));
+  const compose = (selected: ReadonlySet<number>) => {
+    const claimed = [...selected].flatMap(i => merged[i]);
+    const remaining = basePolygons.map((parts, i) => {
+      const keep = selected.has(i) ? fallback(parts, i) : parts;
+      return claimed.length && keep.length ? clipping.difference(keep, claimed) : keep;
+    });
+    for (const i of selected) {
+      const other = remaining.flatMap((parts, j) => i === j ? [] : parts);
+      const extra = remaining[i].length && other.length ? clipping.difference(remaining[i], other) : remaining[i];
+      remaining[i] = extra.length ? clipping.union(merged[i], extra) : merged[i];
+    }
+    if ([...selected].some(i => remaining.some((parts, j) => i !== j && parts.length &&
+        totalArea(clipping.intersection(remaining[i], parts)) > epsilon))) return undefined;
+    return remaining;
+  };
+  let dryLand: MultiPolygon | undefined;
+  return {
+    preview(selected: ReadonlySet<number> = new Set()) {
+      const allowed = new Set(flagged.filter(i => selected.has(i)));
+      const result = allowed.size ? compose(allowed) : basePolygons;
+      const toTerritory = (polygons: MultiPolygon, i: number) => ({
+        ...zones[i], pas: undefined, body: polygons.flat().map(ring => ring.slice(0, -1)),
+      });
+      const overrides = flagged.map(index => {
+        const trial = allowed.has(index) ? result : compose(new Set([...allowed, index]));
+        if (!trial) return { index };
+        const candidate = trial[index];
+        const before = totalArea(old[index]), after = totalArea(candidate);
+        const retained = totalArea(clipping.intersection(old[index], candidate));
+        let remaining = clipping.difference(old[index], candidate);
+        const transfers = trial.flatMap((neighbour, i) => {
+          if (!remaining.length || !neighbour.length || i === index) return [];
+          const area = totalArea(clipping.intersection(remaining, neighbour));
+          if (area <= epsilon) return [];
+          remaining = clipping.difference(remaining, neighbour);
+          return [{ name: zones[i].nazev, area }];
+        });
+        const fromNeighbours = basePolygons.flatMap((neighbour, i) => {
+          if (!neighbour.length || i === index) return [];
+          const area = totalArea(clipping.intersection(merged[index], neighbour));
+          return area > epsilon ? [{ name: zones[i].nazev, area }] : [];
+        });
+        dryLand ??= faces.length ? clipping.union(faces.map(f => [f.ring, ...f.holes])) : [];
+        const impact = { before, after, coverage: before ? retained / before * 100 : 100,
+          unassigned: remaining.length && dryLand.length ? totalArea(clipping.intersection(remaining, dryLand)) : 0,
+          transfers, fromNeighbours };
+        return { index, impact, contour: toTerritory(candidate, index) };
+      });
+      return {
+        territories: allowed.size && result ? result.map((parts, i) =>
+          allowed.has(i) || Math.abs(totalArea(parts) - totalArea(basePolygons[i])) > epsilon
+            ? toTerritory(parts, i) : territories[i]) : territories,
+        skipped: result ? skipped.filter(face => !face.reason || !face.labels.some(name =>
+          allowed.has(zones.findIndex(zone => zone.nazev === name)))) : skipped,
+        rebuilt: baseline.rebuilt + (result ? allowed.size : 0),
+        overrides,
+      };
+    },
+    baseline: { territories: baseline.territories, skipped: baseline.skipped, rebuilt: baseline.rebuilt },
+  };
+}
+
+export function rebuildTerritories(zones: Territory[], borders: Border[], areas: Area[], places: WorldPlace[]) {
+  return prepareTerritoryRecovery(zones, borders, areas, places).baseline;
 }

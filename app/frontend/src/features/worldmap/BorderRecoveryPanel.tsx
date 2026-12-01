@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import L from "leaflet";
 import { LocateFixed } from "lucide-react";
 import { territoryRings, type Area, type Border, type Point, type Territory } from "./audit";
-import { contourOffset, findBorderGaps, rebuildTerritories, territoryArea, type Connection } from "./borderRecovery";
+import { contourOffset, findBorderGaps, prepareTerritoryRecovery, territoryArea, type Connection } from "./borderRecovery";
 import type { WorldPlace } from "./places";
 
 const emptyCoast: Area[] = [];
@@ -17,14 +17,21 @@ export default function BorderRecoveryPanel({ map, height, borders, coasts = emp
   const gaps = useMemo(() => findBorderGaps(borders, coasts), [borders, coasts]);
   const [rejected, setRejected] = useState<string[]>([]);
   const visible = useMemo(() => gaps.connections.filter(p => !rejected.includes(p.id)), [gaps, rejected]);
-  const [preview, setPreview] = useState<{ result: ReturnType<typeof rebuildTerritories>; borders: Border[];
+  const [preview, setPreview] = useState<{ recovery: ReturnType<typeof prepareTerritoryRecovery>; borders: Border[];
     coasts: Area[]; territories: Territory[]; places: WorldPlace[] }>();
+  const [selected, setSelected] = useState<ReadonlySet<number>>(new Set());
   const [focused, setFocused] = useState<number>();
-  const result = preview?.borders === borders && preview.coasts === coasts && preview.territories === territories &&
-    preview.places === places ? preview.result : undefined;
+  const recovery = preview?.borders === borders && preview.coasts === coasts && preview.territories === territories &&
+    preview.places === places ? preview.recovery : undefined;
+  const result = useMemo(() => recovery?.preview(selected), [recovery, selected]);
   const toLL = ([x, y]: Point): L.LatLngTuple => [height - y, x];
   const zoom = (p: Point) => map.setView(toLL(p), Math.min(map.getMaxZoom(), Math.max(map.getZoom(), 3)), { animate: false });
   const focusConnection = (p: Connection) => zoom([(p.from.point[0] + p.to[0]) / 2, (p.from.point[1] + p.to[1]) / 2]);
+  const focusTerritory = (index: number) => {
+    setFocused(index);
+    const label = places.find(p => p.typ === "zeme" && p.nazev === territories[index].nazev);
+    if (label) map.setView(toLL([label.x, label.y]), Math.min(map.getMaxZoom(), 1), { animate: false });
+  };
   useEffect(() => {
     const group = L.layerGroup().addTo(map);
     const ll = ([x, y]: Point): L.LatLngTuple => [height - y, x];
@@ -38,7 +45,8 @@ export default function BorderRecoveryPanel({ map, height, borders, coasts = emp
     }
     if (result && focused !== undefined) {
       for (const [z, color, className] of [[territories[focused], "#ef9144", "world-recovery-old"],
-        [result.territories[focused], "#33dbe5", "world-recovery-new"]] as const) {
+        [result.overrides.find(option => option.index === focused)?.contour ?? result.territories[focused],
+          "#33dbe5", "world-recovery-new"]] as const) {
         L.polygon(territoryRings(z).map(r => r.map(ll)), { color, className, fillOpacity: .13, dashArray: "6 4",
           fillRule: "evenodd", interactive: false, smoothFactor: 0 }).addTo(group);
       }
@@ -71,20 +79,46 @@ export default function BorderRecoveryPanel({ map, height, borders, coasts = emp
     </details>
     <div className="world-tool-kicker">OBNOVA ÚZEMÍ</div>
     <button className="me-btn sm" disabled={disabled} onClick={() => {
-      const result = rebuildTerritories(territories, borders, coasts, places);
-      const first = result.territories.findIndex((z, i) => z !== territories[i]);
+      const recovery = prepareTerritoryRecovery(territories, borders, coasts, places);
+      const first = recovery.baseline.territories.findIndex((z, i) => z !== territories[i]);
       setFocused(first < 0 ? undefined : first);
-      setPreview({ result, borders, coasts, territories, places });
+      setSelected(new Set());
+      setPreview({ recovery, borders, coasts, territories, places });
     }}>Obnovit území z hranic</button>
     {result && <>
       <p>Obnovitelná území: {result.rebuilt} · Vynechané plochy: {result.skipped.length}. Oranžová: původní obrys. Modrá: návrh.</p>
-      <button className="me-btn sm" disabled={disabled || !result.rebuilt} onClick={() => apply(result.territories)}>Použít obrysy v konceptu</button>
-      <ol className="world-audit-list">{result.territories.map((z, i) => z === territories[i] ? null : <li key={i}>
-        <button className="me-btn sm" aria-pressed={focused === i} onClick={() => {
-          setFocused(i);
-          const p = places.find(p => p.typ === "zeme" && p.nazev === z.nazev);
-          if (p) map.setView(toLL([p.x, p.y]), Math.min(map.getMaxZoom(), 1), { animate: false });
-        }}>{z.nazev}</button>
+      <button className="me-btn sm" disabled={disabled || !result.rebuilt ||
+        result.overrides.some(option => selected.has(option.index) && !option.impact)}
+        onClick={() => apply(result.territories)}>Použít obrysy v konceptu</button>
+      {!!result.overrides.length && <>
+        <h3>Území vynechaná při automatické obnově</h3>
+        <ol className="world-audit-list">{result.overrides.map(({ index, impact }) => <li key={index}>
+          <button className="me-btn sm" aria-pressed={focused === index}
+            onClick={() => focusTerritory(index)}>{territories[index].nazev}</button>
+          <label className="world-recovery-opt-in"><input type="checkbox" checked={selected.has(index)}
+            disabled={disabled || (!impact && !selected.has(index))}
+            aria-label={`Použít i tak: ${territories[index].nazev}`}
+            onChange={e => {
+              const next = new Set(selected);
+              if (e.target.checked) next.add(index);
+              else next.delete(index);
+              setSelected(next);
+              focusTerritory(index);
+            }} /> Použít i tak</label>
+          {impact ? <>
+            <small>Původní → nová plocha: {format(impact.before)} → {format(impact.after)} px²
+              · Zachováno: {format(impact.coverage)} %</small>
+            {impact.transfers.map(({ name, area }) => <small key={`to-${name}`}>Přejde k území {name}: {format(area)} px²</small>)}
+            {impact.fromNeighbours.map(({ name, area }) => <small key={`from-${name}`}>Převezme od území {name}: {format(area)} px²</small>)}
+            {impact.unassigned > 1e-6
+              ? <small><strong>Pozor: bez území zůstane {format(impact.unassigned)} px² pevniny.</strong></small>
+              : <small>Bez území nezůstane žádná pevnina.</small>}
+          </> : <small>Tento návrh nelze použít bez překryvu území.</small>}
+        </li>)}</ol>
+      </>}
+      <ol className="world-audit-list">{result.territories.map((z, i) => z === territories[i] ||
+        result.overrides.some(option => option.index === i) ? null : <li key={i}>
+        <button className="me-btn sm" aria-pressed={focused === i} onClick={() => focusTerritory(i)}>{z.nazev}</button>
         <small>{format(territoryArea(territories[i]))} → {format(territoryArea(z))} px² · Odchylka: {format(contourOffset(territories[i], z) ?? 0)} px</small>
       </li>)}</ol>
       <details>

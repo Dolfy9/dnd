@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { territoryAt, territoryRings, type Area, type Border, type Territory, type WorldGeometry } from "./audit";
-import { connectBorders, findBorderGaps, rebuildTerritories } from "./borderRecovery";
+import { connectBorders, findBorderGaps, prepareTerritoryRecovery, rebuildTerritories } from "./borderRecovery";
 import { addStep, applyLineEdit, applyTerritoryRecovery, newHistory, territoryRecoveryIssue, undo } from "./draft";
 import type { WorldPlace } from "./places";
 import { alignBaseLines, moveVertex, validateLines } from "./topology";
@@ -26,6 +26,43 @@ const accept = (input: Border[]) => {
 };
 
 describe("border recovery", () => {
+  it("keeps the default safe and previews outgoing land transfers and unassigned land before opt-in", () => {
+    const existing: Territory[] = [
+      { nazev: "Levá", body: [[[0, 0], [75, 0], [75, 100], [0, 100]]] },
+      { nazev: "Pravá", body: [[[60, 0], [100, 0], [100, 50], [60, 50]]] },
+    ];
+    const recovery = prepareTerritoryRecovery(existing, accept(borders), coast, places.slice(0, 1));
+    const preview = recovery.preview();
+    expect(preview.territories[0]).toBe(existing[0]);
+    expect(preview.overrides[0]).toMatchObject({ index: 0, impact: {
+      before: 7500, after: 5000, coverage: 5000 / 7500 * 100,
+      transfers: [{ name: "Pravá", area: 750 }], unassigned: 1750,
+    } });
+    const selected = recovery.preview(new Set([0]));
+    expect(territoryAt(selected.territories, [49, 70])?.nazev).toBe("Levá");
+    expect(territoryAt(selected.territories, [65, 20])?.nazev).toBe("Pravá");
+    expect(territoryAt(selected.territories, [55, 70])).toBeUndefined();
+    expect(recovery.preview().territories[0]).toBe(existing[0]);
+  });
+
+  it("only opts into a single-label face and resolves incoming transfers without overlapping its neighbour", () => {
+    const existing: Territory[] = [
+      { nazev: "Levá", body: [[[0, 0], [40, 0], [40, 100], [0, 100]]] },
+      { nazev: "Pravá", body: [[[40, 0], [100, 0], [100, 100], [40, 100]]] },
+    ];
+    const recovery = prepareTerritoryRecovery(existing, accept(borders), coast, places.slice(0, 1));
+    expect(recovery.preview().overrides[0]).toMatchObject({ index: 0, impact: {
+      coverage: 100, fromNeighbours: [{ name: "Pravá", area: 1000 }], unassigned: 0,
+    } });
+    const { territories } = recovery.preview(new Set([0]));
+    expect(territoryAt(territories, [45, 50])?.nazev).toBe("Levá");
+    expect(territoryAt(territories.slice(1), [45, 50])).toBeUndefined();
+    expect(territoryAt(territories.slice(1), [55, 50])?.nazev).toBe("Pravá");
+    const ambiguous = prepareTerritoryRecovery(existing, borders, coast, places).preview(new Set([0]));
+    expect(ambiguous.overrides).toEqual([]);
+    expect(ambiguous.territories).toEqual(existing);
+  });
+
   it("keeps Zairam and flags incomplete coverage after accepting all default atlas proposals", () => {
     const { hranice, pevnina, zeme } = atlas as unknown as Required<WorldGeometry>;
     const proposals = findBorderGaps(hranice, pevnina).connections;
