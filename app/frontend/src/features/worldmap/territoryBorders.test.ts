@@ -33,4 +33,15 @@ describe("Montelien territory contours", () => {
     expect(after).toContainEqual(first);
     expect(after).toContainEqual(second);
   });
+
+  it("updates both Mönohen and Banerbo along the shared part without replacing Mönohen’s unmatched coast", () => {
+    const moved: Point = [1635,434];
+    const edited = edit(moveVertex(borders, 50, 55, moved));
+    const monohen = zone("Mönohen", edited).body!;
+    expect(monohen[0]).toContainEqual(moved);
+    expect(zone("Banerbo", edited).body![0]).toContainEqual(moved);
+    const original = zone("Mönohen").body!;
+    for (const point of original[0].slice(182, 236)) expect(monohen[0]).toContainEqual(point);
+    expect(monohen.slice(1)).toEqual(original.slice(1));
+  });
 });
