@@ -1,4 +1,5 @@
 import { samePoint, type Border, type Point, type Territory } from "./audit";
+import { alignBaseLines } from "./topology";
 
 type Shift = { from: Point; to: Point; start: Point; end: Point };
 const distance = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -59,9 +60,11 @@ function borderShifts(base: Point[], next: Point[]): Shift[] {
 
 export function updateTerritoryBorders(territories: Territory[], base: Border[], edited: Border[]) {
   if (base === edited) return territories;
-  const lines = base.flatMap((line, i) => {
-    if (!edited[i]) return [];
-    const shifts = borderShifts(line.body, edited[i].body);
+  const aligned = alignBaseLines(edited, base);
+  const lines = edited.flatMap((next, i) => {
+    const line = aligned[i];
+    if (!line) return [];
+    const shifts = borderShifts(line.body, next.body);
     if (!shifts.some(s => distance(s.from, s.start) > 1e-6 || distance(s.to, s.end) > 1e-6)) return [];
     const names = /^hranice (.+) \/ (.+?)(?: \(|$)/.exec(line.pozn ?? "")?.slice(1);
     return [{ names, shifts }];

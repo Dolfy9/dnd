@@ -17,7 +17,7 @@ import type { AtlasAsset } from "./AssetsPanel";
 import type { GeometryChanges } from "./draft";
 import TerrainPanel, { type TerrainType, useTerrainBrush } from "./TerrainBrush";
 import LineEditor, { type LineLayer } from "./LineEditor";
-import { validateLines } from "./topology";
+import { alignBaseLines, validateLines } from "./topology";
 import { updateTerritoryBorders } from "./territoryBorders";
 import { atlasId } from "./editorId";
 
@@ -298,9 +298,9 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
           (editedTerritories && baseSignature(latest.svet.zeme ?? []) !== baseSignature(source.territories))) {
         throw new Error("Mapa se mezitím změnila. Zkontroluj koncept v aktuální verzi před uložením.");
       }
-      const issue = (geometry.hranice ? validateLines(borders, source.borders, true) : undefined)
-        ?? (geometry.cesty && validateLines(geometry.cesty, source.geometry.cesty ?? [], false))
-        ?? (geometry.reky && validateLines(geometry.reky, source.geometry.reky ?? [], false));
+      const issue = (geometry.hranice ? validateLines(borders, alignBaseLines(borders, source.borders), true) : undefined)
+        ?? (geometry.cesty && validateLines(geometry.cesty, alignBaseLines(geometry.cesty, source.geometry.cesty ?? []), false))
+        ?? (geometry.reky && validateLines(geometry.reky, alignBaseLines(geometry.reky, source.geometry.reky ?? []), false));
       if (issue) throw new Error(issue);
       if (moved) {
         const updated = displayedPlaces;

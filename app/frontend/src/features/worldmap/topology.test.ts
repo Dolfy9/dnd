@@ -3,9 +3,39 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Border, Territory } from "./audit";
 import { updateTerritoryBorders } from "./territoryBorders";
-import { attachJunction, junctions, moveVertex, validateLines } from "./topology";
+import { alignBaseLines, attachJunction, curveSegment, deleteLine, junctions, moveVertex, moveVertexGroup, validateLines } from "./topology";
 
 describe("atlas border topology", () => {
+  it("moves selected vertices together, preserving the shared junction and map bounds", () => {
+    const a: Border = { body: [[2,2],[4,4],[7,2]], junctionStart: "shared" };
+    const b: Border = { body: [[2,2],[0,0]], junctionStart: "shared" };
+    const moved = moveVertexGroup([a,b], 0, 0, [1], [9,6], [10,10]);
+    expect(moved[0].body).toEqual([[9,6],[4,4],[7,2]]);
+    const grouped = moveVertexGroup([a,b], 0, 0, [0,2], [9,6], [10,10]);
+    expect(grouped[0].body).toEqual([[5,6],[4,4],[10,6]]);
+    expect(grouped[1].body[0]).toEqual([5,6]);
+  });
+
+  it("curves one segment through the requested point, without changing its endpoints", () => {
+    const line: Border = { body: [[0,0],[8,0],[12,0]], junctionStart: "shared" };
+    const next = curveSegment(line, 0, [4,4], [12,12]);
+    expect(next.body[4]).toEqual([4,4]);
+    expect(next.body[0]).toBe(line.body[0]);
+    expect(next.body.slice(-2)).toEqual(line.body.slice(1));
+    expect(next.junctionStart).toBe("shared");
+  });
+
+  it("keeps surviving borders matched to their base after deletion", () => {
+    const a: Border = { body: [[0,0],[6,0]], junctionStart: "orphan" };
+    const b: Border = { body: [[0,0],[5,5]], junctionStart: "orphan" };
+    const c: Border = { body: [[0,5],[5,0]] };
+    const retained = deleteLine([a,b,c], 0);
+    expect(retained[0].junctionStart).toBeUndefined();
+    expect(alignBaseLines(retained, [a,b,c])).toEqual([b,c]);
+    expect(validateLines(retained, alignBaseLines(retained, [a,b,c]), true)).toBeUndefined();
+    const territory: Territory = { nazev: "A", body: [[[0,0],[5,5],[7,0]]] };
+    expect(updateTerritoryBorders([territory], [a,b,c], retained)).toEqual([territory]);
+  });
   it("moves shared vertices by ID and never moves a coincident unlinked endpoint", () => {
     const a: Border = { body: [[0,0],[4,0]] }, b: Border = { body: [[4,0],[7,1]] };
     const nearby: Border = { body: [[4,0],[5,-2]] };
