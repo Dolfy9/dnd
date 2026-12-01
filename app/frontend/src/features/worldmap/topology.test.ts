@@ -146,6 +146,38 @@ describe("atlas border topology", () => {
     }
   });
 
+  it("replaces both oriented contour spans with a curved border", () => {
+    const border: Border = { body: [[0,0],[8,0]] };
+    const territories: Territory[] = [
+      { nazev: "A", body: [[[0,0],[8,0],[8,10],[0,10]]] },
+      { nazev: "B", body: [[[8,0],[0,0],[0,-10],[8,-10]]] },
+    ];
+    const curved = curveSegment(border, 0, [4,4], [20,20]);
+    const updated = contoursAfter(territories, [border], [curved]);
+    expect(updated[0].body?.[0]).toEqual([...curved.body, [8,10],[0,10]]);
+    expect(updated[1].body?.[0]).toEqual([[...curved.body].reverse(), [[0,-10],[8,-10]]].flat());
+  });
+
+  it.each([
+    ["simplifying", (line: Border) => [simplifyLine(line)]],
+    ["deleting an interior vertex from", (line: Border) => removeVertices([line], [{ line: 0, vertex: 1 }])],
+  ] as const)("follows the new line geometry after %s a bent border", (_, edit) => {
+    const border: Border = { body: [[0,0],[5,1],[10,0]] };
+    const territories: Territory[] = [{ nazev: "A", body: [[...border.body, [10,10],[0,10]]] }];
+    expect(contoursAfter(territories, [border], edit(border))[0].body?.[0]).toEqual([[0,0],[10,0],[10,10],[0,10]]);
+  });
+
+  it("moves the new free end without leaving any of the deleted span in the contour", () => {
+    const border: Border = { body: [[0,0],[5,0],[10,0],[15,0]] };
+    const territories: Territory[] = [{ nazev: "A", body: [[[0,0],[15,0],[15,10],[0,10]]] }];
+    const source = { borders: [border], territories };
+    const shortened = removeVertices(source.borders, [{ line: 0, vertex: 3 }]);
+    const draft = applyLineEdit(emptyDraft(), source, "hranice", shortened);
+    const moved = moveVertex(shortened, 0, 2, [10,3]);
+    expect(applyLineEdit(draft, source, "hranice", moved).territoryContours?.[0].body?.[0])
+      .toEqual([[0,0],[5,0],[10,3],[15,10],[0,10]]);
+  });
+
   it("does not leave contour changes after returning a vertex to its original position", () => {
     const border: Border = { pozn: "hranice A / B", body: [[0,0],[5,0],[10,0]] };
     const territories: Territory[] = [{ nazev: "A", body: [[[0,0],[10,0],[10,10],[0,10]]] }];

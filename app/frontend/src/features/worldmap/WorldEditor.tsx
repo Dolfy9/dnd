@@ -18,6 +18,7 @@ import type { GeometryChanges, LineLayer } from "./draft";
 import TerrainPanel, { type TerrainType, useTerrainBrush } from "./TerrainBrush";
 import LineEditor from "./LineEditor";
 import { alignBaseLines, validateLines } from "./topology";
+import { matchTerritoryContours } from "./territoryBorders";
 import { atlasId } from "./editorId";
 
 const tools: EditorTool[] = [
@@ -40,7 +41,7 @@ export interface WorldEditorBridge {
   selectTerritory: (name: string) => void;
 }
 type Props = { id: string; map: L.Map; geo: WorldGeometry; places: WorldPlace[]; corrections: Correction[];
-  catalog: AtlasAsset[]; preview: (changes?: GeometryChanges, places?: WorldPlace[], showArt?: boolean) => void;
+  catalog: AtlasAsset[]; preview: (changes?: GeometryChanges & Pick<WorldGeometry, "zeme">, places?: WorldPlace[], showArt?: boolean) => void;
   hitAsset: (x: number, y: number, clientX: number, clientY: number) => number | WorldSymbol | undefined;
   bridge: MutableRefObject<WorldEditorBridge | null>; onClose: (saved: boolean) => void };
 export default function WorldEditor({ id, map, geo, places, corrections, catalog, preview, hitAsset, bridge, onClose }: Props) {
@@ -90,6 +91,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
   const territory = country === undefined ? undefined : source.territories[country];
   const borders = draft.geometry?.hranice ?? source.borders;
   const territories = draft.territoryContours ?? source.territories;
+  const contourMatches = useMemo(() => matchTerritoryContours(source.territories, source.borders), [source.territories, source.borders]);
   const audit = useMemo(() => tab === "audit" ? createWorldAudit({
     ...geo, ...draft.geometry, zeme: territories,
   }, id === "montelien") : null, [geo, id, tab, draft.geometry, territories]);
@@ -97,13 +99,13 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
   const lineData = { hranice: borders, cesty: draft.geometry?.cesty ?? source.geometry.cesty ?? [],
     reky: draft.geometry?.reky ?? source.geometry.reky ?? [] };
   const editLine = useCallback((key: LineLayer, records: Border[]) => {
-    setHistory(old => addStep(old, applyLineEdit(old.current, source, key, records)));
-  }, [source]);
+    setHistory(old => addStep(old, applyLineEdit(old.current, source, key, records, contourMatches)));
+  }, [source, contourMatches]);
 
   useEffect(() => {
-    const frame = requestAnimationFrame(() => preview({ ...source.geometry, ...draft.geometry, symboly: symbols, hranice: borders }, displayedPlaces, tab === "assets" || tab === "layers"));
+    const frame = requestAnimationFrame(() => preview({ ...source.geometry, ...draft.geometry, symboly: symbols, hranice: borders, zeme: territories }, displayedPlaces, tab === "assets" || tab === "layers"));
     return () => cancelAnimationFrame(frame);
-  }, [preview, source.geometry, draft.geometry, symbols, borders, displayedPlaces, tab]);
+  }, [preview, source.geometry, draft.geometry, symbols, borders, territories, displayedPlaces, tab]);
   useEffect(() => () => preview(), [preview]);
   useTerrainBrush(map, w, h, tab === "terrain" && !saving && !pan, terrainType, radius, erase, (strokes, coastal) => {
     const key = coastal ? "pevnina" : "oblasti";

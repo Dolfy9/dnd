@@ -1,6 +1,6 @@
 import { samePoint } from "./audit";
 import type { Border, Point } from "./audit";
-import { derivedVertex, removedEnds } from "./borderVertices";
+import { derivePath, keepVertices, mapPath, replaceEdge } from "./borderSpans";
 import { junctionKeys } from "../../../../../web/assets/svet_topology.js";
 
 export { junctions, validateLines } from "../../../../../web/assets/svet_topology.js";
@@ -22,8 +22,8 @@ export function moveVertex<T extends Border>(lines: T[], i: number, j: number, p
     if (end && link) while (last > first && samePoint(record.body[last - 1], record.body[record.body.length - 1])) last--;
     const changed = record.body.map((p, k) =>
       (i === index && j === k) || (start && k <= first) || (end && k >= last)
-        ? samePoint(p, point) ? p : derivedVertex(point, [p], true) : p);
-    return changed.every((p, k) => p === record.body[k]) ? record : { ...record, body: changed };
+        ? samePoint(p, point) ? p : point : p);
+    return changed.every((p, k) => p === record.body[k]) ? record : { ...record, body: mapPath(changed, record.body, i => i) };
   });
 }
 
@@ -67,7 +67,7 @@ export function curveSegment(line: Border, index: number, through: Point, max: P
     return [0, 1].map(axis => Math.min(max[axis], Math.max(0,
       u*u*a[axis] + 2*u*t*control[axis] + t*t*b[axis]))) as Point;
   });
-  return { ...line, body: [...line.body.slice(0, index + 1), ...points, ...line.body.slice(index + 1)] };
+  return { ...line, body: replaceEdge(line.body, index, points, points.map((_, i) => (i + 1) / 8)) };
 }
 
 export function attachJunction(lines: Border[], first: [number,number], second: [number,number], createId: () => string): Border[] {
@@ -76,13 +76,13 @@ export function attachJunction(lines: Border[], first: [number,number], second: 
   if (!aKey || !bKey || a === b) return lines;
   const previous = lines[b][bKey], id = lines[a][aKey] ?? previous ?? createId(), point = lines[a].body[v];
   return lines.map((line,i) => {
-    const next = { ...line, body: [...line.body] };
+    const next = { ...line, body: mapPath([...line.body], line.body, i => i) };
     for (const key of junctionKeys) {
       if ((i === a && key === aKey) || (i === b && key === bKey) || (previous && line[key] === previous)) {
         next[key] = id;
         const index = key === "junctionStart" ? 0 : next.body.length - 1;
         const old = next.body[index];
-        if (!samePoint(old, point)) next.body[index] = derivedVertex(point, [old], true);
+        if (!samePoint(old, point)) next.body[index] = point;
       }
     }
     return next;
@@ -129,34 +129,34 @@ export function snapPoint(point: Point, lines: Border[], exclude?: VertexRef, th
 }
 
 export function reverseLine<T extends Border>(line: T): T {
-  return { ...line, body: [...line.body].reverse(), junctionStart: line.junctionEnd, junctionEnd: line.junctionStart };
+  return { ...line, body: mapPath([...line.body].reverse(), line.body, i => line.body.length - 1 - i), junctionStart: line.junctionEnd, junctionEnd: line.junctionStart };
 }
 
-function simplifyRange(points: Point[], tolerance: number): Point[] {
-  if (points.length < 3) return points;
+function simplifyRange(points: Point[], tolerance: number, from: number, to: number): number[] {
+  if (to - from < 2) return [from, to];
   let furthest = 0, distance = 0;
-  const [a, b] = [points[0], points[points.length - 1]];
+  const [a, b] = [points[from], points[to]];
   const dx = b[0] - a[0], dy = b[1] - a[1], denominator = Math.hypot(dx, dy) || 1;
-  points.slice(1, -1).forEach((point, index) => {
+  for (let index = from + 1; index < to; index++) {
+    const point = points[index];
     const current = Math.abs(dy * point[0] - dx * point[1] + b[0] * a[1] - b[1] * a[0]) / denominator;
-    if (current > distance) { distance = current; furthest = index + 1; }
-  });
-  if (distance <= tolerance) return [a, b];
-  return [...simplifyRange(points.slice(0, furthest + 1), tolerance).slice(0, -1),
-    ...simplifyRange(points.slice(furthest), tolerance)];
+    if (current > distance) { distance = current; furthest = index; }
+  }
+  if (distance <= tolerance) return [from, to];
+  return [...simplifyRange(points, tolerance, from, furthest).slice(0, -1),
+    ...simplifyRange(points, tolerance, furthest, to)];
 }
 
 export function simplifyLine<T extends Border>(line: T, tolerance = 2): T {
-  const body = simplifyRange(line.body, tolerance);
-  return body.length < 2 ? line : { ...line, body };
+  if (line.body.length < 3) return line;
+  return { ...line, body: keepVertices(line.body, simplifyRange(line.body, tolerance, 0, line.body.length - 1)) };
 }
 
 export function splitLine(lines: Border[], index: number, vertex: number, createId: () => string): Border[] {
   const identified = identifyLines(lines), line = identified[index];
   if (!line || vertex <= 0 || vertex >= line.body.length - 1) return lines;
-  const first = { ...line, id: line.id ?? createId(), body: line.body.slice(0, vertex + 1), junctionEnd: undefined };
-  const shared = line.body[vertex];
-  const second = { ...line, id: createId(), body: [derivedVertex(shared, [shared]), ...line.body.slice(vertex + 1)], junctionStart: undefined };
+  const first = { ...line, id: line.id ?? createId(), body: mapPath(line.body.slice(0, vertex + 1), line.body, i => i, 0, vertex), junctionEnd: undefined };
+  const second = { ...line, id: createId(), body: mapPath(line.body.slice(vertex), line.body, i => i - vertex, vertex), junctionStart: undefined };
   return [...identified.slice(0, index), first, second, ...identified.slice(index + 1)];
 }
 
@@ -170,27 +170,21 @@ export function joinLineEnds(lines: Border[], first: [number, number], second: [
       [line.junctionStart, line.junctionEnd].some(id => id && (id === left.junctionEnd || id === right.junctionStart)))) return lines;
   const start = samePoint(left.body[left.body.length - 1], right.body[0]) ? 1 : 0;
   const identified = identifyLines(lines);
-  const tail = left.body[left.body.length - 1];
-  const head = start ? [...left.body.slice(0, -1), derivedVertex(tail, [tail, right.body[0]])] : left.body;
-  const joined = { ...left, id: identified[a].id ?? createId(), body: [...head, ...right.body.slice(start)], junctionEnd: right.junctionEnd };
+  const body = derivePath([...left.body, ...right.body.slice(start)], [
+    { body: left.body, min: 0, max: left.body.length - 1, map: i => i },
+    { body: right.body, min: 0, max: right.body.length - 1, map: i => left.body.length - start + i },
+  ]);
+  const joined = { ...left, id: identified[a].id ?? createId(), body, junctionEnd: right.junctionEnd };
   return identified.filter((_, i) => i !== a && i !== b).concat(joined);
 }
 
 export function removeVertices(lines: Border[], selection: VertexRef[]): Border[] {
   const byLine = new Map<number, Set<number>>();
   selection.forEach(({ line, vertex }) => byLine.set(line, new Set([...(byLine.get(line) ?? []), vertex])));
-  const ends: [Point, Point][] = [];
-  const next = lines.map((line, i) => {
+  return lines.map((line, i) => {
     const remove = byLine.get(i);
     if (!remove || line.body.length - remove.size < 2 ||
         (remove.has(0) && line.junctionStart) || (remove.has(line.body.length - 1) && line.junctionEnd)) return line;
-    const first = line.body.findIndex((_, j) => !remove.has(j));
-    let last = line.body.length - 1;
-    while (remove.has(last)) last--;
-    for (let j = 0; j < first; j++) ends.push([line.body[j], line.body[first]]);
-    for (let j = last + 1; j < line.body.length; j++) ends.push([line.body[j], line.body[last]]);
-    return { ...line, body: line.body.filter((_, vertex) => !remove.has(vertex)) };
+    return { ...line, body: keepVertices(line.body, line.body.flatMap((_, vertex) => remove.has(vertex) ? [] : [vertex])) };
   });
-  if (ends.length) removedEnds.set(next, ends);
-  return next;
 }

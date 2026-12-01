@@ -73,13 +73,14 @@ describe("local world editor history", () => {
   it("discards retired territory offsets and baked borders but preserves compatible edits", () => {
     const hranice: Border[] = [{ body: [[10,10],[20,20]] }];
     const source = { places: [{ x: 2 }], territories: [{ nazev: "A" }], symbols: [], geometry: { hranice } };
-    const draft = { ...emptyDraft(), positions: { 0: [5,7] as [number, number] }, notes: { 0: "poznámka" }, borderVertices: { ids: [[[0],[1]]], moved: { 0: [10,12] as Border["body"][0], 1: [20,22] as Border["body"][0] } },
+    const draft = { ...emptyDraft(), positions: { 0: [5,7] as [number, number] }, notes: { 0: "poznámka" },
+      borderSpans: { active: [[{ border: 0, start: 0, end: 1, from: 0, to: 1 }]], frozen: [] },
       geometry: { hranice: [{ ...hranice[0], body: [[10,12],[20,22]] as Border["body"] }] } };
     const legacy = JSON.parse(serializeDraft(source, draft));
     legacy.draft.offsets = { 0: [0,2] };
     legacy.draft.borderOffsets = { 0: [0,2] };
     cache.set("atlas", JSON.stringify(legacy));
-    expect(restoreDraft("atlas", source)).toEqual({ draft: { ...draft, geometry: undefined, borderVertices: undefined }, stale: 2 });
+    expect(restoreDraft("atlas", source)).toEqual({ draft: { ...draft, geometry: undefined, borderSpans: undefined }, stale: 2 });
     delete legacy.draft.borderOffsets;
     cache.set("atlas", JSON.stringify(legacy));
     expect(restoreDraft("atlas", source)).toEqual({ draft, stale: 1 });
