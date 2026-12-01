@@ -131,6 +131,7 @@ def _item_text(text) -> str:
     source = _CTRL.sub("", str(text or "").replace("\r\n", "\n").replace("\r", "\n"))
     source = source.replace("&", "&amp;").replace("<", "&lt;")
     source = re.sub(r"(?m)^(>[^\n|]+)\n(?=>[ \t]*\|[^\n]+\n>[ \t]*\|[ \t]*:?-)", r"\1\n>\n", source)
+    source = re.sub(r"(?m)^(Table:[^\n]+)\n(?=[ \t]*\|[^\n]+\n[ \t]*\|[ \t]*:?-)", r"\1\n\n", source)
     return markdown.markdown(source, extensions=["tables", "nl2br"])
 
 

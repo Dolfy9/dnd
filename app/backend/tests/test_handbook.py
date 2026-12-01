@@ -53,6 +53,13 @@ def test_item_detail_renders_quoted_stat_blocks(key, heading, ac):
         assert "&gt;" not in stat_block
 
 
+def test_wand_of_wonder_roll_table_renders_after_caption():
+    html = c.get("/api/rules/item/Wand%20of%20Wonder?html=true").json()["html"]
+    assert "Table: Wand of Wonder Effects</p>" in html
+    assert "<th>1d100</th>" in html and "<th>Effect</th>" in html
+    assert "<td>01–20</td>" in html
+
+
 def test_deck_card_roll_table_uses_its_header_and_rows():
     html = c.get("/api/rules/item/Mysterious%20Deck?html=true").json()["html"]
     cards = html.split("<blockquote>", 1)[0]
