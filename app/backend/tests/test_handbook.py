@@ -451,6 +451,12 @@ def test_item_catalog_resolves_prices(name, price, method):
         assert "odhad dle vzácnosti" in detail
 
 
+@pytest.mark.parametrize("name,price", [("Bloodseeker Ammunition", 20000), ("Winged Ammunition", 200)])
+def test_legacy_ammunition_uses_consumable_price(name, price):
+    row, = c.get("/api/rules/list/item", params={"q": name, "katalog": True, "legacy": True}).json()["items"]
+    assert row["data"]["cena"] == price
+
+
 def test_index_armor_price_includes_base_equipment():
     row, = c.get("/api/rules/list/item", params={"q": "Sentinel Shield", "katalog": True}).json()["items"]
     assert row["data"]["cena"] == 410
