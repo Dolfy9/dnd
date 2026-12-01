@@ -158,11 +158,9 @@
       var c = z.barva || (z.stat === null ? "#838b8f" : ((PAL.state_colors || {})[z.nazev] || ZPAL[i % ZPAL.length] || "#777"));
       var rings = (z.body || []).filter(function (r) { return r && r.length >= 3; });
       if (rings.length) {
-        // území státu: jedna cesta (even-odd, díry v území) = tint + barevný pás podél hranice
+        // Tón území bez druhého obrysu vedle nakreslené hranice.
         var d = rings.map(function (r) { return pathD(r, true); }).join(" ");
         o.push('<path d="' + d + '" fill="' + c + '" fill-rule="evenodd" opacity="' + (PAL.state_tint_opacity == null ? .10 : PAL.state_tint_opacity) + '"/>');
-        o.push('<clipPath id="sv-z' + i + '"><path d="' + d + '" clip-rule="evenodd"/></clipPath>'
-          + '<g clip-path="url(#sv-z' + i + ')"><path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="14" opacity=".4"/></g>');
       } else {
         (z.pas || []).forEach(function (b) { o.push('<path d="' + (typeof b[0][0] === "number" ? pathD(b, true) : b.map(function (r) { return pathD(r, true); }).join(" ")) + '" fill="' + c + '" fill-rule="evenodd" opacity="' + (PAL.state_tint_opacity == null ? .12 : PAL.state_tint_opacity) + '"/>'); });
         if (z.stat === null && !z._auto_body) (z.body || []).forEach(function (ring) { o.push('<path d="' + pathD(ring, true) + '" fill="' + c + '" fill-opacity=".12"/>'); });
@@ -567,18 +565,11 @@
     // statní hranice nad terénními symboly, pod popisky
     o.push('<g data-sv-layer="hranice">');
     (D.hranice || []).forEach(function (r) {
-      var d = pathD(r.body, false);
-      var width = Number(r.sirka);
-      if (r.carkovana === false) {
-        o.push('<path d="' + d + '" fill="none" stroke="#7a2416" stroke-width="' + (width || 2.2) + '" opacity=".9"/>');
-        return;
-      }
-      if (r.carkovana) o.push('<path d="' + d + '" fill="none" stroke="#3a2412" stroke-width="' + (Number(r.sirka) || 1.2) + '" stroke-dasharray="6 4" vector-effect="non-scaling-stroke" data-map-dashed-border="1" opacity=".9"/>');
-      else if (r.typ === "statni" && r.navrh)
-        o.push('<path d="' + d + '" fill="none" stroke="#f3e6c4" stroke-width="' + (width ? width * 2 : 4) + '" opacity=".4"/><path d="' + d + '" fill="none" stroke="#7a2416" stroke-width="' + (width || 1.8) + '" stroke-dasharray="2 4" opacity=".65"/>');
-      else if (r.typ === "statni")
-        o.push('<path d="' + d + '" fill="none" stroke="#f3e6c4" stroke-width="' + (width ? width * 2 : 5) + '" opacity=".55"/><path d="' + d + '" fill="none" stroke="#7a2416" stroke-width="' + (width || 2.2) + '" stroke-dasharray="9 3 2 3" opacity=".9"/>');
-      else o.push('<path d="' + d + '" fill="none" stroke="#f3e6c4" stroke-width="' + (Math.max(2, Number(r.sirka) || 4)) + '" opacity=".5"/><path d="' + d + '" fill="none" stroke="#7a2416" stroke-width="' + (Math.max(.8, (Number(r.sirka) || 1.6) * .4)) + '" stroke-dasharray="9 3 2 3" opacity=".85"/>');
+      var proposal = !!r.navrh, width = Number(r.sirka) || (r.typ === "statni" ? 1.45 : 1.05);
+      var dash = r.carkovana === false ? "" : proposal ? ' stroke-dasharray="1 4"' :
+        r.carkovana ? ' stroke-dasharray="4 3" data-map-dashed-border="1"' : ' stroke-dasharray="8 3"';
+      o.push('<path d="' + pathD(r.body, false) + '" fill="none" stroke="' + (proposal ? "#574769" : "#683e30") +
+        '" stroke-width="' + width + '"' + dash + ' stroke-linecap="round" opacity="' + (proposal ? ".72" : ".68") + '"/>');
     });
     o.push('</g>');
     // popisky z mista.json
