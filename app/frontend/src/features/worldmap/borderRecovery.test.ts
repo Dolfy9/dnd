@@ -1,8 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import clipping, { type MultiPolygon, type Polygon } from "polygon-clipping";
 import { territoryAt, territoryRings, type Area, type Border, type Territory, type WorldGeometry } from "./audit";
 import { connectBorders, findBorderGaps, prepareTerritoryRecovery, rebuildTerritories } from "./borderRecovery";
 import { addStep, applyLineEdit, applyTerritoryRecovery, newHistory, territoryRecoveryIssue, undo } from "./draft";
 import type { WorldPlace } from "./places";
+import { recoveryClipping } from "./recoveryClipping";
 import { alignBaseLines, moveVertex, validateLines } from "./topology";
 import atlas from "../../../../../11_Mapy/svet.json";
 import labels from "../../../../../11_Mapy/mista.json";
@@ -93,6 +95,42 @@ describe("border recovery", () => {
     const index = zeme.findIndex(z => z.nazev === "Zairam");
     expect(result.territories[index]).toBe(zeme[index]);
     expect(result.skipped).toContainEqual(expect.objectContaining({ labels: ["Zairam"], reason: expect.stringContaining("95 %") }));
+  });
+
+  it("retries an actual ring reconstruction failure on nearly coincident coastal segments", () => {
+    const sliver: Polygon = [[[1392.6, 691.8], [1396.5000000000002, 689.9999999999998], [1395, 691], [1392.6, 691.8]]];
+    const shore: Polygon = [[[1470, 690], [1403, 687], [1390, 693], [103, 68]]];
+    expect(() => clipping.difference(sliver, shore)).toThrow("Unable to complete output ring");
+    const result = recoveryClipping.difference(sliver, shore);
+    expect(result).toHaveLength(1);
+    expect(result[0][0]).toContainEqual([1395, 691]);
+    expect(result[0][0]).toContainEqual([1396.5, 690]);
+  });
+
+  it("skips only the override whose preview cannot be computed after all precision retries", () => {
+    const shift = (body: Border["body"]): Border["body"] => body.map(([x, y]) => [x + 200, y]);
+    const shores = [coast[0], { ...coast[0], body: shift(coast[0].body) }];
+    const existing = shores.map(({ body }, i) => ({ nazev: places[i].nazev, body: [body] }));
+    const lines: Border[] = [{ body: [[50, 0], [50, 100]] }, { body: [[250, 0], [250, 100]] }];
+    const recovery = prepareTerritoryRecovery(existing, lines, shores, [places[0], { ...places[1], x: 230 }]);
+    expect(recovery.preview().overrides.map(option => option.impact?.unassigned)).toEqual([5000, 5000]);
+    const difference = clipping.difference;
+    const spy = vi.spyOn(clipping, "difference").mockImplementation((source, ...others) => {
+      if (others.length === 2 && (source as MultiPolygon)[0][0][0][0] < 100) {
+        throw new Error("Unable to complete output ring");
+      }
+      return difference(source, ...others);
+    });
+    try {
+      const preview = recovery.preview(new Set([0, 1]));
+      expect(preview.overrides[0]).toMatchObject({ index: 0, error: expect.stringContaining("Návrh byl vynechán") });
+      expect(preview.overrides[1]).toMatchObject({ index: 1, impact: { unassigned: 5000 } });
+      expect(preview.rebuilt).toBe(1);
+      expect(preview.territories[0]).toBe(existing[0]);
+      expect(territoryAt(preview.territories, [275, 50])).toBeUndefined();
+    } finally {
+      spy.mockRestore();
+    }
   });
 
   it("flags the rebuilt territory if it would lose a small component despite high total coverage", () => {

@@ -1,8 +1,8 @@
-import clipping from "polygon-clipping";
 import type { MultiPolygon, Polygon } from "polygon-clipping";
 import { ringContains, territoryRings, type Area, type Border, type Point, type Territory } from "./audit";
 import type { WorldPlace } from "./places";
 import { fraction, replaceEdge } from "./borderSpans";
+import { recoveryClipping as clipping } from "./recoveryClipping";
 import { identifyLines, splitLine } from "./topology";
 
 const epsilon = 1e-6;
@@ -330,41 +330,78 @@ export function prepareTerritoryRecovery(zones: Territory[], borders: Border[], 
         totalArea(clipping.intersection(remaining[i], parts)) > epsilon))) return undefined;
     return remaining;
   };
+  const toTerritory = (polygons: MultiPolygon, i: number) => ({
+    ...zones[i], pas: undefined, body: polygons.flat().map(ring => ring.slice(0, -1)),
+  });
+  const numericError = (index: number) => ({
+    index, error: "Náhled území se nepodařilo spočítat kvůli nepřesnosti geometrie. Návrh byl vynechán.",
+  });
+  const composeSelection = (allowed: Set<number>, failed: Set<number>) => {
+    if (!allowed.size) return basePolygons;
+    try {
+      return compose(allowed);
+    } catch {
+      const working = new Set<number>();
+      let result: MultiPolygon[] | undefined = basePolygons;
+      for (const index of allowed) {
+        try {
+          result = compose(new Set([...working, index]));
+          working.add(index);
+        } catch {
+          failed.add(index);
+          allowed.delete(index);
+        }
+      }
+      return result;
+    }
+  };
   let dryLand: MultiPolygon | undefined;
+  const inspect = (index: number, trial: MultiPolygon[] | undefined) => {
+    if (!trial) return { index };
+    const candidate = trial[index];
+    const before = totalArea(old[index]), after = totalArea(candidate);
+    const retained = totalArea(clipping.intersection(old[index], candidate));
+    let remaining = clipping.difference(old[index], candidate);
+    const transfers = trial.flatMap((neighbour, i) => {
+      if (!remaining.length || !neighbour.length || i === index) return [];
+      const area = totalArea(clipping.intersection(remaining, neighbour));
+      if (area <= epsilon) return [];
+      remaining = clipping.difference(remaining, neighbour);
+      return [{ name: zones[i].nazev, area }];
+    });
+    const fromNeighbours = basePolygons.flatMap((neighbour, i) => {
+      if (!neighbour.length || i === index) return [];
+      const area = totalArea(clipping.intersection(merged[index], neighbour));
+      return area > epsilon ? [{ name: zones[i].nazev, area }] : [];
+    });
+    dryLand ??= faces.length ? clipping.union(faces.map(f => [f.ring, ...f.holes])) : [];
+    // Clip the original first so subtraction fragments aren't intersected with the same coast again.
+    const unassigned = remaining.length && dryLand.length
+      ? totalArea(clipping.difference(clipping.intersection(old[index], dryLand), ...trial)) : 0;
+    const impact = { before, after, coverage: before ? retained / before * 100 : 100,
+      unassigned, transfers, fromNeighbours };
+    return { index, impact, contour: toTerritory(candidate, index) };
+  };
+  type Override = ReturnType<typeof inspect> & { error?: string };
   return {
     preview(selected: ReadonlySet<number> = new Set()) {
       const allowed = new Set(flagged.filter(i => selected.has(i)));
-      const result = allowed.size ? compose(allowed) : basePolygons;
-      const toTerritory = (polygons: MultiPolygon, i: number) => ({
-        ...zones[i], pas: undefined, body: polygons.flat().map(ring => ring.slice(0, -1)),
-      });
-      const overrides = flagged.map(index => {
-        const trial = allowed.has(index) ? result : compose(new Set([...allowed, index]));
-        if (!trial) return { index };
-        const candidate = trial[index];
-        const before = totalArea(old[index]), after = totalArea(candidate);
-        const retained = totalArea(clipping.intersection(old[index], candidate));
-        let remaining = clipping.difference(old[index], candidate);
-        const transfers = trial.flatMap((neighbour, i) => {
-          if (!remaining.length || !neighbour.length || i === index) return [];
-          const area = totalArea(clipping.intersection(remaining, neighbour));
-          if (area <= epsilon) return [];
-          remaining = clipping.difference(remaining, neighbour);
-          return [{ name: zones[i].nazev, area }];
+      const failed = new Set<number>();
+      let result: MultiPolygon[] | undefined, overrides: Override[];
+      while (true) {
+        result = composeSelection(allowed, failed);
+        overrides = flagged.map<Override>(index => {
+          if (failed.has(index)) return numericError(index);
+          try {
+            return inspect(index, allowed.has(index) ? result : compose(new Set([...allowed, index])));
+          } catch {
+            return numericError(index);
+          }
         });
-        const fromNeighbours = basePolygons.flatMap((neighbour, i) => {
-          if (!neighbour.length || i === index) return [];
-          const area = totalArea(clipping.intersection(merged[index], neighbour));
-          return area > epsilon ? [{ name: zones[i].nazev, area }] : [];
-        });
-        dryLand ??= faces.length ? clipping.union(faces.map(f => [f.ring, ...f.holes])) : [];
-        // Clip the original first so subtraction fragments aren't intersected with the same coast again.
-        const unassigned = remaining.length && dryLand.length
-          ? totalArea(clipping.difference(clipping.intersection(old[index], dryLand), ...trial)) : 0;
-        const impact = { before, after, coverage: before ? retained / before * 100 : 100,
-          unassigned, transfers, fromNeighbours };
-        return { index, impact, contour: toTerritory(candidate, index) };
-      });
+        const rejected = overrides.filter(option => option.error && allowed.delete(option.index));
+        if (!rejected.length) break;
+        rejected.forEach(option => failed.add(option.index));
+      }
       return {
         territories: allowed.size && result ? result.map((parts, i) =>
           allowed.has(i) || Math.abs(totalArea(parts) - totalArea(basePolygons[i])) > epsilon

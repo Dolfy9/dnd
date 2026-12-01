@@ -21,6 +21,7 @@ export default function BorderRecoveryPanel({ map, height, borders, coasts = emp
     coasts: Area[]; territories: Territory[]; places: WorldPlace[] }>();
   const [selected, setSelected] = useState<ReadonlySet<number>>(new Set());
   const [focused, setFocused] = useState<number>();
+  const [previewError, setPreviewError] = useState(false);
   const recovery = preview?.borders === borders && preview.coasts === coasts && preview.territories === territories &&
     preview.places === places ? preview.recovery : undefined;
   const result = useMemo(() => recovery?.preview(selected), [recovery, selected]);
@@ -79,20 +80,27 @@ export default function BorderRecoveryPanel({ map, height, borders, coasts = emp
     </details>
     <div className="world-tool-kicker">OBNOVA ÚZEMÍ</div>
     <button className="me-btn sm" disabled={disabled} onClick={() => {
-      const recovery = prepareTerritoryRecovery(territories, borders, coasts, places);
-      const first = recovery.baseline.territories.findIndex((z, i) => z !== territories[i]);
-      setFocused(first < 0 ? undefined : first);
-      setSelected(new Set());
-      setPreview({ recovery, borders, coasts, territories, places });
+      setPreviewError(false);
+      try {
+        const recovery = prepareTerritoryRecovery(territories, borders, coasts, places);
+        const first = recovery.baseline.territories.findIndex((z, i) => z !== territories[i]);
+        setFocused(first < 0 ? undefined : first);
+        setSelected(new Set());
+        setPreview({ recovery, borders, coasts, territories, places });
+      } catch {
+        setPreview(undefined);
+        setPreviewError(true);
+      }
     }}>Obnovit území z hranic</button>
+    {previewError && <p className="world-editor-error" role="alert">Náhled obnovy se nepodařilo spočítat. Obrysy zůstaly beze změny.</p>}
     {result && <>
       <p>Obnovitelná území: {result.rebuilt} · Vynechané plochy: {result.skipped.length}. Oranžová: původní obrys. Modrá: návrh.</p>
       <button className="me-btn sm" disabled={disabled || !result.rebuilt ||
-        result.overrides.some(option => selected.has(option.index) && !option.impact)}
+        result.overrides.some(option => selected.has(option.index) && !option.impact && !option.error)}
         onClick={() => apply(result.territories)}>Použít obrysy v konceptu</button>
       {!!result.overrides.length && <>
         <h3>Území vynechaná při automatické obnově</h3>
-        <ol className="world-audit-list">{result.overrides.map(({ index, impact }) => <li key={index}>
+        <ol className="world-audit-list">{result.overrides.map(({ index, impact, error }) => <li key={index}>
           <button className="me-btn sm" aria-pressed={focused === index}
             onClick={() => focusTerritory(index)}>{territories[index].nazev}</button>
           <label className="world-recovery-opt-in"><input type="checkbox" checked={selected.has(index)}
@@ -113,7 +121,8 @@ export default function BorderRecoveryPanel({ map, height, borders, coasts = emp
             {impact.unassigned > 1e-6
               ? <small><strong>Pozor: bez území zůstane {format(impact.unassigned)} px² pevniny.</strong></small>
               : <small>Bez území nezůstane žádná pevnina.</small>}
-          </> : <small>Tento návrh nelze použít bez překryvu území.</small>}
+          </> : error ? <small className="world-editor-error" role="alert">{error}</small>
+            : <small>Tento návrh nelze použít bez překryvu území.</small>}
         </li>)}</ol>
       </>}
       <ol className="world-audit-list">{result.territories.map((z, i) => z === territories[i] ||
