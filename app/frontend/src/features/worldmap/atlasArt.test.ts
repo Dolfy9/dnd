@@ -51,27 +51,35 @@ describe("painted atlas artwork", () => {
     expect(svg._svSpriteState!.sprites[0]).toMatchObject({ w: unit.w * 5, minScreen: unit.minScreen * 5 });
   });
 
-  it("keeps procedural terrain editable when the satellite relief replaces its artwork", () => {
+  it("paints procedural forests and authored terrain stamps over the satellite basemap", () => {
     const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
-    new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);
-    const svg = { setAttribute() {} } as { _svSpriteState?: { satelliteRelief: boolean; sprites: { satelliteOpacity: number; symbol?: number; generated?: string }[] } };
-    const { render, setSatelliteRelief } = renderer.MontelienSvet as {
+    const frames: (() => void)[] = [];
+    new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))
+      (renderer, class {}, (frame: () => void) => frames.push(frame));
+    const drawn: { name: string; opacity: number }[] = [];
+    const context = new Proxy({
+      globalAlpha: 1,
+      drawImage(image: { name: string }) { drawn.push({ name: image.name, opacity: this.globalAlpha }); },
+    }, { get: (target, key) => Reflect.get(target, key) ?? (() => {}) });
+    const canvas = { getContext: () => context };
+    const svg = { setAttribute() {}, querySelectorAll: () => [{ setAttribute() {}, querySelector: () => canvas }],
+      _svSpriteState: undefined as { images: Record<string, object>; schedule: () => void;
+        sprites: { n: string; symbol?: number; generated?: string }[] } | undefined };
+    const { render } = renderer.MontelienSvet as {
       render: (element: typeof svg, geometry: object, places: object, root: string) => void;
-      setSatelliteRelief: (element: typeof svg, enabled: boolean) => void;
     };
     const body = [[0, 0], [190, 0], [190, 190], [0, 190]];
     render(svg, { sirka: 200, vyska: 200, pevnina: [{ typ: "pevnina", body }], oblasti: [{ typ: "les", body }],
-      symboly: [{ typ: "hora", x: 25, y: 25 }, { typ: "hrad", x: 50, y: 50 }] }, {}, "/");
+      symboly: [{ typ: "hora", x: 25, y: 25 }, { typ: "hrad", x: 50, y: 50 }] },
+      { separatePlaceLayer: true, illustratePlaces: true }, "/");
     const state = svg._svSpriteState!;
-    setSatelliteRelief(svg, true);
-    expect(state.satelliteRelief).toBe(true);
-    expect(state.sprites).toEqual(expect.arrayContaining([
-      expect.objectContaining({ generated: expect.any(String), satelliteOpacity: 0 }),
-      expect.objectContaining({ symbol: 0, satelliteOpacity: .38 }),
-      expect.objectContaining({ symbol: 1, satelliteOpacity: 1 }),
-    ]));
-    setSatelliteRelief(svg, false);
-    expect(state.satelliteRelief).toBe(false);
+    state.images = Object.fromEntries(state.sprites.flatMap(s => [s.n, s.n + "#tmavy"].map(key => [key, { name: s.n }])));
+    state.schedule();
+    frames.shift()!();
+    const forest = state.sprites.find(s => s.generated)!;
+    const mountain = state.sprites.find(s => s.symbol === 0)!;
+    const castle = state.sprites.find(s => s.symbol === 1)!;
+    expect(drawn).toEqual(expect.arrayContaining([forest, mountain, castle].map(s => ({ name: s.n, opacity: 1 }))));
   });
 
   it("reuses the painted viewport on small pans and redraws when the viewport leaves it", () => {

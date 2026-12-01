@@ -609,8 +609,6 @@
         i[2] = defaultIndex;
         if (defaultLayer) s.opacity = defaultLayer.kryti;
       }
-      s.satelliteOpacity = s.symbol === undefined ? (s.generated.startsWith("misto:") ? 1 : 0) :
-        /^(?:hora|hreben|kopec|masiv|skala|balvan|utes|list_|jehl|strom|dzung_|palma|palmy|ker|kaktus|such|ledovy|ledova)/.test(D.symboly[s.symbol].typ) ? .38 : 1;
     });
     items.sort(function (a, b) { return (a[2] ?? defaultIndex) - (b[2] ?? defaultIndex); }).forEach(function (i) {
       var s = i[1];
@@ -822,7 +820,7 @@
     }
     var scaleNow = Math.max(.25, scale), line = 1 / scaleNow;
     var vectors = (window.SVET_PALETA || {}).terrain_vectors || {};
-    (state.satelliteRelief ? [] : state.areas || []).forEach(function (area, index) {
+    (state.areas || []).forEach(function (area, index) {
       if (area.typ !== "ledovec" && area.typ !== "poust") return;
       var pts = area.body || [];
       if (pts.length < 3) return;
@@ -986,7 +984,7 @@
     visible.sort(function (a, b) { return a - b; });
     visible.forEach(function (i) {
       var s = state.sprites[i], img = state.images[s.n + (s.tmavy ? "#tmavy" : "")], m = state.meta[s.n];
-      var opacity = (s.opacity == null ? 1 : s.opacity) * (state.satelliteRelief ? s.satelliteOpacity : 1);
+      var opacity = s.opacity == null ? 1 : s.opacity;
       if (opacity <= 0) return;
       var ctx = contexts[s.canvas];
       var ax = s.ax == null ? .5 : s.ax, ay = s.ay == null ? 1 : s.ay;
@@ -1036,14 +1034,6 @@
     });
   }
 
-  function setSatelliteRelief(svg, enabled) {
-    var state = svg._svSpriteState;
-    if (!state || state.satelliteRelief === enabled) return;
-    state.satelliteRelief = enabled;
-    state.drawnView = null;
-    state.schedule();
-  }
-
   function hitAsset(svg, x, y, clientX, clientY, placeOnly) {
     var nodes = placeOnly ? [] : svg.querySelectorAll("[data-asset-index]"), vector;
     for (var j = nodes.length - 1; j >= 0; j--) {
@@ -1063,7 +1053,7 @@
     for (var i = candidates.length - 1; i >= 0; i--) {
       var s = candidates[i], meta = state.meta[s.n];
       if (vector && s.order < Number(vector.dataset.artOrder)) return Number(vector.dataset.assetIndex);
-      if (!meta || s.opacity === 0 || (state.satelliteRelief && !s.satelliteOpacity)) continue;
+      if (!meta || s.opacity === 0) continue;
       var w = Math.max(s.w, s.minScreen / scale), h = w * meta.h / meta.w;
       var angle = s.r * Math.PI / 180, cos = Math.cos(angle), sin = Math.sin(angle);
       var dx = x - s.x, dy = y - s.y;
@@ -1276,5 +1266,5 @@
       return { id: entry[0], name: entry[1].place + " – silueta", group: "Sídla", image: base + "assets/svet/" + entry[0] + ".svg" };
     }));
   }
-  window.MontelienSvet = { render: render, editor: editor, assetCatalog: assetCatalog, syncBorderBody: syncBorderBody, removeBorder: removeBorder, hitAsset: hitAsset, hitPlace: hitPlace, setSatelliteRelief: setSatelliteRelief };
+  window.MontelienSvet = { render: render, editor: editor, assetCatalog: assetCatalog, syncBorderBody: syncBorderBody, removeBorder: removeBorder, hitAsset: hitAsset, hitPlace: hitPlace };
 })();
