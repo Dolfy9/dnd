@@ -3,8 +3,10 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Border, Territory } from "./audit";
 import { applyLineEdit, emptyDraft } from "./draft";
-import { updateTerritoryBorders } from "./territoryBorders";
 import { alignBaseLines, attachJunction, curveSegment, deleteLine, joinLineEnds, junctions, moveVertex, moveVertexGroup, removeVertices, reverseLine, selectVerticesInBox, simplifyLine, snapPoint, splitLine, validateLines } from "./topology";
+
+const contoursAfter = (territories: Territory[], borders: Border[], edited: Border[]) =>
+  applyLineEdit(emptyDraft(), { territories, borders }, "hranice", edited).territoryContours ?? territories;
 
 describe("atlas border topology", () => {
   it("moves selected vertices together, preserving the shared junction and map bounds", () => {
@@ -35,7 +37,7 @@ describe("atlas border topology", () => {
     expect(alignBaseLines(retained, [a,b,c])).toEqual([b,c]);
     expect(validateLines(retained, alignBaseLines(retained, [a,b,c]), true)).toBeUndefined();
     const territory: Territory = { nazev: "A", body: [[[0,0],[5,5],[7,0]]] };
-    expect(updateTerritoryBorders([territory], [a,b,c], retained)).toEqual([territory]);
+    expect(contoursAfter([territory], [a,b,c], retained)).toEqual([territory]);
   });
   it("moves shared vertices by ID and never moves a coincident unlinked endpoint", () => {
     const a: Border = { body: [[0,0],[4,0]] }, b: Border = { body: [[4,0],[7,1]] };
@@ -75,7 +77,7 @@ describe("atlas border topology", () => {
     expect(junctions(direct).get("briria-nolien-sever")?.map(e => e.point)).toEqual([[940,601],[940,601],[940,601]]);
     expect(direct.map(b => b.body.length)).toEqual(hranice.map(b => b.body.length));
     expect(validateLines(direct, hranice, true)).toBeUndefined();
-    const updated = updateTerritoryBorders(zeme, hranice, direct);
+    const updated = contoursAfter(zeme, hranice, direct);
     expect(updated.filter((z, i) => z !== zeme[i]).map(z => z.nazev)).toEqual(["Nölien", "Briria", "Divoký Sever"]);
   });
 
@@ -86,7 +88,7 @@ describe("atlas border topology", () => {
       { nazev: "B", body: [[[10,0],[0,0],[0,-10],[10,-10]]] },
       { nazev: "C", body: [[[0,1],[5,1],[10,1],[5,2]]] },
     ];
-    const updated = updateTerritoryBorders(territories, base, moveVertex(base, 0, 1, [5,2]));
+    const updated = contoursAfter(territories, base, moveVertex(base, 0, 1, [5,2]));
     expect(updated[0].body?.[0]).toEqual([[0,0],[5,2],[10,0],[10,10],[0,10]]);
     expect(updated[1].body?.[0]).toEqual([[10,0],[5,2],[0,0],[0,-10],[10,-10]]);
     expect(updated[2]).toBe(territories[2]);
@@ -128,9 +130,9 @@ describe("atlas border topology", () => {
     const joined = joinLineEnds(base, [0,2], [1,0], () => "joined");
     expect(alignBaseLines(joined, base)).toEqual([c,a]);
     expect(joined[1].body).toEqual([[0,0],[5,0],[10,0],[14,0],[20,0]]);
-    expect(applyLineEdit(emptyDraft(), { territories, borders: base }, "hranice", split, { split: [0,1] }).territoryContours).toBeUndefined();
+    expect(applyLineEdit(emptyDraft(), { territories, borders: base }, "hranice", split).territoryContours).toBeUndefined();
     for (const edited of [[reverseLine(a),b,c], joined]) {
-      expect(updateTerritoryBorders(territories, base, edited)).toBe(territories);
+      expect(contoursAfter(territories, base, edited)).toBe(territories);
     }
   });
 
@@ -139,7 +141,7 @@ describe("atlas border topology", () => {
     const territories: Territory[] = [{ nazev: "A", body: [[[0,0],[10,0],[10,10],[0,10]]] }];
     for (const vertex of [0, 2]) {
       const shortened = removeVertices([border], [{ line: 0, vertex }]);
-      const updated = updateTerritoryBorders(territories, [border], shortened);
+      const updated = contoursAfter(territories, [border], shortened);
       expect(updated[0].body?.[0][vertex === 0 ? 0 : 1]).toEqual([5,0]);
     }
   });
@@ -149,10 +151,41 @@ describe("atlas border topology", () => {
     const territories: Territory[] = [{ nazev: "A", body: [[[0,0],[10,0],[10,10],[0,10]]] }];
     const source = { territories, borders: [border] };
     const moved = moveVertex(source.borders, 0, 1, [5,2]);
-    const draft = applyLineEdit(emptyDraft(), source, "hranice", moved, "vertices");
+    const draft = applyLineEdit(emptyDraft(), source, "hranice", moved);
     expect(draft.territoryContours?.[0].body?.[0]).toContainEqual([5,2]);
-    const returned = applyLineEdit(draft, source, "hranice", moveVertex(moved, 0, 1, [5,0]), "vertices");
+    const returned = applyLineEdit(draft, source, "hranice", moveVertex(moved, 0, 1, [5,0]));
     expect(returned.territoryContours).toBeUndefined();
+  });
+
+  it("keeps the displacement of a joined vertex removed by shape-preserving simplification", () => {
+    const a: Border = { pozn: "hranice A / B", junctionEnd: "joint", body: [[0,0],[4,0],[8,0]] };
+    const b: Border = { pozn: a.pozn, junctionStart: "joint", body: [[8,0],[12,0],[16,0]] };
+    const territories: Territory[] = [{ nazev: "A", body: [[[0,0],[4,0],[8,0],[12,0],[16,0],[16,10],[0,10]]] }];
+    const source = { territories, borders: [a,b] };
+    const moved = moveVertex(source.borders, 0, 2, [9,0]);
+    const draft = applyLineEdit(emptyDraft(), source, "hranice", moved);
+    expect(draft.territoryContours?.[0].body?.[0][2]).toEqual([9,0]);
+    const joined = joinLineEnds(moved, [0,2], [1,0], () => "join");
+    const joinedDraft = applyLineEdit(draft, source, "hranice", joined);
+    const simplified = simplifyLine(joined[0], 0);
+    expect(simplified.body).toEqual([[0,0],[16,0]]);
+    expect(joinedDraft.territoryContours).toEqual(draft.territoryContours);
+    expect(applyLineEdit(joinedDraft, source, "hranice", [simplified]).territoryContours).toEqual(draft.territoryContours);
+  });
+
+  it.each([
+    ["reverse", reverseLine<Border>],
+    ["type", (line: Border) => ({ ...line, typ: "statni" })],
+    ["width", (line: Border) => ({ ...line, sirka: 4 })],
+    ["dash", (line: Border) => ({ ...line, carkovana: true })],
+  ])("preserves the contour of an already moved border on %s", (_, edit) => {
+    const border: Border = { body: [[0,0],[5,0],[10,0]] };
+    const territories: Territory[] = [{ nazev: "A", body: [[[0,0],[5,0],[10,0],[10,10],[0,10]]] }];
+    const source = { territories, borders: [border] };
+    const moved = moveVertex(source.borders, 0, 1, [5,2]);
+    const draft = applyLineEdit(emptyDraft(), source, "hranice", moved);
+    expect(draft.territoryContours?.[0].body?.[0][1]).toEqual([5,2]);
+    expect(applyLineEdit(draft, source, "hranice", [edit(moved[0])]).territoryContours).toEqual(draft.territoryContours);
   });
 
   it("keeps territory contours when a newly split line piece is deleted", () => {
@@ -160,17 +193,17 @@ describe("atlas border topology", () => {
     const territories: Territory[] = [{ nazev: "A", body: [[[0,0],[15,0],[15,10],[0,10]]] }];
     const source = { territories, borders: [border] };
     const pieces = splitLine(source.borders, 0, 2, () => "piece");
-    const draft = applyLineEdit(emptyDraft(), source, "hranice", pieces, { split: [0,2] });
+    const draft = applyLineEdit(emptyDraft(), source, "hranice", pieces);
     const kept = deleteLine(pieces, 1);
     expect(kept[0].body).toEqual([[0,0],[5,0],[10,0]]);
     const deleted = applyLineEdit(draft, source, "hranice", kept);
     expect(deleted.territoryContours).toBeUndefined();
     const trimmed = applyLineEdit(emptyDraft(), source, "hranice",
-      removeVertices(source.borders, [{ line: 0, vertex: 3 }]), "vertices");
+      removeVertices(source.borders, [{ line: 0, vertex: 3 }]));
     expect(trimmed.geometry?.hranice?.[0].body).toEqual(kept[0].body);
     expect(trimmed.territoryContours?.[0].body?.[0][1]).toEqual([10,0]);
     const trimmedPiece = applyLineEdit(deleted, source, "hranice",
-      removeVertices(kept, [{ line: 0, vertex: 0 }]), "vertices");
+      removeVertices(kept, [{ line: 0, vertex: 0 }]));
     expect(trimmedPiece.territoryContours?.[0].body?.[0].slice(0, 2)).toEqual([[5,0],[15,0]]);
   });
 
@@ -180,9 +213,9 @@ describe("atlas border topology", () => {
     const source = { territories, borders: [] };
     const drawn = applyLineEdit(emptyDraft(), source, "hranice", [border]);
     const moved = moveVertex([border], 0, 1, [5,3]);
-    expect(applyLineEdit(drawn, source, "hranice", moved, "vertices").territoryContours).toBeUndefined();
+    expect(applyLineEdit(drawn, source, "hranice", moved).territoryContours).toBeUndefined();
     const reopened = { ...source, borders: [border] };
-    expect(applyLineEdit(emptyDraft(), reopened, "hranice", moved, "vertices").territoryContours).toBeUndefined();
+    expect(applyLineEdit(emptyDraft(), reopened, "hranice", moved).territoryContours).toBeUndefined();
   });
 
   it("keeps the outer shared nodes after joining reversed ends", () => {

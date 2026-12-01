@@ -1,5 +1,6 @@
 import { samePoint } from "./audit";
 import type { Border, Point } from "./audit";
+import { derivedVertex, removedEnds } from "./borderVertices";
 import { junctionKeys } from "../../../../../web/assets/svet_topology.js";
 
 export { junctions, validateLines } from "../../../../../web/assets/svet_topology.js";
@@ -20,7 +21,8 @@ export function moveVertex<T extends Border>(lines: T[], i: number, j: number, p
     if (start && link) while (first < last && samePoint(record.body[first + 1], record.body[0])) first++;
     if (end && link) while (last > first && samePoint(record.body[last - 1], record.body[record.body.length - 1])) last--;
     const changed = record.body.map((p, k) =>
-      (i === index && j === k) || (start && k <= first) || (end && k >= last) ? point : p);
+      (i === index && j === k) || (start && k <= first) || (end && k >= last)
+        ? samePoint(p, point) ? p : derivedVertex(point, [p], true) : p);
     return changed.every((p, k) => p === record.body[k]) ? record : { ...record, body: changed };
   });
 }
@@ -78,7 +80,9 @@ export function attachJunction(lines: Border[], first: [number,number], second: 
     for (const key of junctionKeys) {
       if ((i === a && key === aKey) || (i === b && key === bKey) || (previous && line[key] === previous)) {
         next[key] = id;
-        next.body[key === "junctionStart" ? 0 : next.body.length - 1] = point;
+        const index = key === "junctionStart" ? 0 : next.body.length - 1;
+        const old = next.body[index];
+        if (!samePoint(old, point)) next.body[index] = derivedVertex(point, [old], true);
       }
     }
     return next;
@@ -165,17 +169,27 @@ export function joinLineEnds(lines: Border[], first: [number, number], second: [
       [line.junctionStart, line.junctionEnd].some(id => id && (id === left.junctionEnd || id === right.junctionStart)))) return lines;
   const start = samePoint(left.body[left.body.length - 1], right.body[0]) ? 1 : 0;
   const identified = identifyLines(lines);
-  const joined = { ...left, id: identified[a].id ?? createId(), body: [...left.body, ...right.body.slice(start)], junctionEnd: right.junctionEnd };
+  const tail = left.body[left.body.length - 1];
+  const head = start ? [...left.body.slice(0, -1), derivedVertex(tail, [tail, right.body[0]])] : left.body;
+  const joined = { ...left, id: identified[a].id ?? createId(), body: [...head, ...right.body.slice(start)], junctionEnd: right.junctionEnd };
   return identified.filter((_, i) => i !== a && i !== b).concat(joined);
 }
 
 export function removeVertices(lines: Border[], selection: VertexRef[]): Border[] {
   const byLine = new Map<number, Set<number>>();
   selection.forEach(({ line, vertex }) => byLine.set(line, new Set([...(byLine.get(line) ?? []), vertex])));
-  return lines.map((line, i) => {
+  const ends: [Point, Point][] = [];
+  const next = lines.map((line, i) => {
     const remove = byLine.get(i);
     if (!remove || line.body.length - remove.size < 2 ||
         (remove.has(0) && line.junctionStart) || (remove.has(line.body.length - 1) && line.junctionEnd)) return line;
+    const first = line.body.findIndex((_, j) => !remove.has(j));
+    let last = line.body.length - 1;
+    while (remove.has(last)) last--;
+    for (let j = 0; j < first; j++) ends.push([line.body[j], line.body[first]]);
+    for (let j = last + 1; j < line.body.length; j++) ends.push([line.body[j], line.body[last]]);
     return { ...line, body: line.body.filter((_, vertex) => !remove.has(vertex)) };
   });
+  if (ends.length) removedEnds.set(next, ends);
+  return next;
 }
