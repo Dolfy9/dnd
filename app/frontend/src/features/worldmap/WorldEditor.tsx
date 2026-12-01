@@ -9,7 +9,7 @@ import "../mapeditor/editor.css";
 import "../mapeditor/editorPro.css";
 import { correctionTarget, createWorldAudit, samePoint, validateTerritoryContours } from "./audit";
 import type { Border, Correction, Point, WorldGeometry, WorldSymbol } from "./audit";
-import { addStep, applyLineEdit, applyPosition, baseSignature, dirty, emptyDraft, newHistory, persistDraft, redo, restoreDraft, undo } from "./draft";
+import { addStep, applyLineEdit, applyPosition, applyTerritoryRecovery, baseSignature, dirty, emptyDraft, newHistory, persistDraft, redo, restoreDraft, undo } from "./draft";
 import { placeArtId, placeIcon } from "./places";
 import type { WorldPlace } from "./places";
 import AssetsPanel, { atlasAssetMime, defaultArtLayer, symbolLayer } from "./AssetsPanel";
@@ -20,6 +20,8 @@ import LineEditor from "./LineEditor";
 import { alignBaseLines, validateLines } from "./topology";
 import { matchTerritoryContours } from "./territoryBorders";
 import { atlasId } from "./editorId";
+import BorderRecoveryPanel from "./BorderRecoveryPanel";
+import { connectBorders } from "./borderRecovery";
 
 const tools: EditorTool[] = [
   { id: "assets", icon: <Images size={20} />, nazev: "Ilustrace", key: "I" },
@@ -29,12 +31,14 @@ const tools: EditorTool[] = [
   { id: "places", icon: <MapPin size={20} />, nazev: "Místa", key: "M" },
   { id: "territories", icon: <Pentagon size={20} />, nazev: "Území", key: "U" },
   { id: "audit", icon: <ClipboardCheck size={20} />, nazev: "Audit", key: "A" },
+  { id: "gaps", icon: <LocateFixed size={20} />, nazev: "Mezery hranic", key: "G" },
 ];
-const groups = [["Ateliér", ["assets", "layers", "terrain", "lines"]], ["Atlas", ["places", "territories"]], ["Kontrola", ["audit"]]] as const;
+const groups = [["Ateliér", ["assets", "layers", "terrain", "lines"]], ["Atlas", ["places", "territories"]], ["Kontrola", ["audit", "gaps"]]] as const;
 const hints = { assets: "Přidej nebo uprav malovanou ilustraci.", layers: "Uspořádej vrstvy ilustrací.",
   terrain: "Maluj biomy, ostrovy a pobřeží.",
   lines: "Kresli hranice, řeky, cesty a stezky.",
-  places: "Vyber značku a přetáhni ji na nové místo.", territories: "Vyber zemi v mapě nebo v seznamu.", audit: "Prohlédni problémy a vyzkoušej návrhy v konceptu." };
+  places: "Vyber značku a přetáhni ji na nové místo.", territories: "Vyber zemi v mapě nebo v seznamu.", audit: "Prohlédni problémy a vyzkoušej návrhy v konceptu.",
+  gaps: "Navrhni spojení otevřených hranic a obnov obrysy území." };
 
 export interface WorldEditorBridge {
   canHoverTerritories: boolean;
@@ -217,7 +221,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
   }
   useEffect(() => {
     bridge.current = {
-      canHoverTerritories: !placing && !saving && (tab === "territories" || tab === "lines" || tab === "places" || tab === "audit"),
+      canHoverTerritories: !placing && !saving && (tab === "territories" || tab === "lines" || tab === "places" || tab === "audit" || tab === "gaps"),
       selectPlace(p) {
         if (tab !== "places" && tab !== "audit" && tab !== "territories") return;
         const index = displayedPlaces.findIndex(q => q.nazev === p.nazev && q.x === p.x && q.y === p.y && q.typ === p.typ);
@@ -291,7 +295,8 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
       const movedSymbols = !!Object.keys(draft.symbols).length;
       const geometry = { ...draft.geometry, ...(movedSymbols ? { symboly: symbols } : {}) };
       const editedTerritories = !!Object.keys(draft.notes).length || territories !== source.territories;
-      if ((moved && baseSignature(latest.mista_raw) !== baseSignature(source.places)) ||
+      if (((moved || draft.rebuiltFrom) && baseSignature(latest.mista_raw) !== baseSignature(source.places)) ||
+          (draft.rebuiltFrom && baseSignature(latest.svet.pevnina ?? []) !== baseSignature(source.geometry.pevnina ?? [])) ||
           Object.keys(geometry).some(k => {
             const key = k as keyof GeometryChanges;
             return baseSignature(latest.svet[key] ?? []) !== baseSignature(source.geometry[key] ?? []);
@@ -368,6 +373,20 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
         {tab === "terrain" && <TerrainPanel type={terrainType} setType={setTerrainType} radius={radius} setRadius={setRadius}
           erase={erase} setErase={setErase} pan={pan} setPan={setPan} />}
         {tab === "lines" && <LineEditor map={map} width={w} height={h} data={lineData} edit={editLine} disabled={saving} />}
+        {tab === "gaps" && <BorderRecoveryPanel map={map} height={h} borders={borders}
+          coasts={draft.geometry?.pevnina ?? source.geometry.pevnina} territories={territories} places={displayedPlaces} disabled={saving}
+          accept={proposals => {
+            const next = connectBorders(borders, proposals, atlasId);
+            const issue = validateLines(next, alignBaseLines(next, borders), true);
+            if (issue) { setError(issue); return; }
+            setError(""); editLine("hranice", next);
+          }}
+          apply={zones => {
+            const issue = validateTerritoryContours(zones, territories);
+            if (issue) { setError(issue); return; }
+            setError("");
+            setHistory(old => addStep(old, applyTerritoryRecovery(old.current, borders, zones)));
+          }} />}
         {tab === "places" && <>
           <div className="world-tool-kicker">BODY ZÁJMU · MAPOVÉ POPISKY</div>
           <button className="me-btn sm" aria-pressed={placing} disabled={saving} onClick={() => setPlacing(!placing)}>

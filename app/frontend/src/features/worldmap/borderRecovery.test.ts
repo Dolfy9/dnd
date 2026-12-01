@@ -1,0 +1,71 @@
+import { describe, expect, it } from "vitest";
+import { territoryAt, territoryRings, type Area, type Border, type Territory } from "./audit";
+import { connectBorders, findBorderGaps, rebuildTerritories } from "./borderRecovery";
+import { addStep, applyLineEdit, applyTerritoryRecovery, newHistory, undo } from "./draft";
+import type { WorldPlace } from "./places";
+import { alignBaseLines, validateLines } from "./topology";
+
+const coast: Area[] = [{ typ: "pevnina", body: [[0, 0], [100, 0], [100, 100], [0, 100]] }];
+const borders: Border[] = [
+  { body: [[50, 0], [50, 30]], pozn: "hranice Levá / Pravá" },
+  { body: [[50, 70], [50, 100]], pozn: "hranice Levá / Pravá" },
+];
+const zones: Territory[] = [
+  { nazev: "Levá", body: [[[0, 0], [45, 0], [45, 100], [0, 100]], [[110, 0], [120, 0], [115, 10]]] },
+  { nazev: "Pravá", body: [[[45, 0], [100, 0], [100, 100], [45, 100]]] },
+];
+const places: WorldPlace[] = [
+  { nazev: "Levá", typ: "zeme", jistota: "kanon", x: 30, y: 40 },
+  { nazev: "Pravá", typ: "zeme", jistota: "kanon", x: 70, y: 60 },
+];
+const accept = (input: Border[]) => {
+  let id = 0;
+  return connectBorders(input, findBorderGaps(input, coast).connections, () => `test-${++id}`);
+};
+
+describe("border recovery", () => {
+  it("proposes a bridge between open ends, then creates a connected editable boundary", () => {
+    const gaps = findBorderGaps(borders, coast);
+    expect(gaps.ends.map(e => e.point)).toEqual([[50, 30], [50, 70]]);
+    expect(gaps.connections).toHaveLength(1);
+    const next = accept(borders);
+    expect(next[2].body).toEqual([[50, 30], [50, 70]]);
+    expect(next[2].junctionStart).toBe(next[0].junctionEnd);
+    expect(next[2].junctionEnd).toBe(next[1].junctionStart);
+    expect(validateLines(next, alignBaseLines(next, borders), true)).toBeUndefined();
+    expect(findBorderGaps(next, coast).ends).toHaveLength(0);
+    expect(borders[0].junctionEnd).toBeUndefined();
+  });
+
+  it("does not claim a face with two labels, but follows a closed border with distinct owners", () => {
+    const open = rebuildTerritories(zones, borders, coast, places);
+    expect(open.rebuilt).toBe(0);
+    expect(open.skipped[0].labels).toEqual(["Levá", "Pravá"]);
+    expect(open.territories).toEqual(zones);
+    const closed = rebuildTerritories(zones, accept(borders), coast, places);
+    expect(closed.rebuilt).toBe(2);
+    expect(territoryAt(closed.territories, [48, 50])?.nazev).toBe("Levá");
+    expect(territoryAt(closed.territories, [52, 50])?.nazev).toBe("Pravá");
+    expect(territoryAt(closed.territories, [115, 2])?.nazev).toBe("Levá");
+  });
+
+  it("clips ownership conflicts with a legacy contour and keeps its unlabelled component", () => {
+    const result = rebuildTerritories(zones, accept(borders), coast, places.slice(0, 1));
+    expect(result.rebuilt).toBe(1);
+    expect(result.skipped).toHaveLength(1);
+    expect(territoryAt(result.territories.slice(1), [48, 50])).toBeUndefined();
+    expect(territoryAt(result.territories.slice(1), [52, 50])?.nazev).toBe("Pravá");
+    expect(territoryRings(result.territories[0])).toHaveLength(2);
+  });
+
+  it("records one undoable draft operation and keeps the rebuilt shape during later style edits", () => {
+    const source = { borders, territories: zones };
+    const next = accept(borders);
+    const result = rebuildTerritories(zones, next, coast, places);
+    const history = newHistory();
+    const applied = applyTerritoryRecovery(history.current, next, result.territories);
+    expect(undo(addStep(history, applied)).current).toBe(history.current);
+    const styled = applyLineEdit(applied, source, "hranice", [...next.slice(0, 2), { ...next[2], sirka: 4 }]);
+    expect(styled.territoryContours).toBe(result.territories);
+  });
+});
