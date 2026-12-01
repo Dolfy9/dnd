@@ -144,9 +144,10 @@ def druhy(q: str = "", sort: str = "name", order: str = "asc",
             "obrazek": (ROOT / "13_Druhy" / "obrazky" / (stem + ".webp")).is_file(),
         })
     if legacy:
+        listed = {(item["name"].casefold(), item["legacy"]) for item in items}
         items.extend({"key": key, "name": name, "data": data, "legacy": True, "zdroj": data.get("zdroj", "")}
                      for key, name, data in prirucka._rows("species", legacy=True)
-                     if not prirucka.allowed(data) and not data.get("stranka"))
+                     if not prirucka.allowed(data) and not data.get("stranka") and (name.casefold(), True) not in listed)
     result = paginate(items, q=q, q_fields=("name", "zdroj", "typ", "velikost"),
                       sort=sort, order=order, page=page, size=size)
     for item in result["items"]:

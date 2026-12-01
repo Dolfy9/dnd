@@ -73,6 +73,11 @@ def test_saved_legacy_species_keeps_its_speed(legacy_book):
     assert not legacy_book.get("/api/postava/obsah?kind=species&q=Centaur").json()["items"]
 
 
+def test_species_catalog_lists_centaur_once_with_legacy_enabled(legacy_book):
+    row, = legacy_book.get("/api/catalog/druhy?q=Centaur&legacy=true").json()["items"]
+    assert row["path"] == "13_Druhy/Druh_Centaur.md"
+
+
 def test_import_artifacts_are_not_public_repo_media(tmp_path, monkeypatch):
     data = tmp_path / "app" / "data"
     data.mkdir(parents=True)
