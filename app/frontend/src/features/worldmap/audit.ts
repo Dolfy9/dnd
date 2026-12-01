@@ -2,7 +2,7 @@ import type { WorldPlace } from "./places";
 
 export type Point = [number, number];
 export type Territory = { nazev: string; body?: Point[][]; pas?: (Point[] | Point[][])[]; pozn?: string; _uzemi?: string; barva?: string };
-export type WorldLine = { body: Point[]; id?: string; typ?: string; pozn?: string; navrh?: boolean; carkovana?: boolean };
+export type WorldLine = { body: Point[]; id?: string; typ?: string; pozn?: string; navrh?: boolean; carkovana?: boolean; sirka?: number };
 export type Border = WorldLine & { junctionStart?: string; junctionEnd?: string };
 export type Area = { typ: string; body: Point[]; zdroj?: string; stetec?: boolean };
 export type WorldSymbol = { typ: string; pozn?: string; x: number; y: number; id?: string; vrstva?: string; m?: number; rot?: number; zrcadlo?: boolean;

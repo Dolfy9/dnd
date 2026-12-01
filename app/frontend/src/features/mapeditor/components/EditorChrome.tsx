@@ -82,7 +82,7 @@ export function CommandPalette({ commands, onClose }: { commands: EditorCommand[
 
 export function ShortcutHelp({ tools, onClose }: { tools: EditorTool[]; onClose: () => void }) {
   const extras = [
-    ["Trasy", [["T", "Cesta, molo, živý plot nebo zídka"], ["Klik / Enter / dvojklik", "Přidat bod / dokončit trasu"], ["Esc / Backspace", "Zrušit / odebrat poslední bod"], ["Alt+klik na úsek", "Vložit uzel"], ["Delete na vybraném uzlu", "Smazat uzel (nejméně dva zůstávají)"]]],
+    ["Trasy", [["T", "Cesta, molo, živý plot nebo zídka"], ["Klik / Enter / dvojklik", "Přidat bod / dokončit trasu"], ["Esc / Backspace", "Zrušit / odebrat poslední bod"], ["Alt+klik na úsek", "Vložit uzel"], ["Delete na vybraném uzlu", "Smazat uzel (nejméně dva zůstávají)"], ["Ctrl+A / tažení boxu", "Vybrat vrcholy linie"], ["Alt při tažení", "Vypnout přichycení"], ["Šipky / Shift+šipky", "Posun vrcholu o 1 / 10 px"], ["R / S / J", "Obrátit / zjednodušit / spojit linii"]]],
     ["Světla", [["Shift+L", "Zapnout / vypnout vybrané zdroje"], ["Klik / tažení", "Umístit / namířit světlo"], ["[ / ]", "Otočit světlo −15° / +15°"], ["Shift+[ / Shift+]", "Otočit světlo o 1°"], ["Shift při otáčení úchytu", "Přichytit směr po 15°"]]],
     ["Historie a soubory", [["Ctrl+S", "Uložit"], ["Ctrl+Z", "Zpět"], ["Ctrl+Y / Ctrl+Shift+Z", "Znovu"], ["Ctrl+K", "Rychlé příkazy"], ["?", "Tato nápověda"]]],
     ["Výběr a objekty", [["Shift+klik / tažení", "Přidat do výběru / obdélníkový výběr"], ["Ctrl+D", "Duplikovat"], ["Ctrl+C / Ctrl+V", "Kopírovat / vložit"], ["Delete / Backspace", "Smazat výběr"], ["Šipky / Shift+šipky", "Posun / větší krok"], ["Q / E", "Otočit −15° / +15°"], ["Alt+Q / Alt+E", "Otočit o 1°"], ["Ctrl+kolečko", "Otáčet výběr"], ["A / Shift+A", "Další / náhodná varianta"]]],

@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Border, Territory } from "./audit";
 import { updateTerritoryBorders } from "./territoryBorders";
-import { alignBaseLines, attachJunction, curveSegment, deleteLine, junctions, moveVertex, moveVertexGroup, validateLines } from "./topology";
+import { alignBaseLines, attachJunction, curveSegment, deleteLine, joinLineEnds, junctions, moveVertex, moveVertexGroup, removeVertices, reverseLine, selectVerticesInBox, simplifyLine, snapPoint, splitLine, validateLines } from "./topology";
 
 describe("atlas border topology", () => {
   it("moves selected vertices together, preserving the shared junction and map bounds", () => {
@@ -98,5 +98,21 @@ describe("atlas border topology", () => {
     expect(validateLines([a, crossing], [a, touching], true)).toContain("Křížení");
     expect(validateLines([a, touching], [a, crossing], true)).toBeUndefined();
     expect(validateLines([a, crossing], [{ body: [[0,2],[4,2]] }, { body: [[2,0],[2,4]] }], true)).toBeUndefined();
+  });
+
+  it("supports box selection, snapping, simplification, reversal and vertex removal", () => {
+    const lines: Border[] = [{ id: "a", body: [[0,0],[5,1],[10,0],[15,0]] }, { body: [[10,4],[10,8]] }];
+    expect(selectVerticesInBox(lines, [0,-1], [6,2])).toEqual([{ line: 0, vertex: 0 }, { line: 0, vertex: 1 }]);
+    expect(snapPoint([9,1], lines, { line: 0, vertex: 0 }, 3)).toEqual([10,0]);
+    expect(simplifyLine(lines[0], 2).body).toEqual([[0,0],[15,0]]);
+    expect(reverseLine(lines[0]).body).toEqual([[15,0],[10,0],[5,1],[0,0]]);
+    expect(removeVertices(lines, [{ line: 0, vertex: 1 }])[0].body).toEqual([[0,0],[10,0],[15,0]]);
+  });
+
+  it("splits and joins line ends without losing geometry", () => {
+    const line: Border = { id: "route", body: [[0,0],[5,0],[10,0]] };
+    const split = splitLine([line], 0, 1, () => "new");
+    expect(split.map(x => x.body)).toEqual([[[0,0],[5,0]], [[5,0],[10,0]]]);
+    expect(joinLineEnds(split, [0,1], [1,0], () => "joined")[0].body).toEqual([[0,0],[5,0],[10,0]]);
   });
 });

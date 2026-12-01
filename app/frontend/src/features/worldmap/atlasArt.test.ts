@@ -65,6 +65,17 @@ describe("painted atlas artwork", () => {
     expect(svg.innerHTML).toMatch(/clip-path="url\(#sv-souse\)"[^>]*><path d="M5,30/);
   });
 
+  it("renders editable line width and dashed style", () => {
+    const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
+    new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);
+    const svg = { innerHTML: "", setAttribute() {} };
+    const { render } = renderer.MontelienSvet as { render: (element: typeof svg, geometry: object, places: object, root: string) => void };
+    render(svg, { sirka: 100, vyska: 100, rozptyl: false, reky: [{ body: [[5, 20], [75, 20]], sirka: 4, carkovana: true }],
+      cesty: [{ body: [[5, 40], [75, 40]], typ: "stezka", sirka: 6, carkovana: true }] }, {}, "/");
+    expect(svg.innerHTML).toMatch(/stroke-width="6.4"[^>]*stroke-dasharray="8 5"/);
+    expect(svg.innerHTML).toMatch(/stroke-width="6"[^>]*stroke-dasharray="8 5"/);
+  });
+
   it("keeps vector terrain, borders and parchment out of the elevated artwork preview", () => {
     const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
     new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);
