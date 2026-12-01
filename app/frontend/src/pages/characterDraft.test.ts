@@ -147,4 +147,47 @@ describe("koncept postavy", () => {
     recovered.release();
     old.release();
   });
+
+  it.each([true, false])("honors a legacy discard marker before importing old copies (Web Locks: %s)", async withLocks => {
+    const { local, tab } = setup(withLocks);
+    const session = storage();
+    const key = 'mont-character-draft:8:["","Wizard","",""]';
+    session.setItem(key, "null");
+    local.setItem(key, JSON.stringify({ ...draft("Zahozený"), version: 1 }));
+    const store = tab(session);
+    await store.prepare();
+    expect(local.getItem(key)).toBeNull();
+    expect(session.getItem(key)).toBeNull();
+    expect(store.mapped()).toBeNull();
+    expect(await store.options()).toEqual([]);
+  });
+
+  it("migrates only the newer tab copy and discards it with its legacy source without touching other drafts", async () => {
+    const { local, tab } = setup();
+    const session = storage();
+    const key = 'mont-character-draft:8:["","Wizard","",""]';
+    const stale = JSON.stringify({ ...draft("Starší"), version: 1 });
+    local.setItem(key, stale);
+    session.setItem(key, JSON.stringify({ ...draft("Novější"), version: 1 }));
+    const first = tab(session);
+    await first.prepare();
+    expect(local.getItem(key)).toBeNull();
+    const [{ id, name }] = await first.options();
+    expect(name).toBe("Novější");
+
+    const reopened = tab(session, 8, "druh=Elf");
+    const active = (await reopened.claim(id))!;
+    expect(await reopened.options()).toEqual([]);
+    local.setItem(key, stale);
+    const survivor = (await first.start())!;
+    first.save(survivor.id, draft("Jiná postava"));
+    reopened.clear(active.id);
+    expect(reopened.mapped()).toBeNull();
+    expect(local.getItem(key)).toBeNull();
+    active.release();
+    survivor.release();
+
+    await reopened.prepare();
+    expect(await reopened.options()).toEqual([{ id: survivor.id, name: "Jiná postava", updatedAt: 100 }]);
+  });
 });

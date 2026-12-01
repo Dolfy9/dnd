@@ -1,5 +1,5 @@
 export type CharacterDraft<T> = { data: T; step: number; roll: number[][] | null };
-type StoredDraft = CharacterDraft<Record<string, unknown>> & { updatedAt: number };
+type StoredDraft = CharacterDraft<Record<string, unknown>> & { updatedAt: number; legacyKey?: string };
 export type DraftOption = { id: string; name: string; updatedAt: number };
 export const draftLifetime = 30 * 24 * 60 * 60 * 1000;
 export const draftLeaseLifetime = 90_000;
@@ -50,38 +50,48 @@ export function characterDraftStore(
   const account = userId ?? "anonymous";
   const legacyPrefix = `mont-character-draft:${account}:[`;
   const seedKey = JSON.stringify(["druh", "trida", "podtrida", "pozadi"].map(key => seed.get(key) || ""));
+  const seedLegacyKey = legacyPrefix + seedKey.slice(1);
   const mappingPrefix = `mont-character-tab:${account}:`;
   const mappingKey = mappingPrefix + seedKey;
   const prefix = `mont-character-draft-v2:${account}:`;
   const leases = locks ? undefined : storageLeases(local, now, uuid());
   type Lease = NonNullable<ReturnType<ReturnType<typeof storageLeases>["acquire"]>>;
-  type Claim = { id: string; lease?: Lease };
+  type Claim = { id: string; legacyKey: string; lease?: Lease };
   const claims = new Map<string, Claim>();
   const keys = (storage = local) => Array.from({ length: storage.length }, (_, i) => storage.key(i) ?? "");
   const read = (id: string): StoredDraft | null => {
     const value = parseDraft(local.getItem(prefix + id));
     return value?.version === 2 && Number.isFinite(value.updatedAt) ? value : null;
   };
-  const write = <T>(id: string, draft: CharacterDraft<T>) =>
-    local.setItem(prefix + id, JSON.stringify({ ...draft, version: 2, updatedAt: now() }));
+  const write = <T>(id: string, draft: CharacterDraft<T>, legacyKey: string) =>
+    local.setItem(prefix + id, JSON.stringify({ ...draft, version: 2, updatedAt: now(), legacyKey }));
+  const forgetLegacy = (key: string) => {
+    local.removeItem(key);
+    session.removeItem(key);
+  };
   const expired = (draft: StoredDraft) => now() - draft.updatedAt >= draftLifetime;
 
   async function prepare() {
     const migrate = () => {
       for (const key of keys(session).filter(key => key.startsWith(legacyPrefix))) {
         const raw = session.getItem(key), oldTab = parseDraft(raw);
+        if (raw === "null") {
+          forgetLegacy(key);
+          continue;
+        }
         if (oldTab?.version === 1) {
           const id = uuid();
-          write(id, oldTab);
+          write(id, oldTab, key);
           session.setItem(mappingPrefix + key.slice(legacyPrefix.length - 1), id);
-          if (local.getItem(key) === raw) local.removeItem(key);
+          forgetLegacy(key);
+        } else {
+          session.removeItem(key);
         }
-        session.removeItem(key);
       }
       for (const key of keys().filter(key => key.startsWith(legacyPrefix))) {
         const old = parseDraft(local.getItem(key));
         if (old?.version === 1) {
-          write(uuid(), old);
+          write(uuid(), old, key);
           local.removeItem(key);
         }
       }
@@ -125,7 +135,9 @@ export function characterDraftStore(
     const draft = existing ? read(id) : null;
     if (existing && (!draft || expired(draft))) return null;
     session.setItem(mappingKey, id);
-    const current: Claim = { id, lease };
+    const legacyKey = typeof draft?.legacyKey === "string" && draft.legacyKey.startsWith(legacyPrefix)
+      ? draft.legacyKey : seedLegacyKey;
+    const current: Claim = { id, lease, legacyKey };
     claims.set(id, current);
     const timer = lease && setInterval(() => {
       const owned = current.lease;
@@ -166,16 +178,19 @@ export function characterDraftStore(
       if (current.lease && !current.lease.owns()) {
         current.id = uuid();
         current.lease = leases?.acquire(prefix + current.id) ?? undefined;
-        session.setItem(mappingKey, current.id);
       }
       current.lease?.renew();
-      write(current.id, draft);
+      write(current.id, draft, current.legacyKey);
+      if (session.getItem(mappingKey) !== current.id) session.setItem(mappingKey, current.id);
     },
     mapped: () => session.getItem(mappingKey),
     start: () => claim(uuid(), false),
     clear(id: string) {
       const current = claims.get(id);
-      if (current && (!current.lease || current.lease.owns())) local.removeItem(prefix + current.id);
+      if (!current || (current.lease && !current.lease.owns())) return;
+      forgetLegacy(current.legacyKey);
+      local.removeItem(prefix + current.id);
+      if (session.getItem(mappingKey) === current.id) session.removeItem(mappingKey);
     },
   };
 }
