@@ -30,12 +30,31 @@ def blend(base, color, strength):
     return base * (1 - a) + np.asarray(color, dtype=np.float32) * a
 
 
+def draw_water(sea, lakes, coast_slope, coarse, middle, fine):
+    shelf_width = 9 + 20 * (1 - coast_slope) + middle * 14
+    shelf = np.exp(-sea / shelf_width)
+    basin = np.exp(-sea / (90 + coarse * 32))
+    ocean = blend(np.full((*sea.shape, 3), [12, 31, 51], dtype="float32"),
+                  [32, 67, 85], basin)
+    ocean = blend(ocean, [85, 131, 126], shelf ** 2 * (.76 - coast_slope * .44))
+    ripples = np.sin(sea * .71 + middle * 7 + fine) * np.exp(-sea / 9)
+    ocean += (coarse * 9 + middle * 5 + fine * 3 + ripples * 3)[:, :, None]
+    lake = blend(np.full((*sea.shape, 3), [42, 73, 74], dtype="float32"),
+                 [99, 126, 109], np.exp(-sea / 11) * .61)
+    lake += (middle * 7 + fine * 4)[:, :, None]
+    return np.where(lakes[:, :, None], lake, ocean)
+
+
 def draw_terrain():
     land = np.zeros((H, W), dtype=bool)
+    lakes = np.zeros_like(land)
     for feature in WORLD["pevnina"]:
-        land[polygon(feature["body"])] = feature["typ"] != "jezero"
+        mask = polygon(feature["body"])
+        fresh = feature["typ"] == "jezero"
+        land[mask] = not fresh
+        lakes[mask] = fresh
     inland = distance_transform_edt(land)
-    sea = distance_transform_edt(~land)
+    sea, nearest = distance_transform_edt(~land, return_indices=True)
     coarse, middle, fine, grain = [noise(n) for n in (230, 41, 8, 2)]
     biomes = {}
     for area in WORLD["oblasti"]:
@@ -49,11 +68,14 @@ def draw_terrain():
     desert = blur(["poust"], 10)
     ice = blur(["ledovec"], 8)
     ash = blur(["mrtva_zeme", "mrtvy"], 8)
-    waves = np.sin(sea * .65 + coarse * 3 + fine) * np.exp(-sea/18)
-    shelf = np.exp(-sea / (15 + middle * 11))
-    water = blend(np.full((H, W, 3), [9, 32, 54], dtype="float32"),
-                  [35, 132, 143], shelf * .83) + (coarse * 15 + middle * 8 + fine * 4 + waves * 7)[:, :, None]
-    water = blend(water, [130, 195, 167], np.exp(-sea/2.2) * .40)
+    rocky = np.clip(mountains + .6 * hills, 0, 1)
+    cliffs = Image.new("L", SIZE)
+    for feature in WORLD.get("utesy", []):
+        if feature["typ"] == "utes" and len(feature["body"]) > 1:
+            ImageDraw.Draw(cliffs).line([tuple(p) for p in feature["body"]], fill=255, width=12)
+    rocky = np.maximum(rocky, gaussian_filter(np.asarray(cliffs, dtype=np.float32) / 255, 4))
+    slope = np.clip(rocky[tuple(nearest)] + .18 * middle, 0, 1)
+    water = draw_water(sea, lakes, slope, coarse, middle, fine)
     snowline = np.clip((440 - Y + coarse * 100 + mountains * 100) / 315, 0, 1)
     peaks = np.power(np.clip(1 - np.abs(middle * 2.8 + fine * .50), 0, 1), 2.4)
     elev = (mountains * (peaks * 71 + 14) + hills * (14 + middle * 16)
@@ -77,7 +99,7 @@ def draw_terrain():
             d = np.hypot((X - s["x"]) * .94, Y - s["y"])
             throat = np.exp(-((d - 5) / 2.8) ** 2) * np.clip((fine + .30) * 1.5, 0, .9)
             rgb = blend(rgb, [218, 94, 45], throat * ash)
-    rgb = blend(rgb, [188, 181, 135], np.exp(-inland/3.3) * .53 * (1 - snowline))
+    rgb = blend(rgb, [181, 171, 124], np.exp(-inland/3.3) * .42 * (1 - snowline) * (1 - rocky))
     rgb += shade[:, :, None]
     merged = np.where(land[:, :, None], rgb, water)
     vignette = np.clip(((X-W*.52)/(W*.67))**2+((Y-H*.49)/(H*.68))**2-.54, 0, .22)

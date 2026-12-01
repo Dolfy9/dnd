@@ -138,13 +138,12 @@
     o.push('<g data-atlas-base>');
     o.push('<image href="' + A + 'hloubka.jpg" width="' + W + '" height="' + H + '" preserveAspectRatio="none"/>');
     o.push('<rect width="' + W + '" height="' + H + '" fill="url(#sv-mp)" opacity="' + SEA.wave_opacity + '" style="mix-blend-mode:multiply"/>');
-    o.push('<path d="' + landD + '" fill="none" stroke="' + SEA.edge + '" stroke-opacity=".12" stroke-width="28" stroke-linejoin="round" filter="url(#sv-mekce)"/>');
-    o.push('<path d="' + landD + '" fill="none" stroke="' + SEA.edge + '" stroke-opacity=".24" stroke-width="8" stroke-linejoin="round"/><path d="' + landD + '" fill="none" stroke="' + SEA.light_edge + '" stroke-opacity=".22" stroke-width="4" stroke-linejoin="round"/>');
+    o.push('<path d="' + landD + '" fill="none" stroke="' + SEA.light_edge + '" stroke-opacity=".12" stroke-width="7" stroke-linejoin="round"/>');
     o.push('<rect width="' + W + '" height="' + H + '" fill="#fff" filter="url(#sv-papir)" opacity=".6"/>');
     var lid = 0;
     (D.pevnina || []).forEach(function (s) {
       var d = pathD(s.body, true);
-      if (s.typ === "jezero") { lid++; o.push('<clipPath id="sv-j' + lid + '"><path d="' + d + '"/></clipPath><path d="' + d + '" fill="url(#sv-jp)"/><g clip-path="url(#sv-j' + lid + ')" fill="none" stroke-linejoin="round"><path d="' + d + '" stroke="' + SEA.edge + '" stroke-opacity=".22" stroke-width="8"/><path d="' + d + '" stroke="' + SEA.light_edge + '" stroke-opacity=".24" stroke-width="3"/></g><path d="' + d + '" fill="none" stroke="#3a2412" stroke-opacity=".65" stroke-width=".8"/>'); }
+      if (s.typ === "jezero") { lid++; o.push('<clipPath id="sv-j' + lid + '"><path d="' + d + '"/></clipPath><path d="' + d + '" fill="url(#sv-jp)"/><g clip-path="url(#sv-j' + lid + ')" fill="none" stroke-linejoin="round"><path d="' + d + '" stroke="#a7af86" stroke-opacity=".26" stroke-width="4"/></g><path d="' + d + '" fill="none" stroke="#34463b" stroke-opacity=".65" stroke-width=".8"/>'); }
       else o.push('<path d="' + d + '" fill="url(#sv-pp)" stroke="#3a2412" stroke-width="1.3" stroke-linejoin="round"/>');
     });
     o.push('<g clip-path="url(#sv-souse)"><rect width="' + W + '" height="' + H + '" fill="#fff" filter="url(#sv-papir)" opacity=".45"/>');

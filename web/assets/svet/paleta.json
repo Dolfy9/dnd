@@ -7,11 +7,11 @@
   "shallow_distance": 6,
   "mid_distance": 170,
   "deep_distance": 640,
-  "lake": "#62867f",
+  "lake": "#6b8578",
   "edge": "#365c67",
   "light_edge": "#839e9e",
   "wave_opacity": 0.23,
-  "lake_wave_opacity": 0.18,
+  "lake_wave_opacity": 0.10,
   "beach": "#d6c596",
   "beach_opacity": 0.32
  },
