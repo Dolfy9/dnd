@@ -7,12 +7,14 @@ import asyncio
 import contextlib
 import logging
 import mimetypes
+import re
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.datastructures import Headers
 
 from . import config, db, seed, security, watchers
 from .api import routers
@@ -37,9 +39,28 @@ app = FastAPI(title="Montelien", lifespan=lifespan)
 
 
 class AtlasGZipMiddleware(GZipMiddleware):
+    _weight = re.compile(r"q\s*=\s*(0(?:\.[0-9]{0,3})?|1(?:\.0{0,3})?)", re.IGNORECASE)
+
+    @classmethod
+    def _accepts_gzip(cls, values: list[str]) -> bool:
+        weights: dict[str, float] = {}
+        for value in values:
+            for entry in value.split(","):
+                coding, separator, params = entry.partition(";")
+                coding = coding.strip().lower()
+                if coding not in {"gzip", "*"}:
+                    continue
+                match = cls._weight.fullmatch(params.strip()) if separator else None
+                weight = float(match[1]) if match else (0.0 if separator else 1.0)
+                weights[coding] = max(weights.get(coding, 0.0), weight)
+        return weights.get("gzip", weights.get("*", 0.0)) > 0
+
     async def __call__(self, scope, receive, send):
         if scope["type"] == "http" and scope["path"] == "/api/map/data":
-            await super().__call__(scope, receive, send)
+            values = Headers(scope=scope).getlist("accept-encoding")
+            encoding = b"gzip" if self._accepts_gzip(values) else b"identity"
+            headers = [(name, value) for name, value in scope["headers"] if name != b"accept-encoding"]
+            await super().__call__({**scope, "headers": [*headers, (b"accept-encoding", encoding)]}, receive, send)
         else:
             await self.app(scope, receive, send)
 
