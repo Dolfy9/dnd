@@ -155,7 +155,8 @@ export function splitLine(lines: Border[], index: number, vertex: number, create
   const identified = identifyLines(lines), line = identified[index];
   if (!line || vertex <= 0 || vertex >= line.body.length - 1) return lines;
   const first = { ...line, id: line.id ?? createId(), body: line.body.slice(0, vertex + 1), junctionEnd: undefined };
-  const second = { ...line, id: createId(), body: line.body.slice(vertex), junctionStart: undefined };
+  const shared = line.body[vertex];
+  const second = { ...line, id: createId(), body: [derivedVertex(shared, [shared]), ...line.body.slice(vertex + 1)], junctionStart: undefined };
   return [...identified.slice(0, index), first, second, ...identified.slice(index + 1)];
 }
 

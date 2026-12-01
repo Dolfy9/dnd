@@ -188,6 +188,23 @@ describe("atlas border topology", () => {
     expect(applyLineEdit(draft, source, "hranice", [edit(moved[0])]).territoryContours).toEqual(draft.territoryContours);
   });
 
+  it("preserves the full contour when splitting an already moved border beside an unmoved span", () => {
+    const border: Border = { pozn: "hranice A / B", body: [[0,0],[8,0],[10,0],[10,3],[0,3]] };
+    const territories: Territory[] = [{ nazev: "A", body: [border.body] }];
+    const source = { territories, borders: [border] };
+    const moved = moveVertex(source.borders, 0, 0, [0,1]);
+    const draft = applyLineEdit(emptyDraft(), source, "hranice", moved);
+    expect(draft.territoryContours?.[0].body?.[0][0]).toEqual([0,1]);
+    const pieces = splitLine(moved, 0, 2, () => "piece");
+    const split = applyLineEdit(draft, source, "hranice", pieces);
+    expect(split.territoryContours).toEqual(draft.territoryContours);
+    const movedPiece = moveVertex(pieces, 1, 0, [11,0]);
+    const afterMove = applyLineEdit(split, source, "hranice", movedPiece);
+    expect(afterMove.territoryContours?.[0].body?.[0][2]).toEqual([11,0]);
+    const reverted = moveVertex(movedPiece, 1, 0, [10,0]);
+    expect(applyLineEdit(afterMove, source, "hranice", reverted).territoryContours).toEqual(draft.territoryContours);
+  });
+
   it("keeps territory contours when a newly split line piece is deleted", () => {
     const border: Border = { body: [[0,0],[5,0],[10,0],[15,0]] };
     const territories: Territory[] = [{ nazev: "A", body: [[[0,0],[15,0],[15,10],[0,10]]] }];
