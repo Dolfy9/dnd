@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { characterDraftKey, readCharacterDraft, writeCharacterDraft } from "./characterDraft";
+import { characterDraftKey, clearCharacterDraft, readCharacterDraft, restoreCharacterDraft, writeCharacterDraft } from "./characterDraft";
 
 describe("koncept postavy", () => {
   const items = new Map<string, string>();
@@ -18,5 +18,21 @@ describe("koncept postavy", () => {
     expect(readCharacterDraft(storage, "bad", {}, 10)).toBeNull();
     writeCharacterDraft(storage, "bad", { data: { jmeno: "Ira" }, step: 10, roll: null });
     expect(readCharacterDraft(storage, "bad", {}, 10)?.step).toBe(0);
+  });
+  it("oddělí koncepty v kartách a po dokončení neobnoví starý koncept", () => {
+    const tabStorage = () => {
+      const entries = new Map<string, string>();
+      return { getItem: (key: string) => entries.get(key) ?? null, setItem: (key: string, value: string) => { entries.set(key, value); } };
+    };
+    const a = tabStorage(), b = tabStorage(), old = tabStorage();
+    const key = characterDraftKey(8, seed);
+    for (const [target, jmeno] of [[old, "Starý"], [a, "První"], [b, "Druhý"]] as const) {
+      writeCharacterDraft(target, key, { data: { jmeno }, step: 1, roll: null });
+    }
+    const restore = (target: typeof a) => restoreCharacterDraft(target, old, key, { jmeno: "" }, 10)?.data.jmeno;
+    expect(restore(a)).toBe("První");
+    clearCharacterDraft(a, key);
+    expect(restore(a)).toBeUndefined();
+    expect(restore(b)).toBe("Druhý");
   });
 });

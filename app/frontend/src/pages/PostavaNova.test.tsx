@@ -11,9 +11,10 @@ vi.mock("../store", () => ({ useApp: (select: (state: object) => unknown) => sel
 
 it("waits for background rules and restores bonuses before creating a character", async () => {
   vi.stubGlobal("window", { innerWidth: 1200, matchMedia: () => ({ addEventListener() {}, removeEventListener() {} }) });
-  vi.stubGlobal("localStorage", { getItem: () => JSON.stringify({
+  vi.stubGlobal("sessionStorage", { getItem: () => JSON.stringify({
     version: 1, step: 9, roll: null, data: { jmeno: "Ira", pozadi: "Sage", asi_pozadi: { INT: 2, WIS: 1 } },
-  }), setItem() {}, removeItem() {} });
+  }), setItem() {} });
+  vi.stubGlobal("localStorage", {});
   let ready = false;
   vi.mocked(useObsah).mockImplementation(kind => (kind === "background" && ready
     ? { isSuccess: true, data: { items: [{ name: "Sage", data: { atributy: ["CON", "INT", "WIS"] } }] } }

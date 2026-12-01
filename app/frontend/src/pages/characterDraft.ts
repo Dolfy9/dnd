@@ -22,3 +22,16 @@ export function writeCharacterDraft<T>(
 ) {
   storage.setItem(key, JSON.stringify({ ...draft, version: 1 }));
 }
+
+export function restoreCharacterDraft<T extends object>(
+  session: Pick<Storage, "getItem">, previous: Pick<Storage, "getItem">,
+  key: string, initial: T, steps: number,
+) {
+  return session.getItem(key) === null
+    ? readCharacterDraft(previous, key, initial, steps)
+    : readCharacterDraft(session, key, initial, steps);
+}
+
+export function clearCharacterDraft(storage: Pick<Storage, "setItem">, key: string) {
+  storage.setItem(key, "null");
+}

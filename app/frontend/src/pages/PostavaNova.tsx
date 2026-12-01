@@ -4,7 +4,7 @@ import { post } from "../api";
 import { confirmDialog, PageHeader, toast } from "../components/ui";
 import ContentPicker, { useObsah, type ObsahItem } from "../components/ContentPicker";
 import { useApp } from "../store";
-import { characterDraftKey, readCharacterDraft, writeCharacterDraft } from "./characterDraft";
+import { characterDraftKey, clearCharacterDraft, restoreCharacterDraft, writeCharacterDraft } from "./characterDraft";
 
 const AB = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];
 const SKILLS = ["Acrobatics", "Animal Handling", "Arcana", "Athletics", "Deception", "History",
@@ -46,7 +46,7 @@ function CharacterWizard({ draftKey, sp }: { draftKey: string; sp: URLSearchPara
     kouzla: [] as any[], vybava: [] as any[],
   }));
   const [restored] = useState(() => {
-    try { return readCharacterDraft(localStorage, draftKey, initial, KROKY.length); }
+    try { return restoreCharacterDraft(sessionStorage, localStorage, draftKey, initial, KROKY.length); }
     catch { return null; }
   });
   const [d, setD] = useState<Data>(restored?.data || initial);
@@ -56,7 +56,7 @@ function CharacterWizard({ draftKey, sp }: { draftKey: string; sp: URLSearchPara
   const hasDraft = d !== initial || krok > 0 || roll !== null;
   useEffect(() => {
     if (!hasDraft) return;
-    try { writeCharacterDraft(localStorage, draftKey, { data: d, step: krok, roll }); setDraftError(false); }
+    try { writeCharacterDraft(sessionStorage, draftKey, { data: d, step: krok, roll }); setDraftError(false); }
     catch { setDraftError(true); }
   }, [d, draftKey, hasDraft, krok, roll]);
   useEffect(() => {
@@ -66,7 +66,7 @@ function CharacterWizard({ draftKey, sp }: { draftKey: string; sp: URLSearchPara
     return () => window.removeEventListener("beforeunload", warn);
   }, [draftError]);
   const clearDraft = () => {
-    try { localStorage.removeItem(draftKey); } catch { /* */ }
+    try { clearCharacterDraft(sessionStorage, draftKey); } catch { /* */ }
   };
   const up = (k: string, v: any) => setD((p: Data) => set(p, k, v));
   const [nahled, setNahled] = useState<any>(null);
