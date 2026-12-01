@@ -358,9 +358,11 @@ export function prepareTerritoryRecovery(zones: Territory[], borders: Border[], 
           return area > epsilon ? [{ name: zones[i].nazev, area }] : [];
         });
         dryLand ??= faces.length ? clipping.union(faces.map(f => [f.ring, ...f.holes])) : [];
+        // Clip the original first so subtraction fragments aren't intersected with the same coast again.
+        const unassigned = remaining.length && dryLand.length
+          ? totalArea(clipping.difference(clipping.intersection(old[index], dryLand), ...trial)) : 0;
         const impact = { before, after, coverage: before ? retained / before * 100 : 100,
-          unassigned: remaining.length && dryLand.length ? totalArea(clipping.intersection(remaining, dryLand)) : 0,
-          transfers, fromNeighbours };
+          unassigned, transfers, fromNeighbours };
         return { index, impact, contour: toTerritory(candidate, index) };
       });
       return {

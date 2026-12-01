@@ -63,6 +63,26 @@ describe("border recovery", () => {
     expect(ambiguous.territories).toEqual(existing);
   });
 
+  it("reports unassigned dry land when the discarded contour has nearly coincident coastal edges", () => {
+    const shore: Area = { typ: "pevnina", body: [
+      [1380, 650], [1410, 650], [1410, 680], [1403, 687], [1390, 693], [1380, 696],
+    ] };
+    const existing: Territory[] = [{ nazev: "Khearaz", body: [[
+      [1380, 650], [1410, 650], [1410, 701], [1408, 687], [1404, 688], [1401, 690],
+      [1398, 689], [1395, 691], [1389, 693], [1380, 711],
+    ]] }];
+    const lines: Border[] = [{ body: [[1402, 650], [1402, 709]] }];
+    const recovery = prepareTerritoryRecovery(existing, lines, [shore], [
+      { nazev: "Khearaz", typ: "zeme", jistota: "kanon", x: 1380.25, y: 665 },
+    ]);
+    const preview = recovery.preview();
+    expect(preview.territories[0]).toBe(existing[0]);
+    expect(preview.overrides[0]?.impact?.unassigned).toBeCloseTo(271.73077, 5);
+    const applied = recovery.preview(new Set([0]));
+    expect(territoryAt(applied.territories, [1405, 670])).toBeUndefined();
+    expect(territoryAt(applied.territories, [1390, 670])?.nazev).toBe("Khearaz");
+  });
+
   it("keeps Zairam and flags incomplete coverage after accepting all default atlas proposals", () => {
     const { hranice, pevnina, zeme } = atlas as unknown as Required<WorldGeometry>;
     const proposals = findBorderGaps(hranice, pevnina).connections;
