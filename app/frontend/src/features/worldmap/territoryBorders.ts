@@ -1,9 +1,10 @@
-import type { Border, Point, Territory } from "./audit";
+import { samePoint, type Border, type Point, type Territory } from "./audit";
 import { distance, epsilon, fraction, pathBetween, pointAt } from "./borderSpans";
 import type { projectBorderPaths } from "./borderSpans";
 
 type Match = { border: number; from: number; to: number; reversed: boolean };
 export type ContourMatches = Match[][][];
+type Change = { from: number; to: number; points: Point[] };
 
 function normalizedPath(points: Point[]) {
   const out: Point[] = [];
@@ -36,6 +37,52 @@ function nearest(path: Point[], point: Point) {
 
 function arc(ring: Point[], from: number, to: number) {
   return pathBetween([...ring, ...ring, ring[0]], from, to >= from ? to : to + ring.length);
+}
+
+function unchangedVertices(base: Point[], edited: Point[]) {
+  const lengths = Array.from({ length: base.length + 1 }, () => new Uint32Array(edited.length + 1));
+  for (let i = base.length - 1; i >= 0; i--) {
+    for (let j = edited.length - 1; j >= 0; j--) {
+      lengths[i][j] = samePoint(base[i], edited[j]) ? lengths[i+1][j+1] + 1 : Math.max(lengths[i+1][j], lengths[i][j+1]);
+    }
+  }
+  const kept: [number, number][] = [[-1,-1]];
+  let i = 0, j = 0;
+  while (i < base.length && j < edited.length) {
+    if (samePoint(base[i], edited[j])) kept.push([i++, j++]);
+    else if (lengths[i+1][j] >= lengths[i][j+1]) i++;
+    else j++;
+  }
+  return [...kept, [base.length, edited.length] as [number, number]];
+}
+
+function localChanges(ring: Point[], { from, to, reversed }: Match, original: Point[], edited: Point[], replacedJoints: Point[]): Change[] {
+  const base = reversed ? [...original].reverse() : original;
+  const path = reversed ? [...edited].reverse() : edited;
+  const loop = [...ring, ...ring, ring[0]], length = ring.length;
+  const limit = to < from ? to + length : to;
+  const contour = pathBetween(loop, from, limit);
+  const stations = [from, ...Array.from({ length: Math.max(0, Math.ceil(limit) - Math.floor(from) - 1) }, (_, i) => Math.floor(from) + 1 + i), limit];
+  const locate = (v: number) => {
+    if (v <= 0) return from;
+    if (v >= base.length - 1) return limit;
+    const { index } = nearest(contour, base[v]);
+    const start = Math.floor(index), t = index - start;
+    return stations[start] + (t ? t * (stations[start + 1] - stations[start]) : 0);
+  };
+  const kept = unchangedVertices(base, path);
+  return kept.slice(1).flatMap(([b, q], index) => {
+    const [a, p] = kept[index];
+    const old = base.slice(Math.max(a, 0), b + 1), next = path.slice(Math.max(p, 0), q + 1);
+    if (samePath(old, next)) return [];
+    const start = locate(a), end = locate(b);
+    const points = normalizedPath(next);
+    if (!points.length || end < start) return [];
+    const anchors = pathBetween(loop, start, end).slice(1, -1).map(point => ({ point, ...nearest(points, point) }))
+      .filter(({ gap, point }) => gap < epsilon && !replacedJoints.some(joint => distance(joint, point) < epsilon));
+    const merged = points.map((point, index) => ({ point, index })).concat(anchors).sort((a, b) => a.index - b.index);
+    return [{ from: start % length, to: end % length, points: merged.map(({ point }) => point) }];
+  });
 }
 
 function score(path: Point[], other: Point[]) {
@@ -77,19 +124,15 @@ export function replaceTerritoryContours(territories: Territory[], borders: Bord
   const updated = territories.map((zone, z) => {
     const body = zone.body?.map((ring, r) => {
       const length = ring.length;
-      const changes = matches[z][r].flatMap(({ border, from, to, reversed }) => {
+      const changes = matches[z][r].flatMap(match => {
+        const { border } = match;
         const { body: path, replacedJoints } = paths[border];
         if (!path || path.length < 2 || samePath(borders[border].body, path)) return [];
-        const points = normalizedPath(path);
-        if (reversed) points.reverse();
-        const anchors = arc(ring, from, to).slice(1, -1).map(point => ({ point, ...nearest(points, point) }))
-          .filter(({ gap, point }) => gap < epsilon && !replacedJoints.some(joint => distance(joint, point) < epsilon));
-        const merged = points.map((point, index) => ({ point, index })).concat(anchors).sort((a, b) => a.index - b.index);
-        return [{ from, to, points: merged.map(({ point }) => point) }];
+        return localChanges(ring, match, borders[border].body, path, replacedJoints);
       });
       if (!changes.length) return ring;
       const after = (i: number, start: number) => (i - start + length) % length;
-      const inside = (i: number, { from, to }: Match | typeof changes[number]) =>
+      const inside = (i: number, { from, to }: Change) =>
         after(i, from) > epsilon && after(i, from) < after(to, from) - epsilon;
       const start = changes.find(span => inside(0, span))?.from ?? 0;
       const ordered = changes.sort((a, b) => after(a.from, start) - after(b.from, start));
