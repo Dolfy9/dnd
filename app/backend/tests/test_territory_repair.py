@@ -7,9 +7,8 @@ import pytest
 
 pytest.importorskip("shapely", minversion="2.0")
 
-spec = importlib.util.spec_from_file_location(
-    "obnovit_obrysy", Path(__file__).resolve().parents[3] / "tools" / "obnovit_obrysy.py"
-)
+ROOT = Path(__file__).resolve().parents[3]
+spec = importlib.util.spec_from_file_location("obnovit_obrysy", ROOT / "tools" / "obnovit_obrysy.py")
 repair = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(repair)
 
@@ -71,3 +70,19 @@ def test_export_is_opt_in_and_cannot_overwrite_the_source(atlas, tmp_path, monke
     assert exported["pevnina"] == data["pevnina"]
     assert exported["zeme"] != data["zeme"]
     assert source.read_bytes() == original
+
+
+@pytest.fixture(scope="module")
+def default_repair():
+    data, places = (json.loads((ROOT / "11_Mapy" / f"{name}.json").read_text(encoding="utf-8"))
+                    for name in ("svet", "mista"))
+    return data, repair.rebuild(data, places["mista"])
+
+
+def test_default_repair_keeps_each_northern_island(default_repair):
+    data, (zones, old, *_) = default_repair
+    index = next(i for i, z in enumerate(data["zeme"]) if z["nazev"] == "Divoký Sever")
+    result = repair.region(zones[index])
+    parts = list(repair.polygons(old[index]))
+    assert len(parts) >= 12
+    assert all(result.intersection(part).area > part.area / 2 for part in parts)

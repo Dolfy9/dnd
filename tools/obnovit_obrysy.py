@@ -117,12 +117,16 @@ def rebuild(data, places):
             contested.append([zones[i]["nazev"] for i in claims])
             continue
         owner = claims[0] if claims else max(range(len(zones)), key=overlaps.__getitem__)
-        if claims or overlaps[owner] >= face.area * .95:
+        if claims or overlaps[owner] > face.area / 2:
             assigned[owner].append(face)
             coverage[owner] += overlaps[owner]
 
     candidates = {i: union_all(faces) for i, faces in enumerate(assigned)
                   if faces and coverage[i] >= old[i].area * .95}
+    candidates = {
+        i: area for i, area in candidates.items()
+        if all(area.intersection(part).area > part.area / 2 for part in polygons(old[i]))
+    }
     candidates = {
         i: area for i, area in candidates.items()
         if follows_named_borders(area, old[i], [lines[j] for j, pair in declared if zones[i]["nazev"] in pair and j in lines])
