@@ -43,7 +43,9 @@ export function placeLabels(points: LabelPoint[], obstacles: Box[], width: numbe
   for (const { id, x, y, w, h, radius, priority } of points.slice().sort((a, b) => b.priority - a.priority || a.id - b.id)) {
     const gap = radius + 4;
     const candidates: [number, number][] = [[x + gap, y - h / 2], [x - gap - w, y - h / 2],
-      [x - w / 2, y - gap - h], [x - w / 2, y + gap]];
+      [x - w / 2, y - gap - h], [x - w / 2, y + gap],
+      [x + gap, y - gap - h], [x - gap - w, y - gap - h],
+      [x + gap, y + gap], [x - gap - w, y + gap]];
     if (priority === 1) candidates.unshift([x - w / 2, y - h / 2]);
     for (const [left, top] of candidates) {
       const box: Box = [left, top, left + w, top + h];
@@ -62,13 +64,21 @@ export function addWorldPlaces(map: L.Map, items: WorldPlace[], height: number, 
   function makePoints(records: WorldPlace[]) { return records.map((p, id) => {
     const kind = placeKind(p), ll: L.LatLngTuple = [height - p.y, p.x];
     const pin = L.marker(ll, { icon: placeIcon(p), title: p.nazev, alt: p.nazev, zIndexOffset: kind === "village" ? 0 : 100 });
-    if (kind !== "territory") pin.addTo(markers).on("click", () => onSelect(p));
     const text = document.createElement("span");
     text.className = `world-label-text world-label-${kind}`;
     const caption = p.popisek?.text || p.nazev;
     text.textContent = kind === "territory" ? caption.toLocaleUpperCase("cs") : caption;
     const label = L.marker(ll, { icon: L.divIcon({ html: text, className: "world-label", iconSize: [0, 0] }),
       interactive: false, keyboard: false, pane: "world-labels" });
+    if (kind !== "territory") {
+      pin.bindTooltip(() => {
+        const name = document.createElement("span");
+        name.textContent = caption;
+        return name;
+      }, { direction: "top", offset: [0, -8] });
+      pin.addTo(markers).on("click", () => onSelect(p));
+      pin.on("tooltipopen", () => { if (labels.hasLayer(label) || !names || p.popisek?.skryt) pin.closeTooltip(); });
+    }
     return { p, id, kind, ll, text, label };
   }); }
   let points = makePoints(items);

@@ -13,6 +13,12 @@ import { isEditor, useApp } from "../../../store";
 import { EditorDialog } from "./EditorChrome";
 import { playerPreviewMap } from "../state/editorUx";
 
+const GROUND_LABELS: Record<string, string> = {
+  mesto: "Město", krypta: "Krypta", les: "Les", ruiny: "Ruiny", reka: "Řeka", more: "Moře",
+  pristav: "Přístav", bazina: "Bažina", snih: "Sníh", jeskyne: "Jeskyně", hory: "Hory",
+  poust: "Poušť", plaz: "Pláž", dungeon: "Podzemí", jine: "Jiný podklad",
+};
+
 function useBattleMaps() {
   const { user, previewPlayer } = useApp();
   const canEdit = isEditor(user) && !previewPlayer;
@@ -110,7 +116,7 @@ export default function MapyIndex() {
               </Link>
               <div className="me-card-body">
                 <Link to={`/boj/mapa/${m.id}`} className="me-card-name">{m.nazev}</Link>
-                <div className="me-card-meta">{W}×{H} · {m.podklad || "—"}{(m.steny?.length ? ` · ${m.steny.length} zdí` : "")}{(m.objekty?.length ? ` · ${m.objekty.length} obj.` : "")}</div>
+                <div className="me-card-meta">{W}×{H} · {GROUND_LABELS[m.podklad] || "Jiný podklad"}{(m.steny?.length ? ` · ${m.steny.length} zdí` : "")}{(m.objekty?.length ? ` · ${m.objekty.length} obj.` : "")}</div>
                 <div className="me-card-acts">
                   <Link className="me-btn sm" to={`/boj/mapa/${m.id}`}>{canEdit ? "Upravit" : "Prohlédnout"}</Link>
                   {canEdit && <><button className="me-btn sm ghost" title="Duplikovat" disabled={action} onClick={() => dupl(m.id)}><Copy size={14} /></button>

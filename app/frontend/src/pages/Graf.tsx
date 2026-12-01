@@ -19,7 +19,7 @@ const TYPE_COLORS: Record<string, string> = {
   stranka: "#777",
 };
 const TYPE_LABELS: Record<string, string> = {
-  postava: "Postava", zeme: "Země", mesto: "Město", frakce: "Frakce", kampan: "Kampaň",
+  postava: "Postava", zeme: "Země", mesto: "Město", frakce: "Frakce", kampan: "Kampaň", sablona: "Šablona",
   quest: "Quest", sezeni: "Sezení", hadanka: "Hádanka", misto: "Místo",
   kniha: "Kniha", obchod: "Obchod", druh: "Druh", povolani: "Povolání",
   podtrida: "Podtřída", svet: "Svět", stranka: "Stránka", adresar: "Složka",
@@ -270,7 +270,7 @@ export default function Graf() {
                 <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[12px]">
                   {Object.entries(stats.data.pages_by_type).sort((a, b) => b[1] - a[1]).map(([t, c]) => (
                     <div key={t} className="flex justify-between">
-                      <span className="text-[var(--ink-2)]">{TYPE_LABELS[t] || t}</span>
+                      <span className="text-[var(--ink-2)]">{TYPE_LABELS[t] || "Jiný typ"}</span>
                       <span className="text-[var(--ink-3)]">{c}</span>
                     </div>
                   ))}

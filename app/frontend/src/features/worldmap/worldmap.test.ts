@@ -21,6 +21,11 @@ describe("world markers", () => {
       { ...center, id: 3, w: 90, priority: 20 }], [[34, 9, 46, 21]], 92, 31);
     expect([...layout]).toEqual([[2, [50, 5, 83, 25]]]);
   });
+  it("uses a free diagonal position when all four adjacent positions are occupied", () => {
+    const layout = placeLabels([{ id: 1, x: 50, y: 50, w: 18, h: 10, radius: 6, priority: 2 }],
+      [[60, 45, 78, 55], [22, 45, 40, 55], [41, 30, 59, 40], [41, 60, 59, 70]], 100, 100);
+    expect(layout.get(1)).toEqual([60, 30, 78, 40]);
+  });
 });
 
 describe("map audit suggestions", () => {
