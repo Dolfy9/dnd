@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Border, Territory } from "./audit";
+import { applyLineEdit, emptyDraft } from "./draft";
 import { updateTerritoryBorders } from "./territoryBorders";
 import { alignBaseLines, attachJunction, curveSegment, deleteLine, joinLineEnds, junctions, moveVertex, moveVertexGroup, removeVertices, reverseLine, selectVerticesInBox, simplifyLine, snapPoint, splitLine, validateLines } from "./topology";
 
@@ -127,7 +128,8 @@ describe("atlas border topology", () => {
     const joined = joinLineEnds(base, [0,2], [1,0], () => "joined");
     expect(alignBaseLines(joined, base)).toEqual([c,a]);
     expect(joined[1].body).toEqual([[0,0],[5,0],[10,0],[14,0],[20,0]]);
-    for (const edited of [[reverseLine(a),b,c], split, joined]) {
+    expect(applyLineEdit(emptyDraft(), { territories, borders: base }, "hranice", split).territoryContours).toBeUndefined();
+    for (const edited of [[reverseLine(a),b,c], joined]) {
       expect(updateTerritoryBorders(territories, base, edited)).toBe(territories);
     }
   });
@@ -140,6 +142,25 @@ describe("atlas border topology", () => {
       const updated = updateTerritoryBorders(territories, [border], shortened);
       expect(updated[0].body?.[0][vertex === 0 ? 0 : 1]).toEqual([5,0]);
     }
+  });
+
+  it("keeps territory contours when a newly split line piece is deleted", () => {
+    const border: Border = { body: [[0,0],[5,0],[10,0],[15,0]] };
+    const territories: Territory[] = [{ nazev: "A", body: [[[0,0],[15,0],[15,10],[0,10]]] }];
+    const source = { territories, borders: [border] };
+    const pieces = splitLine(source.borders, 0, 2, () => "piece");
+    const draft = applyLineEdit(emptyDraft(), source, "hranice", pieces);
+    const kept = deleteLine(pieces, 1);
+    expect(kept[0].body).toEqual([[0,0],[5,0],[10,0]]);
+    const deleted = applyLineEdit(draft, source, "hranice", kept);
+    expect(deleted.territoryContours).toBeUndefined();
+    const trimmed = applyLineEdit(emptyDraft(), source, "hranice",
+      removeVertices(source.borders, [{ line: 0, vertex: 3 }]), "vertices");
+    expect(trimmed.geometry?.hranice?.[0].body).toEqual(kept[0].body);
+    expect(trimmed.territoryContours?.[0].body?.[0][1]).toEqual([10,0]);
+    const trimmedPiece = applyLineEdit(deleted, source, "hranice",
+      removeVertices(kept, [{ line: 0, vertex: 0 }]), "vertices");
+    expect(trimmedPiece.territoryContours?.[0].body?.[0].slice(0, 2)).toEqual([[5,0],[15,0]]);
   });
 
   it("keeps the outer shared nodes after joining reversed ends", () => {

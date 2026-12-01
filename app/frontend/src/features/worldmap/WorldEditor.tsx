@@ -8,17 +8,16 @@ import type { EditorTool } from "../mapeditor/components/EditorChrome";
 import "../mapeditor/editor.css";
 import "../mapeditor/editorPro.css";
 import { correctionTarget, createWorldAudit, samePoint } from "./audit";
-import type { Correction, Point, WorldGeometry, WorldLine, WorldSymbol } from "./audit";
-import { addStep, applyPosition, baseSignature, dirty, emptyDraft, newHistory, redo, restoreDraft, serializeDraft, undo } from "./draft";
+import type { Border, Correction, Point, WorldGeometry, WorldSymbol } from "./audit";
+import { addStep, applyLineEdit, applyPosition, baseSignature, dirty, emptyDraft, newHistory, redo, restoreDraft, serializeDraft, undo } from "./draft";
 import { placeArtId, placeIcon } from "./places";
 import type { WorldPlace } from "./places";
 import AssetsPanel, { atlasAssetMime, defaultArtLayer, symbolLayer } from "./AssetsPanel";
 import type { AtlasAsset } from "./AssetsPanel";
-import type { GeometryChanges } from "./draft";
+import type { GeometryChanges, LineLayer } from "./draft";
 import TerrainPanel, { type TerrainType, useTerrainBrush } from "./TerrainBrush";
-import LineEditor, { type LineLayer } from "./LineEditor";
+import LineEditor from "./LineEditor";
 import { alignBaseLines, validateLines } from "./topology";
-import { updateTerritoryBorders } from "./territoryBorders";
 import { atlasId } from "./editorId";
 
 const tools: EditorTool[] = [
@@ -90,17 +89,16 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
   const selectedPoint: Point | undefined = original && (dragging ?? draft.positions[selected!] ?? [original.x, original.y]);
   const territory = country === undefined ? undefined : source.territories[country];
   const borders = draft.geometry?.hranice ?? source.borders;
-  const territories = useMemo(() => updateTerritoryBorders(source.territories, source.borders, borders),
-    [source.territories, source.borders, borders]);
+  const territories = draft.territoryContours ?? source.territories;
   const audit = useMemo(() => tab === "audit" ? createWorldAudit({
     ...geo, ...draft.geometry, zeme: territories,
   }, id === "montelien") : null, [geo, id, tab, draft.geometry, territories]);
   const findings = useMemo(() => audit?.(displayedPlaces) ?? [], [audit, displayedPlaces]);
   const lineData = { hranice: borders, cesty: draft.geometry?.cesty ?? source.geometry.cesty ?? [],
     reky: draft.geometry?.reky ?? source.geometry.reky ?? [] };
-  const editLine = useCallback((key: LineLayer, records: WorldLine[]) => {
-    setHistory(old => addStep(old, { ...old.current, geometry: { ...old.current.geometry, [key]: records } }));
-  }, []);
+  const editLine = useCallback((key: LineLayer, records: Border[], kind?: "vertices") => {
+    setHistory(old => addStep(old, applyLineEdit(old.current, source, key, records, kind)));
+  }, [source]);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => preview({ ...source.geometry, ...draft.geometry, symboly: symbols, hranice: borders }, displayedPlaces, tab === "assets" || tab === "layers"));

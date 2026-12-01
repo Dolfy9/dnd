@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { correctionTarget, nearestPoint, ringContains } from "./audit";
 import type { Border, Correction } from "./audit";
-import { addStep, applyPosition, baseSignature, emptyDraft, newHistory, redo, restoreDraft, serializeDraft, undo } from "./draft";
+import { addStep, applyLineEdit, applyPosition, baseSignature, emptyDraft, newHistory, redo, restoreDraft, serializeDraft, undo } from "./draft";
 
 vi.mock("leaflet", () => ({ default: {} }));
 import { placeKind, placeLabels } from "./places";
@@ -78,6 +78,18 @@ describe("local world editor history", () => {
     delete legacy.draft.borderOffsets;
     cache.set("atlas", JSON.stringify(legacy));
     expect(restoreDraft("atlas", source)).toEqual({ draft, stale: 1 });
+  });
+  it("restores border changes with their contour edits only against the matching territory base", () => {
+    const hranice: Border[] = [{ body: [[0,0],[5,0],[10,0]] }];
+    const source = { places: [], symbols: [], borders: hranice, geometry: { hranice },
+      territories: [{ nazev: "A", body: [[[0,0],[10,0],[0,10]]] as Border["body"][] }] };
+    const draft = applyLineEdit(emptyDraft(), source, "hranice", [{ body: [[0,0],[5,0]] }], "vertices");
+    const step = addStep(newHistory(), draft);
+    expect(undo(step).current.territoryContours).toBeUndefined();
+    expect(redo(undo(step)).current.territoryContours?.[0].body?.[0][1]).toEqual([5,0]);
+    cache.set("atlas", serializeDraft(source, draft));
+    expect(restoreDraft("atlas", source)).toEqual({ draft, stale: 0 });
+    expect(restoreDraft("atlas", { ...source, territories: [] })).toEqual({ draft: emptyDraft(), stale: 1 });
   });
   it("reverts only the matching approved illustration in an undoable draft", () => {
     const entry: Correction = { vrstva: "symboly", typ: "pristav", nazev: "Přístaviště",
