@@ -39,13 +39,13 @@ describe("painted atlas artwork", () => {
     expect(svg._svSpriteState?.sprites).toEqual([
       expect.objectContaining({ n: "mesto", x: 100, minScreen: 24 }),
       expect.objectContaining({ n: "zricenina", x: 100 }),
-      expect.objectContaining({ n: "kop_aram", x: 200 }),
+      expect.objectContaining({ n: "silueta_kop_aram", x: 200, symbol: 1 }),
     ]);
     const catalog = (renderer.MontelienSvet as { assetCatalog: (root: string) => Parameters<typeof filterAssets>[0] }).assetCatalog("/");
     expect(filterAssets(catalog, "Dekorace", "zricenina")).toContainEqual(expect.objectContaining({
       id: "zricenina", image: "/assets/svet/zricenina.webp",
     }));
-    const unit = svg._svSpriteState!.sprites.find(s => s.n === "kop_aram")!;
+    const unit = svg._svSpriteState!.sprites.find(s => s.n === "silueta_kop_aram")!;
     render(svg, { sirka: 400, vyska: 300, rozptyl: false, symboly: [{ typ: "kop_aram", x: 200, y: 210, m: 5 }] },
       { separatePlaceLayer: true, illustratePlaces: true, mista: [{ typ: "mesto", nazev: "Kop Aram", x: 200, y: 210 }] }, "/");
     expect(svg._svSpriteState!.sprites[0]).toMatchObject({ w: unit.w * 5, minScreen: unit.minScreen * 5 });
@@ -222,6 +222,35 @@ describe("painted atlas artwork", () => {
       expect(paint(moved, true, [{ ...replacement, skryt: true }])).toEqual([]);
       expect(paint(moved, false, [replacement])).toEqual([expect.objectContaining({ symbol: 0 })]);
     }
+  });
+
+  it("styles only the closest authored landmark and keeps the style available as a stamp", () => {
+    const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
+    new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);
+    const svg = { setAttribute() {} } as { _svSpriteState?: { sprites: { n: string; symbol?: number }[] } };
+    const { render, assetCatalog } = renderer.MontelienSvet as {
+      render: (element: typeof svg, geometry: object, places: object, root: string) => void;
+      assetCatalog: (root: string) => Parameters<typeof filterAssets>[0];
+    };
+    const primary = { typ: "velkomesto", x: 100, y: 99 };
+    const symbols = [primary, { ...primary, x: 110 }, { typ: "silueta_mar_hattar", x: 170, y: 120 }];
+    const draw = (items: object[]) => {
+      render(svg, { sirka: 200, vyska: 200, rozptyl: false, symboly: items }, { separatePlaceLayer: true,
+        mista: [{ typ: "mesto", nazev: "Werenor", x: 100, y: 100 }] }, "/");
+      return svg._svSpriteState!.sprites.map(({ n, symbol }) => ({ n, symbol }));
+    };
+    expect(draw(symbols)).toEqual([
+      { n: "silueta_werenor", symbol: 0 }, { n: "velkomesto", symbol: 1 }, { n: "silueta_mar_hattar", symbol: 2 },
+    ]);
+    expect(draw([{ ...primary, skryt: true }, ...symbols.slice(1)])).not.toContainEqual(
+      expect.objectContaining({ n: "silueta_werenor" }),
+    );
+    expect(draw([...symbols, { ...primary, x: 180,
+      puvodniSprite: { klic: 'misto:["Werenor",100,100]', sirka: 30, minNaObrazovce: 32, kotva: [.5, 1] } }]))
+      .toContainEqual({ n: "silueta_werenor", symbol: 3 });
+    expect(filterAssets(assetCatalog("/"), "Sídla", "Kop Aram")).toContainEqual(expect.objectContaining({
+      id: "silueta_kop_aram", image: "/assets/svet/silueta_kop_aram.svg",
+    }));
   });
 
   it("reorders generated artwork with the default layer, including across SVG symbols", () => {
