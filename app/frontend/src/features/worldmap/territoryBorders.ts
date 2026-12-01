@@ -9,14 +9,22 @@ function fraction(a: Point, b: Point, p: Point) {
   return Math.max(0, Math.min(1, ((p[0] - a[0]) * x + (p[1] - a[1]) * y) / (x*x + y*y || 1)));
 }
 
-const contains = (long: Point[], short: Point[]) => long.some((p, start) =>
+const rangeStart = (long: Point[], short: Point[]) => long.findIndex((p, start) =>
   start + short.length <= long.length && samePoint(p, short[0]) &&
   short.every((q, i) => samePoint(q, long[start + i])));
+const contains = (long: Point[], short: Point[]) => rangeStart(long, short) !== -1;
 
 function borderShifts(base: Point[], next: Point[]): Shift[] {
   if (base === next || base.length < 2 || next.length < 2) return [];
   const reversed = [...next].reverse();
   if (contains(next, base) || contains(reversed, base)) return [];
+  const forwardStart = rangeStart(base, next), reverseStart = rangeStart(base, reversed);
+  if (forwardStart !== -1 || reverseStart !== -1) {
+    const first = forwardStart !== -1 ? forwardStart : reverseStart;
+    const retained = forwardStart !== -1 ? next : reversed;
+    const at = (i: number) => retained[Math.max(0, Math.min(i - first, retained.length - 1))];
+    return base.slice(1).map((to, i) => ({ from: base[i], to, start: at(i), end: at(i + 1) }));
+  }
   const last = next.length - 1, baseLast = base.length - 1;
   if (distance(base[0], next[last]) + distance(base[baseLast], next[0]) <
       distance(base[0], next[0]) + distance(base[baseLast], next[last])) next = reversed;
