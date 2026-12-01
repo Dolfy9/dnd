@@ -3,7 +3,7 @@ import { useSearchParams, Link } from "react-router-dom";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { get, post, put, del } from "../api";
-import { useApp, isEditor } from "../store";
+import { canEditInView, useApp } from "../store";
 import { toast, confirmDialog } from "../components/ui";
 import { Layers, Map as MapIcon, MapPinPlus, PencilLine, Plus, Ruler, Search } from "lucide-react";
 import EntityPicker from "../components/EntityPicker";
@@ -51,8 +51,7 @@ function loadScript(src: string) {
 
 export default function Mapa() {
   const [params, setParams] = useSearchParams();
-  const { user } = useApp();
-  const editor = isEditor(user);
+  const editor = useApp(canEditInView);
   const crop = params.get("vyrez") === "1";
   const cropState = crop && params.get("typ") === "zeme";
   const mapId = params.get("mapa") || "montelien";
@@ -558,7 +557,7 @@ export default function Mapa() {
       setEditOn(false);
       setAtlasEditor(false);
     };
-  }, [mapId]); // eslint-disable-line
+  }, [mapId, editor]); // eslint-disable-line
 
   const doSearch = (v: string) => { setSearchQ(v); setSuggOn(false); const el = ref.current as any; el?._najdi?.(v); };
   const [suggOn, setSuggOn] = useState(false);

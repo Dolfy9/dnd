@@ -5,7 +5,7 @@ import { ExternalLink, Waypoints } from "lucide-react";
 import { get } from "../api";
 import EntityPicker from "../components/EntityPicker";
 import { PageHeader } from "../components/ui";
-import { useApp, isEditor } from "../store";
+import { canEditInView, useApp } from "../store";
 
 interface GNode { id: string; title: string; type: string; url: string; center?: boolean }
 interface GEdge { src: string; dst: string; kind: string; dir: string }
@@ -85,8 +85,7 @@ export default function Graf() {
   const [sp, setSp] = useSearchParams();
   const path = sp.get("path") || "";
   const nav = useNavigate();
-  const { user } = useApp();
-  const editor = isEditor(user);
+  const editor = useApp(canEditInView);
   const [sel, setSel] = useState<string | null>(null);
   const [hov, setHov] = useState<string | null>(null);
   const [hops, setHops] = useState(1);

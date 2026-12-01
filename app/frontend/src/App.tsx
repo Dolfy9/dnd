@@ -1,7 +1,7 @@
 import { useEffect } from "react";
-import { Navigate, Route, Routes, useLocation, useSearchParams } from "react-router-dom";
+import { Link, Navigate, Route, Routes, useLocation, useSearchParams } from "react-router-dom";
 import { useMe } from "./api";
-import { useApp, isEditor } from "./store";
+import { useApp, canEditInView, isAdmin } from "./store";
 import { Toaster, ConfirmHost } from "./components/ui";
 import AppShell from "./layout/AppShell";
 import MusicPlayer from "./components/MusicPlayer";
@@ -35,10 +35,16 @@ function BojGuard() {
   return sp.get("boj") ? <Boj /> : <Navigate to="/boje" replace />;
 }
 
+function RestrictedPage() {
+  return <main className="p-8"><h1 className="text-2xl mb-2">Tato stránka je jen pro správu</h1>
+    <p className="mb-3">V hráčském zobrazení nebo bez příslušných oprávnění ji nelze otevřít.</p>
+    <Link className="btn" to="/">Zpět na úvod</Link></main>;
+}
+
 export default function App() {
   const me = useMe();
   const user = useApp((s) => s.user);
-  const previewPlayer = useApp((s) => s.previewPlayer);
+  const editor = useApp(canEditInView);
   const setUser = useApp((s) => s.setUser);
   const setOmnibox = useApp((s) => s.setOmnibox);
   const loc = useLocation();
@@ -70,7 +76,7 @@ export default function App() {
     return <Login />;
   }
 
-  const editor = isEditor(user);
+  const admin = editor && isAdmin(user);
 
   return (
     <>
@@ -80,12 +86,12 @@ export default function App() {
       <ConfirmHost />
       <Routes>
         <Route path="/login" element={<Login />} />
-        <Route path="/boj/mapa/:id" element={editor && !previewPlayer ? <EditorErrorBoundary key={loc.pathname}><EditorPage /></EditorErrorBoundary> : <BattleMapViewer />} />
+        <Route path="/boj/mapa/:id" element={editor ? <EditorErrorBoundary key={loc.pathname}><EditorPage /></EditorErrorBoundary> : <BattleMapViewer />} />
         <Route element={<AppShell />}>
           <Route index element={<Dashboard />} />
           <Route path="/p/*" element={<PageView />} />
-          <Route path="/upravit/*" element={editor ? <Editor /> : <Dashboard />} />
-          <Route path="/editor" element={<EditorRedirect />} />
+          <Route path="/upravit/*" element={editor ? <Editor /> : <RestrictedPage />} />
+          <Route path="/editor" element={editor ? <EditorRedirect /> : <RestrictedPage />} />
           <Route path="/katalog/:kind" element={<Catalog />} />
           <Route path="/prirucka-hrace/*" element={<PriruckaRedirect />} />
           <Route path="/pravidla" element={<ZnalostiPage />} />
@@ -93,8 +99,8 @@ export default function App() {
           <Route path="/prirucka/:kap/:sek" element={<Prirucka />} />
           <Route path="/znalosti" element={<ZnalostiPage />} />
           <Route path="/k/:sec" element={<Category />} />
-          <Route path="/postava/nova" element={editor ? <PostavaNova /> : <Dashboard />} />
-          <Route path="/obsah" element={editor ? <Obsah /> : <Dashboard />} />
+          <Route path="/postava/nova" element={editor ? <PostavaNova /> : <RestrictedPage />} />
+          <Route path="/obsah" element={editor ? <Obsah /> : <RestrictedPage />} />
           <Route path="/mapa" element={<Mapa />} />
           <Route path="/boj" element={<BojGuard />} />
           <Route path="/boje" element={<Boje />} />
@@ -104,10 +110,10 @@ export default function App() {
           <Route path="/hudba" element={<Hudba />} />
           <Route path="/heraldika" element={<Heraldika />} />
           <Route path="/graf" element={<Graf />} />
-          <Route path="/sprava/navrhy" element={editor ? <Navrhy /> : <Dashboard />} />
-          <Route path="/sprava/uzivatele" element={editor ? <AdminUsers /> : <Dashboard />} />
-          <Route path="/sprava/audit" element={editor ? <AdminAudit /> : <Dashboard />} />
-          <Route path="/sprava/system" element={editor ? <AdminSystem /> : <Dashboard />} />
+          <Route path="/sprava/navrhy" element={editor ? <Navrhy /> : <RestrictedPage />} />
+          <Route path="/sprava/uzivatele" element={admin ? <AdminUsers /> : <RestrictedPage />} />
+          <Route path="/sprava/audit" element={admin ? <AdminAudit /> : <RestrictedPage />} />
+          <Route path="/sprava/system" element={admin ? <AdminSystem /> : <RestrictedPage />} />
           <Route path="*" element={<PageView />} />
         </Route>
       </Routes>

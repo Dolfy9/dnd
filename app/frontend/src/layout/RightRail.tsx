@@ -4,7 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { ImagePlus, Waypoints } from "lucide-react";
 import { put, upload } from "../api";
 import { toast } from "../components/ui";
-import { isEditor, useApp } from "../store";
+import { canEditInView, useApp } from "../store";
 import type { PageData } from "../types";
 
 const PRED_LABELS: Record<string, string> = {
@@ -133,8 +133,7 @@ function PortraitUpload({ page, e }: { page: PageData; e: NonNullable<PageData["
 export default function RightRail({ page, variant = "aside" }: {
   page: PageData; variant?: "aside" | "details";
 }) {
-  const { user } = useApp();
-  const editor = isEditor(user);
+  const editor = useApp(canEditInView);
   const e = page.entity;
   const bl = page.backlinks;
   const hasRels = e && (e.vazby_out.length + e.vazby_in.length > 0);

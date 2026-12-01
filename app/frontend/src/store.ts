@@ -16,7 +16,7 @@ interface AppState {
 
 export const useApp = create<AppState>((set) => ({
   user: null,
-  setUser: (user) => set({ user }),
+  setUser: (user) => set(s => ({ user, previewPlayer: s.user?.id === user?.id && user?.role === "admin" && s.previewPlayer })),
   previewPlayer: false,
   togglePreview: () => set((s) => ({ previewPlayer: !s.previewPlayer })),
   omnibox: false,
@@ -35,6 +35,7 @@ export const isEditor = (u: User | null | undefined) =>
   !!u && (u.role === "admin" || u.role === "editor");
 
 export const isAdmin = (u: User | null | undefined) => u?.role === "admin";
+export const canEditInView = (s: Pick<AppState, "user" | "previewPlayer">) => isEditor(s.user) && !s.previewPlayer;
 
 // ---------- vzhled ----------
 const THEMES = ["pergamen", "noc", "krev", "popel", "hvozd", "mraz", "poust"] as const;

@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { BookOpen, ChevronLeft, ChevronRight, ChevronDown, Star, StickyNote, UserPlus, X } from "lucide-react";
-import { get } from "../api";
-import { useApp, isEditor } from "../store";
+import { ApiError, get } from "../api";
+import { canEditInView, useApp } from "../store";
 import Markdown from "../components/Markdown";
 import MulticlassKalkulacka from "../components/MulticlassKalkulacka";
 import CatalogView from "../components/CatalogView";
@@ -59,6 +59,7 @@ function useLocal<T>(key: string, init: T): [T, (v: T) => void] {
 
 function usePrirucka() {
   const user = useApp((s) => s.user);
+  const editor = useApp(canEditInView);
   const pre = `mont-prirucka-${user?.login || "anon"}`;
   const [zalozky, setZalozky] = useLocal<Zalozka[]>(`${pre}-zalozky`, []);
   const [poznamky, setPoznamky] = useLocal<Record<string, string>>(`${pre}-poznamky`, {});
@@ -83,7 +84,7 @@ function usePrirucka() {
     if (t.trim()) n[url] = t; else delete n[url];
     setPoznamky(n);
   };
-  return { zalozky, toggleZalozka, poznamky, setPoznamka, lang, setLang, legacy, setLegacy, editor: isEditor(user) };
+  return { zalozky, toggleZalozka, poznamky, setPoznamka, lang, setLang, legacy, setLegacy, editor };
 }
 
 function prefillUrl(p: Pol): string | null {

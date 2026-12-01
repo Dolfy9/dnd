@@ -2,15 +2,15 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { get, post, del } from "../api";
-import { useApp, isEditor } from "../store";
+import { canEditInView, useApp } from "../store";
 import { Swords } from "lucide-react";
 import { toast, confirmDialog, PageHeader } from "../components/ui";
 
 const PAGE = 25;
+const STATUS_LABELS: Record<string, string> = { priprava: "Příprava", aktivni: "Probíhá", hotovo: "Ukončen", sablona: "Šablona" };
 
 export default function Boje() {
-  const { user } = useApp();
-  const editor = isEditor(user);
+  const editor = useApp(canEditInView);
   const qc = useQueryClient();
   const { data } = useQuery({
     queryKey: ["battles"],
