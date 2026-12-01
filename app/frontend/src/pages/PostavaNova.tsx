@@ -17,7 +17,13 @@ const KROKY = ["Základ", "Druh", "Povolání", "Pozadí", "Atributy", "Dovednos
   "Featy a volby", "Kouzla", "Výbava", "Shrnutí"];
 
 type Data = any;
-const set = (d: Data, k: string, v: any) => { const n = { ...d }; if (v === undefined || v === "") delete n[k]; else n[k] = v; return n; };
+const set = (d: Data, k: string, v: any) => {
+  const n = { ...d };
+  if (k === "pozadi") n[k] = v ?? "";
+  else if (v === undefined || v === "") delete n[k];
+  else n[k] = v;
+  return n;
+};
 
 export default function PostavaNova() {
   const [sp] = useSearchParams();
@@ -120,6 +126,7 @@ function CharacterWizard({ draftKey, sp }: { draftKey: string; sp: URLSearchPara
   const finalData = useMemo(() => {
     const o: Data = { ...d };
     delete o.metoda; delete o.slozka; delete o.asi_pozadi_rezim; delete o.asi_pozadi;
+    if (!o.pozadi) delete o.pozadi;
     o.jmeno = d.jmeno;
     o.tridy = (d.tridy || []).filter((t: any) => t.trida).map((t: any) =>
       ({ trida: t.trida, uroven: Number(t.uroven) || 1, ...(t.podtrida ? { podtrida: t.podtrida } : {}) }));

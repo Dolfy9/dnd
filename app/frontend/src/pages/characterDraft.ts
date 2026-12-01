@@ -13,7 +13,9 @@ export function readCharacterDraft<T extends object>(
     const draft = JSON.parse(storage.getItem(key) || "null");
     if (draft?.version !== 1 || !draft.data || typeof draft.data !== "object" || Array.isArray(draft.data)) return null;
     const step = Number.isInteger(draft.step) && draft.step >= 0 && draft.step < steps ? draft.step : 0;
-    return { data: { ...initial, ...draft.data }, step, roll: Array.isArray(draft.roll) ? draft.roll : null };
+    const data = { ...initial, ...draft.data };
+    if ("pozadi" in initial && !Object.prototype.hasOwnProperty.call(draft.data, "pozadi")) Object.assign(data, { pozadi: "" });
+    return { data, step, roll: Array.isArray(draft.roll) ? draft.roll : null };
   } catch { return null; }
 }
 

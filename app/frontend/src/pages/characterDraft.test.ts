@@ -35,4 +35,11 @@ describe("koncept postavy", () => {
     expect(restore(a)).toBeUndefined();
     expect(restore(b)).toBe("Druhý");
   });
+  it("nevrátí předvyplněné pozadí po jeho vymazání", () => {
+    const initial = { pozadi: "Sage" };
+    writeCharacterDraft(storage, "cleared", { data: { pozadi: "" }, step: 3, roll: null });
+    expect(readCharacterDraft(storage, "cleared", initial, 10)?.data.pozadi).toBe("");
+    writeCharacterDraft(storage, "cleared", { data: {}, step: 3, roll: null });
+    expect(readCharacterDraft(storage, "cleared", initial, 10)?.data.pozadi).toBe("");
+  });
 });
