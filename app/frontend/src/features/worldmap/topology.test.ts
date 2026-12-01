@@ -174,6 +174,17 @@ describe("atlas border topology", () => {
     expect(trimmedPiece.territoryContours?.[0].body?.[0].slice(0, 2)).toEqual([[5,0],[15,0]]);
   });
 
+  it("does not infer a territory boundary from a nearby drawn line, even after reopening the map", () => {
+    const border: Border = { id: "drawn", body: [[0,2],[5,2],[10,2]] };
+    const territories: Territory[] = [{ nazev: "A", body: [[[0,0],[5,0],[10,0],[10,-10],[0,-10]]] }];
+    const source = { territories, borders: [] };
+    const drawn = applyLineEdit(emptyDraft(), source, "hranice", [border]);
+    const moved = moveVertex([border], 0, 1, [5,3]);
+    expect(applyLineEdit(drawn, source, "hranice", moved, "vertices").territoryContours).toBeUndefined();
+    const reopened = { ...source, borders: [border] };
+    expect(applyLineEdit(emptyDraft(), reopened, "hranice", moved, "vertices").territoryContours).toBeUndefined();
+  });
+
   it("keeps the outer shared nodes after joining reversed ends", () => {
     const a: Border = { body: [[5,0],[0,0]], junctionEnd: "west" };
     const b: Border = { body: [[10,0],[5,0]], junctionStart: "east" };

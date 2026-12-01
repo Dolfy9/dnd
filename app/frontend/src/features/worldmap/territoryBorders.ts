@@ -14,6 +14,19 @@ const rangeStart = (long: Point[], short: Point[]) => long.findIndex((p, start) 
   short.every((q, i) => samePoint(q, long[start + i])));
 const contains = (long: Point[], short: Point[]) => rangeStart(long, short) !== -1;
 
+function sharesEdge(ring: Point[], shifts: Shift[]) {
+  return ring.some((a, i) => {
+    const b = ring[(i + 1) % ring.length], length = distance(a, b);
+    if (length <= 1e-6) return false;
+    const x = (b[0] - a[0]) / length, y = (b[1] - a[1]) / length;
+    return shifts.some(({ from, to }) => {
+      const offset = (p: Point) => Math.abs((p[0] - a[0]) * y - (p[1] - a[1]) * x);
+      if (offset(from) > 1e-6 || offset(to) > 1e-6) return false;
+      return Math.abs(fraction(a, b, from) - fraction(a, b, to)) * length > 1e-6;
+    });
+  });
+}
+
 function borderShifts(base: Point[], next: Point[]): Shift[] {
   if (base === next || base.length < 2 || next.length < 2) return [];
   const reversed = [...next].reverse();
@@ -120,10 +133,12 @@ export function updateTerritoryBorders(territories: Territory[], base: Border[],
   };
   let changed = false;
   const updated = territories.map(z => {
-    const shifts = lines.flatMap(l => !l.names || l.names.includes(z.nazev) ? l.shifts : []);
-    if (!shifts.length) return z;
-    const moved = shifts.filter(s => distance(s.from, s.start) > 1e-6 || distance(s.to, s.end) > 1e-6);
-    const body = z.body?.map(ring => rings(ring, shifts, moved));
+    const body = z.body?.map(ring => {
+      const shifts = lines.flatMap(l => (l.names ? l.names.includes(z.nazev) : sharesEdge(ring, l.shifts)) ? l.shifts : []);
+      if (!shifts.length) return ring;
+      const moved = shifts.filter(s => distance(s.from, s.start) > 1e-6 || distance(s.to, s.end) > 1e-6);
+      return rings(ring, shifts, moved);
+    });
     if (!body?.some((ring, i) => ring !== z.body?.[i])) return z;
     changed = true;
     return { ...z, body };
