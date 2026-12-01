@@ -105,6 +105,38 @@ def test_atlas_correction_log_is_editor_only(editor, player, tmp_path, monkeypat
     assert player.get("/api/map/data").json()["presuny"] == []
 
 
+def test_atlas_data_supports_gzip_without_changing_geometry(editor, tmp_path, monkeypatch):
+    monkeypatch.setattr(map_api, "MAPY", tmp_path)
+    (tmp_path / "mista.json").write_text(json.dumps({"_popis": "Popis míst na mapě. " * 100}), encoding="utf-8")
+    identity = editor.get("/api/map/data", headers={"Accept-Encoding": "identity"})
+    compressed = editor.get("/api/map/data", headers={"Accept-Encoding": "gzip"})
+    assert identity.status_code == compressed.status_code == 200
+    assert "content-encoding" not in identity.headers
+    assert compressed.headers["content-encoding"] == "gzip"
+    assert "Accept-Encoding" in compressed.headers["vary"]
+    assert int(compressed.headers["content-length"]) < len(identity.content)
+    assert compressed.content == identity.content
+
+
+@pytest.mark.parametrize(("accept_encoding", "expected"), [
+    ("gzip;q=0, identity", None),
+    ("*;q=0.5, gzip;q=0", None),
+    ("gzip;q=0, *;q=1", None),
+    ("*;q=0", None),
+    ("x-gzip, br", None),
+    ("gzip;q=1.01, *;q=1", None),
+    ("*;q=0.5, br", "gzip"),
+    ("*;q=0, GZip; Q=0.001", "gzip"),
+])
+def test_atlas_data_respects_encoding_weights(editor, tmp_path, monkeypatch, accept_encoding, expected):
+    monkeypatch.setattr(map_api, "MAPY", tmp_path)
+    (tmp_path / "mista.json").write_text(json.dumps({"_popis": "Popis míst na mapě. " * 100}), encoding="utf-8")
+    response = editor.get("/api/map/data", headers={"Accept-Encoding": accept_encoding})
+    assert response.status_code == 200
+    assert response.headers.get("content-encoding") == expected
+    assert "Accept-Encoding" in response.headers["vary"]
+
+
 def test_saved_border_and_territory_contour_are_served_on_atlas_reload(editor, player, tmp_path, monkeypatch):
     maps = tmp_path / "11_Mapy"
     maps.mkdir()
