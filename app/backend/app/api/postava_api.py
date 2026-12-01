@@ -75,6 +75,8 @@ def postup_moznosti(body: PostupIn, u: dict = Depends(security.require("editor")
 
     tridy = [t for t in (c.get("tridy") or []) if isinstance(t, dict)]
     stavajici = next((t for t in tridy if t.get("trida") == trida), None)
+    if cl.get("legacy") and stavajici is None:
+        raise HTTPException(404, f"neznámá třída: {trida}")
     lvl_v_tride = _int(stavajici.get("uroven")) if stavajici else 0
     nova = lvl_v_tride + 1
     nova_postava = sum(_int(t.get("uroven")) for t in tridy) + 1
@@ -128,7 +130,7 @@ def postup_moznosti(body: PostupIn, u: dict = Depends(security.require("editor")
     podtridy = []
     if nova >= podtrida_uroven:
         for k, v in R_sub.items():
-            if isinstance(v, dict) and v.get("trida") == trida:
+            if isinstance(v, dict) and v.get("trida") == trida and not v.get("legacy"):
                 podtridy.append({"nazev": k, "vlastni": bool(v.get("vlastni")),
                                  "stranka": v.get("stranka")})
         podtridy.sort(key=lambda x: x["nazev"])
@@ -226,6 +228,8 @@ def obsah(kind: str, q: str = "", page: int = 1, size: int = 0,
     rows = rules_rows(kind)
     items = []
     for key, data in rows.items():
+        if data.get("legacy"):
+            continue
         name = str((data or {}).get("nazev") or data.get("name") or key)
         if q and q.lower() not in name.lower():
             continue

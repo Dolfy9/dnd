@@ -5,7 +5,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import config
-from app.engine.efekty import rules_rows
+from app.engine.compute import compute
 from app.ingest import rules, tcoe_pdf
 from app.main import app
 
@@ -49,7 +49,7 @@ def test_legacy_details_are_opt_in_and_replace_the_stub(legacy_book):
 def test_legacy_book_is_searchable_without_changing_default_builder(legacy_book):
     client = legacy_book
     results = lambda path: client.get(path).json()["items"]
-    assert "tcoe:Peace Domain" not in rules_rows("subclass")
+    assert not results("/api/postava/obsah?kind=subclass&q=Peace%20Domain")
     assert not results("/api/rules/list/subclass?q=Peace%20Domain&legacy=true")
     assert not results("/api/catalog/druhy?q=Custom%20Lineage")
     assert results("/api/catalog/druhy?q=Custom%20Lineage&legacy=true")[0]["legacy"]
@@ -66,6 +66,11 @@ def test_legacy_book_is_searchable_without_changing_default_builder(legacy_book)
     assert client.get(path + "?legacy=true").json()["polozky"][0]["key"] == "tcoe:Peace Domain"
     assert all(row["key"] != "tcoe:Peace Domain"
                for row in client.get("/api/search?q=Peace%20Domain").json()["groups"].get("Knihovna pravidel", []))
+
+
+def test_saved_legacy_species_keeps_its_speed(legacy_book):
+    assert compute({"druh": "Centaur"})["speed"] == 40
+    assert not legacy_book.get("/api/postava/obsah?kind=species&q=Centaur").json()["items"]
 
 
 def test_import_artifacts_are_not_public_repo_media(tmp_path, monkeypatch):
