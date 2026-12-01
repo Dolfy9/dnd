@@ -46,7 +46,7 @@ export default function Markdown({ html, cols }: { html: string; cols?: boolean 
 
   const onClick = useCallback((e: MouseEvent) => {
     const a = (e.target as HTMLElement).closest("a");
-    if (!a) return;
+    if (!a || a.target === "_blank") return;
     const href = a.getAttribute("href") || "";
     if (a.dataset.srd) {
       e.preventDefault();

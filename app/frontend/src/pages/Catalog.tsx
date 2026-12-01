@@ -15,6 +15,7 @@ import itemSchema from "../../../schemas/predmet.json";
 
 type Row = CatalogValues;
 const ruleData = (r: Row) => (r.data || {}) as Row;
+const isLegacy = (r: Row) => ruleData(r).legacy === true || r.legacy === true;
 const displayName = (r: Row) => String(r.alias || r.name);
 const sourceName = (r: Row) => typeof r.alias === "string" ? `SRD: ${r.name}` : undefined;
 const BOOK_NOTICE = "Plný text v knize";
@@ -50,7 +51,7 @@ function RuleDetail({ rule, row, close, prefill }: { rule: string; row: Row; clo
   const indexCard = facts.index_knihy === true;
   const query = useQuery({
     queryKey: ["catalog-detail", rule, row.key],
-    queryFn: () => get<{ html: string }>(`/api/rules/${rule}/${encodeURIComponent(String(row.key))}?html=true`),
+    queryFn: () => get<{ html: string }>(`/api/rules/${rule}/${encodeURIComponent(String(row.key))}?html=true${isLegacy(row) ? "&legacy=true" : ""}`),
     enabled: !indexCard,
   });
   const fields = rule === "monster"
@@ -88,6 +89,8 @@ function CatalogPage({ kind }: { kind: string }) {
   const navigate = useNavigate();
   const openedHash = useRef("");
   const def = Object.prototype.hasOwnProperty.call(KINDS, kind) ? KINDS[kind] : undefined;
+  const legacy = new URLSearchParams(search).get("legacy") === "true";
+  const canShowLegacy = !!def?.rule || kind === "druhy";
   const [q, setQ] = useState("");
   const [qInput, setQInput] = useState("");
   const [selected, setSelected] = useState<Row>();
@@ -98,13 +101,13 @@ function CatalogPage({ kind }: { kind: string }) {
     return () => clearTimeout(t);
   }, [qInput]);
   const data = useQuery({
-    queryKey: ["catalog", kind, q],
+    queryKey: ["catalog", kind, q, ...(legacy ? [true] : [])],
     queryFn: () => get<{ items: Row[]; total: number }>(
-      `${def!.api}?q=${encodeURIComponent(q)}${def!.rule ? "&katalog=true" : ""}`),
+      `${def!.api}?q=${encodeURIComponent(q)}${def!.rule ? "&katalog=true" : ""}${canShowLegacy && legacy ? "&legacy=true" : ""}`),
     enabled: !!def,
     placeholderData: (prev) => prev,
   });
-  const linked = kind === "predmety" && hash ? data.data?.items.find(row =>
+  const linked = canShowLegacy && hash ? data.data?.items.find(row => (legacy || !isLegacy(row)) &&
     `#${encodeURIComponent(String(row.key))}` === hash) : undefined;
   useEffect(() => {
     if (!hash) openedHash.current = "";
@@ -118,25 +121,34 @@ function CatalogPage({ kind }: { kind: string }) {
     if (hash && openedHash.current === hash) navigate({ pathname, search, hash: "" }, { replace: true });
   };
   const shown = useMemo(() => {
-    const items = data.data?.items ?? [];
+    const items = (data.data?.items ?? []).filter(row => legacy || !isLegacy(row));
     const needle = qInput.trim().toLocaleLowerCase("cs");
     if (def?.rule !== "item" || !needle || (q === qInput && !data.isPlaceholderData)) return items;
     return items.filter(row => [row.name, row.alias, row.alias_cs].some(value =>
       typeof value === "string" && value.toLocaleLowerCase("cs").includes(needle)));
-  }, [data.data?.items, data.isPlaceholderData, def, q, qInput]);
+  }, [data.data?.items, data.isPlaceholderData, def, legacy, q, qInput]);
   if (!def) return <div className="p-8 font-ui text-[var(--ink-3)]">Neznámý katalog „{kind}“.</div>;
-  const dataOf = def.rule ? ruleData : (row: Row) => row;
+  const dataOf = def.rule ? ruleData : (row: Row) => row.data ? ruleData(row) : row;
+  const detailRule = def.rule || (kind === "druhy" ? "species" : "");
   const columns = catalogColumns(def.rule || kind, def.nameLabel, displayName, dataOf);
   return (
     <div className="p-6 max-w-6xl mx-auto fade-in">
       <PageHeader icon={<BookA size={20} />} title={def.label}
         subtitle={`${data.data?.total ?? 0} položek`}
-        actions={<input className="input !w-64 !py-1.5 !text-sm"
+        actions={<><input className="input !w-64 !py-1.5 !text-sm"
           aria-label="Filtrovat katalog" placeholder="Filtrovat katalog…" value={qInput}
-          onChange={(e) => setQInput(e.target.value)} />} />
+          onChange={(e) => setQInput(e.target.value)} />
+          {canShowLegacy && <button type="button" className="btn sm" aria-pressed={legacy} onClick={() => {
+              const params = new URLSearchParams(search);
+              if (!legacy) params.set("legacy", "true"); else {
+                params.delete("legacy");
+                if (selected && isLegacy(selected)) setSelected(undefined);
+              }
+              navigate({ pathname, search: params.toString(), hash: legacy && selected && isLegacy(selected) ? "" : hash });
+            }}>Zobrazit Legacy</button>}</>} />
       <div className="seg mb-4 flex-wrap">
         {Object.entries(KINDS).map(([k, v]) => (
-          <Link key={k} to={`/katalog/${k}`} className={k === kind ? "on" : ""}>{v.label}</Link>
+          <Link key={k} to={`/katalog/${k}${legacy && (v.rule || k === "druhy") ? "?legacy=true" : ""}`} className={k === kind ? "on" : ""}>{v.label}</Link>
         ))}
       </div>
       <CatalogView storageKey={`katalog:${kind}`} items={shown} columns={columns}
@@ -144,12 +156,13 @@ function CatalogPage({ kind }: { kind: string }) {
         loading={data.isLoading} error={data.error?.message} describe={row => ({
           id: String(row.id ?? row.key), title: displayName(row), subtitle: sourceName(row), kind: def.rule || kind,
           href: typeof row.url === "string" ? row.url : undefined,
-          open: def.rule ? () => setSelected(row) : undefined,
+          open: def.rule || (detailRule && row.key) ? () => setSelected(row) : undefined,
+          badge: isLegacy(row) ? <span className="chip">Legacy</span> : undefined,
           images: (row.nahledy || row.obrazky) as string[] | undefined ||
             (row.portret ? [`/repo${encodeURI(String(row.portret))}`] : undefined),
           icon: catalogIcon(def.rule || kind, ruleData(row).skola || ruleData(row).typ || ruleData(row).kategorie || row.typ),
         })} />
-      {selected && def.rule && <RuleDetail key={String(selected.key)} rule={def.rule} row={selected}
+      {selected && detailRule && (legacy || !isLegacy(selected)) && <RuleDetail key={String(selected.key)} rule={detailRule} row={selected}
         close={closeDetail}
         prefill={editor && def.rule === "item" ? () => { setDraft(selected); closeDetail(); } : undefined} />}
       {draft && <NewEntityDialog initialType="predmet" initialName={String(draft.name)}

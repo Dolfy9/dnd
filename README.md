@@ -43,6 +43,22 @@ Pro veřejný Vite preview nastav případně
 `__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=.preview.devinapps.com`.
 Watcher sleduje zápisy a přejmenování obsahu, nikoli samotné čtení.
 
+### Místní doplněk: Tasha's Cauldron of Everything (Legacy)
+
+Máš-li vlastní 194stránkové PDF s textovou vrstvou, spusť z `app/backend`
+příkaz se stejným `MONT_DATA`, které používá backend:
+
+```sh
+python -m pip install pypdf
+python -m app.ingest.tcoe_pdf "/cesta/k/Tashas_Cauldron_of_Everything.pdf"
+```
+
+Výpis z knihy i PDF zůstávají v datovém adresáři aplikace; nepatří do Gitu.
+V katalozích a Příručce zapni **Zobrazit Legacy**. Příručka pak přidá kapitolu
+Tasha's Cauldron of Everything. Automatický výpis může mít chyby v rozložení
+sloupců a tabulek; odkaz v detailu otevře původní stranu PDF po přihlášení.
+Import nemění výchozí možnosti při tvorbě postavy.
+
 ## Struktura
 
 | Složka | Obsah |

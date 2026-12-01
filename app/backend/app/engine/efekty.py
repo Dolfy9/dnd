@@ -36,7 +36,8 @@ def clear_cache() -> None:
 def rules_rows(kind: str) -> dict:
     """kind → {key: data} z tabulky rules."""
     rows = db.connect().execute(
-        "SELECT key,name,data FROM rules WHERE kind=?", (kind,)).fetchall()
+        "SELECT key,name,data FROM rules WHERE kind=? AND COALESCE(json_extract(data,'$.legacy'),0)=0",
+        (kind,)).fetchall()
     out = {}
     for r in rows:
         try:

@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from .. import db
-from ..config import ROOT
+from ..config import DATA_DIR, ROOT
 from . import markdown as M
 
 A = ROOT / "web" / "assets"
@@ -55,12 +55,21 @@ def load() -> dict:
     }
 
     rules2024 = _j(A / "pravidla2024.json", {})
+    legacy = _j(DATA_DIR / "tcoe.json", [])
+    tcoe_subclasses = {r["name"] for r in legacy if r["kind"] == "subclass"}
+    legacy_keys = con.execute("SELECT kind,key FROM rules WHERE json_extract(data,'$.kniha')='tcoe'").fetchall()
+    con.executemany("DELETE FROM rules WHERE kind=? AND key=?", [tuple(r) for r in legacy_keys])
+    con.executemany("DELETE FROM rules_fts WHERE kind=? AND key=?", [tuple(r) for r in legacy_keys])
     for kind, section in (("species", "druhy"), ("class", "tridy"), ("subclass", "podtridy"),
                           ("background", "pozadi"), ("feat", "featy")):
         for key, item in (rules2024.get(section) or {}).items():
             if not isinstance(item, dict):
                 item = {"text": item}
             name = item.get("nazev") or key
+            if kind == "subclass" and item.get("legacy") and name in tcoe_subclasses:
+                con.execute("DELETE FROM rules WHERE kind=? AND key=?", (kind, key))
+                con.execute("DELETE FROM rules_fts WHERE kind=? AND key=?", (kind, key))
+                continue
             _put(con, kind, key, str(name), item)
             cnt(kind)
 
@@ -105,6 +114,10 @@ def load() -> dict:
             item.get("druh"), "feat_srd")
         _put(con, kind, str(item.get("name") or name), str(name), dict(item))
         cnt(kind)
+
+    for row in legacy:
+        _put(con, row["kind"], row["key"], row["name"], row["data"])
+        cnt(row["kind"])
 
     # vlastní obsah z entit (po oficiálních, aby ho případný přepis nezničil)
     for k2, n in load_custom(con).items():

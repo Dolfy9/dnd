@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, Navigate, useLocation, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { BookOpen, ChevronLeft, ChevronRight, ChevronDown, Star, StickyNote, UserPlus, X } from "lucide-react";
 import { get } from "../api";
@@ -36,6 +36,12 @@ function readHash(hash: string) {
   try { return decodeURIComponent(hash.slice(1)); } catch { return ""; }
 }
 
+function legacyLink(path: string, legacy: boolean) {
+  if (!legacy) return path;
+  const [url, anchor] = path.split("#");
+  return `${url}${url.includes("?") ? "&" : "?"}legacy=true${anchor ? `#${anchor}` : ""}`;
+}
+
 /* localStorage stav per uživatel (záložky, poznámky, jazyk) */
 function useLocal<T>(key: string, init: T): [T, (v: T) => void] {
   const [v, setV] = useState<T>(() => {
@@ -55,6 +61,13 @@ function usePrirucka() {
   const [zalozky, setZalozky] = useLocal<Zalozka[]>(`${pre}-zalozky`, []);
   const [poznamky, setPoznamky] = useLocal<Record<string, string>>(`${pre}-poznamky`, {});
   const [lang, setLang] = useLocal<"cs" | "en">("mont-prirucka-lang", "cs");
+  const [params, setParams] = useSearchParams();
+  const legacy = params.get("legacy") === "true";
+  const setLegacy = (value: boolean) => setParams(prev => {
+    const next = new URLSearchParams(prev);
+    if (value) next.set("legacy", "true"); else next.delete("legacy");
+    return next;
+  });
   const toggleZalozka = (z: Zalozka) =>
     setZalozky(zalozky.some((x) => x.url === z.url) ? zalozky.filter((x) => x.url !== z.url) : [z, ...zalozky]);
   const setPoznamka = (url: string, t: string) => {
@@ -62,10 +75,11 @@ function usePrirucka() {
     if (t.trim()) n[url] = t; else delete n[url];
     setPoznamky(n);
   };
-  return { zalozky, toggleZalozka, poznamky, setPoznamka, lang, setLang, editor: isEditor(user) };
+  return { zalozky, toggleZalozka, poznamky, setPoznamka, lang, setLang, legacy, setLegacy, editor: isEditor(user) };
 }
 
 function prefillUrl(p: Pol): string | null {
+  if (p.meta.legacy) return null;
   const q: Record<string, string> | null = p.kind === "species" ? { druh: p.name }
     : p.kind === "background" ? { pozadi: p.name }
     : p.kind === "subclass" ? { trida: String(p.meta.trida || ""), podtrida: p.name }
@@ -73,18 +87,19 @@ function prefillUrl(p: Pol): string | null {
   return q ? "/postava/nova?" + new URLSearchParams(q).toString() : null;
 }
 
-function Badges({ p }: { p: { treti_strana?: boolean; vlastni?: boolean; zdroj?: string } }) {
+function Badges({ p }: { p: { treti_strana?: boolean; vlastni?: boolean; zdroj?: string; meta?: CatalogValues } }) {
   return (
     <>
       {p.vlastni && <span className="chip chip-accent">vlastní</span>}
       {p.treti_strana && <span className="chip" title={p.zdroj}>3. strana</span>}
+      {p.meta?.legacy === true && <span className="chip">Legacy</span>}
     </>
   );
 }
 
 // ---------- obsah (levý sloupec) ----------
 
-function Hledani({ lang }: { lang: "cs" | "en" }) {
+function Hledani({ lang, legacy }: { lang: "cs" | "en"; legacy: boolean }) {
   const [text, setText] = useState("");
   const [query, setQuery] = useState("");
   const q = text.trim();
@@ -98,18 +113,18 @@ function Hledani({ lang }: { lang: "cs" | "en" }) {
       <input className="input w-full !py-1" id="pr-hledat" type="search" maxLength={120} value={text}
         onChange={(e) => setText(e.target.value)} />
       {q.length >= 2 && q === query && (
-        <HledaniVysledky key={`${lang}:${query}`} lang={lang} query={query}
+        <HledaniVysledky key={`${lang}:${query}:${legacy}`} lang={lang} legacy={legacy} query={query}
           onSelect={() => { setText(""); setQuery(""); }} />
       )}
     </div>
   );
 }
 
-function HledaniVysledky({ lang, query, onSelect }: { lang: "cs" | "en"; query: string; onSelect: () => void }) {
+function HledaniVysledky({ lang, legacy, query, onSelect }: { lang: "cs" | "en"; legacy: boolean; query: string; onSelect: () => void }) {
   const [offset, setOffset] = useState(0);
   const vysledky = useQuery({
-    queryKey: ["prirucka-hledat", query, offset, lang],
-    queryFn: () => get<Vysledky>(`/api/prirucka/hledat?${new URLSearchParams({ q: query, offset: String(offset), lang })}`),
+    queryKey: ["prirucka-hledat", query, offset, lang, ...(legacy ? [true] : [])],
+    queryFn: () => get<Vysledky>(legacyLink(`/api/prirucka/hledat?${new URLSearchParams({ q: query, offset: String(offset), lang })}`, legacy)),
   });
   if (vysledky.isPending) return <p role="status">Hledám…</p>;
   if (vysledky.isError) return <p role="status">Vyhledávání se nezdařilo.</p>;
@@ -118,7 +133,7 @@ function HledaniVysledky({ lang, query, onSelect }: { lang: "cs" | "en"; query: 
     <>
       <ul className="mt-1">
         {vysledky.data.items.map((item) => <li key={item.url}>
-          <Link className="block py-1" to={item.url} onClick={onSelect}>
+          <Link className="block py-1" to={legacyLink(item.url, legacy)} onClick={onSelect}>
             {item.nazev}<small className="block text-[var(--ink-3)]">{item.kontext}</small>
           </Link>
         </li>)}
@@ -131,13 +146,17 @@ function HledaniVysledky({ lang, query, onSelect }: { lang: "cs" | "en"; query: 
   );
 }
 
-function Toc({ kapitoly, kap, sek, zalozky, lang }: { kapitoly: Kap[]; kap?: string; sek?: string; zalozky: Zalozka[]; lang: "cs" | "en" }) {
+function Toc({ kapitoly, kap, sek, ctx }: { kapitoly: Kap[]; kap?: string; sek?: string; ctx: ReturnType<typeof usePrirucka> }) {
   const [open, setOpen] = useState<Record<string, boolean>>({});
   useEffect(() => { if (kap) setOpen((o) => ({ ...o, [kap]: true })); }, [kap]);
+  const { legacy, setLegacy, zalozky, lang } = ctx;
   return (
     <nav className="pr-toc font-ui">
-      <Link to="/prirucka" className={"pr-toc-home" + (!kap ? " on" : "")}><BookOpen size={14} /> Příručka hráče</Link>
-      <Hledani lang={lang} />
+      <Link to={legacyLink("/prirucka", legacy)} className={"pr-toc-home" + (!kap ? " on" : "")}><BookOpen size={14} /> Příručka hráče</Link>
+      <label className="flex items-center gap-2 px-2 mb-3">
+        <input type="checkbox" checked={legacy} onChange={e => setLegacy(e.target.checked)} /> Zobrazit Legacy
+      </label>
+      <Hledani lang={lang} legacy={legacy} />
       {kapitoly.map((k) => (
         <div key={k.id}>
           <button className={"pr-toc-kap" + (k.id === kap ? " on" : "")} onClick={() => setOpen({ ...open, [k.id]: !open[k.id] })}>
@@ -145,7 +164,7 @@ function Toc({ kapitoly, kap, sek, zalozky, lang }: { kapitoly: Kap[]; kap?: str
             <span>{kapLabel(k) && <small>{kapLabel(k)}</small>}{k.nazev}</span>
           </button>
           {open[k.id] && (k.prehled ? [k.prehled, ...k.sekce] : k.sekce).map((s) => (
-            <Link key={s.id} to={`/prirucka/${k.id}/${s.id}`}
+            <Link key={s.id} to={legacyLink(`/prirucka/${k.id}/${s.id}`, legacy)}
               className={"pr-toc-sek" + (k.id === kap && s.id === sek ? " on" : "")}>{s.nazev}</Link>
           ))}
         </div>
@@ -166,11 +185,11 @@ function Polozka({ p, lang, open, onToggle, secUrl, ctx }: {
   p: Pol; lang: string; open: boolean; onToggle: () => void; secUrl: string; ctx: ReturnType<typeof usePrirucka>;
 }) {
   const det = useQuery({
-    queryKey: ["prirucka-pol", p.kind, p.key, lang],
-    queryFn: () => get<{ html: string }>(`/api/prirucka/polozka/${p.kind}/${encodeURIComponent(p.key)}?lang=${lang}`),
+    queryKey: ["prirucka-pol", p.kind, p.key, lang, ctx.legacy],
+    queryFn: () => get<{ html: string }>(legacyLink(`/api/prirucka/polozka/${p.kind}/${encodeURIComponent(p.key)}?lang=${lang}`, ctx.legacy)),
     enabled: open,
   });
-  const url = `${secUrl}#i-${encodeURIComponent(p.key)}`;
+  const url = legacyLink(`${secUrl}#i-${encodeURIComponent(p.key)}`, !!p.meta.legacy);
   const zal = ctx.zalozky.some((z) => z.url === url);
   const pre = ctx.editor ? prefillUrl(p) : null;
   return (
@@ -280,7 +299,7 @@ function Seznam({ d, lang, secUrl, ctx }: { d: SekData; lang: string; secUrl: st
         href: p.url || (active ? `/prirucka/kouzla/popisy#i-${encodeURIComponent(p.key)}` : undefined),
         open: () => toggle(p), expanded: !!open[p.key],
         icon: catalogIcon(p.kind, p.meta.skola || p.meta.typ || p.meta.kategorie),
-        badge: <><Badges p={p} />{ctx.zalozky.some(z => z.url === `${secUrl}#i-${encodeURIComponent(p.key)}`) &&
+        badge: <><Badges p={p} />{ctx.zalozky.some(z => z.url === legacyLink(`${secUrl}#i-${encodeURIComponent(p.key)}`, !!p.meta.legacy)) &&
           <Star size={12} className="text-[var(--accent)]" fill="currentColor" aria-label="V záložkách" />}</>,
       })} />
       {shown.filter(p => open[p.key]).map((p) => (
@@ -295,11 +314,11 @@ function Seznam({ d, lang, secUrl, ctx }: { d: SekData; lang: string; secUrl: st
 
 function Sekce({ kap, sek, ctx, tridy }: { kap: string; sek: string; ctx: ReturnType<typeof usePrirucka>; tridy: string[] }) {
   const loc = useLocation();
-  const { lang } = ctx;
+  const { lang, legacy } = ctx;
   const q = useQuery({
-    queryKey: ["prirucka", kap, sek, lang],
-    queryFn: () => get<SekData>(`/api/prirucka/${kap}/${sek}?lang=${lang}`),
-    placeholderData: (prev) => prev,
+    queryKey: ["prirucka", kap, sek, lang, legacy],
+    queryFn: () => get<SekData>(legacyLink(`/api/prirucka/${kap}/${sek}?lang=${lang}`, legacy)),
+    placeholderData: (prev, query) => query?.queryKey[4] === legacy ? prev : undefined,
   });
   const secUrl = `/prirucka/${kap}/${sek}`;
   const [noteOpen, setNoteOpen] = useState(false);
@@ -322,7 +341,8 @@ function Sekce({ kap, sek, ctx, tridy }: { kap: string; sek: string; ctx: Return
   if (q.isLoading) return <div className="p-8 font-ui text-[var(--ink-3)]">Načítám…</div>;
   if (q.error || !q.data) return <div className="p-8 font-ui text-red-400">{q.error?.message || "Sekce nenalezena."}</div>;
   const d = q.data;
-  const zal = ctx.zalozky.some((z) => z.url === secUrl);
+  const bookmark = legacyLink(secUrl, d.sekce.typ === "legacy");
+  const zal = ctx.zalozky.some((z) => z.url === bookmark);
   const isList = !!d.polozky;
 
   return (
@@ -342,7 +362,7 @@ function Sekce({ kap, sek, ctx, tridy }: { kap: string; sek: string; ctx: Return
             <button className={lang === "en" ? "on" : ""} onClick={() => ctx.setLang("en")}>EN</button>
           </div>
           <button className="btn sm" title={zal ? "Odebrat záložku" : "Přidat záložku"}
-            onClick={() => ctx.toggleZalozka({ url: secUrl, title: d.sekce.nazev, sub: d.kapitola.nazev })}>
+            onClick={() => ctx.toggleZalozka({ url: bookmark, title: d.sekce.nazev, sub: d.kapitola.nazev })}>
             <Star size={13} fill={zal ? "currentColor" : "none"} />
           </button>
           <button className={"btn sm" + (note ? " btn-primary" : "")} title="Poznámka" onClick={() => setNoteOpen(!noteOpen)}>
@@ -387,8 +407,8 @@ function Sekce({ kap, sek, ctx, tridy }: { kap: string; sek: string; ctx: Return
         </>
       )}
       <div className="pr-pager font-ui">
-        {d.prev ? <Link to={`/prirucka/${d.prev.kap}/${d.prev.sek}`} className="btn"><ChevronLeft size={14} /> {d.prev.nazev}</Link> : <span />}
-        {d.next ? <Link to={`/prirucka/${d.next.kap}/${d.next.sek}`} className="btn">{d.next.nazev} <ChevronRight size={14} /></Link> : <span />}
+        {d.prev ? <Link to={legacyLink(`/prirucka/${d.prev.kap}/${d.prev.sek}`, legacy)} className="btn"><ChevronLeft size={14} /> {d.prev.nazev}</Link> : <span />}
+        {d.next ? <Link to={legacyLink(`/prirucka/${d.next.kap}/${d.next.sek}`, legacy)} className="btn">{d.next.nazev} <ChevronRight size={14} /></Link> : <span />}
       </div>
     </article>
   );
@@ -407,10 +427,10 @@ function Titul({ kapitoly, ctx }: { kapitoly: Kap[]; ctx: ReturnType<typeof useP
         {kapitoly.map((k) => (
           <div key={k.id} className="card p-4">
             <div className="font-ui text-[11px] uppercase tracking-wider text-[var(--ink-3)]">{kapLabel(k) || "\u00a0"}</div>
-            <Link to={`/prirucka/${k.id}/${k.prehled?.id || k.sekce[0]?.id}`} className="pr-cover-t">{k.nazev}</Link>
+            <Link to={legacyLink(`/prirucka/${k.id}/${k.prehled?.id || k.sekce[0]?.id}`, ctx.legacy)} className="pr-cover-t">{k.nazev}</Link>
             {k.en && <div className="font-ui text-[12px] text-[var(--ink-3)] mb-2">{k.en}</div>}
             <div className="flex flex-wrap gap-x-3 gap-y-1 font-ui text-[12px]">
-              {k.sekce.slice(0, 14).map((s) => <Link key={s.id} to={`/prirucka/${k.id}/${s.id}`}>{s.nazev}</Link>)}
+              {k.sekce.slice(0, 14).map((s) => <Link key={s.id} to={legacyLink(`/prirucka/${k.id}/${s.id}`, ctx.legacy)}>{s.nazev}</Link>)}
             </div>
           </div>
         ))}
@@ -463,7 +483,8 @@ export default function Prirucka() {
   const [tocOpen, setTocOpen] = useState(false);
   const loc = useLocation();
   useEffect(() => setTocOpen(false), [loc.pathname]);
-  const toc = useQuery({ queryKey: ["prirucka-toc"], queryFn: () => get<{ kapitoly: Kap[] }>("/api/prirucka") });
+  const toc = useQuery({ queryKey: ["prirucka-toc", ctx.legacy],
+    queryFn: () => get<{ kapitoly: Kap[] }>(legacyLink("/api/prirucka", ctx.legacy)) });
   const kapitoly = toc.data?.kapitoly || [];
   const tridy = useMemo(() => (kapitoly.find((k) => k.id === "povolani")?.sekce || [])
     .filter(s => !s.index_knihy).map(s => s.trida || s.nazev), [kapitoly]);
@@ -474,7 +495,7 @@ export default function Prirucka() {
         <button className="pr-aside-btn btn sm font-ui" onClick={() => setTocOpen(!tocOpen)}>
           <BookOpen size={13} /> Obsah příručky
         </button>
-        <Toc kapitoly={kapitoly} kap={kap} sek={sek} zalozky={ctx.zalozky} lang={ctx.lang} />
+        <Toc kapitoly={kapitoly} kap={kap} sek={sek} ctx={ctx} />
       </aside>
       <div className="min-w-0">
         {toc.isLoading ? <div className="p-8 font-ui text-[var(--ink-3)]">Načítám příručku…</div>
