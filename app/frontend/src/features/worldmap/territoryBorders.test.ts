@@ -1,10 +1,10 @@
 // @ts-ignore Vitest Node environment
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ringContains, territoryAt, type Border, type Point, type Territory } from "./audit";
+import { ringContains, territoryAt, validateTerritoryContours, type Border, type Point, type Territory } from "./audit";
 import { applyLineEdit, emptyDraft } from "./draft";
 import { matchTerritoryContours } from "./territoryBorders";
-import { moveVertex } from "./topology";
+import { moveVertex, validateLines } from "./topology";
 
 const { hranice: borders, zeme: territories } = JSON.parse(
   readFileSync(new URL("../../../../../11_Mapy/svet.json", import.meta.url), "utf8"),
@@ -50,5 +50,21 @@ describe("Montelien territory contours", () => {
     const preview = edit(moveVertex(borders, 50, 55, [1631,421]));
     expect(territoryAt(territories, point)?.nazev).toBe("Banerbo");
     expect(territoryAt(preview, point)?.nazev).toBe("Mönohen");
+  });
+
+  it("expands coincident Khearaz anchors after a one-pixel move so the edited contour does not cross itself", () => {
+    const point: Point = [1603,485];
+    const lines = moveVertex(borders, 45, 307, point);
+    expect(validateLines(lines, borders, true)).toBeUndefined();
+    const edited = edit(lines);
+    const ring = zone("Khearaz", edited).body![0];
+    expect(ring).toContainEqual(point);
+    expect(validateTerritoryContours(edited, territories)).toBeUndefined();
+  });
+
+  it("rejects a self-intersecting territory contour, including an intersection with the closing edge", () => {
+    const original: Territory = { nazev: "Khearaz", body: [[[0,0],[5,0],[5,5],[0,5]]] };
+    const broken: Territory = { ...original, body: [[[0,0],[5,0],[-1,3],[0,5]]] };
+    expect(validateTerritoryContours([broken], [original])).toContain("Khearaz");
   });
 });

@@ -1,4 +1,5 @@
 import type { WorldPlace } from "./places";
+import { validateLines } from "../../../../../web/assets/svet_topology.js";
 
 export type Point = [number, number];
 export type Territory = { nazev: string; body?: Point[][]; pas?: (Point[] | Point[][])[]; pozn?: string; _uzemi?: string; barva?: string };
@@ -46,6 +47,18 @@ export function territoryRings(z: Territory): Point[][] {
 
 export function territoryAt(zones: Territory[], point: Point) {
   return zones.find(z => territoryRings(z).reduce((inside, ring) => inside !== ringContains(ring, point), false));
+}
+
+export function validateTerritoryContours(zones: Territory[], base: Territory[]) {
+  for (const [i, zone] of zones.entries()) {
+    const rings = territoryRings(zone), original = territoryRings(base[i] ?? zone);
+    for (const [r, ring] of rings.entries()) {
+      if (base[i] && ring === original[r]) continue;
+      if (new Set(ring.map(p => p.join(","))).size < 3 || validateLines([{ body: [...ring, ring[0]] }], [], false)) {
+        return `Obrys území se kříží nebo je neplatný: ${zone.nazev} (${r + 1}. prstenec).`;
+      }
+    }
+  }
 }
 
 const countryByLore: Record<string, string> = {

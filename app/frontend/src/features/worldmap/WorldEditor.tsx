@@ -7,7 +7,7 @@ import { CommandPalette, EditorDialog, ToolRail } from "../mapeditor/components/
 import type { EditorTool } from "../mapeditor/components/EditorChrome";
 import "../mapeditor/editor.css";
 import "../mapeditor/editorPro.css";
-import { correctionTarget, createWorldAudit, samePoint } from "./audit";
+import { correctionTarget, createWorldAudit, samePoint, validateTerritoryContours } from "./audit";
 import type { Border, Correction, Point, WorldGeometry, WorldSymbol } from "./audit";
 import { addStep, applyLineEdit, applyPosition, baseSignature, dirty, emptyDraft, newHistory, persistDraft, redo, restoreDraft, undo } from "./draft";
 import { placeArtId, placeIcon } from "./places";
@@ -301,7 +301,8 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
       }
       const issue = (geometry.hranice ? validateLines(borders, alignBaseLines(borders, source.borders), true) : undefined)
         ?? (geometry.cesty && validateLines(geometry.cesty, alignBaseLines(geometry.cesty, source.geometry.cesty ?? []), false))
-        ?? (geometry.reky && validateLines(geometry.reky, alignBaseLines(geometry.reky, source.geometry.reky ?? []), false));
+        ?? (geometry.reky && validateLines(geometry.reky, alignBaseLines(geometry.reky, source.geometry.reky ?? []), false))
+        ?? (territories !== source.territories ? validateTerritoryContours(territories, source.territories) : undefined);
       if (issue) throw new Error(issue);
       if (moved) {
         const updated = displayedPlaces;
