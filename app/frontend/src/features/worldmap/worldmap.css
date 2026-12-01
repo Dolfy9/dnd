@@ -35,6 +35,9 @@
 .world-editor > * { pointer-events: auto; }
 .world-editor-head { position: absolute; inset: 0 0 auto; }
 .world-editor-head strong { white-space: nowrap; }
+.flex:has(> .app-main [data-atlas-focus]) > .sb-wrap { display: none; }
+[data-atlas-focus] :is(.mapa-staty, .mapa-vrstvy) { display: none; }
+.world-editor-rail .me-tool-label { font-size: 10px; white-space: normal; }
 .world-editor-rail { position: absolute; inset: 49px auto auto 0; background: var(--panel); border: solid var(--line); border-width: 0 1px 1px 0; box-shadow: 0 5px 24px #0006; }
 .world-editor-rail .me-rail { border: 0; }
 .world-editor-panel {

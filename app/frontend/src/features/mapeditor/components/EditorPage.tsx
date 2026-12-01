@@ -695,7 +695,7 @@ export default function EditorPage() {
   ];
 
   return (
-    <div className="me-ed" style={{"--panel-width":`${panelWidth}px`,"--sheet-height":`${sheetHeight}dvh`} as React.CSSProperties}>
+    <div className="me-ed" data-editor-shortcuts style={{"--panel-width":`${panelWidth}px`,"--sheet-height":`${sheetHeight}dvh`} as React.CSSProperties}>
       <header className="me-ed-head">
         <Link to="/boj/mapy" className="me-btn ghost me-back" onClick={e => {if(doc.dirty && !confirm("Neuložené změny. Opravdu opustit editor?")) e.preventDefault();}}><ArrowLeft size={15} /><span>Zpět</span></Link>
         <input className="me-name" aria-label="Název mapy" value={map.nazev} onChange={(e) => push((m) => { m.nazev = e.target.value; })} />
