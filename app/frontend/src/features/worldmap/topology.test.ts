@@ -132,6 +132,16 @@ describe("atlas border topology", () => {
     }
   });
 
+  it("moves territory contours when a free border end is deleted rather than split", () => {
+    const border: Border = { body: [[0,0],[5,0],[10,0]] };
+    const territories: Territory[] = [{ nazev: "A", body: [[[0,0],[10,0],[10,10],[0,10]]] }];
+    for (const vertex of [0, 2]) {
+      const shortened = removeVertices([border], [{ line: 0, vertex }]);
+      const updated = updateTerritoryBorders(territories, [border], shortened);
+      expect(updated[0].body?.[0][vertex === 0 ? 0 : 1]).toEqual([5,0]);
+    }
+  });
+
   it("keeps the outer shared nodes after joining reversed ends", () => {
     const a: Border = { body: [[5,0],[0,0]], junctionEnd: "west" };
     const b: Border = { body: [[10,0],[5,0]], junctionStart: "east" };
@@ -141,5 +151,14 @@ describe("atlas border topology", () => {
     expect(joined[2]).toMatchObject({ junctionStart: "west", junctionEnd: "east", body: [[0,0],[5,0],[10,0]] });
     expect(moveVertex(joined, 0, 0, [0,1])[2].body[0]).toEqual([0,1]);
     expect(moveVertex(joined, 1, 0, [10,1])[2].body[2]).toEqual([10,1]);
+  });
+
+  it("leaves the original draft untouched when a junction still has another branch", () => {
+    const lines: Border[] = [
+      { body: [[0,0],[5,0]], junctionEnd: "node" },
+      { body: [[5,0],[10,0]], junctionStart: "node" },
+      { body: [[5,0],[5,5]], junctionStart: "node" },
+    ];
+    expect(joinLineEnds(lines, [0,1], [1,0], () => "invalid")).toBe(lines);
   });
 });

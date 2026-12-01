@@ -9,8 +9,25 @@ function fraction(a: Point, b: Point, p: Point) {
   return Math.max(0, Math.min(1, ((p[0] - a[0]) * x + (p[1] - a[1]) * y) / (x*x + y*y || 1)));
 }
 
+const rangeStart = (long: Point[], short: Point[]) => long.findIndex((p, start) =>
+  start + short.length <= long.length && samePoint(p, short[0]) &&
+  short.every((q, i) => samePoint(q, long[start + i])));
+const contains = (long: Point[], short: Point[]) => rangeStart(long, short) !== -1;
+
 function borderShifts(base: Point[], next: Point[]): Shift[] {
   if (base === next || base.length < 2 || next.length < 2) return [];
+  const reversed = [...next].reverse();
+  if (contains(next, base) || contains(reversed, base)) return [];
+  const forwardStart = rangeStart(base, next), reverseStart = rangeStart(base, reversed);
+  if (forwardStart !== -1 || reverseStart !== -1) {
+    const first = forwardStart !== -1 ? forwardStart : reverseStart;
+    const retained = forwardStart !== -1 ? next : reversed;
+    const at = (i: number) => retained[Math.max(0, Math.min(i - first, retained.length - 1))];
+    return base.slice(1).map((to, i) => ({ from: base[i], to, start: at(i), end: at(i + 1) }));
+  }
+  const last = next.length - 1, baseLast = base.length - 1;
+  if (distance(base[0], next[last]) + distance(base[baseLast], next[0]) <
+      distance(base[0], next[0]) + distance(base[baseLast], next[last])) next = reversed;
   const nextIndices = new Map<string, number[]>();
   for (let i = 1; i < next.length - 1; i++) {
     const key = next[i].join(",");
@@ -61,9 +78,17 @@ function borderShifts(base: Point[], next: Point[]): Shift[] {
 export function updateTerritoryBorders(territories: Territory[], base: Border[], edited: Border[]) {
   if (base === edited) return territories;
   const aligned = alignBaseLines(edited, base);
+  const edge = (a: Point, b: Point) => [a.join(","), b.join(",")].sort().join(";");
+  const edges = (body: Point[]) => body.slice(1).map((p, i) => edge(body[i], p));
+  const newEdges = new Set(edited.flatMap((line, i) => aligned[i] ? [] : edges(line.body)));
   const lines = edited.flatMap((next, i) => {
     const line = aligned[i];
     if (!line) return [];
+    if (newEdges.size && next.body.length < line.body.length &&
+        (contains(line.body, next.body) || contains(line.body, [...next.body].reverse()))) {
+      const retained = new Set(edges(next.body));
+      if (edges(line.body).every(segment => retained.has(segment) || newEdges.has(segment))) return [];
+    }
     const shifts = borderShifts(line.body, next.body);
     if (!shifts.some(s => distance(s.from, s.start) > 1e-6 || distance(s.to, s.end) > 1e-6)) return [];
     const names = /^hranice (.+) \/ (.+?)(?: \(|$)/.exec(line.pozn ?? "")?.slice(1);
