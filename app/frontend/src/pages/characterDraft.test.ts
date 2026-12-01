@@ -194,4 +194,24 @@ describe("koncept postavy", () => {
     expect(local.getItem(key)).toBeNull();
     expect((await reopened.options()).map(option => option.name)).toEqual(["Sdílená postava", "Další sdílená postava"]);
   });
+
+  it("migrates equal legacy copies as one draft even when nested object keys are ordered differently", async () => {
+    const { local, tab } = setup();
+    const session = storage();
+    const key = 'mont-character-draft:8:["","Wizard","",""]';
+    const payload = { ...draft("Ira"), version: 1, data: { jmeno: "Ira", pozadi: "", asi_pozadi: { INT: 2, WIS: 1 } } };
+    local.setItem(key, JSON.stringify(payload));
+    session.setItem(key, JSON.stringify({ ...payload, data: { asi_pozadi: { WIS: 1, INT: 2 }, pozadi: "", jmeno: "Ira" } }));
+    const store = tab(session);
+    await store.prepare();
+    expect(local.getItem(key)).toBeNull();
+    expect(session.getItem(key)).toBeNull();
+    const active = (await store.claim(store.mapped()!))!;
+    expect(active.draft?.data).toEqual(payload.data);
+    expect(await tab().options()).toEqual([]);
+    store.clear(active.id);
+    active.release();
+    await store.prepare();
+    expect(await store.options()).toEqual([]);
+  });
 });

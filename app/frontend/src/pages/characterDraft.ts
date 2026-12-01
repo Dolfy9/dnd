@@ -35,6 +35,18 @@ function parseDraft(raw: string | null) {
   return null;
 }
 
+function equalJson(a: unknown, b: unknown): boolean {
+  if (a === b) return true;
+  if (Array.isArray(a) || Array.isArray(b)) {
+    return Array.isArray(a) && Array.isArray(b) && a.length === b.length
+      && a.every((value, i) => equalJson(value, b[i]));
+  }
+  if (!a || !b || typeof a !== "object" || typeof b !== "object") return false;
+  const entries = Object.entries(a);
+  return entries.length === Object.keys(b).length && entries.every(([key, value]) =>
+    Object.prototype.hasOwnProperty.call(b, key) && equalJson(value, (b as Record<string, unknown>)[key]));
+}
+
 export function restoreDraftData<T extends object>(draft: CharacterDraft<Record<string, unknown>> | null, initial: T, steps: number) {
   if (!draft) return null;
   const step = Number.isInteger(draft.step) && draft.step >= 0 && draft.step < steps ? draft.step : 0;
@@ -71,9 +83,12 @@ export function characterDraftStore(
       for (const key of keys(session).filter(key => key.startsWith(legacyPrefix))) {
         const oldTab = parseDraft(session.getItem(key));
         if (oldTab?.version === 1) {
+          const rawShared = local.getItem(key), shared = parseDraft(rawShared);
           const id = uuid();
           write(id, oldTab);
           session.setItem(mappingPrefix + key.slice(legacyPrefix.length - 1), id);
+          if (shared?.version === 1 && shared.step === oldTab.step && equalJson(shared.roll, oldTab.roll)
+            && equalJson(shared.data, oldTab.data) && local.getItem(key) === rawShared) local.removeItem(key);
         }
         session.removeItem(key);
       }
