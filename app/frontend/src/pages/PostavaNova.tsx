@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { post } from "../api";
 import { confirmDialog, PageHeader, toast } from "../components/ui";
 import ContentPicker, { useObsah, type ObsahItem } from "../components/ContentPicker";
 import { useApp } from "../store";
-import { characterDraftKey, clearCharacterDraft, restoreCharacterDraft, writeCharacterDraft } from "./characterDraft";
+import { characterDraftStore, restoreDraftData, type CharacterDraft, type DraftOption } from "./characterDraft";
 
 const AB = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];
 const SKILLS = ["Acrobatics", "Animal Handling", "Arcana", "Athletics", "Deception", "History",
@@ -28,11 +28,87 @@ const set = (d: Data, k: string, v: any) => {
 export default function PostavaNova() {
   const [sp] = useSearchParams();
   const userId = useApp(s => s.user?.id);
-  const draftKey = characterDraftKey(userId, sp);
-  return <CharacterWizard key={draftKey} draftKey={draftKey} sp={sp} />;
+  return <DraftChooser key={JSON.stringify([userId, ...["druh", "trida", "podtrida", "pozadi"].map(key => sp.get(key))])}
+    userId={userId} sp={sp} />;
 }
 
-function CharacterWizard({ draftKey, sp }: { draftKey: string; sp: URLSearchParams }) {
+type DraftStore = ReturnType<typeof characterDraftStore>;
+type ActiveDraft = NonNullable<Awaited<ReturnType<DraftStore["claim"]>>>;
+
+function DraftChooser({ userId, sp }: { userId: number | undefined; sp: URLSearchParams }) {
+  const [store] = useState(() => {
+    try { return characterDraftStore(localStorage, sessionStorage, navigator.locks, userId, sp); }
+    catch { return null; }
+  });
+  const [active, setActive] = useState<ActiveDraft>();
+  const [choices, setChoices] = useState<DraftOption[]>();
+  const [error, setError] = useState("");
+  const [unavailable, setUnavailable] = useState(false);
+  const [opening, setOpening] = useState(false);
+  const lifecycle = useRef<{ accept: boolean; draft?: ActiveDraft }>();
+  useEffect(() => {
+    const life: NonNullable<typeof lifecycle.current> = { accept: true };
+    lifecycle.current = life;
+    void (async () => {
+      try {
+        if (!store) throw new Error();
+        await store.prepare();
+        if (!life.accept) return;
+        const mapped = store.mapped();
+        const draft = mapped ? await store.claim(mapped) : null;
+        if (!life.accept) { draft?.release(); return; }
+        if (draft) { life.draft = draft; setActive(draft); return; }
+        const options = await store.options();
+        if (!life.accept) return;
+        if (options.length) { setChoices(options); return; }
+        const fresh = await store.start();
+        if (!life.accept) { fresh?.release(); return; }
+        if (!fresh) throw new Error();
+        life.draft = fresh; setActive(fresh);
+      } catch { if (life.accept) setUnavailable(true); }
+    })();
+    return () => { life.accept = false; life.draft?.release(); };
+  }, [store]);
+
+  const open = async (id?: string) => {
+    const life = lifecycle.current;
+    if (!store || !life?.accept || opening) return;
+    setOpening(true);
+    setError("");
+    try {
+      const draft = id ? await store.claim(id) : await store.start();
+      if (!life.accept) { draft?.release(); return; }
+      if (draft) { life.draft = draft; setActive(draft); return; }
+      const options = await store.options();
+      if (life.accept) { setChoices(options); setError("Koncept už není dostupný. Vyber jiný nebo začni novou postavu."); }
+    } catch { if (life.accept) setUnavailable(true); }
+    finally { if (life.accept) setOpening(false); }
+  };
+
+  const persistence = useMemo(() => active && store ? {
+    saveDraft: (draft: CharacterDraft<Data>) => store.save(active.id, draft),
+    clearDraft: () => store.clear(active.id),
+  } : {}, [active, store]);
+  if (active && store) return <CharacterWizard sp={sp} draft={active.draft} {...persistence} />;
+  if (unavailable) return <CharacterWizard sp={sp} draft={null} />;
+  return <div className="p-6 max-w-6xl mx-auto">
+    <PageHeader icon="🧝" title="Nová postava" />
+    {!choices ? <p role="status">Načítám koncepty…</p> : <>
+      {error && <p role="alert">{error}</p>}
+      {!!choices.length && <><h2 className="mb-2">Pokračovat v rozpracované postavě</h2>
+        <ul className="space-y-2 mb-3">{choices.map((option, index) => <li key={option.id}>
+          <button type="button" className={`btn ${index === 0 ? "btn-primary" : ""}`} disabled={opening} onClick={() => void open(option.id)}>
+            Pokračovat: {option.name || "Postava bez jména"} · {new Date(option.updatedAt).toLocaleString("cs")}
+          </button>
+        </li>)}</ul></>}
+      <button type="button" className="btn" disabled={opening} onClick={() => void open()}>Začít novou postavu</button>
+    </>}
+  </div>;
+}
+
+function CharacterWizard({ sp, draft, saveDraft, clearDraft: removeDraft }: {
+  sp: URLSearchParams; draft: ActiveDraft["draft"]; saveDraft?: (draft: CharacterDraft<Data>) => void; clearDraft?: () => void;
+}) {
   const nav = useNavigate();
   /* živý náhled: na úzkém displeji sbalený do <details> */
   const [wide, setWide] = useState(() => window.innerWidth > 1100);
@@ -51,28 +127,27 @@ function CharacterWizard({ draftKey, sp }: { draftKey: string; sp: URLSearchPara
     dovednosti: [] as string[], featy: [] as any[], volby: {} as Record<string, string>,
     kouzla: [] as any[], vybava: [] as any[],
   }));
-  const [restored] = useState(() => {
-    try { return restoreCharacterDraft(sessionStorage, localStorage, draftKey, initial, KROKY.length); }
-    catch { return null; }
-  });
+  const [restored] = useState(() => restoreDraftData(draft, {
+    ...initial, druh: "", pozadi: "", tridy: [{ trida: "", uroven: 1, podtrida: "" }],
+  }, KROKY.length));
   const [d, setD] = useState<Data>(restored?.data || initial);
   const [krok, setKrok] = useState(restored?.step || 0);
   const [roll, setRoll] = useState<number[][] | null>(restored?.roll || null);
-  const [draftError, setDraftError] = useState(false);
+  const [draftError, setDraftError] = useState(!saveDraft);
   const hasDraft = d !== initial || krok > 0 || roll !== null;
   useEffect(() => {
-    if (!hasDraft) return;
-    try { writeCharacterDraft(sessionStorage, draftKey, { data: d, step: krok, roll }); setDraftError(false); }
+    if (!hasDraft || !saveDraft) return;
+    try { saveDraft({ data: d, step: krok, roll }); setDraftError(false); }
     catch { setDraftError(true); }
-  }, [d, draftKey, hasDraft, krok, roll]);
+  }, [d, hasDraft, krok, roll, saveDraft]);
   useEffect(() => {
-    if (!draftError) return;
+    if (!draftError || !hasDraft) return;
     const warn = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ""; };
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
-  }, [draftError]);
+  }, [draftError, hasDraft]);
   const clearDraft = () => {
-    try { clearCharacterDraft(sessionStorage, draftKey); } catch { /* */ }
+    try { removeDraft?.(); } catch { /* */ }
   };
   const up = (k: string, v: any) => setD((p: Data) => set(p, k, v));
   const [nahled, setNahled] = useState<any>(null);
@@ -223,7 +298,7 @@ function CharacterWizard({ draftKey, sp }: { draftKey: string; sp: URLSearchPara
         <p role={draftError ? "alert" : "status"}>{draftError ? "Koncept nelze uložit v tomto prohlížeči." : "Rozpracovaná postava je uložená v tomto prohlížeči."}</p>
         <button type="button" className="btn" disabled={busy} onClick={async () => {
           if (!await confirmDialog({ title: "Zahodit rozepsanou postavu?", okLabel: "Zahodit koncept", danger: true })) return;
-          clearDraft(); setD(initial); setKrok(0); setRoll(null); setNahled(null); setDraftError(false);
+          clearDraft(); setD(initial); setKrok(0); setRoll(null); setNahled(null); setDraftError(!saveDraft);
         }}>Zahodit koncept</button>
       </div>}
       <PageHeader icon="🧝" title="Nová postava" subtitle="Průvodce vytvořením postavy podle pravidel 2024." />

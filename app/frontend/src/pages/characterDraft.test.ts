@@ -1,45 +1,116 @@
 import { describe, expect, it } from "vitest";
-import { characterDraftKey, clearCharacterDraft, readCharacterDraft, restoreCharacterDraft, writeCharacterDraft } from "./characterDraft";
+import { characterDraftStore, draftLifetime, restoreDraftData } from "./characterDraft";
+
+function storage(): Storage {
+  const entries = new Map<string, string>();
+  return {
+    get length() { return entries.size; },
+    key: index => [...entries.keys()][index] ?? null,
+    getItem: key => entries.get(key) ?? null,
+    setItem: (key, value) => { entries.set(key, value); },
+    removeItem: key => { entries.delete(key); },
+    clear: () => entries.clear(),
+  };
+}
+
+function setup() {
+  const local = storage(), held = new Set<string>();
+  const locks = {
+    async query() {
+      await Promise.resolve();
+      return { held: [...held].map(name => ({ name })) };
+    },
+    async request(name: string, options: unknown, callback?: (lock: object | null) => unknown) {
+      const run = callback ?? options as (lock: object | null) => unknown;
+      if (held.has(name)) return run(null);
+      held.add(name);
+      try { return await run({ name }); }
+      finally { held.delete(name); }
+    },
+  } as Pick<LockManager, "request" | "query">;
+  let serial = 0, time = 100;
+  const tab = (session = storage(), user = 8, search = "trida=Wizard") =>
+    characterDraftStore(local, session, locks, user, new URLSearchParams(search), () => time, () => String(++serial));
+  return { local, tab, setTime: (value: number) => { time = value; } };
+}
+
+const draft = (jmeno: string) => ({ data: { jmeno, pozadi: "" }, step: 4, roll: [[6, 5, 4, 1]] });
 
 describe("koncept postavy", () => {
-  const items = new Map<string, string>();
-  const storage = { getItem: (key: string) => items.get(key) ?? null, setItem: (key: string, value: string) => { items.set(key, value); } };
-  const seed = new URLSearchParams("trida=Wizard");
-  it("obnoví údaje, krok i hody pod stejným účtem a předvyplněním", () => {
-    const draft = { data: { jmeno: "Ira", tridy: ["Wizard"] }, step: 4, roll: [[6, 5, 4, 1]] };
-    const key = characterDraftKey(8, seed);
-    writeCharacterDraft(storage, key, draft);
-    expect(readCharacterDraft(storage, key, {}, 10)).toEqual(draft);
-    expect(readCharacterDraft(storage, characterDraftKey(9, seed), {}, 10)).toBeNull();
-    expect(readCharacterDraft(storage, characterDraftKey(8, new URLSearchParams()), {}, 10)).toBeNull();
+  it("retains data, step, rolls and a cleared prefilled background after closing the tab", async () => {
+    const { tab } = setup();
+    const first = tab(), handle = (await first.start())!;
+    first.save(handle.id, draft("Ira"));
+    handle.release();
+    const reopened = tab();
+    expect(reopened.mapped()).toBeNull();
+    expect(await reopened.options()).toEqual([{ id: handle.id, name: "Ira", updatedAt: 100 }]);
+    const resumed = (await reopened.claim(handle.id))!;
+    expect(restoreDraftData(resumed.draft, { pozadi: "Sage" }, 10)).toEqual(draft("Ira"));
+    expect(reopened.mapped()).toBe(handle.id);
+    resumed.release();
   });
-  it("odmítne starý formát a omezí neplatný krok", () => {
-    storage.setItem("bad", '{"version":0,"data":{}}');
-    expect(readCharacterDraft(storage, "bad", {}, 10)).toBeNull();
-    writeCharacterDraft(storage, "bad", { data: { jmeno: "Ira" }, step: 10, roll: null });
-    expect(readCharacterDraft(storage, "bad", {}, 10)?.step).toBe(0);
+
+  it("isolates copied tab mappings, rejects a second claim and only deletes the finished draft", async () => {
+    const { tab } = setup();
+    const session = storage(), a = tab(session);
+    const first = (await a.start())!;
+    a.save(first.id, draft("První"));
+    const copy = storage();
+    copy.setItem(session.key(0)!, first.id);
+    const b = tab(copy);
+    expect(b.mapped()).toBe(first.id);
+    expect(await b.claim(first.id)).toBeNull();
+    expect(await b.options()).toEqual([]);
+    const second = (await b.start())!;
+    b.save(second.id, draft("Druhý"));
+    a.clear(first.id);
+    first.release();
+    second.release();
+    expect(await a.options()).toEqual([{ id: second.id, name: "Druhý", updatedAt: 100 }]);
+    expect(await a.claim(first.id)).toBeNull();
+    expect(await tab(storage(), 9).options()).toEqual([]);
   });
-  it("oddělí koncepty v kartách a po dokončení neobnoví starý koncept", () => {
-    const tabStorage = () => {
-      const entries = new Map<string, string>();
-      return { getItem: (key: string) => entries.get(key) ?? null, setItem: (key: string, value: string) => { entries.set(key, value); } };
-    };
-    const a = tabStorage(), b = tabStorage(), old = tabStorage();
-    const key = characterDraftKey(8, seed);
-    for (const [target, jmeno] of [[old, "Starý"], [a, "První"], [b, "Druhý"]] as const) {
-      writeCharacterDraft(target, key, { data: { jmeno }, step: 1, roll: null });
-    }
-    const restore = (target: typeof a) => restoreCharacterDraft(target, old, key, { jmeno: "" }, 10)?.data.jmeno;
-    expect(restore(a)).toBe("První");
-    clearCharacterDraft(a, key);
-    expect(restore(a)).toBeUndefined();
-    expect(restore(b)).toBe("Druhý");
+
+  it("lists drafts newest first across wizard entry points and prunes expired unclaimed drafts", async () => {
+    const { local, tab, setTime } = setup();
+    const a = tab();
+    const [first, second, third] = await Promise.all([a.start(), a.start(), a.start()]);
+    a.save(first!.id, draft("Starý"));
+    first!.release();
+    setTime(100 + draftLifetime);
+    a.save(second!.id, draft("Druhý"));
+    second!.release();
+    setTime(101 + draftLifetime);
+    a.save(third!.id, draft("Poslední"));
+    third!.release();
+    const b = tab(storage(), 8, "druh=Elf");
+    await b.prepare();
+    expect((await b.options()).map(option => option.name)).toEqual(["Poslední", "Druhý"]);
+    expect(local.getItem(`mont-character-draft-v2:8:${first!.id}`)).toBeNull();
   });
-  it("nevrátí předvyplněné pozadí po jeho vymazání", () => {
-    const initial = { pozadi: "Sage" };
-    writeCharacterDraft(storage, "cleared", { data: { pozadi: "" }, step: 3, roll: null });
-    expect(readCharacterDraft(storage, "cleared", initial, 10)?.data.pozadi).toBe("");
-    writeCharacterDraft(storage, "cleared", { data: {}, step: 3, roll: null });
-    expect(readCharacterDraft(storage, "cleared", initial, 10)?.data.pozadi).toBe("");
+
+  it("migrates the legacy local draft and the previous tab payload without storing a payload in sessionStorage", async () => {
+    const { local, tab } = setup();
+    const session = storage();
+    const localKey = 'mont-character-draft:8:["","","","Sage"]';
+    const sessionKey = 'mont-character-draft:8:["","Wizard","",""]';
+    local.setItem(localKey, JSON.stringify({ version: 1, data: { jmeno: "Starý" }, step: 10 }));
+    session.setItem(sessionKey, JSON.stringify({ ...draft("Z karty"), version: 1 }));
+    const store = tab(session);
+    await store.prepare();
+    expect(local.getItem(localKey)).toBeNull();
+    expect(session.getItem(sessionKey)).toBeNull();
+    expect(session.length).toBe(1);
+    const recovered = (await store.claim(store.mapped()!))!;
+    expect(recovered.draft?.data.jmeno).toBe("Z karty");
+    const [legacy] = await store.options();
+    expect(legacy.name).toBe("Starý");
+    const old = (await store.claim(legacy.id))!;
+    expect(restoreDraftData(old.draft, { pozadi: "Sage" }, 10)).toEqual({
+      data: { jmeno: "Starý", pozadi: "" }, step: 0, roll: null,
+    });
+    recovered.release();
+    old.release();
   });
 });

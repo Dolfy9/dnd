@@ -11,10 +11,25 @@ vi.mock("../store", () => ({ useApp: (select: (state: object) => unknown) => sel
 
 it("waits for background rules and restores bonuses before creating a character", async () => {
   vi.stubGlobal("window", { innerWidth: 1200, matchMedia: () => ({ addEventListener() {}, removeEventListener() {} }) });
-  vi.stubGlobal("sessionStorage", { getItem: () => JSON.stringify({
+  const legacy = JSON.stringify({
     version: 1, step: 9, roll: null, data: { jmeno: "Ira", pozadi: "Sage", asi_pozadi: { INT: 2, WIS: 1 } },
-  }), setItem() {} });
-  vi.stubGlobal("localStorage", {});
+  });
+  const storage = (items: [string, string][] = []) => {
+    const values = new Map(items);
+    return {
+      get length() { return values.size; },
+      key: (i: number) => [...values.keys()][i],
+      getItem: (key: string) => values.get(key) ?? null,
+      setItem: (key: string, value: string) => values.set(key, value),
+      removeItem: (key: string) => values.delete(key),
+    };
+  };
+  vi.stubGlobal("sessionStorage", storage([['mont-character-draft:8:["","","",""]', legacy]]));
+  vi.stubGlobal("localStorage", storage());
+  vi.stubGlobal("navigator", { locks: {
+    request: async (_: string, options: unknown, callback?: (lock: object) => unknown) =>
+      (callback ?? options as (lock: object) => unknown)({}),
+  } });
   let ready = false;
   vi.mocked(useObsah).mockImplementation(kind => (kind === "background" && ready
     ? { isSuccess: true, data: { items: [{ name: "Sage", data: { atributy: ["CON", "INT", "WIS"] } }] } }
@@ -23,7 +38,7 @@ it("waits for background rules and restores bonuses before creating a character"
   const view = () => <MemoryRouter><PostavaNova /></MemoryRouter>;
   let tree!: ReturnType<typeof create>;
   try {
-    act(() => { tree = create(view()); });
+    await act(async () => { tree = create(view()); });
     const createButton = () => tree.root.findAllByType("button").find(button => button.children.includes("Vytvořit postavu"))!;
     expect(createButton().props.disabled).toBe(true);
     ready = true;
