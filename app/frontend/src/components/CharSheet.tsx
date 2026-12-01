@@ -1134,7 +1134,7 @@ export default function CharSheet({ sheet, ent, hpKey, editor, edit: editProp, o
                     className={"cs-tab cs-editbtn" + (edit ? " on" : "")}
                     title={edit ? "Vypnout inline úpravy" : "Zapnout inline úpravy — klik a piš, ukládá se samo"}
                     onClick={() => setEdit(!edit)}>
-                    ✎ {edit ? "Hotovo" : "Upravit"}
+                    ✎ {edit ? "Hotovo" : "Upravit statistiky"}
                   </button>
                 )}
               </span>
@@ -1147,7 +1147,7 @@ export default function CharSheet({ sheet, ent, hpKey, editor, edit: editProp, o
                     </button>
                     <button type="button" className={"cs-tab cs-editbtn" + (edit ? " on" : "")}
                       onClick={(e) => { (e.currentTarget.closest("details") as HTMLDetailsElement).open = false; setEdit(!edit); }}>
-                      ✎ {edit ? "Hotovo" : "Upravit"}
+                      ✎ {edit ? "Hotovo" : "Upravit statistiky"}
                     </button>
                   </div>
                 </details>

@@ -237,12 +237,15 @@ function CharacterWizard({ draftKey, sp }: { draftKey: string; sp: URLSearchPara
       <div className="wi-cols">
       <div className="card p-4">
         {krok === 0 && <>
-          <F l="Jméno"><input className="inp" value={d.jmeno} onChange={(e) => up("jmeno", e.target.value)} /></F>
+          <F l="Jméno (povinné)"><input className="inp" aria-label="Jméno postavy" required value={d.jmeno ?? ""} onChange={(e) => up("jmeno", e.target.value)} /></F>
           <F l="Titul"><input className="inp" value={d.titul} onChange={(e) => up("titul", e.target.value)} /></F>
           <F l="Typ"><label className="cs-echeck"><input type="radio" checked={!d.hrac} onChange={() => up("hrac", false)} /> NPC</label>
             <label className="cs-echeck"><input type="radio" checked={!!d.hrac} onChange={() => up("hrac", true)} /> hráčská postava</label></F>
-          <F l="Složka" hint="Kam se soubor uloží (pod 04_Postavy).">
-            <input className="inp" value={d.slozka} onChange={(e) => up("slozka", e.target.value)} /></F>
+          <details open={!d.slozka || undefined}>
+            <summary>Pokročilé možnosti</summary>
+            <F l="Složka (povinná)" hint="Složka pro uložení postavy se předvyplní automaticky.">
+              <input className="inp" aria-label="Složka pro uložení postavy" required value={d.slozka ?? ""} onChange={(e) => up("slozka", e.target.value)} /></F>
+          </details>
         </>}
 
         {krok === 1 && <>
@@ -500,6 +503,12 @@ function CharacterWizard({ draftKey, sp }: { draftKey: string; sp: URLSearchPara
 
       <div className="wi-nav flex justify-between mt-3">
         <button className="btn" onClick={back} disabled={krok === 0}>← Zpět</button>
+        {!krokValid(krok) && <p className="text-sm text-[var(--ink-2)]" role="status">{
+          [!d.jmeno?.trim() ? "Vyplň jméno postavy." : "Vyplň složku pro uložení.",
+            "Vyber druh a dokonči jeho povinné volby.", "Vyber povolání a zadej jeho úroveň.",
+            "Dokonči zvýšení atributů z pozadí.", "Zkontroluj hodnoty atributů a rozpočet bodů.",
+            "Vyber požadovaný počet dovedností."][krok]
+        }</p>}
         {krok < KROKY.length - 1
           ? <button className="btn btn-primary" onClick={next} disabled={!krokValid(krok)}>Další →</button>
           : <button className="btn btn-primary" onClick={vytvor} disabled={busy || !krokValid(0) || !backgroundReady}>Vytvořit postavu</button>}
