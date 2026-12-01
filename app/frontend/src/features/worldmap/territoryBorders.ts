@@ -9,13 +9,14 @@ function fraction(a: Point, b: Point, p: Point) {
   return Math.max(0, Math.min(1, ((p[0] - a[0]) * x + (p[1] - a[1]) * y) / (x*x + y*y || 1)));
 }
 
+const contains = (long: Point[], short: Point[]) => long.some((p, start) =>
+  start + short.length <= long.length && samePoint(p, short[0]) &&
+  short.every((q, i) => samePoint(q, long[start + i])));
+
 function borderShifts(base: Point[], next: Point[]): Shift[] {
   if (base === next || base.length < 2 || next.length < 2) return [];
-  const contains = (long: Point[], short: Point[]) => long.some((p, start) =>
-    start + short.length <= long.length && samePoint(p, short[0]) &&
-    short.every((q, i) => samePoint(q, long[start + i])));
   const reversed = [...next].reverse();
-  if (contains(base, next) || contains(next, base) || contains(base, reversed) || contains(reversed, base)) return [];
+  if (contains(next, base) || contains(reversed, base)) return [];
   const last = next.length - 1, baseLast = base.length - 1;
   if (distance(base[0], next[last]) + distance(base[baseLast], next[0]) <
       distance(base[0], next[0]) + distance(base[baseLast], next[last])) next = reversed;
@@ -69,9 +70,17 @@ function borderShifts(base: Point[], next: Point[]): Shift[] {
 export function updateTerritoryBorders(territories: Territory[], base: Border[], edited: Border[]) {
   if (base === edited) return territories;
   const aligned = alignBaseLines(edited, base);
+  const edge = (a: Point, b: Point) => [a.join(","), b.join(",")].sort().join(";");
+  const edges = (body: Point[]) => body.slice(1).map((p, i) => edge(body[i], p));
+  const newEdges = new Set(edited.flatMap((line, i) => aligned[i] ? [] : edges(line.body)));
   const lines = edited.flatMap((next, i) => {
     const line = aligned[i];
     if (!line) return [];
+    if (newEdges.size && next.body.length < line.body.length &&
+        (contains(line.body, next.body) || contains(line.body, [...next.body].reverse()))) {
+      const retained = new Set(edges(next.body));
+      if (edges(line.body).every(segment => retained.has(segment) || newEdges.has(segment))) return [];
+    }
     const shifts = borderShifts(line.body, next.body);
     if (!shifts.some(s => distance(s.from, s.start) > 1e-6 || distance(s.to, s.end) > 1e-6)) return [];
     const names = /^hranice (.+) \/ (.+?)(?: \(|$)/.exec(line.pozn ?? "")?.slice(1);
