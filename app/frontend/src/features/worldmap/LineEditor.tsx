@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import L from "leaflet";
 import type { Border, Point } from "./audit";
+import { fraction, replaceEdge } from "./borderSpans";
 import type { LineLayer } from "./draft";
 import { attachJunction, curveSegment, deleteLine, joinLineEnds, junctionAt, moveVertexGroup, removeVertices, reverseLine, selectVerticesInBox, simplifyLine, snapPoint, splitLine } from "./topology";
 import { atlasId } from "./editorId";
@@ -27,7 +28,8 @@ function nearestSegment(line: Border, point: Point) {
 
 export function insertVertex(line: Border, point: Point): Border {
   const { edge, projected } = nearestSegment(line, point);
-  return { ...line, body: [...line.body.slice(0, edge+1), projected, ...line.body.slice(edge+1)] };
+  if (!line.body[edge + 1]) return line;
+  return { ...line, body: replaceEdge(line.body, edge, [projected], [fraction(line.body[edge], line.body[edge + 1], projected)]) };
 }
 
 export default function LineEditor({ map, width, height, data, edit, disabled }:

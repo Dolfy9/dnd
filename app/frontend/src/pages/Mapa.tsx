@@ -8,6 +8,7 @@ import { toast, confirmDialog } from "../components/ui";
 import { Layers, Map as MapIcon, MapPinPlus, PencilLine, Plus, Ruler, Search } from "lucide-react";
 import EntityPicker from "../components/EntityPicker";
 import { addWorldPlaces, type WorldPlace } from "../features/worldmap/places";
+import type { WorldGeometry } from "../features/worldmap/audit";
 import WorldEditor, { type WorldEditorBridge } from "../features/worldmap/WorldEditor";
 import type { GeometryChanges } from "../features/worldmap/draft";
 import { satelliteBrushImage } from "../features/worldmap/satelliteBrush";
@@ -71,7 +72,7 @@ export default function Mapa() {
   const [atlasEditor, setAtlasEditor] = useState(false);
   const [actionsOpen, setActionsOpen] = useState(false);
   const editorBridge = useRef<WorldEditorBridge | null>(null);
-  const previewGeometry = useCallback((changes?: GeometryChanges, places?: WorldPlace[], showArt?: boolean) => {
+  const previewGeometry = useCallback((changes?: GeometryChanges & Pick<WorldGeometry, "zeme">, places?: WorldPlace[], showArt?: boolean) => {
     (ref.current as any)?._previewGeometry?.(changes, places, showArt);
   }, []);
   const hitAsset = useCallback((x: number, y: number, clientX: number, clientY: number) =>
@@ -315,12 +316,18 @@ export default function Mapa() {
       const satFeatures = L.layerGroup(), satBorders = L.layerGroup(), satTerritories = L.layerGroup();
       const toLL = ([x, y]: number[]): L.LatLngTuple => [H - y, x];
       const style = { pane: "world-political", interactive: false };
-      if (satellite) {
-        for (const z of stateData) {
+      let lastTerritories: WorldGeometry["zeme"];
+      const paintTerritories = (zones: WorldGeometry["zeme"]) => {
+        if (!satellite || zones === lastTerritories) return;
+        lastTerritories = zones;
+        satTerritories.clearLayers();
+        const ordered = stateData.map(original => zones?.[(D.zeme || []).indexOf(original)] ?? original);
+        for (const [i, z] of ordered.entries()) {
           const rings = pasAreas(z).map((r) => r.map(toLL));
-          if (rings.length) L.polygon(rings, { ...style, stroke: false, fillColor: stateColor(z), fillOpacity: .10, fillRule: "evenodd" }).addTo(satTerritories);
+          if (rings.length) L.polygon(rings, { ...style, stroke: false, fillColor: stateColor(stateData[i]), fillOpacity: .10, fillRule: "evenodd" }).addTo(satTerritories);
         }
-      }
+      };
+      paintTerritories(D.zeme);
       let lastLines: GeometryChanges = {};
       const paintLines = (next: GeometryChanges) => {
         if (!satellite || (next.reky === lastLines.reky && next.cesty === lastLines.cesty && next.hranice === lastLines.hranice)) return;
@@ -353,6 +360,7 @@ export default function Mapa() {
         if (!showArt) terrainSvg.replaceChildren();
         paintTerrain(next.pevnina, next.oblasti);
         paintLines(next);
+        paintTerritories(next.zeme);
         refreshLabels();
       };
       byName.current = {};
