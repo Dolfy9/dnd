@@ -4,7 +4,7 @@ from urllib.parse import quote
 import pytest
 from fastapi.testclient import TestClient
 
-from app import config
+from app import config, db
 from app.engine.compute import compute
 from app.ingest import rules, tcoe_pdf
 from app.main import app
@@ -74,8 +74,18 @@ def test_saved_legacy_species_keeps_its_speed(legacy_book):
 
 
 def test_species_catalog_lists_centaur_once_with_legacy_enabled(legacy_book):
-    row, = legacy_book.get("/api/catalog/druhy?q=Centaur&legacy=true").json()["items"]
-    assert row["path"] == "13_Druhy/Druh_Centaur.md"
+    path = "13_Druhy/Druh_Centaur.md"
+    con = db.connect()
+    con.execute("INSERT INTO entities(type,path,slug,name,data,status,tags,created_at,updated_at)"
+                " VALUES(?,?,?,?,?,?,?,?,?)",
+                ("druh", path, "druh-centaur", "Centaur", db.jdump({"legacy": True}), "", "[]", db.now(), db.now()))
+    con.commit()
+    try:
+        row, = legacy_book.get("/api/catalog/druhy?q=Centaur&legacy=true").json()["items"]
+        assert row["path"] == path
+    finally:
+        con.execute("DELETE FROM entities WHERE path=?", (path,))
+        con.commit()
 
 
 def test_import_artifacts_are_not_public_repo_media(tmp_path, monkeypatch):

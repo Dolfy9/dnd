@@ -7,12 +7,12 @@ import Prirucka from "./Prirucka";
 vi.mock("@tanstack/react-query", () => ({ useQuery: vi.fn() }));
 vi.mock("../store", () => ({ useApp: () => null, isEditor: () => false }));
 
-afterEach(() => { vi.useRealTimers(); vi.clearAllMocks(); });
+afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); vi.clearAllMocks(); });
 
 it("opens previously saved Tasha notes with Legacy enabled", () => {
   const notes = "mont-prirucka-anon-poznamky";
   const section = "/prirucka/tcoe/podtridy";
-  localStorage.setItem(notes, JSON.stringify({ [section]: "Moje poznámka" }));
+  vi.stubGlobal("localStorage", { getItem: (key: string) => key === notes ? JSON.stringify({ [section]: "Moje poznámka" }) : null });
   vi.mocked(useQuery).mockReturnValue({ data: { kapitoly: [] } } as ReturnType<typeof useQuery>);
   let tree!: ReturnType<typeof create>;
   try {
@@ -22,12 +22,15 @@ it("opens previously saved Tasha notes with Legacy enabled", () => {
     expect(tree.root.findAllByType("a").map(a => a.props.href)).toContain(section + "?legacy=true");
   } finally {
     act(() => tree?.unmount());
-    localStorage.removeItem(notes);
   }
 });
 
 it("returns to the handbook cover when disabling Legacy in Tasha's chapter", () => {
-  vi.mocked(useQuery).mockReturnValue({ data: { kapitoly: [] } } as ReturnType<typeof useQuery>);
+  vi.mocked(useQuery).mockImplementation(({ queryKey }) => ({
+    data: queryKey[0] === "prirucka-toc" ? { kapitoly: [] } : {
+      kapitola: { nazev: "Tasha" }, sekce: { nazev: "Podtřídy", typ: "legacy" }, toc: [], html: "",
+    },
+  }) as ReturnType<typeof useQuery>);
   function Location() {
     const { pathname, search } = useLocation();
     return <output>{pathname + search}</output>;
