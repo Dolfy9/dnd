@@ -1,10 +1,12 @@
 import type { Border, Point, Territory, WorldGeometry } from "./audit";
 import type { WorldPlace } from "./places";
+import { editBorderTracks, type BorderTracks, type LineEdit } from "./borderTracks";
 import { updateTerritoryBorders } from "./territoryBorders";
+import { lineId } from "./topology";
 
 export type GeometryChanges = Pick<WorldGeometry, "symboly" | "vrstvy" | "oblasti" | "pevnina" | "hranice" | "cesty" | "reky">;
 export type LineLayer = "hranice" | "cesty" | "reky";
-export type Draft = { positions: Record<number, Point>; symbols: Record<number, Point>; notes: Record<number, string>; geometry?: GeometryChanges; placeList?: WorldPlace[]; territoryContours?: Territory[] };
+export type Draft = { positions: Record<number, Point>; symbols: Record<number, Point>; notes: Record<number, string>; geometry?: GeometryChanges; placeList?: WorldPlace[]; borderTracks?: BorderTracks; territoryContours?: Territory[] };
 export type History = { past: Draft[]; current: Draft; future: Draft[] };
 export const emptyDraft = (): Draft => ({ positions: {}, symbols: {}, notes: {} });
 export const newHistory = (current = emptyDraft()): History => ({ current, past: [], future: [] });
@@ -30,12 +32,22 @@ export function applyPosition(draft: Draft, index: number, original: Point, poin
 }
 
 export function applyLineEdit(draft: Draft, source: { borders: Border[]; territories: Territory[] },
-  layer: LineLayer, records: Border[], kind?: "vertices"): Draft {
+  layer: LineLayer, records: Border[], kind?: LineEdit): Draft {
   const next = { ...draft, geometry: { ...draft.geometry, [layer]: records } };
-  if (layer === "hranice" && kind === "vertices") {
-    const territories = draft.territoryContours ?? source.territories;
-    const contours = updateTerritoryBorders(territories, draft.geometry?.hranice ?? source.borders, records);
-    if (contours !== territories) next.territoryContours = contours;
+  if (layer === "hranice") {
+    const previous = draft.geometry?.hranice ?? source.borders;
+    if (previous === records) return draft;
+    next.borderTracks = editBorderTracks(source.borders, previous, records, draft.borderTracks ?? {}, kind);
+    const base: Border[] = [], edited: Border[] = [];
+    source.borders.forEach((line, i) => {
+      for (const part of next.borderTracks![lineId(line, i)] ?? []) {
+        base.push({ body: part.base, pozn: line.pozn });
+        edited.push({ body: part.body, pozn: line.pozn });
+      }
+    });
+    const contours = updateTerritoryBorders(source.territories, base, edited);
+    if (contours !== source.territories) next.territoryContours = contours;
+    else delete next.territoryContours;
   }
   return next;
 }
@@ -94,6 +106,7 @@ export function restoreDraft(key: string, source: DraftSource): { draft: Draft; 
       } else if (Array.isArray(value) && saved.geometryBases?.[layer] === baseSignature(source.geometry?.[layer] ?? [])) {
         draft.geometry = { ...draft.geometry, [layer]: value };
         if (layer === "hranice" && Array.isArray(contours)) draft.territoryContours = contours;
+        if (layer === "hranice" && saved.draft.borderTracks) draft.borderTracks = saved.draft.borderTracks;
       } else stale++;
     }
     if (Array.isArray(saved?.draft?.placeList)) {

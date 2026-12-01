@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import L from "leaflet";
 import type { Border, Point } from "./audit";
 import type { LineLayer } from "./draft";
+import type { LineEdit } from "./borderTracks";
 import { attachJunction, curveSegment, deleteLine, joinLineEnds, junctionAt, moveVertexGroup, removeVertices, reverseLine, selectVerticesInBox, simplifyLine, snapPoint, splitLine } from "./topology";
 import { atlasId } from "./editorId";
 
@@ -32,7 +33,7 @@ export function insertVertex(line: Border, point: Point): Border {
 
 export default function LineEditor({ map, width, height, data, edit, disabled }:
   { map: L.Map; width: number; height: number; data: Record<LineLayer, Border[]>;
-    edit: (key: LineLayer, records: Border[], kind?: "vertices") => void; disabled: boolean }) {
+    edit: (key: LineLayer, records: Border[], kind?: LineEdit) => void; disabled: boolean }) {
   const [layer, setLayer] = useState<LineLayer>("hranice"), [selected, select] = useState<number>(), [vertex, selectVertex] = useState<number>();
   const [mode, setMode] = useState<"select" | "draw" | "insert" | "curve" | "box">("select"), [pending, setPending] = useState<Point[]>([]);
   const [grouping, setGrouping] = useState(false), [vertices, setVertices] = useState<number[]>([]);
@@ -125,7 +126,7 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
         .on("click", (e: L.LeafletMouseEvent) => {
           if (disabled) return;
           choose(i);
-          if (mode === "insert") { edit(layer, lines.map((l,k) => k === i ? insertVertex(l, pt(e.latlng)) : l)); setMode("select"); }
+          if (mode === "insert") { edit(layer, lines.map((l,k) => k === i ? insertVertex(l, pt(e.latlng)) : l), "vertices"); setMode("select"); }
           if (mode === "curve") {
             const { edge } = nearestSegment(record, pt(e.latlng));
             setCurve({ line: i, edge, base: record });
@@ -153,7 +154,7 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
             if (i === joinEnds[0] || !key) return;
             const next = joinLineEnds(lines, joinEnds, [i, j], atlasId);
             if (next === lines) return;
-            edit(layer, next);
+            edit(layer, next, { join: [joinEnds, [i, j]] });
             setJoinEnds(undefined); select(next.length - 1); selectVertex(undefined); return;
           }
           if (join && key && join[0] !== i) {
@@ -187,7 +188,7 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
       if (!line || mode !== "select") return;
       const key = event.key.toLowerCase(), activeVertices = (grouping ? vertices : vertex === undefined ? [] : [vertex]).filter(i => line.body[i]);
       const reverseSelection = () => {
-        edit(layer, lines.map((item,i) => i === selected ? reverseLine(item) : item));
+        edit(layer, lines.map((item,i) => i === selected ? reverseLine(item) : item), "reverse");
         selectVertex(undefined); setVertices([]);
       };
       if (key === "r" && !event.ctrlKey && !event.metaKey) {
@@ -272,10 +273,10 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
             edit(layer, lines.map((item,i) => i === selected ? simplifyLine(item) : item), "vertices"); setVertices([]); selectVertex(undefined);
           }}>Zjednodušit</button>
           <button className="me-btn sm" disabled={disabled} onClick={() => {
-            edit(layer, lines.map((item,i) => i === selected ? reverseLine(item) : item)); setVertices([]); selectVertex(undefined);
+            edit(layer, lines.map((item,i) => i === selected ? reverseLine(item) : item), "reverse"); setVertices([]); selectVertex(undefined);
           }}>Obrátit směr</button>
           <button className="me-btn sm" disabled={disabled || vertex === undefined || !!endpoint} onClick={() => {
-            edit(layer, splitLine(lines, selected!, vertex!, atlasId)); select(undefined); selectVertex(undefined);
+            edit(layer, splitLine(lines, selected!, vertex!, atlasId), { split: [selected!, vertex!] }); select(undefined); selectVertex(undefined);
           }}>Rozdělit v bodě</button>
         </div>}
         <button className="me-btn sm" disabled={disabled || mode !== "select" || grouping || vertex === undefined || !!joined || line.body.length < 3} onClick={() => {

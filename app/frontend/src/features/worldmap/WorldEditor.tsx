@@ -15,6 +15,7 @@ import type { WorldPlace } from "./places";
 import AssetsPanel, { atlasAssetMime, defaultArtLayer, symbolLayer } from "./AssetsPanel";
 import type { AtlasAsset } from "./AssetsPanel";
 import type { GeometryChanges, LineLayer } from "./draft";
+import type { LineEdit } from "./borderTracks";
 import TerrainPanel, { type TerrainType, useTerrainBrush } from "./TerrainBrush";
 import LineEditor from "./LineEditor";
 import { alignBaseLines, validateLines } from "./topology";
@@ -96,7 +97,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
   const findings = useMemo(() => audit?.(displayedPlaces) ?? [], [audit, displayedPlaces]);
   const lineData = { hranice: borders, cesty: draft.geometry?.cesty ?? source.geometry.cesty ?? [],
     reky: draft.geometry?.reky ?? source.geometry.reky ?? [] };
-  const editLine = useCallback((key: LineLayer, records: Border[], kind?: "vertices") => {
+  const editLine = useCallback((key: LineLayer, records: Border[], kind?: LineEdit) => {
     setHistory(old => addStep(old, applyLineEdit(old.current, source, key, records, kind)));
   }, [source]);
 

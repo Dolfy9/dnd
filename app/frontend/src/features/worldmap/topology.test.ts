@@ -128,7 +128,7 @@ describe("atlas border topology", () => {
     const joined = joinLineEnds(base, [0,2], [1,0], () => "joined");
     expect(alignBaseLines(joined, base)).toEqual([c,a]);
     expect(joined[1].body).toEqual([[0,0],[5,0],[10,0],[14,0],[20,0]]);
-    expect(applyLineEdit(emptyDraft(), { territories, borders: base }, "hranice", split).territoryContours).toBeUndefined();
+    expect(applyLineEdit(emptyDraft(), { territories, borders: base }, "hranice", split, { split: [0,1] }).territoryContours).toBeUndefined();
     for (const edited of [[reverseLine(a),b,c], joined]) {
       expect(updateTerritoryBorders(territories, base, edited)).toBe(territories);
     }
@@ -144,12 +144,23 @@ describe("atlas border topology", () => {
     }
   });
 
+  it("does not leave contour changes after returning a vertex to its original position", () => {
+    const border: Border = { pozn: "hranice A / B", body: [[0,0],[5,0],[10,0]] };
+    const territories: Territory[] = [{ nazev: "A", body: [[[0,0],[10,0],[10,10],[0,10]]] }];
+    const source = { territories, borders: [border] };
+    const moved = moveVertex(source.borders, 0, 1, [5,2]);
+    const draft = applyLineEdit(emptyDraft(), source, "hranice", moved, "vertices");
+    expect(draft.territoryContours?.[0].body?.[0]).toContainEqual([5,2]);
+    const returned = applyLineEdit(draft, source, "hranice", moveVertex(moved, 0, 1, [5,0]), "vertices");
+    expect(returned.territoryContours).toBeUndefined();
+  });
+
   it("keeps territory contours when a newly split line piece is deleted", () => {
     const border: Border = { body: [[0,0],[5,0],[10,0],[15,0]] };
     const territories: Territory[] = [{ nazev: "A", body: [[[0,0],[15,0],[15,10],[0,10]]] }];
     const source = { territories, borders: [border] };
     const pieces = splitLine(source.borders, 0, 2, () => "piece");
-    const draft = applyLineEdit(emptyDraft(), source, "hranice", pieces);
+    const draft = applyLineEdit(emptyDraft(), source, "hranice", pieces, { split: [0,2] });
     const kept = deleteLine(pieces, 1);
     expect(kept[0].body).toEqual([[0,0],[5,0],[10,0]]);
     const deleted = applyLineEdit(draft, source, "hranice", kept);
