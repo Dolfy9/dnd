@@ -127,12 +127,30 @@ def update_map(mid: str, b: dict, u: dict = Depends(security.require("editor")))
     return {"ok": True, "mapa": m}
 
 
+def _battle_dependencies(mid: str) -> list[dict]:
+    rows = db.connect().execute("SELECT id, name, map_ref, state FROM battles ORDER BY name, id")
+    dependencies = []
+    for row in rows:
+        data = db.jload(row["state"]) or {}
+        tactical = data.get("stav_boje") or {}
+        if mid in (row["map_ref"], data.get("mapa"), tactical.get("map")):
+            dependencies.append({"id": row["id"], "name": row["name"]})
+    return dependencies
+
+
+@router.get("/{mid}/zavislosti")
+def map_dependencies(mid: str, u: dict = Depends(security.require("editor"))):
+    return {"boje": _battle_dependencies(mid)}
+
+
 @router.delete("/{mid}")
 def delete_map(mid: str, u: dict = Depends(security.require("editor"))):
     doc = _load()
     m = _find(doc, mid)
     if m is None:
         raise HTTPException(404, "mapa nenalezena")
+    if _battle_dependencies(mid):
+        raise HTTPException(409, "Tuto mapu stále používá nejméně jeden boj.")
     doc["mapy"] = [x for x in doc["mapy"] if x.get("id") != mid]
     _save(doc)
     _db_delete(mid)

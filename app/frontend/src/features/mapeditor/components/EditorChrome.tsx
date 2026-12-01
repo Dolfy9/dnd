@@ -28,26 +28,28 @@ export function ToolRail({ tools, active, onPick, groups = TOOL_GROUPS, hints = 
   </nav>;
 }
 
-export function EditorDialog({ title, onClose, children, className = "" }: { title: string; onClose: () => void; children: React.ReactNode; className?: string }) {
+export function EditorDialog({ title, onClose, children, className = "", initialFocus = "input" }: {
+  title: string; onClose: () => void; children: React.ReactNode; className?: string; initialFocus?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const close = useRef(onClose); close.current = onClose;
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
     const dialog = ref.current!;
-    (dialog.querySelector<HTMLElement>("input") || dialog.querySelector<HTMLElement>("button") || dialog).focus();
+    (dialog.querySelector<HTMLElement>(initialFocus) || dialog.querySelector<HTMLElement>("button") || dialog).focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); close.current(); }
       if (e.key === "Tab") {
-        const nodes = [...dialog.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),[tabindex="0"]')];
+        const nodes = [...dialog.querySelectorAll<HTMLElement>('a[href],button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex="0"]')];
         const index = nodes.indexOf(document.activeElement as HTMLElement);
         if (!nodes.length) { e.preventDefault(); return; }
         if (e.shiftKey && index <= 0) { e.preventDefault(); nodes[nodes.length - 1].focus(); }
-        else if (!e.shiftKey && index === nodes.length - 1) { e.preventDefault(); nodes[0].focus(); }
+        else if (!e.shiftKey && (index < 0 || index === nodes.length - 1)) { e.preventDefault(); nodes[0].focus(); }
       }
     };
     window.addEventListener("keydown", onKey, true);
     return () => { window.removeEventListener("keydown", onKey, true); previous?.focus(); };
-  }, []);
+  }, [initialFocus]);
   return <div className="me-modal-back" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
     <div ref={ref} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} className={`me-dialog ${className}`}>
       <header><h2>{title}</h2><button className="me-btn sm" aria-label="Zavřít" onClick={onClose}><X size={17} /></button></header>{children}
