@@ -162,7 +162,8 @@ export function joinLineEnds(lines: Border[], first: [number, number], second: [
   lines = identifyLines(lines);
   const left = av === 0 ? [...lines[a].body].reverse() : [...lines[a].body];
   const right = bv === lines[b].body.length - 1 ? [...lines[b].body].reverse() : [...lines[b].body];
-  const joined = { ...lines[a], id: lines[a].id ?? createId(), body: [...left, ...right.slice(1)], junctionStart: undefined, junctionEnd: undefined };
+  const start = samePoint(left[left.length - 1], right[0]) ? 1 : 0;
+  const joined = { ...lines[a], id: lines[a].id ?? createId(), body: [...left, ...right.slice(start)], junctionStart: undefined, junctionEnd: undefined };
   return lines.filter((_, i) => i !== a && i !== b).concat(joined);
 }
 
