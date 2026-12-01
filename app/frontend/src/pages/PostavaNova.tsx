@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { post } from "../api";
-import { PageHeader, toast } from "../components/ui";
+import { confirmDialog, PageHeader, toast } from "../components/ui";
 import ContentPicker, { useObsah, type ObsahItem } from "../components/ContentPicker";
+import { useApp } from "../store";
+import { characterDraftKey, readCharacterDraft, writeCharacterDraft } from "./characterDraft";
 
 const AB = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];
 const SKILLS = ["Acrobatics", "Animal Handling", "Arcana", "Athletics", "Deception", "History",
@@ -18,10 +20,14 @@ type Data = any;
 const set = (d: Data, k: string, v: any) => { const n = { ...d }; if (v === undefined || v === "") delete n[k]; else n[k] = v; return n; };
 
 export default function PostavaNova() {
-  const nav = useNavigate();
-  /* předvyplnění z Příručky hráče: ?druh=&trida=&podtrida=&pozadi= */
   const [sp] = useSearchParams();
-  const [krok, setKrok] = useState(0);
+  const userId = useApp(s => s.user?.id);
+  const draftKey = characterDraftKey(userId, sp);
+  return <CharacterWizard key={draftKey} draftKey={draftKey} sp={sp} />;
+}
+
+function CharacterWizard({ draftKey, sp }: { draftKey: string; sp: URLSearchParams }) {
+  const nav = useNavigate();
   /* živý náhled: na úzkém displeji sbalený do <details> */
   const [wide, setWide] = useState(() => window.innerWidth > 1100);
   useEffect(() => {
@@ -30,7 +36,7 @@ export default function PostavaNova() {
     m.addEventListener("change", f);
     return () => m.removeEventListener("change", f);
   }, []);
-  const [d, setD] = useState<Data>({
+  const [initial] = useState<Data>(() => ({
     jmeno: "", titul: "", hrac: false, slozka: "04_Postavy",
     druh: sp.get("druh") || "", druh_volby: "", pozadi: sp.get("pozadi") || "",
     tridy: [{ trida: sp.get("trida") || "", uroven: sp.get("podtrida") ? 3 : 1, podtrida: sp.get("podtrida") || "" }],
@@ -38,9 +44,31 @@ export default function PostavaNova() {
     asi_pozadi_rezim: "2+1", asi_pozadi: {} as Record<string, number>,
     dovednosti: [] as string[], featy: [] as any[], volby: {} as Record<string, string>,
     kouzla: [] as any[], vybava: [] as any[],
+  }));
+  const [restored] = useState(() => {
+    try { return readCharacterDraft(localStorage, draftKey, initial, KROKY.length); }
+    catch { return null; }
   });
+  const [d, setD] = useState<Data>(restored?.data || initial);
+  const [krok, setKrok] = useState(restored?.step || 0);
+  const [roll, setRoll] = useState<number[][] | null>(restored?.roll || null);
+  const [draftError, setDraftError] = useState(false);
+  const hasDraft = d !== initial || krok > 0 || roll !== null;
+  useEffect(() => {
+    if (!hasDraft) return;
+    try { writeCharacterDraft(localStorage, draftKey, { data: d, step: krok, roll }); setDraftError(false); }
+    catch { setDraftError(true); }
+  }, [d, draftKey, hasDraft, krok, roll]);
+  useEffect(() => {
+    if (!draftError) return;
+    const warn = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ""; };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [draftError]);
+  const clearDraft = () => {
+    try { localStorage.removeItem(draftKey); } catch { /* */ }
+  };
   const up = (k: string, v: any) => setD((p: Data) => set(p, k, v));
-  const [roll, setRoll] = useState<number[][] | null>(null);
   const [nahled, setNahled] = useState<any>(null);
   const [busy, setBusy] = useState(false);
 
@@ -172,6 +200,7 @@ export default function PostavaNova() {
         type: "postava", dir: d.slozka, name: d.jmeno, data: finalData,
         template: "_Sablony/Sablona_Postava.md",
       });
+      clearDraft();
       toast("Postava vytvořena.", "ok");
       nav(r.url);
     } catch (e) {
@@ -180,12 +209,15 @@ export default function PostavaNova() {
     }
   };
 
-  const F = ({ l, children, hint }: { l: string; children: React.ReactNode; hint?: string }) => (
-    <div className="wi-f"><span className="wi-l">{l}</span>{children}
-      {hint && <small className="wi-hint">{hint}</small>}</div>);
-
   return (
     <div className="p-6 max-w-6xl mx-auto fade-in">
+      {hasDraft && <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <p role={draftError ? "alert" : "status"}>{draftError ? "Koncept nelze uložit v tomto prohlížeči." : "Rozpracovaná postava je uložená v tomto prohlížeči."}</p>
+        <button type="button" className="btn" disabled={busy} onClick={async () => {
+          if (!await confirmDialog({ title: "Zahodit rozepsanou postavu?", okLabel: "Zahodit koncept", danger: true })) return;
+          clearDraft(); setD(initial); setKrok(0); setRoll(null); setNahled(null); setDraftError(false);
+        }}>Zahodit koncept</button>
+      </div>}
       <PageHeader icon="🧝" title="Nová postava" subtitle="Průvodce vytvořením postavy podle pravidel 2024." />
       <ol className="wi-steps">
         {KROKY.map((k, i) => (
@@ -463,4 +495,9 @@ export default function PostavaNova() {
       </div>
     </div>
   );
+}
+
+function F({ l, children, hint }: { l: string; children: React.ReactNode; hint?: string }) {
+  return <div className="wi-f"><span className="wi-l">{l}</span>{children}
+    {hint && <small className="wi-hint">{hint}</small>}</div>;
 }
