@@ -67,7 +67,15 @@ function DraftChooser({ userId, sp }: { userId: number | undefined; sp: URLSearc
         life.draft = fresh; setActive(fresh);
       } catch { if (life.accept) setUnavailable(true); }
     })();
-    return () => { life.accept = false; life.draft?.release(); };
+    const releaseOnExit = (event: PageTransitionEvent) => {
+      if (!event.persisted) life.draft?.release();
+    };
+    window.addEventListener("pagehide", releaseOnExit);
+    return () => {
+      window.removeEventListener("pagehide", releaseOnExit);
+      life.accept = false;
+      life.draft?.release();
+    };
   }, [store]);
 
   const open = async (id?: string) => {

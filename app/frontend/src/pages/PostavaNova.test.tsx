@@ -9,8 +9,11 @@ vi.mock("../api", () => ({ post: vi.fn() }));
 vi.mock("../components/ContentPicker", () => ({ default: () => null, useObsah: vi.fn() }));
 vi.mock("../store", () => ({ useApp: (select: (state: object) => unknown) => select({ user: { id: 8 } }) }));
 
-it("waits for background rules and restores bonuses before creating a character", async () => {
-  vi.stubGlobal("window", { innerWidth: 1200, matchMedia: () => ({ addEventListener() {}, removeEventListener() {} }) });
+it.each([true, false])("restores bonuses before creating a character (Web Locks: %s)", async withLocks => {
+  vi.stubGlobal("window", {
+    innerWidth: 1200, addEventListener() {}, removeEventListener() {},
+    matchMedia: () => ({ addEventListener() {}, removeEventListener() {} }),
+  });
   const legacy = JSON.stringify({
     version: 1, step: 9, roll: null, data: { jmeno: "Ira", pozadi: "Sage", asi_pozadi: { INT: 2, WIS: 1 } },
   });
@@ -26,10 +29,10 @@ it("waits for background rules and restores bonuses before creating a character"
   };
   vi.stubGlobal("sessionStorage", storage([['mont-character-draft:8:["","","",""]', legacy]]));
   vi.stubGlobal("localStorage", storage());
-  vi.stubGlobal("navigator", { locks: {
+  vi.stubGlobal("navigator", { locks: withLocks ? {
     request: async (_: string, options: unknown, callback?: (lock: object) => unknown) =>
       (callback ?? options as (lock: object) => unknown)({}),
-  } });
+  } : undefined });
   let ready = false;
   vi.mocked(useObsah).mockImplementation(kind => (kind === "background" && ready
     ? { isSuccess: true, data: { items: [{ name: "Sage", data: { atributy: ["CON", "INT", "WIS"] } }] } }

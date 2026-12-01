@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { characterDraftStore, draftLifetime, restoreDraftData } from "./characterDraft";
+import { describe, expect, it, vi } from "vitest";
+import { characterDraftStore, draftLeaseLifetime, draftLifetime, restoreDraftData } from "./characterDraft";
 
 function storage(): Storage {
   const entries = new Map<string, string>();
@@ -13,7 +13,7 @@ function storage(): Storage {
   };
 }
 
-function setup() {
+function setup(withLocks = true) {
   const local = storage(), held = new Set<string>();
   const locks = {
     async query() {
@@ -30,13 +30,47 @@ function setup() {
   } as Pick<LockManager, "request" | "query">;
   let serial = 0, time = 100;
   const tab = (session = storage(), user = 8, search = "trida=Wizard") =>
-    characterDraftStore(local, session, locks, user, new URLSearchParams(search), () => time, () => String(++serial));
+    characterDraftStore(local, session, withLocks ? locks : undefined, user, new URLSearchParams(search), () => time, () => String(++serial));
   return { local, tab, setTime: (value: number) => { time = value; } };
 }
 
 const draft = (jmeno: string) => ({ data: { jmeno, pozadi: "" }, step: 4, roll: [[6, 5, 4, 1]] });
 
 describe("koncept postavy", () => {
+  it("renews an HTTP lease, allows expired leases to be claimed and saves stale editors as a new draft", async () => {
+    vi.useFakeTimers();
+    try {
+      const { tab, setTime } = setup(false);
+      const first = tab(), other = tab();
+      await first.prepare();
+      const a = (await first.start())!;
+      first.save(a.id, draft("Ira"));
+      setTime(100 + draftLeaseLifetime / 2);
+      await vi.advanceTimersByTimeAsync(15_000);
+      setTime(101 + draftLeaseLifetime);
+      expect(await other.options()).toEqual([]);
+      expect(await other.claim(a.id)).toBeNull();
+      setTime(101 + 2 * draftLeaseLifetime);
+      expect((await other.options()).map(option => option.id)).toEqual([a.id]);
+      const b = (await other.claim(a.id))!;
+      expect(b.draft?.data.jmeno).toBe("Ira");
+      first.clear(a.id);
+      other.save(b.id, draft("Obnovený"));
+      first.save(a.id, draft("Pokračování ve staré kartě"));
+      const fork = first.mapped()!;
+      expect(fork).not.toBe(a.id);
+      a.release();
+      expect(await first.claim(b.id)).toBeNull();
+      b.release();
+      expect(await tab().options()).toEqual(expect.arrayContaining([
+        expect.objectContaining({ id: a.id, name: "Obnovený" }),
+        expect.objectContaining({ id: fork, name: "Pokračování ve staré kartě" }),
+      ]));
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("retains data, step, rolls and a cleared prefilled background after closing the tab", async () => {
     const { tab } = setup();
     const first = tab(), handle = (await first.start())!;

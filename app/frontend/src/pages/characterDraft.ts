@@ -2,6 +2,30 @@ export type CharacterDraft<T> = { data: T; step: number; roll: number[][] | null
 type StoredDraft = CharacterDraft<Record<string, unknown>> & { updatedAt: number };
 export type DraftOption = { id: string; name: string; updatedAt: number };
 export const draftLifetime = 30 * 24 * 60 * 60 * 1000;
+export const draftLeaseLifetime = 90_000;
+const heartbeat = 15_000;
+
+function randomId() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function storageLeases(local: Storage, now: () => number, owner: string) {
+  const key = (name: string) => `mont-character-lease:${name}`;
+  const read = (name: string): { owner: string; expiresAt: number } | null => {
+    try { return JSON.parse(local.getItem(key(name)) || "null"); }
+    catch { return null; }
+  };
+  const held = (name: string) => (read(name)?.expiresAt ?? 0) > now();
+  function acquire(name: string, lifetime = draftLeaseLifetime) {
+    if (held(name)) return null;
+    const renew = () => local.setItem(key(name), JSON.stringify({ owner, expiresAt: now() + lifetime }));
+    const owns = () => read(name)?.owner === owner;
+    renew();
+    if (!owns()) return null;
+    return { owns, renew, release: () => { if (owns()) local.removeItem(key(name)); } };
+  }
+  return { held, acquire };
+}
 
 function parseDraft(raw: string | null) {
   try {
@@ -20,8 +44,8 @@ export function restoreDraftData<T extends object>(draft: CharacterDraft<Record<
 }
 
 export function characterDraftStore(
-  local: Storage, session: Storage, locks: Pick<LockManager, "request" | "query">,
-  userId: number | undefined, seed: URLSearchParams, now = Date.now, uuid: () => string = () => crypto.randomUUID(),
+  local: Storage, session: Storage, locks: Pick<LockManager, "request" | "query"> | undefined,
+  userId: number | undefined, seed: URLSearchParams, now = Date.now, uuid = randomId,
 ) {
   const account = userId ?? "anonymous";
   const legacyPrefix = `mont-character-draft:${account}:[`;
@@ -29,22 +53,26 @@ export function characterDraftStore(
   const mappingPrefix = `mont-character-tab:${account}:`;
   const mappingKey = mappingPrefix + seedKey;
   const prefix = `mont-character-draft-v2:${account}:`;
+  const leases = locks ? undefined : storageLeases(local, now, uuid());
+  type Lease = NonNullable<ReturnType<ReturnType<typeof storageLeases>["acquire"]>>;
+  type Claim = { id: string; lease?: Lease };
+  const claims = new Map<string, Claim>();
   const keys = (storage = local) => Array.from({ length: storage.length }, (_, i) => storage.key(i) ?? "");
   const read = (id: string): StoredDraft | null => {
     const value = parseDraft(local.getItem(prefix + id));
     return value?.version === 2 && Number.isFinite(value.updatedAt) ? value : null;
   };
-  const save = <T>(id: string, draft: CharacterDraft<T>) =>
+  const write = <T>(id: string, draft: CharacterDraft<T>) =>
     local.setItem(prefix + id, JSON.stringify({ ...draft, version: 2, updatedAt: now() }));
   const expired = (draft: StoredDraft) => now() - draft.updatedAt >= draftLifetime;
 
   async function prepare() {
-    await locks.request(prefix, () => {
+    const migrate = () => {
       for (const key of keys(session).filter(key => key.startsWith(legacyPrefix))) {
         const raw = session.getItem(key), oldTab = parseDraft(raw);
         if (oldTab?.version === 1) {
           const id = uuid();
-          save(id, oldTab);
+          write(id, oldTab);
           session.setItem(mappingPrefix + key.slice(legacyPrefix.length - 1), id);
           if (local.getItem(key) === raw) local.removeItem(key);
         }
@@ -53,25 +81,39 @@ export function characterDraftStore(
       for (const key of keys().filter(key => key.startsWith(legacyPrefix))) {
         const old = parseDraft(local.getItem(key));
         if (old?.version === 1) {
-          save(uuid(), old);
+          write(uuid(), old);
           local.removeItem(key);
         }
       }
-    });
+    };
+    if (locks) await locks.request(prefix, migrate);
+    else if (leases) {
+      let migration = leases.acquire(prefix, 1000);
+      while (!migration) {
+        await new Promise(resolve => setTimeout(resolve, 25));
+        migration = leases.acquire(prefix, 1000);
+      }
+      try { migrate(); } finally { migration.release(); }
+    }
     await Promise.all(keys().filter(key => key.startsWith(prefix)).map(async key => {
       const id = key.slice(prefix.length);
       const draft = read(id);
       if (!draft || !expired(draft)) return;
-      await locks.request(key, { ifAvailable: true }, lock => {
+      const prune = (owned: boolean) => {
         const latest = read(id);
-        if (lock && latest && expired(latest)) local.removeItem(key);
-      });
+        if (owned && latest && expired(latest)) local.removeItem(key);
+      };
+      if (locks) await locks.request(key, { ifAvailable: true }, lock => prune(!!lock));
+      else {
+        const lease = leases?.acquire(key);
+        try { prune(!!lease?.owns()); } finally { lease?.release(); }
+      }
     }));
   }
 
   async function options(): Promise<DraftOption[]> {
-    const held = new Set((await locks.query()).held?.map(lock => lock.name));
-    return keys().filter(key => key.startsWith(prefix) && !held.has(key)).flatMap(key => {
+    const held = new Set(locks && (await locks.query()).held?.map(lock => lock.name));
+    return keys().filter(key => key.startsWith(prefix) && !held.has(key) && !leases?.held(key)).flatMap(key => {
       const id = key.slice(prefix.length), draft = read(id);
       if (!draft || expired(draft)) return [];
       const name = typeof draft.data.jmeno === "string" ? draft.data.jmeno.trim() : "";
@@ -79,23 +121,61 @@ export function characterDraftStore(
     }).sort((a, b) => b.updatedAt - a.updatedAt);
   }
 
-  function claim(id: string, existing = true) {
-    return new Promise<{ id: string; draft: StoredDraft | null; release: () => void } | null>((resolve, reject) => {
-      void locks.request(prefix + id, { ifAvailable: true }, lock => {
-        const draft = lock && existing ? read(id) : null;
-        if (!lock || (existing && (!draft || expired(draft)))) { resolve(null); return; }
-        session.setItem(mappingKey, id);
-        return new Promise<void>(release => resolve({ id, draft, release }));
-      }).catch(reject);
+  function attach(id: string, existing: boolean, unlock: () => void, lease?: Lease) {
+    const draft = existing ? read(id) : null;
+    if (existing && (!draft || expired(draft))) return null;
+    session.setItem(mappingKey, id);
+    const current: Claim = { id, lease };
+    claims.set(id, current);
+    const timer = lease && setInterval(() => {
+      const owned = current.lease;
+      if (owned?.owns()) owned.renew();
+    }, heartbeat);
+    return { id, draft, release: () => {
+      if (claims.get(id) !== current) return;
+      claims.delete(id);
+      clearInterval(timer);
+      if (current.lease !== lease) current.lease?.release();
+      unlock();
+    } };
+  }
+
+  async function claim(id: string, existing = true) {
+    if (!locks) {
+      const lease = leases?.acquire(prefix + id);
+      if (!lease) return null;
+      let result;
+      try { result = attach(id, existing, lease.release, lease); return result; }
+      finally { if (!result) lease.release(); }
+    }
+    return new Promise<ReturnType<typeof attach>>((resolve, reject) => {
+      void locks.request(prefix + id, { ifAvailable: true }, lock =>
+        new Promise<void>(unlock => {
+          const result = lock ? attach(id, existing, unlock) : null;
+          resolve(result);
+          if (!result) unlock();
+        })).catch(reject);
     });
   }
 
   return {
-    prepare, options, claim, save,
+    prepare, options, claim,
+    save<T>(id: string, draft: CharacterDraft<T>) {
+      const current = claims.get(id);
+      if (!current) return;
+      if (current.lease && !current.lease.owns()) {
+        current.id = uuid();
+        current.lease = leases?.acquire(prefix + current.id) ?? undefined;
+        session.setItem(mappingKey, current.id);
+      }
+      current.lease?.renew();
+      write(current.id, draft);
+    },
     mapped: () => session.getItem(mappingKey),
     start: () => claim(uuid(), false),
     clear(id: string) {
-      local.removeItem(prefix + id);
+      const current = claims.get(id);
+      if (current && (!current.lease || current.lease.owns())) local.removeItem(prefix + current.id);
     },
   };
 }
