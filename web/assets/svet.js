@@ -469,13 +469,38 @@
       }
     }
     var replacements = new Set((D.symboly || []).map(function (s) { return s.puvodniSprite && s.puvodniSprite.klic; }).filter(Boolean));
-    var landmarks = new Map(), placedLandmarks = new Set();
+    var landmarks = new Map(), nearbyOwners = new Set();
     var places = M.mista || [], placeKeys = new Map(places.map(function (p) { return ["misto:" + placeArtId(p), p]; }));
     var settlementPlaces = places.filter(function (p) { return p.typ === "mesto" || p.typ === "sidlo"; });
     var landmarkPlaces = places.filter(function (p) { return p.typ === "misto"; });
-    function illustrationPlace(s, variant) {
-      var owner = s.puvodniSprite && placeKeys.get(s.puvodniSprite.klic);
+    var houses = /^(mesto|velkomesto|vesnice2?|pristav|kop_aram|hrad|pevnost|silueta_\w+)$/;
+    var legacyPlaceKeys = new Map();
+    // Starší koncepty používaly název spritu a polohu, odlišnou pro obě zobrazení.
+    if (Array.from(replacements).some(function (key) { return typeof key === "string" && !key.startsWith("misto:"); })) settlementPlaces.forEach(function (p) {
+      var origin;
+      try { origin = JSON.parse(placeArtId(p)); } catch (_) { return; }
+      if (!Array.isArray(origin)) return;
+      ["mesto", "velkomesto", "hrad", "pevnost", "pristav", "vesnice", "vesnice2"].forEach(function (type) {
+        [origin[2] - 8, origin[2] + 6].forEach(function (y) {
+          var key = [type, origin[1], y, 0].join(":");
+          if (replacements.has(key)) legacyPlaceKeys.set(key, p);
+        });
+      });
+    });
+    function illustrationPlace(s, variant, opacity) {
+      var key = s.puvodniSprite && s.puvodniSprite.klic;
+      var owner = placeKeys.get(key) || legacyPlaceKeys.get(key);
       if (owner) return owner;
+      if (!s.puvodniSprite && opacity !== 0 && (!M.illustratePlaces || houses.test(s.typ))) {
+        var nearest = Infinity;
+        settlementPlaces.forEach(function (p) {
+          var dx = Math.abs(p.x - s.x), dy = Math.abs(p.y - s.y), distance = Math.hypot(dx, dy);
+          if (distance < nearest && (M.illustratePlaces ? distance < 14 : dx < 45 && dy < 90)) {
+            owner = p; nearest = distance;
+          }
+        });
+        if (owner) { nearbyOwners.add(owner); return owner; }
+      }
       if (variant) {
         owner = places.find(function (p) { return p.nazev === LANDMARKS[variant].place && Math.hypot(p.x - s.x, p.y - s.y) < 14; });
         if (owner) return owner;
@@ -501,7 +526,7 @@
         var delta = Math.hypot(s.x - place.x, s.y - place.y);
         if (delta < distance) { closest = i; distance = delta; }
       });
-      if (closest !== undefined) { landmarks.set(closest, name); placedLandmarks.add(place); }
+      if (closest !== undefined) landmarks.set(closest, name);
     });
     (D.symboly || []).forEach(function (s, si) {
       if (s.skryt) return;
@@ -509,12 +534,13 @@
       var layerIndex = layerIds.indexOf(s.vrstva || "ilustrace"), layer = layers[layerIndex];
       if (layer && !layer.viditelna) return;
       var source = s.puvodniSprite, sp = SPR[s.typ], variant = landmarks.get(si) || (Object.hasOwn(LANDMARKS, s.typ) ? s.typ : null);
+      var opacity = layer ? layer.kryti : 1;
       if (source && META[s.typ]) {
         var m = s.m || 1;
         items.push([s.y, {
           n: variant || s.typ, x: s.x, y: s.y, w: source.sirka * m, minScreen: source.minNaObrazovce * m,
           ax: source.kotva[0], ay: source.kotva[1], r: s.rot || 0, f: s.zrcadlo, tmavy: source.tmavy,
-          opacity: layer ? layer.kryti : 1, symbol: si, place: illustrationPlace(s, variant)
+          opacity: opacity, symbol: si, place: illustrationPlace(s, variant, opacity)
         }, layerIndex]);
         return;
       }
@@ -527,22 +553,16 @@
         var painted = spr(name, s.x, s.y, size, !!s.zrcadlo, s.rot || 0, false, sp && sp.kotva, minScreen, s.m);
         if (painted) {
           painted.symbol = si;
-          painted.place = illustrationPlace(s, variant);
-          painted.opacity = layer ? layer.kryti : 1;
+          painted.place = illustrationPlace(s, variant, opacity);
+          painted.opacity = opacity;
           items.push([s.y, painted, layerIndex]);
         }
       }
       else if (SYM[s.typ]) items.push([s.y, '<use data-asset-index="' + si + '" href="#sv-' + s.typ + '" opacity="' + (layer ? Number(layer.kryti) : 1) + '" transform="translate(' + s.x + "," + s.y + ") rotate(" + (s.rot || 0) + ") scale(" + (s.m || 1) + ')"/>', layerIndex]);
     });
-    if (!M.separatePlaceLayer || M.illustratePlaces) (M.mista || []).forEach(function (m) {
-      if (m.typ !== "sidlo" && m.typ !== "mesto") return;
-      if (placedLandmarks.has(m)) return;
-      var houses = /^(mesto|velkomesto|vesnice2?|pristav|kop_aram|hrad|pevnost|silueta_\w+)$/;
-      var nearby = (D.symboly || []).some(function (q) {
-        return !q.puvodniSprite && !q.skryt && (SPR[q.typ] || Object.hasOwn(LANDMARKS, q.typ)) && (M.illustratePlaces ? houses.test(q.typ) && Math.hypot(q.x - m.x, q.y - m.y) < 14
-          : Math.abs(q.x - m.x) < 45 && Math.abs(q.y - m.y) < 90);
-      });
-      if (nearby) return;
+    var legacyOwners = new Set(legacyPlaceKeys.values());
+    if (!M.separatePlaceLayer || M.illustratePlaces) settlementPlaces.forEach(function (m) {
+      if (nearbyOwners.has(m) || legacyOwners.has(m)) return;
       var name = m.typ === "sidlo" ? (Math.round(m.x + m.y) % 2 ? "vesnice" : "vesnice2")
         : !M.illustratePlaces ? (m.hlavni_mesto ? "velkomesto" : "mesto")
         : /^Pevnost/i.test(m.nazev) ? "pevnost" : /^Hrad/i.test(m.nazev) ? "hrad"
@@ -553,18 +573,8 @@
       var painted = spr(variant || name, m.x, y, size, Math.round(m.x) % 2 === 0, 0, false, null,
         variant ? 32 : m.typ === "mesto" ? (m.hlavni_mesto ? 32 : 24) : 0);
       if (!painted) return;
-      var id = placeArtId(m);
-      painted.generated = "misto:" + id;
+      painted.generated = "misto:" + placeArtId(m);
       painted.place = m;
-      // Starší koncepty používaly název spritu a polohu, odlišnou pro obě zobrazení.
-      var origin;
-      try { origin = JSON.parse(id); } catch (_) { origin = null; }
-      if (Array.isArray(origin)) {
-        var px = origin[1], py = origin[2];
-        if (["mesto", "velkomesto", "hrad", "pevnost", "pristav", "vesnice", "vesnice2"].some(function (variant) {
-          return replacements.has([variant, px, py - 8, 0].join(":")) || replacements.has([variant, px, py + 6, 0].join(":"));
-        })) return;
-      }
       items.push([y, painted]);
     });
     var sprites = [], canvasCount = 0, needsCanvas = true, order = 0;
