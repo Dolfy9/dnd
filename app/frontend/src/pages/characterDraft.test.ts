@@ -148,46 +148,50 @@ describe("koncept postavy", () => {
     old.release();
   });
 
-  it.each([true, false])("honors a legacy discard marker before importing old copies (Web Locks: %s)", async withLocks => {
+  it.each([true, false])("keeps the shared draft unclaimed when a tab has only a legacy discard marker (Web Locks: %s)", async withLocks => {
     const { local, tab } = setup(withLocks);
     const session = storage();
     const key = 'mont-character-draft:8:["","Wizard","",""]';
     session.setItem(key, "null");
-    local.setItem(key, JSON.stringify({ ...draft("Zahozený"), version: 1 }));
+    local.setItem(key, JSON.stringify({ ...draft("Sdílená postava"), version: 1 }));
     const store = tab(session);
     await store.prepare();
     expect(local.getItem(key)).toBeNull();
     expect(session.getItem(key)).toBeNull();
     expect(store.mapped()).toBeNull();
-    expect(await store.options()).toEqual([]);
+    const [shared] = await store.options();
+    expect(shared.name).toBe("Sdílená postava");
+    const recovered = (await store.claim(shared.id))!;
+    expect(recovered.draft?.data).toEqual(draft("Sdílená postava").data);
+    recovered.release();
   });
 
-  it("migrates only the newer tab copy and discards it with its legacy source without touching other drafts", async () => {
+  it("migrates different drafts under the same legacy key separately and clears only the selected draft", async () => {
     const { local, tab } = setup();
     const session = storage();
     const key = 'mont-character-draft:8:["","Wizard","",""]';
-    const stale = JSON.stringify({ ...draft("Starší"), version: 1 });
-    local.setItem(key, stale);
+    const shared = JSON.stringify({ ...draft("Sdílená postava"), version: 1 });
+    local.setItem(key, shared);
     session.setItem(key, JSON.stringify({ ...draft("Novější"), version: 1 }));
     const first = tab(session);
     await first.prepare();
     expect(local.getItem(key)).toBeNull();
-    const [{ id, name }] = await first.options();
-    expect(name).toBe("Novější");
-
-    const reopened = tab(session, 8, "druh=Elf");
-    const active = (await reopened.claim(id))!;
-    expect(await reopened.options()).toEqual([]);
-    local.setItem(key, stale);
-    const survivor = (await first.start())!;
-    first.save(survivor.id, draft("Jiná postava"));
-    reopened.clear(active.id);
+    const active = (await first.claim(first.mapped()!))!;
+    expect(active.draft?.data.jmeno).toBe("Novější");
+    const reopened = tab(storage(), 8, "druh=Elf");
     expect(reopened.mapped()).toBeNull();
-    expect(local.getItem(key)).toBeNull();
+    const [survivor] = await reopened.options();
+    expect(survivor).toEqual({ id: expect.any(String), name: "Sdílená postava", updatedAt: 100 });
+    expect(survivor.id).not.toBe(active.id);
+    const laterShared = JSON.stringify({ ...draft("Další sdílená postava"), version: 1 });
+    local.setItem(key, laterShared);
+    first.clear(active.id);
+    expect(first.mapped()).toBeNull();
+    expect(local.getItem(key)).toBe(laterShared);
     active.release();
-    survivor.release();
 
     await reopened.prepare();
-    expect(await reopened.options()).toEqual([{ id: survivor.id, name: "Jiná postava", updatedAt: 100 }]);
+    expect(local.getItem(key)).toBeNull();
+    expect((await reopened.options()).map(option => option.name)).toEqual(["Sdílená postava", "Další sdílená postava"]);
   });
 });
