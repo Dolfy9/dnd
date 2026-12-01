@@ -36,6 +36,30 @@ def test_handbook_search_links_to_srd_deck_in_magic_item_catalog(query):
                for row in results)
 
 
+@pytest.mark.parametrize("key, heading, ac", [
+    ("Mysterious Deck", "Avatar of Death", "20"),
+    ("Figurine of Wondrous Power (Ebony Fly)", "<strong>Giant Fly</strong>", "11"),
+])
+def test_item_detail_renders_quoted_stat_blocks(key, heading, ac):
+    for endpoint in (f"/api/rules/item/{key}?html=true", f"/api/prirucka/polozka/item/{key}"):
+        response = c.get(endpoint)
+        assert response.status_code == 200
+        html = response.json()["html"]
+        stat_block = html.split("<blockquote>", 1)[1].split("</blockquote>", 1)[0]
+        assert f"<h4>{heading}</h4>" in stat_block
+        assert f"<strong>AC</strong> {ac}" in stat_block
+        assert "<table>" in stat_block and "<th>Save</th>" in stat_block
+        assert "<td>Str</td>" in stat_block
+        assert "&gt;" not in stat_block
+
+
+def test_deck_card_roll_table_uses_its_header_and_rows():
+    html = c.get("/api/rules/item/Mysterious%20Deck?html=true").json()["html"]
+    cards = html.split("<blockquote>", 1)[0]
+    assert "<th>1d100 (22-Card Deck)</th>" in cards
+    assert "<td>Balance</td>" in cards
+
+
 @pytest.mark.parametrize("kind,name,url_part,metadata", [
     ("monster", "Aarakocra Aeromancer", "/monsters/", {"typ": "Elemental", "cr": "4", "strana": 10}),
     ("item", "Alchemy Jug", "/magic-items/", {"vzacnost": "Uncommon", "attunement": False, "strana": 227}),
