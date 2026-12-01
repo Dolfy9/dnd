@@ -127,6 +127,7 @@ it.each([
   ["predmety", "Wondrous Item", "Uncommon", "wondrous", "Uncommon"],
   ["predmety", "  wOnDrOuS iTeM  ", "very rare", "wondrous", "Very Rare"],
   ["predmety", "Scroll", "vArIeS", "scroll", "Varies"],
+  ["predmety", "Wondrous Item", "Unknown Rarity", "wondrous", "Unknown Rarity"],
   ["predmety", "unlisted type", "unlisted rarity", "", ""],
 ])("opens a cited index card without fetching full rules in %s (%s, %s)", async (kind, category, rarity, typeOption, rarityOption) => {
   vi.stubGlobal("window", { addEventListener() {}, removeEventListener() {} });
