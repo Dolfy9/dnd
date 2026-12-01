@@ -74,6 +74,22 @@ it("clears the item deep link on close and does not reopen after filtering", () 
   act(() => tree.unmount());
 });
 
+it("publishes the clicked rule detail as a shareable URL", () => {
+  const row = { key: "Acid Splash", name: "Acid Splash", data: {} };
+  query.mockReturnValue({ ...response, data: { items: [row], total: 1 } } as ReturnType<typeof useQuery>);
+  const Location = () => <output>{useLocation().hash}</output>;
+  let tree!: ReturnType<typeof create>;
+  act(() => {
+    tree = create(<MemoryRouter initialEntries={["/katalog/kouzla"]}>
+      <Location /><Routes><Route path="/katalog/:kind" element={<Catalog />} /></Routes>
+    </MemoryRouter>);
+  });
+  act(() => tree.root.findAllByType("button").find(button => button.props.className === "catalog-card-open")!.props.onClick());
+  expect(tree.root.findByType("output").children).toEqual(["#Acid%20Splash"]);
+  expect(tree.root.findByType("dialog").findByType("h2").children).toEqual(["Acid Splash"]);
+  act(() => tree.unmount());
+});
+
 it("defaults to cards, persists table choice, and shares search, sort and paging", () => {
   vi.useFakeTimers();
   const values = new Map<string, string>();

@@ -45,6 +45,7 @@ const KINDS: Record<string, { label: string; api: string; nameLabel: string; rul
 };
 
 function RuleDetail({ rule, row, close, prefill }: { rule: string; row: Row; close: () => void; prefill?: () => void }) {
+  const [copyStatus, setCopyStatus] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => { dialog.current?.showModal(); }, []);
   const facts = ruleData(row);
@@ -61,8 +62,21 @@ function RuleDetail({ rule, row, close, prefill }: { rule: string; row: Row; clo
   return <dialog className="catalog-detail card" ref={dialog} onClose={close} aria-labelledby="catalog-detail-title">
     <header className="catalog-toolbar justify-between">
       <h2 id="catalog-detail-title" className="font-head text-xl">{displayName(row)}</h2>
-      <button type="button" className="btn" onClick={() => dialog.current?.close()}>Zavřít</button>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className="btn" onClick={async () => {
+          const url = new URL(window.location.href);
+          url.searchParams.delete("q");
+          url.hash = encodeURIComponent(String(row.key));
+          try {
+            await navigator.clipboard.writeText(url.href);
+            setCopyStatus("Odkaz zkopírován.");
+          } catch { setCopyStatus("Odkaz se nepodařilo zkopírovat. Zkopíruj adresu z prohlížeče."); }
+        }}>Kopírovat odkaz</button>
+        <button type="button" className="btn" onClick={() => dialog.current?.close()}>Zavřít</button>
+      </div>
     </header>
+    {copyStatus && <p role="status">{copyStatus}</p>}
+    {isLegacy(row) && <p className="chip">Starší vydání · před pravidly 2024</p>}
     {sourceName(row) && <p className="text-sm text-[var(--ink-2)]">{sourceName(row)}</p>}
     {indexCard ? <div className="space-y-3">
       <p>{BOOK_NOTICE}: <strong>{String(facts.zdroj)}</strong>{typeof facts.strana === "number" && `, str. ${facts.strana}`}.</p>
@@ -111,7 +125,10 @@ function CatalogPage({ kind }: { kind: string }) {
   const linked = canShowLegacy && hash ? data.data?.items.find(row => (legacy || !isLegacy(row)) &&
     `#${encodeURIComponent(String(row.key))}` === hash) : undefined;
   useEffect(() => {
-    if (!hash) openedHash.current = "";
+    if (!hash) {
+      if (openedHash.current) setSelected(undefined);
+      openedHash.current = "";
+    }
     else if (linked && openedHash.current !== hash) {
       openedHash.current = hash;
       setSelected(linked);
@@ -146,19 +163,28 @@ function CatalogPage({ kind }: { kind: string }) {
                 if (selected && isLegacy(selected)) setSelected(undefined);
               }
               navigate({ pathname, search: params.toString(), hash: legacy && selected && isLegacy(selected) ? "" : hash });
-            }}>Zobrazit Legacy</button>}</>} />
+            }}>Zahrnout starší vydání (Legacy)</button>}</>} />
+      {legacy && <p className="mb-3 text-sm text-[var(--ink-2)]">Starší záznamy jsou jen pro srovnání, v průvodci postavou se nenabízejí.</p>}
       <div className="seg mb-4 flex-wrap">
         {Object.entries(KINDS).map(([k, v]) => (
           <Link key={k} to={`/katalog/${k}${legacy && (v.rule || k === "druhy") ? "?legacy=true" : ""}`} className={k === kind ? "on" : ""}>{v.label}</Link>
         ))}
       </div>
       <CatalogView storageKey={`katalog:${kind}`} items={shown} columns={columns}
+        searchText={qInput.trim()} resetSearch={() => { setQInput(""); setQ(""); }}
         category={catalogCategory(def.rule || kind, dataOf, row => String(row.name))}
         loading={data.isLoading} error={data.error?.message} describe={row => ({
           id: String(row.id ?? row.key), title: displayName(row), subtitle: sourceName(row), kind: def.rule || kind,
           href: typeof row.url === "string" ? row.url : undefined,
-          open: def.rule || (detailRule && row.key) ? () => setSelected(row) : undefined,
-          badge: isLegacy(row) ? <span className="chip">Legacy</span> : undefined,
+          open: def.rule || (detailRule && row.key) ? () => {
+            setSelected(row);
+            if (row.key) {
+              const nextHash = `#${encodeURIComponent(String(row.key))}`;
+              openedHash.current = nextHash;
+              if (hash !== nextHash) navigate({ pathname, search, hash: nextHash }, { preventScrollReset: true });
+            }
+          } : undefined,
+          badge: isLegacy(row) ? <span className="chip">Před 2024 · Legacy</span> : undefined,
           images: (row.nahledy || row.obrazky) as string[] | undefined ||
             (row.portret ? [`/repo${encodeURI(String(row.portret))}`] : undefined),
           icon: catalogIcon(def.rule || kind, ruleData(row).skola || ruleData(row).typ || ruleData(row).kategorie || row.typ),
