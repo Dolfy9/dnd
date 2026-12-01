@@ -348,7 +348,15 @@ function Sekce({ kap, sek, ctx, tridy }: { kap: string; sek: string; ctx: Return
   }, [q.data, loc.hash]);
 
   if (q.isLoading) return <div className="p-8 font-ui text-[var(--ink-3)]">Načítám…</div>;
-  if (q.error || !q.data) return <div className="p-8 font-ui text-red-400">{q.error?.message || "Sekce nenalezena."}</div>;
+  if (q.error || !q.data) {
+    const missing = !q.error || (q.error instanceof ApiError && q.error.status === 404);
+    return <div className="p-8 font-ui">
+      <h1 className="text-xl mb-2" role="alert">{missing ? "Kapitola nenalezena" : "Kapitolu se nepodařilo načíst"}</h1>
+      <p className="mb-3">Vyber kapitolu v menu nebo použij hledání v příručce.</p>
+      <Link className="btn" to={`/prirucka${loc.search}`}>Zpět na přehled příručky</Link>
+      {!missing && <button className="btn ml-2" onClick={() => void q.refetch()}>Zkusit znovu</button>}
+    </div>;
+  }
   const d = q.data;
   const bookmark = legacyLink(secUrl, d.sekce.typ === "legacy");
   const zal = ctx.zalozky.some((z) => z.url === bookmark);

@@ -153,7 +153,7 @@ export default function PageView() {
               <>
                 <Link to={`/upravit/${encodeURI(d.path.replace(/\.md$/, ""))}`}
                   className="btn !text-xs !py-1" title="Upravit text stránky (Markdown)">
-                  <PencilLine size={13} /> Upravit text
+                  <PencilLine size={13} /> {d.entity?.sheet ? "Upravit příběh (Markdown)" : "Upravit text"}
                 </Link>
                 {d.entity && MECH_KIND[d.entity.type] && (
                   <Link to={`/obsah?kind=${MECH_KIND[d.entity.type]}&stranka=${encodeURIComponent(d.path)}`}
