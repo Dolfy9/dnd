@@ -206,7 +206,8 @@ def put_heraldry_entry(b: HeraldryEntryBody, u: dict = Depends(security.require(
     if soubor:
         md = ROOT / soubor
         if md.is_file():
-            text = md.read_text(encoding="utf-8", newline="")
+            with md.open("r", encoding="utf-8", newline="") as stream:
+                text = stream.read()
             lines = text.split("\n")
             out, in_sec, i = [], False, 0
             while i < len(lines):

@@ -30,7 +30,8 @@ def _load() -> dict:
     if not JSON_F.is_file():
         return {"mapy": []}
     try:
-        return json.loads(JSON_F.read_text(encoding="utf-8", newline=""))
+        with JSON_F.open("r", encoding="utf-8", newline="") as stream:
+            return json.load(stream)
     except ValueError:
         return {"mapy": []}
 
@@ -225,7 +226,8 @@ async def upload_asset(file: UploadFile, u: dict = Depends(security.require("edi
     doc2 = {"assety": []}
     if mf.is_file():
         try:
-            doc2 = json.loads(mf.read_text(encoding="utf-8", newline=""))
+            with mf.open("r", encoding="utf-8", newline="") as stream:
+                doc2 = json.load(stream)
         except ValueError:
             pass
     doc2.setdefault("assety", [e for e in doc2.get("assety", []) if e.get("id") != aid])
