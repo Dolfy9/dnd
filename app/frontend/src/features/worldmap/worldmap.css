@@ -82,7 +82,9 @@
 .world-line-vertex { background: #31443f; border: 2px solid #ffe09e; border-radius: 3px; box-sizing: border-box; box-shadow: 0 1px 3px #000b; }
 .world-line-vertex.shared { border-radius: 50%; background: #11968e; }
 .world-line-vertex.selected { outline: 2px solid #fff; outline-offset: 2px; }
-.world-line-vertex:hover { background: #d8a64f; outline: 2px solid #fff7d6; outline-offset: 2px; transform: scale(1.18); }
+.world-line-vertex:hover { background: #d8a64f; outline: 2px solid #fff7d6; outline-offset: 2px; }
+.world-line-box-mode, .world-line-box-mode .leaflet-interactive { cursor: crosshair; }
+.world-line-box-mode .leaflet-marker-pane .leaflet-interactive { pointer-events: none; }
 .world-line-shortcuts { display: block; color: var(--ink-3); font-size: 10px; line-height: 1.35; }
 @media (max-width: 650px) {
   .world-editor-head { padding-inline: 6px; gap: 4px; }

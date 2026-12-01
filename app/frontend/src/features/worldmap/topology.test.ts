@@ -115,4 +115,31 @@ describe("atlas border topology", () => {
     expect(split.map(x => x.body)).toEqual([[[0,0],[5,0]], [[5,0],[10,0]]]);
     expect(joinLineEnds(split, [0,1], [1,0], () => "joined")[0].body).toEqual([[0,0],[5,0],[10,0]]);
   });
+
+  it("keeps territory geometry unchanged when a border is reversed, split or extended by a join", () => {
+    const a: Border = { body: [[0,0],[5,0],[10,0]] };
+    const b: Border = { body: [[14,0],[20,0]] };
+    const c: Border = { body: [[0,0],[0,10]] };
+    const base = [a,b,c];
+    const territories: Territory[] = [{ nazev: "A", body: [[[0,0],[10,0],[10,10],[0,10]]] }];
+    const split = splitLine(base, 0, 1, () => "piece");
+    expect(alignBaseLines(split, base)).toEqual([a,undefined,b,c]);
+    const joined = joinLineEnds(base, [0,2], [1,0], () => "joined");
+    expect(alignBaseLines(joined, base)).toEqual([c,a]);
+    expect(joined[1].body).toEqual([[0,0],[5,0],[10,0],[14,0],[20,0]]);
+    for (const edited of [[reverseLine(a),b,c], split, joined]) {
+      expect(updateTerritoryBorders(territories, base, edited)).toBe(territories);
+    }
+  });
+
+  it("keeps the outer shared nodes after joining reversed ends", () => {
+    const a: Border = { body: [[5,0],[0,0]], junctionEnd: "west" };
+    const b: Border = { body: [[10,0],[5,0]], junctionStart: "east" };
+    const c: Border = { body: [[0,0],[0,5]], junctionStart: "west" };
+    const d: Border = { body: [[10,0],[10,5]], junctionStart: "east" };
+    const joined = joinLineEnds([a,b,c,d], [0,0], [1,1], () => "join");
+    expect(joined[2]).toMatchObject({ junctionStart: "west", junctionEnd: "east", body: [[0,0],[5,0],[10,0]] });
+    expect(moveVertex(joined, 0, 0, [0,1])[2].body[0]).toEqual([0,1]);
+    expect(moveVertex(joined, 1, 0, [10,1])[2].body[2]).toEqual([10,1]);
+  });
 });

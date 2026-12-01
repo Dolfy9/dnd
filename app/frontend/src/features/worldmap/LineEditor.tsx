@@ -43,6 +43,7 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
   const title = (l: Border, i: number) => l.pozn || `${kinds[layer].find(([k]) => k === l.typ)?.[1] ?? names[layer]} ${i+1}`;
   const endpoint = vertex !== undefined && line ? junctionAt(line, vertex) : undefined;
   const joined = endpoint && line?.[endpoint];
+  const selectingEnd = joinEnds || join;
   const activeCurve = mode === "curve" && curve && lines[curve.line] === curve.base ? curve : undefined;
   const changeMode = (value: typeof mode) => {
     setMode(value); setPending([]); setJoin(undefined); setCurve(undefined); setConfirmDelete(undefined);
@@ -130,7 +131,7 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
             setCurve({ line: i, edge, base: record });
           }
         });
-      if (!active || mode === "curve") return;
+      if ((!active && !selectingEnd) || mode === "curve" || mode === "insert") return;
       let prior: Point | undefined;
       record.body.forEach((p,j) => {
         const duplicate = prior?.[0] === p[0] && prior?.[1] === p[1];
@@ -139,16 +140,20 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
         if (record.junctionEnd && duplicate === false && j < record.body.length - 1 &&
           p[0] === record.body[record.body.length - 1][0] && p[1] === record.body[record.body.length - 1][1]) return;
         const key = junctionAt(record,j), linked = key && record[key];
-        const marked = grouping ? vertices.includes(j) : j === vertex;
-        const marker = L.marker(ll(p), { draggable: !disabled && !join && mode === "select",
+        if (selectingEnd && !key) return;
+        const marked = active && (grouping ? vertices.includes(j) : j === vertex);
+        const marker = L.marker(ll(p), { draggable: !disabled && !selectingEnd && mode === "select",
           title: linked ? `Uzel ${linked}` : `Vrchol ${j+1}`,
           zIndexOffset: linked || marked ? 1600 : 1400,
           icon: L.divIcon({ className: `world-line-vertex${linked ? " shared" : ""}${marked ? " selected" : ""}`, iconSize: [15,15] }) }).addTo(group);
         marker.on("click", () => {
           if (disabled) return;
-          if (joinEnds && (i !== joinEnds[0] || j !== joinEnds[1])) {
-            edit(layer, joinLineEnds(lines, joinEnds, [i, j], atlasId));
-            setJoinEnds(undefined); select(undefined); selectVertex(undefined); return;
+          if (joinEnds) {
+            if (i === joinEnds[0] || !key) return;
+            const next = joinLineEnds(lines, joinEnds, [i, j], atlasId);
+            if (next === lines) return;
+            edit(layer, next);
+            setJoinEnds(undefined); select(next.length - 1); selectVertex(undefined); return;
           }
           if (join && key && join[0] !== i) {
             edit(layer, attachJunction(lines, join, [i,j], atlasId)); setJoin(undefined);
@@ -176,16 +181,22 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (disabled || !line || (event.target as Element)?.closest?.("input,textarea,select,[contenteditable]")) return;
-      const key = event.key.toLowerCase(), activeVertices = vertices.length ? vertices : vertex === undefined ? [] : [vertex];
-      if (event.key === "Escape") { event.preventDefault(); changeMode("select"); return; }
+      if (event.defaultPrevented || disabled || (event.target as Element)?.closest?.("input,textarea,select,[contenteditable],[role=dialog]")) return;
+      if (event.key === "Escape") { event.preventDefault(); changeMode("select"); selectVertex(undefined); return; }
+      if (!line || mode !== "select") return;
+      const key = event.key.toLowerCase(), activeVertices = (grouping ? vertices : vertex === undefined ? [] : [vertex]).filter(i => line.body[i]);
+      const reverseSelection = () => {
+        edit(layer, lines.map((item,i) => i === selected ? reverseLine(item) : item));
+        selectVertex(undefined); setVertices([]);
+      };
       if (key === "r" && !event.ctrlKey && !event.metaKey) {
-        event.preventDefault(); edit(layer, lines.map((item,i) => i === selected ? reverseLine(item) : item)); return;
+        event.preventDefault(); reverseSelection(); return;
       }
       if (key === "s" && !event.ctrlKey && !event.metaKey) {
-        event.preventDefault(); edit(layer, lines.map((item,i) => i === selected ? simplifyLine(item) : item)); return;
+        event.preventDefault(); edit(layer, lines.map((item,i) => i === selected ? simplifyLine(item) : item));
+        setVertices([]); selectVertex(undefined); return;
       }
-      if (key === "j" && vertex !== undefined && endpoint) {
+      if (key === "j" && !event.ctrlKey && !event.metaKey && vertex !== undefined && endpoint && !grouping) {
         event.preventDefault(); setJoinEnds(joinEnds ? undefined : [selected!, vertex]); return;
       }
       if ((event.ctrlKey || event.metaKey) && key === "a") {
@@ -206,9 +217,9 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
         edit(layer, moveVertexGroup(lines, selected!, anchor, activeVertices, [point[0] + dx, point[1] + dy], [width - 1, height - 1]));
       }
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [disabled, line, lines, layer, selected, vertex, vertices, width, height, edit]);
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [disabled, line, lines, layer, selected, vertex, vertices, width, height, edit, mode, grouping, endpoint, joinEnds]);
 
   return <>
     <div className="world-tool-kicker">VEKTOROVÁ GEOMETRIE · VRCHOLY A UZLY</div>
@@ -218,7 +229,7 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
       <button aria-pressed={mode === "select"} onClick={() => changeMode("select")}>Výběr / posun</button>
       <button aria-pressed={mode === "insert"} onClick={() => changeMode("insert")}>Vložit vrchol</button>
       <button aria-pressed={mode === "curve"} onClick={() => changeMode("curve")}>Zakřivit úsek</button>
-      <button aria-pressed={mode === "box"} disabled={!line} onClick={() => changeMode("box")}>Box / lasso</button>
+      <button aria-pressed={mode === "box"} disabled={!line || disabled} onClick={() => changeMode("box")}>Obdélníkový výběr</button>
       <button aria-pressed={mode === "draw"} onClick={() => changeMode("draw")}>Nová linie</button>
     </div>
     {mode === "draw" ? <>
@@ -256,16 +267,16 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
         {mode === "select" && !grouping && endpoint && <button className="me-btn sm" disabled={disabled} onClick={() => setJoinEnds(joinEnds ? undefined : [selected!, vertex!])}>{joinEnds ? "Zrušit spojení" : "Spojit s jinou linií"}</button>}
         {mode === "select" && <div className="flex flex-wrap gap-1">
           <button className="me-btn sm" disabled={disabled || !vertices.length} onClick={() => { edit(layer, removeVertices(lines, vertices.map(vertex => ({ line: selected!, vertex })))); setVertices([]); }}>Odstranit výběr</button>
-          <button className="me-btn sm" disabled={disabled || line.body.length < 3} onClick={() => edit(layer, lines.map((item,i) => i === selected ? simplifyLine(item) : item))}>Zjednodušit</button>
-          <button className="me-btn sm" disabled={disabled} onClick={() => edit(layer, lines.map((item,i) => i === selected ? reverseLine(item) : item))}>Obrátit směr</button>
-          <button className="me-btn sm" disabled={disabled || vertex === undefined || !!joined} onClick={() => {
+          <button className="me-btn sm" disabled={disabled || line.body.length < 3} onClick={() => {
+            edit(layer, lines.map((item,i) => i === selected ? simplifyLine(item) : item)); setVertices([]); selectVertex(undefined);
+          }}>Zjednodušit</button>
+          <button className="me-btn sm" disabled={disabled} onClick={() => {
+            edit(layer, lines.map((item,i) => i === selected ? reverseLine(item) : item)); setVertices([]); selectVertex(undefined);
+          }}>Obrátit směr</button>
+          <button className="me-btn sm" disabled={disabled || vertex === undefined || !!endpoint} onClick={() => {
             edit(layer, splitLine(lines, selected!, vertex!, atlasId)); select(undefined); selectVertex(undefined);
           }}>Rozdělit v bodě</button>
         </div>}
-        {mode === "select" && endpoint && <button className="me-btn sm" disabled={disabled || !joinEnds} onClick={() => {
-          if (joinEnds) edit(layer, joinLineEnds(lines, joinEnds, [selected!,vertex!], atlasId));
-          setJoinEnds(undefined); select(undefined); selectVertex(undefined);
-        }}>Spojit vybrané konce</button>}
         <button className="me-btn sm" disabled={disabled || mode !== "select" || grouping || vertex === undefined || !!joined || line.body.length < 3} onClick={() => {
           edit(layer,lines.map((l,i) => i === selected ? { ...l, body: l.body.filter((_,j) => j !== vertex) } : l)); selectVertex(undefined);
         }}>Odstranit vrchol</button>
@@ -276,7 +287,7 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
           }}>Potvrdit odstranění</button>
           <button className="me-btn sm" onClick={() => setConfirmDelete(undefined)}>Zrušit</button>
         </> : <button className="me-btn sm" disabled={disabled} onClick={() => setConfirmDelete(line)}>Odstranit linii</button>}
-        <small className="world-line-shortcuts">Ctrl+A výběr · Del smazat · Esc zrušit · šipky posun · Shift+šipka 10 px · Alt bez přichycení</small>
+        <small className="world-line-shortcuts">Ctrl+A výběr · Del smazat · Esc zrušit · šipky posun · Shift+šipka 10 px · Alt bez přichycení · R obrátit · S zjednodušit · J spojit</small>
       </section>}
     </>}
   </>;
