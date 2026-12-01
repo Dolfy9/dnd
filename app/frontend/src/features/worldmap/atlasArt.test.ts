@@ -253,6 +253,31 @@ describe("painted atlas artwork", () => {
     }));
   });
 
+  it("opens the place from either generated or authored artwork only where a visible pixel is painted", () => {
+    const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
+    new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);
+    const svg = { setAttribute() {} } as {
+      _svSpriteState?: { images: Record<string, object>; hitPixel: object };
+    };
+    const { render, hitPlace } = renderer.MontelienSvet as {
+      render: (element: typeof svg, geometry: object, places: object, root: string) => void;
+      hitPlace: (element: typeof svg, x: number, y: number) => object | undefined;
+    };
+    const town = { typ: "mesto", nazev: "Město", x: 100, y: 100 };
+    const island = { typ: "mesto", nazev: "Kop Aram", x: 150, y: 120 };
+    render(svg, { sirka: 200, vyska: 200, rozptyl: false, symboly: [{ typ: "kop_aram", x: 150, y: 120 }] },
+      { separatePlaceLayer: true, illustratePlaces: true, mista: [town, island] }, "/");
+    expect(hitPlace(svg, 100, 85)).toBeUndefined();
+    const state = svg._svSpriteState!;
+    let alpha = 255;
+    state.images = { mesto: {}, silueta_kop_aram: {} };
+    state.hitPixel = { clearRect() {}, drawImage() {}, getImageData: () => ({ data: [0, 0, 0, alpha] }) };
+    expect(hitPlace(svg, 100, 85)).toBe(town);
+    expect(hitPlace(svg, 150, 100)).toBe(island);
+    alpha = 0;
+    expect(hitPlace(svg, 150, 100)).toBeUndefined();
+  });
+
   it("reorders generated artwork with the default layer, including across SVG symbols", () => {
     const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
     new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);

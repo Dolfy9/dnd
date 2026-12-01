@@ -470,6 +470,24 @@
     }
     var replacements = new Set((D.symboly || []).map(function (s) { return s.puvodniSprite && s.puvodniSprite.klic; }).filter(Boolean));
     var landmarks = new Map(), placedLandmarks = new Set();
+    var places = M.mista || [], placeKeys = new Map(places.map(function (p) { return ["misto:" + placeArtId(p), p]; }));
+    var settlementPlaces = places.filter(function (p) { return p.typ === "mesto" || p.typ === "sidlo"; });
+    var landmarkPlaces = places.filter(function (p) { return p.typ === "misto"; });
+    function illustrationPlace(s, variant) {
+      var owner = s.puvodniSprite && placeKeys.get(s.puvodniSprite.klic);
+      if (owner) return owner;
+      if (variant) {
+        owner = places.find(function (p) { return p.nazev === LANDMARKS[variant].place && Math.hypot(p.x - s.x, p.y - s.y) < 14; });
+        if (owner) return owner;
+      }
+      var settlement = Object.hasOwn(SETTLEMENT_WIDTH, s.typ) && s.typ !== "zricenina";
+      var distance = settlement ? 14 : 5;
+      (settlement ? settlementPlaces : landmarkPlaces).forEach(function (p) {
+        var delta = Math.hypot(p.x - s.x, p.y - s.y);
+        if (delta < distance) { owner = p; distance = delta; }
+      });
+      return owner;
+    }
     Object.entries(LANDMARKS).forEach(function (entry) {
       var name = entry[0], art = entry[1], place = (M.mista || []).find(function (m) { return m.nazev === art.place; });
       if (!place) return;
@@ -496,7 +514,7 @@
         items.push([s.y, {
           n: variant || s.typ, x: s.x, y: s.y, w: source.sirka * m, minScreen: source.minNaObrazovce * m,
           ax: source.kotva[0], ay: source.kotva[1], r: s.rot || 0, f: s.zrcadlo, tmavy: source.tmavy,
-          opacity: layer ? layer.kryti : 1, symbol: si
+          opacity: layer ? layer.kryti : 1, symbol: si, place: illustrationPlace(s, variant)
         }, layerIndex]);
         return;
       }
@@ -509,6 +527,7 @@
         var painted = spr(name, s.x, s.y, size, !!s.zrcadlo, s.rot || 0, false, sp && sp.kotva, minScreen, s.m);
         if (painted) {
           painted.symbol = si;
+          painted.place = illustrationPlace(s, variant);
           painted.opacity = layer ? layer.kryti : 1;
           items.push([s.y, painted, layerIndex]);
         }
@@ -536,6 +555,7 @@
       if (!painted) return;
       var id = placeArtId(m);
       painted.generated = "misto:" + id;
+      painted.place = m;
       // Starší koncepty používaly název spritu a polohu, odlišnou pro obě zobrazení.
       var origin;
       try { origin = JSON.parse(id); } catch (_) { origin = null; }
@@ -978,7 +998,8 @@
     state.token = (state.token || 0) + 1;
     state.drawnView = null;
     var token = state.token, config = (window.SVET_PALETA || {}).viewport_sprites || {};
-    state.sprites = sprites; state.meta = META; state.W = W; state.H = H;
+    state.sprites = sprites; state.placeSprites = sprites.filter(function (s) { return s.place; });
+    state.meta = META; state.W = W; state.H = H;
     state.areas = svg._svAreas || []; state.shore = svg._svShore || [];
     state.gridSize = config.grid_px || 128; state.map = window.MontelienMapa || state.map;
     state.svg = svg; indexSprity(state);
@@ -1005,8 +1026,8 @@
     state.schedule();
   }
 
-  function hitAsset(svg, x, y, clientX, clientY) {
-    var nodes = svg.querySelectorAll("[data-asset-index]"), vector;
+  function hitAsset(svg, x, y, clientX, clientY, placeOnly) {
+    var nodes = placeOnly ? [] : svg.querySelectorAll("[data-asset-index]"), vector;
     for (var j = nodes.length - 1; j >= 0; j--) {
       var node = nodes[j], r = node.getBoundingClientRect();
       if (Number(node.getAttribute("opacity")) > 0 && r.width && r.height &&
@@ -1020,8 +1041,9 @@
       return { typ: s.n, x: s.x, y: s.y, rot: s.r, zrcadlo: s.f,
         puvodniSprite: { klic: s.generated, sirka: s.w, minNaObrazovce: s.minScreen, kotva: [s.ax,s.ay], tmavy: s.tmavy } };
     }
-    for (var i = state.sprites.length - 1; i >= 0; i--) {
-      var s = state.sprites[i], meta = state.meta[s.n];
+    var candidates = placeOnly ? state.placeSprites : state.sprites;
+    for (var i = candidates.length - 1; i >= 0; i--) {
+      var s = candidates[i], meta = state.meta[s.n];
       if (vector && s.order < Number(vector.dataset.artOrder)) return Number(vector.dataset.assetIndex);
       if (!meta || s.opacity === 0 || (state.satelliteRelief && !s.satelliteOpacity)) continue;
       var w = Math.max(s.w, s.minScreen / scale), h = w * meta.h / meta.w;
@@ -1029,9 +1051,10 @@
       var dx = x - s.x, dy = y - s.y;
       var px = (dx * cos + dy * sin) * (s.f ? -1 : 1) + w * s.ax;
       var py = dy * cos - dx * sin + h * s.ay - 2 * w / meta.w;
-      if (!anchor && s.symbol !== undefined && Math.hypot(dx, dy) * scale <= 4) anchor = s;
+      if (!placeOnly && !anchor && s.symbol !== undefined && Math.hypot(dx, dy) * scale <= 4) anchor = s;
       if (px < 0 || px >= w || py < 0 || py >= h) continue;
       var img = state.images[s.n + (s.tmavy ? "#tmavy" : "")];
+      if (placeOnly && !img) continue;
       if (img) {
         if (!state.hitPixel) {
           var canvas = document.createElement("canvas"); canvas.width = canvas.height = 1;
@@ -1044,11 +1067,13 @@
           if (!ctx.getImageData(0, 0, 1, 1).data[3]) continue;
         }
       }
-      return selection(s);
+      return placeOnly ? s.place : selection(s);
     }
     if (vector) return Number(vector.dataset.assetIndex);
     if (anchor) return selection(anchor);
   }
+
+  function hitPlace(svg, x, y) { return hitAsset(svg, x, y, 0, 0, true); }
 
   // ---------------- editor ----------------
   var VRSTVY = { pevnina: "Pobřeží a jezera", oblasti: "Oblasti (les, hory…)", reky: "Řeky", cesty: "Cesty", hranice: "Hranice", hradby: "Hradby", utesy: "Útesy", symboly: "Symboly", popisky: "Popisky a místa" };
@@ -1233,5 +1258,5 @@
       return { id: entry[0], name: entry[1].place + " – silueta", group: "Sídla", image: base + "assets/svet/" + entry[0] + ".svg" };
     }));
   }
-  window.MontelienSvet = { render: render, editor: editor, assetCatalog: assetCatalog, syncBorderBody: syncBorderBody, removeBorder: removeBorder, hitAsset: hitAsset, setSatelliteRelief: setSatelliteRelief };
+  window.MontelienSvet = { render: render, editor: editor, assetCatalog: assetCatalog, syncBorderBody: syncBorderBody, removeBorder: removeBorder, hitAsset: hitAsset, hitPlace: hitPlace, setSatelliteRelief: setSatelliteRelief };
 })();

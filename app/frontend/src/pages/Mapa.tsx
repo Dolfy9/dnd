@@ -455,6 +455,9 @@ export default function Mapa() {
           return;
         }
         if (!mer.line) {
+          const illustrated = visCur.mista && map.hasLayer(atlas) &&
+            window.MontelienSvet.hitPlace?.(svgEl, e.latlng.lng, H - e.latlng.lat);
+          if (illustrated) { openPlace(illustrated); return; }
           // klik na stát → přišpendlený highlight + karta vlevo; klik na prázdné → zrušit
           const found = !crop && pickState(e.latlng.lng, H - e.latlng.lat);
           if (found) {
