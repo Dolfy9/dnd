@@ -72,13 +72,38 @@ function localChanges(ring: Point[], original: Point[], edited: Point[], { from,
     const start = Math.floor(index), t = index - start;
     return stations[start] + (t ? t * (stations[start + 1] - stations[start]) : 0);
   };
-  const kept = unchangedVertices(base, path);
-  return kept.slice(1).flatMap(([b, q], index) => {
-    const [a, p] = kept[index];
-    if (b <= lo || a >= hi) return [];
-    const old = base.slice(Math.max(a, 0), b + 1), next = path.slice(Math.max(p, 0), q + 1);
-    if (samePath(old, next)) return [];
-    const start = locate(a), end = locate(b);
+  let prior = from;
+  const kept = unchangedVertices(base, path).map(([baseIndex, pathIndex]) => {
+    prior = Math.max(prior, locate(baseIndex));
+    return { baseIndex, pathIndex, station: prior };
+  });
+  const distinct = (a: number, b: number) => {
+    const start = kept[a].station, end = kept[b].station;
+    return end - start > epsilon && distance(pointAt(loop, start), pointAt(loop, end)) > epsilon;
+  };
+  const ranges: { left: number; right: number }[] = [];
+  for (let left = 0; left < kept.length - 1; left++) {
+    let l = left, r = left + 1;
+    const { baseIndex: a, pathIndex: p } = kept[l], { baseIndex: b, pathIndex: q } = kept[r];
+    if (b <= lo || a >= hi || samePath(base.slice(Math.max(a, 0), b + 1), path.slice(Math.max(p, 0), q + 1))) continue;
+    if (!distinct(l, r)) {
+      while (l > 0 && !distinct(l - 1, r)) l--;
+      while (r < kept.length - 1 && !distinct(l, r + 1)) r++;
+      if (l > 0) l--;
+      else if (r < kept.length - 1) r++;
+    }
+    if (!distinct(l, r)) continue;
+    while (ranges.length && l <= ranges[ranges.length - 1].right) {
+      const previous = ranges.pop()!;
+      l = Math.min(previous.left, l);
+      r = Math.max(previous.right, r);
+    }
+    ranges.push({ left: l, right: r });
+  }
+  return ranges.flatMap(({ left, right }) => {
+    const { baseIndex: a, pathIndex: p, station: start } = kept[left];
+    const { baseIndex: b, pathIndex: q, station: end } = kept[right];
+    const next = path.slice(Math.max(p, 0), q + 1);
     const interpolate = (station: number) => {
       const first = Math.max(a, 0), last = Math.min(b, base.length - 1);
       return (station - first) / (last - first || 1) * (next.length - 1);
@@ -87,7 +112,7 @@ function localChanges(ring: Point[], original: Point[], edited: Point[], { from,
     const points = normalizedPath(pathBetween(next,
       a < lo && lo > 0 ? interpolate(lo) : 0,
       b > hi && hi < base.length - 1 ? interpolate(hi) : next.length - 1));
-    if (!points.length || end < start) return [];
+    if (!points.length) return [];
     const anchors = pathBetween(loop, start, end).slice(1, -1).map(point => ({ point, ...nearest(points, point) }))
       .filter(({ gap, point }) => gap < epsilon && !replacedJoints.some(joint => distance(joint, point) < epsilon));
     const merged = points.map((point, index) => ({ point, index })).concat(anchors).sort((a, b) => a.index - b.index);
