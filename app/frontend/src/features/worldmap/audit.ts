@@ -33,6 +33,21 @@ export function ringContains(ring: Point[], [x, y]: Point) {
   return inside;
 }
 
+export function territoryRings(z: Territory): Point[][] {
+  if (Array.isArray(z.body) && z.body.length) return z.body;
+  const out: Point[][] = [];
+  for (const group of z.pas ?? []) {
+    if (!Array.isArray(group)) continue;
+    const ring = typeof group[0]?.[0] === "number" ? group as Point[] : (group as Point[][])[0];
+    if (Array.isArray(ring) && ring.length >= 3) out.push(ring);
+  }
+  return out;
+}
+
+export function territoryAt(zones: Territory[], point: Point) {
+  return zones.find(z => territoryRings(z).reduce((inside, ring) => inside !== ringContains(ring, point), false));
+}
+
 const countryByLore: Record<string, string> = {
   [MENKANT]: "Svobodné Jižní ostrovy",
   "03_Mesta/Mesto_Mictima.md": "Nöet",
