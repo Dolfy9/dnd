@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Map as MapIcon, Plus, Copy, Trash2, Search, ArrowLeft } from "lucide-react";
-import { get, post, del } from "../../../api";
+import { ApiError, get, post, del } from "../../../api";
 import { toast } from "../../../components/ui";
 import type { MapV2 } from "../../boj/model/mapV2";
 import { useAssetManifest, useTextureManifest } from "../assets/manifest";
@@ -51,6 +51,11 @@ export default function MapyIndex() {
   const [q, setQ] = useState("");
   const [delId, setDelId] = useState<string | null>(null);
   const { query, canEdit, maps } = useBattleMaps();
+  const dependencies = useQuery({
+    queryKey: ["battle-map-dependencies", delId],
+    queryFn: () => get<{ boje: { id: string; name: string }[] }>(`/api/map/bojove/${delId}/zavislosti`),
+    enabled: canEdit && !!delId, staleTime: 0,
+  });
   const [action, setAction] = useState(false);
   const [actionError, setActionError] = useState("");
   const mapy = maps.map(r => r.data);
@@ -61,7 +66,10 @@ export default function MapyIndex() {
     setAction(true);
     setActionError("");
     try { await run(); }
-    catch { setActionError(error); }
+    catch (e) {
+      setActionError(e instanceof ApiError && e.status === 409 ? e.message : error);
+      if (delId) void dependencies.refetch();
+    }
     finally { setAction(false); }
   };
   const nova = () => mutate("Mapu se nepodařilo vytvořit.", async () => {
@@ -115,12 +123,17 @@ export default function MapyIndex() {
         {!filtered.length && <p className="me-none">Žádná mapa{q ? " neodpovídá hledání" : ""}.</p>}
       </div>}
       {delId && canEdit && (
-        <EditorDialog title="Smazat mapu?" onClose={() => { if (!action) setDelId(null); }}>
-            <p>Mapa „{mapy.find((m) => m.id === delId)?.nazev}“ bude trvale odstraněna i s obrázkem. Boje, které ji používají, zůstanou, ale mapa se jim nenačte.</p>
+        <EditorDialog title="Smazat mapu?" initialFocus="[data-cancel]" onClose={() => { if (!action) setDelId(null); }}>
+            <p>Mapa „{mapy.find((m) => m.id === delId)?.nazev}“ bude trvale odstraněna i s obrázkem.</p>
+            {dependencies.isFetching && <p role="status">Ověřuji, které boje mapu používají…</p>}
+            {dependencies.isError && <p role="alert">Závislosti se nepodařilo ověřit. <button className="me-btn" onClick={() => void dependencies.refetch()}>Zkusit znovu</button></p>}
+            {!!dependencies.data?.boje.length && <><p>Nejdřív vyber jinou mapu v těchto bojích:</p>
+              <ul>{dependencies.data.boje.map(b => <li key={b.id}><Link to={`/boj?boj=${encodeURIComponent(b.id)}`}>{b.name}</Link></li>)}</ul></>}
             {actionError && <p role="alert">{actionError}</p>}
             <div className="me-modal-acts">
-              <button className="me-btn ghost" disabled={action} onClick={() => setDelId(null)}>Zrušit</button>
-              <button className="me-btn danger" disabled={action} onClick={() => smaz(delId)}><Trash2 size={15} /> Smazat</button>
+              <button data-cancel className="me-btn ghost" disabled={action} onClick={() => setDelId(null)}>Zrušit</button>
+              <button className="me-btn danger" disabled={action || dependencies.isFetching || !dependencies.isSuccess || !!dependencies.data.boje.length}
+                onClick={() => smaz(delId)}><Trash2 size={15} /> Smazat</button>
             </div>
         </EditorDialog>
       )}

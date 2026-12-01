@@ -78,6 +78,21 @@ def test_crud(editor, tmp_map):
     assert not any(x["id"] == mid for x in r.json()["bojove_mapy"])
 
 
+def test_battle_dependencies_prevent_map_deletion(editor, player, tmp_map):
+    created = editor.post("/api/battles", json={"name": "Boj s mapou", "map_ref": tmp_map})
+    assert created.status_code == 200, created.text
+    bid = created.json()["id"]
+    url = f"/api/map/bojove/{tmp_map}"
+    try:
+        assert editor.get(f"{url}/zavislosti").json() == {"boje": [{"id": bid, "name": "Boj s mapou"}]}
+        assert player.get(f"{url}/zavislosti").status_code == 403
+        assert editor.delete(url).status_code == 409
+        assert any(row["id"] == tmp_map for row in editor.get("/api/map/data").json()["bojove_mapy"])
+    finally:
+        editor.delete(f"/api/battles/{bid}")
+    assert editor.get(f"{url}/zavislosti").json() == {"boje": []}
+
+
 def test_player_filter(editor, player, tmp_map):
     mid = tmp_map
     editor.put(f"/api/map/bojove/{mid}", json={
