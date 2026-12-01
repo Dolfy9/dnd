@@ -4,6 +4,7 @@ from urllib.parse import quote
 import pytest
 from fastapi.testclient import TestClient
 
+from app import config
 from app.engine.efekty import rules_rows
 from app.ingest import rules, tcoe_pdf
 from app.main import app
@@ -65,6 +66,20 @@ def test_legacy_book_is_searchable_without_changing_default_builder(legacy_book)
     assert client.get(path + "?legacy=true").json()["polozky"][0]["key"] == "tcoe:Peace Domain"
     assert all(row["key"] != "tcoe:Peace Domain"
                for row in client.get("/api/search?q=Peace%20Domain").json()["groups"].get("Knihovna pravidel", []))
+
+
+def test_import_artifacts_are_not_public_repo_media(tmp_path, monkeypatch):
+    data = tmp_path / "app" / "data"
+    data.mkdir(parents=True)
+    monkeypatch.setattr(config, "ROOT", tmp_path)
+    monkeypatch.setattr(config, "DATA_DIR", data)
+    client = TestClient(app)
+    for name in ("tcoe.pdf", "tcoe.json", "public.pdf"):
+        (data / name).write_text("test")
+    for name in ("tcoe.pdf", "tcoe.json"):
+        assert client.get(f"/repo/app/data/{name}").status_code == 404
+    assert client.get("/repo/app/data/public.pdf").status_code == 200
+    assert client.get("/api/prirucka/legacy/tcoe.pdf").status_code == 401
 
 
 def test_pdf_import_splits_shared_pages_and_verifies_heading_order(tmp_path, monkeypatch):

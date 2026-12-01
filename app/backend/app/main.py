@@ -81,7 +81,7 @@ MEDIA_EXT = {".webp", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".json", ".pdf",
 async def repo_file(path: str, u: dict | None = Depends(security.optional)):
     p = (config.ROOT / path).resolve()
     # přílohy entit se servírují jen přes autentizované /api/media/prilohy
-    if "prilohy" in p.parts:
+    if "prilohy" in p.parts or p in {config.DATA_DIR / "tcoe.pdf", config.DATA_DIR / "tcoe.json"}:
         return JSONResponse({"chyba": "nenalezeno"}, 404)
     if config.ROOT not in p.parents or not p.is_file() or p.suffix.lower() not in MEDIA_EXT:
         return JSONResponse({"chyba": "nenalezeno"}, 404)
