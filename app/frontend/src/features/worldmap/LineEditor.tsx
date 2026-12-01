@@ -121,7 +121,7 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
       const lineColor = record.typ === "reka" ? colors.reky : record.typ === "stezka" ? "#edc276" : color;
       L.polyline(record.body.map(ll), { color: lineColor, weight: record.sirka ?? (active ? 4 : 7),
         dashArray: record.carkovana ? "8 5" : undefined, opacity: active ? 1 : .23, bubblingMouseEvents: false,
-        interactive: !activeCurve && !boxing }).addTo(group)
+        interactive: !activeCurve && !boxing && !selectingEnd }).addTo(group)
         .on("click", (e: L.LeafletMouseEvent) => {
           if (disabled) return;
           choose(i);
@@ -143,6 +143,7 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
         if (selectingEnd && !key) return;
         const marked = active && (grouping ? vertices.includes(j) : j === vertex);
         const marker = L.marker(ll(p), { draggable: !disabled && !selectingEnd && mode === "select",
+          interactive: !selectingEnd || selectingEnd[0] !== i,
           title: linked ? `Uzel ${linked}` : `Vrchol ${j+1}`,
           zIndexOffset: linked || marked ? 1600 : 1400,
           icon: L.divIcon({ className: `world-line-vertex${linked ? " shared" : ""}${marked ? " selected" : ""}`, iconSize: [15,15] }) }).addTo(group);
