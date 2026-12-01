@@ -78,6 +78,24 @@ def test_book_index_cards_are_catalog_only(kind, name, url_part, metadata):
     assert c.get(f"/api/rules/{kind}/{name}").status_code == 404
 
 
+@pytest.mark.parametrize("name,book,page", [
+    ("Deck of Many More Things", "The Book of Many Things", 51),
+    ("Deck of Wonder", "The Book of Many Things", 55),
+    ("Deck of Several Things", "Lost Laboratory of Kwalish", 53),
+])
+def test_supplemental_deck_cards_require_legacy_catalog(name, book, page):
+    params = {"q": name, "katalog": True, "zdroj": "oficialni"}
+    assert c.get("/api/rules/list/item", params=params).json()["total"] == 0
+    row, = c.get("/api/rules/list/item", params={**params, "legacy": True}).json()["items"]
+    assert row["name"] == name
+    assert row["nahledy"] == ["/repo/web/assets/index2024/karty.svg"]
+    facts = row["data"]
+    assert facts["legacy"] and facts["index_knihy"] and facts["shrnuti"]
+    assert (facts["zdroj"], facts["strana"]) == (book, page)
+    assert facts["cena"] > 0 and facts["cena_odhad"] == "rarity"
+    assert c.get("/api/rules/list/item", params={"q": name, "legacy": True}).json()["total"] == 0
+
+
 def test_class_index_agrees_across_catalog_handbook_and_details():
     catalog = c.get("/api/rules/list/class?katalog=true").json()["items"]
     handbook = c.get("/api/prirucka/povolani/prehled").json()["polozky"]

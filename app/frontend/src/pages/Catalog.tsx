@@ -66,6 +66,7 @@ function RuleDetail({ rule, row, close, prefill }: { rule: string; row: Row; clo
     {sourceName(row) && <p className="text-sm text-[var(--ink-2)]">{sourceName(row)}</p>}
     {indexCard ? <div className="space-y-3">
       <p>{BOOK_NOTICE}: <strong>{String(facts.zdroj)}</strong>{typeof facts.strana === "number" && `, str. ${facts.strana}`}.</p>
+      {typeof facts.shrnuti === "string" && <p>{facts.shrnuti}</p>}
       <dl>{fields.map(([label, value]) => <div className="flex gap-2" key={String(label)}>
         <dt className="font-semibold">{String(label)}:</dt><dd>{String(value || "—")}</dd>
       </div>)}</dl>
