@@ -11,6 +11,10 @@ function fraction(a: Point, b: Point, p: Point) {
 
 function borderShifts(base: Point[], next: Point[]): Shift[] {
   if (base === next || base.length < 2 || next.length < 2) return [];
+  const last = next.length - 1, baseLast = base.length - 1;
+  if (distance(base[0], next[last]) + distance(base[baseLast], next[0]) <
+      distance(base[0], next[0]) + distance(base[baseLast], next[last])) next = [...next].reverse();
+  if (base.length === next.length && base.every((p, i) => samePoint(p, next[i]))) return [];
   const nextIndices = new Map<string, number[]>();
   for (let i = 1; i < next.length - 1; i++) {
     const key = next[i].join(",");
