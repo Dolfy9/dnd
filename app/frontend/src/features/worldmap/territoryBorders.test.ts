@@ -1,7 +1,7 @@
 // @ts-ignore Vitest Node environment
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ringContains, type Border, type Point, type Territory } from "./audit";
+import { ringContains, territoryAt, type Border, type Point, type Territory } from "./audit";
 import { applyLineEdit, emptyDraft } from "./draft";
 import { matchTerritoryContours } from "./territoryBorders";
 import { moveVertex } from "./topology";
@@ -43,5 +43,12 @@ describe("Montelien territory contours", () => {
     const original = zone("Mönohen").body!;
     for (const point of original[0].slice(182, 236)) expect(monohen[0]).toContainEqual(point);
     expect(monohen.slice(1)).toEqual(original.slice(1));
+  });
+
+  it("picks Mönohen instead of Banerbo when a selected point changes territory in the preview", () => {
+    const point: Point = [1631,429];
+    const preview = edit(moveVertex(borders, 50, 55, [1631,421]));
+    expect(territoryAt(territories, point)?.nazev).toBe("Banerbo");
+    expect(territoryAt(preview, point)?.nazev).toBe("Mönohen");
   });
 });

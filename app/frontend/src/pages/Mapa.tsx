@@ -8,7 +8,7 @@ import { toast, confirmDialog } from "../components/ui";
 import { Layers, Map as MapIcon, MapPinPlus, PencilLine, Plus, Ruler, Search } from "lucide-react";
 import EntityPicker from "../components/EntityPicker";
 import { addWorldPlaces, type WorldPlace } from "../features/worldmap/places";
-import type { WorldGeometry } from "../features/worldmap/audit";
+import { ringContains, territoryAt, territoryRings as pasAreas, type Territory, type WorldGeometry } from "../features/worldmap/audit";
 import WorldEditor, { type WorldEditorBridge } from "../features/worldmap/WorldEditor";
 import type { GeometryChanges } from "../features/worldmap/draft";
 import { satelliteBrushImage } from "../features/worldmap/satelliteBrush";
@@ -205,36 +205,20 @@ export default function Mapa() {
       const stateHighlight = L.layerGroup().addTo(map);
       let stateTip: L.Tooltip | null = null, activeState: any = null;
       let pinnedState: any = null; // kliknutý stát drží highlight + kartu do kliku na prázdné místo
-      let stateData: any[] = [];
-      // „body" = hit-test území státu (generované, nekreslí se – _auto_body);
-      // „pas" = pásové kruhy hranic → záložní hit-test z vnějších kruhů
-      const pasAreas = (z: any): number[][][] => {
-        if (Array.isArray(z.body) && z.body.length) return z.body;
-        const out: number[][][] = [];
-        for (const g of z.pas || []) {
-          if (!Array.isArray(g)) continue;
-          const ring = typeof g[0]?.[0] === "number" ? g : g[0];
-          if (Array.isArray(ring) && ring.length >= 3) out.push(ring as number[][]);
-        }
-        return out;
-      };
+      let hoverAt: L.LatLng | null = null;
+      let stateData: Territory[] = [];
+      const baseTerritories: Territory[] = D.zeme || [];
       const ringArea = (r: number[][]) => {
         let a = 0;
         for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][0] + r[i][0]) * (r[j][1] - r[i][1]);
         return Math.abs(a / 2);
-      };
-      const inRing = (x: number, y: number, ring: number[][]) => {
-        let inside = false;
-        for (let i = 0, j = ring.length - 1; i < ring.length; j = i++)
-          if ((ring[i][1] > y) !== (ring[j][1] > y) && x < (ring[j][0] - ring[i][0]) * (y - ring[i][1]) / (ring[j][1] - ring[i][1]) + ring[i][0]) inside = !inside;
-        return inside;
       };
       // plocha území: vnější prsteny − díry (even-odd)
       const stateArea = (z: any) => {
         const rings = pasAreas(z);
         return rings.reduce((s, r, i) => {
           const p = r[0];
-          const depth = rings.reduce((d, o, j) => d + (j !== i && inRing(p[0], p[1], o) ? 1 : 0), 0);
+          const depth = rings.reduce((d, o, j) => d + (j !== i && ringContains(o, p) ? 1 : 0), 0);
           return s + ringArea(r) * (depth % 2 === 0 ? 1 : -1);
         }, 0);
       };
@@ -242,7 +226,7 @@ export default function Mapa() {
       const ZPAL0 = window.SVET_PALETA?.state_tints || [];
       const ZCOL0 = window.SVET_PALETA?.state_colors || {};
       const stateColor = (z: any) =>
-        z.barva || (z.stat === null ? "#838b8f" : (ZCOL0[z.nazev] || ZPAL0[(D.zeme || []).indexOf(z) % ZPAL0.length] || "#777"));
+        z.barva || (z.stat === null ? "#838b8f" : (ZCOL0[z.nazev] || ZPAL0[baseTerritories.findIndex(base => base.nazev === z.nazev) % ZPAL0.length] || "#777"));
       const shade = (hex: string, f: number) => {
         const n = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
         return "#" + n.map((v) => Math.round(v * f).toString(16).padStart(2, "0")).join("");
@@ -264,7 +248,10 @@ export default function Mapa() {
         if (stateTip) { map.removeLayer(stateTip); stateTip = null; }
       };
       const showState = (z: any, latlng: L.LatLng | null, pin = false) => {
-        if (activeState === z && !pin) return;
+        if (activeState === z && !pin && !!stateTip === !!latlng) {
+          if (latlng) stateTip?.setLatLng(latlng);
+          return;
+        }
         activeState = z; stateHighlight.clearLayers();
         // zvýraznění = celé území (body – stejná data jako hit-test,
         // takže svítí přesně stát pod kurzorem; jen výplň, bez obrysu)
@@ -283,18 +270,26 @@ export default function Mapa() {
         }
       };
       // hit-test: even-odd parita přes všechny prsteny státu (díry nesvítí)
-      const pickState = (x: number, y: number) =>
-        stateData.find((z) => pasAreas(z).reduce((inside, ring) => inside !== inRing(x, y, ring), false));
+      const pickState = (x: number, y: number) => territoryAt(stateData, [x, y]);
+      const updateHover = () => {
+        if (pinnedState) return;
+        const editing = editorBridge.current;
+        const canHover = !crop && (!editing || (editing.canHoverTerritories &&
+          !el.matches(".world-stamp-mode, .world-line-box-mode")));
+        const found = canHover && hoverAt && pickState(hoverAt.lng, H - hoverAt.lat);
+        if (found) showState(found, hoverAt);
+        else if (stateTip || (canHover && hoverAt && activeState)) clearState();
+      };
       map.on("mousemove", (e) => {
-        if (crop || !stateData.length || pinnedState || editorBridge.current) return;
-        const found = pickState(e.latlng.lng, H - e.latlng.lat);
-        if (found) showState(found, e.latlng); else if (activeState) clearState();
+        hoverAt = e.originalEvent.buttons ? null : e.latlng;
+        updateHover();
       });
-      el.addEventListener("mouseleave", () => { if (!pinnedState) clearState(); });
+      el.addEventListener("mouseleave", () => { hoverAt = null; if (!pinnedState) clearState(); });
 
       // --- atlas render ---
       // menší území (ostrovy, enklávy) mají u hit-testu přednost
-      stateData = (D.zeme || []).slice().sort((a: any, b: any) => stateArea(a) - stateArea(b));
+      const territoryOrder = baseTerritories.map((z, i) => ({ i, area: stateArea(z) }))
+        .sort((a, b) => a.area - b.area).map(({ i }) => i);
       const atlasPlaces = { sirka: W, vyska: H, mista: M.mista, separatePlaceLayer: true, illustratePlaces: !!satellite };
       window.MontelienSvet.render(svgEl, D, atlasPlaces, WEB);
       paintTerrain(D.pevnina, D.oblasti);
@@ -318,13 +313,21 @@ export default function Mapa() {
       const style = { pane: "world-political", interactive: false };
       let lastTerritories: WorldGeometry["zeme"];
       const paintTerritories = (zones: WorldGeometry["zeme"]) => {
-        if (!satellite || zones === lastTerritories) return;
+        if (zones === lastTerritories) return;
         lastTerritories = zones;
+        stateData = territoryOrder.map(i => zones?.[i] ?? baseTerritories[i]);
+        if (activeState && !stateTip) {
+          const shown = stateData.find(z => z.nazev === activeState.nazev);
+          if (shown && shown !== activeState) {
+            if (pinnedState) pinnedState = shown;
+            showState(shown, null, !!pinnedState);
+          }
+        }
+        if (!satellite) return;
         satTerritories.clearLayers();
-        const ordered = stateData.map(original => zones?.[(D.zeme || []).indexOf(original)] ?? original);
-        for (const [i, z] of ordered.entries()) {
+        for (const z of stateData) {
           const rings = pasAreas(z).map((r) => r.map(toLL));
-          if (rings.length) L.polygon(rings, { ...style, stroke: false, fillColor: stateColor(stateData[i]), fillOpacity: .10, fillRule: "evenodd" }).addTo(satTerritories);
+          if (rings.length) L.polygon(rings, { ...style, stroke: false, fillColor: stateColor(z), fillOpacity: .10, fillRule: "evenodd" }).addTo(satTerritories);
         }
       };
       paintTerritories(D.zeme);
@@ -349,7 +352,7 @@ export default function Mapa() {
       paintLines(D);
       let lastPlaces = M.mista;
       let previewArt = false;
-      (el as any)._previewGeometry = (changes?: GeometryChanges, places?: WorldPlace[], showArt = false) => {
+      (el as any)._previewGeometry = (changes?: GeometryChanges & Pick<WorldGeometry, "zeme">, places?: WorldPlace[], showArt = false) => {
         previewArt = showArt;
         const next = { ...D, ...changes }, records = places ?? M.mista;
         if (records !== lastPlaces) {
@@ -361,6 +364,8 @@ export default function Mapa() {
         paintTerrain(next.pevnina, next.oblasti);
         paintLines(next);
         paintTerritories(next.zeme);
+        if (editorBridge.current && pinnedState) { pinnedState = null; clearState(); }
+        updateHover();
         refreshLabels();
       };
       byName.current = {};
@@ -436,7 +441,7 @@ export default function Mapa() {
         const cx = Math.round(e.latlng.lng), cy = Math.round(H - e.latlng.lat);
         coord.textContent = `x ${cx}, y ${cy}`;
         if (editorBridge.current) {
-          const state = pickState(cx, cy);
+          const state = pickState(e.latlng.lng, H - e.latlng.lat);
           if (state) editorBridge.current.selectTerritory(state.nazev);
           return;
         }
@@ -446,7 +451,7 @@ export default function Mapa() {
         }
         if (!mer.line) {
           // klik na stát → přišpendlený highlight + karta vlevo; klik na prázdné → zrušit
-          const found = !crop && pickState(cx, cy);
+          const found = !crop && pickState(e.latlng.lng, H - e.latlng.lat);
           if (found) {
             pinnedState = found;
             showState(found, null, true);
