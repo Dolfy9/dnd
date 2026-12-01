@@ -160,10 +160,12 @@ export function joinLineEnds(lines: Border[], first: [number, number], second: [
   if (a === b || !lines[a] || !lines[b] || ![0, lines[a].body.length - 1].includes(av) ||
       ![0, lines[b].body.length - 1].includes(bv)) return lines;
   lines = identifyLines(lines);
-  const left = av === 0 ? [...lines[a].body].reverse() : [...lines[a].body];
-  const right = bv === lines[b].body.length - 1 ? [...lines[b].body].reverse() : [...lines[b].body];
-  const start = samePoint(left[left.length - 1], right[0]) ? 1 : 0;
-  const joined = { ...lines[a], id: lines[a].id ?? createId(), body: [...left, ...right.slice(start)], junctionStart: undefined, junctionEnd: undefined };
+  const left = av === 0 ? reverseLine(lines[a]) : lines[a];
+  const right = bv === lines[b].body.length - 1 ? reverseLine(lines[b]) : lines[b];
+  if (lines.some((line, i) => i !== a && i !== b &&
+      [line.junctionStart, line.junctionEnd].some(id => id && (id === left.junctionEnd || id === right.junctionStart)))) return lines;
+  const start = samePoint(left.body[left.body.length - 1], right.body[0]) ? 1 : 0;
+  const joined = { ...left, id: left.id ?? createId(), body: [...left.body, ...right.body.slice(start)], junctionEnd: right.junctionEnd };
   return lines.filter((_, i) => i !== a && i !== b).concat(joined);
 }
 
