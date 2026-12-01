@@ -6,7 +6,7 @@ import {
   Users, BookOpen, BookMarked, AlertTriangle, X, ImagePlus,
 } from "lucide-react";
 import { get, post, put, del, upload } from "../api";
-import { useApp, isEditor } from "../store";
+import { canEditInView, useApp } from "../store";
 import { PageHeader } from "../components/ui";
 
 interface Kampan {
@@ -32,8 +32,7 @@ const coverOf = (k: Kampan) => {
 };
 
 export default function Kampane() {
-  const { user } = useApp();
-  const editor = isEditor(user);
+  const editor = useApp(canEditInView);
   const nav = useNavigate();
   const qc = useQueryClient();
   const [q, setQ] = useState("");

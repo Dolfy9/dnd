@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Music2, Pencil, Play, Plus, Trash2, Youtube } from "lucide-react";
 import { del, get, put } from "../api";
-import { useApp, isEditor } from "../store";
+import { canEditInView, useApp } from "../store";
 import { Modal, confirmDialog, toast, PageHeader } from "../components/ui";
 
 interface Preset { id: string; name: string; video_id: string; list_id: string; note: string }
@@ -85,8 +85,8 @@ function PresetForm({ preset, onClose }: { preset: Preset | null; onClose: () =>
 }
 
 export default function Hudba() {
-  const { user, playMusic } = useApp();
-  const editor = isEditor(user);
+  const playMusic = useApp(s => s.playMusic);
+  const editor = useApp(canEditInView);
   const qc = useQueryClient();
   const [form, setForm] = useState<Preset | null | "new">(null);
 

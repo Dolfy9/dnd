@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { logout, useNav } from "../api";
-import { isEditor, useApp, useTheme, THEME_LABELS, MODE_LABELS, type Theme, type Mode } from "../store";
+import { canEditInView, useApp, useTheme, THEME_LABELS, MODE_LABELS, type Theme, type Mode } from "../store";
 import NewEntityDialog from "../components/NewEntityDialog";
 import type { NavSection } from "../types";
 
@@ -86,7 +86,7 @@ export default function TopBar() {
   const open = (id: string) => { window.clearTimeout(closeT.current); setOpenCat(id); };
   const close = () => { closeT.current = window.setTimeout(() => setOpenCat(""), 180); };
 
-  const editor = isEditor(user);
+  const editor = canEditInView({ user, previewPlayer });
   const active = loc.pathname === "/mapa" ? "mapa"
     : loc.pathname.startsWith("/kampane") || loc.pathname.startsWith("/boj") ? "hra"
     : loc.pathname.startsWith("/k/") ? loc.pathname.slice(3) : "";
@@ -168,7 +168,7 @@ export default function TopBar() {
         </button>
       )}
       {(user?.role === "admin") && (
-        <button className="btn btn-ghost !px-2" title={previewPlayer ? "Náhled: hráč" : "Náhled: DM"}
+        <button className="btn btn-ghost !px-2" title={previewPlayer ? "Náhled: hráč" : "Náhled: DM"} aria-label="Náhled hráče" aria-pressed={previewPlayer}
           onClick={togglePreview}>
           <Eye size={17} className={previewPlayer ? "text-[var(--accent)]" : ""} />
         </button>

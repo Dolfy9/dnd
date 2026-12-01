@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { put, upload } from "../api";
 import { Shield } from "lucide-react";
 import { PageHeader } from "../components/ui";
-import { isEditor, useApp } from "../store";
+import { canEditInView, useApp } from "../store";
 
 type Item = { id: string; nazev: string; soubor: string; znak?: string; znak_en?: string;
   vlajka?: string; vlajka_en?: string; proc?: string };
@@ -30,8 +30,7 @@ function toWebp(file: File): Promise<Blob> {
 }
 
 export default function Heraldika() {
-  const { user } = useApp();
-  const editable = isEditor(user);
+  const editable = useApp(canEditInView);
   const [data, setData] = useState<any>(null);
   const [tab, setTab] = useState<"zeme" | "mesta">("zeme");
   const [sel, setSel] = useState<Item | null>(null);

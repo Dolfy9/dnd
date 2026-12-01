@@ -5,7 +5,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import Prirucka from "./Prirucka";
 
 vi.mock("@tanstack/react-query", () => ({ useQuery: vi.fn() }));
-vi.mock("../store", () => ({ useApp: () => null, isEditor: () => false }));
+vi.mock("../store", () => ({ useApp: () => null, canEditInView: () => false }));
 
 afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); vi.clearAllMocks(); });
 
