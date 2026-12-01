@@ -468,28 +468,36 @@
         items.push([qy, spr(nm2, qx, qy, size, R2() < .5)]);
       }
     }
-    var replacements = new Set((D.symboly || []).map(function (s) { return s.puvodniSprite && s.puvodniSprite.klic; }).filter(Boolean));
-    var landmarks = new Map(), nearbyOwners = new Set();
+    var symbols = D.symboly || [];
+    var sourceKeys = new Set(symbols.map(function (s) { return s.puvodniSprite && s.puvodniSprite.klic; }).filter(Boolean));
+    var replacements = new Set(), landmarks = new Map(), illustratedPlaces = new Set();
     var places = M.mista || [], placeKeys = new Map(places.map(function (p) { return ["misto:" + placeArtId(p), p]; }));
     var settlementPlaces = places.filter(function (p) { return p.typ === "mesto" || p.typ === "sidlo"; });
     var landmarkPlaces = places.filter(function (p) { return p.typ === "misto"; });
-    var houses = /^(mesto|velkomesto|vesnice2?|pristav|kop_aram|hrad|pevnost|silueta_\w+)$/;
+    var namedPlaces = new Map();
+    var houses = /^(mesto|velkomesto|vesnice2?|pristav|kop_aram|hrad|pevnost)$/;
     var legacyPlaceKeys = new Map();
     // Starší koncepty používaly název spritu a polohu, odlišnou pro obě zobrazení.
-    if (Array.from(replacements).some(function (key) { return typeof key === "string" && !key.startsWith("misto:"); })) settlementPlaces.forEach(function (p) {
+    if (Array.from(sourceKeys).some(function (key) { return typeof key === "string" && !key.startsWith("misto:"); })) settlementPlaces.forEach(function (p) {
       var origin;
       try { origin = JSON.parse(placeArtId(p)); } catch (_) { return; }
       if (!Array.isArray(origin)) return;
       ["mesto", "velkomesto", "hrad", "pevnost", "pristav", "vesnice", "vesnice2"].forEach(function (type) {
         [origin[2] - 8, origin[2] + 6].forEach(function (y) {
           var key = [type, origin[1], y, 0].join(":");
-          if (replacements.has(key)) legacyPlaceKeys.set(key, p);
+          if (sourceKeys.has(key)) legacyPlaceKeys.set(key, p);
         });
       });
     });
+    function sourcePlace(key) { return placeKeys.get(key) || legacyPlaceKeys.get(key); }
     function illustrationPlace(s, variant, opacity) {
+      if (variant) {
+        var named = namedPlaces.get(variant);
+        if (named && opacity !== 0) illustratedPlaces.add(named);
+        return named;
+      }
       var key = s.puvodniSprite && s.puvodniSprite.klic;
-      var owner = placeKeys.get(key) || legacyPlaceKeys.get(key);
+      var owner = sourcePlace(key);
       if (owner) return owner;
       if (!s.puvodniSprite && opacity !== 0 && (!M.illustratePlaces || houses.test(s.typ))) {
         var nearest = Infinity;
@@ -499,11 +507,7 @@
             owner = p; nearest = distance;
           }
         });
-        if (owner) { nearbyOwners.add(owner); return owner; }
-      }
-      if (variant) {
-        owner = places.find(function (p) { return p.nazev === LANDMARKS[variant].place && Math.hypot(p.x - s.x, p.y - s.y) < 14; });
-        if (owner) return owner;
+        if (owner) { illustratedPlaces.add(owner); return owner; }
       }
       var settlement = Object.hasOwn(SETTLEMENT_WIDTH, s.typ) && s.typ !== "zricenina";
       var distance = settlement ? 14 : 5;
@@ -514,10 +518,11 @@
       return owner;
     }
     Object.entries(LANDMARKS).forEach(function (entry) {
-      var name = entry[0], art = entry[1], place = (M.mista || []).find(function (m) { return m.nazev === art.place; });
+      var name = entry[0], art = entry[1], place = places.find(function (m) { return m.nazev === art.place; });
       if (!place) return;
+      namedPlaces.set(name, place);
       var closest, distance = 14, sourceKey = "misto:" + placeArtId(place);
-      (D.symboly || []).forEach(function (s, i) {
+      symbols.forEach(function (s, i) {
         if (s.typ === art.type && s.puvodniSprite && s.puvodniSprite.klic === sourceKey) {
           closest = i; distance = 0;
           return;
@@ -528,12 +533,14 @@
       });
       if (closest !== undefined) landmarks.set(closest, name);
     });
-    (D.symboly || []).forEach(function (s, si) {
+    symbols.forEach(function (s, si) {
+      var source = s.puvodniSprite, sp = SPR[s.typ], variant = landmarks.get(si) || (Object.hasOwn(LANDMARKS, s.typ) ? s.typ : null);
+      var original = source && sourcePlace(source.klic);
+      if (source && source.klic && (!variant || !original || original === namedPlaces.get(variant))) replacements.add(source.klic);
       if (s.skryt) return;
       if (s.typ === "utes_velky" && (D.utesy || []).some(function (line) { return distanceToLine(s.x, s.y, line.body) < 8; })) return;
       var layerIndex = layerIds.indexOf(s.vrstva || "ilustrace"), layer = layers[layerIndex];
       if (layer && !layer.viditelna) return;
-      var source = s.puvodniSprite, sp = SPR[s.typ], variant = landmarks.get(si) || (Object.hasOwn(LANDMARKS, s.typ) ? s.typ : null);
       var opacity = layer ? layer.kryti : 1;
       if (source && META[s.typ]) {
         var m = s.m || 1;
@@ -560,9 +567,10 @@
       }
       else if (SYM[s.typ]) items.push([s.y, '<use data-asset-index="' + si + '" href="#sv-' + s.typ + '" opacity="' + (layer ? Number(layer.kryti) : 1) + '" transform="translate(' + s.x + "," + s.y + ") rotate(" + (s.rot || 0) + ") scale(" + (s.m || 1) + ')"/>', layerIndex]);
     });
-    var legacyOwners = new Set(legacyPlaceKeys.values());
+    var legacyOwners = new Set();
+    legacyPlaceKeys.forEach(function (p, key) { if (replacements.has(key)) legacyOwners.add(p); });
     if (!M.separatePlaceLayer || M.illustratePlaces) settlementPlaces.forEach(function (m) {
-      if (nearbyOwners.has(m) || legacyOwners.has(m)) return;
+      if (illustratedPlaces.has(m) || legacyOwners.has(m)) return;
       var name = m.typ === "sidlo" ? (Math.round(m.x + m.y) % 2 ? "vesnice" : "vesnice2")
         : !M.illustratePlaces ? (m.hlavni_mesto ? "velkomesto" : "mesto")
         : /^Pevnost/i.test(m.nazev) ? "pevnost" : /^Hrad/i.test(m.nazev) ? "hrad"
