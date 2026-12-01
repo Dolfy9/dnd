@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -9,7 +9,7 @@ import { Layers, Map as MapIcon, MapPinPlus, PencilLine, Plus, Ruler, Search } f
 import EntityPicker from "../components/EntityPicker";
 import { addWorldPlaces, type WorldPlace } from "../features/worldmap/places";
 import { ringContains, territoryAt, territoryRings as pasAreas, type Territory, type WorldGeometry } from "../features/worldmap/audit";
-import WorldEditor, { type WorldEditorBridge } from "../features/worldmap/WorldEditor";
+import type { WorldEditorBridge } from "../features/worldmap/WorldEditor";
 import type { GeometryChanges } from "../features/worldmap/draft";
 import { satelliteBrushImage } from "../features/worldmap/satelliteBrush";
 import "../features/worldmap/worldmap.css";
@@ -23,6 +23,7 @@ const REPO = "/repo/";
 const WEB = "/repo/web/";
 const KM_PX = 1.7;
 const SATELLITE = "Satelitní atlas";
+const WorldEditor = lazy(() => import("../features/worldmap/WorldEditor"));
 const defaultVisibility = { uzemi: true, hranice: true, mista: true, popisky: true, boje: true, oblaka: true, ilustrace: true };
 const esc = (s: any) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
@@ -100,22 +101,21 @@ export default function Mapa() {
     if (!el || mapRef.current) return;
 
     (async () => {
+      const assetV = "?t=" + Math.floor(Date.now() / 60000);
       const [M, pal, her, list] = await Promise.all([
         get<any>(`/api/map/data?mapa=${encodeURIComponent(mapId)}`),
         fetch(WEB + "assets/svet/paleta.json").then((r) => r.json()).catch(() => ({})),
         fetch(REPO + "web/docs/heraldika_index.json").then((r) => r.json()).catch(() => ({})),
         get<{ mapy: any[] }>("/api/map/list").catch(() => ({ mapy: [] })),
+        loadScript(WEB + "assets/svet_symboly.js" + assetV),
+        loadScript(WEB + "assets/svet/sprity.js" + assetV),
+        loadScript(WEB + "assets/svet.js" + assetV),
+        editor ? loadScript(WEB + "assets/leaflet/leaflet-geoman.min.js").catch(() => {}) : undefined,
       ]);
-      if (!dead) setMapList(list.mapy || []);
-      const assetV = "?t=" + Math.floor(Date.now() / 60000);
-      await loadScript(WEB + "assets/svet_symboly.js" + assetV);
-      await loadScript(WEB + "assets/svet/sprity.js" + assetV);
+      if (dead) return;
+      setMapList(list.mapy || []);
       window.SVET_PALETA = pal;
       window.MONTELIEN_HERALDIKA = her;
-      await loadScript(WEB + "assets/svet.js" + assetV);
-      // leaflet-geoman musí být načtený PŘED vznikem mapy (initHook přidá map.pm)
-      if (editor) await loadScript(WEB + "assets/leaflet/leaflet-geoman.min.js").catch(() => {});
-      if (dead) return;
 
       mapData.current = M;
       const D = { sirka: M.sirka, vyska: M.vyska, ...M.svet };
@@ -656,13 +656,13 @@ export default function Mapa() {
       )}
       <div className="flex-1 relative isolate overflow-hidden">
         <div ref={ref} className={"absolute inset-0" + (crop ? " mapa-vyrez" : "")} />
-        {atlasEditor && mapRef.current && mapData.current && <WorldEditor key={mapId} id={mapId} map={mapRef.current}
+        {atlasEditor && mapRef.current && mapData.current && <Suspense fallback={<p className="absolute right-4 top-4 z-[950] card p-3">Načítám editor…</p>}><WorldEditor key={mapId} id={mapId} map={mapRef.current}
           geo={{ sirka: mapData.current.sirka, vyska: mapData.current.vyska, ...mapData.current.svet }}
           catalog={window.MontelienSvet.assetCatalog(WEB)} preview={previewGeometry} hitAsset={hitAsset}
           places={mapData.current.mista_raw} corrections={mapData.current.presuny ?? []} bridge={editorBridge} onClose={(saved) => {
             setAtlasEditor(false);
             if (saved) window.location.reload();
-          }} />}
+          }} /></Suspense>}
         {err && <div className="absolute inset-0 flex items-center justify-center text-sm text-[#a33] font-ui p-8">Mapu se nepodařilo načíst: {err}</div>}
         {!ready && !err && <div className="absolute inset-0 flex items-center justify-center text-[var(--ink-3)] font-ui">Načítám atlas…</div>}
         {ready && !crop && (
