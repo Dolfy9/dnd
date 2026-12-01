@@ -9,6 +9,23 @@ vi.mock("../store", () => ({ useApp: () => null, isEditor: () => false }));
 
 afterEach(() => { vi.useRealTimers(); vi.clearAllMocks(); });
 
+it("opens previously saved Tasha notes with Legacy enabled", () => {
+  const notes = "mont-prirucka-anon-poznamky";
+  const section = "/prirucka/tcoe/podtridy";
+  localStorage.setItem(notes, JSON.stringify({ [section]: "Moje poznámka" }));
+  vi.mocked(useQuery).mockReturnValue({ data: { kapitoly: [] } } as ReturnType<typeof useQuery>);
+  let tree!: ReturnType<typeof create>;
+  try {
+    act(() => { tree = create(<MemoryRouter initialEntries={["/prirucka"]}>
+      <Prirucka />
+    </MemoryRouter>); });
+    expect(tree.root.findAllByType("a").map(a => a.props.href)).toContain(section + "?legacy=true");
+  } finally {
+    act(() => tree?.unmount());
+    localStorage.removeItem(notes);
+  }
+});
+
 it("marks a book-only animal in the handbook cards", () => {
   const image = "/repo/web/assets/srd/obrazky/bestiar/Netvor_Giant_Squid.webp";
   vi.mocked(useQuery).mockImplementation(({ queryKey }) => ({

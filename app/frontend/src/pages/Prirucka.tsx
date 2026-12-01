@@ -42,6 +42,8 @@ function legacyLink(path: string, legacy: boolean) {
   return `${url}${url.includes("?") ? "&" : "?"}legacy=true${anchor ? `#${anchor}` : ""}`;
 }
 
+const isTcoeSection = (path: string) => path.startsWith("/prirucka/tcoe/");
+
 /* localStorage stav per uživatel (záložky, poznámky, jazyk) */
 function useLocal<T>(key: string, init: T): [T, (v: T) => void] {
   const [v, setV] = useState<T>(() => {
@@ -450,7 +452,7 @@ function Titul({ kapitoly, ctx }: { kapitoly: Kap[]; ctx: ReturnType<typeof useP
           <div className="card p-4 font-ui text-sm">
             <h3 className="font-bold mb-2 flex items-center gap-1"><StickyNote size={14} /> Poznámky</h3>
             {notes.length ? notes.map(([url, t]) => (
-              <Link key={url} to={url} className="block py-0.5 hover:no-underline">
+              <Link key={url} to={legacyLink(url, ctx.legacy || isTcoeSection(url))} className="block py-0.5 hover:no-underline">
                 <span className="text-[11px] text-[var(--ink-3)]">{url.replace("/prirucka/", "")}</span>
                 <div className="truncate text-[var(--ink-2)]">{t}</div>
               </Link>
