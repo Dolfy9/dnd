@@ -86,3 +86,15 @@ def test_default_repair_keeps_each_northern_island(default_repair):
     parts = list(repair.polygons(old[index]))
     assert len(parts) >= 12
     assert all(result.intersection(part).area > part.area / 2 for part in parts)
+
+
+def test_default_repaired_territories_do_not_overlap_other_territories(default_repair):
+    _, (zones, _, candidates, *_) = default_repair
+    assert candidates
+    result = [repair.region(z) for z in zones]
+    for i in candidates:
+        for j, other in enumerate(result):
+            if i != j:
+                assert result[i].intersection(other).area <= 1e-6, (zones[i]["nazev"], zones[j]["nazev"])
+    by_name = {z["nazev"]: region for z, region in zip(zones, result)}
+    assert by_name["Mönohen"].intersection(by_name["Banerbo"]).area <= 1e-6

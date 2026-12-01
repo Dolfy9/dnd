@@ -135,7 +135,7 @@ def rebuild(data, places):
     while True:
         reject = {
             i for i, area in candidates.items()
-            if any(area.intersection(previous).area > min(area.area, previous.area) * .02
+            if any(area.intersection(previous).area > 1e-6
                    for j, previous in enumerate(old) if j != i and j not in candidates and previous.area)
         }
         if not reject:
