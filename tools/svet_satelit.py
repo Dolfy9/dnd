@@ -45,6 +45,14 @@ def draw_water(sea, lakes, coast_slope, coarse, middle, fine):
     return np.where(lakes[:, :, None], lake, ocean)
 
 
+def relief_light(elevation):
+    dy, dx = np.gradient(gaussian_filter(elevation, 1.3))
+    normal = np.sqrt(1 + dx * dx + dy * dy)
+    light = (.67 + .52 * dx + .54 * dy) / normal
+    pocket = np.clip((gaussian_filter(elevation, 8) - elevation) / 38, 0, .55)
+    return np.clip((light - .67) * 108 - pocket * 26, -67, 46)
+
+
 def draw_terrain():
     land = np.zeros((H, W), dtype=bool)
     lakes = np.zeros_like(land)
@@ -63,9 +71,10 @@ def draw_terrain():
     blur = lambda types, sigma: gaussian_filter(
         np.logical_or.reduce([biomes.get(t, np.zeros_like(land)) for t in types]).astype("float32"), sigma)
     forests = blur(["les", "haj", "dzungle"], 5)
-    mountains = blur(["hory", "velehory"], 12)
-    hills = blur(["kopce"], 9)
-    desert = blur(["poust"], 10)
+    forests = np.clip(forests + forests * (1 - forests) * (middle * 2.1 + fine * 1.8), 0, 1)
+    mountains = blur(["hory", "velehory"], 15)
+    hills = blur(["kopce"], 12)
+    desert = blur(["poust"], 13)
     ice = blur(["ledovec"], 8)
     ash = blur(["mrtva_zeme", "mrtvy"], 8)
     rocky = np.clip(mountains + .6 * hills, 0, 1)
@@ -77,20 +86,23 @@ def draw_terrain():
     slope = np.clip(rocky[tuple(nearest)] + .18 * middle, 0, 1)
     water = draw_water(sea, lakes, slope, coarse, middle, fine)
     snowline = np.clip((440 - Y + coarse * 100 + mountains * 100) / 315, 0, 1)
-    peaks = np.power(np.clip(1 - np.abs(middle * 2.8 + fine * .50), 0, 1), 2.4)
-    elev = (mountains * (peaks * 71 + 14) + hills * (14 + middle * 16)
-            + coarse * 10 + fine * (0.9 + mountains * 4 + forests * 1.6)
-            + grain * (.26 + .9 * forests))
-    dy, dx = np.gradient(gaussian_filter(elev, 1.2))
-    shade = np.clip((dx + dy) * 12, -59, 55) + fine * 12 + grain * 10
-    rock = np.clip(mountains * (.48 + peaks * .68), 0, 1)
-    rgb = blend(np.full((H, W, 3), [104, 115, 72], dtype="float32"),
-                [34, 68, 52], forests * (.82 + .18 * fine))
-    rgb = blend(rgb, [171, 122, 77], desert * (.88 + coarse * .21))
+    spine = 1 - np.abs(np.clip(noise(84) * 1.9 + coarse * .75, -1, 1))
+    peaks = np.clip(spine + middle * .48 + fine * .13, 0, 1) ** 3
+    drainage = np.exp(-np.abs(middle + fine * .2) * 19)
+    foothills = np.maximum(hills, gaussian_filter(mountains, 22) * .65)
+    elevation = (mountains * (peaks * 93 + 18 - drainage * 12)
+                 + foothills * (17 + middle * 20)
+                 + np.minimum(inland, 80) * .19
+                 + coarse * 19 + fine * (1 + mountains * 5 + forests * 1.2))
+    shade = relief_light(elevation) + fine * (4 + forests * 12) + grain * (2 + forests * 10)
+    rock = np.clip(mountains * (.27 + peaks * .76), 0, 1)
+    rgb = blend(np.full((H, W, 3), [112, 119, 78], dtype="float32"),
+                [47, 72, 47], forests * (.90 + .14 * fine))
+    rgb = blend(rgb, [167, 125, 81], desert * (.86 + coarse * .27 + middle * .13))
     field = biomes["pole"]
     blocks = ((X + (Y * .25)) // 9 + (Y - X * .12) // 8) % 3
     rgb = blend(rgb, [155, 137, 79], field * (.31 + blocks * .20))
-    rgb = blend(rgb, [115, 109, 97], rock)
+    rgb = blend(rgb, [147, 133, 111], rock)
     rgb = blend(rgb, [223, 235, 232], np.maximum(ice * .90,
                 np.clip(snowline + rock * (peaks - .62) * 2, 0, .92)))
     rgb = blend(rgb, [53, 48, 53], ash * .91)

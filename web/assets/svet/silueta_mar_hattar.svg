@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="448" viewBox="0 0 160 112">
+  <defs>
+    <linearGradient id="cedic" x2="1" y2=".65">
+      <stop stop-color="#9a8f80"/><stop offset=".5" stop-color="#675e60"/><stop offset="1" stop-color="#342e39"/>
+    </linearGradient>
+  </defs>
+  <path d="m5 101 38-18 65-6 44 18-27 11-64 4Z" fill="#221c26" opacity=".55"/>
+  <g stroke="#322933" stroke-width="1.6" stroke-linejoin="round">
+    <path d="m17 93 14-18 14-3 12-18 41 1 22 15 18 10 7 13-26 11-58 3Z" fill="url(#cedic)"/>
+    <path d="m23 94 23-4 6-13 13-7m24-8 2 19 15 10 19 8m-62-20-7 24m53-24 12 5 8 12" fill="none" stroke="#514855"/>
+    <path d="M57 77V36l9-12 16 5 10 16v35L74 89Z" fill="url(#cedic)"/>
+    <path d="M60 36 66 9l9-6 3 23 10 12-16 5Zm26 6 7-12 13-2 10 8v42l-11 7-19-9Z" fill="url(#cedic)"/>
+    <path d="m89 32 8-22 7 5 5 17-9 5Z" fill="#4b414e"/>
+    <path d="m28 86 9-21 9-1 11 7 6 13-15 12Zm79 0 8-22 10-4 9 8 5 16-17 12Z" fill="url(#cedic)"/>
+    <path d="m35 67 3-16 8-9 3 18 5 8-9 3Zm79 0 6-25 5-4 3 19 5 7-10 5Z" fill="#514752"/>
+    <path d="M51 88v-8l12-8 9 4v-7l11-2v9l10-2 16 11v12L76 103Z" fill="url(#cedic)"/>
+    <path d="M65 98v-9l8-8 8 4 2 12Z" fill="#2e2530"/>
+    <path d="m53 82 17-6 13 1 14-1 9 8m-77-3 14-6m76 3 11-6" stroke="#b7a38a" stroke-width="1" fill="none"/>
+    <path d="M68 45v9m10-5v9m20-13v7m4 7v7M40 75v5m85-6v5" stroke="#d7804e" stroke-width="2" stroke-linecap="round"/>
+    <path d="m68 100 14-2 13 5 8 3-14 3-14-4Z" fill="#8e786c"/>
+  </g>
+</svg>
