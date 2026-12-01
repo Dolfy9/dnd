@@ -1,4 +1,5 @@
 .world-atlas-art-only > [data-atlas-base] { display: none; }
+.world-hide-trails [data-map-trail] { display: none; }
 
 .world-pin {
   display: grid !important;

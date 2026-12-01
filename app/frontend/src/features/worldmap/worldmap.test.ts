@@ -5,10 +5,21 @@ import { addStep, applyLineEdit, applyPosition, applyTerritoryRecovery, baseSign
 import { removeVertices } from "./topology";
 
 vi.mock("leaflet", () => ({ default: {} }));
-import { placeKind, placeLabels } from "./places";
+import { placeKind, placeLabels, placeVisibleAtZoom } from "./places";
 
 describe("world markers", () => {
   const p = { nazev: "Město", typ: "mesto", x: 0, y: 0, jistota: "kanon" };
+  it("reveals major places before towns, landmarks and villages", () => {
+    const village = { ...p, typ: "sidlo" }, landmark = { ...p, typ: "misto" };
+    expect(placeVisibleAtZoom({ ...p, nazev: "Pevnost Orden", hlavni_mesto: true }, 0)).toBe(true);
+    expect(placeVisibleAtZoom({ ...p, typ: "more" }, 0)).toBe(true);
+    expect(placeVisibleAtZoom(p, 0)).toBe(false);
+    expect(placeVisibleAtZoom(p, .75)).toBe(true);
+    expect(placeVisibleAtZoom(landmark, .75)).toBe(false);
+    expect(placeVisibleAtZoom(landmark, 1.25)).toBe(true);
+    expect(placeVisibleAtZoom(village, 1.25)).toBe(false);
+    expect(placeVisibleAtZoom(village, 1.75)).toBe(true);
+  });
   it("distinguishes capitals, ports, castles and settlements", () => {
     expect(placeKind({ ...p, hlavni_mesto: true })).toBe("capital");
     expect(placeKind({ ...p, pozn: "významný přístav" })).toBe("port");

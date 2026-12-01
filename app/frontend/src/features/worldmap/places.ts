@@ -57,14 +57,19 @@ export function placeLabels(points: LabelPoint[], obstacles: Box[], width: numbe
 }
 
 const ranks: Record<string, number> = { capital: 6, castle: 5, town: 5, port: 5, landmark: 3, village: 2, territory: 1, water: 1 };
-const minZoom: Record<string, number> = { capital: 0, castle: 0, town: 0, port: 0, territory: 0, water: .45, landmark: .8, village: .9 };
+const minZoom: Record<string, number> = { capital: 0, castle: .65, town: .65, port: .65, territory: 0, water: 0, landmark: 1.15, village: 1.65 };
+export const trailMinZoom = 1.15;
+
+export function placeVisibleAtZoom(place: WorldPlace, zoom: number) {
+  return place.hlavni_mesto || zoom >= minZoom[placeKind(place)];
+}
 
 export function addWorldPlaces(map: L.Map, items: WorldPlace[], height: number, onSelect: (p: WorldPlace) => void) {
   const markers = L.layerGroup().addTo(map), labels = L.layerGroup().addTo(map);
   function makePoints(records: WorldPlace[]) { return records.map((p, id) => {
     const kind = placeKind(p), ll: L.LatLngTuple = [height - p.y, p.x];
     const pin = L.marker(ll, { icon: placeIcon(p), title: p.nazev, alt: p.nazev, zIndexOffset: kind === "village" ? 0 : 100 });
-    if (kind !== "territory") pin.addTo(markers).on("click", () => onSelect(p));
+    if (kind !== "territory") pin.on("click", () => onSelect(p));
     const text = document.createElement("span");
     text.className = `world-label-text world-label-${kind}`;
     const caption = p.popisek?.text || p.nazev;
@@ -74,7 +79,7 @@ export function addWorldPlaces(map: L.Map, items: WorldPlace[], height: number, 
     return { p, id, kind, ll, pin, text, label };
   }); }
   let points = makePoints(items);
-  let shown = true, names = true;
+  let shown = true, names = true, editing = false;
   let fitZoom = 0;
   const widths = new Map<number, [number, number]>();
   const pane = map.createPane("world-labels");
@@ -85,14 +90,24 @@ export function addWorldPlaces(map: L.Map, items: WorldPlace[], height: number, 
   map.getContainer().appendChild(measure);
   function update() {
     labels.clearLayers();
-    if (!shown || !names || !Number.isFinite(map.getZoom())) return;
-    const size = map.getSize(), zoom = map.getZoom() - fitZoom;
+    if (!shown || !Number.isFinite(map.getZoom())) return;
+    const zoom = Math.max(0, map.getZoom() - fitZoom);
+    const visible = points.filter(({ p, pin, kind }) => {
+      const show = editing || placeVisibleAtZoom(p, zoom);
+      if (kind !== "territory") {
+        if (show && !markers.hasLayer(pin)) markers.addLayer(pin);
+        else if (!show && markers.hasLayer(pin)) markers.removeLayer(pin);
+      }
+      return show;
+    });
+    if (!names) return;
+    const size = map.getSize();
     const boxes: Box[] = [], candidates: LabelPoint[] = [];
-    for (const { p, id, kind, ll, text } of points) {
+    for (const { p, id, kind, ll, text } of visible) {
       const { x, y } = map.latLngToContainerPoint(ll), radius = kind === "village" ? 8 : kind === "territory" ? 0 : 11;
       if (x < -12 || y < -12 || x > size.x + 12 || y > size.y + 12) continue;
       if (radius) boxes.push([x - radius, y - radius, x + radius, y + radius]);
-      if (p.popisek?.skryt || zoom + .01 < minZoom[kind] || (kind === "village" && p.nazev === "Sídlo (bez jména)" && !p.popisek?.text)) continue;
+      if (p.popisek?.skryt || (kind === "village" && p.nazev === "Sídlo (bez jména)" && !p.popisek?.text)) continue;
       let dimensions = widths.get(id);
       if (!dimensions) {
         measure.replaceChildren(text.cloneNode(true));
@@ -103,7 +118,7 @@ export function addWorldPlaces(map: L.Map, items: WorldPlace[], height: number, 
       candidates.push({ id, x, y, radius, w: dimensions[0], h: dimensions[1], priority: p.hlavni_mesto ? 6 : ranks[kind] });
     }
     const placed = placeLabels(candidates, boxes, size.x, size.y);
-    for (const { id, ll, text, label } of points) {
+    for (const { id, ll, text, label } of visible) {
       const box = placed.get(id);
       if (!box) continue;
       const { x, y } = map.latLngToContainerPoint(ll);
@@ -121,8 +136,9 @@ export function addWorldPlaces(map: L.Map, items: WorldPlace[], height: number, 
       points = makePoints(records);
       update();
     },
-    setVisibility(places: boolean, popisky: boolean) {
-      shown = places; names = popisky;
+    setVisibility(places: boolean, popisky: boolean, preview: boolean) {
+      if (shown === places && names === popisky && editing === preview) return;
+      shown = places; names = popisky; editing = preview;
       if (shown) markers.addTo(map); else markers.remove();
       update();
     },
