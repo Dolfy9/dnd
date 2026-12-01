@@ -14,11 +14,11 @@ function borderShifts(base: Point[], next: Point[]): Shift[] {
   const contains = (long: Point[], short: Point[]) => long.some((p, start) =>
     start + short.length <= long.length && samePoint(p, short[0]) &&
     short.every((q, i) => samePoint(q, long[start + i])));
-  if (contains(base, next) || contains(next, base)) return [];
+  const reversed = [...next].reverse();
+  if (contains(base, next) || contains(next, base) || contains(base, reversed) || contains(reversed, base)) return [];
   const last = next.length - 1, baseLast = base.length - 1;
   if (distance(base[0], next[last]) + distance(base[baseLast], next[0]) <
-      distance(base[0], next[0]) + distance(base[baseLast], next[last])) next = [...next].reverse();
-  if (contains(base, next) || contains(next, base)) return [];
+      distance(base[0], next[0]) + distance(base[baseLast], next[last])) next = reversed;
   const nextIndices = new Map<string, number[]>();
   for (let i = 1; i < next.length - 1; i++) {
     const key = next[i].join(",");
