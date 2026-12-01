@@ -107,6 +107,12 @@ def test_supplemental_deck_cards_require_legacy_catalog(name, book, page):
     ("Crystal Blade", "Fizban's Treasury of Dragons", 22, True),
     ("Portal Compass", "Sigil and the Outlands", 13, True),
     ("Manifold Tool", "Eberron: Forge of the Artificer", 112, False),
+    ("Talarith", "Boo's Astral Menagerie", 47, True),
+    ("Windskiff", "Forgotten Realms: Heroes of Faerûn", 134, False),
+    ("Gyrocopter Wonder", "Forgotten Realms: Adventures in Faerûn", 245, False),
+    ("Ythryn Mythallar", "Icewind Dale: Rime of the Frostmaiden", 316, True),
+    ("Piwafwi of Fire Resistance", "Out of the Abyss", 222, True),
+    ("Professor Orb", "Waterdeep: Dungeon of the Mad Mage", 131, True),
 ])
 def test_expanded_item_index_uses_book_metadata_and_era(name, book, page, legacy):
     params = {"q": name, "katalog": True, "zdroj": "oficialni"}
