@@ -1,5 +1,5 @@
 import { act, create } from "react-test-renderer";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { afterEach, expect, it, vi } from "vitest";
 import Prirucka from "./Prirucka";
@@ -24,6 +24,23 @@ it("opens previously saved Tasha notes with Legacy enabled", () => {
     act(() => tree?.unmount());
     localStorage.removeItem(notes);
   }
+});
+
+it("returns to the handbook cover when disabling Legacy in Tasha's chapter", () => {
+  vi.mocked(useQuery).mockReturnValue({ data: { kapitoly: [] } } as ReturnType<typeof useQuery>);
+  function Location() {
+    const { pathname, search } = useLocation();
+    return <output>{pathname + search}</output>;
+  }
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<MemoryRouter initialEntries={["/prirucka/tcoe/podtridy?legacy=true"]}>
+    <Location />
+    <Routes><Route path="/prirucka/:kap?/:sek?" element={<Prirucka />} /></Routes>
+  </MemoryRouter>); });
+  const legacy = tree.root.findByProps({ type: "checkbox", checked: true });
+  act(() => legacy.props.onChange({ target: { checked: false } }));
+  expect(tree.root.findByType("output").children).toEqual(["/prirucka"]);
+  act(() => tree.unmount());
 });
 
 it("marks a book-only animal in the handbook cards", () => {

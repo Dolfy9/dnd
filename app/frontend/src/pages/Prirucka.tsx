@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, Navigate, useLocation, useParams, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { BookOpen, ChevronLeft, ChevronRight, ChevronDown, Star, StickyNote, UserPlus, X } from "lucide-react";
 import { get } from "../api";
@@ -64,12 +64,18 @@ function usePrirucka() {
   const [poznamky, setPoznamky] = useLocal<Record<string, string>>(`${pre}-poznamky`, {});
   const [lang, setLang] = useLocal<"cs" | "en">("mont-prirucka-lang", "cs");
   const [params, setParams] = useSearchParams();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
   const legacy = params.get("legacy") === "true";
-  const setLegacy = (value: boolean) => setParams(prev => {
-    const next = new URLSearchParams(prev);
+  const setLegacy = (value: boolean) => {
+    const next = new URLSearchParams(params);
     if (value) next.set("legacy", "true"); else next.delete("legacy");
-    return next;
-  });
+    if (!value && isTcoeSection(pathname)) {
+      navigate({ pathname: "/prirucka", search: next.toString() });
+    } else {
+      setParams(next);
+    }
+  };
   const toggleZalozka = (z: Zalozka) =>
     setZalozky(zalozky.some((x) => x.url === z.url) ? zalozky.filter((x) => x.url !== z.url) : [z, ...zalozky]);
   const setPoznamka = (url: string, t: string) => {
