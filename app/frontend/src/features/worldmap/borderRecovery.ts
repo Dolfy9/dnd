@@ -145,10 +145,11 @@ export function connectBorders(borders: Border[], connections: Connection[], mak
     const line = result[index];
     const original = line.body;
     const targets = [...new Map(list.map(p => [key(p.to), p])).values()].map(({ target, to }) => {
+      if (key(original[0]) === key(to) || key(original[original.length - 1]) === key(to)) return undefined;
       const vertex = original.findIndex(point => key(point) === key(to));
       const edge = target.vertex;
       return { to, station: vertex < 0 ? edge + fraction(original[edge], original[edge + 1], to) : vertex };
-    }).sort((a, b) => b.station - a.station);
+    }).filter(p => p !== undefined).sort((a, b) => b.station - a.station);
     for (const { to, station } of targets) {
       const edge = Math.floor(station), t = station - edge;
       if (t > 0) {
@@ -255,8 +256,8 @@ export function rebuildTerritories(zones: Territory[], borders: Border[], areas:
     assigned[zones.findIndex(z => z.nazev === owners[0])].push(body);
   }
   let rebuilt: MultiPolygon[], updated: MultiPolygon[];
-  while (true) {
   const rejectedTerritories = new Set<number>();
+  while (true) {
     rebuilt = assigned.map(faces => faces.length ? clipping.union(faces) : []);
     const owned = rebuilt.flat();
     updated = old.map((parts, i) => {
@@ -267,13 +268,13 @@ export function rebuildTerritories(zones: Territory[], borders: Border[], areas:
     });
     const reject = new Set<number>();
     old.forEach((parts, i) => {
-      const coverage = parts.map(part => ({
       if (rejectedTerritories.has(i)) {
         rebuilt.forEach((result, owner) => {
           if (result.length && totalArea(clipping.intersection(parts, result)) > epsilon) reject.add(owner);
         });
         return;
       }
+      const coverage = parts.map(part => ({
         part, area: totalArea([part]), retained: totalArea(clipping.intersection([part], updated[i])),
       }));
       const original = coverage.reduce((sum, part) => sum + part.area, 0);
@@ -292,8 +293,8 @@ export function rebuildTerritories(zones: Territory[], borders: Border[], areas:
     });
     if (!reject.size) break;
     for (const i of reject) {
-      for (const face of assigned[i]) skipped.push({ point: face[0][0], labels: [zones[i].nazev],
       rejectedTerritories.add(i);
+      for (const face of assigned[i]) skipped.push({ point: face[0][0], labels: [zones[i].nazev],
         area: totalArea([face]), reason: "Obnova by nezachovala 95 % původního území nebo většinu některé jeho části" });
       assigned[i] = [];
     }
