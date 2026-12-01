@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import L from "leaflet";
 import type { Border, Point } from "./audit";
+import type { LineLayer } from "./draft";
 import { attachJunction, curveSegment, deleteLine, joinLineEnds, junctionAt, moveVertexGroup, removeVertices, reverseLine, selectVerticesInBox, simplifyLine, snapPoint, splitLine } from "./topology";
 import { atlasId } from "./editorId";
 
-export type LineLayer = "hranice" | "cesty" | "reky";
 const kinds: Record<LineLayer, [string, string][]> = {
   hranice: [["statni", "Státní hranice"]], cesty: [["cesta", "Cesta"], ["stezka", "Stezka"], ["most", "Most"]],
   reky: [["reka", "Řeka"]],
@@ -279,7 +279,7 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
           }}>Rozdělit v bodě</button>
         </div>}
         <button className="me-btn sm" disabled={disabled || mode !== "select" || grouping || vertex === undefined || !!joined || line.body.length < 3} onClick={() => {
-          edit(layer,lines.map((l,i) => i === selected ? { ...l, body: l.body.filter((_,j) => j !== vertex) } : l)); selectVertex(undefined);
+          edit(layer, removeVertices(lines, [{ line: selected!, vertex: vertex! }])); selectVertex(undefined);
         }}>Odstranit vrchol</button>
         {confirmDelete === line ? <>
           {layer === "hranice" && <small>Smaže se čára. Obrysy sousedních území zůstanou zachované.</small>}
