@@ -1,12 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { territoryAt, territoryRings, type Area, type Border, type Territory, type WorldGeometry } from "./audit";
 import { connectBorders, findBorderGaps, rebuildTerritories } from "./borderRecovery";
-import { addStep, applyLineEdit, applyTerritoryRecovery, newHistory, undo } from "./draft";
+import { addStep, applyLineEdit, applyTerritoryRecovery, newHistory, territoryRecoveryIssue, undo } from "./draft";
 import type { WorldPlace } from "./places";
 import { alignBaseLines, moveVertex, validateLines } from "./topology";
 import atlas from "../../../../../11_Mapy/svet.json";
 import labels from "../../../../../11_Mapy/mista.json";
-import type { WorldGeometry } from "./audit";
 
 const coast: Area[] = [{ typ: "pevnina", body: [[0, 0], [100, 0], [100, 100], [0, 100]] }];
 const borders: Border[] = [
@@ -111,5 +110,19 @@ describe("border recovery", () => {
     expect(undo(addStep(history, applied)).current).toBe(history.current);
     const styled = applyLineEdit(applied, source, "hranice", [...next.slice(0, 2), { ...next[2], sirka: 4 }]);
     expect(styled.territoryContours).toBe(result.territories);
+  });
+
+  it("blocks saving after a water brush stroke until the contours have been rebuilt again", () => {
+    const next = accept(borders);
+    const signature = rebuildTerritories(zones, next, coast, places);
+    const applied = applyTerritoryRecovery(newHistory().current, next, signature.territories, coast);
+    const water: Area = { typ: "jezero", stetec: true, body: [[19, 19], [23, 19], [23, 23], [19, 23]] };
+    const changed = [...coast, water];
+    const painted = { ...applied, geometry: { ...applied.geometry, pevnina: changed } };
+    expect(territoryRecoveryIssue(applied, coast)).toBeUndefined();
+    expect(territoryRecoveryIssue(painted, changed)).toContain("Pobřeží nebo voda");
+    const rebuilt = rebuildTerritories(signature.territories, next, changed, places);
+    expect(territoryAt(rebuilt.territories, [20, 20])).toBeUndefined();
+    expect(territoryRecoveryIssue(applyTerritoryRecovery(painted, next, rebuilt.territories, changed), changed)).toBeUndefined();
   });
 });

@@ -6,7 +6,7 @@ import { lineId } from "./topology";
 
 export type GeometryChanges = Pick<WorldGeometry, "symboly" | "vrstvy" | "oblasti" | "pevnina" | "hranice" | "cesty" | "reky">;
 export type LineLayer = "hranice" | "cesty" | "reky";
-export type Draft = { positions: Record<number, Point>; symbols: Record<number, Point>; notes: Record<number, string>; geometry?: GeometryChanges; placeList?: WorldPlace[]; borderSpans?: BorderSpans; territoryContours?: Territory[]; rebuiltFrom?: { borders: Border[]; territories: Territory[] }; needsTerritoryRecovery?: true };
+export type Draft = { positions: Record<number, Point>; symbols: Record<number, Point>; notes: Record<number, string>; geometry?: GeometryChanges; placeList?: WorldPlace[]; borderSpans?: BorderSpans; territoryContours?: Territory[]; rebuiltFrom?: { borders: Border[]; territories: Territory[]; coastBase?: string }; needsTerritoryRecovery?: true };
 export type History = { past: Draft[]; current: Draft; future: Draft[] };
 export const emptyDraft = (): Draft => ({ positions: {}, symbols: {}, notes: {} });
 export const newHistory = (current = emptyDraft()): History => ({ current, past: [], future: [] });
@@ -47,9 +47,19 @@ export function applyLineEdit(draft: Draft, source: { borders: Border[]; territo
   return next;
 }
 
-export function applyTerritoryRecovery(draft: Draft, borders: Border[], territories: Territory[]): Draft {
+export function applyTerritoryRecovery(draft: Draft, borders: Border[], territories: Territory[], coast?: WorldGeometry["pevnina"]): Draft {
   return { ...draft, needsTerritoryRecovery: undefined, geometry: { ...draft.geometry, hranice: borders }, territoryContours: territories,
-    borderSpans: trackBorderSpans(borders, borders, borders), rebuiltFrom: { borders, territories } };
+    borderSpans: trackBorderSpans(borders, borders, borders), rebuiltFrom: { borders, territories, coastBase: baseSignature(coast ?? []) } };
+}
+
+export function territoryRecoveryIssue(draft: Draft, coast: WorldGeometry["pevnina"]): string | undefined {
+  if (draft.needsTerritoryRecovery) {
+    return "Upravené hranice zůstaly v konceptu, ale uložený náhled území už neodpovídá mapě. Obnov území v nástroji Mezery hranic.";
+  }
+  const baseline = draft.rebuiltFrom?.coastBase;
+  if (draft.rebuiltFrom && (baseline === undefined ? draft.geometry?.pevnina : baseline !== baseSignature(coast ?? []))) {
+    return "Pobřeží nebo voda se změnily po obnově území. Před uložením znovu obnov území v nástroji Mezery hranic.";
+  }
 }
 
 export function baseSignature(value: unknown) {

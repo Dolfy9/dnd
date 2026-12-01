@@ -9,7 +9,7 @@ import "../mapeditor/editor.css";
 import "../mapeditor/editorPro.css";
 import { correctionTarget, createWorldAudit, samePoint, validateTerritoryContours } from "./audit";
 import type { Border, Correction, Point, WorldGeometry, WorldSymbol } from "./audit";
-import { addStep, applyLineEdit, applyPosition, applyTerritoryRecovery, baseSignature, dirty, emptyDraft, newHistory, persistDraft, redo, restoreDraft, undo } from "./draft";
+import { addStep, applyLineEdit, applyPosition, applyTerritoryRecovery, baseSignature, dirty, emptyDraft, newHistory, persistDraft, redo, restoreDraft, territoryRecoveryIssue, undo } from "./draft";
 import { placeArtId, placeIcon } from "./places";
 import type { WorldPlace } from "./places";
 import AssetsPanel, { atlasAssetMime, defaultArtLayer, symbolLayer } from "./AssetsPanel";
@@ -94,6 +94,8 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
   const original = selected === undefined ? undefined : placeList[selected];
   const selectedPoint: Point | undefined = original && (dragging ?? draft.positions[selected!] ?? [original.x, original.y]);
   const borders = draft.geometry?.hranice ?? source.borders;
+  const coast = draft.geometry?.pevnina ?? source.geometry.pevnina;
+  const recoveryIssue = territoryRecoveryIssue(draft, coast);
   const territories = draft.territoryContours ?? source.territories;
   const territory = country === undefined ? undefined : territories[country];
   const contourMatches = useMemo(() => matchTerritoryContours(source.territories, source.borders), [source.territories, source.borders]);
@@ -287,10 +289,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
 
   async function save() {
     if (!changed || saving) return;
-    if (draft.needsTerritoryRecovery) {
-      setError("Upravené hranice zůstaly v konceptu. Před uložením znovu obnov území v nástroji Mezery hranic.");
-      return;
-    }
+    if (recoveryIssue) return;
     setSaving(true); setError("");
     const url = `?mapa=${encodeURIComponent(id)}`;
     try {
@@ -361,13 +360,12 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
       <button className="me-btn sm" aria-label="Zpět" title="Zpět (Ctrl+Z)" disabled={saving || !history.past.length} onClick={() => setHistory(undo)}><Undo2 size={15} /></button>
       <button className="me-btn sm" aria-label="Znovu" title="Znovu (Ctrl+Y)" disabled={saving || !history.future.length} onClick={() => setHistory(redo)}><Redo2 size={15} /></button>
       <button className="me-btn sm world-command" aria-label="Rychlé příkazy" title="Rychlé příkazy (Ctrl+K)" onClick={() => setPalette(true)}><Command size={15} /></button>
-      <button className="me-btn sm primary" disabled={!changed || saving} onClick={() => void save()}><Save size={15} /> Uložit</button>
+      <button className="me-btn sm primary" disabled={!changed || saving || !!recoveryIssue} onClick={() => void save()}><Save size={15} /> Uložit</button>
       <button className="me-btn sm" aria-label="Zavřít editor" disabled={saving} onClick={() => onClose(saved)}><X size={16} /></button>
     </header>
     <div className="world-editor-rail"><ToolRail tools={tools} active={panel ? tab : ""} groups={groups} hints={hints} onPick={pickTab} /></div>
-    {(error || draft.needsTerritoryRecovery || restored.stale > 0) && <p className="world-editor-error" role="alert">
-      {error || (draft.needsTerritoryRecovery ? "Upravené hranice zůstaly v konceptu, ale uložený náhled území už neodpovídá mapě. Obnov území v nástroji Mezery hranic."
-        : `Změny neobnovené z konceptu: ${restored.stale}. Podkladová mapa se změnila nebo koncept pochází ze starší verze editoru.`)}</p>}
+    {(error || recoveryIssue || restored.stale > 0) && <p className="world-editor-error" role="alert">
+      {recoveryIssue || error || `Změny neobnovené z konceptu: ${restored.stale}. Podkladová mapa se změnila nebo koncept pochází ze starší verze editoru.`}</p>}
     {panel && <aside className="world-editor-panel" aria-label="Panel editoru atlasu">
       <header><h2>{tools.find(t => t.id === tab)?.nazev}</h2><button className="me-btn sm" aria-label="Skrýt panel" onClick={() => setPanel(false)}><X size={15} /></button></header>
       <div className="world-editor-panel-body">
@@ -380,7 +378,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
           erase={erase} setErase={setErase} pan={pan} setPan={setPan} />}
         {tab === "lines" && <LineEditor map={map} width={w} height={h} data={lineData} edit={editLine} disabled={saving} />}
         {tab === "gaps" && <BorderRecoveryPanel map={map} height={h} borders={borders}
-          coasts={draft.geometry?.pevnina ?? source.geometry.pevnina} territories={territories} places={displayedPlaces} disabled={saving}
+          coasts={coast} territories={territories} places={displayedPlaces} disabled={saving}
           accept={proposals => {
             const next = connectBorders(borders, proposals, atlasId);
             const issue = validateLines(next, alignBaseLines(next, borders), true);
@@ -391,7 +389,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
             const issue = validateTerritoryContours(zones, territories);
             if (issue) { setError(issue); return; }
             setError("");
-            setHistory(old => addStep(old, applyTerritoryRecovery(old.current, borders, zones)));
+            setHistory(old => addStep(old, applyTerritoryRecovery(old.current, borders, zones, coast)));
           }} />}
         {tab === "places" && <>
           <div className="world-tool-kicker">BODY ZÁJMU · MAPOVÉ POPISKY</div>
