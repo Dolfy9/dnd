@@ -10,6 +10,7 @@ import mimetypes
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -33,6 +34,17 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Montelien", lifespan=lifespan)
+
+
+class AtlasGZipMiddleware(GZipMiddleware):
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "http" and scope["path"] == "/api/map/data":
+            await super().__call__(scope, receive, send)
+        else:
+            await self.app(scope, receive, send)
+
+
+app.add_middleware(AtlasGZipMiddleware, minimum_size=1024, compresslevel=4)
 for r in routers:
     app.include_router(r)
 

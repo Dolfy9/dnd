@@ -35,6 +35,28 @@
   }
   function inPoly(x, y, b) { var c = false; for (var i = 0, j = b.length - 1; i < b.length; j = i++) { if (((b[i][1] > y) !== (b[j][1] > y)) && (x < (b[j][0] - b[i][0]) * (y - b[i][1]) / (b[j][1] - b[i][1]) + b[i][0])) c = !c; } return c; }
   function bbox(b) { var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; b.forEach(function (p) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); }); return [x0, y0, x1, y1]; }
+  function areaLookup(areas, bounds, cell) {
+    var grid = new Map();
+    areas.forEach(function (area) {
+      if (!area.body || area.body.length < 3) return;
+      if (!bounds.has(area.body)) bounds.set(area.body, bbox(area.body));
+      var box = bounds.get(area.body), entry = { area: area, box: box };
+      for (var y = Math.floor(box[1] / cell); y <= Math.floor(box[3] / cell); y++) {
+        for (var x = Math.floor(box[0] / cell); x <= Math.floor(box[2] / cell); x++) {
+          var key = x + "," + y, candidates = grid.get(key);
+          if (candidates) candidates.push(entry); else grid.set(key, [entry]);
+        }
+      }
+    });
+    return function (x, y) {
+      var candidates = grid.get(Math.floor(x / cell) + "," + Math.floor(y / cell));
+      if (!candidates) return;
+      for (var i = 0; i < candidates.length; i++) {
+        var entry = candidates[i], box = entry.box;
+        if (x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3] && inPoly(x, y, entry.area.body)) return entry.area;
+      }
+    };
+  }
   function boundaryDistance(x, y, b) {
     var d = Infinity;
     for (var i = 0, j = b.length - 1; i < b.length; j = i++) {
@@ -97,13 +119,16 @@
     o.push('<pattern id="sv-pp" patternUnits="userSpaceOnUse" width="512" height="512"><rect width="512" height="512" fill="#efdfb4"/><image href="' + A + 'papir.jpg" width="512" height="512" opacity=".75"/></pattern>');
     o.push('<pattern id="sv-mp" patternUnits="userSpaceOnUse" width="420" height="420"><image href="' + A + 'more.jpg" width="420" height="420"/></pattern>');
     o.push('<pattern id="sv-jp" patternUnits="userSpaceOnUse" width="420" height="420"><rect width="420" height="420" fill="' + SEA.lake + '"/><image href="' + A + 'more.jpg" width="420" height="420" opacity="' + SEA.lake_wave_opacity + '"/></pattern>');
-    var lakes = (D.pevnina || []).filter(function (s) { return s.typ === "jezero"; });
-    var coastBrush = (D.pevnina || []).filter(function (a) { return a.stetec; }).reverse();
-    var biomeBrush = (D.oblasti || []).filter(function (a) { return a.stetec; }).reverse();
-    function hitBrush(list, x, y) { return list.find(function (a) { return inPoly(x, y, a.body); }); }
+    var bounds = new WeakMap(), coasts = D.pevnina || [], biomes = D.oblasti || [], cell = Math.max(64, Math.ceil(Math.max(W, H) / 32));
+    var lakes = coasts.filter(function (s) { return s.typ === "jezero"; });
+    var coastBrush = coasts.filter(function (a) { return a.stetec; }).reverse();
+    var biomeBrush = biomes.filter(function (a) { return a.stetec; }).reverse();
+    var lakeAt = areaLookup(lakes, bounds, cell);
+    var coastBrushAt = areaLookup(coastBrush, bounds, cell);
+    var biomeBrushAt = areaLookup(biomeBrush, bounds, cell);
     function isDry(x, y) {
-      var brush = hitBrush(coastBrush, x, y);
-      return brush ? brush.typ !== "jezero" : !lakes.some(function (a) { return inPoly(x, y, a.body); });
+      var brush = coastBrushAt(x, y);
+      return brush ? brush.typ !== "jezero" : !lakeAt(x, y);
     }
     var landPaths = (D.pevnina || []).filter(function (s) { return s.typ === "pevnina" || s.typ === "ostrov"; }).map(function (s) { return pathD(s.body, true); });
     var landD = landPaths.join(" ");
@@ -194,6 +219,7 @@
     // symboly v oblastech (seřazené podle y, aby se překrývaly správně)
     var items = [], landPolys = (D.pevnina || []).filter(function (p) { return p.typ === "pevnina" || p.typ === "ostrov"; }),
       ridgeAreas = (D.oblasti || []).filter(function (a) { return a.typ === "hory" || a.typ === "velehory"; });
+    var landAt = areaLookup(landPolys, bounds, cell), ridgeAt = areaLookup(ridgeAreas, bounds, cell);
     var REL = { kaktus: .3, balvan: .45, rakos: .55, ker: .5, suchy: .8, kopec: .65, utes: .55 };
     function spr(name, x, y, w, flip, rot, tmavy, kotva, minScreen, sizeScale) {
       if (!META[name]) return "";
@@ -379,9 +405,9 @@
       for (var y = bb[1] + st * .5; y < bb[3] + st * .3; y += st * .62, row++) for (var x = bb[0] + (row % 2 ? st / 2 : 0); x < bb[2]; x += st) {
         var px = x + (R() - .5) * st * (sh ? 1.1 : .8), py = y + (R() - .5) * st * (sh ? .9 : .5);
         if (!inPoly(px, py, a.body) || !isDry(px, py)) continue;
-        var paintedBiome = hitBrush(biomeBrush, px, py);
+        var paintedBiome = biomeBrushAt(px, py);
         if (paintedBiome && (a.stetec ? paintedBiome !== a : paintedBiome.typ !== a.typ)) continue;
-        if ((a.typ === "poust" || a.typ === "ledovec") && !landPolys.some(function (p) { return inPoly(px, py, p.body); })) continue;
+        if ((a.typ === "poust" || a.typ === "ledovec") && !landAt(px, py)) continue;
         var edge = 1;
         if (forest) {
           edge = Math.max(0, Math.min(1, boundaryDistance(px, py, a.body) / (forestStyle.edge_depth || 15)));
@@ -403,14 +429,16 @@
         var seracRng = rng(619 + ai * 997), step = 58;
         for (var sy = bb[1] + step * .5; sy < bb[3]; sy += step) for (var sx = bb[0] + step * .5; sx < bb[2]; sx += step) {
           var rx = sx + (seracRng() - .5) * step * .65, ry = sy + (seracRng() - .5) * step * .55;
-          if (!inPoly(rx, ry, a.body) || !ridgeAreas.some(function (ridge) { return inPoly(rx, ry, ridge.body); }) || seracRng() > .32) continue;
+          if (!inPoly(rx, ry, a.body) || !ridgeAt(rx, ry) || seracRng() > .32) continue;
           items.push([ry, spr("seraky", rx, ry, 18 + seracRng() * 7, seracRng() < .5, (seracRng() - .5) * 8)]);
         }
       }
     });
     // řídká drobná vegetace na volné pevnině (mimo oblasti a jezera)
     if (D.rozptyl !== false) {
-      var R2 = rng(4242), land = (D.pevnina || []).filter(function (p) { return p.typ === "pevnina"; });
+      var R2 = rng(4242), mainlandAt = areaLookup(coasts.filter(function (p) { return p.typ === "pevnina"; }), bounds, cell),
+        fieldAt = areaLookup(biomes.filter(function (a) { return a.typ === "pole"; }), bounds, cell),
+        biomeAt = areaLookup(biomes.filter(function (a) { return a.typ !== "pole"; }), bounds, cell);
       var ZEL = ["zel_1", "zel_2", "zel_3", "zel_5", "zel_1", "vres", "krik_1", "krik_2", "list_2", "list_5", "kopec_3"],
         SEV = ["zel_4", "zel_6", "zel_2", "kamen_1", "kamen_3", "vres", "utes_1", "jehl_4", "krik_1", "zel_4"],
         JIH = ["kamen_2", "zel_3", "kopec_5", "utes_2"],
@@ -420,9 +448,8 @@
       for (var gy = 14; gy < H; gy += 20) for (var gx = 10; gx < W; gx += 22) {
         if (R2() > .62) continue;
         var qx = gx + (R2() - .5) * 20, qy = gy + (R2() - .5) * 16;
-        if (!land.some(function (p) { return inPoly(qx, qy, p.body); }) || !isDry(qx, qy) || hitBrush(biomeBrush, qx, qy)) continue;
-        if ((D.oblasti || []).some(function (o2) { return o2.typ === "pole" && inPoly(qx, qy, o2.body); })) continue;
-        var vO = null; (D.oblasti || []).some(function (o2) { if (o2.typ !== "pole" && inPoly(qx, qy, o2.body)) { vO = o2.typ; return true; } return false; });
+        if (!mainlandAt(qx, qy) || !isDry(qx, qy) || biomeBrushAt(qx, qy) || fieldAt(qx, qy)) continue;
+        var biome = biomeAt(qx, qy), vO = biome ? biome.typ : null;
         if (vO && vO !== "louky" && vO !== "poust") continue;
         if (qy < 400 && R2() < .6) { items.push([qy, spr(["kamen_3", "zel_4", "utes_1", "kamen_1", "zel_6"][Math.floor(R2() * 5)], qx, qy, 8 * (.8 + R2() * .4), R2() < .5)]); continue; }
         var pool = vO === "poust" ? PSK : vO === "louky" ? ZEL : qy < 520 ? (R2() < .6 ? SEV : ZEL) : qy > 950 ? (R2() < .65 ? JIH : ZEL) : (R2() < .5 ? ZEL : JIH);

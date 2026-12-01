@@ -65,6 +65,28 @@ describe("painted atlas artwork", () => {
     expect(svg.innerHTML).toMatch(/clip-path="url\(#sv-souse\)"[^>]*><path d="M5,30/);
   });
 
+  it("uses the most recent coast stroke at each terrain illustration, including across grid cells", () => {
+    const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
+    new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);
+    type Sprite = { x: number; y: number };
+    const svg = { innerHTML: "", setAttribute() {} } as { _svSpriteState?: { sprites: Sprite[] } };
+    const { render } = renderer.MontelienSvet as { render: (element: typeof svg, geometry: object, places: object, root: string) => void };
+    const body = [[48, 48], [188, 48], [188, 188], [48, 188]];
+    const base = { sirka: 256, vyska: 256, rozptyl: false, oblasti: [{ typ: "les", body }] };
+    const land = { typ: "pevnina", body };
+    const wet = { typ: "jezero", stetec: true, body };
+    const dry = { ...land, stetec: true };
+    const sprites = (pevnina: object[]) => {
+      render(svg, { ...base, pevnina }, {}, "/");
+      return svg._svSpriteState!.sprites.map(({ x, y }) => [x, y]);
+    };
+    const forest = sprites([land]);
+    expect(forest.some(([x]) => x < 64)).toBe(true);
+    expect(forest.some(([x]) => x > 128)).toBe(true);
+    expect(sprites([land, wet, dry])).toEqual(forest);
+    expect(sprites([land, dry, wet])).toEqual([]);
+  });
+
   it("renders editable line width and dashed style", () => {
     const renderer = { SVET_PALETA: JSON.parse(read("svet/paleta.json")) } as Record<string, unknown>;
     new Function("window", "Image", "requestAnimationFrame", ["svet_symboly.js", "svet/sprity.js", "svet.js"].map(read).join("\n"))(renderer, class {}, () => 0);
