@@ -1,6 +1,6 @@
 /* /boj/mapy — přehled bojových map: karty s náhledy, hledání, nová, duplikovat, smazat. */
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Map as MapIcon, Plus, Copy, Trash2, Search, ArrowLeft } from "lucide-react";
 import { get, post, del } from "../../../api";
@@ -9,6 +9,39 @@ import type { MapV2 } from "../../boj/model/mapV2";
 import { useAssetManifest, useTextureManifest } from "../assets/manifest";
 import { setManifests } from "../../boj/components/MapV2Layers";
 import { MapPreview } from "./MapPreview";
+import { isEditor, useApp } from "../../../store";
+import { EditorDialog } from "./EditorChrome";
+import { playerPreviewMap } from "../state/editorUx";
+
+function useBattleMaps() {
+  const { user, previewPlayer } = useApp();
+  const canEdit = isEditor(user) && !previewPlayer;
+  const query = useQuery({
+    queryKey: ["map-data", user?.id, canEdit],
+    queryFn: () => get<{ bojove_mapy: { id: string; data: MapV2 }[] }>("/api/map/data"),
+  });
+  const maps = query.data?.bojove_mapy ?? [];
+  return { query, canEdit, maps: canEdit ? maps : maps.map(m => ({ ...m, data: playerPreviewMap(m.data, true) })) };
+}
+
+function BattleMapsStatus({ loading, retry }: { loading?: boolean; retry: () => void }) {
+  return loading ? <p className="me-none" role="status">Načítám bojové mapy…</p> :
+    <div className="me-none" role="alert">Bojové mapy se nepodařilo načíst. <button className="me-btn" onClick={retry}>Zkusit znovu</button></div>;
+}
+
+export function BattleMapViewer() {
+  const { id } = useParams();
+  const { query, maps } = useBattleMaps();
+  const assets = useAssetManifest(), textures = useTextureManifest();
+  useEffect(() => { if (assets.data && textures.data) setManifests(assets.data, textures.data); }, [assets.data, textures.data]);
+  const map = maps.find(m => m.id === id)?.data;
+  return <main className="me-index">
+    <Link className="me-btn" to="/boj/mapy">Zpět na bojové mapy</Link>
+    {query.isPending || query.isError ? <BattleMapsStatus loading={query.isPending} retry={() => void query.refetch()} /> :
+      map ? <><h1>{map.nazev}</h1><MapPreview map={map} /></> :
+        <h1 role="alert">Mapa nenalezena</h1>}
+  </main>;
+}
 
 export default function MapyIndex() {
   const nav = useNavigate();
@@ -17,26 +50,36 @@ export default function MapyIndex() {
   useEffect(() => { if (assets.data && textures.data) setManifests(assets.data, textures.data); }, [assets.data, textures.data]);
   const [q, setQ] = useState("");
   const [delId, setDelId] = useState<string | null>(null);
-  const { data } = useQuery({ queryKey: ["map-data"], queryFn: () => get<any>("/api/map/data") });
-  const mapy: MapV2[] = (data?.bojove_mapy || []).map((r: any) => r.data);
+  const { query, canEdit, maps } = useBattleMaps();
+  const [action, setAction] = useState(false);
+  const [actionError, setActionError] = useState("");
+  const mapy = maps.map(r => r.data);
   const filtered = mapy.filter((m) => !q || (m.nazev || "").toLowerCase().includes(q.toLowerCase()));
 
-  const nova = async () => {
+  const mutate = async (error: string, run: () => Promise<void>) => {
+    if (!canEdit || action) return;
+    setAction(true);
+    setActionError("");
+    try { await run(); }
+    catch { setActionError(error); }
+    finally { setAction(false); }
+  };
+  const nova = () => mutate("Mapu se nepodařilo vytvořit.", async () => {
     const r = await post<any>("/api/map/bojove", { nazev: `Nová mapa ${mapy.length + 1}` });
     qc.invalidateQueries({ queryKey: ["map-data"] });
     nav(`/boj/mapa/${r.id}`);
-  };
-  const dupl = async (id: string) => {
+  });
+  const dupl = (id: string) => mutate("Mapu se nepodařilo duplikovat.", async () => {
     await post(`/api/map/bojove/${id}/duplikat`, {});
     qc.invalidateQueries({ queryKey: ["map-data"] });
     toast("Mapa duplikována", "ok");
-  };
-  const smaz = async (id: string) => {
+  });
+  const smaz = (id: string) => mutate("Mapu se nepodařilo smazat.", async () => {
     await del(`/api/map/bojove/${id}`);
     qc.invalidateQueries({ queryKey: ["map-data"] });
     setDelId(null);
     toast("Mapa smazána", "ok");
-  };
+  });
 
   return (
     <div className="me-index">
@@ -45,8 +88,10 @@ export default function MapyIndex() {
         <h1><MapIcon size={20} /> Bojové mapy</h1>
         <span className="me-sp" />
         <div className="me-search"><Search size={15} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Hledat mapu…" /></div>
-        <button className="me-btn primary" onClick={nova}><Plus size={16} /> Nová mapa</button>
+        {canEdit && <button className="me-btn primary" disabled={action || !query.isSuccess} onClick={nova}><Plus size={16} /> Nová mapa</button>}
       </header>
+      {actionError && !delId && <p className="me-none" role="alert">{actionError}</p>}
+      {query.isPending || query.isError ? <BattleMapsStatus loading={query.isPending} retry={() => void query.refetch()} /> :
       <div className="me-grid">
         {filtered.map((m) => {
           const W = m.mrizka?.[0]?.length || 1, H = m.mrizka?.length || 1;
@@ -59,27 +104,25 @@ export default function MapyIndex() {
                 <Link to={`/boj/mapa/${m.id}`} className="me-card-name">{m.nazev}</Link>
                 <div className="me-card-meta">{W}×{H} · {m.podklad || "—"}{(m.steny?.length ? ` · ${m.steny.length} zdí` : "")}{(m.objekty?.length ? ` · ${m.objekty.length} obj.` : "")}</div>
                 <div className="me-card-acts">
-                  <Link className="me-btn sm" to={`/boj/mapa/${m.id}`}>Upravit</Link>
-                  <button className="me-btn sm ghost" title="Duplikovat" onClick={() => dupl(m.id)}><Copy size={14} /></button>
-                  <button className="me-btn sm ghost danger" title="Smazat" onClick={() => setDelId(m.id)}><Trash2 size={14} /></button>
+                  <Link className="me-btn sm" to={`/boj/mapa/${m.id}`}>{canEdit ? "Upravit" : "Prohlédnout"}</Link>
+                  {canEdit && <><button className="me-btn sm ghost" title="Duplikovat" disabled={action} onClick={() => dupl(m.id)}><Copy size={14} /></button>
+                  <button className="me-btn sm ghost danger" title="Smazat" disabled={action} onClick={() => { setActionError(""); setDelId(m.id); }}><Trash2 size={14} /></button></>}
                 </div>
               </div>
             </div>
           );
         })}
         {!filtered.length && <p className="me-none">Žádná mapa{q ? " neodpovídá hledání" : ""}.</p>}
-      </div>
-      {delId && (
-        <div className="me-modal-back" onClick={() => setDelId(null)}>
-          <div className="me-modal" onClick={(e) => e.stopPropagation()}>
-            <h3>Smazat mapu?</h3>
+      </div>}
+      {delId && canEdit && (
+        <EditorDialog title="Smazat mapu?" onClose={() => { if (!action) setDelId(null); }}>
             <p>Mapa „{mapy.find((m) => m.id === delId)?.nazev}“ bude trvale odstraněna i s obrázkem. Boje, které ji používají, zůstanou, ale mapa se jim nenačte.</p>
+            {actionError && <p role="alert">{actionError}</p>}
             <div className="me-modal-acts">
-              <button className="me-btn ghost" onClick={() => setDelId(null)}>Zrušit</button>
-              <button className="me-btn danger" onClick={() => smaz(delId)}><Trash2 size={15} /> Smazat</button>
+              <button className="me-btn ghost" disabled={action} onClick={() => setDelId(null)}>Zrušit</button>
+              <button className="me-btn danger" disabled={action} onClick={() => smaz(delId)}><Trash2 size={15} /> Smazat</button>
             </div>
-          </div>
-        </div>
+        </EditorDialog>
       )}
     </div>
   );

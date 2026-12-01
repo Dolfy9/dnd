@@ -65,7 +65,11 @@ export function canTogglePanel(target: EventTarget | null): boolean {
 }
 
 export function playerPreviewMap(map: MapV2, enabled: boolean): MapV2 {
-  return enabled ? {...map,objekty:map.objekty?.filter(o => !o.dmOnly),kresby:map.kresby?.filter(o => !o.dmOnly),poznamky:[]} : map;
+  return enabled ? {
+    ...map, objekty: map.objekty?.filter(o => !o.dmOnly), kresby: map.kresby?.filter(o => !o.dmOnly),
+    svetla: map.svetla?.filter(o => !o.dmOnly),
+    steny: map.steny?.map(w => w.typ === "secret" ? { ...w, typ: "wall" } : w), poznamky: [],
+  } : map;
 }
 
 export function liveSelection<T extends {kind: string; id: string}>(map: MapV2, selection: T[]): T[] {

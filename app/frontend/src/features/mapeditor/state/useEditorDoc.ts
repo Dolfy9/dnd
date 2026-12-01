@@ -11,6 +11,10 @@ export function useEditorDoc(id: string | undefined) {
   const [map, setMap] = useState<MapV2 | null>(null);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
+  const saveActive = useRef(false);
+  const [saveError, setSaveError] = useState(false);
+  const [loadState, setLoadState] = useState<"loading" | "missing" | "error" | "ready">("loading");
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [restoring, setRestoring] = useState<MapV2 | null>(null);
   const undoRef = useRef<MapV2[]>([]);
   const redoRef = useRef<MapV2[]>([]);
@@ -20,15 +24,18 @@ export function useEditorDoc(id: string | undefined) {
 
   useEffect(() => {
     if (!id) return;
+    setLoadState("loading");
     let cancelled = false;
     Promise.all([get<any>("/api/map/data"), fetchAssetManifest()]).then(([d, assets]) => {
       if (cancelled) return;
       assetsRef.current = assets;
       const m = (d.bojove_mapy || []).find((r: any) => r.id === id)?.data;
-      if (!m) { toast("Mapa nenalezena", "err"); return; }
+      if (!m) { setLoadState("missing"); return; }
       const mm = migrateMap(m, assets);
       setMap(mm);
-      const draft = localStorage.getItem(DRAFT(id));
+      setLoadState("ready");
+      let draft: string | null = null;
+      try { draft = localStorage.getItem(DRAFT(id)); } catch { /* */ }
       if (draft) {
         try {
           const dd = JSON.parse(draft);
@@ -37,9 +44,9 @@ export function useEditorDoc(id: string | undefined) {
           if (dm?.id === id && JSON.stringify(migrateMap(dm, assets)) !== JSON.stringify(mm)) setRestoring({ ...(dd.ts ? { ts: dd.ts } : {}), ...dm } as any);
         } catch { /* */ }
       }
-    }).catch((e) => toast(String(e.message || e), "err"));
+    }).catch(() => { if (!cancelled) setLoadState("error"); });
     return () => { cancelled = true; };
-  }, [id]);
+  }, [id, loadAttempt]);
 
   /** Mutace s undo snapshotem + autosave draftu. */
   const push = useCallback((fn: (m: MapV2) => void) => {
@@ -66,14 +73,24 @@ export function useEditorDoc(id: string | undefined) {
   }, []);
 
   const save = useCallback(async () => {
-    if (!mapRef.current || !id) return;
+    const snapshot = mapRef.current;
+    if (!snapshot || !id || saveActive.current) return false;
+    saveActive.current = true;
     setSaving(true);
+    setSaveError(false);
     try {
-      await put(`/api/map/bojove/${id}`, mapRef.current);
-      localStorage.removeItem(DRAFT(id));
+      await put(`/api/map/bojove/${id}`, snapshot);
+      if (mapRef.current !== snapshot) return false;
+      try { localStorage.removeItem(DRAFT(id)); } catch { /* */ }
       setDirty(false); toast("Mapa uložena", "ok");
-    } catch (e: any) { toast("Uložení selhalo: " + (e.message || e), "err"); }
-    setSaving(false);
+      return true;
+    } catch {
+      setSaveError(true);
+      return false;
+    } finally {
+      saveActive.current = false;
+      setSaving(false);
+    }
   }, [id]);
 
   const restoreDraft = useCallback((yes: boolean) => {
@@ -99,6 +116,7 @@ export function useEditorDoc(id: string | undefined) {
     return () => window.removeEventListener("beforeunload", f);
   }, [dirty]);
 
-  return { map, setMap, mapRef, push, live, undo, redo, save, dirty, saving, restoring, restoreDraft,
+  return { map, setMap, mapRef, push, live, undo, redo, save, dirty, saving, saveError, loadState,
+           retryLoad: () => setLoadAttempt(i => i + 1), restoring, restoreDraft,
            canUndo: () => undoRef.current.length > 0, canRedo: () => redoRef.current.length > 0, undoRef, redoRef };
 }
