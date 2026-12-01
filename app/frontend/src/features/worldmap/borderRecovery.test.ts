@@ -4,6 +4,9 @@ import { connectBorders, findBorderGaps, rebuildTerritories } from "./borderReco
 import { addStep, applyLineEdit, applyTerritoryRecovery, newHistory, undo } from "./draft";
 import type { WorldPlace } from "./places";
 import { alignBaseLines, validateLines } from "./topology";
+import atlas from "../../../../../11_Mapy/svet.json";
+import labels from "../../../../../11_Mapy/mista.json";
+import type { WorldGeometry } from "./audit";
 
 const coast: Area[] = [{ typ: "pevnina", body: [[0, 0], [100, 0], [100, 100], [0, 100]] }];
 const borders: Border[] = [
@@ -11,8 +14,8 @@ const borders: Border[] = [
   { body: [[50, 70], [50, 100]], pozn: "hranice Levá / Pravá" },
 ];
 const zones: Territory[] = [
-  { nazev: "Levá", body: [[[0, 0], [45, 0], [45, 100], [0, 100]], [[110, 0], [120, 0], [115, 10]]] },
-  { nazev: "Pravá", body: [[[45, 0], [100, 0], [100, 100], [45, 100]]] },
+  { nazev: "Levá", body: [[[0, 0], [48, 0], [48, 100], [0, 100]], [[110, 0], [120, 0], [115, 10]]] },
+  { nazev: "Pravá", body: [[[48, 0], [100, 0], [100, 100], [48, 100]]] },
 ];
 const places: WorldPlace[] = [
   { nazev: "Levá", typ: "zeme", jistota: "kanon", x: 30, y: 40 },
@@ -24,6 +27,30 @@ const accept = (input: Border[]) => {
 };
 
 describe("border recovery", () => {
+  it("keeps Zairam and flags incomplete coverage after accepting all default atlas proposals", () => {
+    const { hranice, pevnina, zeme } = atlas as unknown as Required<WorldGeometry>;
+    const proposals = findBorderGaps(hranice, pevnina).connections;
+    let id = 0;
+    const next = connectBorders(hranice, proposals, () => `test-${++id}`);
+    const result = rebuildTerritories(zeme, next, pevnina, labels.mista);
+    const index = zeme.findIndex(z => z.nazev === "Zairam");
+    expect(result.territories[index]).toBe(zeme[index]);
+    expect(result.skipped).toContainEqual(expect.objectContaining({ labels: ["Zairam"], reason: expect.stringContaining("95 %") }));
+  });
+
+  it("flags the rebuilt territory if it would lose a small component despite high total coverage", () => {
+    const island: Area = { typ: "ostrov", body: [[105, 30], [108, 30], [108, 33], [105, 33]] };
+    const small = [[106, 30], [109, 30], [109, 33], [106, 33]] as Border["body"];
+    const existing: Territory[] = [
+      { nazev: "Levá", body: [[[0, 0], [50, 0], [50, 100], [0, 100]], small] },
+      { nazev: "Pravá", body: [[[50, 0], [100, 0], [100, 100], [50, 100]]] },
+    ];
+    const result = rebuildTerritories(existing, accept(borders), [...coast, island], [
+      ...places, { ...places[1], x: 107, y: 31 },
+    ]);
+    expect(territoryAt(result.territories, [107, 31])?.nazev).toBe("Levá");
+    expect(result.skipped.some(face => face.labels.includes("Pravá") && face.reason)).toBe(true);
+  });
   it("proposes a bridge between open ends, then creates a connected editable boundary", () => {
     const gaps = findBorderGaps(borders, coast);
     expect(gaps.ends.map(e => e.point)).toEqual([[50, 30], [50, 70]]);
@@ -44,7 +71,7 @@ describe("border recovery", () => {
     expect(open.territories).toEqual(zones);
     const closed = rebuildTerritories(zones, accept(borders), coast, places);
     expect(closed.rebuilt).toBe(2);
-    expect(territoryAt(closed.territories, [48, 50])?.nazev).toBe("Levá");
+    expect(territoryAt(closed.territories, [49, 50])?.nazev).toBe("Levá");
     expect(territoryAt(closed.territories, [52, 50])?.nazev).toBe("Pravá");
     expect(territoryAt(closed.territories, [115, 2])?.nazev).toBe("Levá");
   });
@@ -53,7 +80,7 @@ describe("border recovery", () => {
     const result = rebuildTerritories(zones, accept(borders), coast, places.slice(0, 1));
     expect(result.rebuilt).toBe(1);
     expect(result.skipped).toHaveLength(1);
-    expect(territoryAt(result.territories.slice(1), [48, 50])).toBeUndefined();
+    expect(territoryAt(result.territories.slice(1), [49, 50])).toBeUndefined();
     expect(territoryAt(result.territories.slice(1), [52, 50])?.nazev).toBe("Pravá");
     expect(territoryRings(result.territories[0])).toHaveLength(2);
   });

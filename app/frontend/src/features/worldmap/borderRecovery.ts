@@ -237,16 +237,28 @@ export function rebuildTerritories(zones: Territory[], borders: Border[], areas:
       return [...rebuilt[i], ...remaining];
     });
     const reject = new Set<number>();
-    old.forEach((parts, i) => parts.forEach(part => {
-      if (totalArea(clipping.intersection([part], updated[i])) > epsilon) return;
+    old.forEach((parts, i) => {
+      const coverage = parts.map(part => ({
+        part, area: totalArea([part]), retained: totalArea(clipping.intersection([part], updated[i])),
+      }));
+      const original = coverage.reduce((sum, part) => sum + part.area, 0);
+      const retained = coverage.reduce((sum, part) => sum + part.retained, 0);
+      const lowCoverage = retained + epsilon < original * .95;
+      const atRisk = coverage.filter(part => part.area > epsilon &&
+        (part.retained <= part.area / 2 || lowCoverage && part.retained + epsilon < part.area));
+      if (!atRisk.length) return;
+      if (assigned[i].length) {
+        reject.add(i);
+        return;
+      }
       rebuilt.forEach((result, owner) => {
-        if (result.length && (i === owner || totalArea(clipping.intersection([part], result)) > epsilon)) reject.add(owner);
+        if (result.length && atRisk.some(({ part }) => totalArea(clipping.intersection([part], result)) > epsilon)) reject.add(owner);
       });
-    }));
+    });
     if (!reject.size) break;
     for (const i of reject) {
       for (const face of assigned[i]) skipped.push({ point: face[0][0], labels: [zones[i].nazev],
-        area: totalArea([face]), reason: "Obnova by odstranila původní část území" });
+        area: totalArea([face]), reason: "Obnova by nezachovala 95 % původního území nebo většinu některé jeho části" });
       assigned[i] = [];
     }
   }
