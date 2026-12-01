@@ -75,6 +75,7 @@ function CharacterWizard({ draftKey, sp }: { draftKey: string; sp: URLSearchPara
   const spQ = useObsah("species");
   const clQ = useObsah("class");
   const bgQ = useObsah("background");
+  const backgroundReady = !d.pozadi || bgQ.isSuccess;
   const ftQ = useObsah("feat");
   const items = (x: any): ObsahItem[] => (x?.items || x || []);
 
@@ -129,8 +130,7 @@ function CharacterWizard({ draftKey, sp }: { draftKey: string; sp: URLSearchPara
     o.featy = (d.featy || []).map((f: any) => (typeof f === "object" ? f : { nazev: f }));
     o.kouzla = (d.kouzla || []).map((k: any) => (typeof k === "object" ? k : { nazev: k }));
     return o;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [d]);
+  }, [d, pozadiAtributy]);
 
   /* živý náhled – debounce nad finálními daty (pravý panel mini-sheetu) */
   useEffect(() => {
@@ -186,6 +186,7 @@ function CharacterWizard({ draftKey, sp }: { draftKey: string; sp: URLSearchPara
   };
 
   const spocitej = async () => {
+    if (!backgroundReady) return;
     setBusy(true);
     try { setNahled(await post("/api/postava/nahled", { data: finalData })); }
     catch (e) { toast(e instanceof Error ? e.message : "Náhled selhal", "err"); }
@@ -193,7 +194,7 @@ function CharacterWizard({ draftKey, sp }: { draftKey: string; sp: URLSearchPara
   };
 
   const vytvor = async () => {
-    if (!krokValid(0)) return;
+    if (!krokValid(0) || !backgroundReady) return;
     setBusy(true);
     try {
       const r = await post<{ ok: boolean; url: string }>("/api/entities", {
@@ -431,7 +432,10 @@ function CharacterWizard({ draftKey, sp }: { draftKey: string; sp: URLSearchPara
 
         {krok === 9 && <>
           <div className="flex gap-2 mb-2">
-            <button className="btn" onClick={spocitej} disabled={busy}>{busy ? "…" : "Spočítat náhled"}</button>
+            <button className="btn" onClick={spocitej} disabled={busy || !backgroundReady}>{busy ? "…" : "Spočítat náhled"}</button>
+            {!backgroundReady && (bgQ.isError
+              ? <p role="alert">Pozadí se nepodařilo načíst. <button className="btn" onClick={() => void bgQ.refetch()}>Zkusit znovu</button></p>
+              : <p role="status">Načítám pravidla pro pozadí…</p>)}
           </div>
           {nahled && (
             <div className="card-in text-[13px]">
@@ -491,7 +495,7 @@ function CharacterWizard({ draftKey, sp }: { draftKey: string; sp: URLSearchPara
         <button className="btn" onClick={back} disabled={krok === 0}>← Zpět</button>
         {krok < KROKY.length - 1
           ? <button className="btn btn-primary" onClick={next} disabled={!krokValid(krok)}>Další →</button>
-          : <button className="btn btn-primary" onClick={vytvor} disabled={busy || !krokValid(0)}>Vytvořit postavu</button>}
+          : <button className="btn btn-primary" onClick={vytvor} disabled={busy || !krokValid(0) || !backgroundReady}>Vytvořit postavu</button>}
       </div>
     </div>
   );
