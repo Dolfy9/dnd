@@ -53,6 +53,9 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
   }
   useEffect(() => {
     const group = L.layerGroup().addTo(map);
+    let releaseWithAlt = false;
+    const rememberAlt = (event: MouseEvent) => { releaseWithAlt = event.altKey; };
+    document.addEventListener("mouseup", rememberAlt, true);
     const color = colors[layer], container = map.getContainer();
     const ll = ([x,y]: Point): L.LatLngTuple => [height-y,x];
     const pt = (p: L.LatLng): Point => [Math.max(0, Math.min(width-1, Math.round(p.lng))), Math.max(0, Math.min(height-1, Math.round(height-p.lat)))];
@@ -153,10 +156,11 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
           if (grouping) setVertices(old => old.includes(j) ? old.filter(k => k !== j) : [...old, j]);
           choose(i,j);
         });
-        marker.on("dragend", (event: L.LeafletEvent) => {
+        marker.on("dragstart", () => { releaseWithAlt = false; });
+        marker.on("dragend", () => {
           choose(i,j);
           const raw = pt(marker.getLatLng());
-          const target = (event as unknown as { originalEvent?: MouseEvent }).originalEvent?.altKey ? raw : snapPoint(raw, lines, { line: i, vertex: j });
+          const target = releaseWithAlt ? raw : snapPoint(raw, lines, { line: i, vertex: j }, 8 / map.getZoomScale(map.getZoom(), 0));
           edit(layer, moveVertexGroup(lines,i,j,vertices,target,[width-1,height-1]));
         });
       });
@@ -164,6 +168,7 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
     return () => {
       map.off("click", add); map.off("mousedown", boxBegin); map.off("mousemove", boxMove); map.off("mouseup", boxEnd);
       map.off("mousemove", previewCurve); group.remove(); container.classList.remove("world-stamp-mode");
+      document.removeEventListener("mouseup", rememberAlt, true);
       if (restorePan) map.dragging.enable();
       if (boxing) container.classList.remove("world-line-box-mode");
     };
