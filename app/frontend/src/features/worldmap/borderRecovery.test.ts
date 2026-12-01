@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { territoryAt, territoryRings, type Area, type Border, type Territory } from "./audit";
+import { territoryAt, territoryRings, type Area, type Border, type Territory, type WorldGeometry } from "./audit";
 import { connectBorders, findBorderGaps, rebuildTerritories } from "./borderRecovery";
 import { addStep, applyLineEdit, applyTerritoryRecovery, newHistory, undo } from "./draft";
 import type { WorldPlace } from "./places";
@@ -32,7 +32,8 @@ describe("border recovery", () => {
     const proposals = findBorderGaps(hranice, pevnina).connections;
     let id = 0;
     const next = connectBorders(hranice, proposals, () => `test-${++id}`);
-    const result = rebuildTerritories(zeme, next, pevnina, labels.mista);
+    expect(validateLines(next, alignBaseLines(next, hranice), true)).toBeUndefined();
+    const result = rebuildTerritories(zeme, next, pevnina, labels.mista.map(({ nazev, typ, x, y }) => ({ nazev, typ, x, y, jistota: "kanon" })));
     const index = zeme.findIndex(z => z.nazev === "Zairam");
     expect(result.territories[index]).toBe(zeme[index]);
     expect(result.skipped).toContainEqual(expect.objectContaining({ labels: ["Zairam"], reason: expect.stringContaining("95 %") }));

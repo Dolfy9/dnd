@@ -256,6 +256,7 @@ export function rebuildTerritories(zones: Territory[], borders: Border[], areas:
   }
   let rebuilt: MultiPolygon[], updated: MultiPolygon[];
   while (true) {
+  const rejectedTerritories = new Set<number>();
     rebuilt = assigned.map(faces => faces.length ? clipping.union(faces) : []);
     const owned = rebuilt.flat();
     updated = old.map((parts, i) => {
@@ -267,6 +268,12 @@ export function rebuildTerritories(zones: Territory[], borders: Border[], areas:
     const reject = new Set<number>();
     old.forEach((parts, i) => {
       const coverage = parts.map(part => ({
+      if (rejectedTerritories.has(i)) {
+        rebuilt.forEach((result, owner) => {
+          if (result.length && totalArea(clipping.intersection(parts, result)) > epsilon) reject.add(owner);
+        });
+        return;
+      }
         part, area: totalArea([part]), retained: totalArea(clipping.intersection([part], updated[i])),
       }));
       const original = coverage.reduce((sum, part) => sum + part.area, 0);
@@ -286,12 +293,13 @@ export function rebuildTerritories(zones: Territory[], borders: Border[], areas:
     if (!reject.size) break;
     for (const i of reject) {
       for (const face of assigned[i]) skipped.push({ point: face[0][0], labels: [zones[i].nazev],
+      rejectedTerritories.add(i);
         area: totalArea([face]), reason: "Obnova by nezachovala 95 % původního území nebo většinu některé jeho části" });
       assigned[i] = [];
     }
   }
   const territories = zones.map((zone, i) => {
-    if (!assigned[i].length && totalArea(old[i]) - totalArea(updated[i]) < epsilon) return zone;
+    if (rejectedTerritories.has(i) || !assigned[i].length && totalArea(old[i]) - totalArea(updated[i]) < epsilon) return zone;
     return { ...zone, pas: undefined, body: updated[i].flat().map(ring => ring.slice(0, -1)) };
   });
   return { territories, skipped, rebuilt: assigned.filter(r => r.length).length };
