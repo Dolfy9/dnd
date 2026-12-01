@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { correctionTarget, nearestPoint, ringContains } from "./audit";
 import type { Border, Correction } from "./audit";
-import { addStep, applyLineEdit, applyPosition, baseSignature, emptyDraft, newHistory, redo, restoreDraft, serializeDraft, undo } from "./draft";
+import { addStep, applyLineEdit, applyPosition, baseSignature, emptyDraft, newHistory, persistDraft, redo, restoreDraft, serializeDraft, undo } from "./draft";
 import { removeVertices } from "./topology";
 
 vi.mock("leaflet", () => ({ default: {} }));
@@ -39,7 +39,11 @@ describe("local world editor history", () => {
   const cache = new Map<string, string>();
   beforeEach(() => {
     cache.clear();
-    vi.stubGlobal("localStorage", { getItem: (key: string) => cache.get(key) });
+    vi.stubGlobal("localStorage", {
+      getItem: (key: string) => cache.get(key),
+      setItem: (key: string, value: string) => cache.set(key, value),
+      removeItem: (key: string) => cache.delete(key),
+    });
   });
   it("can undo and redo an applied coordinate proposal without changing its source", () => {
     const before = emptyDraft();
@@ -86,6 +90,28 @@ describe("local world editor history", () => {
     const oldDraft = { ...emptyDraft(), notes: { 0: "poznámka" }, geometry: { hranice: [{ body: [[1,0],[5,0]] as Border["body"] }] } };
     cache.set("atlas", serializeDraft(source, oldDraft));
     expect(restoreDraft("atlas", source)).toEqual({ draft: { ...emptyDraft(), notes: oldDraft.notes }, stale: 1 });
+  });
+  it("restores width, type, and dash from a style-only older border draft", () => {
+    const hranice: Border[] = [{ body: [[0,0],[5,0]] }];
+    const source = { places: [], symbols: [], territories: [], geometry: { hranice } };
+    const draft = { ...emptyDraft(), geometry: { hranice: [{ ...hranice[0], sirka: 6, typ: "statni", carkovana: true }] } };
+    cache.set("atlas", serializeDraft(source, draft));
+    expect(restoreDraft("atlas", source)).toEqual({ draft, stale: 0 });
+  });
+  it("keeps safe styles from a partly stale draft without rewriting storage until the next edit", () => {
+    const hranice: Border[] = [{ body: [[0,0],[5,0]] }, { body: [[10,0],[15,0]] }];
+    const source = { places: [], symbols: [], territories: [{ nazev: "A" }], geometry: { hranice } };
+    const oldDraft = { ...emptyDraft(), geometry: { hranice: [{ ...hranice[0], sirka: 6 }, { body: [[11,0],[15,0]] as Border["body"] }] } };
+    const stored = serializeDraft(source, oldDraft);
+    cache.set("atlas", stored);
+    const { draft, stale } = restoreDraft("atlas", source);
+    expect(stale).toBe(1);
+    expect(draft.geometry?.hranice).toEqual([{ ...hranice[0], sirka: 6 }, hranice[1]]);
+    persistDraft("atlas", source, draft, draft);
+    expect(cache.get("atlas")).toBe(stored);
+    const edited = { ...draft, notes: { 0: "nová poznámka" } };
+    persistDraft("atlas", source, edited, draft);
+    expect(cache.get("atlas")).toBe(serializeDraft(source, edited));
   });
   it("restores border changes with their contour edits only against the matching territory base", () => {
     const hranice: Border[] = [{ body: [[0,0],[5,0],[10,0]] }];

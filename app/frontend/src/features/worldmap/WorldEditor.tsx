@@ -9,7 +9,7 @@ import "../mapeditor/editor.css";
 import "../mapeditor/editorPro.css";
 import { correctionTarget, createWorldAudit, samePoint } from "./audit";
 import type { Border, Correction, Point, WorldGeometry, WorldSymbol } from "./audit";
-import { addStep, applyLineEdit, applyPosition, baseSignature, dirty, emptyDraft, newHistory, redo, restoreDraft, serializeDraft, undo } from "./draft";
+import { addStep, applyLineEdit, applyPosition, baseSignature, dirty, emptyDraft, newHistory, persistDraft, redo, restoreDraft, undo } from "./draft";
 import { placeArtId, placeIcon } from "./places";
 import type { WorldPlace } from "./places";
 import AssetsPanel, { atlasAssetMime, defaultArtLayer, symbolLayer } from "./AssetsPanel";
@@ -51,7 +51,7 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
   const [restored] = useState(() => restoreDraft(key, source));
   const [history, setHistory] = useState(() => newHistory(restored.draft));
   const draft = history.current, changed = dirty(draft);
-  const hadDraft = useRef(changed);
+  const previousDraft = useRef(draft);
   const [tab, setTab] = useState("assets");
   const [stamp, setStamp] = useState("");
   const [assetIndex, setAssetIndex] = useState<number>();
@@ -196,12 +196,11 @@ export default function WorldEditor({ id, map, geo, places, corrections, catalog
 
   useEffect(() => {
     try {
-      if (changed) localStorage.setItem(key, serializeDraft(source, draft));
-      else if (hadDraft.current) localStorage.removeItem(key);
-      hadDraft.current = changed;
+      persistDraft(key, source, draft, previousDraft.current);
+      previousDraft.current = draft;
       setLocalError(false);
     } catch { setLocalError(true); }
-  }, [key, source, changed, draft]);
+  }, [key, source, draft]);
 
   function selectPlace(index: number, focus = false) {
     const p = placeList[index];

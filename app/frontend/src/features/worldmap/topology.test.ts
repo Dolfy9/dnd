@@ -158,9 +158,9 @@ describe("atlas border topology", () => {
   });
 
   it("keeps the displacement of a joined vertex removed by shape-preserving simplification", () => {
-    const a: Border = { pozn: "hranice A / B", junctionEnd: "joint", body: [[0,0],[4,0],[8,0]] };
-    const b: Border = { pozn: a.pozn, junctionStart: "joint", body: [[8,0],[12,0],[16,0]] };
-    const territories: Territory[] = [{ nazev: "A", body: [[[0,0],[4,0],[8,0],[12,0],[16,0],[16,10],[0,10]]] }];
+    const a: Border = { pozn: "hranice A / B", junctionEnd: "joint", body: [[0,0],[4,0],[8,1]] };
+    const b: Border = { pozn: a.pozn, junctionStart: "joint", body: [[8,1],[12,0],[16,0]] };
+    const territories: Territory[] = [{ nazev: "A", body: [[[0,0],[4,0],[8,1],[12,0],[16,0],[16,10],[0,10]]] }];
     const source = { territories, borders: [a,b] };
     const moved = moveVertex(source.borders, 0, 2, [9,0]);
     const draft = applyLineEdit(emptyDraft(), source, "hranice", moved);
