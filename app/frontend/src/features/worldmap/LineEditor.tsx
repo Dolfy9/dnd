@@ -72,6 +72,16 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
     };
     box.classList.toggle("world-stamp-mode", mode === "draw" || !!activeCurve);
     map.on("click", add);
+    const preview = activeCurve && L.polyline(activeCurve.base.body.slice(activeCurve.edge, activeCurve.edge + 2).map(ll), {
+      color: "#fff", weight: 3, dashArray: "5 5", interactive: false, className: "world-line-curve-preview",
+    }).addTo(group);
+    const previewCurve = (e: L.LeafletMouseEvent) => {
+      if (!activeCurve || !preview || disabled) return;
+      const { base, edge } = activeCurve;
+      const next = curveSegment(base, edge, pt(e.latlng), [width-1,height-1]);
+      preview.setLatLngs(next.body.slice(edge, edge + 2 + next.body.length - base.body.length).map(ll));
+    };
+    if (preview) map.on("mousemove", previewCurve);
     if (mode === "draw") {
       L.polyline(pending.map(ll), { color, weight: 4, interactive: false }).addTo(group);
       pending.forEach(p => L.circleMarker(ll(p), { radius: 4, color, interactive: false }).addTo(group));
@@ -88,8 +98,6 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
             setCurve({ line: i, edge, base: record });
           }
         });
-      if (activeCurve?.line === i) L.polyline(record.body.slice(activeCurve.edge, activeCurve.edge + 2).map(ll),
-        { color: "#fff", weight: 5, interactive: false }).addTo(group);
       if (!active || mode === "curve") return;
       let prior: Point | undefined;
       record.body.forEach((p,j) => {
@@ -100,10 +108,10 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
           p[0] === record.body[record.body.length - 1][0] && p[1] === record.body[record.body.length - 1][1]) return;
         const key = junctionAt(record,j), linked = key && record[key];
         const marked = grouping ? vertices.includes(j) : j === vertex;
-        const marker = L.marker(ll(p), { draggable: !disabled && mode === "select",
+        const marker = L.marker(ll(p), { draggable: !disabled && !join && mode === "select",
           title: linked ? `Uzel ${linked}` : `Vrchol ${j+1}`,
           zIndexOffset: linked || marked ? 1600 : 1400,
-          icon: L.divIcon({ className: `world-line-vertex${linked ? " shared" : ""}${marked ? " selected" : ""}`, iconSize: [12,12] }) }).addTo(group);
+          icon: L.divIcon({ className: `world-line-vertex${linked ? " shared" : ""}${marked ? " selected" : ""}`, iconSize: [15,15] }) }).addTo(group);
         marker.on("click", () => {
           if (disabled) return;
           if (join && key && join[0] !== i) {
@@ -115,7 +123,7 @@ export default function LineEditor({ map, width, height, data, edit, disabled }:
         marker.on("dragend", () => { choose(i,j); edit(layer, moveVertexGroup(lines,i,j,vertices,pt(marker.getLatLng()),[width-1,height-1])); });
       });
     });
-    return () => { map.off("click", add); group.remove(); box.classList.remove("world-stamp-mode"); };
+    return () => { map.off("click", add); map.off("mousemove", previewCurve); group.remove(); box.classList.remove("world-stamp-mode"); };
   }, [map, width, height, layer, lines, pending, mode, selected, vertex, join, disabled, edit, grouping, vertices, activeCurve]);
 
   return <>
