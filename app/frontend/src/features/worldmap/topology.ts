@@ -148,17 +148,18 @@ export function simplifyLine<T extends Border>(line: T, tolerance = 2): T {
 }
 
 export function splitLine(lines: Border[], index: number, vertex: number, createId: () => string): Border[] {
-  const line = lines[index];
+  const identified = identifyLines(lines), line = identified[index];
   if (!line || vertex <= 0 || vertex >= line.body.length - 1) return lines;
   const first = { ...line, id: line.id ?? createId(), body: line.body.slice(0, vertex + 1), junctionEnd: undefined };
   const second = { ...line, id: createId(), body: line.body.slice(vertex), junctionStart: undefined };
-  return [...lines.slice(0, index), first, second, ...lines.slice(index + 1)];
+  return [...identified.slice(0, index), first, second, ...identified.slice(index + 1)];
 }
 
 export function joinLineEnds(lines: Border[], first: [number, number], second: [number, number], createId: () => string): Border[] {
   const [a, av] = first, [b, bv] = second;
   if (a === b || !lines[a] || !lines[b] || ![0, lines[a].body.length - 1].includes(av) ||
       ![0, lines[b].body.length - 1].includes(bv)) return lines;
+  lines = identifyLines(lines);
   const left = av === 0 ? [...lines[a].body].reverse() : [...lines[a].body];
   const right = bv === lines[b].body.length - 1 ? [...lines[b].body].reverse() : [...lines[b].body];
   const joined = { ...lines[a], id: lines[a].id ?? createId(), body: [...left, ...right.slice(1)], junctionStart: undefined, junctionEnd: undefined };
