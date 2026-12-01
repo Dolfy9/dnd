@@ -3,6 +3,7 @@ import type { MultiPolygon, Polygon } from "polygon-clipping";
 import { ringContains, territoryRings, type Area, type Border, type Point, type Territory } from "./audit";
 import type { WorldPlace } from "./places";
 import { fraction, replaceEdge } from "./borderSpans";
+import { identifyLines, splitLine } from "./topology";
 
 const epsilon = 1e-6;
 const distance = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -122,26 +123,53 @@ export function findBorderGaps(borders: Border[], areas: Area[]) {
 }
 
 export function connectBorders(borders: Border[], connections: Connection[], makeId: () => string) {
-  const result = borders.map(b => ({ ...b }));
-  for (const p of connections) {
-    if (p.target.line >= 0 && !p.end) {
-      const a = p.target.a, b = p.target.b;
-      const body = result[p.target.line].body;
-      if (!body.some(point => distance(point, p.to) < epsilon)) {
-        const start = body.findIndex(point => point === a);
-        const end = body.findIndex((point, i) => i > start && point === b);
-        const idx = segments(body).find(s => s.vertex >= start && s.vertex < end &&
-          distance(project(p.to, s), p.to) < epsilon)?.vertex;
-        if (idx !== undefined) result[p.target.line].body = replaceEdge(body, idx, [p.to], [fraction(body[idx], body[idx + 1], p.to)]);
-      }
-    }
-    const bind = (end: End, fallback: string) => {
-      const b = result[end.line], field = end.vertex ? "junctionEnd" : "junctionStart";
-      return b[field] ?? (b[field] = fallback);
-    };
-    result.push({ id: makeId(), typ: "statni", pozn: "Doplněná mezera hranice", body: [p.from.point, p.to],
-      junctionStart: bind(p.from, makeId()), junctionEnd: p.end ? bind(p.end, makeId()) : undefined });
+  let result = identifyLines(borders);
+  const toSplit = new Map<number, Connection[]>();
+  const bindings = new Map<string, string>();
+  const used = new Set(connections.flatMap(p => p.target.line < 0 ? [key(p.from.point)] : [key(p.from.point), key(p.to)]));
+  const ends = ["junctionStart", "junctionEnd"] as const;
+  const endpoint = (line: Border, field: typeof ends[number]) => line.body[field === "junctionStart" ? 0 : line.body.length - 1];
+  for (const line of result) for (const field of ends) {
+    const point = endpoint(line, field), id = line[field];
+    if (point && id && used.has(key(point))) bindings.set(key(point), id);
   }
+  for (const k of used) if (!bindings.has(k)) bindings.set(k, makeId());
+  for (const p of connections) {
+    if (p.target.line >= 0) {
+      const list = toSplit.get(p.target.line) ?? [];
+      list.push(p);
+      toSplit.set(p.target.line, list);
+    }
+  }
+  for (const [index, list] of [...toSplit].sort(([a], [b]) => b - a)) {
+    const line = result[index];
+    const original = line.body;
+    const targets = [...new Map(list.map(p => [key(p.to), p])).values()].map(({ target, to }) => {
+      const vertex = original.findIndex(point => key(point) === key(to));
+      const edge = target.vertex;
+      return { to, station: vertex < 0 ? edge + fraction(original[edge], original[edge + 1], to) : vertex };
+    }).sort((a, b) => b.station - a.station);
+    for (const { to, station } of targets) {
+      const edge = Math.floor(station), t = station - edge;
+      if (t > 0) {
+        const current = result[index];
+        const a = current.body[edge], b = current.body[edge + 1];
+        result[index] = { ...current, body: replaceEdge(current.body, edge, [to], [fraction(a, b, to)]) };
+      }
+      result = splitLine(result, index, edge + (t > 0 ? 1 : 0), makeId);
+    }
+  }
+  result = result.map(line => {
+    let next = line;
+    for (const field of ends) {
+      const point = endpoint(line, field), id = point && bindings.get(key(point));
+      if (id && line[field] !== id) next = { ...next, [field]: id };
+    }
+    return next;
+  });
+  for (const p of connections) result.push({ id: makeId(), typ: "statni", pozn: "Doplněná mezera hranice",
+    body: [p.from.point, p.to], junctionStart: bindings.get(key(p.from.point)),
+    junctionEnd: p.target.line >= 0 ? bindings.get(key(p.to)) : undefined });
   return result;
 }
 

@@ -3,7 +3,7 @@ import { territoryAt, territoryRings, type Area, type Border, type Territory } f
 import { connectBorders, findBorderGaps, rebuildTerritories } from "./borderRecovery";
 import { addStep, applyLineEdit, applyTerritoryRecovery, newHistory, undo } from "./draft";
 import type { WorldPlace } from "./places";
-import { alignBaseLines, validateLines } from "./topology";
+import { alignBaseLines, moveVertex, validateLines } from "./topology";
 import atlas from "../../../../../11_Mapy/svet.json";
 import labels from "../../../../../11_Mapy/mista.json";
 import type { WorldGeometry } from "./audit";
@@ -62,6 +62,22 @@ describe("border recovery", () => {
     expect(validateLines(next, alignBaseLines(next, borders), true)).toBeUndefined();
     expect(findBorderGaps(next, coast).ends).toHaveLength(0);
     expect(borders[0].junctionEnd).toBeUndefined();
+  });
+
+  it("splits a target border at multiple accepted connections and moves all three ends of a node together", () => {
+    const original: Border[] = [
+      { body: [[0, 25], [40, 25]] }, { body: [[0, 75], [40, 75]] },
+      { body: [[50, 0], [50, 100]], pozn: "Cíl" },
+    ];
+    const next = accept(original);
+    expect(next.filter(l => l.pozn === "Cíl").map(l => l.body)).toEqual([
+      [[50, 0], [50, 25]], [[50, 25], [50, 75]], [[50, 75], [50, 100]],
+    ]);
+    expect(validateLines(next, alignBaseLines(next, original), true)).toBeUndefined();
+    const moved = moveVertex(next, 2, 1, [52, 25]);
+    expect(moved[3].body[0]).toEqual([52, 25]);
+    expect(moved.find(l => l.body[0][0] === 40 && l.body[0][1] === 25)?.body[1]).toEqual([52, 25]);
+    expect(validateLines(moved, alignBaseLines(moved, next), true)).toBeUndefined();
   });
 
   it("does not claim a face with two labels, but follows a closed border with distinct owners", () => {
