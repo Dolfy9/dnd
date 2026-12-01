@@ -7,7 +7,7 @@ import { useApp, isEditor } from "../store";
 import { toast, confirmDialog } from "../components/ui";
 import { Layers, Map as MapIcon, MapPinPlus, PencilLine, Plus, Ruler, Search } from "lucide-react";
 import EntityPicker from "../components/EntityPicker";
-import { addWorldPlaces, trailMinZoom, type WorldPlace } from "../features/worldmap/places";
+import { addWorldPlaces, type WorldPlace } from "../features/worldmap/places";
 import { ringContains, territoryAt, territoryRings as pasAreas, type Territory, type WorldGeometry } from "../features/worldmap/audit";
 import type { WorldEditorBridge } from "../features/worldmap/WorldEditor";
 import type { GeometryChanges } from "../features/worldmap/draft";
@@ -308,7 +308,7 @@ export default function Mapa() {
       const bojeU = (m: any) => bojMapy.filter((b: any) => b.misto && b.misto === m.odkaz);
       const worldPlaces = addWorldPlaces(map, M.mista || [], H, openPlace);
       const bojL = L.layerGroup();
-      const satFeatures = L.layerGroup(), satTrails = L.layerGroup(), satBorders = L.layerGroup(), satTerritories = L.layerGroup();
+      const satFeatures = L.layerGroup(), satBorders = L.layerGroup(), satTerritories = L.layerGroup();
       const toLL = ([x, y]: number[]): L.LatLngTuple => [H - y, x];
       const style = { pane: "world-political", interactive: false };
       let lastTerritories: WorldGeometry["zeme"];
@@ -335,16 +335,15 @@ export default function Mapa() {
       const paintLines = (next: GeometryChanges) => {
         if (!satellite || (next.reky === lastLines.reky && next.cesty === lastLines.cesty && next.hranice === lastLines.hranice)) return;
         lastLines = { reky: next.reky, cesty: next.cesty, hranice: next.hranice };
-        satFeatures.clearLayers(); satTrails.clearLayers(); satBorders.clearLayers();
+        satFeatures.clearLayers(); satBorders.clearLayers();
         for (const r of next.reky || []) {
           if (r.typ !== "hreben") L.polyline(r.body.map(toLL), { ...style, color: "#92d6dc", opacity: .85, weight: 1.45 }).addTo(satFeatures);
         }
         for (const r of next.cesty || []) {
           const points = r.body.map(toLL), trail = r.typ === "stezka";
           const dashArray = trail ? "3 4" : undefined;
-          const group = trail ? satTrails : satFeatures;
-          L.polyline(points, { ...style, color: "#31261c", opacity: .68, weight: trail ? 2 : 3.3, dashArray }).addTo(group);
-          L.polyline(points, { ...style, color: r.typ === "most" ? "#f1c79a" : "#e9d091", opacity: .88, weight: trail ? 1 : 1.6, dashArray }).addTo(group);
+          L.polyline(points, { ...style, color: "#31261c", opacity: .68, weight: trail ? 2 : 3.3, dashArray }).addTo(satFeatures);
+          L.polyline(points, { ...style, color: r.typ === "most" ? "#f1c79a" : "#e9d091", opacity: .88, weight: trail ? 1 : 1.6, dashArray }).addTo(satFeatures);
         }
         for (const r of next.hranice || []) {
           L.polyline(r.body.map(toLL), { ...style, color: "#f6d498", opacity: .54, weight: 1.4, dashArray: r.carkovana || r.navrh ? "4 5" : undefined }).addTo(satBorders);
@@ -352,10 +351,9 @@ export default function Mapa() {
       };
       paintLines(D);
       let lastPlaces = M.mista;
-      let previewArt = false, previewDetail = false;
+      let previewArt = false;
       (el as any)._previewGeometry = (changes?: GeometryChanges & Pick<WorldGeometry, "zeme">, places?: WorldPlace[], showArt = false) => {
         previewArt = showArt;
-        previewDetail = changes !== undefined;
         const next = { ...D, ...changes }, records = places ?? M.mista;
         if (records !== lastPlaces) {
           lastPlaces = records;
@@ -386,9 +384,6 @@ export default function Mapa() {
         }
         const sat = currentBase === SATELLITE;
         const vector = atlas === vrstvy[currentBase];
-        window.MontelienSvet.setSatelliteRelief?.(svgEl, sat && !previewDetail);
-        const showTrails = previewDetail || map.getZoom() - map.getBoundsZoom(bounds as any, false) >= trailMinZoom;
-        el.classList.toggle("world-hide-trails", !showTrails);
         svgEl.classList.toggle("world-atlas-art-only", !vector);
         map.getPane("world-illustrations")!.style.zIndex = previewArt ? "260" : "240";
         if (vector && previewArt) vectorTerrain.addTo(map);
@@ -398,10 +393,10 @@ export default function Mapa() {
         } else {
           atlas.remove();
         }
-        for (const [layer, enabled] of [[terrain, true], [clouds, v.oblaka], [satTerritories, v.uzemi], [satBorders, v.hranice], [satFeatures, true], [satTrails, showTrails]] as const) {
+        for (const [layer, enabled] of [[terrain, true], [clouds, v.oblaka], [satTerritories, v.uzemi], [satBorders, v.hranice], [satFeatures, true]] as const) {
           if (layer) { if (sat && enabled) layer.addTo(map); else layer.remove(); }
         }
-        worldPlaces.setVisibility(v.mista, v.popisky, previewDetail);
+        worldPlaces.setVisibility(v.mista, v.popisky);
         if (v.boje) map.addLayer(bojL); else map.removeLayer(bojL);
       };
       const vis0 = { ...defaultVisibility,
@@ -509,7 +504,6 @@ export default function Mapa() {
         } else {
           map.fitBounds(bounds, { padding: [0, 0], animate: false });
         }
-        worldPlaces.setFitZoom(map.getZoom());
         refreshLabels();
       };
       map.on("zoomend", refreshLabels);

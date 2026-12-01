@@ -57,30 +57,22 @@ export function placeLabels(points: LabelPoint[], obstacles: Box[], width: numbe
 }
 
 const ranks: Record<string, number> = { capital: 6, castle: 5, town: 5, port: 5, landmark: 3, village: 2, territory: 1, water: 1 };
-const minZoom: Record<string, number> = { capital: 0, castle: .65, town: .65, port: .65, territory: 0, water: 0, landmark: 1.15, village: 1.65 };
-export const trailMinZoom = 1.15;
-
-export function placeVisibleAtZoom(place: WorldPlace, zoom: number) {
-  return place.hlavni_mesto || zoom >= minZoom[placeKind(place)];
-}
-
 export function addWorldPlaces(map: L.Map, items: WorldPlace[], height: number, onSelect: (p: WorldPlace) => void) {
   const markers = L.layerGroup().addTo(map), labels = L.layerGroup().addTo(map);
   function makePoints(records: WorldPlace[]) { return records.map((p, id) => {
     const kind = placeKind(p), ll: L.LatLngTuple = [height - p.y, p.x];
     const pin = L.marker(ll, { icon: placeIcon(p), title: p.nazev, alt: p.nazev, zIndexOffset: kind === "village" ? 0 : 100 });
-    if (kind !== "territory") pin.on("click", () => onSelect(p));
+    if (kind !== "territory") pin.addTo(markers).on("click", () => onSelect(p));
     const text = document.createElement("span");
     text.className = `world-label-text world-label-${kind}`;
     const caption = p.popisek?.text || p.nazev;
     text.textContent = kind === "territory" ? caption.toLocaleUpperCase("cs") : caption;
     const label = L.marker(ll, { icon: L.divIcon({ html: text, className: "world-label", iconSize: [0, 0] }),
       interactive: false, keyboard: false, pane: "world-labels" });
-    return { p, id, kind, ll, pin, text, label };
+    return { p, id, kind, ll, text, label };
   }); }
   let points = makePoints(items);
-  let shown = true, names = true, editing = false;
-  let fitZoom = 0;
+  let shown = true, names = true;
   const widths = new Map<number, [number, number]>();
   const pane = map.createPane("world-labels");
   pane.style.zIndex = "615";
@@ -90,20 +82,10 @@ export function addWorldPlaces(map: L.Map, items: WorldPlace[], height: number, 
   map.getContainer().appendChild(measure);
   function update() {
     labels.clearLayers();
-    if (!shown || !Number.isFinite(map.getZoom())) return;
-    const zoom = Math.max(0, map.getZoom() - fitZoom);
-    const visible = points.filter(({ p, pin, kind }) => {
-      const show = editing || placeVisibleAtZoom(p, zoom);
-      if (kind !== "territory") {
-        if (show && !markers.hasLayer(pin)) markers.addLayer(pin);
-        else if (!show && markers.hasLayer(pin)) markers.removeLayer(pin);
-      }
-      return show;
-    });
-    if (!names) return;
+    if (!shown || !names || !Number.isFinite(map.getZoom())) return;
     const size = map.getSize();
     const boxes: Box[] = [], candidates: LabelPoint[] = [];
-    for (const { p, id, kind, ll, text } of visible) {
+    for (const { p, id, kind, ll, text } of points) {
       const { x, y } = map.latLngToContainerPoint(ll), radius = kind === "village" ? 8 : kind === "territory" ? 0 : 11;
       if (x < -12 || y < -12 || x > size.x + 12 || y > size.y + 12) continue;
       if (radius) boxes.push([x - radius, y - radius, x + radius, y + radius]);
@@ -118,7 +100,7 @@ export function addWorldPlaces(map: L.Map, items: WorldPlace[], height: number, 
       candidates.push({ id, x, y, radius, w: dimensions[0], h: dimensions[1], priority: p.hlavni_mesto ? 6 : ranks[kind] });
     }
     const placed = placeLabels(candidates, boxes, size.x, size.y);
-    for (const { id, ll, text, label } of visible) {
+    for (const { id, ll, text, label } of points) {
       const box = placed.get(id);
       if (!box) continue;
       const { x, y } = map.latLngToContainerPoint(ll);
@@ -136,12 +118,11 @@ export function addWorldPlaces(map: L.Map, items: WorldPlace[], height: number, 
       points = makePoints(records);
       update();
     },
-    setVisibility(places: boolean, popisky: boolean, preview: boolean) {
-      if (shown === places && names === popisky && editing === preview) return;
-      shown = places; names = popisky; editing = preview;
+    setVisibility(places: boolean, popisky: boolean) {
+      if (shown === places && names === popisky) return;
+      shown = places; names = popisky;
       if (shown) markers.addTo(map); else markers.remove();
       update();
     },
-    setFitZoom(z: number) { fitZoom = z; update(); },
   };
 }
