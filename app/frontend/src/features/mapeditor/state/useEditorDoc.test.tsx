@@ -1,0 +1,58 @@
+import React from "react";
+import { act, create, type ReactTestRenderer } from "react-test-renderer";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { useEditorDoc } from "./useEditorDoc";
+
+const mocks = vi.hoisted(() => ({ get: vi.fn(), put: vi.fn(), toast: vi.fn() }));
+vi.mock("../../../api", () => mocks);
+vi.mock("../../../components/ui", () => ({ toast: mocks.toast }));
+vi.mock("../assets/manifest", () => ({ fetchAssetManifest: async () => ({}) }));
+
+let root: ReactTestRenderer;
+let doc: ReturnType<typeof useEditorDoc>;
+const storage = new Map<string, string>();
+function Harness() { doc = useEditorDoc("test"); return null; }
+const flush = (fn: () => unknown) => act(async () => { await fn(); });
+
+beforeEach(() => {
+  vi.resetAllMocks();
+  storage.clear();
+  vi.stubGlobal("window", { addEventListener() {}, removeEventListener() {} });
+  vi.stubGlobal("localStorage", {
+    getItem: (key: string) => storage.get(key) ?? null,
+    setItem: (key: string, value: string) => storage.set(key, value),
+    removeItem: (key: string) => storage.delete(key),
+  });
+});
+afterEach(async () => { await flush(() => root?.unmount()); vi.unstubAllGlobals(); });
+
+const mapResponse = { bojove_mapy: [{ id: "test", data: { id: "test", nazev: "Mapa", mrizka: [".."] } }] };
+
+describe("stav bojové mapy", () => {
+  it("nerozlišitelné načítání nahradí stavem chyby nebo nenalezené mapy a umí načíst znovu", async () => {
+    mocks.get.mockRejectedValueOnce(new Error("offline")).mockResolvedValueOnce({}).mockResolvedValueOnce(mapResponse);
+    await flush(() => { root = create(<Harness />); });
+    expect(doc.loadState).toBe("error");
+    await flush(doc.retryLoad);
+    expect(doc.loadState).toBe("missing");
+    await flush(doc.retryLoad);
+    expect(doc.loadState).toBe("ready");
+  });
+
+  it("po chybě zachová historii a vrátí neúspěch volajícímu, po opravě odstraní koncept", async () => {
+    mocks.get.mockResolvedValue(mapResponse);
+    mocks.put.mockRejectedValueOnce(new Error("offline")).mockResolvedValueOnce({});
+    await flush(() => { root = create(<Harness />); });
+    await flush(() => doc.push(m => { m.nazev = "Rozpracovaná"; }));
+    await flush(async () => { expect(await doc.save()).toBe(false); });
+    expect(doc.saveError).toBe(true);
+    expect(doc.dirty).toBe(true);
+    expect(doc.canUndo()).toBe(true);
+    expect(doc.map?.nazev).toBe("Rozpracovaná");
+    expect(storage.has("me-draft:test")).toBe(true);
+    await flush(async () => { expect(await doc.save()).toBe(true); });
+    expect(doc.saveError).toBe(false);
+    expect(doc.dirty).toBe(false);
+    expect(storage.has("me-draft:test")).toBe(false);
+  });
+});

@@ -15,7 +15,7 @@ import { AdminUsers, AdminAudit, AdminSystem } from "./pages/Admin";
 import Mapa from "./pages/Mapa";
 import Boj from "./pages/Boj";
 import Boje from "./pages/Boje";
-import MapyIndex from "./features/mapeditor/components/MapyIndex";
+import MapyIndex, { BattleMapViewer } from "./features/mapeditor/components/MapyIndex";
 import EditorPage from "./features/mapeditor/components/EditorPage";
 import { EditorErrorBoundary } from "./features/mapeditor/components/EditorErrorBoundary";
 import Kampane from "./pages/Kampane";
@@ -38,6 +38,7 @@ function BojGuard() {
 export default function App() {
   const me = useMe();
   const user = useApp((s) => s.user);
+  const previewPlayer = useApp((s) => s.previewPlayer);
   const setUser = useApp((s) => s.setUser);
   const setOmnibox = useApp((s) => s.setOmnibox);
   const loc = useLocation();
@@ -79,7 +80,7 @@ export default function App() {
       <ConfirmHost />
       <Routes>
         <Route path="/login" element={<Login />} />
-        <Route path="/boj/mapa/:id" element={<EditorErrorBoundary key={loc.pathname}><EditorPage /></EditorErrorBoundary>} />
+        <Route path="/boj/mapa/:id" element={editor && !previewPlayer ? <EditorErrorBoundary key={loc.pathname}><EditorPage /></EditorErrorBoundary> : <BattleMapViewer />} />
         <Route element={<AppShell />}>
           <Route index element={<Dashboard />} />
           <Route path="/p/*" element={<PageView />} />
