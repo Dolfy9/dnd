@@ -25,6 +25,15 @@ body:has(.basic-map) :is(.mus-fab,.mus-panel) { display:none; }
 .basic-map-form label { display:flex; align-items:center; gap:10px; }
 .basic-map-form .inp { flex:1; min-width:0; }
 .basic-map-form > div { display:flex; justify-content:flex-end; gap:8px; }
+.basic-token-dialog { width:min(660px, 96vw); max-height:94dvh; overflow:auto; }
+.basic-portraits { min-width:0; margin:0; border:1px solid var(--line); padding:8px; }
+.basic-portrait-filters { display:flex; align-items:center; gap:6px; margin:6px 0; }
+.basic-portrait-results { display:grid; gap:5px; margin-top:6px; grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); max-height:30dvh; overflow:auto; }
+.basic-portrait-results button { min-width:0; align-items:center; text-align:left; white-space:normal; }
+.basic-portrait-results small { display:block; color:var(--ink-2); }
+.basic-portraits [aria-pressed="true"] { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+.basic-portrait-results img,.basic-portrait-selected { width:40px; height:40px; border-radius:50%; object-fit:cover; object-position:center top; flex:none; }
+.basic-portrait-selected { display:inline-block; vertical-align:middle; margin-left:8px; }
 .basic-map:fullscreen { background:#000; }
 .basic-map:fullscreen :is(.basic-map-toolbar,.basic-map-help) { display:none; }
 .basic-map .basic-map-exit { position:absolute; z-index:2; right:12px; top:12px; opacity:0; transition:none; }

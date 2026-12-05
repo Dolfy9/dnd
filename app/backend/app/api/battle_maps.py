@@ -96,12 +96,39 @@ class BasicPosition(BaseModel):
 
 
 BasicName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=60)]
+BasicColor = Annotated[str, StringConstraints(pattern=r"^#[0-9a-fA-F]{6}$")]
+BasicPortrait = Annotated[str, StringConstraints(max_length=240)]
+PORTRAIT_GROUPS = {
+    "Druhy": ("13_Druhy/obrazky", "Druh_"),
+    "Povolání": ("14_Povolani/obrazky", "Povolani_"),
+    "Bestiář": ("web/assets/srd/obrazky/bestiar", "Netvor_"),
+}
+
+
+def _portrait_file(filename: str, prefix: str) -> bool:
+    return filename.startswith(prefix) and re.fullmatch(r"[^./\\]+\.webp", filename) is not None
+
+
+def _valid_portrait(path: str) -> bool:
+    folder, _, name = path.rpartition("/")
+    return any(folder == directory and _portrait_file(name, prefix)
+               and (ROOT / folder / name).is_file() for directory, prefix in PORTRAIT_GROUPS.values())
+
+
+@router.get("/zakladni/portrety")
+def basic_portraits(u: dict = Depends(security.user)):
+    return {group: [
+        {"path": f"{folder}/{art.name}", "name": art.stem.removeprefix(prefix).replace("_", " ")}
+        for art in sorted((ROOT / folder).glob(f"{prefix}*.webp"))
+        if _portrait_file(art.name, prefix) and art.is_file()
+    ] for group, (folder, prefix) in PORTRAIT_GROUPS.items()}
 
 
 class BasicAdd(BasicPosition):
     op: Literal["add"]
     name: BasicName
-    color: Annotated[str, StringConstraints(pattern=r"^#[0-9a-fA-F]{6}$")] = "#356e8d"
+    color: BasicColor = "#356e8d"
+    portrait: BasicPortrait | None = None
 
 
 class BasicMove(BasicTokenId, BasicPosition):
@@ -111,6 +138,8 @@ class BasicMove(BasicTokenId, BasicPosition):
 class BasicRename(BasicTokenId):
     op: Literal["rename"]
     name: BasicName
+    color: BasicColor | None = None
+    portrait: BasicPortrait | None = None
 
 
 class BasicRemove(BasicTokenId):
@@ -159,6 +188,8 @@ def basic_scene(mid: str, response: Response, u: dict = Depends(security.user)):
 @router.post("/{mid}/zakladni")
 async def update_basic_scene(mid: str, operation: BasicOperation, u: dict = Depends(security.user)):
     m = _basic_map(mid)
+    if isinstance(operation, (BasicAdd, BasicRename)) and operation.portrait is not None and not _valid_portrait(operation.portrait):
+        raise HTTPException(422, "Neplatný portrét žetonu")
     con = db.connect()
     with con:
         con.execute("INSERT INTO basic_map_scenes(map_id) VALUES(?) ON CONFLICT(map_id) DO NOTHING", (mid,))
@@ -172,7 +203,10 @@ async def update_basic_scene(mid: str, operation: BasicOperation, u: dict = Depe
         if isinstance(operation, BasicAdd):
             if len(tokens) >= 250:
                 raise HTTPException(409, "Mapa už má 250 žetonů")
-            tokens.append({"id": uuid.uuid4().hex, "name": operation.name, "color": operation.color, "terrain": terrain})
+            token = {"id": uuid.uuid4().hex, "name": operation.name, "color": operation.color, "terrain": terrain}
+            if operation.portrait:
+                token["portrait"] = operation.portrait
+            tokens.append(token)
         elif isinstance(operation, BasicReset):
             tokens.clear()
         else:
@@ -183,6 +217,13 @@ async def update_basic_scene(mid: str, operation: BasicOperation, u: dict = Depe
                 tokens.remove(token)
             elif isinstance(operation, BasicRename):
                 token["name"] = operation.name
+                if operation.color is not None:
+                    token["color"] = operation.color
+                if "portrait" in operation.model_fields_set:
+                    if operation.portrait:
+                        token["portrait"] = operation.portrait
+                    else:
+                        token.pop("portrait", None)
             elif isinstance(operation, BasicMove):
                 token["terrain"] = terrain
         scene["version"] += 1

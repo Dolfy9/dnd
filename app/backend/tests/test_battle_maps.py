@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from fastapi import Request, WebSocketDisconnect
 
 from app import db, security
-from app.api import map_api
+from app.api import battle_maps, map_api
 from app.ingest import importer
 from app.main import app
 from app.config import COOKIE_NAME, ROOT
@@ -184,6 +184,26 @@ def test_reset_clears_tokens_and_syncs_the_shared_scene(editor, player, tmp_map,
         assert scene == {"tokens": [], "version": 2}
         assert socket.receive_json() == {"channel": channel, "event": "tokens", "data": scene}
     assert player.get(url).json() == scene
+
+
+def test_basic_token_portraits_use_the_existing_catalog(editor, player, tmp_map, tmp_path, monkeypatch):
+    monkeypatch.setattr(battle_maps, "ROOT", tmp_path)
+    portrait = "13_Druhy/obrazky/Druh_Elf.webp"
+    file = tmp_path / portrait
+    file.parent.mkdir(parents=True)
+    file.write_bytes(b"portrait")
+    file.with_name("Druh_Elf.thumb.webp").write_bytes(b"thumbnail")
+    catalog = player.get("/api/map/bojove/zakladni/portrety").json()
+    assert catalog == {"Druhy": [{"path": portrait, "name": "Elf"}], "Povolání": [], "Bestiář": []}
+    url = f"/api/map/bojove/{tmp_map}/zakladni"
+    operation = {"op": "add", "name": "Stráž", "x": 0, "y": 0}
+    assert editor.post(url, json={**operation, "portrait": "https://example.com/a.webp"}).status_code == 422
+    token, = editor.post(url, json={**operation, "portrait": portrait}).json()["tokens"]
+    assert token["portrait"] == portrait
+    renamed, = editor.post(url, json={"op": "rename", "id": token["id"], "name": "Průzkumník"}).json()["tokens"]
+    assert renamed["portrait"] == portrait
+    editor.post(url, json={"op": "rename", "id": token["id"], "name": "Průzkumník", "portrait": None})
+    assert "portrait" not in player.get(url).json()["tokens"][0]
 
 
 def test_crop_and_undo_do_not_write_token_positions(editor, player, tmp_map, monkeypatch):

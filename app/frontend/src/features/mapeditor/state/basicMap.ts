@@ -4,12 +4,12 @@ import { ApiError, get, post } from "../../../api";
 import { migrateMap, type MapV2 } from "../../boj/model/mapV2";
 
 export type Cell = { x: number; y: number };
-export type BasicToken = { id: string; name: string; color: string; terrain: [number, number] };
+export type BasicToken = { id: string; name: string; color: string; terrain: [number, number]; portrait?: string };
 type Scene = { tokens: BasicToken[]; version: number };
 type Operation =
-  | ({ op: "add"; name: string; color: string } & Cell)
+  | ({ op: "add"; name: string; color: string; portrait?: string } & Cell)
   | ({ op: "move"; id: string } & Cell)
-  | { op: "rename"; id: string; name: string }
+  | { op: "rename"; id: string; name: string; color?: string; portrait?: string | null }
   | { op: "remove"; id: string }
   | { op: "reset" };
 

@@ -1,6 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
+import { BasicTokenCoin } from "../../boj/components/TokenCoin";
 import { migrateMap } from "../../boj/model/mapV2";
 import { MapPreview } from "../components/MapPreview";
 import { mapCell, nextScene, placeBasicToken, rulerDistance, type BasicToken } from "./basicMap";
@@ -26,6 +27,15 @@ it("does not replace a newer shared scene with a stale response", () => {
 
 const token: BasicToken = { id: "t", name: "Stráž", color: "#356e8d", terrain: [3, 2] };
 const original = { mrizka: ["....", ".##.", "...."] };
+
+it("draws a portrait when selected and an initial for an older token", () => {
+  const props = { ...token, x: 1, y: 1, step: 24 };
+  const draw = (portrait?: string) => renderToStaticMarkup(createElement(BasicTokenCoin, { ...props, portrait }));
+  expect(draw("/repo/elf.webp")).toContain('href="/repo/elf.webp"');
+  expect(draw()).not.toContain("<image");
+  expect(draw()).toContain(">S</text>");
+  expect(draw()).toContain(">Stráž</text>");
+});
 
 it("projects onto a cropped terrain edge without losing the position after undo", () => {
   const cropped = { mrizka: [".."], posunMrizky: [-2, -1] as [number, number] };

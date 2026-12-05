@@ -8,6 +8,7 @@ import { useAssetManifest, useTextureManifest } from "../assets/manifest";
 import { distance, FIT, midpoint, moveCamera, type Point } from "../state/basicCamera";
 import { mapCell, placeBasicToken, rulerDistance, useBasicScene, type BasicToken, type Cell } from "../state/basicMap";
 import { EditorDialog } from "./EditorChrome";
+import { BasicPortraitPicker, portraitUrl } from "./BasicPortraitPicker";
 import { MapPreview } from "./MapPreview";
 import "./basicMap.css";
 
@@ -39,6 +40,7 @@ export default function BasicMapPage() {
   const [confirmReset, setConfirmReset] = useState(false);
   const [name, setName] = useState("");
   const [color, setColor] = useState("#356e8d");
+  const [portrait, setPortrait] = useState<string>();
   const [fullscreen, setFullscreen] = useState(false);
   const [displayError, setDisplayError] = useState("");
   useEffect(() => {
@@ -90,7 +92,8 @@ export default function BasicMapPage() {
   const openDialog = (token: BasicToken | "add") => {
     mutation.reset();
     setName(token === "add" ? "" : token.name);
-    setColor("#356e8d");
+    setColor(token === "add" ? "#356e8d" : token.color);
+    setPortrait(token === "add" ? undefined : token.portrait);
     setDialog(token);
   };
   const cellAt = (event: PointerEvent<SVGSVGElement>) => {
@@ -193,7 +196,7 @@ export default function BasicMapPage() {
                 openDialog(token);
               }
             }}>
-            <BasicTokenCoin {...token} x={position.x} y={position.y} step={PX} />
+            <BasicTokenCoin {...token} portrait={token.portrait && portraitUrl(token.portrait)} x={position.x} y={position.y} step={PX} />
             {marked && <g transform={`translate(${center(position.x)},${center(position.y)})`} pointerEvents="none">
               <title>Žeton je mimo mapu. Zobrazuje se na okraji.</title>
               <circle r={PX * .47} fill="none" stroke="#ffdd73" strokeWidth="2" strokeDasharray="3 2" />
@@ -241,15 +244,17 @@ export default function BasicMapPage() {
         </div>
       </div>
     </EditorDialog>}
-    {dialog && <EditorDialog title={dialog === "add" ? "Přidat žeton" : "Upravit žeton"} onClose={() => { if (!mutation.isPending) setDialog(undefined); }}>
+    {dialog && <EditorDialog className="basic-token-dialog" title={dialog === "add" ? "Přidat žeton" : "Upravit žeton"} onClose={() => { if (!mutation.isPending) setDialog(undefined); }}>
       <form className="basic-map-form" onSubmit={e => {
         e.preventDefault();
         if (!name.trim() || mutation.isPending) return;
-        mutation.mutate(dialog === "add" ? { op: "add", name, color, ...addAt } :
-          { op: "rename", name, id: dialog.id }, { onSuccess: () => setDialog(undefined) });
+        mutation.mutate(dialog === "add" ? { op: "add", name, color, portrait, ...addAt } :
+          { op: "rename", name, id: dialog.id, color, ...(portrait !== dialog.portrait ? { portrait: portrait ?? null } : {}) },
+          { onSuccess: () => setDialog(undefined) });
       }}>
         <label>Název <input className="inp" value={name} onChange={e => setName(e.target.value)} required maxLength={60} /></label>
-        {dialog === "add" && <label>Barva <input type="color" value={color} onChange={e => setColor(e.target.value)} /></label>}
+        <label>Barva okraje <input type="color" value={color} onChange={e => setColor(e.target.value)} /></label>
+        <BasicPortraitPicker value={portrait} onChange={setPortrait} />
         {saveError && <p role="alert">{saveError}</p>}
         <div>
           {dialog !== "add" && canUseMap && clipped.some(({ token }) => token.id === dialog.id) &&
@@ -257,7 +262,7 @@ export default function BasicMapPage() {
               mutation.mutate({ op: "move", id: dialog.id, ...addAt }, { onSuccess: () => setDialog(undefined) })}>Přesunout do středu</button>}
           {dialog !== "add" && <button className="me-btn" type="button" disabled={mutation.isPending} onClick={() =>
             mutation.mutate({ op: "remove", id: dialog.id }, { onSuccess: () => setDialog(undefined) })}>Odebrat žeton</button>}
-          <button className="me-btn primary" disabled={mutation.isPending || !name.trim()}>{mutation.isPending ? "Ukládám…" : dialog === "add" ? "Přidat" : "Přejmenovat"}</button>
+          <button className="me-btn primary" disabled={mutation.isPending || !name.trim()}>{mutation.isPending ? "Ukládám…" : dialog === "add" ? "Přidat" : "Uložit žeton"}</button>
         </div>
       </form>
     </EditorDialog>}
