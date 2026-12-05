@@ -13,7 +13,7 @@ from fastapi import APIRouter, Depends, HTTPException, Response, UploadFile
 from pydantic import BaseModel, Field, StringConstraints
 
 from .. import db, security
-from ..basic_map import grid_offset, token_anchors
+from ..basic_map import grid_offset, terrain_cell
 from ..config import ROOT
 from ..ws import hub
 
@@ -164,11 +164,11 @@ async def update_basic_scene(mid: str, operation: BasicOperation, u: dict = Depe
             grid = m.get("mrizka") or []
             if operation.y >= len(grid) or operation.x >= min(len(grid[0]) or 1, len(grid[operation.y])):
                 raise HTTPException(422, "Žeton musí být uvnitř mapy")
-            anchors = token_anchors(m, operation.x, operation.y)
+            terrain = terrain_cell(m, operation.x, operation.y)
         if isinstance(operation, BasicAdd):
             if len(tokens) >= 250:
                 raise HTTPException(409, "Mapa už má 250 žetonů")
-            tokens.append({"id": uuid.uuid4().hex, "name": operation.name, "color": operation.color, **anchors})
+            tokens.append({"id": uuid.uuid4().hex, "name": operation.name, "color": operation.color, "terrain": terrain})
         else:
             token = next((t for t in tokens if t["id"] == operation.id), None)
             if token is None:
@@ -178,7 +178,7 @@ async def update_basic_scene(mid: str, operation: BasicOperation, u: dict = Depe
             elif isinstance(operation, BasicRename):
                 token["name"] = operation.name
             elif isinstance(operation, BasicMove):
-                token.update(anchors)
+                token["terrain"] = terrain
         scene["version"] += 1
         _write_basic_scene(con, mid, scene)
     await hub.broadcast(f"basic-map:{mid}", "tokens", scene)
@@ -296,9 +296,12 @@ async def upload_obrazek(mid: str, file: UploadFile,
             old.unlink()
     (IMG_DIR / f"{mid}{ext}").write_bytes(data)
     rel = f"bojove/{mid}{ext}"
+    changed = m.get("obrazek") != rel
     m["obrazek"] = rel
     _save(doc)
     _db_upsert(m)
+    if changed:
+        await hub.broadcast(f"basic-map:{mid}", "grid")
     return {"ok": True, "obrazek": rel}
 
 

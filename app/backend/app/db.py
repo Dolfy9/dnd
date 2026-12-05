@@ -9,7 +9,7 @@ import threading
 import time
 from pathlib import Path
 
-from .basic_map import token_anchors
+from .basic_map import terrain_cell
 from .config import DB_PATH
 
 SCHEMA_VERSION = 1
@@ -232,11 +232,16 @@ def _migrate_basic_token_anchors(con: sqlite3.Connection) -> None:
     """)
     for row in rows:
         tokens = jload(row["tokens"], [])
-        legacy = [token for token in tokens if "x" in token and "y" in token]
-        if legacy:
-            map_data = jload(row["data"])
-            for token in legacy:
-                token.update(token_anchors(map_data, token.pop("x"), token.pop("y")))
+        map_data = jload(row["data"])
+        changed = False
+        for token in tokens:
+            if "x" in token and "y" in token:
+                token["terrain"] = terrain_cell(map_data, token.pop("x"), token.pop("y"))
+                changed = True
+            if "image" in token:
+                del token["image"]
+                changed = True
+        if changed:
             con.execute("UPDATE basic_map_scenes SET tokens=? WHERE map_id=?",
                         (jdump(tokens), row["map_id"]))
 

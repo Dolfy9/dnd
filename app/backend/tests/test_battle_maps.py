@@ -116,14 +116,14 @@ def test_basic_scene_shares_only_public_map_and_tokens(editor, player, tmp_map, 
         added = editor.post(scene, json={"op": "add", "name": "  Stráž ", "x": 1, "y": 1, "hp": 40}).json()
         token, = added["tokens"]
         tid = token["id"]
-        assert token == {"id": tid, "name": "Stráž", "color": "#356e8d", "terrain": [1, 1], "image": [.375, .5]}
+        assert token == {"id": tid, "name": "Stráž", "color": "#356e8d", "terrain": [1, 1]}
         assert socket.receive_json() == {"channel": channel, "event": "tokens", "data": added}
         assert player.get(scene).json() == added
         assert player.post(scene, json={"op": "move", "id": tid, "x": 4, "y": 0}).status_code == 422
         assert player.post(scene, json={"op": "move", "id": tid, "x": 3, "y": 2}).json()["version"] == 2
         assert player.post(scene, json={"op": "rename", "id": tid, "name": "Hrdina"}).json()["version"] == 3
         assert editor.get(scene).json() == {
-            "tokens": [{**token, "terrain": [3, 2], "image": [.875, 2.5 / 3], "name": "Hrdina"}], "version": 3,
+            "tokens": [{**token, "terrain": [3, 2], "name": "Hrdina"}], "version": 3,
         }
         assert player.post(scene, json={"op": "remove", "id": tid}).json() == {"tokens": [], "version": 4}
         assert player.put(url, json={"nazev": "Ne"}).status_code == 403
@@ -200,20 +200,39 @@ def test_crop_and_undo_do_not_write_token_positions(editor, player, tmp_map, mon
     assert player.post(scene, json={"op": "remove", "id": token["id"]}).json()["tokens"] == []
 
 
-def test_legacy_basic_tokens_migrate_once_using_saved_map_frame(editor, player, tmp_map):
+@pytest.mark.parametrize("coords", [{"x": 0, "y": 1}, {"terrain": [-1, 2], "image": [.875, .5]}])
+def test_legacy_basic_tokens_migrate_once_using_saved_map_frame(editor, player, tmp_map, coords):
     url = f"/api/map/bojove/{tmp_map}"
     assert editor.put(url, json={"posunMrizky": [1, -1], "obrazek": "bojove/mapa.jpg"}).status_code == 200
     token = {"id": "0" * 32, "name": "Stráž", "color": "#356e8d"}
     con = db.connect()
     with con:
         con.execute("INSERT INTO basic_map_scenes(map_id,tokens,version) VALUES(?,?,7)",
-                    (tmp_map, db.jdump([{**token, "x": 0, "y": 1}])))
+                    (tmp_map, db.jdump([{**token, **coords}])))
     db.init_schema()
-    expected = {"tokens": [{**token, "terrain": [-1, 2], "image": [.125, .5]}], "version": 7}
+    expected = {"tokens": [{**token, "terrain": [-1, 2]}], "version": 7}
     assert player.get(f"{url}/zakladni").json() == expected
     assert editor.put(url, json={"posunMrizky": [-2, 2]}).status_code == 200
     db.init_schema()
     assert player.get(f"{url}/zakladni").json() == expected
+
+
+def test_first_background_after_grid_shift_refreshes_basic_map_not_tokens(editor, player, tmp_map, monkeypatch):
+    url = f"/api/map/bojove/{tmp_map}"
+    scene = f"{url}/zakladni"
+    saved = player.post(scene, json={"op": "add", "name": "Stráž", "x": 1, "y": 1}).json()
+    assert editor.put(url, json={"posunMrizky": [1, 0], "mrizka": ["....", "..##", "...."]}).status_code == 200
+    assert "obrazek" not in player.get(f"{scene}/mapa").json()
+    channel = f"basic-map:{tmp_map}"
+    monkeypatch.setattr(security, "get_user", lambda _token: {"role": "player"})
+    with player.websocket_connect("/api/ws") as socket:
+        socket.send_json({"op": "sub", "channel": channel})
+        assert socket.receive_json()["event"] == "subscribed"
+        uploaded = editor.post(f"{url}/obrazek", files={"file": ("map.png", b"\x89PNG", "image/png")})
+        assert uploaded.status_code == 200
+        assert socket.receive_json() == {"channel": channel, "event": "grid", "data": {}}
+        assert player.get(f"{scene}/mapa").json()["obrazek"] == uploaded.json()["obrazek"]
+        assert player.get(scene).json() == saved
 
 
 def test_player_filter(editor, player, tmp_map):

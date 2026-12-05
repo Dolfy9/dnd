@@ -4,7 +4,7 @@ import { ApiError, get, post } from "../../../api";
 import { migrateMap, type MapV2 } from "../../boj/model/mapV2";
 
 export type Cell = { x: number; y: number };
-export type BasicToken = { id: string; name: string; color: string; terrain: [number, number]; image: [number, number] };
+export type BasicToken = { id: string; name: string; color: string; terrain: [number, number] };
 type Scene = { tokens: BasicToken[]; version: number };
 type Operation =
   | ({ op: "add"; name: string; color: string } & Cell)
@@ -29,16 +29,13 @@ export function mapCell(x: number, y: number, step: number, grid: string[]): Cel
   return { x: Math.max(0, Math.min(width - 1, Math.floor(x / step))), y: row };
 }
 
-export function placeBasicToken(token: BasicToken, map: Pick<MapV2, "mrizka" | "obrazek" | "posunMrizky">) {
+export function placeBasicToken(token: BasicToken, map: Pick<MapV2, "mrizka" | "posunMrizky">) {
   const grid = map.mrizka;
-  const width = grid[0]?.length || 1, height = grid.length;
+  const width = grid[0]?.length || 1;
   const [dx, dy] = map.posunMrizky ?? [0, 0];
-  const at = map.obrazek
-    ? { x: token.image[0] * width - .5, y: token.image[1] * height - .5 }
-    : { x: token.terrain[0] + dx, y: token.terrain[1] + dy };
-  const col = Math.floor(at.x + .5), row = Math.floor(at.y + .5);
-  const clamped = col < 0 || col >= width || grid[row]?.[col] === undefined;
-  return { at: clamped ? mapCell(at.x + .5, at.y + .5, 1, grid) : at, clamped };
+  const at = { x: token.terrain[0] + dx, y: token.terrain[1] + dy };
+  const clamped = at.x < 0 || at.x >= width || grid[at.y]?.[at.x] === undefined;
+  return { at: clamped ? mapCell(at.x, at.y, 1, grid) : at, clamped };
 }
 
 export function nextScene(current: Scene | undefined, incoming: Scene) {

@@ -19,7 +19,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe("editor productivity", () => {
   it("restores the terrain frame from a backup of the same map", () => {
     const map = migrateMap({ id: "m", mrizka: ["...."], posunMrizky: [-2, 0] });
-    const token: BasicToken = { id: "t", name: "Stráž", color: "#356e8d", terrain: [1, 0], image: [.375, .5] };
+    const token: BasicToken = { id: "t", name: "Stráž", color: "#356e8d", terrain: [1, 0] };
     expect(placeBasicToken(token, map).clamped).toBe(true);
     const backup = migrateMap({ id: "m", mrizka: ["....."], posunMrizky: [2, 0] });
     applyMapBackup(map, backup);

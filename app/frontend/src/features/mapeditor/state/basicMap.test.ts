@@ -1,5 +1,9 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
-import { mapCell, nextScene, placeBasicToken, rulerDistance } from "./basicMap";
+import { migrateMap } from "../../boj/model/mapV2";
+import { MapPreview } from "../components/MapPreview";
+import { mapCell, nextScene, placeBasicToken, rulerDistance, type BasicToken } from "./basicMap";
 
 it("uses the battle ruler’s five-foot grid, including diagonals", () => {
   expect(rulerDistance({ x: 4, y: 2 }, { x: 1, y: 4 })).toEqual({ squares: 3, feet: 15 });
@@ -20,20 +24,34 @@ it("does not replace a newer shared scene with a stale response", () => {
   expect(nextScene(older, newer)).toBe(newer);
 });
 
-const token = { id: "t", name: "Stráž", color: "#356e8d", terrain: [3, 2], image: [.875, 2.5 / 3] } as const;
-const anchored = { ...token, terrain: [...token.terrain], image: [...token.image] } satisfies Parameters<typeof placeBasicToken>[0];
+const token: BasicToken = { id: "t", name: "Stráž", color: "#356e8d", terrain: [3, 2] };
 const original = { mrizka: ["....", ".##.", "...."] };
 
 it("projects onto a cropped terrain edge without losing the position after undo", () => {
   const cropped = { mrizka: [".."], posunMrizky: [-2, -1] as [number, number] };
-  expect(placeBasicToken(anchored, cropped)).toEqual({ at: { x: 1, y: 0 }, clamped: true });
-  expect(placeBasicToken(anchored, original)).toEqual({ at: { x: 3, y: 2 }, clamped: false });
-  expect(anchored).toEqual(token);
+  expect(placeBasicToken(token, cropped)).toEqual({ at: { x: 1, y: 0 }, clamped: true });
+  expect(placeBasicToken(token, original)).toEqual({ at: { x: 3, y: 2 }, clamped: false });
+  expect(token.terrain).toEqual([3, 2]);
 });
 
-it("keeps the token on the same image point when the terrain origin shifts", () => {
-  const map = { ...original, obrazek: "mapa.jpg", posunMrizky: [1, -1] as [number, number] };
-  expect(placeBasicToken(anchored, map)).toEqual({ at: { x: 3, y: 2 }, clamped: false });
-  const stretched = placeBasicToken(anchored, { ...map, mrizka: Array(6).fill("........") });
-  expect(stretched).toEqual({ at: { x: 6.5, y: 4.5 }, clamped: false });
+it("keeps the shifted terrain square when the first background is added", () => {
+  const shifted = { mrizka: ["....", "..##", "...."], posunMrizky: [1, 0] as [number, number] };
+  const placed: BasicToken = { ...token, terrain: [1, 1] };
+  const withImage = { ...shifted, obrazek: "mapa.jpg" };
+  expect(placeBasicToken(placed, shifted)).toEqual({ at: { x: 2, y: 1 }, clamped: false });
+  expect(placeBasicToken(placed, withImage)).toEqual(placeBasicToken(placed, shifted));
+});
+
+it("projects onto shifted terrain while MapPreview keeps the image fixed to its viewBox", () => {
+  const map = migrateMap({ ...original, obrazek: "mapa.jpg", posunMrizky: [0, 0] });
+  const shifted = { ...map, mrizka: ["....", "....", ".##."], posunMrizky: [0, 1] as [number, number] };
+  const image = (m: typeof map) => renderToStaticMarkup(createElement(MapPreview, { map: m, staticLighting: true }))
+    .match(/<image href="\/repo\/11_Mapy\/mapa\.jpg"[^>]*>/)?.[0];
+  expect(image(map)).toBe('<image href="/repo/11_Mapy/mapa.jpg" width="96" height="72" preserveAspectRatio="none">');
+  expect(image(shifted)).toBe(image(map));
+  const placed: BasicToken = { ...token, terrain: [1, 1] };
+  expect(placeBasicToken(placed, map)).toEqual({ at: { x: 1, y: 1 }, clamped: false });
+  expect(placeBasicToken(placed, shifted)).toEqual({ at: { x: 1, y: 2 }, clamped: false });
+  const expanded = { ...shifted, mrizka: [...shifted.mrizka, "...."] };
+  expect(placeBasicToken(placed, expanded)).toEqual({ at: { x: 1, y: 2 }, clamped: false });
 });

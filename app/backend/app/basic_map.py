@@ -5,9 +5,6 @@ def grid_offset(map_data: dict) -> tuple[int, int]:
     return 0, 0
 
 
-def token_anchors(map_data: dict, x: int, y: int) -> dict:
-    grid = map_data.get("mrizka") or []
-    width = (len(grid[0]) if grid else 0) or 1
-    height = len(grid) or 1
+def terrain_cell(map_data: dict, x: int, y: int) -> list[int]:
     dx, dy = grid_offset(map_data)
-    return {"terrain": [x - dx, y - dy], "image": [(x + .5) / width, (y + .5) / height]}
+    return [x - dx, y - dy]
