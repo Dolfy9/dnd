@@ -1,12 +1,19 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, get, post } from "../../../api";
-import { migrateMap, type MapV2 } from "../../boj/model/mapV2";
+import { migrateMap, normalizeWeather, type MapV2, type MapWeather } from "../../boj/model/mapV2";
 
 export type Cell = { x: number; y: number };
 export type BasicToken = { id: string; name: string; color: string; terrain: [number, number]; portrait?: string };
 export type FixtureOperation = { op: "toggle-door" | "toggle-source"; id: string };
-type Scene = { tokens: BasicToken[]; version: number; fixtures?: { doors?: Record<string, boolean>; sources?: Record<string, boolean> } };
+export const DAYTIMES = {
+  day: { label: "Den", amb: 1, barva: "#101522" },
+  dusk: { label: "Soumrak", amb: .55, barva: "#38233e" },
+  night: { label: "Noc", amb: .18, barva: "#0b1230" },
+};
+export type Daytime = keyof typeof DAYTIMES;
+type Environment = { weather?: MapWeather["typ"]; daytime?: Daytime };
+type Scene = { tokens: BasicToken[]; version: number; fixtures?: { doors?: Record<string, boolean>; sources?: Record<string, boolean> }; environment?: Environment };
 type Operation =
   | ({ op: "add"; name: string; color: string; portrait?: string } & Cell)
   | ({ op: "move"; id: string } & Cell)
@@ -14,7 +21,20 @@ type Operation =
   | { op: "remove"; id: string }
   | { op: "reset" }
   | { op: "unlock-door"; id: string }
+  | { op: "set-weather"; weather: MapWeather["typ"] | null }
+  | { op: "set-daytime"; daytime: Daytime | null }
   | FixtureOperation;
+
+export function basicEnvironmentMap(map: MapV2, environment?: Environment): MapV2 {
+  if (!environment) return map;
+  const { weather, daytime } = environment;
+  const light = daytime && DAYTIMES[daytime];
+  return {
+    ...map,
+    ...(weather !== undefined ? { pocasi: normalizeWeather(weather) } : {}),
+    ...(light ? { atmosfera: { ...map.atmosfera, amb: light.amb, barva: light.barva } } : {}),
+  };
+}
 
 export function rulerDistance(a: Cell, b: Cell) {
   const squares = Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));

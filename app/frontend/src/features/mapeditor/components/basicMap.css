@@ -45,6 +45,7 @@ body:has(.basic-map) :is(.mus-fab,.mus-panel) { display:none; }
 .basic-portrait-selected { display:inline-block; vertical-align:middle; margin-left:8px; }
 .basic-map:fullscreen { background:#000; }
 .basic-map:fullscreen :is(.basic-map-toolbar,.basic-map-help) { display:none; }
+.basic-map-environment-button { position:absolute; z-index:2; left:12px; bottom:12px; }
 .basic-map .basic-map-exit { position:absolute; z-index:2; right:12px; top:12px; opacity:0; transition:none; }
 .basic-map .basic-map-exit:is(:hover,:focus-visible) { opacity:1; }
 @media (pointer:coarse) { .basic-map .basic-map-exit { opacity:1; } }

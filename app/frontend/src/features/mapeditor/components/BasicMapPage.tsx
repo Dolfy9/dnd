@@ -5,10 +5,11 @@ import { ApiError } from "../../../api";
 import { canEditInView, useApp } from "../../../store";
 import { PX, setManifests } from "../../boj/components/MapV2Layers";
 import { BasicTokenCoin } from "../../boj/components/TokenCoin";
+import { WEATHER, type MapWeather } from "../../boj/model/mapV2";
 import { sourceMap, sourceOn, toggleable } from "../../boj/model/sourceState";
 import { useAssetManifest, useTextureManifest } from "../assets/manifest";
 import { distance, FIT, midpoint, moveCamera, type Point } from "../state/basicCamera";
-import { mapCell, placeBasicToken, rulerDistance, useBasicScene, type BasicToken, type Cell, type FixtureOperation } from "../state/basicMap";
+import { basicEnvironmentMap, DAYTIMES, mapCell, placeBasicToken, rulerDistance, useBasicScene, type BasicToken, type Cell, type Daytime, type FixtureOperation } from "../state/basicMap";
 import { EditorDialog } from "./EditorChrome";
 import { BasicPortraitPicker, portraitUrl } from "./BasicPortraitPicker";
 import { MapPreview } from "./MapPreview";
@@ -41,6 +42,7 @@ export default function BasicMapPage() {
   const [line, setLine] = useState<RulerLine>();
   const [dialog, setDialog] = useState<"add" | BasicToken>();
   const [confirmReset, setConfirmReset] = useState(false);
+  const [showEnvironment, setShowEnvironment] = useState(false);
   const [unlockDoor, setUnlockDoor] = useState<string>();
   const [fixtureNotice, setFixtureNotice] = useState("");
   const [hoveredSource, setHoveredSource] = useState<string>();
@@ -66,7 +68,8 @@ export default function BasicMapPage() {
   };
   const map = mapQuery.data;
   const fixtures = query.data?.fixtures;
-  const visibleMap = useMemo(() => map && sourceMap(map, fixtures?.sources), [map, fixtures?.sources]);
+  const environment = query.data?.environment;
+  const visibleMap = useMemo(() => map && basicEnvironmentMap(sourceMap(map, fixtures?.sources), environment), [map, fixtures?.sources, environment]);
   const doors = map?.steny?.filter(wall => wall.typ === "door") ?? [];
   const doorOpen = (wall: typeof doors[number]) => fixtures?.doors?.[wall.id] ?? !!wall.open;
   const activateFixture = (fixture: FixtureOperation) => {
@@ -205,6 +208,9 @@ export default function BasicMapPage() {
   const ruler = line && rulerDistance(line.from, line.to);
   const addAt = mapCell((grid[0]?.length ?? 1) * PX / 2, grid.length * PX / 2, PX, grid);
   const saveError = mutation.isError ? "Změnu se nepodařilo uložit." : "";
+  const environmentButton = dm && <button className={`me-btn${fullscreen ? " basic-map-environment-button" : ""}`}
+    disabled={!query.data || !canUseMap || mutation.isPending}
+    onClick={() => { mutation.reset(); setShowEnvironment(true); }}>Počasí a denní doba</button>;
 
   return <main className="basic-map" ref={main} data-editor-shortcuts>
     <header className="basic-map-toolbar">
@@ -216,13 +222,15 @@ export default function BasicMapPage() {
         setConfirmReset(true);
       }}>Resetovat</button>
       <button className="me-btn" aria-pressed={measure} onClick={() => { setMeasure(!measure); setLine(undefined); }}><Ruler size={16} /> Měřit</button>
+      {!fullscreen && environmentButton}
       <button className="me-btn" onClick={() => void toggleFullscreen()}><Maximize size={16} /> Celá obrazovka</button>
     </header>
     {fullscreen && <button className="me-btn basic-map-exit" onClick={() => void toggleFullscreen()}><Minimize size={16} /> Ukončit celou obrazovku</button>}
-    {(displayError || (saveError && !dialog && !confirmReset && !unlockDoor)) && <p className="basic-map-message" role="alert">{displayError || saveError}</p>}
+    {fullscreen && environmentButton}
+    {(displayError || (saveError && !dialog && !confirmReset && !unlockDoor && !showEnvironment)) && <p className="basic-map-message" role="alert">{displayError || saveError}</p>}
     {fixtureNotice && <p className="basic-map-message" role="status">{fixtureNotice}</p>}
     <div className="basic-map-stage" ref={stage}>
-      {visibleMap && canUseMap && ready && <MapPreview map={visibleMap} staticLighting doors={fixtures?.doors} surface={{
+      {visibleMap && canUseMap && ready && <MapPreview map={visibleMap} staticLighting showWeather doors={fixtures?.doors} surface={{
         className: `me-map-preview basic-map-surface${measure ? " measuring" : ""}${panning ? " panning" : ""}`,
         viewBox: `${camera.x} ${camera.y} ${width / camera.zoom} ${height / camera.zoom}`,
         onPointerDown: start, onPointerMove: move, onPointerUp: e => end(e),
@@ -304,6 +312,21 @@ export default function BasicMapPage() {
           onClick={() => openDialog(token)}>{token.name}</button></li>)}</ul>
       </details>}
     </footer>
+    {dm && showEnvironment && <EditorDialog title="Počasí a denní doba" initialFocus="select" onClose={() => setShowEnvironment(false)}>
+      <div className="basic-map-form">
+        <label>Počasí <select className="inp" value={environment?.weather ?? "map"} disabled={mutation.isPending}
+          onChange={e => mutation.mutate({ op: "set-weather", weather: e.target.value === "map" ? null : e.target.value as MapWeather["typ"] })}>
+          <option value="map">Podle mapy</option>
+          {WEATHER.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+        </select></label>
+        <label>Denní doba <select className="inp" value={environment?.daytime ?? "map"} disabled={mutation.isPending}
+          onChange={e => mutation.mutate({ op: "set-daytime", daytime: e.target.value === "map" ? null : e.target.value as Daytime })}>
+          <option value="map">Podle mapy</option>
+          {Object.entries(DAYTIMES).map(([value, { label }]) => <option key={value} value={value}>{label}</option>)}
+        </select></label>
+        {saveError && <p role="alert">{saveError}</p>}
+      </div>
+    </EditorDialog>}
     {confirmReset && <EditorDialog title="Resetovat žetony" initialFocus="[data-cancel]"
       onClose={() => { if (!mutation.isPending) setConfirmReset(false); }}>
       <div className="basic-map-form">
