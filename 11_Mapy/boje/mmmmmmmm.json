@@ -1,0 +1,122 @@
+{
+ "id": "mmmmmmmm",
+ "nazev": "mmmmmmmm",
+ "stav": "priprava",
+ "kampan": "",
+ "kampane": [],
+ "auto_pohyb": false,
+ "quest": "",
+ "sezeni": "",
+ "mapa": "katakomby-bezejmennych",
+ "vytvoreno": "2026-11-30T05:46:42",
+ "upraveno": "2026-11-30T05:48:27",
+ "stav_boje": {
+  "fog": {
+   "on": true,
+   "revealed": {},
+   "visible": {}
+  },
+  "lights": [
+   {
+    "id": "svetla0",
+    "anchor": [
+     58,
+     16
+    ],
+    "bright": 0,
+    "dim": 10,
+    "nazev": "světlo mapy",
+    "tvar": "bod",
+    "smer": 0,
+    "sirka": 60,
+    "delka": 3,
+    "color": "#aeb6b7",
+    "intenzita": 0.16,
+    "efekt": "zadny",
+    "rychlost": 1,
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla1",
+    "anchor": [
+     19,
+     46
+    ],
+    "bright": 0,
+    "dim": 10,
+    "nazev": "světlo mapy",
+    "tvar": "bod",
+    "smer": 0,
+    "sirka": 60,
+    "delka": 3,
+    "color": "#aeb6b7",
+    "intenzita": 0.16,
+    "efekt": "zadny",
+    "rychlost": 1,
+    "stiny": false,
+    "blikani": false
+   }
+  ],
+  "map": "katakomby-bezejmennych",
+  "tok": [],
+  "ord": [],
+  "turn": -1,
+  "round": 0,
+  "log": [
+   {
+    "k": 0,
+    "c": "05:48",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Lebky s voskovicemi shora: zapnuto"
+   },
+   {
+    "k": 0,
+    "c": "05:48",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Lebky s voskovicemi shora: vypnuto"
+   },
+   {
+    "k": 0,
+    "c": "05:48",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Lebky s voskovicemi shora: vypnuto"
+   },
+   {
+    "k": 0,
+    "c": "05:48",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Lebky s voskovicemi shora: vypnuto"
+   },
+   {
+    "k": 0,
+    "c": "05:47",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Královská socha shora: vypnuto"
+   },
+   {
+    "k": 0,
+    "c": "05:47",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Lebky s voskovicemi shora: vypnuto"
+   }
+  ],
+  "eco": {},
+  "zones": [],
+  "fx": [],
+  "privateSourceIds": [],
+  "zdroje": {
+   "objekty618": false,
+   "objekty609": false,
+   "objekty312": false,
+   "objekty131": false,
+   "objekty617": true
+  }
+ }
+}

@@ -30139,7 +30139,7 @@
      "y": 44.3,
      "w": 3,
      "h": 0.72,
-     "rot": -2.0,
+     "rot": -2,
      "blocks": false,
      "stin": true,
      "anim": false,
@@ -30767,7 +30767,7 @@
      "id": "objekty58",
      "asset": "kat-ossuary-niche-strip",
      "x": 9.3,
-     "y": 50.0,
+     "y": 50,
      "w": 3,
      "h": 0.72,
      "rot": 91.38,
@@ -31080,7 +31080,7 @@
      "y": 30.328,
      "w": 0.748,
      "h": 0.663,
-     "rot": 248.0,
+     "rot": 248,
      "blocks": false,
      "stin": false,
      "anim": false,
@@ -31481,7 +31481,7 @@
     {
      "id": "objekty109",
      "asset": "kat-floor-crack",
-     "x": 30.0,
+     "x": 30,
      "y": 53.633,
      "w": 0.595,
      "h": 0.524,
@@ -32203,7 +32203,7 @@
      "id": "objekty168",
      "asset": "kat-sarcophagus-lid-broken",
      "x": 11.7,
-     "y": 15.0,
+     "y": 15,
      "w": 1,
      "h": 1.4,
      "rot": 58,
@@ -32406,7 +32406,7 @@
      "id": "objekty190",
      "asset": "kat-rubble-scatter",
      "x": 68.3,
-     "y": 50.0,
+     "y": 50,
      "w": 0.7,
      "h": 0.767,
      "rot": 127.02,
@@ -34668,7 +34668,7 @@
      "y": 40.613,
      "w": 0.812,
      "h": 0.865,
-     "rot": 247.0,
+     "rot": 247,
      "blocks": false,
      "stin": true,
      "anim": false,
@@ -34816,7 +34816,7 @@
      "y": 48.806,
      "w": 0.85,
      "h": 0.896,
-     "rot": 104.0,
+     "rot": 104,
      "blocks": false,
      "stin": false,
      "anim": false,
@@ -36288,7 +36288,7 @@
      "y": 47.998,
      "w": 0.705,
      "h": 0.606,
-     "rot": 46.0,
+     "rot": 46,
      "blocks": false,
      "stin": false,
      "anim": false,
@@ -36415,11 +36415,11 @@
     {
      "id": "objekty486",
      "asset": "kat-wall-base-grime",
-     "x": 5.0,
-     "y": 3.0,
-     "w": 5.0,
+     "x": 5,
+     "y": 3,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36429,11 +36429,11 @@
     {
      "id": "objekty487",
      "asset": "kat-wall-base-grime",
-     "x": 21.0,
-     "y": 3.0,
-     "w": 5.0,
+     "x": 21,
+     "y": 3,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36443,11 +36443,11 @@
     {
      "id": "objekty488",
      "asset": "kat-wall-base-grime",
-     "x": 29.0,
-     "y": 3.0,
-     "w": 5.0,
+     "x": 29,
+     "y": 3,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36457,11 +36457,11 @@
     {
      "id": "objekty489",
      "asset": "kat-wall-base-grime",
-     "x": 37.0,
-     "y": 3.0,
-     "w": 5.0,
+     "x": 37,
+     "y": 3,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36471,11 +36471,11 @@
     {
      "id": "objekty490",
      "asset": "kat-wall-base-grime",
-     "x": 69.0,
-     "y": 3.0,
-     "w": 5.0,
+     "x": 69,
+     "y": 3,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36485,11 +36485,11 @@
     {
      "id": "objekty491",
      "asset": "kat-wall-base-grime",
-     "x": 13.0,
-     "y": 4.0,
-     "w": 13.0,
+     "x": 13,
+     "y": 4,
+     "w": 13,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36499,11 +36499,11 @@
     {
      "id": "objekty492",
      "asset": "kat-wall-base-grime",
-     "x": 25.0,
-     "y": 4.0,
-     "w": 5.0,
+     "x": 25,
+     "y": 4,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36514,10 +36514,10 @@
      "id": "objekty493",
      "asset": "kat-wall-base-grime",
      "x": 40.5,
-     "y": 4.0,
-     "w": 4.0,
+     "y": 4,
+     "w": 4,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36528,10 +36528,10 @@
      "id": "objekty494",
      "asset": "kat-wall-base-grime",
      "x": 57.5,
-     "y": 4.0,
-     "w": 20.0,
+     "y": 4,
+     "w": 20,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36541,11 +36541,11 @@
     {
      "id": "objekty495",
      "asset": "kat-wall-base-grime",
-     "x": 13.0,
-     "y": 6.0,
-     "w": 13.0,
+     "x": 13,
+     "y": 6,
+     "w": 13,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36555,11 +36555,11 @@
     {
      "id": "objekty496",
      "asset": "kat-wall-base-grime",
-     "x": 25.0,
-     "y": 6.0,
-     "w": 5.0,
+     "x": 25,
+     "y": 6,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36570,10 +36570,10 @@
      "id": "objekty497",
      "asset": "kat-wall-base-grime",
      "x": 40.5,
-     "y": 6.0,
-     "w": 4.0,
+     "y": 6,
+     "w": 4,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36583,11 +36583,11 @@
     {
      "id": "objekty498",
      "asset": "kat-wall-base-grime",
-     "x": 54.0,
-     "y": 6.0,
-     "w": 13.0,
+     "x": 54,
+     "y": 6,
+     "w": 13,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36598,10 +36598,10 @@
      "id": "objekty499",
      "asset": "kat-wall-base-grime",
      "x": 64.5,
-     "y": 6.0,
-     "w": 6.0,
+     "y": 6,
+     "w": 6,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36611,11 +36611,11 @@
     {
      "id": "objekty500",
      "asset": "kat-wall-base-grime",
-     "x": 37.0,
-     "y": 7.0,
-     "w": 5.0,
+     "x": 37,
+     "y": 7,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36626,10 +36626,10 @@
      "id": "objekty501",
      "asset": "kat-wall-base-grime",
      "x": 14.5,
-     "y": 8.0,
-     "w": 12.0,
+     "y": 8,
+     "w": 12,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36640,10 +36640,10 @@
      "id": "objekty502",
      "asset": "kat-wall-base-grime",
      "x": 24.5,
-     "y": 8.0,
-     "w": 6.0,
+     "y": 8,
+     "w": 6,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36654,10 +36654,10 @@
      "id": "objekty503",
      "asset": "kat-wall-base-grime",
      "x": 54.5,
-     "y": 8.0,
-     "w": 12.0,
+     "y": 8,
+     "w": 12,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36667,11 +36667,11 @@
     {
      "id": "objekty504",
      "asset": "kat-wall-base-grime",
-     "x": 65.0,
-     "y": 8.0,
-     "w": 7.0,
+     "x": 65,
+     "y": 8,
+     "w": 7,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36681,11 +36681,11 @@
     {
      "id": "objekty505",
      "asset": "kat-wall-base-grime",
-     "x": 37.0,
-     "y": 11.0,
-     "w": 5.0,
+     "x": 37,
+     "y": 11,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36695,11 +36695,11 @@
     {
      "id": "objekty506",
      "asset": "kat-wall-base-grime",
-     "x": 41.0,
-     "y": 12.0,
-     "w": 5.0,
+     "x": 41,
+     "y": 12,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36709,11 +36709,11 @@
     {
      "id": "objekty507",
      "asset": "kat-wall-base-grime",
-     "x": 41.0,
-     "y": 14.0,
-     "w": 5.0,
+     "x": 41,
+     "y": 14,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36723,11 +36723,11 @@
     {
      "id": "objekty508",
      "asset": "kat-wall-base-grime",
-     "x": 5.0,
-     "y": 15.0,
-     "w": 5.0,
+     "x": 5,
+     "y": 15,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36737,11 +36737,11 @@
     {
      "id": "objekty509",
      "asset": "kat-wall-base-grime",
-     "x": 5.0,
-     "y": 19.0,
-     "w": 5.0,
+     "x": 5,
+     "y": 19,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36752,10 +36752,10 @@
      "id": "objekty510",
      "asset": "kat-wall-base-grime",
      "x": 33.5,
-     "y": 20.0,
-     "w": 4.0,
+     "y": 20,
+     "w": 4,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36766,10 +36766,10 @@
      "id": "objekty511",
      "asset": "kat-wall-base-grime",
      "x": 9.5,
-     "y": 22.0,
-     "w": 6.0,
+     "y": 22,
+     "w": 6,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36779,11 +36779,11 @@
     {
      "id": "objekty512",
      "asset": "kat-wall-base-grime",
-     "x": 17.0,
-     "y": 22.0,
-     "w": 7.0,
+     "x": 17,
+     "y": 22,
+     "w": 7,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36793,11 +36793,11 @@
     {
      "id": "objekty513",
      "asset": "kat-wall-base-grime",
-     "x": 24.0,
-     "y": 22.0,
-     "w": 5.0,
+     "x": 24,
+     "y": 22,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36808,10 +36808,10 @@
      "id": "objekty514",
      "asset": "kat-wall-base-grime",
      "x": 33.5,
-     "y": 22.0,
-     "w": 4.0,
+     "y": 22,
+     "w": 4,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36821,11 +36821,11 @@
     {
      "id": "objekty515",
      "asset": "kat-wall-base-grime",
-     "x": 61.0,
-     "y": 22.0,
-     "w": 15.0,
+     "x": 61,
+     "y": 22,
+     "w": 15,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36835,11 +36835,11 @@
     {
      "id": "objekty516",
      "asset": "kat-wall-base-grime",
-     "x": 37.0,
-     "y": 23.0,
-     "w": 5.0,
+     "x": 37,
+     "y": 23,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36849,11 +36849,11 @@
     {
      "id": "objekty517",
      "asset": "kat-wall-base-grime",
-     "x": 38.0,
-     "y": 25.0,
-     "w": 7.0,
+     "x": 38,
+     "y": 25,
+     "w": 7,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36863,11 +36863,11 @@
     {
      "id": "objekty518",
      "asset": "kat-wall-base-grime",
-     "x": 29.0,
-     "y": 27.0,
-     "w": 5.0,
+     "x": 29,
+     "y": 27,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36878,10 +36878,10 @@
      "id": "objekty519",
      "asset": "kat-wall-base-grime",
      "x": 17.5,
-     "y": 28.0,
-     "w": 6.0,
+     "y": 28,
+     "w": 6,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36892,10 +36892,10 @@
      "id": "objekty520",
      "asset": "kat-wall-base-grime",
      "x": 24.5,
-     "y": 28.0,
-     "w": 6.0,
+     "y": 28,
+     "w": 6,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36905,11 +36905,11 @@
     {
      "id": "objekty521",
      "asset": "kat-wall-base-grime",
-     "x": 61.0,
-     "y": 28.0,
-     "w": 13.0,
+     "x": 61,
+     "y": 28,
+     "w": 13,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36919,11 +36919,11 @@
     {
      "id": "objekty522",
      "asset": "kat-wall-base-grime",
-     "x": 18.0,
-     "y": 30.0,
-     "w": 7.0,
+     "x": 18,
+     "y": 30,
+     "w": 7,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36934,10 +36934,10 @@
      "id": "objekty523",
      "asset": "kat-wall-base-grime",
      "x": 42.5,
-     "y": 30.0,
-     "w": 4.0,
+     "y": 30,
+     "w": 4,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36948,10 +36948,10 @@
      "id": "objekty524",
      "asset": "kat-wall-base-grime",
      "x": 57.5,
-     "y": 30.0,
-     "w": 6.0,
+     "y": 30,
+     "w": 6,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36962,10 +36962,10 @@
      "id": "objekty525",
      "asset": "kat-wall-base-grime",
      "x": 64.5,
-     "y": 30.0,
-     "w": 6.0,
+     "y": 30,
+     "w": 6,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36975,11 +36975,11 @@
     {
      "id": "objekty526",
      "asset": "kat-wall-base-grime",
-     "x": 13.0,
-     "y": 31.0,
-     "w": 5.0,
+     "x": 13,
+     "y": 31,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -36989,11 +36989,11 @@
     {
      "id": "objekty527",
      "asset": "kat-wall-base-grime",
-     "x": 53.0,
-     "y": 31.0,
-     "w": 5.0,
+     "x": 53,
+     "y": 31,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37003,11 +37003,11 @@
     {
      "id": "objekty528",
      "asset": "kat-wall-base-grime",
-     "x": 21.0,
-     "y": 35.0,
-     "w": 5.0,
+     "x": 21,
+     "y": 35,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37017,11 +37017,11 @@
     {
      "id": "objekty529",
      "asset": "kat-wall-base-grime",
-     "x": 13.0,
-     "y": 36.0,
-     "w": 13.0,
+     "x": 13,
+     "y": 36,
+     "w": 13,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37032,10 +37032,10 @@
      "id": "objekty530",
      "asset": "kat-wall-base-grime",
      "x": 53.5,
-     "y": 36.0,
-     "w": 14.0,
+     "y": 36,
+     "w": 14,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37045,11 +37045,11 @@
     {
      "id": "objekty531",
      "asset": "kat-wall-base-grime",
-     "x": 65.0,
-     "y": 38.0,
-     "w": 7.0,
+     "x": 65,
+     "y": 38,
+     "w": 7,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37059,11 +37059,11 @@
     {
      "id": "objekty532",
      "asset": "kat-wall-base-grime",
-     "x": 13.0,
-     "y": 38.0,
-     "w": 13.0,
+     "x": 13,
+     "y": 38,
+     "w": 13,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37073,11 +37073,11 @@
     {
      "id": "objekty533",
      "asset": "kat-wall-base-grime",
-     "x": 14.0,
-     "y": 39.0,
-     "w": 11.0,
+     "x": 14,
+     "y": 39,
+     "w": 11,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37087,11 +37087,11 @@
     {
      "id": "objekty534",
      "asset": "kat-wall-base-grime",
-     "x": 25.0,
-     "y": 39.0,
-     "w": 5.0,
+     "x": 25,
+     "y": 39,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37101,11 +37101,11 @@
     {
      "id": "objekty535",
      "asset": "kat-wall-base-grime",
-     "x": 45.0,
-     "y": 39.0,
-     "w": 5.0,
+     "x": 45,
+     "y": 39,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37116,10 +37116,10 @@
      "id": "objekty536",
      "asset": "kat-wall-base-grime",
      "x": 30.5,
-     "y": 46.0,
-     "w": 6.0,
+     "y": 46,
+     "w": 6,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37130,10 +37130,10 @@
      "id": "objekty537",
      "asset": "kat-wall-base-grime",
      "x": 7.5,
-     "y": 52.0,
-     "w": 4.0,
+     "y": 52,
+     "w": 4,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37143,11 +37143,11 @@
     {
      "id": "objekty538",
      "asset": "kat-wall-base-grime",
-     "x": 31.0,
-     "y": 52.0,
-     "w": 9.0,
+     "x": 31,
+     "y": 52,
+     "w": 9,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37157,11 +37157,11 @@
     {
      "id": "objekty539",
      "asset": "kat-wall-base-grime",
-     "x": 41.0,
-     "y": 52.0,
-     "w": 5.0,
+     "x": 41,
+     "y": 52,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37172,10 +37172,10 @@
      "id": "objekty540",
      "asset": "kat-wall-base-grime",
      "x": 19.5,
-     "y": 54.0,
-     "w": 32.0,
+     "y": 54,
+     "w": 32,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37185,11 +37185,11 @@
     {
      "id": "objekty541",
      "asset": "kat-wall-base-grime",
-     "x": 41.0,
-     "y": 54.0,
-     "w": 5.0,
+     "x": 41,
+     "y": 54,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37199,11 +37199,11 @@
     {
      "id": "objekty542",
      "asset": "kat-wall-base-grime",
-     "x": 59.0,
-     "y": 54.0,
-     "w": 25.0,
+     "x": 59,
+     "y": 54,
+     "w": 25,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37213,11 +37213,11 @@
     {
      "id": "objekty543",
      "asset": "kat-wall-base-grime",
-     "x": 37.0,
-     "y": 55.0,
-     "w": 5.0,
+     "x": 37,
+     "y": 55,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37227,11 +37227,11 @@
     {
      "id": "objekty544",
      "asset": "kat-wall-base-grime",
-     "x": 45.0,
-     "y": 55.0,
-     "w": 5.0,
+     "x": 45,
+     "y": 55,
+     "w": 5,
      "h": 0.95,
-     "rot": 0.0,
+     "rot": 0,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37241,11 +37241,11 @@
     {
      "id": "objekty545",
      "asset": "kat-wall-base-grime",
-     "x": 3.0,
-     "y": 5.0,
-     "w": 5.0,
+     "x": 3,
+     "y": 5,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37255,11 +37255,11 @@
     {
      "id": "objekty546",
      "asset": "kat-wall-base-grime",
-     "x": 3.0,
-     "y": 13.0,
-     "w": 5.0,
+     "x": 3,
+     "y": 13,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37269,11 +37269,11 @@
     {
      "id": "objekty547",
      "asset": "kat-wall-base-grime",
-     "x": 3.0,
-     "y": 21.0,
-     "w": 5.0,
+     "x": 3,
+     "y": 21,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37283,11 +37283,11 @@
     {
      "id": "objekty548",
      "asset": "kat-wall-base-grime",
-     "x": 3.0,
-     "y": 37.0,
-     "w": 5.0,
+     "x": 3,
+     "y": 37,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37297,11 +37297,11 @@
     {
      "id": "objekty549",
      "asset": "kat-wall-base-grime",
-     "x": 3.0,
-     "y": 45.0,
-     "w": 5.0,
+     "x": 3,
+     "y": 45,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37311,11 +37311,11 @@
     {
      "id": "objekty550",
      "asset": "kat-wall-base-grime",
-     "x": 4.0,
-     "y": 9.0,
-     "w": 5.0,
+     "x": 4,
+     "y": 9,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37325,11 +37325,11 @@
     {
      "id": "objekty551",
      "asset": "kat-wall-base-grime",
-     "x": 4.0,
-     "y": 29.0,
-     "w": 13.0,
+     "x": 4,
+     "y": 29,
+     "w": 13,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37339,11 +37339,11 @@
     {
      "id": "objekty552",
      "asset": "kat-wall-base-grime",
-     "x": 4.0,
-     "y": 41.0,
-     "w": 5.0,
+     "x": 4,
+     "y": 41,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37353,11 +37353,11 @@
     {
      "id": "objekty553",
      "asset": "kat-wall-base-grime",
-     "x": 4.0,
+     "x": 4,
      "y": 50.5,
-     "w": 8.0,
+     "w": 8,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37367,11 +37367,11 @@
     {
      "id": "objekty554",
      "asset": "kat-wall-base-grime",
-     "x": 6.0,
-     "y": 9.0,
-     "w": 5.0,
+     "x": 6,
+     "y": 9,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37381,11 +37381,11 @@
     {
      "id": "objekty555",
      "asset": "kat-wall-base-grime",
-     "x": 6.0,
-     "y": 29.0,
-     "w": 13.0,
+     "x": 6,
+     "y": 29,
+     "w": 13,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37395,11 +37395,11 @@
     {
      "id": "objekty556",
      "asset": "kat-wall-base-grime",
-     "x": 6.0,
-     "y": 41.0,
-     "w": 5.0,
+     "x": 6,
+     "y": 41,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37409,11 +37409,11 @@
     {
      "id": "objekty557",
      "asset": "kat-wall-base-grime",
-     "x": 6.0,
+     "x": 6,
      "y": 49.5,
-     "w": 6.0,
+     "w": 6,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37423,11 +37423,11 @@
     {
      "id": "objekty558",
      "asset": "kat-wall-base-grime",
-     "x": 7.0,
-     "y": 45.0,
-     "w": 5.0,
+     "x": 7,
+     "y": 45,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37437,11 +37437,11 @@
     {
      "id": "objekty559",
      "asset": "kat-wall-base-grime",
-     "x": 9.0,
-     "y": 10.0,
-     "w": 5.0,
+     "x": 9,
+     "y": 10,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37451,11 +37451,11 @@
     {
      "id": "objekty560",
      "asset": "kat-wall-base-grime",
-     "x": 9.0,
-     "y": 17.0,
-     "w": 7.0,
+     "x": 9,
+     "y": 17,
+     "w": 7,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37465,11 +37465,11 @@
     {
      "id": "objekty561",
      "asset": "kat-wall-base-grime",
-     "x": 9.0,
+     "x": 9,
      "y": 45.5,
-     "w": 14.0,
+     "w": 14,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37479,11 +37479,11 @@
     {
      "id": "objekty562",
      "asset": "kat-wall-base-grime",
-     "x": 11.0,
-     "y": 29.0,
-     "w": 5.0,
+     "x": 11,
+     "y": 29,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37493,11 +37493,11 @@
     {
      "id": "objekty563",
      "asset": "kat-wall-base-grime",
-     "x": 12.0,
+     "x": 12,
      "y": 24.5,
-     "w": 6.0,
+     "w": 6,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37507,11 +37507,11 @@
     {
      "id": "objekty564",
      "asset": "kat-wall-base-grime",
-     "x": 14.0,
+     "x": 14,
      "y": 24.5,
-     "w": 6.0,
+     "w": 6,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37521,11 +37521,11 @@
     {
      "id": "objekty565",
      "asset": "kat-wall-base-grime",
-     "x": 20.0,
-     "y": 25.0,
-     "w": 7.0,
+     "x": 20,
+     "y": 25,
+     "w": 7,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37535,11 +37535,11 @@
     {
      "id": "objekty566",
      "asset": "kat-wall-base-grime",
-     "x": 22.0,
-     "y": 25.0,
-     "w": 7.0,
+     "x": 22,
+     "y": 25,
+     "w": 7,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37549,11 +37549,11 @@
     {
      "id": "objekty567",
      "asset": "kat-wall-base-grime",
-     "x": 23.0,
-     "y": 37.0,
-     "w": 5.0,
+     "x": 23,
+     "y": 37,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37563,11 +37563,11 @@
     {
      "id": "objekty568",
      "asset": "kat-wall-base-grime",
-     "x": 27.0,
+     "x": 27,
      "y": 36.5,
-     "w": 6.0,
+     "w": 6,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37577,11 +37577,11 @@
     {
      "id": "objekty569",
      "asset": "kat-wall-base-grime",
-     "x": 27.0,
-     "y": 13.0,
-     "w": 11.0,
+     "x": 27,
+     "y": 13,
+     "w": 11,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37591,11 +37591,11 @@
     {
      "id": "objekty570",
      "asset": "kat-wall-base-grime",
-     "x": 27.0,
-     "y": 46.0,
-     "w": 13.0,
+     "x": 27,
+     "y": 46,
+     "w": 13,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37605,11 +37605,11 @@
     {
      "id": "objekty571",
      "asset": "kat-wall-base-grime",
-     "x": 28.0,
+     "x": 28,
      "y": 12.5,
-     "w": 12.0,
+     "w": 12,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37619,11 +37619,11 @@
     {
      "id": "objekty572",
      "asset": "kat-wall-base-grime",
-     "x": 28.0,
-     "y": 43.0,
-     "w": 7.0,
+     "x": 28,
+     "y": 43,
+     "w": 7,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37633,11 +37633,11 @@
     {
      "id": "objekty573",
      "asset": "kat-wall-base-grime",
-     "x": 30.0,
+     "x": 30,
      "y": 12.5,
-     "w": 12.0,
+     "w": 12,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37647,11 +37647,11 @@
     {
      "id": "objekty574",
      "asset": "kat-wall-base-grime",
-     "x": 31.0,
-     "y": 5.0,
-     "w": 5.0,
+     "x": 31,
+     "y": 5,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37661,11 +37661,11 @@
     {
      "id": "objekty575",
      "asset": "kat-wall-base-grime",
-     "x": 35.0,
-     "y": 5.0,
-     "w": 5.0,
+     "x": 35,
+     "y": 5,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37675,11 +37675,11 @@
     {
      "id": "objekty576",
      "asset": "kat-wall-base-grime",
-     "x": 35.0,
-     "y": 13.0,
-     "w": 5.0,
+     "x": 35,
+     "y": 13,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37689,11 +37689,11 @@
     {
      "id": "objekty577",
      "asset": "kat-wall-base-grime",
-     "x": 35.0,
-     "y": 37.0,
-     "w": 5.0,
+     "x": 35,
+     "y": 37,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37703,11 +37703,11 @@
     {
      "id": "objekty578",
      "asset": "kat-wall-base-grime",
-     "x": 36.0,
-     "y": 17.0,
-     "w": 5.0,
+     "x": 36,
+     "y": 17,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37717,11 +37717,11 @@
     {
      "id": "objekty579",
      "asset": "kat-wall-base-grime",
-     "x": 38.0,
-     "y": 17.0,
-     "w": 5.0,
+     "x": 38,
+     "y": 17,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37731,11 +37731,11 @@
     {
      "id": "objekty580",
      "asset": "kat-wall-base-grime",
-     "x": 39.0,
-     "y": 21.0,
-     "w": 5.0,
+     "x": 39,
+     "y": 21,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37745,11 +37745,11 @@
     {
      "id": "objekty581",
      "asset": "kat-wall-base-grime",
-     "x": 39.0,
-     "y": 37.0,
-     "w": 5.0,
+     "x": 39,
+     "y": 37,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37759,11 +37759,11 @@
     {
      "id": "objekty582",
      "asset": "kat-wall-base-grime",
-     "x": 43.0,
+     "x": 43,
      "y": 21.5,
-     "w": 6.0,
+     "w": 6,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37773,11 +37773,11 @@
     {
      "id": "objekty583",
      "asset": "kat-wall-base-grime",
-     "x": 43.0,
-     "y": 37.0,
-     "w": 5.0,
+     "x": 43,
+     "y": 37,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37787,11 +37787,11 @@
     {
      "id": "objekty584",
      "asset": "kat-wall-base-grime",
-     "x": 44.0,
+     "x": 44,
      "y": 9.5,
-     "w": 4.0,
+     "w": 4,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37801,11 +37801,11 @@
     {
      "id": "objekty585",
      "asset": "kat-wall-base-grime",
-     "x": 44.0,
-     "y": 17.0,
-     "w": 5.0,
+     "x": 44,
+     "y": 17,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37815,11 +37815,11 @@
     {
      "id": "objekty586",
      "asset": "kat-wall-base-grime",
-     "x": 44.0,
+     "x": 44,
      "y": 32.5,
-     "w": 6.0,
+     "w": 6,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37829,11 +37829,11 @@
     {
      "id": "objekty587",
      "asset": "kat-wall-base-grime",
-     "x": 44.0,
-     "y": 49.0,
-     "w": 5.0,
+     "x": 44,
+     "y": 49,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37843,11 +37843,11 @@
     {
      "id": "objekty588",
      "asset": "kat-wall-base-grime",
-     "x": 46.0,
+     "x": 46,
      "y": 9.5,
-     "w": 4.0,
+     "w": 4,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37857,11 +37857,11 @@
     {
      "id": "objekty589",
      "asset": "kat-wall-base-grime",
-     "x": 46.0,
-     "y": 17.0,
-     "w": 5.0,
+     "x": 46,
+     "y": 17,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37871,11 +37871,11 @@
     {
      "id": "objekty590",
      "asset": "kat-wall-base-grime",
-     "x": 46.0,
+     "x": 46,
      "y": 30.5,
-     "w": 10.0,
+     "w": 10,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37885,11 +37885,11 @@
     {
      "id": "objekty591",
      "asset": "kat-wall-base-grime",
-     "x": 46.0,
-     "y": 49.0,
-     "w": 5.0,
+     "x": 46,
+     "y": 49,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37899,11 +37899,11 @@
     {
      "id": "objekty592",
      "asset": "kat-wall-base-grime",
-     "x": 47.0,
-     "y": 13.0,
-     "w": 5.0,
+     "x": 47,
+     "y": 13,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37913,11 +37913,11 @@
     {
      "id": "objekty593",
      "asset": "kat-wall-base-grime",
-     "x": 48.0,
-     "y": 41.0,
-     "w": 7.0,
+     "x": 48,
+     "y": 41,
+     "w": 7,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37927,11 +37927,11 @@
     {
      "id": "objekty594",
      "asset": "kat-wall-base-grime",
-     "x": 48.0,
+     "x": 48,
      "y": 49.5,
-     "w": 6.0,
+     "w": 6,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37941,11 +37941,11 @@
     {
      "id": "objekty595",
      "asset": "kat-wall-base-grime",
-     "x": 49.0,
-     "y": 14.0,
-     "w": 13.0,
+     "x": 49,
+     "y": 14,
+     "w": 13,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37955,11 +37955,11 @@
     {
      "id": "objekty596",
      "asset": "kat-wall-base-grime",
-     "x": 51.0,
-     "y": 29.0,
-     "w": 5.0,
+     "x": 51,
+     "y": 29,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37969,11 +37969,11 @@
     {
      "id": "objekty597",
      "asset": "kat-wall-base-grime",
-     "x": 52.0,
+     "x": 52,
      "y": 24.5,
-     "w": 6.0,
+     "w": 6,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37983,11 +37983,11 @@
     {
      "id": "objekty598",
      "asset": "kat-wall-base-grime",
-     "x": 54.0,
+     "x": 54,
      "y": 24.5,
-     "w": 6.0,
+     "w": 6,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -37997,11 +37997,11 @@
     {
      "id": "objekty599",
      "asset": "kat-wall-base-grime",
-     "x": 60.0,
-     "y": 33.0,
-     "w": 7.0,
+     "x": 60,
+     "y": 33,
+     "w": 7,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -38011,11 +38011,11 @@
     {
      "id": "objekty600",
      "asset": "kat-wall-base-grime",
-     "x": 62.0,
-     "y": 34.0,
-     "w": 9.0,
+     "x": 62,
+     "y": 34,
+     "w": 9,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -38025,11 +38025,11 @@
     {
      "id": "objekty601",
      "asset": "kat-wall-base-grime",
-     "x": 68.0,
+     "x": 68,
      "y": 24.5,
-     "w": 6.0,
+     "w": 6,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -38039,11 +38039,11 @@
     {
      "id": "objekty602",
      "asset": "kat-wall-base-grime",
-     "x": 68.0,
+     "x": 68,
      "y": 34.5,
-     "w": 8.0,
+     "w": 8,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -38053,11 +38053,11 @@
     {
      "id": "objekty603",
      "asset": "kat-wall-base-grime",
-     "x": 70.0,
-     "y": 17.0,
-     "w": 21.0,
+     "x": 70,
+     "y": 17,
+     "w": 21,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -38067,11 +38067,11 @@
     {
      "id": "objekty604",
      "asset": "kat-wall-base-grime",
-     "x": 70.0,
+     "x": 70,
      "y": 34.5,
-     "w": 8.0,
+     "w": 8,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -38081,11 +38081,11 @@
     {
      "id": "objekty605",
      "asset": "kat-wall-base-grime",
-     "x": 71.0,
-     "y": 5.0,
-     "w": 5.0,
+     "x": 71,
+     "y": 5,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -38095,11 +38095,11 @@
     {
      "id": "objekty606",
      "asset": "kat-wall-base-grime",
-     "x": 71.0,
-     "y": 29.0,
-     "w": 5.0,
+     "x": 71,
+     "y": 29,
+     "w": 5,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -38109,11 +38109,11 @@
     {
      "id": "objekty607",
      "asset": "kat-wall-base-grime",
-     "x": 71.0,
-     "y": 46.0,
-     "w": 17.0,
+     "x": 71,
+     "y": 46,
+     "w": 17,
      "h": 0.95,
-     "rot": 90.0,
+     "rot": 90,
      "anim": false,
      "z": -13,
      "blocks": false,
@@ -40673,8 +40673,8 @@
      "asset": "kat-rubble-scatter",
      "x": 11.9,
      "y": 29.913,
-     "w": 1.0,
-     "h": 1.0,
+     "w": 1,
+     "h": 1,
      "rot": 243.2,
      "blocks": false,
      "difficult": false,
@@ -40947,7 +40947,7 @@
      "y": 29.844,
      "w": 0.712,
      "h": 0.712,
-     "rot": 124.0,
+     "rot": 124,
      "blocks": false,
      "difficult": false,
      "cover": 0,
@@ -41764,7 +41764,7 @@
     {
      "id": "kat-dressing-171",
      "asset": "kat-rubble-scatter",
-     "x": 38.0,
+     "x": 38,
      "y": 36.094,
      "w": 0.987,
      "h": 0.987,
@@ -42671,7 +42671,7 @@
      "id": "kat-dressing-224",
      "asset": "kat-rubble-scatter",
      "x": 30.247,
-     "y": 22.0,
+     "y": 22,
      "w": 0.713,
      "h": 0.713,
      "rot": 353.07,
@@ -44510,7 +44510,7 @@
      "y": 25.952,
      "w": 1.091,
      "h": 1.091,
-     "rot": 266.0,
+     "rot": 266,
      "blocks": false,
      "difficult": false,
      "cover": 0,
@@ -45530,7 +45530,7 @@
      "y": 15.736,
      "w": 0.701,
      "h": 0.701,
-     "rot": 197.0,
+     "rot": 197,
      "blocks": false,
      "difficult": false,
      "cover": 0,
@@ -45615,7 +45615,7 @@
      "y": 36.42,
      "w": 0.633,
      "h": 0.633,
-     "rot": 311.0,
+     "rot": 311,
      "blocks": false,
      "difficult": false,
      "cover": 0,
@@ -46210,7 +46210,7 @@
      "y": 21.58,
      "w": 0.779,
      "h": 0.779,
-     "rot": 146.0,
+     "rot": 146,
      "blocks": false,
      "difficult": false,
      "cover": 0,
@@ -47213,7 +47213,7 @@
      "y": 22.497,
      "w": 0.977,
      "h": 0.977,
-     "rot": 120.0,
+     "rot": 120,
      "blocks": false,
      "difficult": false,
      "cover": 0,
@@ -47825,7 +47825,7 @@
      "y": 16.716,
      "w": 1.2,
      "h": 2,
-     "rot": -16.0,
+     "rot": -16,
      "blocks": false,
      "difficult": false,
      "cover": 2,
@@ -49045,9 +49045,45 @@
    ],
    "steny": [
     {
-     "id": "steny0",
+     "id": "steny0-0",
      "a": [
       3,
+      3
+     ],
+     "b": [
+      4,
+      3
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny0-1",
+     "a": [
+      4,
+      3
+     ],
+     "b": [
+      5,
+      3
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny0-2",
+     "a": [
+      5,
+      3
+     ],
+     "b": [
+      6,
+      3
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny0-3",
+     "a": [
+      6,
       3
      ],
      "b": [
@@ -49057,9 +49093,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny1",
+     "id": "steny1-0",
      "a": [
       19,
+      3
+     ],
+     "b": [
+      20,
+      3
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny1-1",
+     "a": [
+      20,
+      3
+     ],
+     "b": [
+      21,
+      3
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny1-2",
+     "a": [
+      21,
+      3
+     ],
+     "b": [
+      22,
+      3
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny1-3",
+     "a": [
+      22,
       3
      ],
      "b": [
@@ -49069,9 +49141,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny2",
+     "id": "steny2-0",
      "a": [
       27,
+      3
+     ],
+     "b": [
+      28,
+      3
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny2-1",
+     "a": [
+      28,
+      3
+     ],
+     "b": [
+      29,
+      3
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny2-2",
+     "a": [
+      29,
+      3
+     ],
+     "b": [
+      30,
+      3
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny2-3",
+     "a": [
+      30,
       3
      ],
      "b": [
@@ -49081,9 +49189,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny3",
+     "id": "steny3-0",
      "a": [
       35,
+      3
+     ],
+     "b": [
+      36,
+      3
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny3-1",
+     "a": [
+      36,
+      3
+     ],
+     "b": [
+      37,
+      3
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny3-2",
+     "a": [
+      37,
+      3
+     ],
+     "b": [
+      38,
+      3
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny3-3",
+     "a": [
+      38,
       3
      ],
      "b": [
@@ -49093,9 +49237,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny4",
+     "id": "steny4-0",
      "a": [
       67,
+      3
+     ],
+     "b": [
+      68,
+      3
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny4-1",
+     "a": [
+      68,
+      3
+     ],
+     "b": [
+      69,
+      3
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny4-2",
+     "a": [
+      69,
+      3
+     ],
+     "b": [
+      70,
+      3
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny4-3",
+     "a": [
+      70,
       3
      ],
      "b": [
@@ -49105,9 +49285,141 @@
      "typ": "wall"
     },
     {
-     "id": "steny5",
+     "id": "steny5-0",
      "a": [
       7,
+      4
+     ],
+     "b": [
+      8,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny5-1",
+     "a": [
+      8,
+      4
+     ],
+     "b": [
+      9,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny5-2",
+     "a": [
+      9,
+      4
+     ],
+     "b": [
+      10,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny5-3",
+     "a": [
+      10,
+      4
+     ],
+     "b": [
+      11,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny5-4",
+     "a": [
+      11,
+      4
+     ],
+     "b": [
+      12,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny5-5",
+     "a": [
+      12,
+      4
+     ],
+     "b": [
+      13,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny5-6",
+     "a": [
+      13,
+      4
+     ],
+     "b": [
+      14,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny5-7",
+     "a": [
+      14,
+      4
+     ],
+     "b": [
+      15,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny5-8",
+     "a": [
+      15,
+      4
+     ],
+     "b": [
+      16,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny5-9",
+     "a": [
+      16,
+      4
+     ],
+     "b": [
+      17,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny5-10",
+     "a": [
+      17,
+      4
+     ],
+     "b": [
+      18,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny5-11",
+     "a": [
+      18,
       4
      ],
      "b": [
@@ -49117,9 +49429,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny6",
+     "id": "steny6-0",
      "a": [
       23,
+      4
+     ],
+     "b": [
+      24,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny6-1",
+     "a": [
+      24,
+      4
+     ],
+     "b": [
+      25,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny6-2",
+     "a": [
+      25,
+      4
+     ],
+     "b": [
+      26,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny6-3",
+     "a": [
+      26,
       4
      ],
      "b": [
@@ -49129,9 +49477,33 @@
      "typ": "wall"
     },
     {
-     "id": "steny7",
+     "id": "steny7-0",
      "a": [
       39,
+      4
+     ],
+     "b": [
+      40,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny7-1",
+     "a": [
+      40,
+      4
+     ],
+     "b": [
+      41,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny7-2",
+     "a": [
+      41,
       4
      ],
      "b": [
@@ -49141,9 +49513,225 @@
      "typ": "wall"
     },
     {
-     "id": "steny8",
+     "id": "steny8-0",
      "a": [
       48,
+      4
+     ],
+     "b": [
+      49,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny8-1",
+     "a": [
+      49,
+      4
+     ],
+     "b": [
+      50,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny8-2",
+     "a": [
+      50,
+      4
+     ],
+     "b": [
+      51,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny8-3",
+     "a": [
+      51,
+      4
+     ],
+     "b": [
+      52,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny8-4",
+     "a": [
+      52,
+      4
+     ],
+     "b": [
+      53,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny8-5",
+     "a": [
+      53,
+      4
+     ],
+     "b": [
+      54,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny8-6",
+     "a": [
+      54,
+      4
+     ],
+     "b": [
+      55,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny8-7",
+     "a": [
+      55,
+      4
+     ],
+     "b": [
+      56,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny8-8",
+     "a": [
+      56,
+      4
+     ],
+     "b": [
+      57,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny8-9",
+     "a": [
+      57,
+      4
+     ],
+     "b": [
+      58,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny8-10",
+     "a": [
+      58,
+      4
+     ],
+     "b": [
+      59,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny8-11",
+     "a": [
+      59,
+      4
+     ],
+     "b": [
+      60,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny8-12",
+     "a": [
+      60,
+      4
+     ],
+     "b": [
+      61,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny8-13",
+     "a": [
+      61,
+      4
+     ],
+     "b": [
+      62,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny8-14",
+     "a": [
+      62,
+      4
+     ],
+     "b": [
+      63,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny8-15",
+     "a": [
+      63,
+      4
+     ],
+     "b": [
+      64,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny8-16",
+     "a": [
+      64,
+      4
+     ],
+     "b": [
+      65,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny8-17",
+     "a": [
+      65,
+      4
+     ],
+     "b": [
+      66,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny8-18",
+     "a": [
+      66,
       4
      ],
      "b": [
@@ -49153,9 +49741,141 @@
      "typ": "wall"
     },
     {
-     "id": "steny9",
+     "id": "steny9-0",
      "a": [
       7,
+      6
+     ],
+     "b": [
+      8,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny9-1",
+     "a": [
+      8,
+      6
+     ],
+     "b": [
+      9,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny9-2",
+     "a": [
+      9,
+      6
+     ],
+     "b": [
+      10,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny9-3",
+     "a": [
+      10,
+      6
+     ],
+     "b": [
+      11,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny9-4",
+     "a": [
+      11,
+      6
+     ],
+     "b": [
+      12,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny9-5",
+     "a": [
+      12,
+      6
+     ],
+     "b": [
+      13,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny9-6",
+     "a": [
+      13,
+      6
+     ],
+     "b": [
+      14,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny9-7",
+     "a": [
+      14,
+      6
+     ],
+     "b": [
+      15,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny9-8",
+     "a": [
+      15,
+      6
+     ],
+     "b": [
+      16,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny9-9",
+     "a": [
+      16,
+      6
+     ],
+     "b": [
+      17,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny9-10",
+     "a": [
+      17,
+      6
+     ],
+     "b": [
+      18,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny9-11",
+     "a": [
+      18,
       6
      ],
      "b": [
@@ -49165,9 +49885,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny10",
+     "id": "steny10-0",
      "a": [
       23,
+      6
+     ],
+     "b": [
+      24,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny10-1",
+     "a": [
+      24,
+      6
+     ],
+     "b": [
+      25,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny10-2",
+     "a": [
+      25,
+      6
+     ],
+     "b": [
+      26,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny10-3",
+     "a": [
+      26,
       6
      ],
      "b": [
@@ -49177,9 +49933,33 @@
      "typ": "wall"
     },
     {
-     "id": "steny11",
+     "id": "steny11-0",
      "a": [
       39,
+      6
+     ],
+     "b": [
+      40,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny11-1",
+     "a": [
+      40,
+      6
+     ],
+     "b": [
+      41,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny11-2",
+     "a": [
+      41,
       6
      ],
      "b": [
@@ -49189,9 +49969,141 @@
      "typ": "wall"
     },
     {
-     "id": "steny12",
+     "id": "steny12-0",
      "a": [
       48,
+      6
+     ],
+     "b": [
+      49,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny12-1",
+     "a": [
+      49,
+      6
+     ],
+     "b": [
+      50,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny12-2",
+     "a": [
+      50,
+      6
+     ],
+     "b": [
+      51,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny12-3",
+     "a": [
+      51,
+      6
+     ],
+     "b": [
+      52,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny12-4",
+     "a": [
+      52,
+      6
+     ],
+     "b": [
+      53,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny12-5",
+     "a": [
+      53,
+      6
+     ],
+     "b": [
+      54,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny12-6",
+     "a": [
+      54,
+      6
+     ],
+     "b": [
+      55,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny12-7",
+     "a": [
+      55,
+      6
+     ],
+     "b": [
+      56,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny12-8",
+     "a": [
+      56,
+      6
+     ],
+     "b": [
+      57,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny12-9",
+     "a": [
+      57,
+      6
+     ],
+     "b": [
+      58,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny12-10",
+     "a": [
+      58,
+      6
+     ],
+     "b": [
+      59,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny12-11",
+     "a": [
+      59,
       6
      ],
      "b": [
@@ -49201,9 +50113,57 @@
      "typ": "wall"
     },
     {
-     "id": "steny13",
+     "id": "steny13-0",
      "a": [
       62,
+      6
+     ],
+     "b": [
+      63,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny13-1",
+     "a": [
+      63,
+      6
+     ],
+     "b": [
+      64,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny13-2",
+     "a": [
+      64,
+      6
+     ],
+     "b": [
+      65,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny13-3",
+     "a": [
+      65,
+      6
+     ],
+     "b": [
+      66,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny13-4",
+     "a": [
+      66,
       6
      ],
      "b": [
@@ -49285,9 +50245,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny20",
+     "id": "steny20-0",
      "a": [
       35,
+      7
+     ],
+     "b": [
+      36,
+      7
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny20-1",
+     "a": [
+      36,
+      7
+     ],
+     "b": [
+      37,
+      7
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny20-2",
+     "a": [
+      37,
+      7
+     ],
+     "b": [
+      38,
+      7
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny20-3",
+     "a": [
+      38,
       7
      ],
      "b": [
@@ -49321,9 +50317,129 @@
      "typ": "wall"
     },
     {
-     "id": "steny23",
+     "id": "steny23-0",
      "a": [
       9,
+      8
+     ],
+     "b": [
+      10,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny23-1",
+     "a": [
+      10,
+      8
+     ],
+     "b": [
+      11,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny23-2",
+     "a": [
+      11,
+      8
+     ],
+     "b": [
+      12,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny23-3",
+     "a": [
+      12,
+      8
+     ],
+     "b": [
+      13,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny23-4",
+     "a": [
+      13,
+      8
+     ],
+     "b": [
+      14,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny23-5",
+     "a": [
+      14,
+      8
+     ],
+     "b": [
+      15,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny23-6",
+     "a": [
+      15,
+      8
+     ],
+     "b": [
+      16,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny23-7",
+     "a": [
+      16,
+      8
+     ],
+     "b": [
+      17,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny23-8",
+     "a": [
+      17,
+      8
+     ],
+     "b": [
+      18,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny23-9",
+     "a": [
+      18,
+      8
+     ],
+     "b": [
+      19,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny23-10",
+     "a": [
+      19,
       8
      ],
      "b": [
@@ -49333,9 +50449,57 @@
      "typ": "wall"
     },
     {
-     "id": "steny24",
+     "id": "steny24-0",
      "a": [
       22,
+      8
+     ],
+     "b": [
+      23,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny24-1",
+     "a": [
+      23,
+      8
+     ],
+     "b": [
+      24,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny24-2",
+     "a": [
+      24,
+      8
+     ],
+     "b": [
+      25,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny24-3",
+     "a": [
+      25,
+      8
+     ],
+     "b": [
+      26,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny24-4",
+     "a": [
+      26,
       8
      ],
      "b": [
@@ -49345,9 +50509,129 @@
      "typ": "wall"
     },
     {
-     "id": "steny25",
+     "id": "steny25-0",
      "a": [
       49,
+      8
+     ],
+     "b": [
+      50,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny25-1",
+     "a": [
+      50,
+      8
+     ],
+     "b": [
+      51,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny25-2",
+     "a": [
+      51,
+      8
+     ],
+     "b": [
+      52,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny25-3",
+     "a": [
+      52,
+      8
+     ],
+     "b": [
+      53,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny25-4",
+     "a": [
+      53,
+      8
+     ],
+     "b": [
+      54,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny25-5",
+     "a": [
+      54,
+      8
+     ],
+     "b": [
+      55,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny25-6",
+     "a": [
+      55,
+      8
+     ],
+     "b": [
+      56,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny25-7",
+     "a": [
+      56,
+      8
+     ],
+     "b": [
+      57,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny25-8",
+     "a": [
+      57,
+      8
+     ],
+     "b": [
+      58,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny25-9",
+     "a": [
+      58,
+      8
+     ],
+     "b": [
+      59,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny25-10",
+     "a": [
+      59,
       8
      ],
      "b": [
@@ -49357,9 +50641,69 @@
      "typ": "wall"
     },
     {
-     "id": "steny26",
+     "id": "steny26-0",
      "a": [
       62,
+      8
+     ],
+     "b": [
+      63,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny26-1",
+     "a": [
+      63,
+      8
+     ],
+     "b": [
+      64,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny26-2",
+     "a": [
+      64,
+      8
+     ],
+     "b": [
+      65,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny26-3",
+     "a": [
+      65,
+      8
+     ],
+     "b": [
+      66,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny26-4",
+     "a": [
+      66,
+      8
+     ],
+     "b": [
+      67,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny26-5",
+     "a": [
+      67,
       8
      ],
      "b": [
@@ -49393,9 +50737,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny29",
+     "id": "steny29-0",
      "a": [
       35,
+      11
+     ],
+     "b": [
+      36,
+      11
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny29-1",
+     "a": [
+      36,
+      11
+     ],
+     "b": [
+      37,
+      11
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny29-2",
+     "a": [
+      37,
+      11
+     ],
+     "b": [
+      38,
+      11
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny29-3",
+     "a": [
+      38,
       11
      ],
      "b": [
@@ -49429,9 +50809,21 @@
      "typ": "wall"
     },
     {
-     "id": "steny32",
+     "id": "steny32-0",
      "a": [
       7,
+      12
+     ],
+     "b": [
+      8,
+      12
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny32-1",
+     "a": [
+      8,
       12
      ],
      "b": [
@@ -49441,9 +50833,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny33",
+     "id": "steny33-0",
      "a": [
       39,
+      12
+     ],
+     "b": [
+      40,
+      12
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny33-1",
+     "a": [
+      40,
+      12
+     ],
+     "b": [
+      41,
+      12
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny33-2",
+     "a": [
+      41,
+      12
+     ],
+     "b": [
+      42,
+      12
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny33-3",
+     "a": [
+      42,
       12
      ],
      "b": [
@@ -49453,9 +50881,21 @@
      "typ": "wall"
     },
     {
-     "id": "steny34",
+     "id": "steny34-0",
      "a": [
       7,
+      14
+     ],
+     "b": [
+      8,
+      14
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny34-1",
+     "a": [
+      8,
       14
      ],
      "b": [
@@ -49465,9 +50905,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny35",
+     "id": "steny35-0",
      "a": [
       39,
+      14
+     ],
+     "b": [
+      40,
+      14
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny35-1",
+     "a": [
+      40,
+      14
+     ],
+     "b": [
+      41,
+      14
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny35-2",
+     "a": [
+      41,
+      14
+     ],
+     "b": [
+      42,
+      14
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny35-3",
+     "a": [
+      42,
       14
      ],
      "b": [
@@ -49477,9 +50953,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny36",
+     "id": "steny36-0",
      "a": [
       3,
+      15
+     ],
+     "b": [
+      4,
+      15
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny36-1",
+     "a": [
+      4,
+      15
+     ],
+     "b": [
+      5,
+      15
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny36-2",
+     "a": [
+      5,
+      15
+     ],
+     "b": [
+      6,
+      15
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny36-3",
+     "a": [
+      6,
       15
      ],
      "b": [
@@ -49537,9 +51049,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny41",
+     "id": "steny41-0",
      "a": [
       3,
+      19
+     ],
+     "b": [
+      4,
+      19
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny41-1",
+     "a": [
+      4,
+      19
+     ],
+     "b": [
+      5,
+      19
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny41-2",
+     "a": [
+      5,
+      19
+     ],
+     "b": [
+      6,
+      19
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny41-3",
+     "a": [
+      6,
       19
      ],
      "b": [
@@ -49597,9 +51145,21 @@
      "typ": "wall"
     },
     {
-     "id": "steny46",
+     "id": "steny46-0",
      "a": [
       7,
+      20
+     ],
+     "b": [
+      8,
+      20
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny46-1",
+     "a": [
+      8,
       20
      ],
      "b": [
@@ -49609,9 +51169,33 @@
      "typ": "wall"
     },
     {
-     "id": "steny47",
+     "id": "steny47-0",
      "a": [
       32,
+      20
+     ],
+     "b": [
+      33,
+      20
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny47-1",
+     "a": [
+      33,
+      20
+     ],
+     "b": [
+      34,
+      20
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny47-2",
+     "a": [
+      34,
       20
      ],
      "b": [
@@ -49633,9 +51217,57 @@
      "typ": "wall"
     },
     {
-     "id": "steny49",
+     "id": "steny49-0",
      "a": [
       7,
+      22
+     ],
+     "b": [
+      8,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny49-1",
+     "a": [
+      8,
+      22
+     ],
+     "b": [
+      9,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny49-2",
+     "a": [
+      9,
+      22
+     ],
+     "b": [
+      10,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny49-3",
+     "a": [
+      10,
+      22
+     ],
+     "b": [
+      11,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny49-4",
+     "a": [
+      11,
       22
      ],
      "b": [
@@ -49645,9 +51277,69 @@
      "typ": "wall"
     },
     {
-     "id": "steny50",
+     "id": "steny50-0",
      "a": [
       14,
+      22
+     ],
+     "b": [
+      15,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny50-1",
+     "a": [
+      15,
+      22
+     ],
+     "b": [
+      16,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny50-2",
+     "a": [
+      16,
+      22
+     ],
+     "b": [
+      17,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny50-3",
+     "a": [
+      17,
+      22
+     ],
+     "b": [
+      18,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny50-4",
+     "a": [
+      18,
+      22
+     ],
+     "b": [
+      19,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny50-5",
+     "a": [
+      19,
       22
      ],
      "b": [
@@ -49657,9 +51349,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny51",
+     "id": "steny51-0",
      "a": [
       22,
+      22
+     ],
+     "b": [
+      23,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny51-1",
+     "a": [
+      23,
+      22
+     ],
+     "b": [
+      24,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny51-2",
+     "a": [
+      24,
+      22
+     ],
+     "b": [
+      25,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny51-3",
+     "a": [
+      25,
       22
      ],
      "b": [
@@ -49669,9 +51397,33 @@
      "typ": "wall"
     },
     {
-     "id": "steny52",
+     "id": "steny52-0",
      "a": [
       32,
+      22
+     ],
+     "b": [
+      33,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny52-1",
+     "a": [
+      33,
+      22
+     ],
+     "b": [
+      34,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny52-2",
+     "a": [
+      34,
       22
      ],
      "b": [
@@ -49681,9 +51433,21 @@
      "typ": "wall"
     },
     {
-     "id": "steny53",
+     "id": "steny53-0",
      "a": [
       50,
+      22
+     ],
+     "b": [
+      51,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny53-1",
+     "a": [
+      51,
       22
      ],
      "b": [
@@ -49693,9 +51457,165 @@
      "typ": "wall"
     },
     {
-     "id": "steny54",
+     "id": "steny54-0",
      "a": [
       54,
+      22
+     ],
+     "b": [
+      55,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny54-1",
+     "a": [
+      55,
+      22
+     ],
+     "b": [
+      56,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny54-2",
+     "a": [
+      56,
+      22
+     ],
+     "b": [
+      57,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny54-3",
+     "a": [
+      57,
+      22
+     ],
+     "b": [
+      58,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny54-4",
+     "a": [
+      58,
+      22
+     ],
+     "b": [
+      59,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny54-5",
+     "a": [
+      59,
+      22
+     ],
+     "b": [
+      60,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny54-6",
+     "a": [
+      60,
+      22
+     ],
+     "b": [
+      61,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny54-7",
+     "a": [
+      61,
+      22
+     ],
+     "b": [
+      62,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny54-8",
+     "a": [
+      62,
+      22
+     ],
+     "b": [
+      63,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny54-9",
+     "a": [
+      63,
+      22
+     ],
+     "b": [
+      64,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny54-10",
+     "a": [
+      64,
+      22
+     ],
+     "b": [
+      65,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny54-11",
+     "a": [
+      65,
+      22
+     ],
+     "b": [
+      66,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny54-12",
+     "a": [
+      66,
+      22
+     ],
+     "b": [
+      67,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny54-13",
+     "a": [
+      67,
       22
      ],
      "b": [
@@ -49729,9 +51649,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny57",
+     "id": "steny57-0",
      "a": [
       35,
+      23
+     ],
+     "b": [
+      36,
+      23
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny57-1",
+     "a": [
+      36,
+      23
+     ],
+     "b": [
+      37,
+      23
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny57-2",
+     "a": [
+      37,
+      23
+     ],
+     "b": [
+      38,
+      23
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny57-3",
+     "a": [
+      38,
       23
      ],
      "b": [
@@ -49741,9 +51697,21 @@
      "typ": "wall"
     },
     {
-     "id": "steny58",
+     "id": "steny58-0",
      "a": [
       33,
+      24
+     ],
+     "b": [
+      34,
+      24
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny58-1",
+     "a": [
+      34,
       24
      ],
      "b": [
@@ -49753,9 +51721,69 @@
      "typ": "wall"
     },
     {
-     "id": "steny59",
+     "id": "steny59-0",
      "a": [
       35,
+      25
+     ],
+     "b": [
+      36,
+      25
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny59-1",
+     "a": [
+      36,
+      25
+     ],
+     "b": [
+      37,
+      25
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny59-2",
+     "a": [
+      37,
+      25
+     ],
+     "b": [
+      38,
+      25
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny59-3",
+     "a": [
+      38,
+      25
+     ],
+     "b": [
+      39,
+      25
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny59-4",
+     "a": [
+      39,
+      25
+     ],
+     "b": [
+      40,
+      25
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny59-5",
+     "a": [
+      40,
       25
      ],
      "b": [
@@ -49813,9 +51841,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny64",
+     "id": "steny64-0",
      "a": [
       27,
+      27
+     ],
+     "b": [
+      28,
+      27
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny64-1",
+     "a": [
+      28,
+      27
+     ],
+     "b": [
+      29,
+      27
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny64-2",
+     "a": [
+      29,
+      27
+     ],
+     "b": [
+      30,
+      27
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny64-3",
+     "a": [
+      30,
       27
      ],
      "b": [
@@ -49885,9 +51949,57 @@
      "typ": "wall"
     },
     {
-     "id": "steny70",
+     "id": "steny70-0",
      "a": [
       15,
+      28
+     ],
+     "b": [
+      16,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny70-1",
+     "a": [
+      16,
+      28
+     ],
+     "b": [
+      17,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny70-2",
+     "a": [
+      17,
+      28
+     ],
+     "b": [
+      18,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny70-3",
+     "a": [
+      18,
+      28
+     ],
+     "b": [
+      19,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny70-4",
+     "a": [
+      19,
       28
      ],
      "b": [
@@ -49897,9 +52009,57 @@
      "typ": "wall"
     },
     {
-     "id": "steny71",
+     "id": "steny71-0",
      "a": [
       22,
+      28
+     ],
+     "b": [
+      23,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny71-1",
+     "a": [
+      23,
+      28
+     ],
+     "b": [
+      24,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny71-2",
+     "a": [
+      24,
+      28
+     ],
+     "b": [
+      25,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny71-3",
+     "a": [
+      25,
+      28
+     ],
+     "b": [
+      26,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny71-4",
+     "a": [
+      26,
       28
      ],
      "b": [
@@ -49909,9 +52069,21 @@
      "typ": "wall"
     },
     {
-     "id": "steny72",
+     "id": "steny72-0",
      "a": [
       31,
+      28
+     ],
+     "b": [
+      32,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny72-1",
+     "a": [
+      32,
       28
      ],
      "b": [
@@ -49933,9 +52105,141 @@
      "typ": "wall"
     },
     {
-     "id": "steny74",
+     "id": "steny74-0",
      "a": [
       55,
+      28
+     ],
+     "b": [
+      56,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny74-1",
+     "a": [
+      56,
+      28
+     ],
+     "b": [
+      57,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny74-2",
+     "a": [
+      57,
+      28
+     ],
+     "b": [
+      58,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny74-3",
+     "a": [
+      58,
+      28
+     ],
+     "b": [
+      59,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny74-4",
+     "a": [
+      59,
+      28
+     ],
+     "b": [
+      60,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny74-5",
+     "a": [
+      60,
+      28
+     ],
+     "b": [
+      61,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny74-6",
+     "a": [
+      61,
+      28
+     ],
+     "b": [
+      62,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny74-7",
+     "a": [
+      62,
+      28
+     ],
+     "b": [
+      63,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny74-8",
+     "a": [
+      63,
+      28
+     ],
+     "b": [
+      64,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny74-9",
+     "a": [
+      64,
+      28
+     ],
+     "b": [
+      65,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny74-10",
+     "a": [
+      65,
+      28
+     ],
+     "b": [
+      66,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny74-11",
+     "a": [
+      66,
       28
      ],
      "b": [
@@ -49945,9 +52249,69 @@
      "typ": "wall"
     },
     {
-     "id": "steny75",
+     "id": "steny75-0",
      "a": [
       15,
+      30
+     ],
+     "b": [
+      16,
+      30
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny75-1",
+     "a": [
+      16,
+      30
+     ],
+     "b": [
+      17,
+      30
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny75-2",
+     "a": [
+      17,
+      30
+     ],
+     "b": [
+      18,
+      30
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny75-3",
+     "a": [
+      18,
+      30
+     ],
+     "b": [
+      19,
+      30
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny75-4",
+     "a": [
+      19,
+      30
+     ],
+     "b": [
+      20,
+      30
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny75-5",
+     "a": [
+      20,
       30
      ],
      "b": [
@@ -49969,9 +52333,21 @@
      "typ": "wall"
     },
     {
-     "id": "steny77",
+     "id": "steny77-0",
      "a": [
       31,
+      30
+     ],
+     "b": [
+      32,
+      30
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny77-1",
+     "a": [
+      32,
       30
      ],
      "b": [
@@ -49981,9 +52357,33 @@
      "typ": "wall"
     },
     {
-     "id": "steny78",
+     "id": "steny78-0",
      "a": [
       41,
+      30
+     ],
+     "b": [
+      42,
+      30
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny78-1",
+     "a": [
+      42,
+      30
+     ],
+     "b": [
+      43,
+      30
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny78-2",
+     "a": [
+      43,
       30
      ],
      "b": [
@@ -49993,9 +52393,57 @@
      "typ": "wall"
     },
     {
-     "id": "steny79",
+     "id": "steny79-0",
      "a": [
       55,
+      30
+     ],
+     "b": [
+      56,
+      30
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny79-1",
+     "a": [
+      56,
+      30
+     ],
+     "b": [
+      57,
+      30
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny79-2",
+     "a": [
+      57,
+      30
+     ],
+     "b": [
+      58,
+      30
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny79-3",
+     "a": [
+      58,
+      30
+     ],
+     "b": [
+      59,
+      30
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny79-4",
+     "a": [
+      59,
       30
      ],
      "b": [
@@ -50005,9 +52453,57 @@
      "typ": "wall"
     },
     {
-     "id": "steny80",
+     "id": "steny80-0",
      "a": [
       62,
+      30
+     ],
+     "b": [
+      63,
+      30
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny80-1",
+     "a": [
+      63,
+      30
+     ],
+     "b": [
+      64,
+      30
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny80-2",
+     "a": [
+      64,
+      30
+     ],
+     "b": [
+      65,
+      30
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny80-3",
+     "a": [
+      65,
+      30
+     ],
+     "b": [
+      66,
+      30
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny80-4",
+     "a": [
+      66,
       30
      ],
      "b": [
@@ -50029,9 +52525,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny82",
+     "id": "steny82-0",
      "a": [
       11,
+      31
+     ],
+     "b": [
+      12,
+      31
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny82-1",
+     "a": [
+      12,
+      31
+     ],
+     "b": [
+      13,
+      31
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny82-2",
+     "a": [
+      13,
+      31
+     ],
+     "b": [
+      14,
+      31
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny82-3",
+     "a": [
+      14,
       31
      ],
      "b": [
@@ -50065,9 +52597,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny85",
+     "id": "steny85-0",
      "a": [
       51,
+      31
+     ],
+     "b": [
+      52,
+      31
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny85-1",
+     "a": [
+      52,
+      31
+     ],
+     "b": [
+      53,
+      31
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny85-2",
+     "a": [
+      53,
+      31
+     ],
+     "b": [
+      54,
+      31
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny85-3",
+     "a": [
+      54,
       31
      ],
      "b": [
@@ -50185,9 +52753,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny95",
+     "id": "steny95-0",
      "a": [
       19,
+      35
+     ],
+     "b": [
+      20,
+      35
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny95-1",
+     "a": [
+      20,
+      35
+     ],
+     "b": [
+      21,
+      35
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny95-2",
+     "a": [
+      21,
+      35
+     ],
+     "b": [
+      22,
+      35
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny95-3",
+     "a": [
+      22,
       35
      ],
      "b": [
@@ -50245,9 +52849,141 @@
      "typ": "wall"
     },
     {
-     "id": "steny100",
+     "id": "steny100-0",
      "a": [
       7,
+      36
+     ],
+     "b": [
+      8,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny100-1",
+     "a": [
+      8,
+      36
+     ],
+     "b": [
+      9,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny100-2",
+     "a": [
+      9,
+      36
+     ],
+     "b": [
+      10,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny100-3",
+     "a": [
+      10,
+      36
+     ],
+     "b": [
+      11,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny100-4",
+     "a": [
+      11,
+      36
+     ],
+     "b": [
+      12,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny100-5",
+     "a": [
+      12,
+      36
+     ],
+     "b": [
+      13,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny100-6",
+     "a": [
+      13,
+      36
+     ],
+     "b": [
+      14,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny100-7",
+     "a": [
+      14,
+      36
+     ],
+     "b": [
+      15,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny100-8",
+     "a": [
+      15,
+      36
+     ],
+     "b": [
+      16,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny100-9",
+     "a": [
+      16,
+      36
+     ],
+     "b": [
+      17,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny100-10",
+     "a": [
+      17,
+      36
+     ],
+     "b": [
+      18,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny100-11",
+     "a": [
+      18,
       36
      ],
      "b": [
@@ -50257,9 +52993,153 @@
      "typ": "wall"
     },
     {
-     "id": "steny101",
+     "id": "steny101-0",
      "a": [
       47,
+      36
+     ],
+     "b": [
+      48,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny101-1",
+     "a": [
+      48,
+      36
+     ],
+     "b": [
+      49,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny101-2",
+     "a": [
+      49,
+      36
+     ],
+     "b": [
+      50,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny101-3",
+     "a": [
+      50,
+      36
+     ],
+     "b": [
+      51,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny101-4",
+     "a": [
+      51,
+      36
+     ],
+     "b": [
+      52,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny101-5",
+     "a": [
+      52,
+      36
+     ],
+     "b": [
+      53,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny101-6",
+     "a": [
+      53,
+      36
+     ],
+     "b": [
+      54,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny101-7",
+     "a": [
+      54,
+      36
+     ],
+     "b": [
+      55,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny101-8",
+     "a": [
+      55,
+      36
+     ],
+     "b": [
+      56,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny101-9",
+     "a": [
+      56,
+      36
+     ],
+     "b": [
+      57,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny101-10",
+     "a": [
+      57,
+      36
+     ],
+     "b": [
+      58,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny101-11",
+     "a": [
+      58,
+      36
+     ],
+     "b": [
+      59,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny101-12",
+     "a": [
+      59,
       36
      ],
      "b": [
@@ -50293,9 +53173,69 @@
      "typ": "wall"
     },
     {
-     "id": "steny104",
+     "id": "steny104-0",
      "a": [
       62,
+      38
+     ],
+     "b": [
+      63,
+      38
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny104-1",
+     "a": [
+      63,
+      38
+     ],
+     "b": [
+      64,
+      38
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny104-2",
+     "a": [
+      64,
+      38
+     ],
+     "b": [
+      65,
+      38
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny104-3",
+     "a": [
+      65,
+      38
+     ],
+     "b": [
+      66,
+      38
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny104-4",
+     "a": [
+      66,
+      38
+     ],
+     "b": [
+      67,
+      38
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny104-5",
+     "a": [
+      67,
       38
      ],
      "b": [
@@ -50317,9 +53257,141 @@
      "typ": "wall"
     },
     {
-     "id": "steny106",
+     "id": "steny106-0",
      "a": [
       7,
+      38
+     ],
+     "b": [
+      8,
+      38
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny106-1",
+     "a": [
+      8,
+      38
+     ],
+     "b": [
+      9,
+      38
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny106-2",
+     "a": [
+      9,
+      38
+     ],
+     "b": [
+      10,
+      38
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny106-3",
+     "a": [
+      10,
+      38
+     ],
+     "b": [
+      11,
+      38
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny106-4",
+     "a": [
+      11,
+      38
+     ],
+     "b": [
+      12,
+      38
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny106-5",
+     "a": [
+      12,
+      38
+     ],
+     "b": [
+      13,
+      38
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny106-6",
+     "a": [
+      13,
+      38
+     ],
+     "b": [
+      14,
+      38
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny106-7",
+     "a": [
+      14,
+      38
+     ],
+     "b": [
+      15,
+      38
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny106-8",
+     "a": [
+      15,
+      38
+     ],
+     "b": [
+      16,
+      38
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny106-9",
+     "a": [
+      16,
+      38
+     ],
+     "b": [
+      17,
+      38
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny106-10",
+     "a": [
+      17,
+      38
+     ],
+     "b": [
+      18,
+      38
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny106-11",
+     "a": [
+      18,
       38
      ],
      "b": [
@@ -50341,9 +53413,117 @@
      "typ": "wall"
     },
     {
-     "id": "steny108",
+     "id": "steny108-0",
      "a": [
       9,
+      39
+     ],
+     "b": [
+      10,
+      39
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny108-1",
+     "a": [
+      10,
+      39
+     ],
+     "b": [
+      11,
+      39
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny108-2",
+     "a": [
+      11,
+      39
+     ],
+     "b": [
+      12,
+      39
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny108-3",
+     "a": [
+      12,
+      39
+     ],
+     "b": [
+      13,
+      39
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny108-4",
+     "a": [
+      13,
+      39
+     ],
+     "b": [
+      14,
+      39
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny108-5",
+     "a": [
+      14,
+      39
+     ],
+     "b": [
+      15,
+      39
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny108-6",
+     "a": [
+      15,
+      39
+     ],
+     "b": [
+      16,
+      39
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny108-7",
+     "a": [
+      16,
+      39
+     ],
+     "b": [
+      17,
+      39
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny108-8",
+     "a": [
+      17,
+      39
+     ],
+     "b": [
+      18,
+      39
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny108-9",
+     "a": [
+      18,
       39
      ],
      "b": [
@@ -50353,9 +53533,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny109",
+     "id": "steny109-0",
      "a": [
       23,
+      39
+     ],
+     "b": [
+      24,
+      39
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny109-1",
+     "a": [
+      24,
+      39
+     ],
+     "b": [
+      25,
+      39
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny109-2",
+     "a": [
+      25,
+      39
+     ],
+     "b": [
+      26,
+      39
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny109-3",
+     "a": [
+      26,
       39
      ],
      "b": [
@@ -50413,9 +53629,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny114",
+     "id": "steny114-0",
      "a": [
       43,
+      39
+     ],
+     "b": [
+      44,
+      39
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny114-1",
+     "a": [
+      44,
+      39
+     ],
+     "b": [
+      45,
+      39
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny114-2",
+     "a": [
+      45,
+      39
+     ],
+     "b": [
+      46,
+      39
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny114-3",
+     "a": [
+      46,
       39
      ],
      "b": [
@@ -50437,9 +53689,21 @@
      "typ": "wall"
     },
     {
-     "id": "steny116",
+     "id": "steny116-0",
      "a": [
       34,
+      41
+     ],
+     "b": [
+      35,
+      41
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny116-1",
+     "a": [
+      35,
       41
      ],
      "b": [
@@ -50509,9 +53773,21 @@
      "typ": "wall"
     },
     {
-     "id": "steny122",
+     "id": "steny122-0",
      "a": [
       30,
+      44
+     ],
+     "b": [
+      31,
+      44
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny122-1",
+     "a": [
+      31,
       44
      ],
      "b": [
@@ -50521,9 +53797,57 @@
      "typ": "wall"
     },
     {
-     "id": "steny123",
+     "id": "steny123-0",
      "a": [
       28,
+      46
+     ],
+     "b": [
+      29,
+      46
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny123-1",
+     "a": [
+      29,
+      46
+     ],
+     "b": [
+      30,
+      46
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny123-2",
+     "a": [
+      30,
+      46
+     ],
+     "b": [
+      31,
+      46
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny123-3",
+     "a": [
+      31,
+      46
+     ],
+     "b": [
+      32,
+      46
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny123-4",
+     "a": [
+      32,
       46
      ],
      "b": [
@@ -50569,9 +53893,21 @@
      "typ": "wall"
     },
     {
-     "id": "steny127",
+     "id": "steny127-0",
      "a": [
       46,
+      47
+     ],
+     "b": [
+      47,
+      47
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny127-1",
+     "a": [
+      47,
       47
      ],
      "b": [
@@ -50677,9 +54013,33 @@
      "typ": "wall"
     },
     {
-     "id": "steny136",
+     "id": "steny136-0",
      "a": [
       6,
+      52
+     ],
+     "b": [
+      7,
+      52
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny136-1",
+     "a": [
+      7,
+      52
+     ],
+     "b": [
+      8,
+      52
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny136-2",
+     "a": [
+      8,
       52
      ],
      "b": [
@@ -50689,9 +54049,93 @@
      "typ": "wall"
     },
     {
-     "id": "steny137",
+     "id": "steny137-0",
      "a": [
       27,
+      52
+     ],
+     "b": [
+      28,
+      52
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny137-1",
+     "a": [
+      28,
+      52
+     ],
+     "b": [
+      29,
+      52
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny137-2",
+     "a": [
+      29,
+      52
+     ],
+     "b": [
+      30,
+      52
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny137-3",
+     "a": [
+      30,
+      52
+     ],
+     "b": [
+      31,
+      52
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny137-4",
+     "a": [
+      31,
+      52
+     ],
+     "b": [
+      32,
+      52
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny137-5",
+     "a": [
+      32,
+      52
+     ],
+     "b": [
+      33,
+      52
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny137-6",
+     "a": [
+      33,
+      52
+     ],
+     "b": [
+      34,
+      52
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny137-7",
+     "a": [
+      34,
       52
      ],
      "b": [
@@ -50701,9 +54145,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny138",
+     "id": "steny138-0",
      "a": [
       39,
+      52
+     ],
+     "b": [
+      40,
+      52
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny138-1",
+     "a": [
+      40,
+      52
+     ],
+     "b": [
+      41,
+      52
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny138-2",
+     "a": [
+      41,
+      52
+     ],
+     "b": [
+      42,
+      52
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny138-3",
+     "a": [
+      42,
       52
      ],
      "b": [
@@ -50725,9 +54205,369 @@
      "typ": "wall"
     },
     {
-     "id": "steny140",
+     "id": "steny140-0",
      "a": [
       4,
+      54
+     ],
+     "b": [
+      5,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-1",
+     "a": [
+      5,
+      54
+     ],
+     "b": [
+      6,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-2",
+     "a": [
+      6,
+      54
+     ],
+     "b": [
+      7,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-3",
+     "a": [
+      7,
+      54
+     ],
+     "b": [
+      8,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-4",
+     "a": [
+      8,
+      54
+     ],
+     "b": [
+      9,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-5",
+     "a": [
+      9,
+      54
+     ],
+     "b": [
+      10,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-6",
+     "a": [
+      10,
+      54
+     ],
+     "b": [
+      11,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-7",
+     "a": [
+      11,
+      54
+     ],
+     "b": [
+      12,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-8",
+     "a": [
+      12,
+      54
+     ],
+     "b": [
+      13,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-9",
+     "a": [
+      13,
+      54
+     ],
+     "b": [
+      14,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-10",
+     "a": [
+      14,
+      54
+     ],
+     "b": [
+      15,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-11",
+     "a": [
+      15,
+      54
+     ],
+     "b": [
+      16,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-12",
+     "a": [
+      16,
+      54
+     ],
+     "b": [
+      17,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-13",
+     "a": [
+      17,
+      54
+     ],
+     "b": [
+      18,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-14",
+     "a": [
+      18,
+      54
+     ],
+     "b": [
+      19,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-15",
+     "a": [
+      19,
+      54
+     ],
+     "b": [
+      20,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-16",
+     "a": [
+      20,
+      54
+     ],
+     "b": [
+      21,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-17",
+     "a": [
+      21,
+      54
+     ],
+     "b": [
+      22,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-18",
+     "a": [
+      22,
+      54
+     ],
+     "b": [
+      23,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-19",
+     "a": [
+      23,
+      54
+     ],
+     "b": [
+      24,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-20",
+     "a": [
+      24,
+      54
+     ],
+     "b": [
+      25,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-21",
+     "a": [
+      25,
+      54
+     ],
+     "b": [
+      26,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-22",
+     "a": [
+      26,
+      54
+     ],
+     "b": [
+      27,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-23",
+     "a": [
+      27,
+      54
+     ],
+     "b": [
+      28,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-24",
+     "a": [
+      28,
+      54
+     ],
+     "b": [
+      29,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-25",
+     "a": [
+      29,
+      54
+     ],
+     "b": [
+      30,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-26",
+     "a": [
+      30,
+      54
+     ],
+     "b": [
+      31,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-27",
+     "a": [
+      31,
+      54
+     ],
+     "b": [
+      32,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-28",
+     "a": [
+      32,
+      54
+     ],
+     "b": [
+      33,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-29",
+     "a": [
+      33,
+      54
+     ],
+     "b": [
+      34,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140-30",
+     "a": [
+      34,
       54
      ],
      "b": [
@@ -50737,9 +54577,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny141",
+     "id": "steny141-0",
      "a": [
       39,
+      54
+     ],
+     "b": [
+      40,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny141-1",
+     "a": [
+      40,
+      54
+     ],
+     "b": [
+      41,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny141-2",
+     "a": [
+      41,
+      54
+     ],
+     "b": [
+      42,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny141-3",
+     "a": [
+      42,
       54
      ],
      "b": [
@@ -50749,9 +54625,285 @@
      "typ": "wall"
     },
     {
-     "id": "steny142",
+     "id": "steny142-0",
      "a": [
       47,
+      54
+     ],
+     "b": [
+      48,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-1",
+     "a": [
+      48,
+      54
+     ],
+     "b": [
+      49,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-2",
+     "a": [
+      49,
+      54
+     ],
+     "b": [
+      50,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-3",
+     "a": [
+      50,
+      54
+     ],
+     "b": [
+      51,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-4",
+     "a": [
+      51,
+      54
+     ],
+     "b": [
+      52,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-5",
+     "a": [
+      52,
+      54
+     ],
+     "b": [
+      53,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-6",
+     "a": [
+      53,
+      54
+     ],
+     "b": [
+      54,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-7",
+     "a": [
+      54,
+      54
+     ],
+     "b": [
+      55,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-8",
+     "a": [
+      55,
+      54
+     ],
+     "b": [
+      56,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-9",
+     "a": [
+      56,
+      54
+     ],
+     "b": [
+      57,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-10",
+     "a": [
+      57,
+      54
+     ],
+     "b": [
+      58,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-11",
+     "a": [
+      58,
+      54
+     ],
+     "b": [
+      59,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-12",
+     "a": [
+      59,
+      54
+     ],
+     "b": [
+      60,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-13",
+     "a": [
+      60,
+      54
+     ],
+     "b": [
+      61,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-14",
+     "a": [
+      61,
+      54
+     ],
+     "b": [
+      62,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-15",
+     "a": [
+      62,
+      54
+     ],
+     "b": [
+      63,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-16",
+     "a": [
+      63,
+      54
+     ],
+     "b": [
+      64,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-17",
+     "a": [
+      64,
+      54
+     ],
+     "b": [
+      65,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-18",
+     "a": [
+      65,
+      54
+     ],
+     "b": [
+      66,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-19",
+     "a": [
+      66,
+      54
+     ],
+     "b": [
+      67,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-20",
+     "a": [
+      67,
+      54
+     ],
+     "b": [
+      68,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-21",
+     "a": [
+      68,
+      54
+     ],
+     "b": [
+      69,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-22",
+     "a": [
+      69,
+      54
+     ],
+     "b": [
+      70,
+      54
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142-23",
+     "a": [
+      70,
       54
      ],
      "b": [
@@ -50761,9 +54913,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny143",
+     "id": "steny143-0",
      "a": [
       35,
+      55
+     ],
+     "b": [
+      36,
+      55
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny143-1",
+     "a": [
+      36,
+      55
+     ],
+     "b": [
+      37,
+      55
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny143-2",
+     "a": [
+      37,
+      55
+     ],
+     "b": [
+      38,
+      55
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny143-3",
+     "a": [
+      38,
       55
      ],
      "b": [
@@ -50773,9 +54961,45 @@
      "typ": "wall"
     },
     {
-     "id": "steny144",
+     "id": "steny144-0",
      "a": [
       43,
+      55
+     ],
+     "b": [
+      44,
+      55
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny144-1",
+     "a": [
+      44,
+      55
+     ],
+     "b": [
+      45,
+      55
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny144-2",
+     "a": [
+      45,
+      55
+     ],
+     "b": [
+      46,
+      55
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny144-3",
+     "a": [
+      46,
       55
      ],
      "b": [
@@ -50785,10 +55009,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny145",
+     "id": "steny145-0",
      "a": [
       3,
       3
+     ],
+     "b": [
+      3,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny145-1",
+     "a": [
+      3,
+      4
+     ],
+     "b": [
+      3,
+      5
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny145-2",
+     "a": [
+      3,
+      5
+     ],
+     "b": [
+      3,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny145-3",
+     "a": [
+      3,
+      6
      ],
      "b": [
       3,
@@ -50797,10 +55057,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny146",
+     "id": "steny146-0",
      "a": [
       3,
       11
+     ],
+     "b": [
+      3,
+      12
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny146-1",
+     "a": [
+      3,
+      12
+     ],
+     "b": [
+      3,
+      13
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny146-2",
+     "a": [
+      3,
+      13
+     ],
+     "b": [
+      3,
+      14
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny146-3",
+     "a": [
+      3,
+      14
      ],
      "b": [
       3,
@@ -50809,10 +55105,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny147",
+     "id": "steny147-0",
      "a": [
       3,
       19
+     ],
+     "b": [
+      3,
+      20
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny147-1",
+     "a": [
+      3,
+      20
+     ],
+     "b": [
+      3,
+      21
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny147-2",
+     "a": [
+      3,
+      21
+     ],
+     "b": [
+      3,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny147-3",
+     "a": [
+      3,
+      22
      ],
      "b": [
       3,
@@ -50821,10 +55153,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny148",
+     "id": "steny148-0",
      "a": [
       3,
       35
+     ],
+     "b": [
+      3,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny148-1",
+     "a": [
+      3,
+      36
+     ],
+     "b": [
+      3,
+      37
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny148-2",
+     "a": [
+      3,
+      37
+     ],
+     "b": [
+      3,
+      38
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny148-3",
+     "a": [
+      3,
+      38
      ],
      "b": [
       3,
@@ -50833,10 +55201,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny149",
+     "id": "steny149-0",
      "a": [
       3,
       43
+     ],
+     "b": [
+      3,
+      44
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny149-1",
+     "a": [
+      3,
+      44
+     ],
+     "b": [
+      3,
+      45
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny149-2",
+     "a": [
+      3,
+      45
+     ],
+     "b": [
+      3,
+      46
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny149-3",
+     "a": [
+      3,
+      46
      ],
      "b": [
       3,
@@ -50845,10 +55249,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny150",
+     "id": "steny150-0",
      "a": [
       4,
       7
+     ],
+     "b": [
+      4,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny150-1",
+     "a": [
+      4,
+      8
+     ],
+     "b": [
+      4,
+      9
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny150-2",
+     "a": [
+      4,
+      9
+     ],
+     "b": [
+      4,
+      10
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny150-3",
+     "a": [
+      4,
+      10
      ],
      "b": [
       4,
@@ -50857,10 +55297,142 @@
      "typ": "wall"
     },
     {
-     "id": "steny151",
+     "id": "steny151-0",
      "a": [
       4,
       23
+     ],
+     "b": [
+      4,
+      24
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny151-1",
+     "a": [
+      4,
+      24
+     ],
+     "b": [
+      4,
+      25
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny151-2",
+     "a": [
+      4,
+      25
+     ],
+     "b": [
+      4,
+      26
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny151-3",
+     "a": [
+      4,
+      26
+     ],
+     "b": [
+      4,
+      27
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny151-4",
+     "a": [
+      4,
+      27
+     ],
+     "b": [
+      4,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny151-5",
+     "a": [
+      4,
+      28
+     ],
+     "b": [
+      4,
+      29
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny151-6",
+     "a": [
+      4,
+      29
+     ],
+     "b": [
+      4,
+      30
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny151-7",
+     "a": [
+      4,
+      30
+     ],
+     "b": [
+      4,
+      31
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny151-8",
+     "a": [
+      4,
+      31
+     ],
+     "b": [
+      4,
+      32
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny151-9",
+     "a": [
+      4,
+      32
+     ],
+     "b": [
+      4,
+      33
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny151-10",
+     "a": [
+      4,
+      33
+     ],
+     "b": [
+      4,
+      34
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny151-11",
+     "a": [
+      4,
+      34
      ],
      "b": [
       4,
@@ -50869,10 +55441,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny152",
+     "id": "steny152-0",
      "a": [
       4,
       39
+     ],
+     "b": [
+      4,
+      40
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny152-1",
+     "a": [
+      4,
+      40
+     ],
+     "b": [
+      4,
+      41
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny152-2",
+     "a": [
+      4,
+      41
+     ],
+     "b": [
+      4,
+      42
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny152-3",
+     "a": [
+      4,
+      42
      ],
      "b": [
       4,
@@ -50881,10 +55489,82 @@
      "typ": "wall"
     },
     {
-     "id": "steny153",
+     "id": "steny153-0",
      "a": [
       4,
       47
+     ],
+     "b": [
+      4,
+      48
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny153-1",
+     "a": [
+      4,
+      48
+     ],
+     "b": [
+      4,
+      49
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny153-2",
+     "a": [
+      4,
+      49
+     ],
+     "b": [
+      4,
+      50
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny153-3",
+     "a": [
+      4,
+      50
+     ],
+     "b": [
+      4,
+      51
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny153-4",
+     "a": [
+      4,
+      51
+     ],
+     "b": [
+      4,
+      52
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny153-5",
+     "a": [
+      4,
+      52
+     ],
+     "b": [
+      4,
+      53
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny153-6",
+     "a": [
+      4,
+      53
      ],
      "b": [
       4,
@@ -50893,10 +55573,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny154",
+     "id": "steny154-0",
      "a": [
       6,
       7
+     ],
+     "b": [
+      6,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny154-1",
+     "a": [
+      6,
+      8
+     ],
+     "b": [
+      6,
+      9
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny154-2",
+     "a": [
+      6,
+      9
+     ],
+     "b": [
+      6,
+      10
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny154-3",
+     "a": [
+      6,
+      10
      ],
      "b": [
       6,
@@ -50905,10 +55621,142 @@
      "typ": "wall"
     },
     {
-     "id": "steny155",
+     "id": "steny155-0",
      "a": [
       6,
       23
+     ],
+     "b": [
+      6,
+      24
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny155-1",
+     "a": [
+      6,
+      24
+     ],
+     "b": [
+      6,
+      25
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny155-2",
+     "a": [
+      6,
+      25
+     ],
+     "b": [
+      6,
+      26
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny155-3",
+     "a": [
+      6,
+      26
+     ],
+     "b": [
+      6,
+      27
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny155-4",
+     "a": [
+      6,
+      27
+     ],
+     "b": [
+      6,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny155-5",
+     "a": [
+      6,
+      28
+     ],
+     "b": [
+      6,
+      29
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny155-6",
+     "a": [
+      6,
+      29
+     ],
+     "b": [
+      6,
+      30
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny155-7",
+     "a": [
+      6,
+      30
+     ],
+     "b": [
+      6,
+      31
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny155-8",
+     "a": [
+      6,
+      31
+     ],
+     "b": [
+      6,
+      32
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny155-9",
+     "a": [
+      6,
+      32
+     ],
+     "b": [
+      6,
+      33
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny155-10",
+     "a": [
+      6,
+      33
+     ],
+     "b": [
+      6,
+      34
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny155-11",
+     "a": [
+      6,
+      34
      ],
      "b": [
       6,
@@ -50917,10 +55765,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny156",
+     "id": "steny156-0",
      "a": [
       6,
       39
+     ],
+     "b": [
+      6,
+      40
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny156-1",
+     "a": [
+      6,
+      40
+     ],
+     "b": [
+      6,
+      41
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny156-2",
+     "a": [
+      6,
+      41
+     ],
+     "b": [
+      6,
+      42
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny156-3",
+     "a": [
+      6,
+      42
      ],
      "b": [
       6,
@@ -50929,10 +55813,58 @@
      "typ": "wall"
     },
     {
-     "id": "steny157",
+     "id": "steny157-0",
      "a": [
       6,
       47
+     ],
+     "b": [
+      6,
+      48
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny157-1",
+     "a": [
+      6,
+      48
+     ],
+     "b": [
+      6,
+      49
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny157-2",
+     "a": [
+      6,
+      49
+     ],
+     "b": [
+      6,
+      50
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny157-3",
+     "a": [
+      6,
+      50
+     ],
+     "b": [
+      6,
+      51
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny157-4",
+     "a": [
+      6,
+      51
      ],
      "b": [
       6,
@@ -51037,10 +55969,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny166",
+     "id": "steny166-0",
      "a": [
       7,
       43
+     ],
+     "b": [
+      7,
+      44
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny166-1",
+     "a": [
+      7,
+      44
+     ],
+     "b": [
+      7,
+      45
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny166-2",
+     "a": [
+      7,
+      45
+     ],
+     "b": [
+      7,
+      46
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny166-3",
+     "a": [
+      7,
+      46
      ],
      "b": [
       7,
@@ -51049,10 +56017,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny167",
+     "id": "steny167-0",
      "a": [
       9,
       8
+     ],
+     "b": [
+      9,
+      9
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny167-1",
+     "a": [
+      9,
+      9
+     ],
+     "b": [
+      9,
+      10
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny167-2",
+     "a": [
+      9,
+      10
+     ],
+     "b": [
+      9,
+      11
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny167-3",
+     "a": [
+      9,
+      11
      ],
      "b": [
       9,
@@ -51061,10 +56065,70 @@
      "typ": "wall"
     },
     {
-     "id": "steny168",
+     "id": "steny168-0",
      "a": [
       9,
       14
+     ],
+     "b": [
+      9,
+      15
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny168-1",
+     "a": [
+      9,
+      15
+     ],
+     "b": [
+      9,
+      16
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny168-2",
+     "a": [
+      9,
+      16
+     ],
+     "b": [
+      9,
+      17
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny168-3",
+     "a": [
+      9,
+      17
+     ],
+     "b": [
+      9,
+      18
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny168-4",
+     "a": [
+      9,
+      18
+     ],
+     "b": [
+      9,
+      19
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny168-5",
+     "a": [
+      9,
+      19
      ],
      "b": [
       9,
@@ -51073,10 +56137,154 @@
      "typ": "wall"
     },
     {
-     "id": "steny169",
+     "id": "steny169-0",
      "a": [
       9,
       39
+     ],
+     "b": [
+      9,
+      40
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny169-1",
+     "a": [
+      9,
+      40
+     ],
+     "b": [
+      9,
+      41
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny169-2",
+     "a": [
+      9,
+      41
+     ],
+     "b": [
+      9,
+      42
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny169-3",
+     "a": [
+      9,
+      42
+     ],
+     "b": [
+      9,
+      43
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny169-4",
+     "a": [
+      9,
+      43
+     ],
+     "b": [
+      9,
+      44
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny169-5",
+     "a": [
+      9,
+      44
+     ],
+     "b": [
+      9,
+      45
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny169-6",
+     "a": [
+      9,
+      45
+     ],
+     "b": [
+      9,
+      46
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny169-7",
+     "a": [
+      9,
+      46
+     ],
+     "b": [
+      9,
+      47
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny169-8",
+     "a": [
+      9,
+      47
+     ],
+     "b": [
+      9,
+      48
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny169-9",
+     "a": [
+      9,
+      48
+     ],
+     "b": [
+      9,
+      49
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny169-10",
+     "a": [
+      9,
+      49
+     ],
+     "b": [
+      9,
+      50
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny169-11",
+     "a": [
+      9,
+      50
+     ],
+     "b": [
+      9,
+      51
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny169-12",
+     "a": [
+      9,
+      51
      ],
      "b": [
       9,
@@ -51085,10 +56293,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny170",
+     "id": "steny170-0",
      "a": [
       11,
       27
+     ],
+     "b": [
+      11,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny170-1",
+     "a": [
+      11,
+      28
+     ],
+     "b": [
+      11,
+      29
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny170-2",
+     "a": [
+      11,
+      29
+     ],
+     "b": [
+      11,
+      30
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny170-3",
+     "a": [
+      11,
+      30
      ],
      "b": [
       11,
@@ -51097,10 +56341,58 @@
      "typ": "wall"
     },
     {
-     "id": "steny171",
+     "id": "steny171-0",
      "a": [
       12,
       22
+     ],
+     "b": [
+      12,
+      23
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny171-1",
+     "a": [
+      12,
+      23
+     ],
+     "b": [
+      12,
+      24
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny171-2",
+     "a": [
+      12,
+      24
+     ],
+     "b": [
+      12,
+      25
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny171-3",
+     "a": [
+      12,
+      25
+     ],
+     "b": [
+      12,
+      26
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny171-4",
+     "a": [
+      12,
+      26
      ],
      "b": [
       12,
@@ -51109,10 +56401,58 @@
      "typ": "wall"
     },
     {
-     "id": "steny172",
+     "id": "steny172-0",
      "a": [
       14,
       22
+     ],
+     "b": [
+      14,
+      23
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny172-1",
+     "a": [
+      14,
+      23
+     ],
+     "b": [
+      14,
+      24
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny172-2",
+     "a": [
+      14,
+      24
+     ],
+     "b": [
+      14,
+      25
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny172-3",
+     "a": [
+      14,
+      25
+     ],
+     "b": [
+      14,
+      26
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny172-4",
+     "a": [
+      14,
+      26
      ],
      "b": [
       14,
@@ -51205,10 +56545,70 @@
      "typ": "wall"
     },
     {
-     "id": "steny180",
+     "id": "steny180-0",
      "a": [
       20,
       22
+     ],
+     "b": [
+      20,
+      23
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny180-1",
+     "a": [
+      20,
+      23
+     ],
+     "b": [
+      20,
+      24
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny180-2",
+     "a": [
+      20,
+      24
+     ],
+     "b": [
+      20,
+      25
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny180-3",
+     "a": [
+      20,
+      25
+     ],
+     "b": [
+      20,
+      26
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny180-4",
+     "a": [
+      20,
+      26
+     ],
+     "b": [
+      20,
+      27
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny180-5",
+     "a": [
+      20,
+      27
      ],
      "b": [
       20,
@@ -51241,10 +56641,70 @@
      "typ": "wall"
     },
     {
-     "id": "steny183",
+     "id": "steny183-0",
      "a": [
       22,
       22
+     ],
+     "b": [
+      22,
+      23
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny183-1",
+     "a": [
+      22,
+      23
+     ],
+     "b": [
+      22,
+      24
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny183-2",
+     "a": [
+      22,
+      24
+     ],
+     "b": [
+      22,
+      25
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny183-3",
+     "a": [
+      22,
+      25
+     ],
+     "b": [
+      22,
+      26
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny183-4",
+     "a": [
+      22,
+      26
+     ],
+     "b": [
+      22,
+      27
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny183-5",
+     "a": [
+      22,
+      27
      ],
      "b": [
       22,
@@ -51277,10 +56737,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny186",
+     "id": "steny186-0",
      "a": [
       23,
       35
+     ],
+     "b": [
+      23,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny186-1",
+     "a": [
+      23,
+      36
+     ],
+     "b": [
+      23,
+      37
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny186-2",
+     "a": [
+      23,
+      37
+     ],
+     "b": [
+      23,
+      38
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny186-3",
+     "a": [
+      23,
+      38
      ],
      "b": [
       23,
@@ -51349,10 +56845,58 @@
      "typ": "wall"
     },
     {
-     "id": "steny192",
+     "id": "steny192-0",
      "a": [
       27,
       34
+     ],
+     "b": [
+      27,
+      35
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny192-1",
+     "a": [
+      27,
+      35
+     ],
+     "b": [
+      27,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny192-2",
+     "a": [
+      27,
+      36
+     ],
+     "b": [
+      27,
+      37
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny192-3",
+     "a": [
+      27,
+      37
+     ],
+     "b": [
+      27,
+      38
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny192-4",
+     "a": [
+      27,
+      38
      ],
      "b": [
       27,
@@ -51361,10 +56905,118 @@
      "typ": "wall"
     },
     {
-     "id": "steny193",
+     "id": "steny193-0",
      "a": [
       27,
       8
+     ],
+     "b": [
+      27,
+      9
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny193-1",
+     "a": [
+      27,
+      9
+     ],
+     "b": [
+      27,
+      10
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny193-2",
+     "a": [
+      27,
+      10
+     ],
+     "b": [
+      27,
+      11
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny193-3",
+     "a": [
+      27,
+      11
+     ],
+     "b": [
+      27,
+      12
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny193-4",
+     "a": [
+      27,
+      12
+     ],
+     "b": [
+      27,
+      13
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny193-5",
+     "a": [
+      27,
+      13
+     ],
+     "b": [
+      27,
+      14
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny193-6",
+     "a": [
+      27,
+      14
+     ],
+     "b": [
+      27,
+      15
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny193-7",
+     "a": [
+      27,
+      15
+     ],
+     "b": [
+      27,
+      16
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny193-8",
+     "a": [
+      27,
+      16
+     ],
+     "b": [
+      27,
+      17
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny193-9",
+     "a": [
+      27,
+      17
      ],
      "b": [
       27,
@@ -51373,10 +57025,142 @@
      "typ": "wall"
     },
     {
-     "id": "steny194",
+     "id": "steny194-0",
      "a": [
       27,
       40
+     ],
+     "b": [
+      27,
+      41
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny194-1",
+     "a": [
+      27,
+      41
+     ],
+     "b": [
+      27,
+      42
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny194-2",
+     "a": [
+      27,
+      42
+     ],
+     "b": [
+      27,
+      43
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny194-3",
+     "a": [
+      27,
+      43
+     ],
+     "b": [
+      27,
+      44
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny194-4",
+     "a": [
+      27,
+      44
+     ],
+     "b": [
+      27,
+      45
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny194-5",
+     "a": [
+      27,
+      45
+     ],
+     "b": [
+      27,
+      46
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny194-6",
+     "a": [
+      27,
+      46
+     ],
+     "b": [
+      27,
+      47
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny194-7",
+     "a": [
+      27,
+      47
+     ],
+     "b": [
+      27,
+      48
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny194-8",
+     "a": [
+      27,
+      48
+     ],
+     "b": [
+      27,
+      49
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny194-9",
+     "a": [
+      27,
+      49
+     ],
+     "b": [
+      27,
+      50
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny194-10",
+     "a": [
+      27,
+      50
+     ],
+     "b": [
+      27,
+      51
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny194-11",
+     "a": [
+      27,
+      51
      ],
      "b": [
       27,
@@ -51385,10 +57169,130 @@
      "typ": "wall"
     },
     {
-     "id": "steny195",
+     "id": "steny195-0",
      "a": [
       28,
       7
+     ],
+     "b": [
+      28,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny195-1",
+     "a": [
+      28,
+      8
+     ],
+     "b": [
+      28,
+      9
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny195-2",
+     "a": [
+      28,
+      9
+     ],
+     "b": [
+      28,
+      10
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny195-3",
+     "a": [
+      28,
+      10
+     ],
+     "b": [
+      28,
+      11
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny195-4",
+     "a": [
+      28,
+      11
+     ],
+     "b": [
+      28,
+      12
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny195-5",
+     "a": [
+      28,
+      12
+     ],
+     "b": [
+      28,
+      13
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny195-6",
+     "a": [
+      28,
+      13
+     ],
+     "b": [
+      28,
+      14
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny195-7",
+     "a": [
+      28,
+      14
+     ],
+     "b": [
+      28,
+      15
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny195-8",
+     "a": [
+      28,
+      15
+     ],
+     "b": [
+      28,
+      16
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny195-9",
+     "a": [
+      28,
+      16
+     ],
+     "b": [
+      28,
+      17
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny195-10",
+     "a": [
+      28,
+      17
      ],
      "b": [
       28,
@@ -51409,10 +57313,70 @@
      "typ": "wall"
     },
     {
-     "id": "steny197",
+     "id": "steny197-0",
      "a": [
       28,
       40
+     ],
+     "b": [
+      28,
+      41
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny197-1",
+     "a": [
+      28,
+      41
+     ],
+     "b": [
+      28,
+      42
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny197-2",
+     "a": [
+      28,
+      42
+     ],
+     "b": [
+      28,
+      43
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny197-3",
+     "a": [
+      28,
+      43
+     ],
+     "b": [
+      28,
+      44
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny197-4",
+     "a": [
+      28,
+      44
+     ],
+     "b": [
+      28,
+      45
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny197-5",
+     "a": [
+      28,
+      45
      ],
      "b": [
       28,
@@ -51421,10 +57385,130 @@
      "typ": "wall"
     },
     {
-     "id": "steny198",
+     "id": "steny198-0",
      "a": [
       30,
       7
+     ],
+     "b": [
+      30,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny198-1",
+     "a": [
+      30,
+      8
+     ],
+     "b": [
+      30,
+      9
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny198-2",
+     "a": [
+      30,
+      9
+     ],
+     "b": [
+      30,
+      10
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny198-3",
+     "a": [
+      30,
+      10
+     ],
+     "b": [
+      30,
+      11
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny198-4",
+     "a": [
+      30,
+      11
+     ],
+     "b": [
+      30,
+      12
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny198-5",
+     "a": [
+      30,
+      12
+     ],
+     "b": [
+      30,
+      13
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny198-6",
+     "a": [
+      30,
+      13
+     ],
+     "b": [
+      30,
+      14
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny198-7",
+     "a": [
+      30,
+      14
+     ],
+     "b": [
+      30,
+      15
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny198-8",
+     "a": [
+      30,
+      15
+     ],
+     "b": [
+      30,
+      16
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny198-9",
+     "a": [
+      30,
+      16
+     ],
+     "b": [
+      30,
+      17
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny198-10",
+     "a": [
+      30,
+      17
      ],
      "b": [
       30,
@@ -51433,10 +57517,22 @@
      "typ": "wall"
     },
     {
-     "id": "steny199",
+     "id": "steny199-0",
      "a": [
       30,
       31
+     ],
+     "b": [
+      30,
+      32
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny199-1",
+     "a": [
+      30,
+      32
      ],
      "b": [
       30,
@@ -51445,10 +57541,22 @@
      "typ": "wall"
     },
     {
-     "id": "steny200",
+     "id": "steny200-0",
      "a": [
       30,
       42
+     ],
+     "b": [
+      30,
+      43
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny200-1",
+     "a": [
+      30,
+      43
      ],
      "b": [
       30,
@@ -51457,10 +57565,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny201",
+     "id": "steny201-0",
      "a": [
       31,
       3
+     ],
+     "b": [
+      31,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny201-1",
+     "a": [
+      31,
+      4
+     ],
+     "b": [
+      31,
+      5
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny201-2",
+     "a": [
+      31,
+      5
+     ],
+     "b": [
+      31,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny201-3",
+     "a": [
+      31,
+      6
      ],
      "b": [
       31,
@@ -51529,10 +57673,22 @@
      "typ": "wall"
     },
     {
-     "id": "steny207",
+     "id": "steny207-0",
      "a": [
       33,
       30
+     ],
+     "b": [
+      33,
+      31
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny207-1",
+     "a": [
+      33,
+      31
      ],
      "b": [
       33,
@@ -51577,10 +57733,22 @@
      "typ": "wall"
     },
     {
-     "id": "steny211",
+     "id": "steny211-0",
      "a": [
       34,
       34
+     ],
+     "b": [
+      34,
+      35
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny211-1",
+     "a": [
+      34,
+      35
      ],
      "b": [
       34,
@@ -51601,10 +57769,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny213",
+     "id": "steny213-0",
      "a": [
       35,
       3
+     ],
+     "b": [
+      35,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny213-1",
+     "a": [
+      35,
+      4
+     ],
+     "b": [
+      35,
+      5
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny213-2",
+     "a": [
+      35,
+      5
+     ],
+     "b": [
+      35,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny213-3",
+     "a": [
+      35,
+      6
      ],
      "b": [
       35,
@@ -51613,10 +57817,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny214",
+     "id": "steny214-0",
      "a": [
       35,
       11
+     ],
+     "b": [
+      35,
+      12
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny214-1",
+     "a": [
+      35,
+      12
+     ],
+     "b": [
+      35,
+      13
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny214-2",
+     "a": [
+      35,
+      13
+     ],
+     "b": [
+      35,
+      14
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny214-3",
+     "a": [
+      35,
+      14
      ],
      "b": [
       35,
@@ -51649,10 +57889,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny217",
+     "id": "steny217-0",
      "a": [
       35,
       35
+     ],
+     "b": [
+      35,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny217-1",
+     "a": [
+      35,
+      36
+     ],
+     "b": [
+      35,
+      37
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny217-2",
+     "a": [
+      35,
+      37
+     ],
+     "b": [
+      35,
+      38
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny217-3",
+     "a": [
+      35,
+      38
      ],
      "b": [
       35,
@@ -51709,10 +57985,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny222",
+     "id": "steny222-0",
      "a": [
       36,
       15
+     ],
+     "b": [
+      36,
+      16
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny222-1",
+     "a": [
+      36,
+      16
+     ],
+     "b": [
+      36,
+      17
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny222-2",
+     "a": [
+      36,
+      17
+     ],
+     "b": [
+      36,
+      18
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny222-3",
+     "a": [
+      36,
+      18
      ],
      "b": [
       36,
@@ -51721,10 +58033,22 @@
      "typ": "wall"
     },
     {
-     "id": "steny223",
+     "id": "steny223-0",
      "a": [
       36,
       33
+     ],
+     "b": [
+      36,
+      34
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny223-1",
+     "a": [
+      36,
+      34
      ],
      "b": [
       36,
@@ -51733,10 +58057,22 @@
      "typ": "wall"
     },
     {
-     "id": "steny224",
+     "id": "steny224-0",
      "a": [
       36,
       39
+     ],
+     "b": [
+      36,
+      40
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny224-1",
+     "a": [
+      36,
+      40
      ],
      "b": [
       36,
@@ -51745,10 +58081,22 @@
      "typ": "wall"
     },
     {
-     "id": "steny225",
+     "id": "steny225-0",
      "a": [
       36,
       49
+     ],
+     "b": [
+      36,
+      50
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny225-1",
+     "a": [
+      36,
+      50
      ],
      "b": [
       36,
@@ -51757,10 +58105,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny226",
+     "id": "steny226-0",
      "a": [
       38,
       15
+     ],
+     "b": [
+      38,
+      16
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny226-1",
+     "a": [
+      38,
+      16
+     ],
+     "b": [
+      38,
+      17
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny226-2",
+     "a": [
+      38,
+      17
+     ],
+     "b": [
+      38,
+      18
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny226-3",
+     "a": [
+      38,
+      18
      ],
      "b": [
       38,
@@ -51769,10 +58153,22 @@
      "typ": "wall"
     },
     {
-     "id": "steny227",
+     "id": "steny227-0",
      "a": [
       38,
       33
+     ],
+     "b": [
+      38,
+      34
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny227-1",
+     "a": [
+      38,
+      34
      ],
      "b": [
       38,
@@ -51781,10 +58177,22 @@
      "typ": "wall"
     },
     {
-     "id": "steny228",
+     "id": "steny228-0",
      "a": [
       38,
       39
+     ],
+     "b": [
+      38,
+      40
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny228-1",
+     "a": [
+      38,
+      40
      ],
      "b": [
       38,
@@ -51793,10 +58201,22 @@
      "typ": "wall"
     },
     {
-     "id": "steny229",
+     "id": "steny229-0",
      "a": [
       38,
       49
+     ],
+     "b": [
+      38,
+      50
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny229-1",
+     "a": [
+      38,
+      50
      ],
      "b": [
       38,
@@ -51853,10 +58273,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny234",
+     "id": "steny234-0",
      "a": [
       39,
       19
+     ],
+     "b": [
+      39,
+      20
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny234-1",
+     "a": [
+      39,
+      20
+     ],
+     "b": [
+      39,
+      21
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny234-2",
+     "a": [
+      39,
+      21
+     ],
+     "b": [
+      39,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny234-3",
+     "a": [
+      39,
+      22
      ],
      "b": [
       39,
@@ -51865,10 +58321,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny235",
+     "id": "steny235-0",
      "a": [
       39,
       35
+     ],
+     "b": [
+      39,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny235-1",
+     "a": [
+      39,
+      36
+     ],
+     "b": [
+      39,
+      37
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny235-2",
+     "a": [
+      39,
+      37
+     ],
+     "b": [
+      39,
+      38
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny235-3",
+     "a": [
+      39,
+      38
      ],
      "b": [
       39,
@@ -52009,10 +58501,58 @@
      "typ": "wall"
     },
     {
-     "id": "steny247",
+     "id": "steny247-0",
      "a": [
       43,
       19
+     ],
+     "b": [
+      43,
+      20
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny247-1",
+     "a": [
+      43,
+      20
+     ],
+     "b": [
+      43,
+      21
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny247-2",
+     "a": [
+      43,
+      21
+     ],
+     "b": [
+      43,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny247-3",
+     "a": [
+      43,
+      22
+     ],
+     "b": [
+      43,
+      23
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny247-4",
+     "a": [
+      43,
+      23
      ],
      "b": [
       43,
@@ -52021,10 +58561,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny248",
+     "id": "steny248-0",
      "a": [
       43,
       35
+     ],
+     "b": [
+      43,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny248-1",
+     "a": [
+      43,
+      36
+     ],
+     "b": [
+      43,
+      37
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny248-2",
+     "a": [
+      43,
+      37
+     ],
+     "b": [
+      43,
+      38
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny248-3",
+     "a": [
+      43,
+      38
      ],
      "b": [
       43,
@@ -52057,10 +58633,34 @@
      "typ": "wall"
     },
     {
-     "id": "steny251",
+     "id": "steny251-0",
      "a": [
       44,
       8
+     ],
+     "b": [
+      44,
+      9
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny251-1",
+     "a": [
+      44,
+      9
+     ],
+     "b": [
+      44,
+      10
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny251-2",
+     "a": [
+      44,
+      10
      ],
      "b": [
       44,
@@ -52069,10 +58669,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny252",
+     "id": "steny252-0",
      "a": [
       44,
       15
+     ],
+     "b": [
+      44,
+      16
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny252-1",
+     "a": [
+      44,
+      16
+     ],
+     "b": [
+      44,
+      17
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny252-2",
+     "a": [
+      44,
+      17
+     ],
+     "b": [
+      44,
+      18
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny252-3",
+     "a": [
+      44,
+      18
      ],
      "b": [
       44,
@@ -52093,22 +58729,106 @@
      "typ": "wall"
     },
     {
-     "id": "steny254",
+     "id": "steny254-0",
      "a": [
       44,
       30
      ],
      "b": [
       44,
+      31
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny254-1",
+     "a": [
+      44,
+      31
+     ],
+     "b": [
+      44,
+      32
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny254-2",
+     "a": [
+      44,
+      32
+     ],
+     "b": [
+      44,
+      33
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny254-3",
+     "a": [
+      44,
+      33
+     ],
+     "b": [
+      44,
+      34
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny254-4",
+     "a": [
+      44,
+      34
+     ],
+     "b": [
+      44,
       35
      ],
      "typ": "wall"
     },
     {
-     "id": "steny255",
+     "id": "steny255-0",
      "a": [
       44,
       47
+     ],
+     "b": [
+      44,
+      48
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny255-1",
+     "a": [
+      44,
+      48
+     ],
+     "b": [
+      44,
+      49
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny255-2",
+     "a": [
+      44,
+      49
+     ],
+     "b": [
+      44,
+      50
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny255-3",
+     "a": [
+      44,
+      50
      ],
      "b": [
       44,
@@ -52117,22 +58837,82 @@
      "typ": "wall"
     },
     {
-     "id": "steny256",
+     "id": "steny256-0",
      "a": [
       46,
       8
      ],
      "b": [
       46,
+      9
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny256-1",
+     "a": [
+      46,
+      9
+     ],
+     "b": [
+      46,
+      10
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny256-2",
+     "a": [
+      46,
+      10
+     ],
+     "b": [
+      46,
       11
      ],
      "typ": "wall"
     },
     {
-     "id": "steny257",
+     "id": "steny257-0",
      "a": [
       46,
       15
+     ],
+     "b": [
+      46,
+      16
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny257-1",
+     "a": [
+      46,
+      16
+     ],
+     "b": [
+      46,
+      17
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny257-2",
+     "a": [
+      46,
+      17
+     ],
+     "b": [
+      46,
+      18
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny257-3",
+     "a": [
+      46,
+      18
      ],
      "b": [
       46,
@@ -52141,10 +58921,106 @@
      "typ": "wall"
     },
     {
-     "id": "steny258",
+     "id": "steny258-0",
      "a": [
       46,
       26
+     ],
+     "b": [
+      46,
+      27
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny258-1",
+     "a": [
+      46,
+      27
+     ],
+     "b": [
+      46,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny258-2",
+     "a": [
+      46,
+      28
+     ],
+     "b": [
+      46,
+      29
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny258-3",
+     "a": [
+      46,
+      29
+     ],
+     "b": [
+      46,
+      30
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny258-4",
+     "a": [
+      46,
+      30
+     ],
+     "b": [
+      46,
+      31
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny258-5",
+     "a": [
+      46,
+      31
+     ],
+     "b": [
+      46,
+      32
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny258-6",
+     "a": [
+      46,
+      32
+     ],
+     "b": [
+      46,
+      33
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny258-7",
+     "a": [
+      46,
+      33
+     ],
+     "b": [
+      46,
+      34
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny258-8",
+     "a": [
+      46,
+      34
      ],
      "b": [
       46,
@@ -52153,10 +59029,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny259",
+     "id": "steny259-0",
      "a": [
       46,
       47
+     ],
+     "b": [
+      46,
+      48
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny259-1",
+     "a": [
+      46,
+      48
+     ],
+     "b": [
+      46,
+      49
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny259-2",
+     "a": [
+      46,
+      49
+     ],
+     "b": [
+      46,
+      50
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny259-3",
+     "a": [
+      46,
+      50
      ],
      "b": [
       46,
@@ -52165,10 +59077,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny260",
+     "id": "steny260-0",
      "a": [
       47,
       11
+     ],
+     "b": [
+      47,
+      12
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny260-1",
+     "a": [
+      47,
+      12
+     ],
+     "b": [
+      47,
+      13
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny260-2",
+     "a": [
+      47,
+      13
+     ],
+     "b": [
+      47,
+      14
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny260-3",
+     "a": [
+      47,
+      14
      ],
      "b": [
       47,
@@ -52177,10 +59125,22 @@
      "typ": "wall"
     },
     {
-     "id": "steny261",
+     "id": "steny261-0",
      "a": [
       47,
       19
+     ],
+     "b": [
+      47,
+      20
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny261-1",
+     "a": [
+      47,
+      20
      ],
      "b": [
       47,
@@ -52249,10 +59209,70 @@
      "typ": "wall"
     },
     {
-     "id": "steny267",
+     "id": "steny267-0",
      "a": [
       48,
       38
+     ],
+     "b": [
+      48,
+      39
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny267-1",
+     "a": [
+      48,
+      39
+     ],
+     "b": [
+      48,
+      40
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny267-2",
+     "a": [
+      48,
+      40
+     ],
+     "b": [
+      48,
+      41
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny267-3",
+     "a": [
+      48,
+      41
+     ],
+     "b": [
+      48,
+      42
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny267-4",
+     "a": [
+      48,
+      42
+     ],
+     "b": [
+      48,
+      43
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny267-5",
+     "a": [
+      48,
+      43
      ],
      "b": [
       48,
@@ -52261,10 +59281,58 @@
      "typ": "wall"
     },
     {
-     "id": "steny268",
+     "id": "steny268-0",
      "a": [
       48,
       47
+     ],
+     "b": [
+      48,
+      48
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny268-1",
+     "a": [
+      48,
+      48
+     ],
+     "b": [
+      48,
+      49
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny268-2",
+     "a": [
+      48,
+      49
+     ],
+     "b": [
+      48,
+      50
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny268-3",
+     "a": [
+      48,
+      50
+     ],
+     "b": [
+      48,
+      51
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny268-4",
+     "a": [
+      48,
+      51
      ],
      "b": [
       48,
@@ -52273,10 +59341,142 @@
      "typ": "wall"
     },
     {
-     "id": "steny269",
+     "id": "steny269-0",
      "a": [
       49,
       8
+     ],
+     "b": [
+      49,
+      9
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny269-1",
+     "a": [
+      49,
+      9
+     ],
+     "b": [
+      49,
+      10
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny269-2",
+     "a": [
+      49,
+      10
+     ],
+     "b": [
+      49,
+      11
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny269-3",
+     "a": [
+      49,
+      11
+     ],
+     "b": [
+      49,
+      12
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny269-4",
+     "a": [
+      49,
+      12
+     ],
+     "b": [
+      49,
+      13
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny269-5",
+     "a": [
+      49,
+      13
+     ],
+     "b": [
+      49,
+      14
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny269-6",
+     "a": [
+      49,
+      14
+     ],
+     "b": [
+      49,
+      15
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny269-7",
+     "a": [
+      49,
+      15
+     ],
+     "b": [
+      49,
+      16
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny269-8",
+     "a": [
+      49,
+      16
+     ],
+     "b": [
+      49,
+      17
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny269-9",
+     "a": [
+      49,
+      17
+     ],
+     "b": [
+      49,
+      18
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny269-10",
+     "a": [
+      49,
+      18
+     ],
+     "b": [
+      49,
+      19
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny269-11",
+     "a": [
+      49,
+      19
      ],
      "b": [
       49,
@@ -52285,10 +59485,46 @@
      "typ": "wall"
     },
     {
-     "id": "steny270",
+     "id": "steny270-0",
      "a": [
       51,
       27
+     ],
+     "b": [
+      51,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny270-1",
+     "a": [
+      51,
+      28
+     ],
+     "b": [
+      51,
+      29
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny270-2",
+     "a": [
+      51,
+      29
+     ],
+     "b": [
+      51,
+      30
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny270-3",
+     "a": [
+      51,
+      30
      ],
      "b": [
       51,
@@ -52297,10 +59533,58 @@
      "typ": "wall"
     },
     {
-     "id": "steny271",
+     "id": "steny271-0",
      "a": [
       52,
       22
+     ],
+     "b": [
+      52,
+      23
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny271-1",
+     "a": [
+      52,
+      23
+     ],
+     "b": [
+      52,
+      24
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny271-2",
+     "a": [
+      52,
+      24
+     ],
+     "b": [
+      52,
+      25
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny271-3",
+     "a": [
+      52,
+      25
+     ],
+     "b": [
+      52,
+      26
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny271-4",
+     "a": [
+      52,
+      26
      ],
      "b": [
       52,
@@ -52309,10 +59593,58 @@
      "typ": "wall"
     },
     {
-     "id": "steny272",
+     "id": "steny272-0",
      "a": [
       54,
       22
+     ],
+     "b": [
+      54,
+      23
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny272-1",
+     "a": [
+      54,
+      23
+     ],
+     "b": [
+      54,
+      24
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny272-2",
+     "a": [
+      54,
+      24
+     ],
+     "b": [
+      54,
+      25
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny272-3",
+     "a": [
+      54,
+      25
+     ],
+     "b": [
+      54,
+      26
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny272-4",
+     "a": [
+      54,
+      26
      ],
      "b": [
       54,
@@ -52345,10 +59677,22 @@
      "typ": "wall"
     },
     {
-     "id": "steny275",
+     "id": "steny275-0",
      "a": [
       60,
       6
+     ],
+     "b": [
+      60,
+      7
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny275-1",
+     "a": [
+      60,
+      7
      ],
      "b": [
       60,
@@ -52357,10 +59701,70 @@
      "typ": "wall"
     },
     {
-     "id": "steny276",
+     "id": "steny276-0",
      "a": [
       60,
       30
+     ],
+     "b": [
+      60,
+      31
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny276-1",
+     "a": [
+      60,
+      31
+     ],
+     "b": [
+      60,
+      32
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny276-2",
+     "a": [
+      60,
+      32
+     ],
+     "b": [
+      60,
+      33
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny276-3",
+     "a": [
+      60,
+      33
+     ],
+     "b": [
+      60,
+      34
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny276-4",
+     "a": [
+      60,
+      34
+     ],
+     "b": [
+      60,
+      35
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny276-5",
+     "a": [
+      60,
+      35
      ],
      "b": [
       60,
@@ -52369,10 +59773,22 @@
      "typ": "wall"
     },
     {
-     "id": "steny277",
+     "id": "steny277-0",
      "a": [
       62,
       6
+     ],
+     "b": [
+      62,
+      7
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny277-1",
+     "a": [
+      62,
+      7
      ],
      "b": [
       62,
@@ -52381,10 +59797,94 @@
      "typ": "wall"
     },
     {
-     "id": "steny278",
+     "id": "steny278-0",
      "a": [
       62,
       30
+     ],
+     "b": [
+      62,
+      31
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny278-1",
+     "a": [
+      62,
+      31
+     ],
+     "b": [
+      62,
+      32
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny278-2",
+     "a": [
+      62,
+      32
+     ],
+     "b": [
+      62,
+      33
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny278-3",
+     "a": [
+      62,
+      33
+     ],
+     "b": [
+      62,
+      34
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny278-4",
+     "a": [
+      62,
+      34
+     ],
+     "b": [
+      62,
+      35
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny278-5",
+     "a": [
+      62,
+      35
+     ],
+     "b": [
+      62,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny278-6",
+     "a": [
+      62,
+      36
+     ],
+     "b": [
+      62,
+      37
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny278-7",
+     "a": [
+      62,
+      37
      ],
      "b": [
       62,
@@ -52453,22 +59953,142 @@
      "typ": "wall"
     },
     {
-     "id": "steny284",
+     "id": "steny284-0",
      "a": [
       68,
       22
      ],
      "b": [
       68,
+      23
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny284-1",
+     "a": [
+      68,
+      23
+     ],
+     "b": [
+      68,
+      24
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny284-2",
+     "a": [
+      68,
+      24
+     ],
+     "b": [
+      68,
+      25
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny284-3",
+     "a": [
+      68,
+      25
+     ],
+     "b": [
+      68,
+      26
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny284-4",
+     "a": [
+      68,
+      26
+     ],
+     "b": [
+      68,
       27
      ],
      "typ": "wall"
     },
     {
-     "id": "steny285",
+     "id": "steny285-0",
      "a": [
       68,
       31
+     ],
+     "b": [
+      68,
+      32
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny285-1",
+     "a": [
+      68,
+      32
+     ],
+     "b": [
+      68,
+      33
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny285-2",
+     "a": [
+      68,
+      33
+     ],
+     "b": [
+      68,
+      34
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny285-3",
+     "a": [
+      68,
+      34
+     ],
+     "b": [
+      68,
+      35
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny285-4",
+     "a": [
+      68,
+      35
+     ],
+     "b": [
+      68,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny285-5",
+     "a": [
+      68,
+      36
+     ],
+     "b": [
+      68,
+      37
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny285-6",
+     "a": [
+      68,
+      37
      ],
      "b": [
       68,
@@ -52477,22 +60097,322 @@
      "typ": "wall"
     },
     {
-     "id": "steny286",
+     "id": "steny286-0",
      "a": [
       70,
       7
      ],
      "b": [
       70,
+      8
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny286-1",
+     "a": [
+      70,
+      8
+     ],
+     "b": [
+      70,
+      9
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny286-2",
+     "a": [
+      70,
+      9
+     ],
+     "b": [
+      70,
+      10
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny286-3",
+     "a": [
+      70,
+      10
+     ],
+     "b": [
+      70,
+      11
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny286-4",
+     "a": [
+      70,
+      11
+     ],
+     "b": [
+      70,
+      12
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny286-5",
+     "a": [
+      70,
+      12
+     ],
+     "b": [
+      70,
+      13
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny286-6",
+     "a": [
+      70,
+      13
+     ],
+     "b": [
+      70,
+      14
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny286-7",
+     "a": [
+      70,
+      14
+     ],
+     "b": [
+      70,
+      15
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny286-8",
+     "a": [
+      70,
+      15
+     ],
+     "b": [
+      70,
+      16
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny286-9",
+     "a": [
+      70,
+      16
+     ],
+     "b": [
+      70,
+      17
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny286-10",
+     "a": [
+      70,
+      17
+     ],
+     "b": [
+      70,
+      18
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny286-11",
+     "a": [
+      70,
+      18
+     ],
+     "b": [
+      70,
+      19
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny286-12",
+     "a": [
+      70,
+      19
+     ],
+     "b": [
+      70,
+      20
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny286-13",
+     "a": [
+      70,
+      20
+     ],
+     "b": [
+      70,
+      21
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny286-14",
+     "a": [
+      70,
+      21
+     ],
+     "b": [
+      70,
+      22
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny286-15",
+     "a": [
+      70,
+      22
+     ],
+     "b": [
+      70,
+      23
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny286-16",
+     "a": [
+      70,
+      23
+     ],
+     "b": [
+      70,
+      24
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny286-17",
+     "a": [
+      70,
+      24
+     ],
+     "b": [
+      70,
+      25
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny286-18",
+     "a": [
+      70,
+      25
+     ],
+     "b": [
+      70,
+      26
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny286-19",
+     "a": [
+      70,
+      26
+     ],
+     "b": [
+      70,
       27
      ],
      "typ": "wall"
     },
     {
-     "id": "steny287",
+     "id": "steny287-0",
      "a": [
       70,
       31
+     ],
+     "b": [
+      70,
+      32
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny287-1",
+     "a": [
+      70,
+      32
+     ],
+     "b": [
+      70,
+      33
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny287-2",
+     "a": [
+      70,
+      33
+     ],
+     "b": [
+      70,
+      34
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny287-3",
+     "a": [
+      70,
+      34
+     ],
+     "b": [
+      70,
+      35
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny287-4",
+     "a": [
+      70,
+      35
+     ],
+     "b": [
+      70,
+      36
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny287-5",
+     "a": [
+      70,
+      36
+     ],
+     "b": [
+      70,
+      37
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny287-6",
+     "a": [
+      70,
+      37
      ],
      "b": [
       70,
@@ -52501,22 +60421,94 @@
      "typ": "wall"
     },
     {
-     "id": "steny288",
+     "id": "steny288-0",
      "a": [
       71,
       3
      ],
      "b": [
       71,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny288-1",
+     "a": [
+      71,
+      4
+     ],
+     "b": [
+      71,
+      5
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny288-2",
+     "a": [
+      71,
+      5
+     ],
+     "b": [
+      71,
+      6
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny288-3",
+     "a": [
+      71,
+      6
+     ],
+     "b": [
+      71,
       7
      ],
      "typ": "wall"
     },
     {
-     "id": "steny289",
+     "id": "steny289-0",
      "a": [
       71,
       27
+     ],
+     "b": [
+      71,
+      28
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny289-1",
+     "a": [
+      71,
+      28
+     ],
+     "b": [
+      71,
+      29
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny289-2",
+     "a": [
+      71,
+      29
+     ],
+     "b": [
+      71,
+      30
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny289-3",
+     "a": [
+      71,
+      30
      ],
      "b": [
       71,
@@ -52525,10 +60517,190 @@
      "typ": "wall"
     },
     {
-     "id": "steny290",
+     "id": "steny290-0",
      "a": [
       71,
       38
+     ],
+     "b": [
+      71,
+      39
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny290-1",
+     "a": [
+      71,
+      39
+     ],
+     "b": [
+      71,
+      40
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny290-2",
+     "a": [
+      71,
+      40
+     ],
+     "b": [
+      71,
+      41
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny290-3",
+     "a": [
+      71,
+      41
+     ],
+     "b": [
+      71,
+      42
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny290-4",
+     "a": [
+      71,
+      42
+     ],
+     "b": [
+      71,
+      43
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny290-5",
+     "a": [
+      71,
+      43
+     ],
+     "b": [
+      71,
+      44
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny290-6",
+     "a": [
+      71,
+      44
+     ],
+     "b": [
+      71,
+      45
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny290-7",
+     "a": [
+      71,
+      45
+     ],
+     "b": [
+      71,
+      46
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny290-8",
+     "a": [
+      71,
+      46
+     ],
+     "b": [
+      71,
+      47
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny290-9",
+     "a": [
+      71,
+      47
+     ],
+     "b": [
+      71,
+      48
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny290-10",
+     "a": [
+      71,
+      48
+     ],
+     "b": [
+      71,
+      49
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny290-11",
+     "a": [
+      71,
+      49
+     ],
+     "b": [
+      71,
+      50
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny290-12",
+     "a": [
+      71,
+      50
+     ],
+     "b": [
+      71,
+      51
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny290-13",
+     "a": [
+      71,
+      51
+     ],
+     "b": [
+      71,
+      52
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny290-14",
+     "a": [
+      71,
+      52
+     ],
+     "b": [
+      71,
+      53
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny290-15",
+     "a": [
+      71,
+      53
      ],
      "b": [
       71,
@@ -54919,7 +63091,7 @@
       24.41835427029176
      ],
      "b": [
-      29.0,
+      29,
       24.41835427029176
      ],
      "typ": "wall"
@@ -54927,7 +63099,7 @@
     {
      "id": "steny490",
      "a": [
-      29.0,
+      29,
       24.41835427029176
      ],
      "b": [
@@ -55471,7 +63643,7 @@
       1.766421636210497
      ],
      "b": [
-      45.0,
+      45,
       1.766421636210497
      ],
      "typ": "wall"
@@ -55479,7 +63651,7 @@
     {
      "id": "steny536",
      "a": [
-      45.0,
+      45,
       1.766421636210497
      ],
      "b": [
@@ -55805,9 +63977,21 @@
      "open": false
     },
     {
-     "id": "steny561",
+     "id": "steny561-0",
      "a": [
       68,
+      25
+     ],
+     "b": [
+      69,
+      25
+     ],
+     "typ": "secret"
+    },
+    {
+     "id": "steny561-1",
+     "a": [
+      69,
       25
      ],
      "b": [
@@ -55817,9 +64001,21 @@
      "typ": "secret"
     },
     {
-     "id": "steny562",
+     "id": "steny562-0",
      "a": [
       68,
+      33
+     ],
+     "b": [
+      69,
+      33
+     ],
+     "typ": "secret"
+    },
+    {
+     "id": "steny562-1",
+     "a": [
+      69,
       33
      ],
      "b": [
@@ -63812,7 +72008,6 @@
      "o": 0.72,
      "h": 0.12,
      "r": 0,
-     "poly": false,
      "p": [
       [
        11,
@@ -63820,7 +72015,7 @@
       ],
       [
        10.303502489408244,
-       15.0
+       15
       ],
       [
        11,
@@ -63835,7 +72030,6 @@
      "o": 0.72,
      "h": 0.12,
      "r": 0,
-     "poly": false,
      "p": [
       [
        25,
@@ -63843,7 +72037,7 @@
       ],
       [
        24.69218614279391,
-       15.0
+       15
       ],
       [
        25,
@@ -63858,7 +72052,6 @@
      "o": 0.6,
      "h": 0.12,
      "r": 0,
-     "poly": false,
      "p": [
       [
        12,
@@ -63908,7 +72101,6 @@
      "o": 0.72,
      "h": 0.12,
      "r": 0,
-     "poly": false,
      "p": [
       [
        51,
@@ -63916,7 +72108,7 @@
       ],
       [
        50.87171095179722,
-       15.0
+       15
       ],
       [
        51,
@@ -63931,7 +72123,6 @@
      "o": 0.72,
      "h": 0.12,
      "r": 0,
-     "poly": false,
      "p": [
       [
        68,
@@ -63939,7 +72130,7 @@
       ],
       [
        68.697977091125,
-       15.0
+       15
       ],
       [
        68,
@@ -63954,7 +72145,6 @@
      "o": 0.6,
      "h": 0.12,
      "r": 0,
-     "poly": false,
      "p": [
       [
        52,
@@ -64004,7 +72194,6 @@
      "o": 0.72,
      "h": 0.12,
      "r": 0,
-     "poly": false,
      "p": [
       [
        50,
@@ -64012,7 +72201,7 @@
       ],
       [
        49.97500826210119,
-       46.0
+       46
       ],
       [
        50,
@@ -64027,7 +72216,6 @@
      "o": 0.72,
      "h": 0.12,
      "r": 0,
-     "poly": false,
      "p": [
       [
        69,
@@ -64035,7 +72223,7 @@
       ],
       [
        68.77338220561468,
-       46.0
+       46
       ],
       [
        69,
@@ -64050,7 +72238,6 @@
      "o": 0.6,
      "h": 0.12,
      "r": 0,
-     "poly": false,
      "p": [
       [
        51,
@@ -64100,7 +72287,6 @@
      "o": 0.72,
      "h": 0.12,
      "r": 0,
-     "poly": false,
      "p": [
       [
        11,
@@ -64123,7 +72309,6 @@
      "o": 0.72,
      "h": 0.12,
      "r": 0,
-     "poly": false,
      "p": [
       [
        25,
@@ -64146,7 +72331,6 @@
      "o": 0.6,
      "h": 0.12,
      "r": 0,
-     "poly": false,
      "p": [
       [
        12,
@@ -64366,7 +72550,12 @@
      "intenzita": 0.16,
      "blikani": false,
      "efekt": "zadny",
-     "stiny": false
+     "stiny": false,
+     "tvar": "bod",
+     "smer": 0,
+     "sirka": 60,
+     "delka": 3,
+     "rychlost": 1
     },
     {
      "id": "svetla1",
@@ -64378,31 +72567,36 @@
      "intenzita": 0.16,
      "blikani": false,
      "efekt": "zadny",
-     "stiny": false
+     "stiny": false,
+     "tvar": "bod",
+     "smer": 0,
+     "sirka": 60,
+     "delka": 3,
+     "rychlost": 1
     }
    ],
    "poznamky": [
     {
      "id": "poznamky0",
-     "x": 18.0,
-     "y": 15.0,
+     "x": 18,
+     "y": 15,
      "text": "Síň tisíce lebek"
     },
     {
      "id": "poznamky1",
      "x": 59.5,
-     "y": 15.0,
+     "y": 15,
      "text": "Zatopená krypta"
     },
     {
      "id": "poznamky2",
      "x": 59.5,
-     "y": 46.0,
+     "y": 46,
      "text": "Svatyně beze jména"
     },
     {
      "id": "poznamky3",
-     "x": 18.0,
+     "x": 18,
      "y": 46.5,
      "text": "Zřícená pohřební síň"
     },
@@ -64628,7 +72822,7 @@
     "vineta": 0.2
    },
    "pocasi": {
-    "typ": "zadne",
+    "typ": "",
     "sila": 0.32,
     "vitr": 112
    },
