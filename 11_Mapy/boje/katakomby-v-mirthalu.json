@@ -1,0 +1,1252 @@
+{
+ "id": "katakomby-v-mirthalu",
+ "nazev": "Katakomby v Mirthalu",
+ "stav": "priprava",
+ "kampan": "07_Kampane/Zlomena_pecet.md",
+ "kampane": [
+  "07_Kampane/Zlomena_pecet.md"
+ ],
+ "auto_pohyb": false,
+ "quest": "",
+ "sezeni": "",
+ "mapa": "katakomby-bezejmennych",
+ "vytvoreno": "2026-11-29T22:17:31",
+ "upraveno": "2026-11-29T22:18:31",
+ "stav_boje": {
+  "fog": {
+   "on": true,
+   "revealed": {
+    "3,3": 1,
+    "4,3": 1,
+    "5,3": 1,
+    "6,3": 1,
+    "3,4": 1,
+    "4,4": 1,
+    "5,4": 1,
+    "6,4": 1,
+    "7,4": 1,
+    "8,4": 1,
+    "9,4": 1,
+    "10,4": 1,
+    "11,4": 1,
+    "12,4": 1,
+    "13,4": 1,
+    "14,4": 1,
+    "15,4": 1,
+    "16,4": 1,
+    "3,5": 1,
+    "4,5": 1,
+    "5,5": 1,
+    "6,5": 1,
+    "7,5": 1,
+    "8,5": 1,
+    "9,5": 1,
+    "10,5": 1,
+    "11,5": 1,
+    "12,5": 1,
+    "13,5": 1,
+    "14,5": 1,
+    "15,5": 1,
+    "16,5": 1,
+    "3,6": 1,
+    "4,6": 1,
+    "5,6": 1,
+    "6,6": 1,
+    "4,7": 1,
+    "5,7": 1,
+    "4,8": 1,
+    "5,8": 1,
+    "4,9": 1,
+    "5,9": 1,
+    "4,10": 1,
+    "5,10": 1,
+    "4,11": 1,
+    "5,11": 1,
+    "4,12": 1,
+    "5,12": 1,
+    "4,13": 1,
+    "5,13": 1,
+    "6,13": 1,
+    "4,14": 1,
+    "5,14": 1,
+    "6,14": 1,
+    "17,4": 1,
+    "17,5": 1,
+    "3,13": 1,
+    "3,14": 1,
+    "43,2": 1,
+    "44,2": 1,
+    "45,2": 1,
+    "46,2": 1,
+    "42,3": 1,
+    "43,3": 1,
+    "44,3": 1,
+    "45,3": 1,
+    "46,3": 1,
+    "47,3": 1,
+    "42,4": 1,
+    "43,4": 1,
+    "44,4": 1,
+    "45,4": 1,
+    "46,4": 1,
+    "47,4": 1,
+    "48,4": 1,
+    "41,5": 1,
+    "42,5": 1,
+    "43,5": 1,
+    "44,5": 1,
+    "45,5": 1,
+    "46,5": 1,
+    "47,5": 1,
+    "48,5": 1,
+    "49,5": 1,
+    "50,5": 1,
+    "51,5": 1,
+    "42,6": 1,
+    "43,6": 1,
+    "44,6": 1,
+    "45,6": 1,
+    "46,6": 1,
+    "47,6": 1,
+    "43,7": 1,
+    "44,7": 1,
+    "45,7": 1,
+    "46,7": 1,
+    "44,8": 1,
+    "45,8": 1,
+    "41,4": 1,
+    "40,5": 1,
+    "39,5": 1,
+    "36,6": 1,
+    "37,6": 1,
+    "38,5": 1,
+    "35,6": 1
+   },
+   "visible": {
+    "3,3": 1,
+    "4,3": 1,
+    "5,3": 1,
+    "6,3": 1,
+    "3,4": 1,
+    "4,4": 1,
+    "5,4": 1,
+    "6,4": 1,
+    "7,4": 1,
+    "8,4": 1,
+    "9,4": 1,
+    "10,4": 1,
+    "11,4": 1,
+    "12,4": 1,
+    "13,4": 1,
+    "14,4": 1,
+    "15,4": 1,
+    "16,4": 1,
+    "3,5": 1,
+    "4,5": 1,
+    "5,5": 1,
+    "6,5": 1,
+    "7,5": 1,
+    "8,5": 1,
+    "9,5": 1,
+    "10,5": 1,
+    "11,5": 1,
+    "12,5": 1,
+    "13,5": 1,
+    "14,5": 1,
+    "15,5": 1,
+    "16,5": 1,
+    "3,6": 1,
+    "4,6": 1,
+    "5,6": 1,
+    "6,6": 1,
+    "4,7": 1,
+    "5,7": 1,
+    "4,8": 1,
+    "5,8": 1,
+    "4,9": 1,
+    "5,9": 1,
+    "4,10": 1,
+    "5,10": 1,
+    "4,11": 1,
+    "5,11": 1,
+    "4,12": 1,
+    "5,12": 1,
+    "4,13": 1,
+    "5,13": 1,
+    "6,13": 1,
+    "4,14": 1,
+    "5,14": 1,
+    "6,14": 1,
+    "17,4": 1,
+    "17,5": 1,
+    "3,13": 1,
+    "3,14": 1,
+    "43,2": 1,
+    "44,2": 1,
+    "45,2": 1,
+    "46,2": 1,
+    "42,3": 1,
+    "43,3": 1,
+    "44,3": 1,
+    "45,3": 1,
+    "46,3": 1,
+    "47,3": 1,
+    "42,4": 1,
+    "43,4": 1,
+    "44,4": 1,
+    "45,4": 1,
+    "46,4": 1,
+    "47,4": 1,
+    "48,4": 1,
+    "41,5": 1,
+    "42,5": 1,
+    "43,5": 1,
+    "44,5": 1,
+    "45,5": 1,
+    "46,5": 1,
+    "47,5": 1,
+    "48,5": 1,
+    "49,5": 1,
+    "50,5": 1,
+    "51,5": 1,
+    "42,6": 1,
+    "43,6": 1,
+    "44,6": 1,
+    "45,6": 1,
+    "46,6": 1,
+    "47,6": 1,
+    "43,7": 1,
+    "44,7": 1,
+    "45,7": 1,
+    "46,7": 1,
+    "44,8": 1,
+    "45,8": 1,
+    "41,4": 1,
+    "40,5": 1,
+    "39,5": 1,
+    "36,6": 1,
+    "37,6": 1,
+    "38,5": 1,
+    "35,6": 1
+   }
+  },
+  "lights": [
+   {
+    "id": "svetla0",
+    "anchor": [
+     58,
+     16
+    ],
+    "bright": 0,
+    "dim": 10,
+    "nazev": "světlo mapy",
+    "color": "#aeb6b7",
+    "intenzita": 0.16,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla1",
+    "anchor": [
+     19,
+     46
+    ],
+    "bright": 0,
+    "dim": 10,
+    "nazev": "světlo mapy",
+    "color": "#aeb6b7",
+    "intenzita": 0.16,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   }
+  ],
+  "map": "katakomby-bezejmennych",
+  "tok": [
+   {
+    "id": "6cvuzix8",
+    "nazev": "Dluben",
+    "side": "druzina",
+    "kind": "pc",
+    "s": 1,
+    "x": 4,
+    "y": 4,
+    "hp": 59,
+    "max": 59,
+    "tmp": 0,
+    "ac": 13,
+    "initB": 2,
+    "init": null,
+    "speed": 50,
+    "swim": 0,
+    "fly": 0,
+    "climb": 0,
+    "saves": {
+     "STR": 5,
+     "DEX": 5,
+     "CON": 2,
+     "INT": 1,
+     "WIS": 1,
+     "CHA": -1
+    },
+    "mods": {
+     "STR": 2,
+     "DEX": 2,
+     "CON": 2,
+     "INT": 1,
+     "WIS": 1,
+     "CHA": -1
+    },
+    "atk": [
+     {
+      "nazev": "Unarmed Strike",
+      "kind": "weapon",
+      "bonus": 5,
+      "dmg": "@Martial Arts+2+0",
+      "typ": "Bludgeoning",
+      "mastery": "",
+      "melee": true,
+      "n": 1,
+      "reach": 5
+     }
+    ],
+    "cond": [],
+    "effects": [],
+    "conc": false,
+    "react": true,
+    "spent": {},
+    "slots": [],
+    "zdroje": [
+     {
+      "nazev": "Large Form",
+      "max": 1,
+      "used": 0,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Focus Points",
+      "max": 8,
+      "used": 0,
+      "obnova": "short"
+     }
+    ],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": false,
+    "xp": 0,
+    "odolnosti": [],
+    "imunity": [],
+    "zranitelnosti": [],
+    "imunity_stavu": [],
+    "smysly": [
+     "Darkvision 60 ft"
+    ],
+    "pb": 3,
+    "velikost": "Medium",
+    "extraAtk": 2,
+    "skills": {
+     "Acrobatics": 2,
+     "Animal Handling": 1,
+     "Arcana": 4,
+     "Athletics": 2,
+     "Deception": -1,
+     "History": 4,
+     "Insight": 4,
+     "Intimidation": -1,
+     "Investigation": 1,
+     "Medicine": 1,
+     "Nature": 1,
+     "Perception": 1,
+     "Performance": -1,
+     "Persuasion": -1,
+     "Religion": 1,
+     "Sleight of Hand": 2,
+     "Stealth": 5,
+     "Survival": 1
+    },
+    "feats": [
+     "Magic Initiate",
+     "Fey Touched",
+     "Magic Initiate"
+    ],
+    "features": [
+     {
+      "nazev": "Martial Arts",
+      "text": "Your practice of martial arts gives you mastery of combat styles that use your Unarmed Strike and Monk weapons, which are the following:\nSimple Melee weapons\nMartial Melee weapons that have the Light ",
+      "zdroj": "Monk",
+      "uroven": 1
+     },
+     {
+      "nazev": "Unarmored Defense",
+      "text": "While you aren’t wearing armor or wielding a Shield, your base Armor Class equals 10 plus your Dexterity and Wisdom modifiers.",
+      "zdroj": "Monk",
+      "uroven": 1
+     },
+     {
+      "nazev": "Monk’s Focus",
+      "text": "Your focus and martial training allow you to harness a well of extraordinary energy within yourself. This energy is represented by Focus Points. Your Monk level determines the number of points you hav",
+      "zdroj": "Monk",
+      "uroven": 2
+     },
+     {
+      "nazev": "Unarmored Movement",
+      "text": "Your speed increases by 10 feet while you aren’t wearing armor or wielding a Shield. This bonus increases when you reach certain Monk levels, as shown on the Monk Features table.",
+      "zdroj": "Monk",
+      "uroven": 2
+     },
+     {
+      "nazev": "Uncanny Metabolism",
+      "text": "When you roll Initiative, you can regain all expended Focus Points. When you do so, roll your Martial Arts die, and regain a number of Hit Points equal to your Monk level plus the number rolled.\nOnce ",
+      "zdroj": "Monk",
+      "uroven": 2
+     },
+     {
+      "nazev": "Deflect Attacks",
+      "text": "When an attack roll hits you and its damage includes Bludgeoning, Piercing, or Slashing damage, you can take a Reaction to reduce the attack’s total damage against you. The reduction equals 1d10 plus ",
+      "zdroj": "Monk",
+      "uroven": 3
+     },
+     {
+      "nazev": "Monk Subclass",
+      "text": "You gain a Monk subclass of your choice. The Warrior of Mercy, Warrior of Shadow, Warrior of the Elements, and Warrior of the Open Hand subclasses are detailed after this class’s description. A subcla",
+      "zdroj": "Monk",
+      "uroven": 3
+     },
+     {
+      "nazev": "Shadow Arts",
+      "text": "You have learned to draw on the power of the Shadowfell, gaining the following benefits.\nDarkness. You can expend 1 Focus Point to cast the Darkness spell without spell components. You can see within ",
+      "zdroj": "Warrior of Shadow",
+      "uroven": 3
+     },
+     {
+      "nazev": "Ability Score Improvement",
+      "text": "You gain the Ability Score Improvement feat or another feat of your choice for which you qualify. You gain this feature again at Monk levels 8, 12, and 16.",
+      "zdroj": "Monk",
+      "uroven": 4
+     },
+     {
+      "nazev": "Slow Fall",
+      "text": "You can take a Reaction when you fall to reduce any damage you take from the fall by an amount equal to five times your Monk level.",
+      "zdroj": "Monk",
+      "uroven": 4
+     },
+     {
+      "nazev": "Extra Attack",
+      "text": "You can attack twice instead of once whenever you take the Attack action on your turn.",
+      "zdroj": "Monk",
+      "uroven": 5
+     },
+     {
+      "nazev": "Stunning Strike",
+      "text": "Once per turn when you hit a creature with a Monk weapon or an Unarmed Strike, you can expend 1 Focus Point to attempt a stunning strike. The target must make a Constitution saving throw. On a failed ",
+      "zdroj": "Monk",
+      "uroven": 5
+     },
+     {
+      "nazev": "Empowered Strikes",
+      "text": "Whenever you deal damage with your Unarmed Strike, it can deal your choice of Force damage or its normal damage type.",
+      "zdroj": "Monk",
+      "uroven": 6
+     },
+     {
+      "nazev": "Shadow Step",
+      "text": "While entirely within Dim Light or Darkness, you can use a Bonus Action to teleport up to 60 feet to an unoccupied space you can see that is also in Dim Light or Darkness. You then have Advantage on t",
+      "zdroj": "Warrior of Shadow",
+      "uroven": 6
+     },
+     {
+      "nazev": "Evasion",
+      "text": "When you’re subjected to an effect that allows you to make a Dexterity saving throw to take only half damage, you instead take no damage if you succeed on the saving throw and only half damage if you ",
+      "zdroj": "Monk",
+      "uroven": 7
+     },
+     {
+      "nazev": "Giant Ancestry",
+      "text": "Vyber Cloud, Fire, Frost, Hill, Stone nebo Storm Giant ancestry. Účinek své volby můžeš použít tolikrát, kolik činí Proficiency Bonus; použití obnovíš po Long Rest. Přesné dosahy, kostky a záchranné h",
+      "zdroj": "species",
+      "uroven": 0
+     },
+     {
+      "nazev": "Large Form",
+      "text": "Od 5. úrovně můžeš Bonus Actionem změnit svou velikost na Large, pokud máš dost místa. Na 10 minut získáš Advantage na Strength checks a Speed se zvýší o 10 stop; můžeš účinek ukončit bez akce. Použit",
+      "zdroj": "species",
+      "uroven": 0
+     },
+     {
+      "nazev": "Powerful Build",
+      "text": "Máš Advantage na ability checks k ukončení stavu Grappled. Pro určení nosnosti se počítáš jako o jednu velikost větší.",
+      "zdroj": "species",
+      "uroven": 0
+     }
+    ],
+    "items": [],
+    "heroicInspiration": false,
+    "exhaustion": 0,
+    "portret": "04_Postavy/obrazky/Postava_Dluben.webp",
+    "src": {
+     "cesta": "04_Postavy/NPC/Postava_Dluben.md",
+     "id": "04_Postavy/NPC/Postava_Dluben.md",
+     "edition": "2024",
+     "source": "character-engine"
+    },
+    "lvl": 8,
+    "kouzla": [
+     {
+      "nazev": "Circle Of Death (6. úr.)",
+      "kouzlo": "Circle Of Death",
+      "kind": "spell",
+      "lvl": 6,
+      "dmg": "8d8",
+      "typ": "Necrotic",
+      "n": 1,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "durationRounds": 0,
+      "text": "Negative energy ripples out in a 60-foot-radius Sphere from a point you choose within range. Each creature in that area makes a Constitution saving throw, taking 8d8 Necrotic damage on a failed save or half as much damage on a successful one.\nUsing a Higher-Level Spell Slot. The damage increases by 2d8 for each spell slot level above 6.",
+      "area": {
+       "shape": "sphere",
+       "size": 60
+      },
+      "range": 150,
+      "save": "CON",
+      "dc": 10,
+      "half": true,
+      "pozn": "+2d8/slot >6",
+      "upcast": {
+       "dice": "2d8",
+       "per": 6
+      }
+     },
+     {
+      "nazev": "Clairvoyance (3. úr.)",
+      "kouzlo": "Clairvoyance",
+      "kind": "spell",
+      "lvl": 3,
+      "conc": true,
+      "ba": false,
+      "rea": false,
+      "ritual": false,
+      "text": "You create an Invisible sensor within range in a location familiar to you (a place you have visited or seen before) or in an obvious location that is unfamiliar to you (such as behind a door, around a corner, or in a grove of trees). The intangible, invulnerable sensor remains in place for the duration.\nWhen you cast the spell, choose seeing or hearing. You can use the chosen sense through the sensor as if you were in its space. As a Bonus Action, you can switch between seeing and hearing.\nA creature that sees the sensor (such as a creature benefiting from See Invisibility or Truesight) sees a luminous orb about the size of your fist.",
+      "durationRounds": 100,
+      "utility": true
+     },
+     {
+      "nazev": "Minor Illusion",
+      "kouzlo": "Minor Illusion",
+      "kind": "spell",
+      "lvl": 0,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "ritual": false,
+      "text": "You create a sound or an image of an object within range that lasts for the duration. See the descriptions below for the effects of each. The illusion ends if you cast this spell again.\nIf a creature takes a Study action to examine the sound or image, the creature can determine that it is an illusion with a successful Intelligence (Investigation) check against your spell save DC. If a creature discerns the illusion for what it is, the illusion becomes faint to the creature.\nSound. If you create a sound, its volume can range from a whisper to a scream. It can be your voice, someone else’s voice, a lion’s roar, a beating of drums, or any other sound you choose. The sound continues unabated throughout the duration, or you can make discrete sounds at different times before the spell ends.\nImage. If you create an image of an object—such as a chair, muddy footprints, or a small chest—it must be no larger than a 5-foot Cube. The image can’t create sound, light, smell, or any other sensory effect. Physical interaction with the image reveals it to be an illusion, since things can pass through it.",
+      "durationRounds": 10,
+      "range": 30,
+      "utility": true
+     },
+     {
+      "nazev": "Misty Step (2. úr.)",
+      "kouzlo": "Misty Step",
+      "kind": "spell",
+      "lvl": 2,
+      "conc": false,
+      "ba": true,
+      "rea": false,
+      "ritual": false,
+      "text": "Briefly surrounded by silvery mist, you teleport up to 30 feet to an unoccupied space you can see.",
+      "durationRounds": 0,
+      "range": 0,
+      "utility": true
+     }
+    ]
+   },
+   {
+    "id": "n60sa4xj",
+    "nazev": "Ogre Zombie",
+    "side": "druzina",
+    "kind": "mon",
+    "s": 2,
+    "x": 5,
+    "y": 4,
+    "hp": 85,
+    "max": 85,
+    "tmp": 0,
+    "ac": 8,
+    "initB": -2,
+    "init": null,
+    "speed": 30,
+    "swim": 0,
+    "fly": 0,
+    "climb": 0,
+    "saves": {
+     "WIS": 0
+    },
+    "mods": {
+     "STR": 4,
+     "DEX": -2,
+     "CON": 4,
+     "INT": -4,
+     "WIS": -2,
+     "CHA": -3
+    },
+    "atk": [
+     {
+      "nazev": "Slam",
+      "kind": "feature",
+      "text": "Melee Attack Roll: +6, reach 5 ft. 13 (2d8 + 4) Bludgeoning damage.",
+      "n": 1,
+      "dmg": "2d8+4",
+      "typ": "Bludgeoning",
+      "avg": 13,
+      "bonus": 6,
+      "melee": true,
+      "reach": 5
+     }
+    ],
+    "cond": [],
+    "effects": [],
+    "conc": false,
+    "react": true,
+    "spent": {},
+    "slots": [],
+    "zdroje": [],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": false,
+    "xp": 450,
+    "odolnosti": [],
+    "imunity": [
+     "Poison"
+    ],
+    "zranitelnosti": [],
+    "imunity_stavu": [
+     "Exhaustion",
+     "Poisoned"
+    ],
+    "smysly": [
+     "darkvision 60 ft"
+    ],
+    "typ": "undead",
+    "velikost": "Large",
+    "burrow": 0,
+    "pb": 2,
+    "cr": "2",
+    "src": {
+     "srd": "Ogre Zombie",
+     "id": "bestiar:Ogre Zombie",
+     "edition": "2024",
+     "source": "SRD 5.2.1"
+    },
+    "rysy": [
+     {
+      "nazev": "Undead Fortitude",
+      "text": "If damage reduces the zombie to 0 Hit Points, it makes a Constitution saving throw (DC 5 plus the damage taken) unless the damage is Radiant or from a Critical Hit. On a successful save, the zombie drops to 1 Hit Point instead."
+     }
+    ],
+    "kouzla": []
+   },
+   {
+    "id": "mf9hrel8",
+    "nazev": "Zombie 1",
+    "side": "druzina",
+    "kind": "mon",
+    "s": 1,
+    "x": 4,
+    "y": 5,
+    "hp": 15,
+    "max": 15,
+    "tmp": 0,
+    "ac": 8,
+    "initB": -2,
+    "init": null,
+    "speed": 20,
+    "swim": 0,
+    "fly": 0,
+    "climb": 0,
+    "saves": {
+     "WIS": 0
+    },
+    "mods": {
+     "STR": 1,
+     "DEX": -2,
+     "CON": 3,
+     "INT": -4,
+     "WIS": -2,
+     "CHA": -3
+    },
+    "atk": [
+     {
+      "nazev": "Slam",
+      "kind": "feature",
+      "text": "Melee Attack Roll: +3, reach 5 ft. 5 (1d8 + 1) Bludgeoning damage.",
+      "n": 1,
+      "dmg": "1d8+1",
+      "typ": "Bludgeoning",
+      "avg": 5,
+      "bonus": 3,
+      "melee": true,
+      "reach": 5
+     }
+    ],
+    "cond": [],
+    "effects": [],
+    "conc": false,
+    "react": true,
+    "spent": {},
+    "slots": [],
+    "zdroje": [],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": false,
+    "xp": 50,
+    "odolnosti": [],
+    "imunity": [
+     "Poison"
+    ],
+    "zranitelnosti": [],
+    "imunity_stavu": [
+     "Exhaustion",
+     "Poisoned"
+    ],
+    "smysly": [
+     "darkvision 60 ft"
+    ],
+    "typ": "undead",
+    "velikost": "Medium",
+    "burrow": 0,
+    "pb": 2,
+    "cr": "1/4",
+    "src": {
+     "srd": "Zombie",
+     "id": "bestiar:Zombie",
+     "edition": "2024",
+     "source": "SRD 5.2.1"
+    },
+    "rysy": [
+     {
+      "nazev": "Undead Fortitude",
+      "text": "If damage reduces the zombie to 0 Hit Points, it makes a Constitution saving throw (DC 5 plus the damage taken) unless the damage is Radiant or from a Critical Hit. On a successful save, the zombie drops to 1 Hit Point instead."
+     }
+    ],
+    "kouzla": []
+   },
+   {
+    "id": "e2nbdv34",
+    "nazev": "Zombie 2",
+    "side": "druzina",
+    "kind": "mon",
+    "s": 1,
+    "x": 43,
+    "y": 2,
+    "hp": 15,
+    "max": 15,
+    "tmp": 0,
+    "ac": 8,
+    "initB": -2,
+    "init": null,
+    "speed": 20,
+    "swim": 0,
+    "fly": 0,
+    "climb": 0,
+    "saves": {
+     "WIS": 0
+    },
+    "mods": {
+     "STR": 1,
+     "DEX": -2,
+     "CON": 3,
+     "INT": -4,
+     "WIS": -2,
+     "CHA": -3
+    },
+    "atk": [
+     {
+      "nazev": "Slam",
+      "kind": "feature",
+      "text": "Melee Attack Roll: +3, reach 5 ft. 5 (1d8 + 1) Bludgeoning damage.",
+      "n": 1,
+      "dmg": "1d8+1",
+      "typ": "Bludgeoning",
+      "avg": 5,
+      "bonus": 3,
+      "melee": true,
+      "reach": 5
+     }
+    ],
+    "cond": [],
+    "effects": [],
+    "conc": false,
+    "react": true,
+    "spent": {},
+    "slots": [],
+    "zdroje": [],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": false,
+    "xp": 50,
+    "odolnosti": [],
+    "imunity": [
+     "Poison"
+    ],
+    "zranitelnosti": [],
+    "imunity_stavu": [
+     "Exhaustion",
+     "Poisoned"
+    ],
+    "smysly": [
+     "darkvision 60 ft"
+    ],
+    "typ": "undead",
+    "velikost": "Medium",
+    "burrow": 0,
+    "pb": 2,
+    "cr": "1/4",
+    "src": {
+     "srd": "Zombie",
+     "id": "bestiar:Zombie",
+     "edition": "2024",
+     "source": "SRD 5.2.1"
+    },
+    "rysy": [
+     {
+      "nazev": "Undead Fortitude",
+      "text": "If damage reduces the zombie to 0 Hit Points, it makes a Constitution saving throw (DC 5 plus the damage taken) unless the damage is Radiant or from a Critical Hit. On a successful save, the zombie drops to 1 Hit Point instead."
+     }
+    ],
+    "kouzla": []
+   },
+   {
+    "id": "povpdi53",
+    "nazev": "Zombie 3",
+    "side": "druzina",
+    "kind": "mon",
+    "s": 1,
+    "x": 44,
+    "y": 2,
+    "hp": 15,
+    "max": 15,
+    "tmp": 0,
+    "ac": 8,
+    "initB": -2,
+    "init": null,
+    "speed": 20,
+    "swim": 0,
+    "fly": 0,
+    "climb": 0,
+    "saves": {
+     "WIS": 0
+    },
+    "mods": {
+     "STR": 1,
+     "DEX": -2,
+     "CON": 3,
+     "INT": -4,
+     "WIS": -2,
+     "CHA": -3
+    },
+    "atk": [
+     {
+      "nazev": "Slam",
+      "kind": "feature",
+      "text": "Melee Attack Roll: +3, reach 5 ft. 5 (1d8 + 1) Bludgeoning damage.",
+      "n": 1,
+      "dmg": "1d8+1",
+      "typ": "Bludgeoning",
+      "avg": 5,
+      "bonus": 3,
+      "melee": true,
+      "reach": 5
+     }
+    ],
+    "cond": [],
+    "effects": [],
+    "conc": false,
+    "react": true,
+    "spent": {},
+    "slots": [],
+    "zdroje": [],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": false,
+    "xp": 50,
+    "odolnosti": [],
+    "imunity": [
+     "Poison"
+    ],
+    "zranitelnosti": [],
+    "imunity_stavu": [
+     "Exhaustion",
+     "Poisoned"
+    ],
+    "smysly": [
+     "darkvision 60 ft"
+    ],
+    "typ": "undead",
+    "velikost": "Medium",
+    "burrow": 0,
+    "pb": 2,
+    "cr": "1/4",
+    "src": {
+     "srd": "Zombie",
+     "id": "bestiar:Zombie",
+     "edition": "2024",
+     "source": "SRD 5.2.1"
+    },
+    "rysy": [
+     {
+      "nazev": "Undead Fortitude",
+      "text": "If damage reduces the zombie to 0 Hit Points, it makes a Constitution saving throw (DC 5 plus the damage taken) unless the damage is Radiant or from a Critical Hit. On a successful save, the zombie drops to 1 Hit Point instead."
+     }
+    ],
+    "kouzla": []
+   },
+   {
+    "id": "c0sk9b50",
+    "nazev": "Zombie 4",
+    "side": "druzina",
+    "kind": "mon",
+    "s": 1,
+    "x": 45,
+    "y": 2,
+    "hp": 15,
+    "max": 15,
+    "tmp": 0,
+    "ac": 8,
+    "initB": -2,
+    "init": null,
+    "speed": 20,
+    "swim": 0,
+    "fly": 0,
+    "climb": 0,
+    "saves": {
+     "WIS": 0
+    },
+    "mods": {
+     "STR": 1,
+     "DEX": -2,
+     "CON": 3,
+     "INT": -4,
+     "WIS": -2,
+     "CHA": -3
+    },
+    "atk": [
+     {
+      "nazev": "Slam",
+      "kind": "feature",
+      "text": "Melee Attack Roll: +3, reach 5 ft. 5 (1d8 + 1) Bludgeoning damage.",
+      "n": 1,
+      "dmg": "1d8+1",
+      "typ": "Bludgeoning",
+      "avg": 5,
+      "bonus": 3,
+      "melee": true,
+      "reach": 5
+     }
+    ],
+    "cond": [],
+    "effects": [],
+    "conc": false,
+    "react": true,
+    "spent": {},
+    "slots": [],
+    "zdroje": [],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": false,
+    "xp": 50,
+    "odolnosti": [],
+    "imunity": [
+     "Poison"
+    ],
+    "zranitelnosti": [],
+    "imunity_stavu": [
+     "Exhaustion",
+     "Poisoned"
+    ],
+    "smysly": [
+     "darkvision 60 ft"
+    ],
+    "typ": "undead",
+    "velikost": "Medium",
+    "burrow": 0,
+    "pb": 2,
+    "cr": "1/4",
+    "src": {
+     "srd": "Zombie",
+     "id": "bestiar:Zombie",
+     "edition": "2024",
+     "source": "SRD 5.2.1"
+    },
+    "rysy": [
+     {
+      "nazev": "Undead Fortitude",
+      "text": "If damage reduces the zombie to 0 Hit Points, it makes a Constitution saving throw (DC 5 plus the damage taken) unless the damage is Radiant or from a Critical Hit. On a successful save, the zombie drops to 1 Hit Point instead."
+     }
+    ],
+    "kouzla": []
+   },
+   {
+    "id": "vh9wm465",
+    "nazev": "Zombie 5",
+    "side": "druzina",
+    "kind": "mon",
+    "s": 1,
+    "x": 46,
+    "y": 2,
+    "hp": 15,
+    "max": 15,
+    "tmp": 0,
+    "ac": 8,
+    "initB": -2,
+    "init": null,
+    "speed": 20,
+    "swim": 0,
+    "fly": 0,
+    "climb": 0,
+    "saves": {
+     "WIS": 0
+    },
+    "mods": {
+     "STR": 1,
+     "DEX": -2,
+     "CON": 3,
+     "INT": -4,
+     "WIS": -2,
+     "CHA": -3
+    },
+    "atk": [
+     {
+      "nazev": "Slam",
+      "kind": "feature",
+      "text": "Melee Attack Roll: +3, reach 5 ft. 5 (1d8 + 1) Bludgeoning damage.",
+      "n": 1,
+      "dmg": "1d8+1",
+      "typ": "Bludgeoning",
+      "avg": 5,
+      "bonus": 3,
+      "melee": true,
+      "reach": 5
+     }
+    ],
+    "cond": [],
+    "effects": [],
+    "conc": false,
+    "react": true,
+    "spent": {},
+    "slots": [],
+    "zdroje": [],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": false,
+    "xp": 50,
+    "odolnosti": [],
+    "imunity": [
+     "Poison"
+    ],
+    "zranitelnosti": [],
+    "imunity_stavu": [
+     "Exhaustion",
+     "Poisoned"
+    ],
+    "smysly": [
+     "darkvision 60 ft"
+    ],
+    "typ": "undead",
+    "velikost": "Medium",
+    "burrow": 0,
+    "pb": 2,
+    "cr": "1/4",
+    "src": {
+     "srd": "Zombie",
+     "id": "bestiar:Zombie",
+     "edition": "2024",
+     "source": "SRD 5.2.1"
+    },
+    "rysy": [
+     {
+      "nazev": "Undead Fortitude",
+      "text": "If damage reduces the zombie to 0 Hit Points, it makes a Constitution saving throw (DC 5 plus the damage taken) unless the damage is Radiant or from a Critical Hit. On a successful save, the zombie drops to 1 Hit Point instead."
+     }
+    ],
+    "kouzla": []
+   },
+   {
+    "id": "dqijoef0",
+    "nazev": "Zombie 6",
+    "side": "druzina",
+    "kind": "mon",
+    "s": 1,
+    "x": 3,
+    "y": 3,
+    "hp": 15,
+    "max": 15,
+    "tmp": 0,
+    "ac": 8,
+    "initB": -2,
+    "init": null,
+    "speed": 20,
+    "swim": 0,
+    "fly": 0,
+    "climb": 0,
+    "saves": {
+     "WIS": 0
+    },
+    "mods": {
+     "STR": 1,
+     "DEX": -2,
+     "CON": 3,
+     "INT": -4,
+     "WIS": -2,
+     "CHA": -3
+    },
+    "atk": [
+     {
+      "nazev": "Slam",
+      "kind": "feature",
+      "text": "Melee Attack Roll: +3, reach 5 ft. 5 (1d8 + 1) Bludgeoning damage.",
+      "n": 1,
+      "dmg": "1d8+1",
+      "typ": "Bludgeoning",
+      "avg": 5,
+      "bonus": 3,
+      "melee": true,
+      "reach": 5
+     }
+    ],
+    "cond": [],
+    "effects": [],
+    "conc": false,
+    "react": true,
+    "spent": {},
+    "slots": [],
+    "zdroje": [],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": false,
+    "xp": 50,
+    "odolnosti": [],
+    "imunity": [
+     "Poison"
+    ],
+    "zranitelnosti": [],
+    "imunity_stavu": [
+     "Exhaustion",
+     "Poisoned"
+    ],
+    "smysly": [
+     "darkvision 60 ft"
+    ],
+    "typ": "undead",
+    "velikost": "Medium",
+    "burrow": 0,
+    "pb": 2,
+    "cr": "1/4",
+    "src": {
+     "srd": "Zombie",
+     "id": "bestiar:Zombie",
+     "edition": "2024",
+     "source": "SRD 5.2.1"
+    },
+    "rysy": [
+     {
+      "nazev": "Undead Fortitude",
+      "text": "If damage reduces the zombie to 0 Hit Points, it makes a Constitution saving throw (DC 5 plus the damage taken) unless the damage is Radiant or from a Critical Hit. On a successful save, the zombie drops to 1 Hit Point instead."
+     }
+    ],
+    "kouzla": []
+   }
+  ],
+  "ord": [
+   "6cvuzix8",
+   "n60sa4xj",
+   "mf9hrel8",
+   "e2nbdv34",
+   "povpdi53",
+   "c0sk9b50",
+   "vh9wm465",
+   "dqijoef0"
+  ],
+  "turn": -1,
+  "round": 0,
+  "log": [
+   {
+    "k": 0,
+    "c": "22:18",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Zombie 6 přidán do boje"
+   },
+   {
+    "k": 0,
+    "c": "22:18",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Zombie 5 přidán do boje"
+   },
+   {
+    "k": 0,
+    "c": "22:18",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Zombie 4 přidán do boje"
+   },
+   {
+    "k": 0,
+    "c": "22:18",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Zombie 3 přidán do boje"
+   },
+   {
+    "k": 0,
+    "c": "22:18",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Zombie 2 přidán do boje"
+   },
+   {
+    "k": 0,
+    "c": "22:18",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Zombie přidán do boje"
+   },
+   {
+    "k": 0,
+    "c": "22:18",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Ogre Zombie přidán do boje"
+   },
+   {
+    "k": 0,
+    "c": "22:18",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Dluben přidán do boje"
+   }
+  ],
+  "eco": {},
+  "zones": [],
+  "fx": [],
+  "privateSourceIds": []
+ }
+}

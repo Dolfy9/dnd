@@ -7,6 +7,1536 @@
  "sezeni": "Záznamy ze sezení",
  "mapa": "jeskyne-jezero",
  "vytvoreno": "2026-11-11T14:19:51",
- "upraveno": "2026-11-11T14:19:51",
- "stav_boje": {}
+ "upraveno": "2026-11-28T22:14:24",
+ "stav_boje": {
+  "fog": {
+   "on": true,
+   "revealed": {
+    "19,6": 1,
+    "12,6": 1,
+    "13,6": 1,
+    "14,6": 1,
+    "15,6": 1,
+    "15,7": 1,
+    "15,8": 1,
+    "21,10": 1,
+    "18,9": 1,
+    "16,7": 1,
+    "17,7": 1,
+    "18,7": 1,
+    "18,8": 1,
+    "17,8": 1,
+    "10,10": 1
+   },
+   "visible": {
+    "10,10": 1,
+    "19,6": 1,
+    "12,6": 1,
+    "13,6": 1,
+    "14,6": 1,
+    "15,6": 1,
+    "15,7": 1,
+    "15,8": 1,
+    "21,10": 1,
+    "18,9": 1,
+    "16,7": 1,
+    "17,7": 1,
+    "18,7": 1
+   },
+   "manual": {
+    "19,6": 1,
+    "12,6": 1,
+    "13,6": 1,
+    "14,6": 1,
+    "15,6": 1,
+    "15,7": 1,
+    "15,8": 1,
+    "21,10": 1,
+    "18,9": 1,
+    "16,7": 1,
+    "17,7": 1,
+    "18,7": 1
+   },
+   "hidden": {}
+  },
+  "map": "jeskyne-jezero",
+  "tok": [
+   {
+    "id": "fut3zgr2",
+    "nazev": "Aettar Szkunzi",
+    "kind": "pc",
+    "side": "druzina",
+    "s": 1,
+    "x": 10,
+    "y": 10,
+    "hp": 79,
+    "max": 115,
+    "tmp": 0,
+    "ac": 14,
+    "initB": 1,
+    "init": 17,
+    "initRoll": [
+     16
+    ],
+    "speed": 45,
+    "swim": 0,
+    "fly": 0,
+    "climb": 0,
+    "saves": {
+     "STR": 9,
+     "DEX": 1,
+     "CON": 7,
+     "INT": -1,
+     "WIS": 1,
+     "CHA": 0
+    },
+    "mods": {
+     "STR": 5,
+     "DEX": 1,
+     "CON": 3,
+     "INT": -1,
+     "WIS": 1,
+     "CHA": 0
+    },
+    "pb": 4,
+    "odolnosti": [],
+    "imunity": [],
+    "zranitelnosti": [],
+    "imunity_stavu": [],
+    "smysly": [],
+    "extraAtk": 2,
+    "atk": [
+     {
+      "nazev": "Greataxe „Hora“",
+      "kind": "weapon",
+      "bonus": 9,
+      "dmg": "1d12+5+0",
+      "typ": "Slashing",
+      "mastery": "Cleave",
+      "melee": true,
+      "n": 1,
+      "reach": 5
+     },
+     {
+      "nazev": "Maul",
+      "kind": "weapon",
+      "bonus": 9,
+      "dmg": "2d6+5+0",
+      "typ": "Bludgeoning",
+      "mastery": "Topple",
+      "melee": true,
+      "n": 1,
+      "reach": 5
+     },
+     {
+      "nazev": "Javelin",
+      "kind": "weapon",
+      "bonus": 9,
+      "dmg": "1d6+5+0",
+      "typ": "Piercing",
+      "mastery": "Slow",
+      "melee": false,
+      "n": 1,
+      "range": 30,
+      "long": 120,
+      "thrown": [
+       30,
+       120
+      ]
+     }
+    ],
+    "kouzla": [],
+    "cond": [],
+    "effects": [
+     {
+      "id": "pyc03mox",
+      "nazev": "Mirror Image",
+      "icon": "🔱",
+      "src": "fut3zgr2",
+      "duration": {
+       "kind": "rounds",
+       "rounds": 10
+      },
+      "mods": {
+       "mirrorImages": 3
+      }
+     },
+     {
+      "id": "ol0bl5y7",
+      "nazev": "Rage",
+      "icon": "😡",
+      "src": "fut3zgr2",
+      "duration": {
+       "kind": "rounds",
+       "rounds": 100
+      },
+      "mods": {
+       "dmgResist": [
+        "Bludgeoning",
+        "Piercing",
+        "Slashing"
+       ],
+       "dmgBonusMelee": 2
+      }
+     },
+     {
+      "id": "sh8itrlu",
+      "nazev": "Mirror Image",
+      "icon": "🔱",
+      "src": "fut3zgr2",
+      "duration": {
+       "kind": "rounds",
+       "rounds": 10
+      },
+      "mods": {
+       "mirrorImages": 3
+      }
+     }
+    ],
+    "conc": false,
+    "react": true,
+    "spent": {},
+    "slots": [],
+    "zdroje": [
+     {
+      "nazev": "Stone's Endurance",
+      "max": 4,
+      "used": 0,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Large Form",
+      "max": 1,
+      "used": 0,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Rage",
+      "max": 4,
+      "used": 0,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Relentless Rage",
+      "max": 4,
+      "used": 0,
+      "obnova": "long"
+     }
+    ],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": false,
+    "xp": 0,
+    "lvl": 11,
+    "portret": "04_Postavy/obrazky/Postava_Szkunzi.webp",
+    "src": {
+     "cesta": "04_Postavy/Vladci/Postava_Szkunzi.md",
+     "id": "04_Postavy/Vladci/Postava_Szkunzi.md",
+     "edition": "2024",
+     "source": "character-engine"
+    },
+    "velikost": "Medium (about 7-8 feet tall)",
+    "exhaustion": 0,
+    "skills": {
+     "Acrobatics": 1,
+     "Animal Handling": 5,
+     "Arcana": -1,
+     "Athletics": 9,
+     "Deception": 0,
+     "History": -1,
+     "Insight": 1,
+     "Intimidation": 4,
+     "Investigation": -1,
+     "Medicine": 1,
+     "Nature": -1,
+     "Perception": 5,
+     "Performance": 0,
+     "Persuasion": 0,
+     "Religion": -1,
+     "Sleight of Hand": 1,
+     "Stealth": 1,
+     "Survival": 5
+    },
+    "feats": [
+     "Savage Attacker",
+     "Ability Score Improvement",
+     "Ability Score Improvement"
+    ],
+    "features": [
+     {
+      "nazev": "Rage",
+      "text": "You can imbue yourself with a primal power called Rage, a force that grants you extraordinary might and resilience. You can enter it as a Bonus Action if you aren't wearing Heavy armor.\nYou can enter ",
+      "zdroj": "Barbarian",
+      "uroven": 1
+     },
+     {
+      "nazev": "Unarmored Defense",
+      "text": "While you aren't wearing any armor, your base Armor Class equals 10 plus your Dexterity and Constitution modifiers. You can use a Shield and still gain this benefit.",
+      "zdroj": "Barbarian",
+      "uroven": 1
+     },
+     {
+      "nazev": "Weapon Mastery",
+      "text": "Your training with weapons allows you to use the mastery properties of two kinds of Simple or Martial Melee weapons of your choice, such as Greataxes and Handaxes. Whenever you finish a Long Rest, you",
+      "zdroj": "Barbarian",
+      "uroven": 1
+     },
+     {
+      "nazev": "Danger Sense",
+      "text": "You gain an uncanny sense of when things aren't as they should be, giving you an edge when you dodge perils. You have Advantage on Dexterity saving throws unless you have the Incapacitated condition.",
+      "zdroj": "Barbarian",
+      "uroven": 2
+     },
+     {
+      "nazev": "Reckless Attack",
+      "text": "You can throw aside all concern for defense to attack with increased ferocity. When you make your first attack roll on your turn, you can decide to attack recklessly. Doing so gives you Advantage on a",
+      "zdroj": "Barbarian",
+      "uroven": 2
+     },
+     {
+      "nazev": "Barbarian Subclass",
+      "text": "You gain a Barbarian subclass of your choice. The Path of the Berserker, Path of the Wild Heart, Path of the World Tree, and Path of the Zealot subclasses are detailed after this class’s description. ",
+      "zdroj": "Barbarian",
+      "uroven": 3
+     },
+     {
+      "nazev": "Primal Knowledge",
+      "text": "You gain proficiency in another skill of your choice from the skill list available to Barbarians at level 1.\nIn addition, while your Rage is active, you can channel primal power when you attempt certa",
+      "zdroj": "Barbarian",
+      "uroven": 3
+     },
+     {
+      "nazev": "Frenzy",
+      "text": "If you use Reckless Attack while your Rage is active, you deal extra damage to the first target you hit on your turn with a Strength-based attack. To determine the extra damage, roll a number of d6s e",
+      "zdroj": "Path of the Berserker",
+      "uroven": 3
+     },
+     {
+      "nazev": "Ability Score Improvement",
+      "text": "You gain the Ability Score Improvement feat or another feat of your choice for which you qualify. You gain this feature again at Barbarian levels 8, 12, and 16.",
+      "zdroj": "Barbarian",
+      "uroven": 4
+     },
+     {
+      "nazev": "Extra Attack",
+      "text": "You can attack twice instead of once whenever you take the Attack action on your turn.",
+      "zdroj": "Barbarian",
+      "uroven": 5
+     },
+     {
+      "nazev": "Fast Movement",
+      "text": "Your speed increases by 10 feet while you aren't wearing Heavy armor.",
+      "zdroj": "Barbarian",
+      "uroven": 5
+     },
+     {
+      "nazev": "Mindless Rage",
+      "text": "You have Immunity to the Charmed and Frightened conditions while your Rage is active. If you're Charmed or Frightened when you enter your Rage, the condition ends on you.",
+      "zdroj": "Path of the Berserker",
+      "uroven": 6
+     },
+     {
+      "nazev": "Feral Instinct",
+      "text": "Your instincts are so honed that you have Advantage on Initiative rolls.",
+      "zdroj": "Barbarian",
+      "uroven": 7
+     },
+     {
+      "nazev": "Instinctive Pounce",
+      "text": "As part of the Bonus Action you take to enter your Rage, you can move up to half your Speed.",
+      "zdroj": "Barbarian",
+      "uroven": 7
+     },
+     {
+      "nazev": "Brutal Strike",
+      "text": "If you use Reckless Attack, you can forgo any Advantage on one Strength-based attack roll of your choice on your turn. The chosen attack roll mustn't have Disadvantage. If the chosen attack roll hits,",
+      "zdroj": "Barbarian",
+      "uroven": 9
+     },
+     {
+      "nazev": "Retaliation",
+      "text": "When you take damage from a creature that is within 5 feet of you, you can take a Reaction to make one melee attack against that creature, using a weapon or an Unarmed Strike.",
+      "zdroj": "Path of the Berserker",
+      "uroven": 10
+     },
+     {
+      "nazev": "Relentless Rage",
+      "text": "Your Rage can keep you fighting despite grievous wounds. If you drop to 0 Hit Points while your Rage is active and don't die outright, you can make a DC 10 Constitution saving throw. If you succeed, y",
+      "zdroj": "Barbarian",
+      "uroven": 11
+     },
+     {
+      "nazev": "Giant Ancestry",
+      "text": "Vyber Cloud, Fire, Frost, Hill, Stone nebo Storm Giant ancestry. Účinek své volby můžeš použít tolikrát, kolik činí Proficiency Bonus; použití obnovíš po Long Rest. Přesné dosahy, kostky a záchranné h",
+      "zdroj": "species",
+      "uroven": 0
+     },
+     {
+      "nazev": "Large Form",
+      "text": "Od 5. úrovně můžeš Bonus Actionem změnit svou velikost na Large, pokud máš dost místa. Na 10 minut získáš Advantage na Strength checks a Speed se zvýší o 10 stop; můžeš účinek ukončit bez akce. Použit",
+      "zdroj": "species",
+      "uroven": 0
+     },
+     {
+      "nazev": "Powerful Build",
+      "text": "Máš Advantage na ability checks k ukončení stavu Grappled. Pro určení nosnosti se počítáš jako o jednu velikost větší.",
+      "zdroj": "species",
+      "uroven": 0
+     }
+    ],
+    "items": [
+     {
+      "nazev": "Greataxe „Hora“",
+      "qty": 1
+     },
+     {
+      "nazev": "Maul",
+      "qty": 1
+     },
+     {
+      "nazev": "4× Javelin",
+      "qty": 1
+     },
+     {
+      "nazev": "Explorer's Pack",
+      "qty": 1
+     },
+     {
+      "nazev": "Gaming Set (Dice)",
+      "qty": 1
+     },
+     {
+      "nazev": "Trofeje z ordenských výběrčích",
+      "qty": 1
+     }
+    ],
+    "heroicInspiration": false
+   }
+  ],
+  "ord": [
+   "fut3zgr2"
+  ],
+  "turn": 0,
+  "round": 2,
+  "log": [
+   {
+    "k": 2,
+    "c": "22:13",
+    "kdo": "Aettar Szkunzi",
+    "typ": "move",
+    "t": "Aettar Szkunzi → (10,10)"
+   },
+   {
+    "k": 2,
+    "c": "22:13",
+    "kdo": "Aettar Szkunzi",
+    "typ": "move",
+    "t": "Aettar Szkunzi → (10,10) — 45 ft"
+   },
+   {
+    "k": 2,
+    "c": "22:13",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Režim: Pravidla"
+   },
+   {
+    "k": 2,
+    "c": "22:10",
+    "kdo": "Aettar Szkunzi",
+    "typ": "system",
+    "t": "Resistant (Slashing)"
+   },
+   {
+    "k": 2,
+    "c": "22:10",
+    "kdo": "Aettar Szkunzi",
+    "typ": "attack",
+    "t": "Aettar Szkunzi → Aettar Szkunzi: Greataxe „Hora“ d20(20)+9 = 29 vs AC 14 = 14 → CRIT 28 Slashing",
+    "detail": "{\"d20\":[20],\"hit\":true,\"dmg\":[8,7],\"adv\":[],\"dis\":[],\"cover\":\"bez krytu\",\"chance\":80}"
+   },
+   {
+    "k": 2,
+    "c": "22:09",
+    "kdo": "Aettar Szkunzi",
+    "typ": "move",
+    "t": "Aettar Szkunzi → (17,8) (volný přesun)"
+   },
+   {
+    "k": 2,
+    "c": "00:20",
+    "kdo": "Aettar Szkunzi",
+    "typ": "system",
+    "t": "Resistant (Slashing)"
+   },
+   {
+    "k": 2,
+    "c": "00:20",
+    "kdo": "Aettar Szkunzi",
+    "typ": "attack",
+    "t": "Aettar Szkunzi → Aettar Szkunzi: Greataxe „Hora“ d20(7)+9 = 16 vs AC 14 = 14 → 8 Slashing",
+    "detail": "{\"d20\":[7],\"hit\":true,\"dmg\":[12],\"adv\":[],\"dis\":[],\"cover\":\"bez krytu\",\"chance\":80}"
+   },
+   {
+    "k": 2,
+    "c": "00:20",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Aettar Szkunzi je na tahu (kolo 2)"
+   },
+   {
+    "k": 1,
+    "c": "00:20",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Kolo 1: iniciativa svržena"
+   },
+   {
+    "k": 0,
+    "c": "00:19",
+    "kdo": "Aettar Szkunzi",
+    "typ": "move",
+    "t": "Aettar Szkunzi → (18,8) (volný přesun)"
+   },
+   {
+    "k": 0,
+    "c": "00:18",
+    "kdo": "Aettar Szkunzi",
+    "typ": "effect",
+    "t": "Aettar Szkunzi: efekt Mirror Image"
+   },
+   {
+    "k": 0,
+    "c": "00:18",
+    "kdo": "Aettar Szkunzi",
+    "typ": "effect",
+    "t": "Aettar Szkunzi: efekt Rage"
+   },
+   {
+    "k": 0,
+    "c": "00:18",
+    "kdo": "Aettar Szkunzi",
+    "typ": "move",
+    "t": "Aettar Szkunzi → (12,6) (volný přesun)"
+   },
+   {
+    "k": 0,
+    "c": "00:18",
+    "kdo": "Aettar Szkunzi",
+    "typ": "effect",
+    "t": "Aettar Szkunzi: efekt Mirror Image"
+   },
+   {
+    "k": 0,
+    "c": "00:18",
+    "kdo": "Aettar Szkunzi",
+    "typ": "move",
+    "t": "Aettar Szkunzi → (11,4) (volný přesun)"
+   },
+   {
+    "k": 0,
+    "c": "00:17",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Aettar Szkunzi přidán do boje"
+   },
+   {
+    "k": 0,
+    "c": "00:17",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Režim: Volný — bez pravidel"
+   }
+  ],
+  "eco": {
+   "fut3zgr2": {
+    "a": 0,
+    "b": 0,
+    "r": 0,
+    "moved": 45,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   }
+  },
+  "zones": [],
+  "fx": [
+   {
+    "id": "p4llzpan",
+    "typ": "slash",
+    "from": [
+     18,
+     8
+    ],
+    "to": [
+     18,
+     8
+    ],
+    "dmgType": "Slashing",
+    "tokenId": "fut3zgr2"
+   },
+   {
+    "id": "3sjl0r15",
+    "typ": "dmg",
+    "to": [
+     18,
+     8
+    ],
+    "text": "Resistant",
+    "dmgType": "Resist",
+    "tokenId": "fut3zgr2"
+   },
+   {
+    "id": "uj78n9ps",
+    "typ": "dmg",
+    "to": [
+     18,
+     8
+    ],
+    "text": "8",
+    "dmgType": "Slashing",
+    "tokenId": "fut3zgr2"
+   },
+   {
+    "id": "53gmsedb",
+    "typ": "slash",
+    "from": [
+     17,
+     8
+    ],
+    "to": [
+     17,
+     8
+    ],
+    "dmgType": "Slashing",
+    "tokenId": "fut3zgr2"
+   },
+   {
+    "id": "lin8z6yg",
+    "typ": "crit",
+    "to": [
+     17,
+     8
+    ],
+    "text": "CRIT!",
+    "tokenId": "fut3zgr2"
+   },
+   {
+    "id": "hto9wrhz",
+    "typ": "dmg",
+    "to": [
+     17,
+     8
+    ],
+    "text": "Resistant",
+    "dmgType": "Resist",
+    "tokenId": "fut3zgr2"
+   },
+   {
+    "id": "m1tt0ix8",
+    "typ": "dmg",
+    "to": [
+     17,
+     8
+    ],
+    "text": "28",
+    "dmgType": "Slashing",
+    "tokenId": "fut3zgr2"
+   }
+  ],
+  "privateSourceIds": [],
+  "nastaveni": {
+   "rezim": "pravidla"
+  },
+  "turnMsgs": [],
+  "pendingResolutions": [],
+  "pocasi": {
+   "typ": "",
+   "sila": 1,
+   "vitr": 124
+  },
+  "kresby": [
+   {
+    "id": "cypz43mq",
+    "kind": "free",
+    "pts": [
+     [
+      14.36730574486794,
+      9.569688520433985
+     ],
+     [
+      14.320148112987154,
+      9.365339082102915
+     ],
+     [
+      14.272990481106367,
+      8.97236181461975
+     ],
+     [
+      14.272990481106367,
+      8.327874778553683
+     ],
+     [
+      14.272990481106367,
+      7.966334433229348
+     ],
+     [
+      14.288708492457275,
+      7.7148282624745095
+     ],
+     [
+      14.3044274032652,
+      7.5104806230574725
+     ],
+     [
+      14.3044274032652,
+      7.384725738766022
+     ],
+     [
+      14.320148112987154,
+      7.1960961106998935
+     ],
+     [
+      14.320148112987154,
+      6.724521590806062
+     ],
+     [
+      14.272990481106367,
+      6.315823613600942
+     ],
+     [
+      14.257270670841427,
+      5.891406725587896
+     ],
+     [
+      14.178675217344795,
+      5.419832205694067
+     ],
+     [
+      14.147236496271931,
+      5.215482767362999
+     ],
+     [
+      14.11579777519907,
+      5.074010771177655
+     ],
+     [
+      14.084360853040238,
+      5.026853139296869
+     ],
+     [
+      14.084360853040238,
+      4.995415317681022
+     ],
+     [
+      14.084360853040238,
+      4.979695507416083
+     ],
+     [
+      14.084360853040238,
+      4.96397659660816
+     ],
+     [
+      14.084360853040238,
+      4.948257685800236
+     ],
+     [
+      14.100078864391145,
+      4.948257685800236
+     ],
+     [
+      14.100078864391145,
+      4.979695507416083
+     ],
+     [
+      14.131518484921024,
+      5.011134228488946
+     ],
+     [
+      14.257270670841427,
+      5.089729681985578
+     ],
+     [
+      14.351585035145986,
+      5.184044945747151
+     ],
+     [
+      14.52449575240419,
+      5.309798031124571
+     ],
+     [
+      14.634529926973686,
+      5.388393484621204
+     ],
+     [
+      14.776002822616045,
+      5.482708748382776
+     ],
+     [
+      15.121824257132454,
+      5.734214919137615
+     ],
+     [
+      15.404770048417172,
+      5.92284544666076
+     ],
+     [
+      15.703432951595781,
+      6.158632706607675
+     ],
+     [
+      16.159288560681688,
+      6.4572965092432995
+     ],
+     [
+      16.395075820628605,
+      6.630207226501505
+     ],
+     [
+      16.55226672762187,
+      6.740240501613986
+     ],
+     [
+      16.709457634615138,
+      6.850275575640498
+     ],
+     [
+      16.772335076760864,
+      6.913151218872191
+     ],
+     [
+      16.819491809184633,
+      6.94459083940207
+     ],
+     [
+      16.85092963080048,
+      6.960308850752977
+     ],
+     [
+      16.866650340522437,
+      6.991748471282857
+     ],
+     [
+      16.882369251330356,
+      7.007466482633763
+     ],
+     [
+      16.882369251330356,
+      7.038906103163643
+     ],
+     [
+      16.882369251330356,
+      7.180378099348985
+     ],
+     [
+      16.94524489456205,
+      7.950615522421425
+     ],
+     [
+      17.070997979939474,
+      8.689416922792049
+     ],
+     [
+      17.259628507462615,
+      9.443936334513582
+     ],
+     [
+      17.36966268203211,
+      9.8054757803809
+     ],
+     [
+      17.463977945793683,
+      10.245612478658883
+     ],
+     [
+      17.60544994197903,
+      10.732905009903623
+     ],
+     [
+      17.66832558521072,
+      10.95297425849963
+     ],
+     [
+      17.6997652057406,
+      11.06300753361211
+     ],
+     [
+      17.731203027356447,
+      11.125884076300819
+     ],
+     [
+      17.731203027356447,
+      11.14160388656576
+     ],
+     [
+      17.731203027356447,
+      11.15732279737368
+     ],
+     [
+      17.731203027356447,
+      11.188761518446546
+     ],
+     [
+      17.731203027356447,
+      11.204479529797453
+     ],
+     [
+      17.684046294932674,
+      11.204479529797453
+     ],
+     [
+      17.22819068584677,
+      11.06300753361211
+     ],
+     [
+      16.69373872380721,
+      10.874377905545979
+     ],
+     [
+      16.064973296920115,
+      10.575715002367371
+     ],
+     [
+      15.703432951595781,
+      10.387085374301241
+     ],
+     [
+      15.247577342509876,
+      10.151298114354327
+     ],
+     [
+      14.917474818801388,
+      10.025543230062876
+     ],
+     [
+      14.650249737238624,
+      9.93122886575832
+     ],
+     [
+      14.445900298907558,
+      9.85263251280467
+     ],
+     [
+      14.414462477291709,
+      9.85263251280467
+     ],
+     [
+      14.383023756218847,
+      9.836913601996747
+     ],
+     [
+      14.36730574486794,
+      9.82119559064584
+     ],
+     [
+      14.351585035145986,
+      9.82119559064584
+     ],
+     [
+      14.335866124338061,
+      9.82119559064584
+     ]
+    ],
+    "stroke": "#f59e0b",
+    "width": 3,
+    "dmOnly": true
+   },
+   {
+    "id": "yigwdre1",
+    "kind": "free",
+    "pts": [
+     [
+      19.287398583223283,
+      8.06064969699092
+     ],
+     [
+      19.287398583223283,
+      7.9977731543022115
+     ],
+     [
+      19.287398583223283,
+      7.9191777008055775
+     ],
+     [
+      19.287398583223283,
+      7.824862437044005
+     ],
+     [
+      19.287398583223283,
+      7.573356266289167
+     ],
+     [
+      19.303117494031206,
+      7.3218500955343275
+     ],
+     [
+      19.31883640483913,
+      7.086062835587413
+     ],
+     [
+      19.334557114561083,
+      6.850275575640498
+     ],
+     [
+      19.36599493617693,
+      6.708803579455155
+     ],
+     [
+      19.381713846984855,
+      6.567331583269811
+     ],
+     [
+      19.397432757792778,
+      6.488734330859146
+     ],
+     [
+      19.4131516686007,
+      6.410138877362513
+     ],
+     [
+      19.428870579408624,
+      6.284386691442109
+     ],
+     [
+      19.428870579408624,
+      6.237229059561323
+     ],
+     [
+      19.428870579408624,
+      6.190071427680537
+     ],
+     [
+      19.444589490216547,
+      6.111475074726889
+     ],
+     [
+      19.4603101999385,
+      6.04859853203818
+     ],
+     [
+      19.4603101999385,
+      6.001440900157394
+     ],
+     [
+      19.4603101999385,
+      5.92284544666076
+     ],
+     [
+      19.4603101999385,
+      5.859968004515035
+     ],
+     [
+      19.4603101999385,
+      5.781372551018401
+     ],
+     [
+      19.4603101999385,
+      5.765653640210478
+     ],
+     [
+      19.4603101999385,
+      5.734214919137615
+     ],
+     [
+      19.4603101999385,
+      5.702777097521768
+     ],
+     [
+      19.4603101999385,
+      5.687058186713845
+     ],
+     [
+      19.476029110746428,
+      5.671338376448905
+     ],
+     [
+      19.49174802155435,
+      5.624180744568119
+     ],
+     [
+      19.49174802155435,
+      5.592742922952272
+     ],
+     [
+      19.507466932362274,
+      5.561304201879409
+     ],
+     [
+      19.523185843170197,
+      5.529866380263562
+     ],
+     [
+      19.554623664786043,
+      5.529866380263562
+     ],
+     [
+      19.586063285315923,
+      5.4984276591907
+     ],
+     [
+      19.633220017739692,
+      5.4984276591907
+     ],
+     [
+      19.71181637069334,
+      5.4984276591907
+     ],
+     [
+      19.75897310311711,
+      5.4984276591907
+     ],
+     [
+      19.83756945607076,
+      5.4984276591907
+     ],
+     [
+      19.947603630640256,
+      5.4984276591907
+     ],
+     [
+      20.041918894401828,
+      5.4984276591907
+     ],
+     [
+      20.151953068971327,
+      5.4984276591907
+     ],
+     [
+      20.230547623010942,
+      5.4984276591907
+     ],
+     [
+      20.324862886772515,
+      5.4984276591907
+     ],
+     [
+      20.43489706134201,
+      5.4984276591907
+     ],
+     [
+      20.497772704573705,
+      5.4984276591907
+     ],
+     [
+      20.576369057527355,
+      5.514147469455639
+     ],
+     [
+      20.639246499673078,
+      5.514147469455639
+     ],
+     [
+      20.717841053712696,
+      5.529866380263562
+     ],
+     [
+      20.78071849585842,
+      5.561304201879409
+     ],
+     [
+      20.922190492043764,
+      5.608461833760195
+     ],
+     [
+      21.047943577421183,
+      5.671338376448905
+     ],
+     [
+      21.189415573606528,
+      5.749934729402554
+     ],
+     [
+      21.252293015752254,
+      5.781372551018401
+     ],
+     [
+      21.2837308373681,
+      5.781372551018401
+     ],
+     [
+      21.3308893687059,
+      5.797091461826324
+     ],
+     [
+      21.346608279513827,
+      5.812811272091263
+     ],
+     [
+      21.36232719032175,
+      5.812811272091263
+     ],
+     [
+      21.37804610112967,
+      5.828530182899187
+     ],
+     [
+      21.393765011937592,
+      5.84424909370711
+     ],
+     [
+      21.40948392274552,
+      5.875687814779973
+     ],
+     [
+      21.425202833553442,
+      5.907125636395821
+     ],
+     [
+      21.472361364891242,
+      5.985721989349469
+     ],
+     [
+      21.50379918650709,
+      6.142913795799752
+     ],
+     [
+      21.566676628652814,
+      6.47301631950824
+     ],
+     [
+      21.598114450268664,
+      6.614488315693582
+     ],
+     [
+      21.613833361076587,
+      6.708803579455155
+     ],
+     [
+      21.62955227188451,
+      6.834555765375558
+     ],
+     [
+      21.62955227188451,
+      6.913151218872191
+     ],
+     [
+      21.62955227188451,
+      7.007466482633763
+     ],
+     [
+      21.62955227188451,
+      7.1960961106998935
+     ],
+     [
+      21.62955227188451,
+      7.3218500955343275
+     ],
+     [
+      21.62955227188451,
+      7.5104806230574725
+     ],
+     [
+      21.645271182692436,
+      7.636232808977876
+     ],
+     [
+      21.66099009350036,
+      7.7305471732824325
+     ],
+     [
+      21.67670900430828,
+      7.840582247308944
+     ],
+     [
+      21.692429714030236,
+      7.887739879189731
+     ],
+     [
+      21.692429714030236,
+      7.934897511070517
+     ],
+     [
+      21.692429714030236,
+      7.982055142951303
+     ],
+     [
+      21.692429714030236,
+      8.013492065110134
+     ],
+     [
+      21.692429714030236,
+      8.044930786182997
+     ],
+     [
+      21.692429714030236,
+      8.06064969699092
+     ],
+     [
+      21.692429714030236,
+      8.07636950725586
+     ],
+     [
+      21.692429714030236,
+      8.092087518606768
+     ],
+     [
+      21.692429714030236,
+      8.107807328871706
+     ],
+     [
+      21.692429714030236,
+      8.123527139136646
+     ],
+     [
+      21.692429714030236,
+      8.139245150487554
+     ]
+    ],
+    "stroke": "#f59e0b",
+    "width": 3,
+    "dmOnly": true
+   },
+   {
+    "id": "2fshix34",
+    "kind": "free",
+    "pts": [
+     [
+      15.3104547846556,
+      7.023185393441687
+     ],
+     [
+      15.106105346324533,
+      7.2118150215078165
+     ],
+     [
+      14.83888026476177,
+      7.557637355481243
+     ],
+     [
+      14.634529926973686,
+      7.903457890540639
+     ],
+     [
+      14.477338120523404,
+      8.327874778553683
+     ],
+     [
+      14.430181388099633,
+      8.563662038500597
+     ],
+     [
+      14.414462477291709,
+      8.720853844950879
+     ],
+     [
+      14.414462477291709,
+      8.940922194089872
+     ],
+     [
+      14.430181388099633,
+      9.145270732963924
+     ],
+     [
+      14.508777741053281,
+      9.412496713983701
+     ],
+     [
+      14.823159555039815,
+      9.8054757803809
+     ],
+     [
+      15.65627442025798,
+      10.214173757586021
+     ],
+     [
+      18.234215368866124,
+      10.575715002367371
+     ],
+     [
+      19.91616580902441,
+      10.371364664579287
+     ],
+     [
+      20.6078068791432,
+      10.245612478658883
+     ]
+    ],
+    "stroke": "#f59e0b",
+    "width": 3,
+    "dmOnly": true
+   },
+   {
+    "id": "u7d7kaob",
+    "kind": "free",
+    "pts": [
+     [
+      20.6078068791432,
+      10.245612478658883
+     ],
+     [
+      20.43489706134201,
+      10.182735036513158
+     ],
+     [
+      19.963322541448182,
+      10.025543230062876
+     ],
+     [
+      19.476029110746428,
+      9.85263251280467
+     ],
+     [
+      18.595755714190457,
+      9.506811977745274
+     ],
+     [
+      18.061305551064937,
+      9.223867085917574
+     ],
+     [
+      17.40110050364796,
+      8.830888918977392
+     ],
+     [
+      16.92952598375413,
+      8.37503241043447
+     ],
+     [
+      16.756616165952938,
+      8.139245150487554
+     ],
+     [
+      16.678019812999292,
+      7.966334433229348
+     ],
+     [
+      16.58370454923772,
+      7.699110251123602
+     ],
+     [
+      16.567985638429793,
+      7.431883370646808
+     ],
+     [
+      16.567985638429793,
+      7.164658289084046
+     ],
+     [
+      16.646581991383442,
+      6.976027761560901
+     ],
+     [
+      16.740895456230984,
+      6.897433207521284
+     ],
+     [
+      17.306785239886388,
+      6.693083769190216
+     ],
+     [
+      18.97301497032272,
+      6.64592613730943
+     ],
+     [
+      20.78071849585842,
+      7.054624114514549
+     ],
+     [
+      23.0914343629038,
+      8.264999135321988
+     ],
+     [
+      24.25465355074449,
+      8.97236181461975
+     ],
+     [
+      24.962015330585235,
+      9.553968710169046
+     ],
+     [
+      25.732250954743645,
+      10.214173757586021
+     ],
+     [
+      26.030915656836285,
+      10.449961017532937
+     ],
+     [
+      26.25098220706124,
+      10.780062641784406
+     ],
+     [
+      26.298140738399045,
+      10.968692269850537
+     ],
+     [
+      26.2667029167832,
+      11.235919150327332
+     ],
+     [
+      26.093793098982008,
+      11.550300964313863
+     ],
+     [
+      25.968038214690555,
+      11.723211681572069
+     ],
+     [
+      25.77940768716741,
+      11.896123298287291
+     ],
+     [
+      25.559341136942454,
+      12.084752926353419
+     ],
+     [
+      25.417867341843078,
+      12.179068190114991
+     ],
+     [
+      25.16636117108824,
+      12.30482127549241
+     ],
+     [
+      24.883417178717554,
+      12.367698717638136
+     ],
+     [
+      24.4432822793536,
+      12.430574360869832
+     ],
+     [
+      22.5255445792484,
+      12.241943833346687
+     ],
+     [
+      20.796437406666346,
+      11.738931491837008
+     ],
+     [
+      19.303117494031206,
+      11.000131890380416
+     ],
+     [
+      17.99842810891921,
+      10.151298114354327
+     ],
+     [
+      17.731203027356447,
+      9.774037958765053
+     ],
+     [
+      17.52685358902538,
+      9.38105799291084
+     ],
+     [
+      17.338224860416265,
+      8.610819670381384
+     ],
+     [
+      17.259628507462615,
+      7.9977731543022115
+     ]
+    ],
+    "stroke": "#f59e0b",
+    "width": 3,
+    "dmOnly": true
+   }
+  ]
+ }
 }
