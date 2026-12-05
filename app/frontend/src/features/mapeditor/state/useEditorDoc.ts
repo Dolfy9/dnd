@@ -49,7 +49,14 @@ export function useEditorDoc(id: string | undefined) {
           const dm = dd?.map || dd;
           if (dm?.id === id) {
             const draftMap = migrateMap(dm, assets);
-            if (dd.backgroundDirty !== true) {
+            const legacy = dd.backgroundDirty === undefined;
+            const backgroundDirty = legacy
+              ? (draftMap.obrazek ?? null) !== (mm.obrazek ?? null)
+              : dd.backgroundDirty === true;
+            if (legacy) {
+              try { localStorage.setItem(DRAFT(id), JSON.stringify({ ts: dd.ts, map: dm, backgroundDirty })); } catch { /* */ }
+            }
+            if (!backgroundDirty) {
               if (mm.obrazek == null) delete draftMap.obrazek;
               else draftMap.obrazek = mm.obrazek;
             }

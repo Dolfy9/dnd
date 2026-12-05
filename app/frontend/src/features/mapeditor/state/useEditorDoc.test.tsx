@@ -105,6 +105,19 @@ describe("stav bojové mapy", () => {
     expect(mocks.put.mock.lastCall?.[1]).toHaveProperty("obrazek", null);
   });
 
+  it.each(["bojove/backup.png", null, undefined])("keeps a different legacy draft background (%s)", async obrazek => {
+    const stored = mapResponse.bojove_mapy[0].data;
+    const legacy = { ts: 123, map: { ...stored, obrazek } };
+    storage.set("me-draft:test", JSON.stringify(legacy));
+    mocks.get.mockResolvedValue({ bojove_mapy: [{ id: "test", data: { ...stored, obrazek: "bojove/current.png" } }] });
+    await flush(() => { root = create(<Harness />); });
+    expect(JSON.parse(storage.get("me-draft:test")!)).toEqual({ ...JSON.parse(JSON.stringify(legacy)), backgroundDirty: true });
+    await flush(() => doc.restoreDraft(true));
+    expect(doc.map?.obrazek).toBe(obrazek);
+    await flush(doc.save);
+    expect(mocks.put.mock.lastCall?.[1]).toHaveProperty("obrazek", obrazek ?? null);
+  });
+
   it("can undo an upload that the server already persisted", async () => {
     mocks.get.mockResolvedValue(mapResponse);
     const background = "bojove/upload.png";
