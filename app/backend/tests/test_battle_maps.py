@@ -5,13 +5,13 @@ from io import BytesIO
 
 import pytest
 from fastapi.testclient import TestClient
-from fastapi import Request
+from fastapi import Request, WebSocketDisconnect
 
 from app import db, security
 from app.api import map_api
 from app.ingest import importer
 from app.main import app
-from app.config import ROOT
+from app.config import COOKIE_NAME, ROOT
 
 JSON_F = ROOT / "11_Mapy" / "bojove_mapy.json"
 
@@ -129,6 +129,45 @@ def test_basic_scene_shares_only_public_map_and_tokens(editor, player, tmp_map, 
     assert editor.delete(url).status_code == 200
     assert player.get(scene).status_code == 404
     assert db.connect().execute("SELECT 1 FROM basic_map_scenes WHERE map_id=?", (tmp_map,)).fetchone() is None
+
+
+@pytest.mark.parametrize("revoke", ["disable", "logout", "expire"])
+def test_basic_scene_stops_broadcasting_to_revoked_session(editor, player, tmp_map, revoke):
+    con = db.connect()
+    user_id = con.execute(
+        "INSERT INTO users(login,name,pass_hash,role,created_at) VALUES(?,?,?,?,?)",
+        (f"basic-revoke-{revoke}", "Hráč", "", "player", db.now()),
+    ).lastrowid
+    con.commit()
+    token, _ = security.create_session(user_id)
+    player.cookies.set(COOKIE_NAME, token)
+    url = f"/api/map/bojove/{tmp_map}/zakladni"
+    channel = f"basic-map:{tmp_map}"
+    try:
+        with player.websocket_connect("/api/ws") as socket:
+            socket.send_json({"op": "sub", "channel": channel})
+            assert socket.receive_json() == {"channel": channel, "event": "subscribed"}
+            first = {"op": "add", "name": "Stráž", "x": 1, "y": 1}
+            assert editor.post(url, json=first).status_code == 200
+            assert socket.receive_json()["event"] == "tokens"
+
+            if revoke == "disable":
+                con.execute("UPDATE users SET disabled=1 WHERE id=?", (user_id,))
+            elif revoke == "expire":
+                con.execute("UPDATE sessions SET expires=0 WHERE token=?", (token,))
+            else:
+                security.drop_session(token)
+            con.commit()
+            assert security.get_user(token) is None
+
+            assert editor.post(url, json={**first, "name": "Nový žeton"}).status_code == 200
+            with pytest.raises(WebSocketDisconnect) as closed:
+                socket.receive_json()
+            assert closed.value.code == 4401
+    finally:
+        security.drop_session(token)
+        con.execute("DELETE FROM users WHERE id=?", (user_id,))
+        con.commit()
 
 
 def test_player_filter(editor, player, tmp_map):
