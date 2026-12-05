@@ -21,6 +21,7 @@ export function BasicPortraitPicker({ value, onChange }: { value?: string; onCha
     <legend>Portrét žetonu</legend>
     <div className="basic-portrait-filters">
       <input className="inp" type="search" aria-label="Hledat portrét" placeholder="Hledat portrét…" value={search}
+        onKeyDown={e => { if (e.key === "Enter") e.preventDefault(); }}
         onChange={e => { setSearch(e.target.value); setPage(0); }} />
       <select className="inp" aria-label="Skupina portrétů" value={group}
         onChange={e => { setGroup(e.target.value); setPage(0); }}>
