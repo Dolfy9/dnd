@@ -17,6 +17,7 @@ import Boj from "./pages/Boj";
 import Boje from "./pages/Boje";
 import MapyIndex, { BattleMapViewer } from "./features/mapeditor/components/MapyIndex";
 import EditorPage from "./features/mapeditor/components/EditorPage";
+import BasicMapPage from "./features/mapeditor/components/BasicMapPage";
 import { EditorErrorBoundary } from "./features/mapeditor/components/EditorErrorBoundary";
 import Kampane from "./pages/Kampane";
 import KampanDetail from "./pages/KampanDetail";
@@ -88,6 +89,7 @@ export default function App() {
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/boj/mapa/:id" element={editor ? <EditorErrorBoundary key={loc.pathname}><EditorPage /></EditorErrorBoundary> : <BattleMapViewer />} />
+        <Route path="/boj/mapa/:id/zakladni" element={<BasicMapPage key={loc.pathname} />} />
         <Route element={<AppShell />}>
           <Route index element={<Dashboard />} />
           <Route path="/p/*" element={<PageView />} />

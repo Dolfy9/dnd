@@ -1,0 +1,28 @@
+.basic-map { display:flex; flex-direction:column; width:100%; height:100dvh; background:var(--bg); }
+@media (max-width:1450px) { .me-basic-link span { display:none; } }
+body:has(.basic-map) :is(.mus-fab,.mus-panel) { display:none; }
+.basic-map-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 16px; background:var(--panel); border-bottom:1px solid var(--line); }
+.basic-map-title { flex:1; min-width:130px; }
+.basic-map-title h1 { margin:0; font-size:1.2rem; }
+.basic-map-title small,.basic-map-help { color:var(--ink-2); }
+.basic-map-toolbar [aria-pressed="true"] { background:var(--accent); color:var(--bg); }
+.basic-map-stage { display:grid; flex:1; min-height:0; position:relative; overflow:hidden; background:#161410; }
+.basic-map-stage > * { grid-area:1 / 1; }
+.basic-map .basic-map-surface { display:block; width:100%; height:100%; min-height:0; touch-action:none; user-select:none; }
+.basic-map-surface.measuring { cursor:crosshair; }
+.basic-map-surface:not(.measuring) [data-basic-token] { cursor:grab; }
+.basic-map-surface [data-basic-token]:focus-visible { outline:2px solid white; }
+.basic-map-ruler line { stroke:#ffdd73; stroke-width:1.6; }
+.basic-map-ruler circle { fill:#ffdd73; stroke:#161410; }
+.basic-map-ruler text { fill:#fff3bf; stroke:#161410; stroke-width:3; paint-order:stroke; font-size:10px; font-weight:700; }
+.basic-map-help { padding:7px 16px; background:var(--panel); font-size:.85rem; }
+.basic-map-message { justify-self:center; align-self:center; z-index:1; margin:8px; padding:8px 16px; background:var(--panel); }
+.basic-map-form { display:grid; gap:14px; padding:16px; }
+.basic-map-form label { display:flex; align-items:center; gap:10px; }
+.basic-map-form .inp { flex:1; min-width:0; }
+.basic-map-form > div { display:flex; justify-content:flex-end; gap:8px; }
+.basic-map:fullscreen { background:#000; }
+.basic-map:fullscreen :is(.basic-map-toolbar,.basic-map-help) { display:none; }
+.basic-map .basic-map-exit { position:absolute; z-index:2; right:12px; top:12px; opacity:0; transition:none; }
+.basic-map .basic-map-exit:is(:hover,:focus-visible) { opacity:1; }
+@media (pointer:coarse) { .basic-map .basic-map-exit { opacity:1; } }

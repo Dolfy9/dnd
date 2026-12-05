@@ -11,6 +11,15 @@ import { Engraved, emblemFor, dupNumber } from "./emblems";
 export const PORTRAIT_DEFAULT = { x: 0.5, y: 0.28, zoom: 1.7 };
 export const fokusOf = (t: Token) => t.portretFokus || PORTRAIT_DEFAULT;
 
+export function BasicTokenCoin({ name, color, step, x, y }: { name: string; color: string; step: number; x: number; y: number }) {
+  return <g transform={`translate(${(x + .5) * step},${(y + .5) * step})`}>
+    <circle r={step * .43} fill={color} stroke="#17130f" strokeWidth={2.5} />
+    <circle r={step * .43} fill="none" stroke="#fff5dd" strokeWidth={1} />
+    <text y={step * .39} textAnchor="middle" fill="white" stroke="#15110d" strokeWidth={2.5}
+      paintOrder="stroke" fontSize={step * .37} fontWeight={700} pointerEvents="none">{name}</text>
+  </g>;
+}
+
 interface Props {
   t: Token;
   px: number;               // průměr za buňku (vizuální, ~0.94 kroku)

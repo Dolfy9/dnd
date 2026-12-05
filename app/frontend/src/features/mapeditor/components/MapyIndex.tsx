@@ -44,7 +44,7 @@ export function BattleMapViewer() {
   return <main className="me-index">
     <Link className="me-btn" to="/boj/mapy">Zpět na bojové mapy</Link>
     {query.isPending || query.isError ? <BattleMapsStatus loading={query.isPending} retry={() => void query.refetch()} /> :
-      map ? <><h1>{map.nazev}</h1><MapPreview map={map} /></> :
+      map ? <><h1>{map.nazev}</h1><Link className="me-btn" to={`/boj/mapa/${id}/zakladni`}>Základní režim</Link><MapPreview map={map} /></> :
         <h1 role="alert">Mapa nenalezena</h1>}
   </main>;
 }

@@ -706,6 +706,9 @@ export default function EditorPage() {
         <div className="me-head-actions"><button className="me-btn me-keys" onClick={() => setHelpOpen(true)}><Keyboard size={15} /> Klávesy <kbd>?</kbd></button>
         <button className="me-btn primary" disabled={doc.saving} onClick={doc.save} title="Ctrl+S"><Save size={15} /> Uložit <kbd>Ctrl S</kbd></button>
         <button className="me-btn me-battle-link" disabled={doc.saving} onClick={openBattle} title="Uložit a otevřít boj"><Swords size={15} /><span>Otevřít v boji</span></button>
+        <Link className="me-btn me-basic-link" aria-label="Základní režim" title="Základní režim" to={`/boj/mapa/${id}/zakladni`} onClick={e => {
+          if ((doc.dirty || doc.saving) && !confirm("Základní režim ukazuje uloženou mapu. Opravdu opustit editor?")) e.preventDefault();
+        }}><MousePointer2 size={15} /><span>Základní režim</span></Link>
         <button className="me-btn sm me-panel-toggle" onClick={() => setPanelOpen(!panelOpen)} aria-label="Panely" title="Panely (Tab)">{panelOpen ? <PanelRightClose size={17} /> : <PanelRightOpen size={17} />}<span>Panely</span></button></div>
         <details className="me-overflow-menu"><summary className="me-btn" aria-label="Další akce"><MoreHorizontal size={18} /></summary><div>
           <button className="me-btn" onClick={() => setHelpOpen(true)}><Keyboard size={16} /> Klávesy (?)</button><button className="me-btn" onClick={() => setPaletteOpen(true)}><Command size={16} /> Rychlé příkazy</button>
