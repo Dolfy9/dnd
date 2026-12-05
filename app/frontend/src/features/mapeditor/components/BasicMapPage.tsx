@@ -1,19 +1,20 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Maximize, Minimize, Plus, Ruler } from "lucide-react";
 import { ApiError } from "../../../api";
 import { PX, setManifests } from "../../boj/components/MapV2Layers";
 import { BasicTokenCoin } from "../../boj/components/TokenCoin";
+import { sourceMap, sourceOn, toggleable } from "../../boj/model/sourceState";
 import { useAssetManifest, useTextureManifest } from "../assets/manifest";
 import { distance, FIT, midpoint, moveCamera, type Point } from "../state/basicCamera";
-import { mapCell, placeBasicToken, rulerDistance, useBasicScene, type BasicToken, type Cell } from "../state/basicMap";
+import { mapCell, placeBasicToken, rulerDistance, useBasicScene, type BasicToken, type Cell, type FixtureOperation } from "../state/basicMap";
 import { EditorDialog } from "./EditorChrome";
 import { BasicPortraitPicker, portraitUrl } from "./BasicPortraitPicker";
 import { MapPreview } from "./MapPreview";
 import "./basicMap.css";
 
 type RulerLine = { from: Cell; to: Cell };
-type Gesture = { pointer: number; from: Cell; token?: BasicToken };
+type Gesture = { pointer: number; from: Cell; token?: BasicToken; fixture?: FixtureOperation & { start: Point } };
 const same = (a: Cell, b: Cell) => a.x === b.x && a.y === b.y;
 const center = (n: number) => (n + .5) * PX;
 
@@ -59,6 +60,10 @@ export default function BasicMapPage() {
     }
   };
   const map = mapQuery.data;
+  const fixtures = query.data?.fixtures;
+  const visibleMap = useMemo(() => map && sourceMap(map, fixtures?.sources), [map, fixtures?.sources]);
+  const doors = map?.steny?.filter(wall => wall.typ === "door") ?? [];
+  const sources = [...(map?.svetla ?? []), ...(map?.objekty?.filter(o => toggleable(o, assets.data?.[o.asset])) ?? [])];
   const grid = map?.mrizka ?? [];
   const width = (grid[0]?.length || 1) * PX, height = grid.length * PX;
   useEffect(() => { setCamera(FIT); }, [width, height]);
@@ -107,7 +112,7 @@ export default function BasicMapPage() {
     event.currentTarget.setPointerCapture(event.pointerId);
     pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
     if (pointers.current.size === 2) {
-      if (gesture.current && !gesture.current.token) setLine(undefined);
+      if (measure) setLine(undefined);
       gesture.current = undefined;
       setDrag(undefined);
       setPanning(true);
@@ -115,6 +120,13 @@ export default function BasicMapPage() {
     }
     const tokenId = (event.target as Element).closest("[data-basic-token]")?.getAttribute("data-basic-token");
     const token = tokens.find(t => t.id === tokenId);
+    const door = (event.target as Element).closest("[data-door]")?.getAttribute("data-door");
+    const source = (event.target as Element).closest("[data-basic-source]")?.getAttribute("data-basic-source");
+    const fixture: FixtureOperation | undefined = door ? { op: "toggle-door", id: door } : source ? { op: "toggle-source", id: source } : undefined;
+    if (!measure && !token && fixture && query.data && !mutation.isPending) {
+      gesture.current = { from: cell, pointer: event.pointerId, fixture: { ...fixture, start: { x: event.clientX, y: event.clientY } } };
+      return;
+    }
     if (!measure && (!token || mutation.isPending)) { setPanning(true); return; }
     gesture.current = { from: cell, pointer: event.pointerId, token: measure ? undefined : token };
     if (measure) setLine({ from: cell, to: cell });
@@ -124,7 +136,12 @@ export default function BasicMapPage() {
     if (!before) return;
     const after = { x: event.clientX, y: event.clientY };
     pointers.current.set(event.pointerId, after);
-    const active = gesture.current;
+    let active = gesture.current;
+    if (active?.fixture) {
+      if (distance(active.fixture.start, after) < 5) return;
+      gesture.current = active = undefined;
+      setPanning(true);
+    }
     if (!active) {
       const sibling = [...pointers.current.entries()].find(([id]) => id !== event.pointerId)?.[1];
       const from = world(event.currentTarget, sibling ? midpoint(before, sibling) : before);
@@ -146,7 +163,9 @@ export default function BasicMapPage() {
     if (!active || active.pointer !== event.pointerId) return;
     const at = canceled ? undefined : cellAt(event);
     gesture.current = undefined;
-    if (active.token) {
+    if (active.fixture) {
+      if (at && !mutation.isPending) mutation.mutate({ op: active.fixture.op, id: active.fixture.id });
+    } else if (active.token) {
       const token = active.token;
       if (at && !same(active.from, at)) {
         setDrag({ id: token.id, at });
@@ -178,12 +197,40 @@ export default function BasicMapPage() {
     {fullscreen && <button className="me-btn basic-map-exit" onClick={() => void toggleFullscreen()}><Minimize size={16} /> Ukončit celou obrazovku</button>}
     {(displayError || (saveError && !dialog && !confirmReset)) && <p className="basic-map-message" role="alert">{displayError || saveError}</p>}
     <div className="basic-map-stage" ref={stage}>
-      {map && canUseMap && ready && <MapPreview map={map} staticLighting surface={{
+      {visibleMap && canUseMap && ready && <MapPreview map={visibleMap} staticLighting doors={fixtures?.doors} surface={{
         className: `me-map-preview basic-map-surface${measure ? " measuring" : ""}${panning ? " panning" : ""}`,
         viewBox: `${camera.x} ${camera.y} ${width / camera.zoom} ${height / camera.zoom}`,
         onPointerDown: start, onPointerMove: move, onPointerUp: e => end(e),
         onPointerCancel: e => end(e, true), onLostPointerCapture: e => end(e, true),
       }}>
+        {doors.map(wall => {
+          const open = fixtures?.doors?.[wall.id] ?? !!wall.open;
+          const label = open ? "Zavřít dveře" : "Otevřít dveře";
+          return <circle key={wall.id} className="basic-fixture basic-door" data-door={wall.id} role="button" tabIndex={measure ? -1 : 0}
+            aria-label={label} aria-pressed={open} cx={(wall.a[0] + wall.b[0]) * PX / 2} cy={(wall.a[1] + wall.b[1]) * PX / 2} r={8}
+            onKeyDown={event => {
+              if (!measure && query.data && !mutation.isPending && (event.key === "Enter" || event.key === " ")) {
+                event.preventDefault();
+                mutation.mutate({ op: "toggle-door", id: wall.id });
+              }
+            }}><title>{label}</title></circle>;
+        })}
+        {sources.map(source => {
+          const on = sourceOn(source, fixtures?.sources);
+          const label = on ? "Zhasnout světlo" : "Rozsvítit světlo";
+          return <g key={source.id} className="basic-fixture basic-source" data-basic-source={source.id} role="button"
+            tabIndex={measure ? -1 : 0} aria-label={label} aria-pressed={on} transform={`translate(${source.x * PX},${source.y * PX})`}
+            onKeyDown={event => {
+              if (!measure && query.data && !mutation.isPending && (event.key === "Enter" || event.key === " ")) {
+                event.preventDefault();
+                mutation.mutate({ op: "toggle-source", id: source.id });
+              }
+            }}>
+            <title>{label}</title>
+            <circle r={7} fill={on ? "#ffe497" : "#29221b"} stroke={on ? "#3e2b11" : "#c6a775"} />
+            <path d="M 0 -4 L 2.5 0 L 2.5 2 L 0 4 L -2.5 2 L -2.5 0 Z" fill={on ? "#ae560b" : "#c6a775"} pointerEvents="none" />
+          </g>;
+        })}
         {placed.map(({ token, at, clamped }) => {
           const moving = drag?.id === token.id;
           const position = moving ? drag.at : at;
@@ -223,7 +270,7 @@ export default function BasicMapPage() {
         !canUseMap && <p className="basic-map-message" role="status">Mapa nemá žádná políčka.</p>}
     </div>
     <footer className="basic-map-help">{measure ? "Táhněte mezi dvěma políčky. Kliknutím měření smažete." :
-      "Táhněte žeton pro přesun nebo volnou plochu pro posun mapy. Kolečkem přiblížíte mapu."}
+      "Táhněte žeton nebo volnou plochu mapy. Kolečkem přiblížíte mapu. Kliknutím přepnete dveře nebo světlo."}
       {clipped.length > 0 && <details className="basic-map-clipped">
         <summary>Žetony mimo mapu ({clipped.length})</summary>
         <ul>{clipped.map(({ token }) => <li key={token.id}><button className="me-btn" disabled={mutation.isPending}

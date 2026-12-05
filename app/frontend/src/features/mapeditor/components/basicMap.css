@@ -13,6 +13,9 @@ body:has(.basic-map) :is(.mus-fab,.mus-panel) { display:none; }
 .basic-map-surface:not(.measuring) { cursor:grab; }
 .basic-map-surface.panning { cursor:grabbing; }
 .basic-map-zoom { position:absolute; z-index:2; right:12px; bottom:12px; display:flex; gap:4px; }
+.basic-map-surface:not(.measuring) :is(.basic-fixture,[data-door]) { cursor:pointer; }
+.basic-door { fill:transparent; }
+.basic-door:focus-visible { stroke:#fff5dd; stroke-width:1.5px; }
 .basic-map-surface:not(.measuring) [data-basic-token] { cursor:grab; }
 .basic-map-surface [data-basic-token]:focus-visible { outline:2px solid white; }
 .basic-map-ruler line { stroke:#ffdd73; stroke-width:1.6; }

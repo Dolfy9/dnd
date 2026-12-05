@@ -206,6 +206,33 @@ def test_basic_token_portraits_use_the_existing_catalog(editor, player, tmp_map,
     assert "portrait" not in player.get(url).json()["tokens"][0]
 
 
+def test_basic_doors_and_lights_sync_without_exposing_private_fixtures(editor, player, tmp_map, monkeypatch):
+    url = f"/api/map/bojove/{tmp_map}"
+    scene = f"{url}/zakladni"
+    door = {"id": "door", "typ": "door", "a": [1, 0], "b": [1, 1]}
+    light = {"id": "torch", "x": 2, "y": 1, "bright": 10, "dim": 5, "zap": False}
+    assert editor.put(url, json={"steny": [door, {**door, "id": "hidden", "typ": "secret"}],
+                                 "svetla": [light, {**light, "id": "dm", "dmOnly": True}]}).status_code == 200
+    assert player.post(scene, json={"op": "toggle-door", "id": "hidden"}).status_code == 404
+    assert player.post(scene, json={"op": "toggle-source", "id": "dm"}).status_code == 404
+    monkeypatch.setattr(security, "get_user", lambda _token: {"role": "player"})
+    channel = f"basic-map:{tmp_map}"
+    with player.websocket_connect("/api/ws") as socket:
+        socket.send_json({"op": "sub", "channel": channel})
+        assert socket.receive_json()["event"] == "subscribed"
+        opened = editor.post(scene, json={"op": "toggle-door", "id": "door"}).json()
+        assert opened["fixtures"] == {"doors": {"door": True}}
+        assert socket.receive_json() == {"channel": channel, "event": "tokens", "data": opened}
+        lit = player.post(scene, json={"op": "toggle-source", "id": "torch"}).json()
+        assert lit["fixtures"] == {"doors": {"door": True}, "sources": {"torch": True}}
+        assert socket.receive_json() == {"channel": channel, "event": "tokens", "data": lit}
+        assert player.get(scene).json() == lit
+
+    assert editor.put(url, json={"svetla": [{**light, "dmOnly": True}]}).status_code == 200
+    assert player.get(scene).json()["fixtures"] == {"doors": {"door": True}}
+    assert player.get(f"{scene}/mapa").json()["steny"][0] == door
+
+
 def test_crop_and_undo_do_not_write_token_positions(editor, player, tmp_map, monkeypatch):
     url = f"/api/map/bojove/{tmp_map}"
     scene = f"{url}/zakladni"

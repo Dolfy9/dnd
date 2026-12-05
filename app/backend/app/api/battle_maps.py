@@ -13,7 +13,7 @@ from fastapi import APIRouter, Depends, HTTPException, Response, UploadFile
 from pydantic import BaseModel, Field, StringConstraints
 
 from .. import db, security
-from ..basic_map import grid_offset, terrain_cell
+from ..basic_map import terrain_cell
 from ..config import ROOT
 from ..ws import hub
 
@@ -150,7 +150,12 @@ class BasicReset(BaseModel):
     op: Literal["reset"]
 
 
-BasicOperation = Annotated[BasicAdd | BasicMove | BasicRename | BasicRemove | BasicReset, Field(discriminator="op")]
+class BasicToggle(BaseModel):
+    op: Literal["toggle-door", "toggle-source"]
+    id: Annotated[str, StringConstraints(min_length=1, max_length=160)]
+
+
+BasicOperation = Annotated[BasicAdd | BasicMove | BasicRename | BasicRemove | BasicReset | BasicToggle, Field(discriminator="op")]
 
 
 def _basic_map(mid: str) -> dict:
@@ -161,13 +166,50 @@ def _basic_map(mid: str) -> dict:
 
 
 def _basic_scene(con, mid: str) -> dict:
-    row = con.execute("SELECT tokens, version FROM basic_map_scenes WHERE map_id=?", (mid,)).fetchone()
-    return {"tokens": db.jload(row["tokens"]), "version": row["version"]} if row else {"tokens": [], "version": 0}
+    row = con.execute("SELECT tokens, fixtures, version FROM basic_map_scenes WHERE map_id=?", (mid,)).fetchone()
+    if not row:
+        return {"tokens": [], "version": 0}
+    return {"tokens": db.jload(row["tokens"]), "fixtures": db.jload(row["fixtures"]), "version": row["version"]}
 
 
 def _write_basic_scene(con, mid: str, scene: dict) -> None:
-    con.execute("UPDATE basic_map_scenes SET tokens=?, version=? WHERE map_id=?",
-                (db.jdump(scene["tokens"]), scene["version"], mid))
+    con.execute("UPDATE basic_map_scenes SET tokens=?, fixtures=?, version=? WHERE map_id=?",
+                (db.jdump(scene["tokens"]), db.jdump(scene.get("fixtures", {})), scene["version"], mid))
+
+
+def _fixture_entries(map_data: dict, key: str) -> list[dict]:
+    if key == "doors":
+        return [wall for wall in map_data.get("steny") or [] if wall.get("typ") == "door"]
+    return [source for collection in ("svetla", "objekty")
+            for source in map_data.get(collection) or [] if not source.get("dmOnly")]
+
+
+def _public_scene(scene: dict, map_data: dict) -> dict:
+    fixtures = {}
+    for key, states in scene.get("fixtures", {}).items():
+        ids = {fixture.get("id") for fixture in _fixture_entries(map_data, key)}
+        public = {id_: state for id_, state in states.items() if id_ in ids}
+        if public:
+            fixtures[key] = public
+    return {**{key: scene[key] for key in ("tokens", "version")}, **({"fixtures": fixtures} if fixtures else {})}
+
+
+def _toggle_basic_fixture(scene: dict, map_data: dict, operation: BasicToggle) -> None:
+    key = "doors" if operation.op == "toggle-door" else "sources"
+    fixture = next((f for f in _fixture_entries(map_data, key) if f.get("id") == operation.id), None)
+    if fixture is None:
+        raise HTTPException(404, "Dveře nebo světlo na mapě nenalezeny")
+    if key == "sources" and "asset" in fixture:
+        manifest = ASSET_DIR / "assety.json"
+        assets = db.jload(manifest.read_text(encoding="utf-8"), {}) if manifest.is_file() else {}
+        asset = next((a for a in assets.get("assety", []) if a.get("id") == fixture["asset"]), {})
+        if not (fixture.get("light") or fixture.get("anim") or any(
+            asset.get(k) for k in ("prepinatelny", "light", "anim", "srcVyp")
+        )):
+            raise HTTPException(404, "Světlo na mapě nenalezeno")
+    states = scene.setdefault("fixtures", {}).setdefault(key, {})
+    default = bool(fixture.get("open")) if key == "doors" else fixture.get("zap") is not False
+    states[operation.id] = not states.get(operation.id, default)
 
 
 @router.get("/{mid}/zakladni/mapa")
@@ -180,9 +222,9 @@ def basic_map(mid: str, u: dict = Depends(security.user)):
 
 @router.get("/{mid}/zakladni")
 def basic_scene(mid: str, response: Response, u: dict = Depends(security.user)):
-    _basic_map(mid)
+    m = _basic_map(mid)
     response.headers["Cache-Control"] = "no-store"
-    return _basic_scene(db.connect(), mid)
+    return _public_scene(_basic_scene(db.connect(), mid), m)
 
 
 @router.post("/{mid}/zakladni")
@@ -209,6 +251,8 @@ async def update_basic_scene(mid: str, operation: BasicOperation, u: dict = Depe
             tokens.append(token)
         elif isinstance(operation, BasicReset):
             tokens.clear()
+        elif isinstance(operation, BasicToggle):
+            _toggle_basic_fixture(scene, m, operation)
         else:
             token = next((t for t in tokens if t["id"] == operation.id), None)
             if token is None:
@@ -228,8 +272,9 @@ async def update_basic_scene(mid: str, operation: BasicOperation, u: dict = Depe
                 token["terrain"] = terrain
         scene["version"] += 1
         _write_basic_scene(con, mid, scene)
-    await hub.broadcast(f"basic-map:{mid}", "tokens", scene)
-    return scene
+    public = _public_scene(scene, m)
+    await hub.broadcast(f"basic-map:{mid}", "tokens", public)
+    return public
 
 
 @router.post("")
@@ -268,7 +313,6 @@ async def update_map(mid: str, b: dict, u: dict = Depends(security.require("edit
         raise HTTPException(404, "mapa nenalezena")
     b = dict(b)
     b.pop("id", None)  # id se nemění
-    old_frame = (m.get("mrizka"), m.get("obrazek"), grid_offset(m))
     if "posunMrizky" in b:
         offset = b.pop("posunMrizky")
         if not isinstance(offset, list) or len(offset) != 2 or any(type(n) is not int for n in offset):
@@ -284,8 +328,7 @@ async def update_map(mid: str, b: dict, u: dict = Depends(security.require("edit
             m[k] = v
     _save(doc)
     _db_upsert(m)
-    if old_frame != (m.get("mrizka"), m.get("obrazek"), grid_offset(m)):
-        await hub.broadcast(f"basic-map:{mid}", "grid")
+    await hub.broadcast(f"basic-map:{mid}", "grid")
     return {"ok": True, "mapa": m}
 
 

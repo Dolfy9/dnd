@@ -5,13 +5,15 @@ import { migrateMap, type MapV2 } from "../../boj/model/mapV2";
 
 export type Cell = { x: number; y: number };
 export type BasicToken = { id: string; name: string; color: string; terrain: [number, number]; portrait?: string };
-type Scene = { tokens: BasicToken[]; version: number };
+export type FixtureOperation = { op: "toggle-door" | "toggle-source"; id: string };
+type Scene = { tokens: BasicToken[]; version: number; fixtures?: { doors?: Record<string, boolean>; sources?: Record<string, boolean> } };
 type Operation =
   | ({ op: "add"; name: string; color: string; portrait?: string } & Cell)
   | ({ op: "move"; id: string } & Cell)
   | { op: "rename"; id: string; name: string; color?: string; portrait?: string | null }
   | { op: "remove"; id: string }
-  | { op: "reset" };
+  | { op: "reset" }
+  | FixtureOperation;
 
 export function rulerDistance(a: Cell, b: Cell) {
   const squares = Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
@@ -94,6 +96,7 @@ export function useBasicScene(id: string) {
             refreshMap();
           } else if (m.event === "grid") {
             refreshMap();
+            refresh();
           } else if (m.event === "tokens" && Number.isInteger(m.data?.version) && Array.isArray(m.data?.tokens)) {
             client.setQueryData<Scene>(queryKey, current => nextScene(current, m.data));
           }
