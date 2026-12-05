@@ -194,22 +194,38 @@ def _public_scene(scene: dict, map_data: dict) -> dict:
     return {**{key: scene[key] for key in ("tokens", "version")}, **({"fixtures": fixtures} if fixtures else {})}
 
 
+def _source_group(entries: list[dict], fixture: dict) -> list[dict]:
+    manifest = ASSET_DIR / "assety.json"
+    assets = db.jload(manifest.read_text(encoding="utf-8"), {}) if manifest.is_file() else {}
+    by_id = {asset["id"]: asset for asset in assets.get("assety", [])}
+
+    def toggleable(source):
+        if "asset" not in source:
+            return True
+        asset = by_id.get(source["asset"], {})
+        return source.get("light") is not None or source.get("anim") or asset.get("light") is not None or any(
+            asset.get(k) for k in ("prepinatelny", "anim", "srcVyp")
+        )
+
+    if not toggleable(fixture):
+        raise HTTPException(404, "Světlo na mapě nenalezeno")
+    return [source for source in entries if (source.get("x"), source.get("y")) ==
+            (fixture.get("x"), fixture.get("y")) and toggleable(source)]
+
+
 def _toggle_basic_fixture(scene: dict, map_data: dict, operation: BasicToggle) -> None:
     key = "doors" if operation.op == "toggle-door" else "sources"
-    fixture = next((f for f in _fixture_entries(map_data, key) if f.get("id") == operation.id), None)
+    entries = _fixture_entries(map_data, key)
+    fixture = next((f for f in entries if f.get("id") == operation.id), None)
     if fixture is None:
         raise HTTPException(404, "Dveře nebo světlo na mapě nenalezeny")
-    if key == "sources" and "asset" in fixture:
-        manifest = ASSET_DIR / "assety.json"
-        assets = db.jload(manifest.read_text(encoding="utf-8"), {}) if manifest.is_file() else {}
-        asset = next((a for a in assets.get("assety", []) if a.get("id") == fixture["asset"]), {})
-        if not (fixture.get("light") or fixture.get("anim") or any(
-            asset.get(k) for k in ("prepinatelny", "light", "anim", "srcVyp")
-        )):
-            raise HTTPException(404, "Světlo na mapě nenalezeno")
     states = scene.setdefault("fixtures", {}).setdefault(key, {})
-    default = bool(fixture.get("open")) if key == "doors" else fixture.get("zap") is not False
-    states[operation.id] = not states.get(operation.id, default)
+    if key == "sources":
+        group = _source_group(entries, fixture)
+        on = not any(states.get(source["id"], source.get("zap") is not False) for source in group)
+        states.update({source["id"]: on for source in group})
+    else:
+        states[operation.id] = not states.get(operation.id, bool(fixture.get("open")))
 
 
 @router.get("/{mid}/zakladni/mapa")

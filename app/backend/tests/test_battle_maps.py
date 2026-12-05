@@ -206,6 +206,21 @@ def test_basic_token_portraits_use_the_existing_catalog(editor, player, tmp_map,
     assert "portrait" not in player.get(url).json()["tokens"][0]
 
 
+def test_basic_colocated_light_and_fire_toggle_as_one(editor, player, tmp_map):
+    url = f"/api/map/bojove/{tmp_map}"
+    light = {"id": "torch", "x": 2, "y": 1, "bright": 10, "dim": 5}
+    fire = {"id": "fire", "x": 2, "y": 1, "asset": "brasier", "w": 1, "h": 1, "anim": "ohen", "zap": False}
+    assert editor.put(url, json={"svetla": [light, {**light, "id": "other", "x": 3}],
+                                 "objekty": [fire, {**fire, "id": "private", "dmOnly": True}]}).status_code == 200
+    scene = f"{url}/zakladni"
+    assert player.post(scene, json={"op": "toggle-source", "id": "fire"}).json()["fixtures"]["sources"] == {
+        "torch": False, "fire": False,
+    }
+    assert player.post(scene, json={"op": "toggle-source", "id": "torch"}).json()["fixtures"]["sources"] == {
+        "torch": True, "fire": True,
+    }
+
+
 def test_basic_doors_and_lights_sync_without_exposing_private_fixtures(editor, player, tmp_map, monkeypatch):
     url = f"/api/map/bojove/{tmp_map}"
     scene = f"{url}/zakladni"

@@ -64,6 +64,12 @@ export default function BasicMapPage() {
   const visibleMap = useMemo(() => map && sourceMap(map, fixtures?.sources), [map, fixtures?.sources]);
   const doors = map?.steny?.filter(wall => wall.typ === "door") ?? [];
   const sources = [...(map?.svetla ?? []), ...(map?.objekty?.filter(o => toggleable(o, assets.data?.[o.asset])) ?? [])];
+  const sourceControls = new Map<string, { source: typeof sources[number]; on: boolean }>();
+  for (const source of sources) {
+    const key = `${source.x},${source.y}`;
+    const current = sourceControls.get(key);
+    sourceControls.set(key, { source: current?.source ?? source, on: !!current?.on || sourceOn(source, fixtures?.sources) });
+  }
   const grid = map?.mrizka ?? [];
   const width = (grid[0]?.length || 1) * PX, height = grid.length * PX;
   useEffect(() => { setCamera(FIT); }, [width, height]);
@@ -215,8 +221,7 @@ export default function BasicMapPage() {
               }
             }}><title>{label}</title></circle>;
         })}
-        {sources.map(source => {
-          const on = sourceOn(source, fixtures?.sources);
+        {[...sourceControls.values()].map(({ source, on }) => {
           const label = on ? "Zhasnout světlo" : "Rozsvítit světlo";
           return <g key={source.id} className="basic-fixture basic-source" data-basic-source={source.id} role="button"
             tabIndex={measure ? -1 : 0} aria-label={label} aria-pressed={on} transform={`translate(${source.x * PX},${source.y * PX})`}
