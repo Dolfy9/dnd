@@ -51,6 +51,10 @@ describe("stav bojové mapy", () => {
     await flush(() => { root = create(<Harness />); });
     await flush(() => doc.push(m => applyMapBackup(m, migrateMap(mapResponse.bojove_mapy[0].data))));
     expect(doc.map).not.toHaveProperty("obrazek");
+    await flush(doc.undo);
+    await flush(doc.save);
+    expect(mocks.put.mock.lastCall?.[1]).not.toHaveProperty("obrazek");
+    await flush(doc.redo);
     await flush(doc.save);
     expect(mocks.put).toHaveBeenLastCalledWith("/api/map/bojove/test", expect.objectContaining({ obrazek: null }));
     await flush(doc.undo);
@@ -59,6 +63,58 @@ describe("stav bojové mapy", () => {
     expect(mocks.put).toHaveBeenLastCalledWith("/api/map/bojove/test", expect.objectContaining({ obrazek: original.obrazek }));
     await flush(() => doc.push(m => applyMapBackup(m, migrateMap({ ...original, obrazek: "bojove/old.png" }))));
     expect(doc.map?.obrazek).toBe("bojove/old.png");
+  });
+
+  it.each([undefined, "bojove/old.png"])("does not overwrite a second tab's upload from a stale terrain edit (%s)", async previous => {
+    const original = { ...mapResponse.bojove_mapy[0].data, ...(previous ? { obrazek: previous } : {}) };
+    let server = { ...original };
+    mocks.get.mockImplementation(async () => ({ bojove_mapy: [{ id: "test", data: { ...server } }] }));
+    mocks.put.mockImplementation(async (_url, patch) => { server = { ...server, ...patch }; });
+    await flush(() => { root = create(<Harness />); });
+    await flush(() => doc.push(m => { m.mrizka = ["#.."]; }));
+    server.obrazek = "bojove/another-tab.png";
+    await flush(doc.save);
+    expect(mocks.put.mock.lastCall?.[1]).not.toHaveProperty("obrazek");
+    expect(server).toMatchObject({ mrizka: ["#.."], obrazek: "bojove/another-tab.png" });
+  });
+
+  it("preserves the current server background when restoring a stale terrain draft", async () => {
+    mocks.get.mockResolvedValue(mapResponse);
+    await flush(() => { root = create(<Harness />); });
+    await flush(() => doc.push(m => { m.mrizka = ["#.."]; }));
+    await flush(() => root.unmount());
+    const background = "bojove/another-tab.png";
+    mocks.get.mockResolvedValue({ bojove_mapy: [{ id: "test", data: { ...mapResponse.bojove_mapy[0].data, obrazek: background } }] });
+    await flush(() => { root = create(<Harness />); });
+    await flush(() => doc.restoreDraft(true));
+    expect(doc.map).toMatchObject({ mrizka: ["#.."], obrazek: background });
+    await flush(doc.save);
+    expect(mocks.put.mock.lastCall?.[1]).not.toHaveProperty("obrazek");
+  });
+
+  it("preserves an explicit backup background removal through draft restore", async () => {
+    const backup = mapResponse.bojove_mapy[0].data;
+    mocks.get.mockResolvedValue({ bojove_mapy: [{ id: "test", data: { ...backup, obrazek: "bojove/current.png" } }] });
+    await flush(() => { root = create(<Harness />); });
+    await flush(() => doc.push(m => applyMapBackup(m, migrateMap(backup))));
+    await flush(() => root.unmount());
+    await flush(() => { root = create(<Harness />); });
+    await flush(() => doc.restoreDraft(true));
+    expect(doc.map).not.toHaveProperty("obrazek");
+    await flush(doc.save);
+    expect(mocks.put.mock.lastCall?.[1]).toHaveProperty("obrazek", null);
+  });
+
+  it("can undo an upload that the server already persisted", async () => {
+    mocks.get.mockResolvedValue(mapResponse);
+    const background = "bojove/upload.png";
+    await flush(() => { root = create(<Harness />); });
+    await flush(() => doc.acceptUploadedBackground(background));
+    await flush(doc.save);
+    expect(mocks.put.mock.lastCall?.[1]).not.toHaveProperty("obrazek");
+    await flush(doc.undo);
+    await flush(doc.save);
+    expect(mocks.put.mock.lastCall?.[1]).toHaveProperty("obrazek", null);
   });
 
   it("nerozlišitelné načítání nahradí stavem chyby nebo nenalezené mapy a umí načíst znovu", async () => {

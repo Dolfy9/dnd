@@ -245,6 +245,19 @@ def test_clear_background_is_idempotent(editor, player, tmp_map):
         assert "obrazek" not in player.get(f"{url}/zakladni/mapa").json()
 
 
+def test_stale_terrain_save_keeps_background_uploaded_by_another_tab(editor, tmp_map):
+    url = f"/api/map/bojove/{tmp_map}"
+    stale = editor.get(f"{url}/zakladni/mapa").json()
+    assert "obrazek" not in stale
+    other_tab = TestClient(app)
+    uploaded = other_tab.post(f"{url}/obrazek", files={"file": ("map.png", b"\x89PNG", "image/png")})
+    assert uploaded.status_code == 200
+    save = editor.put(url, json={"mrizka": ["#.."]})
+    assert save.status_code == 200
+    assert save.json()["mapa"]["mrizka"] == ["#.."]
+    assert editor.get(f"{url}/zakladni/mapa").json()["obrazek"] == uploaded.json()["obrazek"]
+
+
 def test_player_filter(editor, player, tmp_map):
     mid = tmp_map
     editor.put(f"/api/map/bojove/{mid}", json={

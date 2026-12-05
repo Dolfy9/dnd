@@ -295,8 +295,8 @@ export default function EditorPage() {
   /* ---------- IO ---------- */
   const uploadImg = async (f: File) => {
     try {
-      const r = await upload<any>(`/api/map/bojove/${id}/obrazek`, f, f.name);
-      push((m) => { m.obrazek = r.obrazek; });
+      const r = await upload<{ obrazek: string }>(`/api/map/bojove/${id}/obrazek`, f, f.name);
+      doc.acceptUploadedBackground(r.obrazek);
       toast("Obrázek nahrán — kalibruj mřížku v záložce Mapa", "ok");
     } catch (e: any) { toast(String(e.message || e), "err"); }
   };
