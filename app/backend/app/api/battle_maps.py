@@ -117,7 +117,11 @@ class BasicRemove(BasicTokenId):
     op: Literal["remove"]
 
 
-BasicOperation = Annotated[BasicAdd | BasicMove | BasicRename | BasicRemove, Field(discriminator="op")]
+class BasicReset(BaseModel):
+    op: Literal["reset"]
+
+
+BasicOperation = Annotated[BasicAdd | BasicMove | BasicRename | BasicRemove | BasicReset, Field(discriminator="op")]
 
 
 def _basic_map(mid: str) -> dict:
@@ -169,6 +173,8 @@ async def update_basic_scene(mid: str, operation: BasicOperation, u: dict = Depe
             if len(tokens) >= 250:
                 raise HTTPException(409, "Mapa už má 250 žetonů")
             tokens.append({"id": uuid.uuid4().hex, "name": operation.name, "color": operation.color, "terrain": terrain})
+        elif isinstance(operation, BasicReset):
+            tokens.clear()
         else:
             token = next((t for t in tokens if t["id"] == operation.id), None)
             if token is None:

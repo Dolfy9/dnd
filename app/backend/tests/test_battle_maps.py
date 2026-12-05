@@ -172,6 +172,20 @@ def test_basic_scene_stops_broadcasting_to_revoked_session(editor, player, tmp_m
         con.commit()
 
 
+def test_reset_clears_tokens_and_syncs_the_shared_scene(editor, player, tmp_map, monkeypatch):
+    url = f"/api/map/bojove/{tmp_map}/zakladni"
+    assert editor.post(url, json={"op": "add", "name": "Stráž", "x": 0, "y": 0}).status_code == 200
+    monkeypatch.setattr(security, "get_user", lambda _token: {"role": "player"})
+    channel = f"basic-map:{tmp_map}"
+    with player.websocket_connect("/api/ws") as socket:
+        socket.send_json({"op": "sub", "channel": channel})
+        assert socket.receive_json()["event"] == "subscribed"
+        scene = editor.post(url, json={"op": "reset"}).json()
+        assert scene == {"tokens": [], "version": 2}
+        assert socket.receive_json() == {"channel": channel, "event": "tokens", "data": scene}
+    assert player.get(url).json() == scene
+
+
 def test_crop_and_undo_do_not_write_token_positions(editor, player, tmp_map, monkeypatch):
     url = f"/api/map/bojove/{tmp_map}"
     scene = f"{url}/zakladni"

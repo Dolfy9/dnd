@@ -36,6 +36,7 @@ export default function BasicMapPage() {
   const [measure, setMeasure] = useState(false);
   const [line, setLine] = useState<RulerLine>();
   const [dialog, setDialog] = useState<"add" | BasicToken>();
+  const [confirmReset, setConfirmReset] = useState(false);
   const [name, setName] = useState("");
   const [color, setColor] = useState("#356e8d");
   const [fullscreen, setFullscreen] = useState(false);
@@ -164,11 +165,15 @@ export default function BasicMapPage() {
       <Link className="me-btn" to={`/boj/mapa/${id}`}><ArrowLeft size={16} /> Zpět na mapu</Link>
       <div className="basic-map-title"><h1>{map?.nazev || "Bojová mapa"}</h1><small>Základní režim · sdílená mapa</small></div>
       <button className="me-btn" disabled={!query.data || !canUseMap || mutation.isPending} onClick={() => openDialog("add")}><Plus size={16} /> Přidat žeton</button>
+      <button className="me-btn" disabled={!tokens.length || mutation.isPending} onClick={() => {
+        mutation.reset();
+        setConfirmReset(true);
+      }}>Resetovat</button>
       <button className="me-btn" aria-pressed={measure} onClick={() => { setMeasure(!measure); setLine(undefined); }}><Ruler size={16} /> Měřit</button>
       <button className="me-btn" onClick={() => void toggleFullscreen()}><Maximize size={16} /> Celá obrazovka</button>
     </header>
     {fullscreen && <button className="me-btn basic-map-exit" onClick={() => void toggleFullscreen()}><Minimize size={16} /> Ukončit celou obrazovku</button>}
-    {(displayError || (saveError && !dialog)) && <p className="basic-map-message" role="alert">{displayError || saveError}</p>}
+    {(displayError || (saveError && !dialog && !confirmReset)) && <p className="basic-map-message" role="alert">{displayError || saveError}</p>}
     <div className="basic-map-stage" ref={stage}>
       {map && canUseMap && ready && <MapPreview map={map} staticLighting surface={{
         className: `me-map-preview basic-map-surface${measure ? " measuring" : ""}${panning ? " panning" : ""}`,
@@ -222,6 +227,20 @@ export default function BasicMapPage() {
           onClick={() => openDialog(token)}>{token.name}</button></li>)}</ul>
       </details>}
     </footer>
+    {confirmReset && <EditorDialog title="Resetovat žetony" initialFocus="[data-cancel]"
+      onClose={() => { if (!mutation.isPending) setConfirmReset(false); }}>
+      <div className="basic-map-form">
+        <p>Odebrat všechny žetony z této sdílené mapy? Tuto změnu nelze vrátit.</p>
+        {saveError && <p role="alert">{saveError}</p>}
+        <div>
+          <button className="me-btn" data-cancel disabled={mutation.isPending} onClick={() => setConfirmReset(false)}>Zrušit</button>
+          <button className="me-btn primary" disabled={mutation.isPending} onClick={() =>
+            mutation.mutate({ op: "reset" }, { onSuccess: () => { setConfirmReset(false); setLine(undefined); } })}>
+            {mutation.isPending ? "Ukládám…" : "Odebrat všechny žetony"}
+          </button>
+        </div>
+      </div>
+    </EditorDialog>}
     {dialog && <EditorDialog title={dialog === "add" ? "Přidat žeton" : "Upravit žeton"} onClose={() => { if (!mutation.isPending) setDialog(undefined); }}>
       <form className="basic-map-form" onSubmit={e => {
         e.preventDefault();

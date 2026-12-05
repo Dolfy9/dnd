@@ -10,7 +10,8 @@ type Operation =
   | ({ op: "add"; name: string; color: string } & Cell)
   | ({ op: "move"; id: string } & Cell)
   | { op: "rename"; id: string; name: string }
-  | { op: "remove"; id: string };
+  | { op: "remove"; id: string }
+  | { op: "reset" };
 
 export function rulerDistance(a: Cell, b: Cell) {
   const squares = Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
