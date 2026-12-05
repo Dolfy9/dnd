@@ -221,6 +221,30 @@ def test_basic_colocated_light_and_fire_toggle_as_one(editor, player, tmp_map):
     }
 
 
+def test_basic_environment_is_dm_only_persisted_and_shared(editor, player, tmp_map, monkeypatch):
+    url = f"/api/map/bojove/{tmp_map}/zakladni"
+    weather = {"op": "set-weather", "weather": "dest"}
+    daytime = {"op": "set-daytime", "daytime": "night"}
+    assert player.post(url, json=weather).status_code == 403
+    assert player.post(url, json=daytime).status_code == 403
+    assert editor.post(url, json={**weather, "weather": "unknown"}).status_code == 422
+    assert player.get(url).json() == {"tokens": [], "version": 0}
+    monkeypatch.setattr(security, "get_user", lambda _token: {"role": "player"})
+    channel = f"basic-map:{tmp_map}"
+    with player.websocket_connect("/api/ws") as socket:
+        socket.send_json({"op": "sub", "channel": channel})
+        assert socket.receive_json()["event"] == "subscribed"
+        for operation, expected in [(weather, {"weather": "dest"}), (daytime, {"weather": "dest", "daytime": "night"})]:
+            scene = editor.post(url, json=operation).json()
+            assert scene["environment"] == expected
+            assert socket.receive_json() == {"channel": channel, "event": "tokens", "data": scene}
+    assert player.get(url).json() == scene
+    assert editor.post(url, json={**weather, "weather": ""}).json()["environment"] == {"weather": "", "daytime": "night"}
+    assert editor.post(url, json={"op": "reset"}).json()["environment"] == {"weather": "", "daytime": "night"}
+    assert editor.post(url, json={**weather, "weather": None}).json()["environment"] == {"daytime": "night"}
+    assert "environment" not in editor.post(url, json={**daytime, "daytime": None}).json()
+
+
 def test_basic_locked_door_requires_explicit_dm_unlock(editor, player, tmp_map):
     url = f"/api/map/bojove/{tmp_map}"
     door = {"id": "lock", "typ": "door", "a": [1, 0], "b": [1, 1], "locked": True}

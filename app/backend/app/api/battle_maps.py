@@ -155,7 +155,20 @@ class BasicToggle(BaseModel):
     id: Annotated[str, StringConstraints(min_length=1, max_length=160)]
 
 
-BasicOperation = Annotated[BasicAdd | BasicMove | BasicRename | BasicRemove | BasicReset | BasicToggle, Field(discriminator="op")]
+class BasicWeather(BaseModel):
+    op: Literal["set-weather"]
+    weather: Literal["", "dest", "bourka", "snih", "mlha", "popel", "vanice"] | None
+
+
+class BasicDaytime(BaseModel):
+    op: Literal["set-daytime"]
+    daytime: Literal["day", "dusk", "night"] | None
+
+
+BasicOperation = Annotated[
+    BasicAdd | BasicMove | BasicRename | BasicRemove | BasicReset | BasicToggle | BasicWeather | BasicDaytime,
+    Field(discriminator="op"),
+]
 
 
 def _basic_map(mid: str) -> dict:
@@ -166,15 +179,17 @@ def _basic_map(mid: str) -> dict:
 
 
 def _basic_scene(con, mid: str) -> dict:
-    row = con.execute("SELECT tokens, fixtures, version FROM basic_map_scenes WHERE map_id=?", (mid,)).fetchone()
+    row = con.execute("SELECT tokens, fixtures, environment, version FROM basic_map_scenes WHERE map_id=?", (mid,)).fetchone()
     if not row:
         return {"tokens": [], "version": 0}
-    return {"tokens": db.jload(row["tokens"]), "fixtures": db.jload(row["fixtures"]), "version": row["version"]}
+    return {"tokens": db.jload(row["tokens"]), "fixtures": db.jload(row["fixtures"]),
+            "environment": db.jload(row["environment"]), "version": row["version"]}
 
 
 def _write_basic_scene(con, mid: str, scene: dict) -> None:
-    con.execute("UPDATE basic_map_scenes SET tokens=?, fixtures=?, version=? WHERE map_id=?",
-                (db.jdump(scene["tokens"]), db.jdump(scene.get("fixtures", {})), scene["version"], mid))
+    con.execute("UPDATE basic_map_scenes SET tokens=?, fixtures=?, environment=?, version=? WHERE map_id=?",
+                (db.jdump(scene["tokens"]), db.jdump(scene.get("fixtures", {})),
+                 db.jdump(scene.get("environment", {})), scene["version"], mid))
 
 
 def _fixture_entries(map_data: dict, key: str) -> list[dict]:
@@ -191,7 +206,12 @@ def _public_scene(scene: dict, map_data: dict) -> dict:
         public = {id_: state for id_, state in states.items() if id_ in ids}
         if public:
             fixtures[key] = public
-    return {**{key: scene[key] for key in ("tokens", "version")}, **({"fixtures": fixtures} if fixtures else {})}
+    public = {key: scene[key] for key in ("tokens", "version")}
+    if fixtures:
+        public["fixtures"] = fixtures
+    if scene.get("environment"):
+        public["environment"] = scene["environment"]
+    return public
 
 
 def _source_group(entries: list[dict], fixture: dict) -> list[dict]:
@@ -279,6 +299,14 @@ async def update_basic_scene(mid: str, operation: BasicOperation, u: dict = Depe
             tokens.clear()
         elif isinstance(operation, BasicToggle):
             _toggle_basic_fixture(scene, m, operation, u)
+        elif isinstance(operation, (BasicWeather, BasicDaytime)):
+            if not security.can_edit(u):
+                raise HTTPException(403, "Počasí a denní dobu může měnit jen PJ")
+            key, value = ("weather", operation.weather) if isinstance(operation, BasicWeather) else ("daytime", operation.daytime)
+            if value is None:
+                scene["environment"].pop(key, None)
+            else:
+                scene["environment"][key] = value
         else:
             token = next((t for t in tokens if t["id"] == operation.id), None)
             if token is None:

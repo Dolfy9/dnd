@@ -105,6 +105,7 @@ CREATE TABLE IF NOT EXISTS basic_map_scenes (
   map_id TEXT PRIMARY KEY,
   tokens TEXT NOT NULL DEFAULT '[]',
   fixtures TEXT NOT NULL DEFAULT '{}',
+  environment TEXT NOT NULL DEFAULT '{}',
   version INTEGER NOT NULL DEFAULT 0
 );
 
@@ -222,8 +223,10 @@ def init_schema() -> None:
     row = con.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone()
     if not row:
         con.execute("INSERT INTO meta(key,value) VALUES('schema_version',?)", (str(SCHEMA_VERSION),))
-    if not any(column["name"] == "fixtures" for column in con.execute("PRAGMA table_info(basic_map_scenes)")):
-        con.execute("ALTER TABLE basic_map_scenes ADD COLUMN fixtures TEXT NOT NULL DEFAULT '{}'")
+    columns = {column["name"] for column in con.execute("PRAGMA table_info(basic_map_scenes)")}
+    for column in ("fixtures", "environment"):
+        if column not in columns:
+            con.execute(f"ALTER TABLE basic_map_scenes ADD COLUMN {column} TEXT NOT NULL DEFAULT '{{}}'")
     _migrate_basic_token_anchors(con)
     con.commit()
 
