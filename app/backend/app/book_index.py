@@ -16,6 +16,9 @@ def entries(kind: str) -> tuple[dict, ...]:
         return ()
     path = ROOT / "web/assets/index2024" / f"{FILES[kind]}.json"
     rows = json.loads(path.read_text(encoding="utf-8"))
+    if kind == "item":
+        for filename in ("predmety-doplnky.json", "predmety-knihy.json"):
+            rows.extend(json.loads(path.with_name(filename).read_text(encoding="utf-8")))
     if kind == "class":
         details = json.loads(path.with_name("povolani-detaily.json").read_text(encoding="utf-8"))
         features = json.loads(path.with_name("povolani-schopnosti.json").read_text(encoding="utf-8"))

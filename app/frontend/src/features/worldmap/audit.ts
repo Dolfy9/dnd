@@ -1,8 +1,9 @@
 import type { WorldPlace } from "./places";
+import { validateLines } from "../../../../../web/assets/svet_topology.js";
 
 export type Point = [number, number];
 export type Territory = { nazev: string; body?: Point[][]; pas?: (Point[] | Point[][])[]; pozn?: string; _uzemi?: string; barva?: string };
-export type WorldLine = { body: Point[]; id?: string; typ?: string; pozn?: string; navrh?: boolean; carkovana?: boolean };
+export type WorldLine = { body: Point[]; id?: string; typ?: string; pozn?: string; navrh?: boolean; carkovana?: boolean; sirka?: number };
 export type Border = WorldLine & { junctionStart?: string; junctionEnd?: string };
 export type Area = { typ: string; body: Point[]; zdroj?: string; stetec?: boolean };
 export type WorldSymbol = { typ: string; pozn?: string; x: number; y: number; id?: string; vrstva?: string; m?: number; rot?: number; zrcadlo?: boolean;
@@ -31,6 +32,33 @@ export function ringContains(ring: Point[], [x, y]: Point) {
     if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
   }
   return inside;
+}
+
+export function territoryRings(z: Territory): Point[][] {
+  if (Array.isArray(z.body) && z.body.length) return z.body;
+  const out: Point[][] = [];
+  for (const group of z.pas ?? []) {
+    if (!Array.isArray(group)) continue;
+    const ring = typeof group[0]?.[0] === "number" ? group as Point[] : (group as Point[][])[0];
+    if (Array.isArray(ring) && ring.length >= 3) out.push(ring);
+  }
+  return out;
+}
+
+export function territoryAt(zones: Territory[], point: Point) {
+  return zones.find(z => territoryRings(z).reduce((inside, ring) => inside !== ringContains(ring, point), false));
+}
+
+export function validateTerritoryContours(zones: Territory[], base: Territory[]) {
+  for (const [i, zone] of zones.entries()) {
+    const rings = territoryRings(zone), original = territoryRings(base[i] ?? zone);
+    for (const [r, ring] of rings.entries()) {
+      if (base[i] && ring === original[r]) continue;
+      if (new Set(ring.map(p => p.join(","))).size < 3 || validateLines([{ body: [...ring, ring[0]] }], [], false)) {
+        return `Obrys území se kříží nebo je neplatný: ${zone.nazev} (${r + 1}. prstenec).`;
+      }
+    }
+  }
 }
 
 const countryByLore: Record<string, string> = {

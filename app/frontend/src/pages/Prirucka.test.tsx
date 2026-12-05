@@ -1,13 +1,50 @@
 import { act, create } from "react-test-renderer";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { afterEach, expect, it, vi } from "vitest";
 import Prirucka from "./Prirucka";
 
 vi.mock("@tanstack/react-query", () => ({ useQuery: vi.fn() }));
-vi.mock("../store", () => ({ useApp: () => null, isEditor: () => false }));
+vi.mock("../store", () => ({ useApp: () => null, canEditInView: () => false }));
 
-afterEach(() => { vi.useRealTimers(); vi.clearAllMocks(); });
+afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); vi.clearAllMocks(); });
+
+it("opens previously saved Tasha notes with Legacy enabled", () => {
+  const notes = "mont-prirucka-anon-poznamky";
+  const section = "/prirucka/tcoe/podtridy";
+  vi.stubGlobal("localStorage", { getItem: (key: string) => key === notes ? JSON.stringify({ [section]: "Moje poznámka" }) : null });
+  vi.mocked(useQuery).mockReturnValue({ data: { kapitoly: [] } } as ReturnType<typeof useQuery>);
+  let tree!: ReturnType<typeof create>;
+  try {
+    act(() => { tree = create(<MemoryRouter initialEntries={["/prirucka"]}>
+      <Prirucka />
+    </MemoryRouter>); });
+    expect(tree.root.findAllByType("a").map(a => a.props.href)).toContain(section + "?legacy=true");
+  } finally {
+    act(() => tree?.unmount());
+  }
+});
+
+it("returns to the handbook cover when disabling Legacy in Tasha's chapter", () => {
+  vi.mocked(useQuery).mockImplementation(({ queryKey }) => ({
+    data: queryKey[0] === "prirucka-toc" ? { kapitoly: [] } : {
+      kapitola: { nazev: "Tasha" }, sekce: { nazev: "Podtřídy", typ: "legacy" }, toc: [], html: "",
+    },
+  }) as ReturnType<typeof useQuery>);
+  function Location() {
+    const { pathname, search } = useLocation();
+    return <output>{pathname + search}</output>;
+  }
+  let tree!: ReturnType<typeof create>;
+  act(() => { tree = create(<MemoryRouter initialEntries={["/prirucka/tcoe/podtridy?legacy=true"]}>
+    <Location />
+    <Routes><Route path="/prirucka/:kap?/:sek?" element={<Prirucka />} /></Routes>
+  </MemoryRouter>); });
+  const legacy = tree.root.findByProps({ type: "checkbox", checked: true });
+  act(() => legacy.props.onChange({ target: { checked: false } }));
+  expect(tree.root.findByType("output").children).toEqual(["/prirucka"]);
+  act(() => tree.unmount());
+});
 
 it("marks a book-only animal in the handbook cards", () => {
   const image = "/repo/web/assets/srd/obrazky/bestiar/Netvor_Giant_Squid.webp";

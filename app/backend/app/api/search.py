@@ -86,10 +86,12 @@ def search(q: str = "", scope: str = "", limit: int = 12,
     # --- knihovna pravidel ---
     try:
         rows = con.execute(
-            "SELECT kind,key,name,snippet(rules_fts,3,'','','…',10) s FROM rules_fts"
-            " WHERE rules_fts MATCH ? LIMIT ?", (fq, limit)).fetchall()
+            "SELECT f.kind,f.key,f.name,snippet(rules_fts,3,'','','…',10) s FROM rules_fts f"
+            " JOIN rules r ON r.kind=f.kind AND r.key=f.key"
+            " WHERE rules_fts MATCH ? AND COALESCE(json_extract(r.data,'$.legacy'),0)=0 LIMIT ?", (fq, limit)).fetchall()
     except Exception:
-        rows = con.execute("SELECT kind,key,name,'' s FROM rules WHERE name LIKE ? LIMIT ?",
+        rows = con.execute("SELECT kind,key,name,'' s FROM rules WHERE name LIKE ?"
+                           " AND COALESCE(json_extract(data,'$.legacy'),0)=0 LIMIT ?",
                            (like, limit)).fetchall()
     for r in rows:
         groups["Knihovna pravidel"].append({"kind": r["kind"], "kind_label": _KIND_LABELS.get(r["kind"], r["kind"]),

@@ -13,7 +13,7 @@ from typing import Optional
 
 from fastapi import WebSocket
 
-from . import db
+from . import config, db, security
 
 log = logging.getLogger("montelien.ws")
 
@@ -52,6 +52,10 @@ class Hub:
             targets = list(self._subs.get(channel, ()))
         for ws in targets:
             try:
+                if channel.startswith("basic-map:") and not security.get_user(ws.cookies.get(config.COOKIE_NAME)):
+                    await self.disconnect(ws)
+                    await ws.close(code=4401)
+                    continue
                 await ws.send_text(msg)
             except Exception:
                 await self.disconnect(ws)

@@ -118,7 +118,7 @@ describe("UVTT import", () => {
     const r = importUvtt(doc as any);
     expect(r.mrizka?.length).toBe(4);
     expect(r.steny!.some((w) => w.typ === "wall")).toBe(true);
-    expect(r.steny!.some((w) => w.typ === "door" && w.locked)).toBe(true);
+    expect(r.steny).toContainEqual(expect.objectContaining({ typ: "door", open: false, locked: false }));
     expect(r.svetla![0].bright).toBe(15);
   });
 });

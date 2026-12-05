@@ -7,7 +7,7 @@ import {
   ImagePlus, UserRound, Scroll, Book, Package, Link2,
 } from "lucide-react";
 import { get, del, post, put, upload } from "../api";
-import { useApp, isEditor } from "../store";
+import { canEditInView, useApp } from "../store";
 import EntityForm from "../components/EntityForm";
 import EntityPicker, { useEntityIndex } from "../components/EntityPicker";
 import Markdown from "../components/Markdown";
@@ -81,8 +81,7 @@ function EntCard({ path, label, icon: Icon, img, ph, onRemove }:
 export default function KampanDetail() {
   const params = useParams();
   const id = params["*"] || "";
-  const { user } = useApp();
-  const editor = isEditor(user);
+  const editor = useApp(canEditInView);
   const nav = useNavigate();
   const qc = useQueryClient();
   const [tab, setTab] = useState<Tab>("prehled");

@@ -76,6 +76,7 @@ def item_price(name: str, data: dict) -> dict:
     consumable = (
         data.get("kategorie") in {"Potion", "Ammunition", "Scroll"}
         or name.startswith(("Ammunition ", "Feather Token (", "Oil of "))
+        or name.endswith(" Ammunition")
         or name in CONSUMABLES
     )
     value = RARITY_VALUES[rarity]

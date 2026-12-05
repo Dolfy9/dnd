@@ -143,13 +143,15 @@ type CollectionProps<T> = {
   pageSize?: number; loading?: boolean; error?: string;
   category?: CatalogCategory<T>;
   showRegardless?: (item: T) => boolean;
+  searchText?: string;
+  resetSearch?: () => void;
 };
 
 export default function CatalogView<T>(props: CollectionProps<T>) {
   return <Collection key={props.storageKey} {...props} />;
 }
 
-function Collection<T>({ storageKey, items, columns, describe, pageSize = 50, loading, error, category, showRegardless }: CollectionProps<T>) {
+function Collection<T>({ storageKey, items, columns, describe, pageSize = 50, loading, error, category, showRegardless, searchText, resetSearch }: CollectionProps<T>) {
   const navigate = useNavigate();
   const key = storageKey === "katalog:druhy" ? "druhy-view" : `catalog-view:${storageKey}`;
   const [view, setView] = useState(() => {
@@ -170,6 +172,7 @@ function Collection<T>({ storageKey, items, columns, describe, pageSize = 50, lo
     } catch { return ""; }
   });
   const [rarity, setRarity] = useState("");
+  const activeFilters = [scope === "magic" ? "Magické předměty" : scope === "mundane" ? "Běžná výbava" : "", selected, rarity].filter(Boolean);
   const categoryId = (label: string) => label.trim().toLowerCase();
   const selectedId = categoryId(selected);
   const [pagination, setPagination] = useState({ items, page: 1 });
@@ -262,7 +265,14 @@ function Collection<T>({ storageKey, items, columns, describe, pageSize = 50, lo
     </div>
     {error ? <p className="p-4 text-red-400" role="alert">{error}</p>
       : loading ? <p className="p-4" role="status">Načítám…</p>
-      : !rows.length ? <p className="p-4 text-[var(--ink-3)]">Nic nenalezeno.</p>
+      : !rows.length ? <div className="p-4 text-[var(--ink-3)]">
+        <p role="status">{searchText ? `Nic nenalezeno pro „${searchText}“.` : "Nic nenalezeno."}{activeFilters.length > 0 && ` Filtry: ${activeFilters.join(", ")}.`}</p>
+        {searchText && resetSearch && <button className="btn mt-2 mr-2" onClick={resetSearch}>Vymazat dotaz</button>}
+        {(selected || scope || rarity) && <button className="btn mt-2" onClick={() => {
+          selectCategory(""); setScope(""); setRarity(""); resetSearch?.();
+          try { localStorage.removeItem(scopeKey); } catch { /* soukromé prohlížení */ }
+        }}>Zrušit všechny filtry</button>}
+      </div>
       : view === "cards" ? <div className="catalog-grid">
         {rows.map(row => { const entry = describe(row); return <Card key={entry.id} row={row} entry={entry} columns={columns} />; })}
       </div> : <div className="card catalog-table-scroll" role="region" aria-label="Tabulka katalogu" tabIndex={0}>

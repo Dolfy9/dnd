@@ -12,11 +12,13 @@ from fractions import Fraction
 from functools import lru_cache
 from urllib.parse import quote
 
+import markdown
 from markdown.extensions.toc import slugify_unicode, unique
 
 from . import book_index, db, render
 from .config import ROOT
 from .catalog_images import rule_images
+from .ingest import tcoe_pdf
 from .item_aliases import ITEM_ALIASES
 from .item_prices import item_price, price_label
 
@@ -61,8 +63,8 @@ def esc(s) -> str:
     return H.escape(str(s if s is not None else ""), quote=False)
 
 
-def allowed(d: dict) -> bool:
-    return not d.get("legacy")
+def allowed(d: dict, legacy: bool = False) -> bool:
+    return legacy or not d.get("legacy")
 
 
 # ---------- text → HTML ----------
@@ -125,6 +127,14 @@ def txt(t, lang: str = "cs", translate: bool = True) -> str:
     return "".join(out)
 
 
+def _item_text(text) -> str:
+    source = _CTRL.sub("", str(text or "").replace("\r\n", "\n").replace("\r", "\n"))
+    source = source.replace("&", "&amp;").replace("<", "&lt;")
+    source = re.sub(r"(?m)^(>[^\n|]+)\n(?=>[ \t]*\|[^\n]+\n>[ \t]*\|[ \t]*:?-)", r"\1\n>\n", source)
+    source = re.sub(r"(?m)^(Table:[^\n]+)\n(?=[ \t]*\|[^\n]+\n[ \t]*\|[ \t]*:?-)", r"\1\n\n", source)
+    return markdown.markdown(source, extensions=["tables", "nl2br"])
+
+
 def _props(pairs) -> str:
     rows = [f"<b>{esc(k)}:</b> {esc(v)}" for k, v in pairs if v not in (None, "", [], {})]
     return f'<p class="pr-props">{"<br>".join(rows)}</p>' if rows else ""
@@ -153,22 +163,22 @@ def _num(v):
 
 # ---------- data z rules ----------
 
-def _rows(kind: str) -> list[tuple[str, str, dict]]:
+def _rows(kind: str, legacy: bool = False) -> list[tuple[str, str, dict]]:
     out = []
     for r in db.connect().execute("SELECT key,name,data FROM rules WHERE kind=? ORDER BY name", (kind,)):
         d = db.jload(r["data"]) or {}
-        if allowed(d):
+        if allowed(d, legacy):
             if kind == "item":
                 d = item_price(r["name"], d)
             out.append((r["key"], r["name"], d))
     if kind in ("monster", "class"):
-        existing = {book_index.name_key(name) for _, name, _ in out}
+        existing = {book_index.name_key(name) for _, name, d in out if allowed(d)}
         out.extend(row for row in book_index.rows(kind) if book_index.name_key(row[1]) not in existing)
         out.sort(key=lambda row: row[1].casefold())
     return out
 
 
-def _row(kind: str, key: str):
+def _row(kind: str, key: str, legacy: bool = False):
     r = db.connect().execute("SELECT key,name,data FROM rules WHERE kind=? AND key=?", (kind, key)).fetchone()
     if not r:
         if kind in ("monster", "class"):
@@ -177,7 +187,7 @@ def _row(kind: str, key: str):
     d = db.jload(r["data"]) or {}
     if kind == "item":
         d = item_price(r["name"], d)
-    return (r["key"], r["name"], d) if allowed(d) else None
+    return (r["key"], r["name"], d) if allowed(d, legacy) else None
 
 
 def _split(v) -> list[str]:
@@ -242,6 +252,8 @@ def _meta(kind: str, name: str, d: dict) -> dict:
         m.update(stitek=_glossary_tag(name, d) or "—")
     if d.get("index_knihy"):
         m["index_knihy"] = True
+    if d.get("legacy"):
+        m["legacy"] = True
     return m
 
 
@@ -273,16 +285,17 @@ def _matches(kind: str, name: str, d: dict, vyber: dict | None) -> bool:
     return all(value(field) in vals for field, vals in (vyber or {}).items())
 
 
-def polozky(kind: str, vyber: dict | None = None) -> list[dict]:
+def polozky(kind: str, vyber: dict | None = None, legacy: bool = False) -> list[dict]:
     out = []
-    for key, name, d in _rows(kind):
+    rows = _rows(kind, legacy=True) if legacy else _rows(kind)
+    for key, name, d in rows:
         if not _matches(kind, name, d, vyber):
             continue
         out.append({"kind": kind, "key": key, "name": name, "podtitul": _podtitul(kind, d),
                     "zdroj": d.get("zdroj") or "", "treti_strana": bool(d.get("treti_strana")),
                     "vlastni": bool(d.get("vlastni")), "stranka": d.get("stranka"), "meta": _meta(kind, name, d),
                     "nahledy": rule_images(kind, key, d),
-                    "url": _url("povolani", slug(key)) if kind == "class" else None})
+                    "url": _url("povolani", slug(key)) if kind == "class" and allowed(d) else None})
     return out
 
 
@@ -396,6 +409,17 @@ def _index_class_html(d: dict, lang: str) -> str:
 
 
 def detail_html(kind: str, d: dict, lang: str = "cs") -> str:
+    if d.get("kniha") == tcoe_pdf.BOOK:
+        pages = d["pdf_strany"]
+        page, last = pages
+        span = str(d["strana"]) if page == last else f"{d['strana']}–{last - 1}"
+        source = f"<p><strong>{esc(d['zdroj'])}</strong> · Legacy · str. {esc(span)}</p>"
+        pdf = (f'<p><a href="/api/prirucka/legacy/tcoe.pdf#page={page}" target="_blank" rel="noopener">'
+               "Otevřít stranu v místním PDF ↗</a></p>")
+        features = d.get("rysy") or {}
+        outline = ("<ul>" + "".join(f"<li>{esc(name)} – úroveň {esc(row['uroven'])}</li>"
+                                   for name, row in features.items()) + "</ul>") if features else ""
+        return source + pdf + outline + f'<pre class="pr-pdf-text">{esc(d["text"])}</pre>'
     loc = lambda: d.get("cs") if lang == "cs" and d.get("cs") else d.get("text", "")
     if kind == "class" and d.get("index_knihy"):
         return _index_class_html(d, lang)
@@ -420,7 +444,7 @@ def detail_html(kind: str, d: dict, lang: str = "cs") -> str:
         att = d.get("attunement") not in (None, "", "False", False)
         return (_props([("Category", d.get("kategorie")), ("Cost" if lang == "en" else "Cena", price_label(d, lang)),
                         ("Weight", f"{d['vaha']} lb." if d.get("vaha") else ""), ("Attunement", "yes" if att else "")])
-                + txt(d.get("text"), lang))
+                + _item_text(d.get("text")))
     if kind == "monster":
         if d.get("index_knihy"):
             label = "Full text in book" if lang == "en" else "Plný text v knize"
@@ -434,8 +458,8 @@ def detail_html(kind: str, d: dict, lang: str = "cs") -> str:
     return txt(d.get("text"), lang)
 
 
-def polozka(kind: str, key: str, lang: str = "cs") -> dict | None:
-    r = _row(kind, key)
+def polozka(kind: str, key: str, lang: str = "cs", legacy: bool = False) -> dict | None:
+    r = _row(kind, key, legacy)
     if not r:
         return None
     key, name, d = r
@@ -490,20 +514,28 @@ def _expand(sek: dict) -> list[dict]:
     return [sek]
 
 
-def struktura() -> list[dict]:
+def struktura(legacy: bool = False) -> list[dict]:
     kap = _j(A / "srd" / "prirucka.json", {}).get("kapitoly", [])
-    return [{**k, "sekce": [s for sek in k["sekce"] for s in _expand(sek)]} for k in kap]
+    chapters = [{**k, "sekce": [s for sek in k["sekce"] for s in _expand(sek)]} for k in kap]
+    if legacy and db.connect().execute(
+        "SELECT 1 FROM rules WHERE json_extract(data,'$.kniha')=? LIMIT 1", (tcoe_pdf.BOOK,)
+    ).fetchone():
+        chapters.append({"id": tcoe_pdf.BOOK, "nazev": tcoe_pdf.SOURCE + " · Legacy", "sekce": [
+            {"id": group, "nazev": cs, "en": en, "typ": "legacy", "zdroj": tcoe_pdf.SOURCE,
+             "rules": ("species", "glossary") if kind == "all" else (kind,)}
+            for group, (cs, en, kind) in tcoe_pdf.SECTIONS.items()]})
+    return chapters
 
 
 def _kap_head(k: dict) -> dict:
     return {x: k.get(x) for x in ("id", "nazev", "en", "cislo", "priloha")}
 
 
-def obsah() -> dict:
+def obsah(legacy: bool = False) -> dict:
     return {"kapitoly": [{**_kap_head(k), "sekce": [
         {x: s.get(x) for x in ("id", "nazev", "en", "typ", "treti_strana", "trida", "index_knihy") if s.get(x) is not None} for s in k["sekce"]],
         **({"prehled": _PREHLED_TRID} if k["id"] == "povolani" else {})}
-        for k in struktura()]}
+        for k in struktura(legacy)]}
 
 
 def _url(kap: str, sek: str, anchor: str = "") -> str:
@@ -589,7 +621,7 @@ def presmerovani(chapter: str, anchor: str) -> str:
     return _url(kap, first["id"])
 
 
-def hledat(q: str, offset: int = 0, lang: str = "cs") -> dict:
+def hledat(q: str, offset: int = 0, lang: str = "cs", legacy: bool = False) -> dict:
     query = " ".join(_fold(q).split())
     if len(query) < 2:
         return {"items": [], "total": 0}
@@ -608,7 +640,7 @@ def hledat(q: str, offset: int = 0, lang: str = "cs") -> dict:
         if rank:
             matches.append((rank, {"url": url, "nazev": title, "kontext": context}))
 
-    for k in struktura():
+    for k in struktura(legacy):
         for s in k["sekce"]:
             kap, sek = k["id"], s["id"]
             context = k["nazev"]
@@ -619,6 +651,15 @@ def hledat(q: str, offset: int = 0, lang: str = "cs") -> dict:
                 if cl:
                     text += " " + _search_text(cl[2], dictionaries.get("rules", {}))
             add(_url(kap, sek), s["nazev"], context, text, s.get("nazev_cs", ""))
+            if s["typ"] == "legacy":
+                for kind in s["rules"]:
+                    key = f"legacy:{kind}"
+                    if key not in rows:
+                        rows[key] = _rows(kind, legacy=True)
+                    for id_, name, data in rows[key]:
+                        if data.get("kniha") == tcoe_pdf.BOOK and data.get("oddil") == sek:
+                            add(_url(kap, sek, "i-" + id_), name, context, _search_text(data, {}))
+                continue
             for anchor, title, text in parts[1:]:
                 add(_url(kap, sek, anchor), title, f"{context} · {s['nazev']}", text)
             if s["typ"] == "seznamy_kouzel":
@@ -997,8 +1038,8 @@ def _seznamy_kouzel(by: dict[str, dict[int, list[tuple[str, str]]]]) -> str:
     return out
 
 
-def sekce(kap_id: str, sek_id: str, lang: str = "cs") -> dict | None:
-    st = struktura()
+def sekce(kap_id: str, sek_id: str, lang: str = "cs", legacy: bool = False) -> dict | None:
+    st = struktura(legacy)
     flat = [(k, s) for k in st for s in ([_PREHLED_TRID, *k["sekce"]] if k["id"] == "povolani" else k["sekce"])]
     idx = next((i for i, (k, s) in enumerate(flat) if k["id"] == kap_id and s["id"] == sek_id), None)
     if idx is None:
@@ -1043,6 +1084,10 @@ def sekce(kap_id: str, sek_id: str, lang: str = "cs") -> dict | None:
     if kind:
         out["polozky"] = polozky(kind, vyber)
         out["filtry"] = _filtry(out["polozky"], ["zdroj"] if typ == "trida" else s.get("filtry") or [])
+    elif typ == "legacy":
+        out["polozky"] = [p for kind in s["rules"] for p in polozky(
+            kind, {"kniha": [tcoe_pdf.BOOK], "oddil": [sek_id]}, legacy=True)]
+        out["filtry"] = []
     out["toc"] = _toc(out["html"])
     return out
 

@@ -1,6 +1,6 @@
 /* Mince žetonu (coin) — prémiový SVG token: portrét/emblem, kovový lem, HP oblouk,
    condition badge kolečka, concentration prstenec, stavové vizuály. */
-import { useId } from "react";
+import { useId, useState } from "react";
 import { publicHpFraction } from "./combatHudModel";
 import type { Token } from "../types";
 import { CONDITIONS, hasCond, isProne } from "../rules/conditions";
@@ -10,6 +10,24 @@ import { Engraved, emblemFor, dupNumber } from "./emblems";
 /** Výchozí ořez portrétu: hlava/hrudník (full-body portréty mají obličej ~28 % shora). */
 export const PORTRAIT_DEFAULT = { x: 0.5, y: 0.28, zoom: 1.7 };
 export const fokusOf = (t: Token) => t.portretFokus || PORTRAIT_DEFAULT;
+
+export function BasicTokenCoin({ name, color, portrait, step, x, y }: { name: string; color: string; portrait?: string; step: number; x: number; y: number }) {
+  const clip = useId();
+  const [failed, setFailed] = useState<string>();
+  const inner = step * .35;
+  return <g transform={`translate(${(x + .5) * step},${(y + .5) * step})`}>
+    <circle r={step * .43} fill={color} stroke="#17130f" strokeWidth={2.5} />
+    {portrait && portrait !== failed ? <>
+      <defs><clipPath id={clip}><circle r={inner} /></clipPath></defs>
+      <image href={portrait} x={-inner} y={-inner} width={inner * 2} height={inner * 2}
+        preserveAspectRatio="xMidYMin slice" clipPath={`url(#${clip})`} onError={() => setFailed(portrait)} pointerEvents="none" />
+    </> : <text y={step * .06} textAnchor="middle" dominantBaseline="middle" fill="white"
+      fontSize={step * .43} fontWeight={700} pointerEvents="none">{Array.from(name)[0]?.toLocaleUpperCase("cs")}</text>}
+    <circle r={step * .43} fill="none" stroke="#fff5dd" strokeWidth={1} />
+    <text y={step * .51} textAnchor="middle" fill="white" stroke="#15110d" strokeWidth={2.5}
+      paintOrder="stroke" fontSize={step * .37} fontWeight={700} pointerEvents="none">{name}</text>
+  </g>;
+}
 
 interface Props {
   t: Token;

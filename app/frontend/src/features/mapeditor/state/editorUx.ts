@@ -1,6 +1,13 @@
 import type { MapObject, MapV2 } from "../../boj/model/mapV2";
 import { duplicateObjects } from "../tools/ops";
 
+export function applyMapBackup(map: MapV2, backup: MapV2) {
+  const id = map.id;
+  const posunMrizky = backup.id === id ? backup.posunMrizky ?? [0, 0] : map.posunMrizky;
+  Object.assign(map, backup, { id, posunMrizky });
+  if (backup.obrazek === undefined) delete map.obrazek;
+}
+
 export const TOOL_GROUPS = [
   ["Výběr", ["select"]], ["Terén", ["teren", "fill", "flood", "textura", "malba"]],
   ["Stavby", ["mistnost", "polygon", "stena", "dvere", "interier", "trasa"]],
@@ -65,7 +72,11 @@ export function canTogglePanel(target: EventTarget | null): boolean {
 }
 
 export function playerPreviewMap(map: MapV2, enabled: boolean): MapV2 {
-  return enabled ? {...map,objekty:map.objekty?.filter(o => !o.dmOnly),kresby:map.kresby?.filter(o => !o.dmOnly),poznamky:[]} : map;
+  return enabled ? {
+    ...map, objekty: map.objekty?.filter(o => !o.dmOnly), kresby: map.kresby?.filter(o => !o.dmOnly),
+    svetla: map.svetla?.filter(o => !o.dmOnly),
+    steny: map.steny?.map(w => w.typ === "secret" ? { ...w, typ: "wall" } : w), poznamky: [],
+  } : map;
 }
 
 export function liveSelection<T extends {kind: string; id: string}>(map: MapV2, selection: T[]): T[] {

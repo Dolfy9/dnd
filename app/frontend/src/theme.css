@@ -189,6 +189,11 @@ a:hover { text-decoration: underline; }
   overflow-x: auto;
 }
 .content pre code { background: none; padding: 0; }
+.content pre.pr-pdf-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: inherit;
+}
 .content img { max-width: 100%; border-radius: var(--radius); }
 .content hr {
   border: 0;

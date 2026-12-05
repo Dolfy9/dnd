@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Clock, Inbox, Plus, type LucideIcon } from "lucide-react";
 import { get } from "../api";
-import { isEditor, useApp } from "../store";
+import { canEditInView, useApp } from "../store";
 import { GROUP_ICONS, NAV_ICONS } from "../icons";
 import NewEntityDialog from "../components/NewEntityDialog";
 
@@ -42,8 +42,7 @@ function Recents() {
 }
 
 export default function Dashboard() {
-  const { user } = useApp();
-  const editor = isEditor(user);
+  const editor = useApp(canEditInView);
   const [newEntity, setNewEntity] = useState(false);
   const stats = useQuery({
     queryKey: ["admin-status"],

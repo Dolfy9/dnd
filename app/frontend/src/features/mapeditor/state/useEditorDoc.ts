@@ -11,35 +11,62 @@ export function useEditorDoc(id: string | undefined) {
   const [map, setMap] = useState<MapV2 | null>(null);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
+  const saveActive = useRef(false);
+  const [saveError, setSaveError] = useState(false);
+  const [loadState, setLoadState] = useState<"loading" | "missing" | "error" | "ready">("loading");
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [restoring, setRestoring] = useState<MapV2 | null>(null);
   const undoRef = useRef<MapV2[]>([]);
   const redoRef = useRef<MapV2[]>([]);
   const mapRef = useRef<MapV2 | null>(null);
+  const savedBackground = useRef<string | null>(null);
   const assetsRef = useRef<Record<string, AssetEntry>>({});
   mapRef.current = map;
 
+  const writeDraft = useCallback((snapshot: MapV2) => {
+    const backgroundDirty = (snapshot.obrazek ?? null) !== savedBackground.current;
+    try { localStorage.setItem(DRAFT(id!), JSON.stringify({ ts: Date.now(), map: snapshot, backgroundDirty })); } catch { /* */ }
+  }, [id]);
+
   useEffect(() => {
     if (!id) return;
+    setLoadState("loading");
     let cancelled = false;
     Promise.all([get<any>("/api/map/data"), fetchAssetManifest()]).then(([d, assets]) => {
       if (cancelled) return;
       assetsRef.current = assets;
       const m = (d.bojove_mapy || []).find((r: any) => r.id === id)?.data;
-      if (!m) { toast("Mapa nenalezena", "err"); return; }
+      if (!m) { setLoadState("missing"); return; }
       const mm = migrateMap(m, assets);
+      savedBackground.current = mm.obrazek ?? null;
       setMap(mm);
-      const draft = localStorage.getItem(DRAFT(id));
+      setLoadState("ready");
+      let draft: string | null = null;
+      try { draft = localStorage.getItem(DRAFT(id)); } catch { /* */ }
       if (draft) {
         try {
           const dd = JSON.parse(draft);
           const dm = dd?.map || dd;
-          // nabídni jen když se draft liší od uložené verze
-          if (dm?.id === id && JSON.stringify(migrateMap(dm, assets)) !== JSON.stringify(mm)) setRestoring({ ...(dd.ts ? { ts: dd.ts } : {}), ...dm } as any);
+          if (dm?.id === id) {
+            const draftMap = migrateMap(dm, assets);
+            const legacy = dd.backgroundDirty === undefined;
+            const backgroundDirty = legacy
+              ? (draftMap.obrazek ?? null) !== (mm.obrazek ?? null)
+              : dd.backgroundDirty === true;
+            if (legacy) {
+              try { localStorage.setItem(DRAFT(id), JSON.stringify({ ts: dd.ts, map: dm, backgroundDirty })); } catch { /* */ }
+            }
+            if (!backgroundDirty) {
+              if (mm.obrazek == null) delete draftMap.obrazek;
+              else draftMap.obrazek = mm.obrazek;
+            }
+            if (JSON.stringify(draftMap) !== JSON.stringify(mm)) setRestoring({ ...(dd.ts ? { ts: dd.ts } : {}), ...draftMap });
+          }
         } catch { /* */ }
       }
-    }).catch((e) => toast(String(e.message || e), "err"));
+    }).catch(() => { if (!cancelled) setLoadState("error"); });
     return () => { cancelled = true; };
-  }, [id]);
+  }, [id, loadAttempt]);
 
   /** Mutace s undo snapshotem + autosave draftu. */
   const push = useCallback((fn: (m: MapV2) => void) => {
@@ -51,30 +78,57 @@ export function useEditorDoc(id: string | undefined) {
       if (undoRef.current.length > 100) undoRef.current.shift();
       redoRef.current = [];
       setDirty(true);
-      try { localStorage.setItem(DRAFT(id!), JSON.stringify({ ts: Date.now(), map: n })); } catch { /* */ }
+      writeDraft(n);
       return n;
     });
-  }, [id]);
+  }, [writeDraft]);
+
+  const acceptUploadedBackground = useCallback((path: string) => {
+    savedBackground.current = path;
+    push(m => { m.obrazek = path; });
+  }, [push]);
 
   const undo = useCallback(() => {
     const h = undoRef.current.pop(); if (!h || !mapRef.current) return;
     redoRef.current.push(mapRef.current); setMap(h); setDirty(true);
-  }, []);
+    writeDraft(h);
+  }, [writeDraft]);
   const redo = useCallback(() => {
     const h = redoRef.current.pop(); if (!h || !mapRef.current) return;
     undoRef.current.push(mapRef.current); setMap(h); setDirty(true);
-  }, []);
+    writeDraft(h);
+  }, [writeDraft]);
 
   const save = useCallback(async () => {
-    if (!mapRef.current || !id) return;
+    const snapshot = mapRef.current;
+    if (!snapshot || !id || saveActive.current) return false;
+    saveActive.current = true;
     setSaving(true);
+    setSaveError(false);
     try {
-      await put(`/api/map/bojove/${id}`, mapRef.current);
-      localStorage.removeItem(DRAFT(id));
+      const { obrazek, ...rest } = snapshot;
+      const background = obrazek ?? null;
+      const backgroundDirty = background !== savedBackground.current;
+      await put(`/api/map/bojove/${id}`, {
+        ...rest, posunMrizky: snapshot.posunMrizky ?? [0, 0],
+        ...(backgroundDirty ? { obrazek: background } : {}),
+      });
+      if (backgroundDirty) savedBackground.current = background;
+      if (mapRef.current !== snapshot) {
+        if (mapRef.current) writeDraft(mapRef.current);
+        return false;
+      }
+      try { localStorage.removeItem(DRAFT(id)); } catch { /* */ }
       setDirty(false); toast("Mapa uložena", "ok");
-    } catch (e: any) { toast("Uložení selhalo: " + (e.message || e), "err"); }
-    setSaving(false);
-  }, [id]);
+      return true;
+    } catch {
+      setSaveError(true);
+      return false;
+    } finally {
+      saveActive.current = false;
+      setSaving(false);
+    }
+  }, [id, writeDraft]);
 
   const restoreDraft = useCallback((yes: boolean) => {
     if (yes && restoring) { setMap(migrateMap(restoring, assetsRef.current)); setDirty(true); }
@@ -99,6 +153,7 @@ export function useEditorDoc(id: string | undefined) {
     return () => window.removeEventListener("beforeunload", f);
   }, [dirty]);
 
-  return { map, setMap, mapRef, push, live, undo, redo, save, dirty, saving, restoring, restoreDraft,
+  return { map, setMap, mapRef, push, live, undo, redo, save, acceptUploadedBackground, dirty, saving, saveError, loadState,
+           retryLoad: () => setLoadAttempt(i => i + 1), restoring, restoreDraft,
            canUndo: () => undoRef.current.length > 0, canRedo: () => redoRef.current.length > 0, undoRef, redoRef };
 }

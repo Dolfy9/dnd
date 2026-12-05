@@ -8,7 +8,7 @@ from pathlib import Path
 
 from fastapi import APIRouter, Depends
 
-from .. import charsheet, db, render, security
+from .. import charsheet, db, prirucka, render, security
 from ..catalog_images import page_images
 from ..config import ROOT
 from ..species_images import species_images
@@ -119,7 +119,7 @@ def obchody(q: str = "", sort: str = "name", order: str = "asc",
 
 @router.get("/druhy")
 def druhy(q: str = "", sort: str = "name", order: str = "asc",
-          page: int = 1, size: int = 0,
+          page: int = 1, size: int = 0, legacy: bool = False,
           u: dict | None = Depends(security.optional)):
     con = db.connect()
     rows = con.execute(
@@ -131,6 +131,8 @@ def druhy(q: str = "", sort: str = "name", order: str = "asc",
         if e["secret"] and not editor:
             continue
         d = db.jload(e["data"])
+        if not prirucka.allowed(d, legacy):
+            continue
         stem = Path(e["path"]).stem
         items.append({
             **{key: d[key] for key in _DRUH_FIELDS if key in d},
@@ -141,10 +143,16 @@ def druhy(q: str = "", sort: str = "name", order: str = "asc",
             "typ": d.get("typ", ""), "status": e["status"], "tags": db.jload(e["tags"], []),
             "obrazek": (ROOT / "13_Druhy" / "obrazky" / (stem + ".webp")).is_file(),
         })
+    if legacy:
+        listed = {(item["name"].casefold(), item["legacy"]) for item in items}
+        items.extend({"key": key, "name": name, "data": data, "legacy": True, "zdroj": data.get("zdroj", "")}
+                     for key, name, data in prirucka._rows("species", legacy=True)
+                     if not prirucka.allowed(data) and not data.get("stranka") and (name.casefold(), True) not in listed)
     result = paginate(items, q=q, q_fields=("name", "zdroj", "typ", "velikost"),
                       sort=sort, order=order, page=page, size=size)
     for item in result["items"]:
-        item.update(species_images(item["path"]))
+        if item.get("path"):
+            item.update(species_images(item["path"]))
     return result
 
 

@@ -9,6 +9,7 @@ import threading
 import time
 from pathlib import Path
 
+from .basic_map import terrain_cell
 from .config import DB_PATH
 
 SCHEMA_VERSION = 1
@@ -98,6 +99,14 @@ CREATE TABLE IF NOT EXISTS battle_maps (
   name TEXT NOT NULL DEFAULT '',
   misto TEXT NOT NULL DEFAULT '',
   data TEXT NOT NULL DEFAULT '{}'
+);
+
+CREATE TABLE IF NOT EXISTS basic_map_scenes (
+  map_id TEXT PRIMARY KEY,
+  tokens TEXT NOT NULL DEFAULT '[]',
+  fixtures TEXT NOT NULL DEFAULT '{}',
+  environment TEXT NOT NULL DEFAULT '{}',
+  version INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS map_places (
@@ -214,7 +223,33 @@ def init_schema() -> None:
     row = con.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone()
     if not row:
         con.execute("INSERT INTO meta(key,value) VALUES('schema_version',?)", (str(SCHEMA_VERSION),))
+    columns = {column["name"] for column in con.execute("PRAGMA table_info(basic_map_scenes)")}
+    for column in ("fixtures", "environment"):
+        if column not in columns:
+            con.execute(f"ALTER TABLE basic_map_scenes ADD COLUMN {column} TEXT NOT NULL DEFAULT '{{}}'")
+    _migrate_basic_token_anchors(con)
     con.commit()
+
+
+def _migrate_basic_token_anchors(con: sqlite3.Connection) -> None:
+    rows = con.execute("""
+        SELECT s.map_id,s.tokens,m.data
+        FROM basic_map_scenes s JOIN battle_maps m ON s.map_id=m.id
+    """)
+    for row in rows:
+        tokens = jload(row["tokens"], [])
+        map_data = jload(row["data"])
+        changed = False
+        for token in tokens:
+            if "x" in token and "y" in token:
+                token["terrain"] = terrain_cell(map_data, token.pop("x"), token.pop("y"))
+                changed = True
+            if "image" in token:
+                del token["image"]
+                changed = True
+        if changed:
+            con.execute("UPDATE basic_map_scenes SET tokens=? WHERE map_id=?",
+                        (jdump(tokens), row["map_id"]))
 
 
 def tx():

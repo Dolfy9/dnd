@@ -8,6 +8,10 @@ Tyto soubory doplňují katalog o položky, které nejsou v místních datech SR
 
 Pravidla obou knih vydává Wizards of the Coast. Tento rejstřík ani jeho ilustrace nepřebírají text či ilustrace z knih a nejsou součástí licence SRD 5.2.1.
 
+`predmety-doplnky.json` obsahuje dodatečné rejstříkové karty z dalších knih, s vlastními českými shrnutími. U starších knih se karty zobrazují pouze po zapnutí **Zobrazit Legacy**. Ilustrace balíčků je společná stylizace, nikoli reprodukce jejich skutečného vzhledu.
+
+`predmety-knihy.json` rozšiřuje rejstřík o položky ověřené ve veřejných seznamech D&D Beyond podle konkrétní knihy. Tištěné strany jsou uvedené jen tam, kde je lze doložit. Když katalog už uvádí novější vydání téže položky nebo jednotlivé varianty rodiny, další rejstříková karta se nepřidává. Společná ilustrace relikvie označuje rejstříkové karty bez vlastní ilustrace.
+
 ## Povolání pro D&D 2024
 
 `povolani.json` přidává fakta o samostatných povoláních pro D&D 2024 (5.5e) a samostatně označeném playtestu Psion. Každá karta odkazuje na zdroj a uvádí dostupnost a stav licence. Rok, Hit Die a hlavní atribut se uvádějí jen tam, kde jsou veřejně doložené pro tuto edici; u aktualizace Valda’s Spire of Secrets je rokem rok vydání celé aktualizace. Rejstřík nepřebírá text pravidel.

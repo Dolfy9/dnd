@@ -35,6 +35,9 @@
 .world-editor > * { pointer-events: auto; }
 .world-editor-head { position: absolute; inset: 0 0 auto; }
 .world-editor-head strong { white-space: nowrap; }
+.flex:has(> .app-main [data-atlas-focus]) > .sb-wrap { display: none; }
+[data-atlas-focus] :is(.mapa-staty, .mapa-vrstvy) { display: none; }
+.world-editor-rail .me-tool-label { font-size: 10px; white-space: normal; }
 .world-editor-rail { position: absolute; inset: 49px auto auto 0; background: var(--panel); border: solid var(--line); border-width: 0 1px 1px 0; box-shadow: 0 5px 24px #0006; }
 .world-editor-rail .me-rail { border: 0; }
 .world-editor-panel {
@@ -46,6 +49,7 @@
 .world-editor-panel-body { padding: 10px 12px 14px; overflow-y: auto; }
 .world-editor-panel p { margin: 8px 0; }
 .world-editor-panel label { display: grid; gap: 4px; margin-bottom: 8px; font-weight: 600; }
+.world-editor-panel .world-recovery-opt-in { display: flex; align-items: center; }
 .world-editor-panel :is(select, textarea) { width: 100%; max-width: 100%; border: 1px solid var(--line); border-radius: 6px; padding: 6px; color: var(--ink); background: var(--panel-2); font: inherit; }
 .world-position { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 .world-audit-list { display: grid; gap: 9px; list-style: none; margin: 0; padding: 0; }
@@ -82,6 +86,10 @@
 .world-line-vertex { background: #31443f; border: 2px solid #ffe09e; border-radius: 3px; box-sizing: border-box; box-shadow: 0 1px 3px #000b; }
 .world-line-vertex.shared { border-radius: 50%; background: #11968e; }
 .world-line-vertex.selected { outline: 2px solid #fff; outline-offset: 2px; }
+.world-line-vertex:hover { background: #d8a64f; outline: 2px solid #fff7d6; outline-offset: 2px; }
+.world-line-box-mode, .world-line-box-mode .leaflet-interactive { cursor: crosshair; }
+.world-line-box-mode .leaflet-marker-pane .leaflet-interactive { pointer-events: none; }
+.world-line-shortcuts { display: block; color: var(--ink-3); font-size: 10px; line-height: 1.35; }
 @media (max-width: 650px) {
   .world-editor-head { padding-inline: 6px; gap: 4px; }
   .world-editor-head .me-savestate { font-size: 10px; }

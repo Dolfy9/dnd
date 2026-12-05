@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { correctionTarget, nearestPoint, ringContains } from "./audit";
 import type { Border, Correction } from "./audit";
-import { addStep, applyPosition, baseSignature, emptyDraft, newHistory, redo, restoreDraft, serializeDraft, undo } from "./draft";
+import { addStep, applyLineEdit, applyPosition, applyTerritoryRecovery, baseSignature, emptyDraft, newHistory, persistDraft, redo, restoreDraft, serializeDraft, undo } from "./draft";
+import { removeVertices } from "./topology";
 
 vi.mock("leaflet", () => ({ default: {} }));
 import { placeKind, placeLabels } from "./places";
@@ -19,6 +20,11 @@ describe("world markers", () => {
     const layout = placeLabels([{ ...center, id: 1, priority: 2 }, { ...center, id: 2, priority: 6 },
       { ...center, id: 3, w: 90, priority: 20 }], [[34, 9, 46, 21]], 92, 31);
     expect([...layout]).toEqual([[2, [50, 5, 83, 25]]]);
+  });
+  it("uses a free diagonal position when all four adjacent positions are occupied", () => {
+    const layout = placeLabels([{ id: 1, x: 50, y: 50, w: 18, h: 10, radius: 6, priority: 2 }],
+      [[60, 45, 78, 55], [22, 45, 40, 55], [41, 30, 59, 40], [41, 60, 59, 70]], 100, 100);
+    expect(layout.get(1)).toEqual([60, 30, 78, 40]);
   });
 });
 
@@ -38,7 +44,11 @@ describe("local world editor history", () => {
   const cache = new Map<string, string>();
   beforeEach(() => {
     cache.clear();
-    vi.stubGlobal("localStorage", { getItem: (key: string) => cache.get(key) });
+    vi.stubGlobal("localStorage", {
+      getItem: (key: string) => cache.get(key),
+      setItem: (key: string, value: string) => cache.set(key, value),
+      removeItem: (key: string) => cache.delete(key),
+    });
   });
   it("can undo and redo an applied coordinate proposal without changing its source", () => {
     const before = emptyDraft();
@@ -69,15 +79,73 @@ describe("local world editor history", () => {
     const hranice: Border[] = [{ body: [[10,10],[20,20]] }];
     const source = { places: [{ x: 2 }], territories: [{ nazev: "A" }], symbols: [], geometry: { hranice } };
     const draft = { ...emptyDraft(), positions: { 0: [5,7] as [number, number] }, notes: { 0: "poznámka" },
+      borderSpans: { active: [[{ border: 0, start: 0, end: 1, from: 0, to: 1 }]], frozen: [] },
       geometry: { hranice: [{ ...hranice[0], body: [[10,12],[20,22]] as Border["body"] }] } };
     const legacy = JSON.parse(serializeDraft(source, draft));
     legacy.draft.offsets = { 0: [0,2] };
     legacy.draft.borderOffsets = { 0: [0,2] };
     cache.set("atlas", JSON.stringify(legacy));
-    expect(restoreDraft("atlas", source)).toEqual({ draft: { ...draft, geometry: undefined }, stale: 2 });
+    expect(restoreDraft("atlas", source)).toEqual({ draft: { ...draft, geometry: undefined, borderSpans: undefined }, stale: 2 });
     delete legacy.draft.borderOffsets;
     cache.set("atlas", JSON.stringify(legacy));
     expect(restoreDraft("atlas", source)).toEqual({ draft, stale: 1 });
+  });
+  it("does not restore older border edits whose contour correspondence is unknown", () => {
+    const hranice: Border[] = [{ body: [[0,0],[5,0]] }];
+    const source = { places: [], symbols: [], territories: [{ nazev: "A" }], geometry: { hranice } };
+    const oldDraft = { ...emptyDraft(), notes: { 0: "poznámka" }, geometry: { hranice: [{ body: [[1,0],[5,0]] as Border["body"] }] } };
+    cache.set("atlas", serializeDraft(source, oldDraft));
+    expect(restoreDraft("atlas", source)).toEqual({ draft: { ...emptyDraft(), notes: oldDraft.notes }, stale: 1 });
+  });
+  it("restores width, type, and dash from a style-only older border draft", () => {
+    const hranice: Border[] = [{ body: [[0,0],[5,0]] }];
+    const source = { places: [], symbols: [], territories: [], geometry: { hranice } };
+    const draft = { ...emptyDraft(), geometry: { hranice: [{ ...hranice[0], sirka: 6, typ: "statni", carkovana: true }] } };
+    cache.set("atlas", serializeDraft(source, draft));
+    expect(restoreDraft("atlas", source)).toEqual({ draft, stale: 0 });
+  });
+  it("keeps safe styles from a partly stale draft without rewriting storage until the next edit", () => {
+    const hranice: Border[] = [{ body: [[0,0],[5,0]] }, { body: [[10,0],[15,0]] }];
+    const source = { places: [], symbols: [], territories: [{ nazev: "A" }], geometry: { hranice } };
+    const oldDraft = { ...emptyDraft(), geometry: { hranice: [{ ...hranice[0], sirka: 6 }, { body: [[11,0],[15,0]] as Border["body"] }] } };
+    const stored = serializeDraft(source, oldDraft);
+    cache.set("atlas", stored);
+    const { draft, stale } = restoreDraft("atlas", source);
+    expect(stale).toBe(1);
+    expect(draft.geometry?.hranice).toEqual([{ ...hranice[0], sirka: 6 }, hranice[1]]);
+    persistDraft("atlas", source, draft, draft);
+    expect(cache.get("atlas")).toBe(stored);
+    const edited = { ...draft, notes: { 0: "nová poznámka" } };
+    persistDraft("atlas", source, edited, draft);
+    expect(cache.get("atlas")).toBe(serializeDraft(source, edited));
+  });
+  it("restores border changes with their contour edits only against the matching territory base", () => {
+    const hranice: Border[] = [{ body: [[0,0],[5,0],[10,0]] }];
+    const source = { places: [], symbols: [], borders: hranice, geometry: { hranice },
+      territories: [{ nazev: "A", body: [[[0,0],[10,0],[0,10]]] as Border["body"][] }] };
+    const draft = applyLineEdit(emptyDraft(), source, "hranice", removeVertices(hranice, [{ line: 0, vertex: 2 }]));
+    const step = addStep(newHistory(), draft);
+    expect(undo(step).current.territoryContours).toBeUndefined();
+    expect(redo(undo(step)).current.territoryContours?.[0].body?.[0][1]).toEqual([5,0]);
+    cache.set("atlas", serializeDraft(source, draft));
+    expect(restoreDraft("atlas", source)).toEqual({ draft, stale: 0 });
+    expect(restoreDraft("atlas", { ...source, territories: [] })).toEqual({ draft: emptyDraft(), stale: 1 });
+  });
+  it("keeps manual border edits and invalidates only rebuilt contours after a city is added", () => {
+    const hranice: Border[] = [{ body: [[0, 0], [10, 0]] }];
+    const source = { places: [], symbols: [], geometry: { hranice }, territories: [{ nazev: "A" }] };
+    const edited: Border[] = [{ body: [[0, 0], [10, 1]] }];
+    const before = applyTerritoryRecovery(emptyDraft(), edited, [{ nazev: "A", body: [[[0, 0], [10, 1], [0, 10]]] }]);
+    cache.set("atlas", serializeDraft(source, before));
+    const latest = { ...source, places: [{ nazev: "Nové město", typ: "mesto" }] };
+    const { draft } = restoreDraft("atlas", latest);
+    expect(draft.geometry?.hranice).toEqual(edited);
+    expect(draft.territoryContours).toBeUndefined();
+    expect(draft.rebuiltFrom).toBeUndefined();
+    expect(draft.needsTerritoryRecovery).toBe(true);
+    const next = { ...draft, notes: { 0: "Poznámka" } };
+    persistDraft("atlas", latest, next, draft);
+    expect(restoreDraft("atlas", latest).draft).toEqual(next);
   });
   it("reverts only the matching approved illustration in an undoable draft", () => {
     const entry: Correction = { vrstva: "symboly", typ: "pristav", nazev: "Přístaviště",

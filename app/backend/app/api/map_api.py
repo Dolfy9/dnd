@@ -35,7 +35,8 @@ def _registry() -> dict:
     reg = {"vychozi": DEFAULT_MAP, "mapy": []}
     if f.is_file():
         try:
-            reg.update(json.loads(f.read_text(encoding="utf-8", newline="")))
+            with f.open("r", encoding="utf-8", newline="") as stream:
+                reg.update(json.load(stream))
         except ValueError:
             pass
     if not any(m.get("id") == DEFAULT_MAP for m in reg["mapy"]):
@@ -69,7 +70,8 @@ def _jread(d, name: str, default):
     f = d / name
     if f.is_file():
         try:
-            return json.loads(f.read_text(encoding="utf-8", newline=""))
+            with f.open("r", encoding="utf-8", newline="") as stream:
+                return json.load(stream)
         except ValueError:
             pass
     return default
@@ -196,7 +198,8 @@ def _dump_mista(previous_place=None) -> None:
     old = {}
     if f.is_file():
         try:
-            meta = json.loads(f.read_text(encoding="utf-8", newline=""))
+            with f.open("r", encoding="utf-8", newline="") as stream:
+                meta = json.load(stream)
             old = {(m.get("nazev"), m.get("x"), m.get("y")): m for m in meta.get("mista", [])}
         except ValueError:
             meta, old = {}, {}
@@ -414,7 +417,8 @@ def put_soubor(b: SouborBody, u: dict = Depends(security.require("editor"))):
     old_path = (d / name)
     if old_path.is_file() and isinstance(parsed, dict):
         try:
-            old = json.loads(old_path.read_text(encoding="utf-8", newline=""))
+            with old_path.open("r", encoding="utf-8", newline="") as stream:
+                old = json.load(stream)
             for k, v in old.items():
                 if k not in parsed:
                     parsed[k] = v

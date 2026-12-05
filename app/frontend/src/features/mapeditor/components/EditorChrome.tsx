@@ -28,26 +28,28 @@ export function ToolRail({ tools, active, onPick, groups = TOOL_GROUPS, hints = 
   </nav>;
 }
 
-export function EditorDialog({ title, onClose, children, className = "" }: { title: string; onClose: () => void; children: React.ReactNode; className?: string }) {
+export function EditorDialog({ title, onClose, children, className = "", initialFocus = "input" }: {
+  title: string; onClose: () => void; children: React.ReactNode; className?: string; initialFocus?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const close = useRef(onClose); close.current = onClose;
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
     const dialog = ref.current!;
-    (dialog.querySelector<HTMLElement>("input") || dialog.querySelector<HTMLElement>("button") || dialog).focus();
+    (dialog.querySelector<HTMLElement>(initialFocus) || dialog.querySelector<HTMLElement>("button") || dialog).focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); close.current(); }
       if (e.key === "Tab") {
-        const nodes = [...dialog.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),[tabindex="0"]')];
+        const nodes = [...dialog.querySelectorAll<HTMLElement>('a[href],button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex="0"]')];
         const index = nodes.indexOf(document.activeElement as HTMLElement);
         if (!nodes.length) { e.preventDefault(); return; }
         if (e.shiftKey && index <= 0) { e.preventDefault(); nodes[nodes.length - 1].focus(); }
-        else if (!e.shiftKey && index === nodes.length - 1) { e.preventDefault(); nodes[0].focus(); }
+        else if (!e.shiftKey && (index < 0 || index === nodes.length - 1)) { e.preventDefault(); nodes[0].focus(); }
       }
     };
     window.addEventListener("keydown", onKey, true);
     return () => { window.removeEventListener("keydown", onKey, true); previous?.focus(); };
-  }, []);
+  }, [initialFocus]);
   return <div className="me-modal-back" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
     <div ref={ref} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} className={`me-dialog ${className}`}>
       <header><h2>{title}</h2><button className="me-btn sm" aria-label="Zavřít" onClick={onClose}><X size={17} /></button></header>{children}
@@ -82,7 +84,7 @@ export function CommandPalette({ commands, onClose }: { commands: EditorCommand[
 
 export function ShortcutHelp({ tools, onClose }: { tools: EditorTool[]; onClose: () => void }) {
   const extras = [
-    ["Trasy", [["T", "Cesta, molo, živý plot nebo zídka"], ["Klik / Enter / dvojklik", "Přidat bod / dokončit trasu"], ["Esc / Backspace", "Zrušit / odebrat poslední bod"], ["Alt+klik na úsek", "Vložit uzel"], ["Delete na vybraném uzlu", "Smazat uzel (nejméně dva zůstávají)"]]],
+    ["Trasy", [["T", "Cesta, molo, živý plot nebo zídka"], ["Klik / Enter / dvojklik", "Přidat bod / dokončit trasu"], ["Esc / Backspace", "Zrušit / odebrat poslední bod"], ["Alt+klik na úsek", "Vložit uzel"], ["Delete na vybraném uzlu", "Smazat uzel (nejméně dva zůstávají)"], ["Ctrl+A / tažení boxu", "Vybrat vrcholy linie"], ["Alt při tažení", "Vypnout přichycení"], ["Šipky / Shift+šipky", "Posun vrcholu o 1 / 10 px"], ["R / S / J", "Obrátit / zjednodušit / spojit linii"]]],
     ["Světla", [["Shift+L", "Zapnout / vypnout vybrané zdroje"], ["Klik / tažení", "Umístit / namířit světlo"], ["[ / ]", "Otočit světlo −15° / +15°"], ["Shift+[ / Shift+]", "Otočit světlo o 1°"], ["Shift při otáčení úchytu", "Přichytit směr po 15°"]]],
     ["Historie a soubory", [["Ctrl+S", "Uložit"], ["Ctrl+Z", "Zpět"], ["Ctrl+Y / Ctrl+Shift+Z", "Znovu"], ["Ctrl+K", "Rychlé příkazy"], ["?", "Tato nápověda"]]],
     ["Výběr a objekty", [["Shift+klik / tažení", "Přidat do výběru / obdélníkový výběr"], ["Ctrl+D", "Duplikovat"], ["Ctrl+C / Ctrl+V", "Kopírovat / vložit"], ["Delete / Backspace", "Smazat výběr"], ["Šipky / Shift+šipky", "Posun / větší krok"], ["Q / E", "Otočit −15° / +15°"], ["Alt+Q / Alt+E", "Otočit o 1°"], ["Ctrl+kolečko", "Otáčet výběr"], ["A / Shift+A", "Další / náhodná varianta"]]],

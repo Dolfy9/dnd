@@ -41,7 +41,7 @@ import { LightHandles } from "./LightHandles";
 import { LIGHT_PRESETS, editedLight, updateLight, aimPlacedLight, dragLightHandle, lightRotationDelta, lightHandlesEnabled, lightPlacementTab, type LightHandle } from "../tools/lightEditing";
 import { CommandPalette, ShortcutHelp, ToolRail, EditorMinimap, type EditorCommand } from "./EditorChrome";
 import type { LibraryMode } from "./AssetLibrary";
-import { actOnObjects, canTogglePanel, liveSelection, panUpdate, playerPreviewMap, TOOL_HINTS, readPreference, writePreference, rememberAsset, type ObjectAction } from "../state/editorUx";
+import { actOnObjects, applyMapBackup, canTogglePanel, liveSelection, panUpdate, playerPreviewMap, TOOL_HINTS, readPreference, writePreference, rememberAsset, type ObjectAction } from "../state/editorUx";
 import { assetUrl } from "../assets/manifest";
 import "../editor.css";
 import "../editorPro.css";
@@ -54,7 +54,7 @@ const TOOLS: { id: Tool; icon: React.ReactElement; nazev: string; key: string }[
   { id: "select", icon: <MousePointer2 size={18} />, nazev: "Výběr / přesun", key: "V" },
   { id: "teren", icon: <Brush size={18} />, nazev: "Terén", key: "B" },
   { id: "fill", icon: <Square size={18} />, nazev: "Výplň obdélníkem", key: "Shift+B" },
-  { id: "flood", icon: <PaintBucket size={18} />, nazev: "Flood fill", key: "G" },
+  { id: "flood", icon: <PaintBucket size={18} />, nazev: "Souvislá výplň", key: "G" },
   { id: "textura", icon: <Layers3 size={18} />, nazev: "Textura", key: "X" },
   { id: "malba", icon: <PaintRoller size={18} />, nazev: "Malovat texturou", key: "K" },
   { id: "mistnost", icon: <House size={18} />, nazev: "Místnost", key: "R" },
@@ -295,8 +295,8 @@ export default function EditorPage() {
   /* ---------- IO ---------- */
   const uploadImg = async (f: File) => {
     try {
-      const r = await upload<any>(`/api/map/bojove/${id}/obrazek`, f, f.name);
-      push((m) => { m.obrazek = r.obrazek; });
+      const r = await upload<{ obrazek: string }>(`/api/map/bojove/${id}/obrazek`, f, f.name);
+      doc.acceptUploadedBackground(r.obrazek);
       toast("Obrázek nahrán — kalibruj mřížku v záložce Mapa", "ok");
     } catch (e: any) { toast(String(e.message || e), "err"); }
   };
@@ -321,6 +321,8 @@ export default function EditorPage() {
       for (const kk in o) { const [x, y] = kk.split(",").map(Number); n[k2(x + dX, y + dY)] = o[kk]; }
       return n;
     };
+    const [x0, y0] = m.posunMrizky ?? [0, 0];
+    m.posunMrizky = [x0 + dX, y0 + dY];
     m.mrizka = nm; m.textury = shiftR(m.textury) as any; m.vyska = shiftR(m.vyska) as any;
     m.steny = (m.steny || []).map((w) => ({ ...w, a: [w.a[0] + dX, w.a[1] + dY] as [number, number], b: [w.b[0] + dX, w.b[1] + dY] as [number, number] }));
     m.objekty = (m.objekty || []).map((o) => ({ ...o, x: o.x + dX, y: o.y + dY }));
@@ -673,7 +675,14 @@ export default function EditorPage() {
     return playerPreviewMap(rendered,playerPreview);
   },[map,playerPreview,lightPreview]);
   /* ---------- render ---------- */
-  if (!map) return <div className="me-ed me-loading">Načítám mapu…</div>;
+  if (!map) return <div className="me-ed me-loading">
+    {doc.loadState === "loading" ? <p role="status">Načítám mapu…</p> : <div>
+      <h1 role="alert">{doc.loadState === "missing" ? "Mapa nenalezena" : "Mapu se nepodařilo načíst"}</h1>
+      <Link className="me-btn" to="/boj/mapy">Zpět na bojové mapy</Link>
+      {doc.loadState === "error" && <button className="me-btn" onClick={doc.retryLoad}>Zkusit znovu</button>}
+    </div>}
+  </div>;
+  const openBattle = async () => { if (await doc.save()) nav("/boj"); };
   const selObject = sel.length === 1 && sel[0].kind === "objekt" ? (map.objekty || []).find((o) => o.id === sel[0].id) : null;
   const toolInfo = TOOLS.find((t) => t.id === tool)!;
   const previewMap = playerMap!;
@@ -688,7 +697,7 @@ export default function EditorPage() {
   ];
 
   return (
-    <div className="me-ed" style={{"--panel-width":`${panelWidth}px`,"--sheet-height":`${sheetHeight}dvh`} as React.CSSProperties}>
+    <div className="me-ed" data-editor-shortcuts style={{"--panel-width":`${panelWidth}px`,"--sheet-height":`${sheetHeight}dvh`} as React.CSSProperties}>
       <header className="me-ed-head">
         <Link to="/boj/mapy" className="me-btn ghost me-back" onClick={e => {if(doc.dirty && !confirm("Neuložené změny. Opravdu opustit editor?")) e.preventDefault();}}><ArrowLeft size={15} /><span>Zpět</span></Link>
         <input className="me-name" aria-label="Název mapy" value={map.nazev} onChange={(e) => push((m) => { m.nazev = e.target.value; })} />
@@ -697,16 +706,20 @@ export default function EditorPage() {
         <button className="me-btn sm" onClick={doc.redo} title="Znovu (Ctrl+Y)" disabled={!doc.canRedo()}><Redo2 size={15} /></button></div>
         <div className="me-view-controls me-segments"><button aria-pressed={layerVis.mrizka} onClick={() => setLayerVis(s => ({...s,mrizka:!s.mrizka}))}><Grid2X2 size={15} /> Mřížka</button><AnimationButton /><button aria-pressed={playerPreview} onClick={() => setPlayerPreview(!playerPreview)}><Eye size={15} /> Náhled hráče</button></div>
         <div className="me-head-actions"><button className="me-btn me-keys" onClick={() => setHelpOpen(true)}><Keyboard size={15} /> Klávesy <kbd>?</kbd></button>
-        <button className="me-btn primary" onClick={doc.save} title="Ctrl+S"><Save size={15} /> Uložit <kbd>Ctrl S</kbd></button>
-        <button className="me-btn me-battle-link" onClick={async () => { await doc.save(); nav("/boj"); }} title="Uložit a otevřít boj"><Swords size={15} /><span>Otevřít v boji</span></button>
+        <button className="me-btn primary" disabled={doc.saving} onClick={doc.save} title="Ctrl+S"><Save size={15} /> Uložit <kbd>Ctrl S</kbd></button>
+        <button className="me-btn me-battle-link" disabled={doc.saving} onClick={openBattle} title="Uložit a otevřít boj"><Swords size={15} /><span>Otevřít v boji</span></button>
+        <Link className="me-btn me-basic-link" aria-label="Základní režim" title="Základní režim" to={`/boj/mapa/${id}/zakladni`} onClick={e => {
+          if ((doc.dirty || doc.saving) && !confirm("Základní režim ukazuje uloženou mapu. Opravdu opustit editor?")) e.preventDefault();
+        }}><MousePointer2 size={15} /><span>Základní režim</span></Link>
         <button className="me-btn sm me-panel-toggle" onClick={() => setPanelOpen(!panelOpen)} aria-label="Panely" title="Panely (Tab)">{panelOpen ? <PanelRightClose size={17} /> : <PanelRightOpen size={17} />}<span>Panely</span></button></div>
         <details className="me-overflow-menu"><summary className="me-btn" aria-label="Další akce"><MoreHorizontal size={18} /></summary><div>
           <button className="me-btn" onClick={() => setHelpOpen(true)}><Keyboard size={16} /> Klávesy (?)</button><button className="me-btn" onClick={() => setPaletteOpen(true)}><Command size={16} /> Rychlé příkazy</button>
           <button className="me-btn" onClick={doc.undo} disabled={!doc.canUndo()}><Undo2 size={16} /> Zpět</button><button className="me-btn" onClick={doc.redo} disabled={!doc.canRedo()}><Redo2 size={16} /> Znovu</button>
           <button className="me-btn" onClick={() => setLayerVis(s => ({...s,mrizka:!s.mrizka}))}><Grid2X2 size={16} /> Mřížka</button><AnimationButton /><button className="me-btn" onClick={() => setPlayerPreview(!playerPreview)}><Eye size={16} /> Náhled hráče</button>
           <button className="me-btn" onClick={() => fs ? document.exitFullscreen() : document.documentElement.requestFullscreen()}>{fs ? <Minimize size={16} /> : <Maximize size={16} />} Celá obrazovka</button>
-          <button className="me-btn" onClick={async () => {await doc.save();nav("/boj");}}><Swords size={16} /> Otevřít v boji</button></div></details>
+          <button className="me-btn" disabled={doc.saving} onClick={openBattle}><Swords size={16} /> Otevřít v boji</button></div></details>
       </header>
+      {doc.saveError && <div role="alert" className="me-head-actions">Uložení selhalo. Rozpracované změny zůstaly v editoru. <button className="me-btn" onClick={doc.save}>Zkusit znovu</button></div>}
 
       <div className="me-ed-body">
         <ToolRail tools={TOOLS} active={tool} onPick={id => setTool(id as Tool)} />
@@ -942,7 +955,10 @@ export default function EditorPage() {
                 } catch (e: any) { toast("UVTT import selhal: " + e.message, "err"); } }}
               onExportUvtt={() => download(exportUvtt(map), `${map.id}.uvtt`)}
               onExportJson={() => download(JSON.stringify(map, null, 2), `${map.id}.json`)}
-              onImportJson={async (f) => { try { const d = JSON.parse(await f.text()); push((m) => Object.assign(m, migrateMap(d, ASSETS))); } catch { toast("Neplatný JSON", "err"); } }}
+              onImportJson={async (f) => { try {
+                const imported = migrateMap(JSON.parse(await f.text()), ASSETS);
+                push(m => applyMapBackup(m, imported));
+              } catch { toast("Neplatný JSON", "err"); } }}
               onExportPng={async () => {
                 const [{ renderToStaticMarkup }, { MapPreview }] = await Promise.all([import("react-dom/server"), import("./MapPreview")]);
                 const snapshot = new DOMParser().parseFromString(renderToStaticMarkup(<MapPreview map={map} staticLighting />), "image/svg+xml").documentElement;

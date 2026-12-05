@@ -6,6 +6,12 @@
   if (topologyUrl) topologyUrl.search = new URL(script.src).search;
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function placeArtId(place) { return place.ilustraceId || JSON.stringify([place.nazev, place.x, place.y]); }
+  var LANDMARKS = {
+    silueta_werenor: { place: "Werenor", type: "velkomesto", w: 640, h: 384, size: 52 },
+    silueta_kop_aram: { place: "Kop Aram", type: "kop_aram", w: 640, h: 448, size: 64 },
+    silueta_mar_hattar: { place: "Mar Hattar", type: "pevnost", w: 640, h: 448, size: 51 }
+  };
+  var SETTLEMENT_WIDTH = { vesnice: 22, vesnice2: 24, mesto: 38, velkomesto: 48, hrad: 34, pevnost: 36, pristav: 36, kopar: 44, kop_aram: 48, zricenina: 32 };
   function rng(seed) { var s = seed >>> 0 || 1; return function () { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 100000) / 100000; }; }
   function noiseHash(x, y, seed) {
     var n = (Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ seed) >>> 0;
@@ -35,6 +41,28 @@
   }
   function inPoly(x, y, b) { var c = false; for (var i = 0, j = b.length - 1; i < b.length; j = i++) { if (((b[i][1] > y) !== (b[j][1] > y)) && (x < (b[j][0] - b[i][0]) * (y - b[i][1]) / (b[j][1] - b[i][1]) + b[i][0])) c = !c; } return c; }
   function bbox(b) { var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; b.forEach(function (p) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); }); return [x0, y0, x1, y1]; }
+  function areaLookup(areas, bounds, cell) {
+    var grid = new Map();
+    areas.forEach(function (area) {
+      if (!area.body || area.body.length < 3) return;
+      if (!bounds.has(area.body)) bounds.set(area.body, bbox(area.body));
+      var box = bounds.get(area.body), entry = { area: area, box: box };
+      for (var y = Math.floor(box[1] / cell); y <= Math.floor(box[3] / cell); y++) {
+        for (var x = Math.floor(box[0] / cell); x <= Math.floor(box[2] / cell); x++) {
+          var key = x + "," + y, candidates = grid.get(key);
+          if (candidates) candidates.push(entry); else grid.set(key, [entry]);
+        }
+      }
+    });
+    return function (x, y) {
+      var candidates = grid.get(Math.floor(x / cell) + "," + Math.floor(y / cell));
+      if (!candidates) return;
+      for (var i = 0; i < candidates.length; i++) {
+        var entry = candidates[i], box = entry.box;
+        if (x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3] && inPoly(x, y, entry.area.body)) return entry.area;
+      }
+    };
+  }
   function boundaryDistance(x, y, b) {
     var d = Infinity;
     for (var i = 0, j = b.length - 1; i < b.length; j = i++) {
@@ -80,7 +108,8 @@
 
   function render(svg, D, M, base, terrainSvg) {
     svg._svAreas = D.oblasti || [];
-    var SYM = window.SVET_SYMBOLY || {}, OBL = window.SVET_OBLASTI || {}, SPR = window.SVET_SPRITY || {}, META = window.SVET_SPRITY_META || {},
+    var SYM = window.SVET_SYMBOLY || {}, OBL = window.SVET_OBLASTI || {}, SPR = window.SVET_SPRITY || {},
+      META = Object.assign({}, window.SVET_SPRITY_META, LANDMARKS),
       PAL = window.SVET_PALETA || {}, SEA = PAL.sea || {}, LAND = PAL.land || {}, AP = PAL.areas || {}, FIELD = PAL.fields || {}, W = D.sirka, H = D.vyska, o = [];
     var A = base + "assets/svet/";
     var layers = D.vrstvy || [];
@@ -97,13 +126,16 @@
     o.push('<pattern id="sv-pp" patternUnits="userSpaceOnUse" width="512" height="512"><rect width="512" height="512" fill="#efdfb4"/><image href="' + A + 'papir.jpg" width="512" height="512" opacity=".75"/></pattern>');
     o.push('<pattern id="sv-mp" patternUnits="userSpaceOnUse" width="420" height="420"><image href="' + A + 'more.jpg" width="420" height="420"/></pattern>');
     o.push('<pattern id="sv-jp" patternUnits="userSpaceOnUse" width="420" height="420"><rect width="420" height="420" fill="' + SEA.lake + '"/><image href="' + A + 'more.jpg" width="420" height="420" opacity="' + SEA.lake_wave_opacity + '"/></pattern>');
-    var lakes = (D.pevnina || []).filter(function (s) { return s.typ === "jezero"; });
-    var coastBrush = (D.pevnina || []).filter(function (a) { return a.stetec; }).reverse();
-    var biomeBrush = (D.oblasti || []).filter(function (a) { return a.stetec; }).reverse();
-    function hitBrush(list, x, y) { return list.find(function (a) { return inPoly(x, y, a.body); }); }
+    var bounds = new WeakMap(), coasts = D.pevnina || [], biomes = D.oblasti || [], cell = Math.max(64, Math.ceil(Math.max(W, H) / 32));
+    var lakes = coasts.filter(function (s) { return s.typ === "jezero"; });
+    var coastBrush = coasts.filter(function (a) { return a.stetec; }).reverse();
+    var biomeBrush = biomes.filter(function (a) { return a.stetec; }).reverse();
+    var lakeAt = areaLookup(lakes, bounds, cell);
+    var coastBrushAt = areaLookup(coastBrush, bounds, cell);
+    var biomeBrushAt = areaLookup(biomeBrush, bounds, cell);
     function isDry(x, y) {
-      var brush = hitBrush(coastBrush, x, y);
-      return brush ? brush.typ !== "jezero" : !lakes.some(function (a) { return inPoly(x, y, a.body); });
+      var brush = coastBrushAt(x, y);
+      return brush ? brush.typ !== "jezero" : !lakeAt(x, y);
     }
     var landPaths = (D.pevnina || []).filter(function (s) { return s.typ === "pevnina" || s.typ === "ostrov"; }).map(function (s) { return pathD(s.body, true); });
     var landD = landPaths.join(" ");
@@ -113,13 +145,12 @@
     o.push('<g data-atlas-base>');
     o.push('<image href="' + A + 'hloubka.jpg" width="' + W + '" height="' + H + '" preserveAspectRatio="none"/>');
     o.push('<rect width="' + W + '" height="' + H + '" fill="url(#sv-mp)" opacity="' + SEA.wave_opacity + '" style="mix-blend-mode:multiply"/>');
-    o.push('<path d="' + landD + '" fill="none" stroke="' + SEA.edge + '" stroke-opacity=".12" stroke-width="28" stroke-linejoin="round" filter="url(#sv-mekce)"/>');
-    o.push('<path d="' + landD + '" fill="none" stroke="' + SEA.edge + '" stroke-opacity=".24" stroke-width="8" stroke-linejoin="round"/><path d="' + landD + '" fill="none" stroke="' + SEA.light_edge + '" stroke-opacity=".22" stroke-width="4" stroke-linejoin="round"/>');
+    o.push('<path d="' + landD + '" fill="none" stroke="' + SEA.light_edge + '" stroke-opacity=".12" stroke-width="7" stroke-linejoin="round"/>');
     o.push('<rect width="' + W + '" height="' + H + '" fill="#fff" filter="url(#sv-papir)" opacity=".6"/>');
     var lid = 0;
     (D.pevnina || []).forEach(function (s) {
       var d = pathD(s.body, true);
-      if (s.typ === "jezero") { lid++; o.push('<clipPath id="sv-j' + lid + '"><path d="' + d + '"/></clipPath><path d="' + d + '" fill="url(#sv-jp)"/><g clip-path="url(#sv-j' + lid + ')" fill="none" stroke-linejoin="round"><path d="' + d + '" stroke="' + SEA.edge + '" stroke-opacity=".22" stroke-width="8"/><path d="' + d + '" stroke="' + SEA.light_edge + '" stroke-opacity=".24" stroke-width="3"/></g><path d="' + d + '" fill="none" stroke="#3a2412" stroke-opacity=".65" stroke-width=".8"/>'); }
+      if (s.typ === "jezero") { lid++; o.push('<clipPath id="sv-j' + lid + '"><path d="' + d + '"/></clipPath><path d="' + d + '" fill="url(#sv-jp)"/><g clip-path="url(#sv-j' + lid + ')" fill="none" stroke-linejoin="round"><path d="' + d + '" stroke="#a7af86" stroke-opacity=".26" stroke-width="4"/></g><path d="' + d + '" fill="none" stroke="#34463b" stroke-opacity=".65" stroke-width=".8"/>'); }
       else o.push('<path d="' + d + '" fill="url(#sv-pp)" stroke="#3a2412" stroke-width="1.3" stroke-linejoin="round"/>');
     });
     o.push('<g clip-path="url(#sv-souse)"><rect width="' + W + '" height="' + H + '" fill="#fff" filter="url(#sv-papir)" opacity=".45"/>');
@@ -133,11 +164,9 @@
       var c = z.barva || (z.stat === null ? "#838b8f" : ((PAL.state_colors || {})[z.nazev] || ZPAL[i % ZPAL.length] || "#777"));
       var rings = (z.body || []).filter(function (r) { return r && r.length >= 3; });
       if (rings.length) {
-        // území státu: jedna cesta (even-odd, díry v území) = tint + barevný pás podél hranice
+        // Tón území bez druhého obrysu vedle nakreslené hranice.
         var d = rings.map(function (r) { return pathD(r, true); }).join(" ");
         o.push('<path d="' + d + '" fill="' + c + '" fill-rule="evenodd" opacity="' + (PAL.state_tint_opacity == null ? .10 : PAL.state_tint_opacity) + '"/>');
-        o.push('<clipPath id="sv-z' + i + '"><path d="' + d + '" clip-rule="evenodd"/></clipPath>'
-          + '<g clip-path="url(#sv-z' + i + ')"><path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="14" opacity=".4"/></g>');
       } else {
         (z.pas || []).forEach(function (b) { o.push('<path d="' + (typeof b[0][0] === "number" ? pathD(b, true) : b.map(function (r) { return pathD(r, true); }).join(" ")) + '" fill="' + c + '" fill-rule="evenodd" opacity="' + (PAL.state_tint_opacity == null ? .12 : PAL.state_tint_opacity) + '"/>'); });
         if (z.stat === null && !z._auto_body) (z.body || []).forEach(function (ring) { o.push('<path d="' + pathD(ring, true) + '" fill="' + c + '" fill-opacity=".12"/>'); });
@@ -173,15 +202,17 @@
     o.push("</g>");
     o.push('<g clip-path="url(#sv-souse)">');
     (D.reky || []).forEach(function (r) {
-      var b = r.body, n = b.length, parts = n > 8 ? [[0, Math.floor(n / 3) + 1, 1.1], [Math.floor(n / 3), Math.floor(2 * n / 3) + 1, 1.7], [Math.floor(2 * n / 3), n, 2.4]] : [[0, n, 1.6]];
-      parts.forEach(function (q) { var d = pathD(b.slice(q[0], q[1]), false); o.push('<path d="' + d + '" fill="none" stroke="#3a2412" stroke-width="' + (q[2] + 1.3) + '" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><path d="' + d + '" fill="none" stroke="#7fb3b8" stroke-width="' + q[2] + '" stroke-linecap="round" stroke-linejoin="round"/>'); });
+      var b = r.body, n = b.length, scale = Number(r.sirka) || 1, parts = n > 8 ? [[0, Math.floor(n / 3) + 1, 1.1 * scale], [Math.floor(n / 3), Math.floor(2 * n / 3) + 1, 1.7 * scale], [Math.floor(2 * n / 3), n, 2.4 * scale]] : [[0, n, 1.6 * scale]];
+      var dash = r.carkovana ? ' stroke-dasharray="8 5"' : "";
+      parts.forEach(function (q) { var d = pathD(b.slice(q[0], q[1]), false); o.push('<path d="' + d + '" fill="none" stroke="#3a2412" stroke-width="' + (q[2] + 1.3) + '" stroke-linecap="round" stroke-linejoin="round" opacity=".55"' + dash + '/><path d="' + d + '" fill="none" stroke="#7fb3b8" stroke-width="' + q[2] + '" stroke-linecap="round" stroke-linejoin="round"' + dash + '/>'); });
     });
     o.push("</g>");
     (D.cesty || []).forEach(function (r) {
       var d = pathD(r.body, false);
-      if (r.typ === "most") o.push('<path d="' + d + '" fill="none" stroke="#4a2e16" stroke-width="5" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#c9a676" stroke-width="2.6" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#4a2e16" stroke-width="2.6" stroke-dasharray="1 4"/>');
-      else if (r.typ === "stezka") o.push('<path d="' + d + '" fill="none" stroke="#6b4a2a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><path d="' + d + '" fill="none" stroke="#e3cfa0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>');
-      else o.push('<path d="' + d + '" fill="none" stroke="#5a3f24" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/><path d="' + d + '" fill="none" stroke="#d8bf8a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="#a88a5a" stroke-width=".6" stroke-dasharray="3 2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>');
+      var width = Number(r.sirka) || (r.typ === "stezka" ? 1.3 : r.typ === "most" ? 2.6 : 2.8), dash = r.carkovana ? ' stroke-dasharray="8 5"' : "";
+      if (r.typ === "most") o.push('<path d="' + d + '" fill="none" stroke="#4a2e16" stroke-width="' + (width + 2.4) + '" stroke-linecap="round"' + dash + '/><path d="' + d + '" fill="none" stroke="#c9a676" stroke-width="' + width + '" stroke-linecap="round"' + dash + '/><path d="' + d + '" fill="none" stroke="#4a2e16" stroke-width="' + width + '" stroke-dasharray="1 4"/>');
+      else if (r.typ === "stezka") o.push('<g data-map-trail><path d="' + d + '" fill="none" stroke="#6b4a2a" stroke-width="' + (width + 1.1) + '" stroke-linecap="round" stroke-linejoin="round" opacity=".55"' + dash + '/><path d="' + d + '" fill="none" stroke="#e3cfa0" stroke-width="' + width + '" stroke-linecap="round" stroke-linejoin="round"' + dash + '/></g>');
+      else o.push('<path d="' + d + '" fill="none" stroke="#5a3f24" stroke-width="' + (width + 1.6) + '" stroke-linecap="round" stroke-linejoin="round" opacity=".75"' + dash + '/><path d="' + d + '" fill="none" stroke="#d8bf8a" stroke-width="' + width + '" stroke-linecap="round" stroke-linejoin="round"' + dash + '/><path d="' + d + '" fill="none" stroke="#a88a5a" stroke-width=".6" stroke-dasharray="3 2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>');
     });
     (D.hradby || []).forEach(function (r) { o.push('<path d="' + pathD(r.body, false) + '" fill="none" stroke="#2e241a" stroke-width="2.2" opacity=".5"/>'); });
     (D.utesy || []).forEach(function (r) {
@@ -192,6 +223,7 @@
     // symboly v oblastech (seřazené podle y, aby se překrývaly správně)
     var items = [], landPolys = (D.pevnina || []).filter(function (p) { return p.typ === "pevnina" || p.typ === "ostrov"; }),
       ridgeAreas = (D.oblasti || []).filter(function (a) { return a.typ === "hory" || a.typ === "velehory"; });
+    var landAt = areaLookup(landPolys, bounds, cell), ridgeAt = areaLookup(ridgeAreas, bounds, cell);
     var REL = { kaktus: .3, balvan: .45, rakos: .55, ker: .5, suchy: .8, kopec: .65, utes: .55 };
     function spr(name, x, y, w, flip, rot, tmavy, kotva, minScreen, sizeScale) {
       if (!META[name]) return "";
@@ -377,9 +409,9 @@
       for (var y = bb[1] + st * .5; y < bb[3] + st * .3; y += st * .62, row++) for (var x = bb[0] + (row % 2 ? st / 2 : 0); x < bb[2]; x += st) {
         var px = x + (R() - .5) * st * (sh ? 1.1 : .8), py = y + (R() - .5) * st * (sh ? .9 : .5);
         if (!inPoly(px, py, a.body) || !isDry(px, py)) continue;
-        var paintedBiome = hitBrush(biomeBrush, px, py);
+        var paintedBiome = biomeBrushAt(px, py);
         if (paintedBiome && (a.stetec ? paintedBiome !== a : paintedBiome.typ !== a.typ)) continue;
-        if ((a.typ === "poust" || a.typ === "ledovec") && !landPolys.some(function (p) { return inPoly(px, py, p.body); })) continue;
+        if ((a.typ === "poust" || a.typ === "ledovec") && !landAt(px, py)) continue;
         var edge = 1;
         if (forest) {
           edge = Math.max(0, Math.min(1, boundaryDistance(px, py, a.body) / (forestStyle.edge_depth || 15)));
@@ -401,14 +433,16 @@
         var seracRng = rng(619 + ai * 997), step = 58;
         for (var sy = bb[1] + step * .5; sy < bb[3]; sy += step) for (var sx = bb[0] + step * .5; sx < bb[2]; sx += step) {
           var rx = sx + (seracRng() - .5) * step * .65, ry = sy + (seracRng() - .5) * step * .55;
-          if (!inPoly(rx, ry, a.body) || !ridgeAreas.some(function (ridge) { return inPoly(rx, ry, ridge.body); }) || seracRng() > .32) continue;
+          if (!inPoly(rx, ry, a.body) || !ridgeAt(rx, ry) || seracRng() > .32) continue;
           items.push([ry, spr("seraky", rx, ry, 18 + seracRng() * 7, seracRng() < .5, (seracRng() - .5) * 8)]);
         }
       }
     });
     // řídká drobná vegetace na volné pevnině (mimo oblasti a jezera)
     if (D.rozptyl !== false) {
-      var R2 = rng(4242), land = (D.pevnina || []).filter(function (p) { return p.typ === "pevnina"; });
+      var R2 = rng(4242), mainlandAt = areaLookup(coasts.filter(function (p) { return p.typ === "pevnina"; }), bounds, cell),
+        fieldAt = areaLookup(biomes.filter(function (a) { return a.typ === "pole"; }), bounds, cell),
+        biomeAt = areaLookup(biomes.filter(function (a) { return a.typ !== "pole"; }), bounds, cell);
       var ZEL = ["zel_1", "zel_2", "zel_3", "zel_5", "zel_1", "vres", "krik_1", "krik_2", "list_2", "list_5", "kopec_3"],
         SEV = ["zel_4", "zel_6", "zel_2", "kamen_1", "kamen_3", "vres", "utes_1", "jehl_4", "krik_1", "zel_4"],
         JIH = ["kamen_2", "zel_3", "kopec_5", "utes_2"],
@@ -418,9 +452,8 @@
       for (var gy = 14; gy < H; gy += 20) for (var gx = 10; gx < W; gx += 22) {
         if (R2() > .62) continue;
         var qx = gx + (R2() - .5) * 20, qy = gy + (R2() - .5) * 16;
-        if (!land.some(function (p) { return inPoly(qx, qy, p.body); }) || !isDry(qx, qy) || hitBrush(biomeBrush, qx, qy)) continue;
-        if ((D.oblasti || []).some(function (o2) { return o2.typ === "pole" && inPoly(qx, qy, o2.body); })) continue;
-        var vO = null; (D.oblasti || []).some(function (o2) { if (o2.typ !== "pole" && inPoly(qx, qy, o2.body)) { vO = o2.typ; return true; } return false; });
+        if (!mainlandAt(qx, qy) || !isDry(qx, qy) || biomeBrushAt(qx, qy) || fieldAt(qx, qy)) continue;
+        var biome = biomeAt(qx, qy), vO = biome ? biome.typ : null;
         if (vO && vO !== "louky" && vO !== "poust") continue;
         if (qy < 400 && R2() < .6) { items.push([qy, spr(["kamen_3", "zel_4", "utes_1", "kamen_1", "zel_6"][Math.floor(R2() * 5)], qx, qy, 8 * (.8 + R2() * .4), R2() < .5)]); continue; }
         var pool = vO === "poust" ? PSK : vO === "louky" ? ZEL : qy < 520 ? (R2() < .6 ? SEV : ZEL) : qy > 950 ? (R2() < .65 ? JIH : ZEL) : (R2() < .5 ? ZEL : JIH);
@@ -435,62 +468,121 @@
         items.push([qy, spr(nm2, qx, qy, size, R2() < .5)]);
       }
     }
-    var replacements = new Set((D.symboly || []).map(function (s) { return s.puvodniSprite && s.puvodniSprite.klic; }).filter(Boolean));
-    (D.symboly || []).forEach(function (s, si) {
+    var symbols = D.symboly || [];
+    var sourceKeys = new Set(symbols.map(function (s) { return s.puvodniSprite && s.puvodniSprite.klic; }).filter(Boolean));
+    var replacements = new Set(), landmarks = new Map(), illustratedPlaces = new Set();
+    var places = M.mista || [], placeKeys = new Map(places.map(function (p) { return ["misto:" + placeArtId(p), p]; }));
+    var settlementPlaces = places.filter(function (p) { return p.typ === "mesto" || p.typ === "sidlo"; });
+    var landmarkPlaces = places.filter(function (p) { return p.typ === "misto"; });
+    var namedPlaces = new Map();
+    var houses = /^(mesto|velkomesto|vesnice2?|pristav|kop_aram|hrad|pevnost)$/;
+    var legacyPlaceKeys = new Map();
+    // Starší koncepty používaly název spritu a polohu, odlišnou pro obě zobrazení.
+    if (Array.from(sourceKeys).some(function (key) { return typeof key === "string" && !key.startsWith("misto:"); })) settlementPlaces.forEach(function (p) {
+      var origin;
+      try { origin = JSON.parse(placeArtId(p)); } catch (_) { return; }
+      if (!Array.isArray(origin)) return;
+      ["mesto", "velkomesto", "hrad", "pevnost", "pristav", "vesnice", "vesnice2"].forEach(function (type) {
+        [origin[2] - 8, origin[2] + 6].forEach(function (y) {
+          var key = [type, origin[1], y, 0].join(":");
+          if (sourceKeys.has(key)) legacyPlaceKeys.set(key, p);
+        });
+      });
+    });
+    function sourcePlace(key) { return placeKeys.get(key) || legacyPlaceKeys.get(key); }
+    function illustrationPlace(s, variant, opacity) {
+      if (variant) {
+        var named = namedPlaces.get(variant);
+        if (named && opacity !== 0) illustratedPlaces.add(named);
+        return named;
+      }
+      var key = s.puvodniSprite && s.puvodniSprite.klic;
+      var owner = sourcePlace(key);
+      if (owner) return owner;
+      if (!s.puvodniSprite && opacity !== 0 && (!M.illustratePlaces || houses.test(s.typ))) {
+        var nearest = Infinity;
+        settlementPlaces.forEach(function (p) {
+          var dx = Math.abs(p.x - s.x), dy = Math.abs(p.y - s.y), distance = Math.hypot(dx, dy);
+          if (distance < nearest && (M.illustratePlaces ? distance < 14 : dx < 45 && dy < 90)) {
+            owner = p; nearest = distance;
+          }
+        });
+        if (owner) { illustratedPlaces.add(owner); return owner; }
+      }
+      var settlement = Object.hasOwn(SETTLEMENT_WIDTH, s.typ) && s.typ !== "zricenina";
+      var distance = settlement ? 14 : 5;
+      (settlement ? settlementPlaces : landmarkPlaces).forEach(function (p) {
+        var delta = Math.hypot(p.x - s.x, p.y - s.y);
+        if (delta < distance) { owner = p; distance = delta; }
+      });
+      return owner;
+    }
+    Object.entries(LANDMARKS).forEach(function (entry) {
+      var name = entry[0], art = entry[1], place = places.find(function (m) { return m.nazev === art.place; });
+      if (!place) return;
+      namedPlaces.set(name, place);
+      var closest, distance = 14, sourceKey = "misto:" + placeArtId(place);
+      symbols.forEach(function (s, i) {
+        if (s.typ === art.type && s.puvodniSprite && s.puvodniSprite.klic === sourceKey) {
+          closest = i; distance = 0;
+          return;
+        }
+        if (s.typ !== art.type || s.puvodniSprite) return;
+        var delta = Math.hypot(s.x - place.x, s.y - place.y);
+        if (delta < distance) { closest = i; distance = delta; }
+      });
+      if (closest !== undefined) landmarks.set(closest, name);
+    });
+    symbols.forEach(function (s, si) {
+      var source = s.puvodniSprite, sp = SPR[s.typ], variant = landmarks.get(si) || (Object.hasOwn(LANDMARKS, s.typ) ? s.typ : null);
+      var original = source && sourcePlace(source.klic);
+      if (source && source.klic && (!variant || !original || original === namedPlaces.get(variant))) replacements.add(source.klic);
       if (s.skryt) return;
       if (s.typ === "utes_velky" && (D.utesy || []).some(function (line) { return distanceToLine(s.x, s.y, line.body) < 8; })) return;
       var layerIndex = layerIds.indexOf(s.vrstva || "ilustrace"), layer = layers[layerIndex];
       if (layer && !layer.viditelna) return;
-      var source = s.puvodniSprite, sp = SPR[s.typ];
+      var opacity = layer ? layer.kryti : 1;
       if (source && META[s.typ]) {
         var m = s.m || 1;
         items.push([s.y, {
-          n: s.typ, x: s.x, y: s.y, w: source.sirka * m, minScreen: source.minNaObrazovce * m,
+          n: variant || s.typ, x: s.x, y: s.y, w: source.sirka * m, minScreen: source.minNaObrazovce * m,
           ax: source.kotva[0], ay: source.kotva[1], r: s.rot || 0, f: s.zrcadlo, tmavy: source.tmavy,
-          opacity: layer ? layer.kryti : 1, symbol: si
+          opacity: opacity, symbol: si, place: illustrationPlace(s, variant, opacity)
         }, layerIndex]);
         return;
       }
-      if (sp) {
-        var city = (M.mista || []).find(function (m) { return m.typ === "mesto" && Math.abs(m.x - s.x) < 2 && Math.abs(m.y - s.y) < 2; });
-        var settlement = /^(mesto|velkomesto|hrad|pevnost|pristav|kop_aram|zricenina)$/.test(s.typ);
-        var painted = spr(sp.spr[Math.floor(Math.abs(s.x * 7 + s.y * 13)) % sp.spr.length], s.x, s.y, sp.w, !!s.zrcadlo, s.rot || 0, false, sp.kotva, city ? (city.hlavni_mesto ? 32 : 24) : M.illustratePlaces && settlement ? 21 : 0, s.m);
+      if (sp || variant) {
+        var settlement = SETTLEMENT_WIDTH[s.typ], village = s.typ === "vesnice" || s.typ === "vesnice2";
+        var city = settlement && !village && (M.mista || []).find(function (m) { return m.typ === "mesto" && Math.abs(m.x - s.x) < 2 && Math.abs(m.y - s.y) < 2; });
+        var name = variant || sp.spr[Math.floor(Math.abs(s.x * 7 + s.y * 13)) % sp.spr.length];
+        var size = variant ? LANDMARKS[variant].size : settlement || sp.w;
+        var minScreen = variant ? 32 : city ? (city.hlavni_mesto ? 32 : 24) : M.illustratePlaces && settlement && !village ? 21 : 0;
+        var painted = spr(name, s.x, s.y, size, !!s.zrcadlo, s.rot || 0, false, sp && sp.kotva, minScreen, s.m);
         if (painted) {
           painted.symbol = si;
-          painted.opacity = layer ? layer.kryti : 1;
+          painted.place = illustrationPlace(s, variant, opacity);
+          painted.opacity = opacity;
           items.push([s.y, painted, layerIndex]);
         }
       }
       else if (SYM[s.typ]) items.push([s.y, '<use data-asset-index="' + si + '" href="#sv-' + s.typ + '" opacity="' + (layer ? Number(layer.kryti) : 1) + '" transform="translate(' + s.x + "," + s.y + ") rotate(" + (s.rot || 0) + ") scale(" + (s.m || 1) + ')"/>', layerIndex]);
     });
-    if (!M.separatePlaceLayer || M.illustratePlaces) (M.mista || []).forEach(function (m) {
-      if (m.typ !== "sidlo" && m.typ !== "mesto") return;
-      var houses = /^(mesto|velkomesto|vesnice2?|pristav|kop_aram|hrad|pevnost)$/;
-      var nearby = (D.symboly || []).some(function (q) {
-        return !q.puvodniSprite && !q.skryt && SPR[q.typ] && (M.illustratePlaces ? houses.test(q.typ) && Math.hypot(q.x - m.x, q.y - m.y) < 14
-          : Math.abs(q.x - m.x) < 45 && Math.abs(q.y - m.y) < 90);
-      });
-      if (nearby) return;
+    var legacyOwners = new Set();
+    legacyPlaceKeys.forEach(function (p, key) { if (replacements.has(key)) legacyOwners.add(p); });
+    if (!M.separatePlaceLayer || M.illustratePlaces) settlementPlaces.forEach(function (m) {
+      if (illustratedPlaces.has(m) || legacyOwners.has(m)) return;
       var name = m.typ === "sidlo" ? (Math.round(m.x + m.y) % 2 ? "vesnice" : "vesnice2")
         : !M.illustratePlaces ? (m.hlavni_mesto ? "velkomesto" : "mesto")
         : /^Pevnost/i.test(m.nazev) ? "pevnost" : /^Hrad/i.test(m.nazev) ? "hrad"
         : /přístav/i.test(m.pozn || "") ? "pristav" : m.hlavni_mesto ? "velkomesto" : "mesto";
-      var size = m.typ === "sidlo" ? (M.illustratePlaces ? 26 : 16) : SPR[name].w;
+      var variant = Object.keys(LANDMARKS).find(function (key) { return LANDMARKS[key].place === m.nazev; });
+      var size = variant ? LANDMARKS[variant].size : SETTLEMENT_WIDTH[name];
       var y = M.illustratePlaces ? m.y - 8 : m.y + 6;
-      var painted = spr(name, m.x, y, size, Math.round(m.x) % 2 === 0, 0, false, null,
-        m.typ === "mesto" ? (m.hlavni_mesto ? 32 : 24) : 0);
+      var painted = spr(variant || name, m.x, y, size, Math.round(m.x) % 2 === 0, 0, false, null,
+        variant ? 32 : m.typ === "mesto" ? (m.hlavni_mesto ? 32 : 24) : 0);
       if (!painted) return;
-      var id = placeArtId(m);
-      painted.generated = "misto:" + id;
-      // Starší koncepty používaly název spritu a polohu, odlišnou pro obě zobrazení.
-      var origin;
-      try { origin = JSON.parse(id); } catch (_) { origin = null; }
-      if (Array.isArray(origin)) {
-        var px = origin[1], py = origin[2];
-        if (["mesto", "velkomesto", "hrad", "pevnost", "pristav", "vesnice", "vesnice2"].some(function (variant) {
-          return replacements.has([variant, px, py - 8, 0].join(":")) || replacements.has([variant, px, py + 6, 0].join(":"));
-        })) return;
-      }
+      painted.generated = "misto:" + placeArtId(m);
+      painted.place = m;
       items.push([y, painted]);
     });
     var sprites = [], canvasCount = 0, needsCanvas = true, order = 0;
@@ -538,13 +630,11 @@
     // statní hranice nad terénními symboly, pod popisky
     o.push('<g data-sv-layer="hranice">');
     (D.hranice || []).forEach(function (r) {
-      var d = pathD(r.body, false);
-      if (r.carkovana) o.push('<path d="' + d + '" fill="none" stroke="#3a2412" stroke-width="1.2" stroke-dasharray="6 4" vector-effect="non-scaling-stroke" data-map-dashed-border="1" opacity=".9"/>');
-      else if (r.typ === "statni" && r.navrh)
-        o.push('<path d="' + d + '" fill="none" stroke="#f3e6c4" stroke-width="4" opacity=".4"/><path d="' + d + '" fill="none" stroke="#7a2416" stroke-width="1.8" stroke-dasharray="2 4" opacity=".65"/>');
-      else if (r.typ === "statni")
-        o.push('<path d="' + d + '" fill="none" stroke="#f3e6c4" stroke-width="5" opacity=".55"/><path d="' + d + '" fill="none" stroke="#7a2416" stroke-width="2.2" stroke-dasharray="9 3 2 3" opacity=".9"/>');
-      else o.push('<path d="' + d + '" fill="none" stroke="#f3e6c4" stroke-width="4" opacity=".5"/><path d="' + d + '" fill="none" stroke="#7a2416" stroke-width="1.6" stroke-dasharray="9 3 2 3" opacity=".85"/>');
+      var proposal = !!r.navrh, width = Number(r.sirka) || (r.typ === "statni" ? 1.45 : 1.05);
+      var dash = r.carkovana === false ? "" : proposal ? ' stroke-dasharray="1 4"' :
+        r.carkovana ? ' stroke-dasharray="4 3" data-map-dashed-border="1"' : ' stroke-dasharray="8 3"';
+      o.push('<path d="' + pathD(r.body, false) + '" fill="none" stroke="' + (proposal ? "#574769" : "#683e30") +
+        '" stroke-width="' + width + '"' + dash + ' stroke-linecap="round" opacity="' + (proposal ? ".72" : ".68") + '"/>');
     });
     o.push('</g>');
     // popisky z mista.json
@@ -661,6 +751,7 @@
   }
   function pripravenySprite(name, A, tmavy) {
     var key = A + name;
+    if (Object.hasOwn(LANDMARKS, name)) return nacti(key + ".svg");
     if (!GRADED[key]) GRADED[key] = nacti(key + ".webp").then(function (img) {
       if (!img) return null;
       var filters = (window.SVET_PALETA || {}).sprite_filters || {}, f = null, grade = null;
@@ -701,14 +792,16 @@
     var map = state.map, bounds = map && map.getBounds ? map.getBounds() : null;
     var left = bounds ? bounds.getWest() : 0, right = bounds ? bounds.getEast() : state.W;
     var top = bounds ? state.H - bounds.getNorth() : 0, bottom = bounds ? state.H - bounds.getSouth() : state.H;
+    var scale = map && map.getZoomScale ? map.getZoomScale(map.getZoom(), 0) : 1, dpr = Math.max(1, window.devicePixelRatio || 1);
+    var pixelScale = scale * dpr, previous = state.drawnView;
+    if (previous && previous.pixelScale === pixelScale && left >= previous.left && right <= previous.right &&
+        top >= previous.top && bottom <= previous.bottom) return;
     var margin = (window.SVET_PALETA.viewport_sprites || {}).margin_ratio || .22;
     var mx = (right - left) * margin, my = (bottom - top) * margin;
     left = Math.max(0, left - mx); right = Math.min(state.W, right + mx);
     top = Math.max(0, top - my); bottom = Math.min(state.H, bottom + my);
     var canvases = state.svg.querySelectorAll("[data-art-canvas]");
     if (!canvases.length || right <= left || bottom <= top) return;
-    var scale = map && map.getZoomScale ? map.getZoomScale(map.getZoom(), 0) : 1, dpr = Math.max(1, window.devicePixelRatio || 1);
-    var pixelScale = scale * dpr;
     var contexts = Array.from(canvases, function (fo) {
       fo.setAttribute("x", left); fo.setAttribute("y", top);
       fo.setAttribute("width", right - left); fo.setAttribute("height", bottom - top);
@@ -891,6 +984,8 @@
     visible.sort(function (a, b) { return a - b; });
     visible.forEach(function (i) {
       var s = state.sprites[i], img = state.images[s.n + (s.tmavy ? "#tmavy" : "")], m = state.meta[s.n];
+      var opacity = s.opacity == null ? 1 : s.opacity;
+      if (opacity <= 0) return;
       var ctx = contexts[s.canvas];
       var ax = s.ax == null ? .5 : s.ax, ay = s.ay == null ? 1 : s.ay;
       if (!img || !m) return;
@@ -899,10 +994,12 @@
       if (s.x + drawWidth * (1 - ax) < left || s.x - drawWidth * ax > right
         || s.y + h * (1 - ay) < top || s.y - h * ay > bottom) return;
       var k = drawWidth / m.w;
-      ctx.save(); ctx.globalAlpha = s.opacity == null ? 1 : s.opacity; ctx.translate(s.x, s.y); if (s.r) ctx.rotate(s.r * Math.PI / 180); ctx.scale(s.f ? -k : k, k);
+      ctx.save(); ctx.globalAlpha = opacity; ctx.translate(s.x, s.y); if (s.r) ctx.rotate(s.r * Math.PI / 180); ctx.scale(s.f ? -k : k, k);
       if (s.minScreen) { ctx.shadowColor = "rgba(255,247,220,.85)"; ctx.shadowBlur = Math.max(1, 2 * (window.devicePixelRatio || 1)); }
       ctx.drawImage(img, -m.w * ax, -m.h * ay + 2, m.w, m.h); ctx.restore();
     });
+    state.drawnView = { left: left === 0 ? -Infinity : left, right: right === state.W ? Infinity : right,
+      top: top === 0 ? -Infinity : top, bottom: bottom === state.H ? Infinity : bottom, pixelScale: pixelScale };
   }
   function kresliSprity(svg, sprites, A, W, H, META) {
     var state = svg._svSpriteState;
@@ -915,8 +1012,10 @@
       if (state.map && state.map.on) state.map.on("moveend zoomend resize", state.schedule);
     }
     state.token = (state.token || 0) + 1;
+    state.drawnView = null;
     var token = state.token, config = (window.SVET_PALETA || {}).viewport_sprites || {};
-    state.sprites = sprites; state.meta = META; state.W = W; state.H = H;
+    state.sprites = sprites; state.placeSprites = sprites.filter(function (s) { return s.place; });
+    state.meta = META; state.W = W; state.H = H;
     state.areas = svg._svAreas || []; state.shore = svg._svShore || [];
     state.gridSize = config.grid_px || 128; state.map = window.MontelienMapa || state.map;
     state.svg = svg; indexSprity(state);
@@ -930,12 +1029,13 @@
       if (state.token !== token) return;
       state.images = {};
       images.forEach(function (entry) { state.images[entry[0]] = entry[1]; });
+      state.drawnView = null;
       state.schedule();
     });
   }
 
-  function hitAsset(svg, x, y, clientX, clientY) {
-    var nodes = svg.querySelectorAll("[data-asset-index]"), vector;
+  function hitAsset(svg, x, y, clientX, clientY, placeOnly) {
+    var nodes = placeOnly ? [] : svg.querySelectorAll("[data-asset-index]"), vector;
     for (var j = nodes.length - 1; j >= 0; j--) {
       var node = nodes[j], r = node.getBoundingClientRect();
       if (Number(node.getAttribute("opacity")) > 0 && r.width && r.height &&
@@ -949,8 +1049,9 @@
       return { typ: s.n, x: s.x, y: s.y, rot: s.r, zrcadlo: s.f,
         puvodniSprite: { klic: s.generated, sirka: s.w, minNaObrazovce: s.minScreen, kotva: [s.ax,s.ay], tmavy: s.tmavy } };
     }
-    for (var i = state.sprites.length - 1; i >= 0; i--) {
-      var s = state.sprites[i], meta = state.meta[s.n];
+    var candidates = placeOnly ? state.placeSprites : state.sprites;
+    for (var i = candidates.length - 1; i >= 0; i--) {
+      var s = candidates[i], meta = state.meta[s.n];
       if (vector && s.order < Number(vector.dataset.artOrder)) return Number(vector.dataset.assetIndex);
       if (!meta || s.opacity === 0) continue;
       var w = Math.max(s.w, s.minScreen / scale), h = w * meta.h / meta.w;
@@ -958,9 +1059,10 @@
       var dx = x - s.x, dy = y - s.y;
       var px = (dx * cos + dy * sin) * (s.f ? -1 : 1) + w * s.ax;
       var py = dy * cos - dx * sin + h * s.ay - 2 * w / meta.w;
-      if (!anchor && s.symbol !== undefined && Math.hypot(dx, dy) * scale <= 4) anchor = s;
+      if (!placeOnly && !anchor && s.symbol !== undefined && Math.hypot(dx, dy) * scale <= 4) anchor = s;
       if (px < 0 || px >= w || py < 0 || py >= h) continue;
       var img = state.images[s.n + (s.tmavy ? "#tmavy" : "")];
+      if (placeOnly && !img) continue;
       if (img) {
         if (!state.hitPixel) {
           var canvas = document.createElement("canvas"); canvas.width = canvas.height = 1;
@@ -973,11 +1075,13 @@
           if (!ctx.getImageData(0, 0, 1, 1).data[3]) continue;
         }
       }
-      return selection(s);
+      return placeOnly ? s.place : selection(s);
     }
     if (vector) return Number(vector.dataset.assetIndex);
     if (anchor) return selection(anchor);
   }
+
+  function hitPlace(svg, x, y) { return hitAsset(svg, x, y, 0, 0, true); }
 
   // ---------------- editor ----------------
   var VRSTVY = { pevnina: "Pobřeží a jezera", oblasti: "Oblasti (les, hory…)", reky: "Řeky", cesty: "Cesty", hranice: "Hranice", hradby: "Hradby", utesy: "Útesy", symboly: "Symboly", popisky: "Popisky a místa" };
@@ -1158,7 +1262,9 @@
       return { id: key, name: entry.nazev || symbols[key] && symbols[key].nazev || key, group: group,
         image: base + "assets/svet/" + sprite + ".webp" };
     });
-    return assets;
+    return assets.concat(Object.entries(LANDMARKS).map(function (entry) {
+      return { id: entry[0], name: entry[1].place + " – silueta", group: "Sídla", image: base + "assets/svet/" + entry[0] + ".svg" };
+    }));
   }
-  window.MontelienSvet = { render: render, editor: editor, assetCatalog: assetCatalog, syncBorderBody: syncBorderBody, removeBorder: removeBorder, hitAsset: hitAsset };
+  window.MontelienSvet = { render: render, editor: editor, assetCatalog: assetCatalog, syncBorderBody: syncBorderBody, removeBorder: removeBorder, hitAsset: hitAsset, hitPlace: hitPlace };
 })();

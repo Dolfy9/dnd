@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ChevronRight, Search, Clock } from "lucide-react";
 import { useNav } from "../api";
-import { useApp } from "../store";
+import { canEditInView, useApp } from "../store";
 import type { NavItem, NavSection } from "../types";
 
 // ---------- nedávné stránky (localStorage) ----------
@@ -107,13 +107,18 @@ function Item({ item, depth }: { item: NavItem; depth: number }) {
 
 export default function Sidebar() {
   const { user } = useApp();
+  const editor = useApp(canEditInView);
   const nav = useNav(!!user);
   const [q, setQ] = useState("");
   const [openSec, setOpenSec] = useState<Record<string, boolean>>({ svet: true });
   const loc = useLocation();
 
   const sections = useMemo(() => {
-    const s = nav.data?.sections || [];
+    const filterPlayer = (items: NavItem[]): NavItem[] => items.filter(item => !item.secret)
+      .map(item => item.children ? { ...item, children: filterPlayer(item.children) } : item);
+    const all = nav.data?.sections || [];
+    const s = editor ? all : all.filter(sec => sec.id !== "sprava")
+      .map(sec => ({ ...sec, children: filterPlayer(sec.children ?? []) }));
     if (!q) return s;
     return s
       .map((sec: NavSection) => ({
@@ -121,7 +126,7 @@ export default function Sidebar() {
         children: (sec.children || []).filter((c) => matches(c, q)),
       }))
       .filter((sec) => !sec.children || sec.children.length > 0 || sec.url);
-  }, [nav.data, q]);
+  }, [nav.data, q, editor]);
 
   // automaticky otevři sekci obsahující aktivní stránku
   useEffect(() => {
