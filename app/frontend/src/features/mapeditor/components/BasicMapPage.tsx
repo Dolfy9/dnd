@@ -43,6 +43,7 @@ export default function BasicMapPage() {
   const [confirmReset, setConfirmReset] = useState(false);
   const [unlockDoor, setUnlockDoor] = useState<string>();
   const [fixtureNotice, setFixtureNotice] = useState("");
+  const [hoveredSource, setHoveredSource] = useState<string>();
   const [name, setName] = useState("");
   const [color, setColor] = useState("#356e8d");
   const [portrait, setPortrait] = useState<string>();
@@ -242,7 +243,10 @@ export default function BasicMapPage() {
         {[...sourceControls.values()].map(({ source, on }) => {
           const label = on ? "Zhasnout světlo" : "Rozsvítit světlo";
           return <g key={source.id} className="basic-fixture basic-source" data-basic-source={source.id} role="button"
+            data-hovered={hoveredSource === source.id || undefined}
             tabIndex={measure ? -1 : 0} aria-label={label} aria-pressed={on} transform={`translate(${source.x * PX},${source.y * PX})`}
+            onPointerEnter={event => { if (event.pointerType !== "touch") setHoveredSource(source.id); }}
+            onPointerLeave={() => setHoveredSource(undefined)}
             onKeyDown={event => {
               if (!measure && query.data && !mutation.isPending && (event.key === "Enter" || event.key === " ")) {
                 event.preventDefault();
