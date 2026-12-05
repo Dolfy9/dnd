@@ -79,7 +79,7 @@ export function useEditorDoc(id: string | undefined) {
     setSaving(true);
     setSaveError(false);
     try {
-      await put(`/api/map/bojove/${id}`, { ...snapshot, posunMrizky: snapshot.posunMrizky ?? [0, 0] });
+      await put(`/api/map/bojove/${id}`, { ...snapshot, posunMrizky: snapshot.posunMrizky ?? [0, 0], obrazek: snapshot.obrazek ?? null });
       if (mapRef.current !== snapshot) return false;
       try { localStorage.removeItem(DRAFT(id)); } catch { /* */ }
       setDirty(false); toast("Mapa uložena", "ok");

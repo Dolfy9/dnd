@@ -231,8 +231,8 @@ async def update_map(mid: str, b: dict, u: dict = Depends(security.require("edit
         else:
             m["posunMrizky"] = offset
     for k, v in b.items():
-        if v is None and k in m:
-            m.pop(k)
+        if v is None and (k == "obrazek" or k in m):
+            m.pop(k, None)
         else:
             m[k] = v
     _save(doc)

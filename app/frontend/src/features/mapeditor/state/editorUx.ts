@@ -5,6 +5,7 @@ export function applyMapBackup(map: MapV2, backup: MapV2) {
   const id = map.id;
   const posunMrizky = backup.id === id ? backup.posunMrizky ?? [0, 0] : map.posunMrizky;
   Object.assign(map, backup, { id, posunMrizky });
+  if (backup.obrazek === undefined) delete map.obrazek;
 }
 
 export const TOOL_GROUPS = [

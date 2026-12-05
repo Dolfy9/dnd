@@ -235,6 +235,16 @@ def test_first_background_after_grid_shift_refreshes_basic_map_not_tokens(editor
         assert player.get(scene).json() == saved
 
 
+def test_clear_background_is_idempotent(editor, player, tmp_map):
+    url = f"/api/map/bojove/{tmp_map}"
+    assert editor.put(url, json={"obrazek": "bojove/mapa.jpg"}).status_code == 200
+    for _ in range(2):
+        response = editor.put(url, json={"obrazek": None})
+        assert response.status_code == 200
+        assert "obrazek" not in response.json()["mapa"]
+        assert "obrazek" not in player.get(f"{url}/zakladni/mapa").json()
+
+
 def test_player_filter(editor, player, tmp_map):
     mid = tmp_map
     editor.put(f"/api/map/bojove/{mid}", json={

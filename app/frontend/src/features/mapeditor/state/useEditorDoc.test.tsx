@@ -1,6 +1,8 @@
 import React from "react";
 import { act, create, type ReactTestRenderer } from "react-test-renderer";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { migrateMap } from "../../boj/model/mapV2";
+import { applyMapBackup } from "./editorUx";
 import { useEditorDoc } from "./useEditorDoc";
 
 const mocks = vi.hoisted(() => ({ get: vi.fn(), put: vi.fn(), toast: vi.fn() }));
@@ -40,6 +42,23 @@ describe("stav bojové mapy", () => {
     await flush(doc.undo);
     await flush(doc.save);
     expect(mocks.put).toHaveBeenLastCalledWith("/api/map/bojove/test", expect.objectContaining({ posunMrizky: [0, 0] }));
+  });
+
+  it("removes and saves the missing background from a same-map backup and restores it on undo", async () => {
+    const original = { ...mapResponse.bojove_mapy[0].data, obrazek: "bojove/new.png" };
+    mocks.get.mockResolvedValue({ bojove_mapy: [{ id: "test", data: original }] });
+    mocks.put.mockResolvedValue({});
+    await flush(() => { root = create(<Harness />); });
+    await flush(() => doc.push(m => applyMapBackup(m, migrateMap(mapResponse.bojove_mapy[0].data))));
+    expect(doc.map).not.toHaveProperty("obrazek");
+    await flush(doc.save);
+    expect(mocks.put).toHaveBeenLastCalledWith("/api/map/bojove/test", expect.objectContaining({ obrazek: null }));
+    await flush(doc.undo);
+    expect(doc.map?.obrazek).toBe(original.obrazek);
+    await flush(doc.save);
+    expect(mocks.put).toHaveBeenLastCalledWith("/api/map/bojove/test", expect.objectContaining({ obrazek: original.obrazek }));
+    await flush(() => doc.push(m => applyMapBackup(m, migrateMap({ ...original, obrazek: "bojove/old.png" }))));
+    expect(doc.map?.obrazek).toBe("bojove/old.png");
   });
 
   it("nerozlišitelné načítání nahradí stavem chyby nebo nenalezené mapy a umí načíst znovu", async () => {
