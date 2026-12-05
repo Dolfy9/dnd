@@ -9,6 +9,7 @@ import threading
 import time
 from pathlib import Path
 
+from .basic_map import token_anchors
 from .config import DB_PATH
 
 SCHEMA_VERSION = 1
@@ -220,7 +221,24 @@ def init_schema() -> None:
     row = con.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone()
     if not row:
         con.execute("INSERT INTO meta(key,value) VALUES('schema_version',?)", (str(SCHEMA_VERSION),))
+    _migrate_basic_token_anchors(con)
     con.commit()
+
+
+def _migrate_basic_token_anchors(con: sqlite3.Connection) -> None:
+    rows = con.execute("""
+        SELECT s.map_id,s.tokens,m.data
+        FROM basic_map_scenes s JOIN battle_maps m ON s.map_id=m.id
+    """)
+    for row in rows:
+        tokens = jload(row["tokens"], [])
+        legacy = [token for token in tokens if "x" in token and "y" in token]
+        if legacy:
+            map_data = jload(row["data"])
+            for token in legacy:
+                token.update(token_anchors(map_data, token.pop("x"), token.pop("y")))
+            con.execute("UPDATE basic_map_scenes SET tokens=? WHERE map_id=?",
+                        (jdump(tokens), row["map_id"]))
 
 
 def tx():

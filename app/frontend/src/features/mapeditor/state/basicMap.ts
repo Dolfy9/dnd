@@ -4,7 +4,7 @@ import { ApiError, get, post } from "../../../api";
 import { migrateMap, type MapV2 } from "../../boj/model/mapV2";
 
 export type Cell = { x: number; y: number };
-export type BasicToken = Cell & { id: string; name: string; color: string };
+export type BasicToken = { id: string; name: string; color: string; terrain: [number, number]; image: [number, number] };
 type Scene = { tokens: BasicToken[]; version: number };
 type Operation =
   | ({ op: "add"; name: string; color: string } & Cell)
@@ -18,8 +18,27 @@ export function rulerDistance(a: Cell, b: Cell) {
 }
 
 export function mapCell(x: number, y: number, step: number, grid: string[]): Cell {
-  const row = Math.max(0, Math.min(grid.length - 1, Math.floor(y / step)));
-  return { x: Math.max(0, Math.min((grid[row]?.length || 1) - 1, Math.floor(x / step))), y: row };
+  const targetRow = Math.floor(y / step);
+  let row = Math.max(0, Math.min(grid.length - 1, targetRow));
+  if (!grid[row]?.length) {
+    const nearest = grid.reduce((best, cells, i) => cells.length &&
+      (best < 0 || Math.abs(i - targetRow) < Math.abs(best - targetRow)) ? i : best, -1);
+    if (nearest >= 0) row = nearest;
+  }
+  const width = Math.min(grid[0]?.length || 1, grid[row]?.length || 1);
+  return { x: Math.max(0, Math.min(width - 1, Math.floor(x / step))), y: row };
+}
+
+export function placeBasicToken(token: BasicToken, map: Pick<MapV2, "mrizka" | "obrazek" | "posunMrizky">) {
+  const grid = map.mrizka;
+  const width = grid[0]?.length || 1, height = grid.length;
+  const [dx, dy] = map.posunMrizky ?? [0, 0];
+  const at = map.obrazek
+    ? { x: token.image[0] * width - .5, y: token.image[1] * height - .5 }
+    : { x: token.terrain[0] + dx, y: token.terrain[1] + dy };
+  const col = Math.floor(at.x + .5), row = Math.floor(at.y + .5);
+  const clamped = col < 0 || col >= width || grid[row]?.[col] === undefined;
+  return { at: clamped ? mapCell(at.x + .5, at.y + .5, 1, grid) : at, clamped };
 }
 
 export function nextScene(current: Scene | undefined, incoming: Scene) {
@@ -75,11 +94,10 @@ export function useBasicScene(id: string) {
             setLive(true);
             void client.cancelQueries({ queryKey }).then(refresh);
             refreshMap();
-          } else if (m.event === "tokens" || m.event === "grid") {
-            if (Number.isInteger(m.data?.version) && Array.isArray(m.data?.tokens)) {
-              client.setQueryData<Scene>(queryKey, current => nextScene(current, m.data));
-            }
-            if (m.event === "grid") refreshMap();
+          } else if (m.event === "grid") {
+            refreshMap();
+          } else if (m.event === "tokens" && Number.isInteger(m.data?.version) && Array.isArray(m.data?.tokens)) {
+            client.setQueryData<Scene>(queryKey, current => nextScene(current, m.data));
           }
         } catch { /* neplatná zpráva */ }
       };

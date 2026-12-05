@@ -13,6 +13,7 @@ from fastapi import APIRouter, Depends, HTTPException, Response, UploadFile
 from pydantic import BaseModel, Field, StringConstraints
 
 from .. import db, security
+from ..basic_map import grid_offset, token_anchors
 from ..config import ROOT
 from ..ws import hub
 
@@ -47,13 +48,11 @@ def _find(doc: dict, mid: str) -> dict | None:
     return next((m for m in doc.get("mapy", []) if m.get("id") == mid), None)
 
 
-def _db_upsert(m: dict, scene: dict | None = None) -> None:
+def _db_upsert(m: dict) -> None:
     con = db.connect()
-    with con:
-        con.execute("INSERT OR REPLACE INTO battle_maps(id,name,misto,data) VALUES(?,?,?,?)",
-                    (m.get("id", ""), m.get("nazev", ""), m.get("misto", ""), db.jdump(m)))
-        if scene is not None:
-            _write_basic_scene(con, m["id"], scene)
+    con.execute("INSERT OR REPLACE INTO battle_maps(id,name,misto,data) VALUES(?,?,?,?)",
+                (m.get("id", ""), m.get("nazev", ""), m.get("misto", ""), db.jdump(m)))
+    con.commit()
 
 
 def _db_delete(mid: str) -> None:
@@ -138,23 +137,6 @@ def _write_basic_scene(con, mid: str, scene: dict) -> None:
                 (db.jdump(scene["tokens"]), scene["version"], mid))
 
 
-def _grid_widths(grid) -> list[int]:
-    return [len(row) if isinstance(row, str) else 0 for row in grid] if isinstance(grid, list) else []
-
-
-def _shift_basic_tokens(scene: dict, widths: list[int], dx: int, dy: int) -> None:
-    rows = [y for y, width in enumerate(widths) if width > 0]
-    if scene["tokens"] and not rows:
-        raise HTTPException(422, "Mapa se žetony musí mít alespoň jedno políčko")
-    visible_width = (widths[0] or 1) if widths else 1
-    for token in scene["tokens"]:
-        target_y = token["y"] + dy
-        y = min(rows, key=lambda row: abs(row - target_y))
-        x = max(0, min(token["x"] + dx, min(visible_width, widths[y]) - 1))
-        token.update(x=x, y=y)
-    scene["version"] += 1
-
-
 @router.get("/{mid}/zakladni/mapa")
 def basic_map(mid: str, u: dict = Depends(security.user)):
     m = strip_for_player(_basic_map(mid))
@@ -180,20 +162,23 @@ async def update_basic_scene(mid: str, operation: BasicOperation, u: dict = Depe
         tokens = scene["tokens"]
         if isinstance(operation, BasicPosition):
             grid = m.get("mrizka") or []
-            if operation.y >= len(grid) or operation.x >= len(grid[operation.y]):
+            if operation.y >= len(grid) or operation.x >= min(len(grid[0]) or 1, len(grid[operation.y])):
                 raise HTTPException(422, "Žeton musí být uvnitř mapy")
+            anchors = token_anchors(m, operation.x, operation.y)
         if isinstance(operation, BasicAdd):
             if len(tokens) >= 250:
                 raise HTTPException(409, "Mapa už má 250 žetonů")
-            tokens.append({"id": uuid.uuid4().hex, **operation.model_dump(exclude={"op"})})
+            tokens.append({"id": uuid.uuid4().hex, "name": operation.name, "color": operation.color, **anchors})
         else:
             token = next((t for t in tokens if t["id"] == operation.id), None)
             if token is None:
                 raise HTTPException(404, "Žeton už na mapě není")
             if isinstance(operation, BasicRemove):
                 tokens.remove(token)
-            else:
-                token.update(operation.model_dump(exclude={"op", "id"}))
+            elif isinstance(operation, BasicRename):
+                token["name"] = operation.name
+            elif isinstance(operation, BasicMove):
+                token.update(anchors)
         scene["version"] += 1
         _write_basic_scene(con, mid, scene)
     await hub.broadcast(f"basic-map:{mid}", "tokens", scene)
@@ -236,32 +221,24 @@ async def update_map(mid: str, b: dict, u: dict = Depends(security.require("edit
         raise HTTPException(404, "mapa nenalezena")
     b = dict(b)
     b.pop("id", None)  # id se nemění
-    old_offset = m.get("posunMrizky", [0, 0])
-    offset = b.pop("posunMrizky", old_offset)
-    if not isinstance(offset, list) or len(offset) != 2 or any(type(n) is not int for n in offset):
-        raise HTTPException(422, "Neplatný posun mřížky")
-    if offset == [0, 0]:
-        m.pop("posunMrizky", None)
-    else:
-        m["posunMrizky"] = offset
-    old_widths = _grid_widths(m.get("mrizka"))
+    old_frame = (m.get("mrizka"), m.get("obrazek"), grid_offset(m))
+    if "posunMrizky" in b:
+        offset = b.pop("posunMrizky")
+        if not isinstance(offset, list) or len(offset) != 2 or any(type(n) is not int for n in offset):
+            raise HTTPException(422, "Neplatný posun mřížky")
+        if offset == [0, 0]:
+            m.pop("posunMrizky", None)
+        else:
+            m["posunMrizky"] = offset
     for k, v in b.items():
         if v is None and k in m:
             m.pop(k)
         else:
             m[k] = v
-    widths = _grid_widths(m.get("mrizka"))
-    grid_changed = old_offset != offset or old_widths != widths
-    scene = None
-    if grid_changed:
-        current = _basic_scene(db.connect(), mid)
-        if current["version"]:
-            _shift_basic_tokens(current, widths, offset[0] - old_offset[0], offset[1] - old_offset[1])
-            scene = current
     _save(doc)
-    _db_upsert(m, scene)
-    if grid_changed:
-        await hub.broadcast(f"basic-map:{mid}", "grid", scene)
+    _db_upsert(m)
+    if old_frame != (m.get("mrizka"), m.get("obrazek"), grid_offset(m)):
+        await hub.broadcast(f"basic-map:{mid}", "grid")
     return {"ok": True, "mapa": m}
 
 

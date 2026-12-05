@@ -5,7 +5,7 @@ import { ApiError } from "../../../api";
 import { PX, setManifests } from "../../boj/components/MapV2Layers";
 import { BasicTokenCoin } from "../../boj/components/TokenCoin";
 import { useAssetManifest, useTextureManifest } from "../assets/manifest";
-import { mapCell, rulerDistance, useBasicScene, type BasicToken, type Cell } from "../state/basicMap";
+import { mapCell, placeBasicToken, rulerDistance, useBasicScene, type BasicToken, type Cell } from "../state/basicMap";
 import { EditorDialog } from "./EditorChrome";
 import { MapPreview } from "./MapPreview";
 import "./basicMap.css";
@@ -53,6 +53,8 @@ export default function BasicMapPage() {
   const map = mapQuery.data;
   const grid = map?.mrizka ?? [];
   const tokens = query.data?.tokens ?? [];
+  const placed = map ? tokens.map(token => ({ token, ...placeBasicToken(token, map) })) : [];
+  const clipped = placed.filter(entry => entry.clamped);
   const error = mapQuery.error || query.error;
   const canUseMap = grid.some(row => row.length > 0);
   const openDialog = (token: BasicToken | "add") => {
@@ -93,7 +95,7 @@ export default function BasicMapPage() {
     gesture.current = undefined;
     if (active.token) {
       const token = active.token;
-      if (at && !same(token, at)) {
+      if (at && !same(active.from, at)) {
         setDrag({ id: token.id, at });
         mutation.mutate({ op: "move", id: token.id, ...at }, { onSettled: () => setDrag(undefined) });
       } else {
@@ -105,9 +107,7 @@ export default function BasicMapPage() {
     }
   };
   const ruler = line && rulerDistance(line.from, line.to);
-  const newCell = mapCell((grid[0]?.length ?? 1) * PX / 2, grid.length * PX / 2, PX, grid);
-  const fallbackRow = grid.findIndex(row => row.length);
-  const addAt = grid[newCell.y]?.length ? newCell : { x: 0, y: fallbackRow };
+  const addAt = mapCell((grid[0]?.length ?? 1) * PX / 2, grid.length * PX / 2, PX, grid);
   const saveError = mutation.isError ? "Změnu se nepodařilo uložit." : "";
 
   return <main className="basic-map" ref={main} data-editor-shortcuts>
@@ -126,9 +126,11 @@ export default function BasicMapPage() {
         onPointerDown: start, onPointerMove: move, onPointerUp: e => end(e),
         onPointerCancel: e => end(e, true), onLostPointerCapture: e => end(e, true),
       }}>
-        {tokens.filter(token => grid[token.y]?.[token.x] !== undefined).map(token => {
-          const at = drag?.id === token.id ? drag.at : token;
-          return <g key={token.id} data-basic-token={token.id} aria-label={token.name}
+        {placed.map(({ token, at, clamped }) => {
+          const moving = drag?.id === token.id;
+          const position = moving ? drag.at : at;
+          const marked = clamped && !moving;
+          return <g key={token.id} data-basic-token={token.id} aria-label={marked ? `${token.name} — mimo mapu` : token.name}
             role="button" tabIndex={fullscreen ? -1 : 0}
             onKeyDown={e => {
               if (!fullscreen && !mutation.isPending && (e.key === "Enter" || e.key === " ")) {
@@ -136,7 +138,11 @@ export default function BasicMapPage() {
                 openDialog(token);
               }
             }}>
-            <BasicTokenCoin {...token} x={at.x} y={at.y} step={PX} />
+            <BasicTokenCoin {...token} x={position.x} y={position.y} step={PX} />
+            {marked && <g transform={`translate(${center(position.x)},${center(position.y)})`} pointerEvents="none">
+              <title>Žeton je mimo mapu. Zobrazuje se na okraji.</title>
+              <circle r={PX * .47} fill="none" stroke="#ffdd73" strokeWidth="2" strokeDasharray="3 2" />
+            </g>}
           </g>;
         })}
         {line && ruler && <g className="basic-map-ruler" pointerEvents="none">
@@ -154,7 +160,13 @@ export default function BasicMapPage() {
         !canUseMap && <p className="basic-map-message" role="status">Mapa nemá žádná políčka.</p>}
     </div>
     <footer className="basic-map-help">{measure ? "Táhněte mezi dvěma políčky. Kliknutím měření smažete." :
-      "Tažením přesunete žeton. Kliknutím ho přejmenujete nebo odeberete."}</footer>
+      "Tažením přesunete žeton. Kliknutím ho přejmenujete nebo odeberete."}
+      {clipped.length > 0 && <details className="basic-map-clipped">
+        <summary>Žetony mimo mapu ({clipped.length})</summary>
+        <ul>{clipped.map(({ token }) => <li key={token.id}><button className="me-btn" disabled={mutation.isPending}
+          onClick={() => openDialog(token)}>{token.name}</button></li>)}</ul>
+      </details>}
+    </footer>
     {dialog && <EditorDialog title={dialog === "add" ? "Přidat žeton" : "Upravit žeton"} onClose={() => { if (!mutation.isPending) setDialog(undefined); }}>
       <form className="basic-map-form" onSubmit={e => {
         e.preventDefault();
@@ -166,6 +178,9 @@ export default function BasicMapPage() {
         {dialog === "add" && <label>Barva <input type="color" value={color} onChange={e => setColor(e.target.value)} /></label>}
         {saveError && <p role="alert">{saveError}</p>}
         <div>
+          {dialog !== "add" && canUseMap && clipped.some(({ token }) => token.id === dialog.id) &&
+            <button className="me-btn" type="button" disabled={mutation.isPending} onClick={() =>
+              mutation.mutate({ op: "move", id: dialog.id, ...addAt }, { onSuccess: () => setDialog(undefined) })}>Přesunout do středu</button>}
           {dialog !== "add" && <button className="me-btn" type="button" disabled={mutation.isPending} onClick={() =>
             mutation.mutate({ op: "remove", id: dialog.id }, { onSuccess: () => setDialog(undefined) })}>Odebrat žeton</button>}
           <button className="me-btn primary" disabled={mutation.isPending || !name.trim()}>{mutation.isPending ? "Ukládám…" : dialog === "add" ? "Přidat" : "Přejmenovat"}</button>

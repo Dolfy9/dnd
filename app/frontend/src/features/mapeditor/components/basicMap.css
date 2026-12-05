@@ -16,6 +16,7 @@ body:has(.basic-map) :is(.mus-fab,.mus-panel) { display:none; }
 .basic-map-ruler circle { fill:#ffdd73; stroke:#161410; }
 .basic-map-ruler text { fill:#fff3bf; stroke:#161410; stroke-width:3; paint-order:stroke; font-size:10px; font-weight:700; }
 .basic-map-help { padding:7px 16px; background:var(--panel); font-size:.85rem; }
+.basic-map-clipped ul { display:flex; flex-wrap:wrap; gap:6px; max-height:8rem; overflow:auto; margin:6px 0 0; padding:0; list-style:none; }
 .basic-map-message { justify-self:center; align-self:center; z-index:1; margin:8px; padding:8px 16px; background:var(--panel); }
 .basic-map-form { display:grid; gap:14px; padding:16px; }
 .basic-map-form label { display:flex; align-items:center; gap:10px; }
