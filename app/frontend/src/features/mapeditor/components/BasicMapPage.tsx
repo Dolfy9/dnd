@@ -5,6 +5,7 @@ import { ApiError } from "../../../api";
 import { PX, setManifests } from "../../boj/components/MapV2Layers";
 import { BasicTokenCoin } from "../../boj/components/TokenCoin";
 import { useAssetManifest, useTextureManifest } from "../assets/manifest";
+import { distance, FIT, midpoint, moveCamera, type Point } from "../state/basicCamera";
 import { mapCell, placeBasicToken, rulerDistance, useBasicScene, type BasicToken, type Cell } from "../state/basicMap";
 import { EditorDialog } from "./EditorChrome";
 import { MapPreview } from "./MapPreview";
@@ -26,6 +27,10 @@ export default function BasicMapPage() {
   }, [assets.data, textures.data, assets.isError, textures.isError]);
 
   const main = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const pointers = useRef(new Map<number, Point>());
+  const [camera, setCamera] = useState(FIT);
+  const [panning, setPanning] = useState(false);
   const gesture = useRef<Gesture>();
   const [drag, setDrag] = useState<{ id: string; at: Cell }>();
   const [measure, setMeasure] = useState(false);
@@ -52,6 +57,30 @@ export default function BasicMapPage() {
   };
   const map = mapQuery.data;
   const grid = map?.mrizka ?? [];
+  const width = (grid[0]?.length || 1) * PX, height = grid.length * PX;
+  useEffect(() => { setCamera(FIT); }, [width, height]);
+  const world = (svg: SVGSVGElement, client: Point) => {
+    const matrix = svg.getScreenCTM();
+    return matrix && new DOMPoint(client.x, client.y).matrixTransform(matrix.inverse());
+  };
+  useEffect(() => {
+    const node = stage.current!;
+    const wheel = (event: WheelEvent) => {
+      const svg = node.querySelector<SVGSVGElement>(".basic-map-surface");
+      if (!svg || pointers.current.size) return;
+      const at = world(svg, { x: event.clientX, y: event.clientY });
+      if (!at) return;
+      event.preventDefault();
+      const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 160 : 1);
+      setCamera(c => moveCamera(c, { x: width, y: height }, at, at, Math.exp(-delta * .002)));
+    };
+    node.addEventListener("wheel", wheel, { passive: false });
+    return () => node.removeEventListener("wheel", wheel);
+  }, [width, height]);
+  const zoomBy = (factor: number) => setCamera(c => {
+    const center = { x: c.x + width / (2 * c.zoom), y: c.y + height / (2 * c.zoom) };
+    return moveCamera(c, { x: width, y: height }, center, center, factor);
+  });
   const tokens = query.data?.tokens ?? [];
   const placed = map ? tokens.map(token => ({ token, ...placeBasicToken(token, map) })) : [];
   const clipped = placed.filter(entry => entry.clamped);
@@ -64,31 +93,51 @@ export default function BasicMapPage() {
     setDialog(token);
   };
   const cellAt = (event: PointerEvent<SVGSVGElement>) => {
-    const matrix = event.currentTarget.getScreenCTM();
-    if (!matrix) return;
-    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
-    return mapCell(point.x, point.y, PX, grid);
+    const point = world(event.currentTarget, { x: event.clientX, y: event.clientY });
+    if (point) return mapCell(point.x, point.y, PX, grid);
   };
   const start = (event: PointerEvent<SVGSVGElement>) => {
-    if (event.button !== 0 || !event.isPrimary || gesture.current || mutation.isPending) return;
+    if (event.button !== 0 || pointers.current.size >= 2 || (pointers.current.size && event.pointerType !== "touch")) return;
     const cell = cellAt(event);
     if (!cell) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.current.size === 2) {
+      if (gesture.current && !gesture.current.token) setLine(undefined);
+      gesture.current = undefined;
+      setDrag(undefined);
+      setPanning(true);
+      return;
+    }
     const tokenId = (event.target as Element).closest("[data-basic-token]")?.getAttribute("data-basic-token");
     const token = tokens.find(t => t.id === tokenId);
-    if (!measure && !token) return;
-    event.currentTarget.setPointerCapture(event.pointerId);
+    if (!measure && (!token || mutation.isPending)) { setPanning(true); return; }
     gesture.current = { from: cell, pointer: event.pointerId, token: measure ? undefined : token };
     if (measure) setLine({ from: cell, to: cell });
   };
   const move = (event: PointerEvent<SVGSVGElement>) => {
+    const before = pointers.current.get(event.pointerId);
+    if (!before) return;
+    const after = { x: event.clientX, y: event.clientY };
+    pointers.current.set(event.pointerId, after);
     const active = gesture.current;
-    if (!active || active.pointer !== event.pointerId) return;
+    if (!active) {
+      const sibling = [...pointers.current.entries()].find(([id]) => id !== event.pointerId)?.[1];
+      const from = world(event.currentTarget, sibling ? midpoint(before, sibling) : before);
+      const to = world(event.currentTarget, sibling ? midpoint(after, sibling) : after);
+      const scale = sibling ? Math.max(1, distance(after, sibling)) / Math.max(1, distance(before, sibling)) : 1;
+      if (from && to) setCamera(c => moveCamera(c, { x: width, y: height }, from, to, scale));
+      return;
+    }
+    if (active.pointer !== event.pointerId) return;
     const at = cellAt(event);
     if (!at) return;
     if (active.token) setDrag({ id: active.token.id, at });
     else setLine({ from: active.from, to: at });
   };
   const end = (event: PointerEvent<SVGSVGElement>, canceled = false) => {
+    if (!pointers.current.delete(event.pointerId)) return;
+    if (!pointers.current.size) setPanning(false);
     const active = gesture.current;
     if (!active || active.pointer !== event.pointerId) return;
     const at = canceled ? undefined : cellAt(event);
@@ -120,9 +169,10 @@ export default function BasicMapPage() {
     </header>
     {fullscreen && <button className="me-btn basic-map-exit" onClick={() => void toggleFullscreen()}><Minimize size={16} /> Ukončit celou obrazovku</button>}
     {(displayError || (saveError && !dialog)) && <p className="basic-map-message" role="alert">{displayError || saveError}</p>}
-    <div className="basic-map-stage">
+    <div className="basic-map-stage" ref={stage}>
       {map && canUseMap && ready && <MapPreview map={map} staticLighting surface={{
-        className: `me-map-preview basic-map-surface${measure ? " measuring" : ""}`,
+        className: `me-map-preview basic-map-surface${measure ? " measuring" : ""}${panning ? " panning" : ""}`,
+        viewBox: `${camera.x} ${camera.y} ${width / camera.zoom} ${height / camera.zoom}`,
         onPointerDown: start, onPointerMove: move, onPointerUp: e => end(e),
         onPointerCancel: e => end(e, true), onLostPointerCapture: e => end(e, true),
       }}>
@@ -153,6 +203,11 @@ export default function BasicMapPage() {
             textAnchor="middle">{ruler.feet} ft · {ruler.squares} pol.</text>
         </g>}
       </MapPreview>}
+      {map && canUseMap && ready && <div className="basic-map-zoom" role="group" aria-label="Přiblížení mapy">
+        <button className="me-btn" aria-label="Oddálit" onClick={() => zoomBy(1 / 1.3)} disabled={camera.zoom === 1}>−</button>
+        <button className="me-btn" onClick={() => setCamera(FIT)}>Celá mapa</button>
+        <button className="me-btn" aria-label="Přiblížit" onClick={() => zoomBy(1.3)} disabled={camera.zoom === 8}>+</button>
+      </div>}
       {error ? <p className="basic-map-message" role="alert">
         {error instanceof ApiError && error.status === 404 ? "Mapa nenalezena." :
           <>Mapu nebo žetony se nepodařilo načíst. <button className="me-btn" onClick={() => { void mapQuery.refetch(); void query.refetch(); }}>Zkusit znovu</button></>}
@@ -160,7 +215,7 @@ export default function BasicMapPage() {
         !canUseMap && <p className="basic-map-message" role="status">Mapa nemá žádná políčka.</p>}
     </div>
     <footer className="basic-map-help">{measure ? "Táhněte mezi dvěma políčky. Kliknutím měření smažete." :
-      "Tažením přesunete žeton. Kliknutím ho přejmenujete nebo odeberete."}
+      "Táhněte žeton pro přesun nebo volnou plochu pro posun mapy. Kolečkem přiblížíte mapu."}
       {clipped.length > 0 && <details className="basic-map-clipped">
         <summary>Žetony mimo mapu ({clipped.length})</summary>
         <ul>{clipped.map(({ token }) => <li key={token.id}><button className="me-btn" disabled={mutation.isPending}
