@@ -111,6 +111,7 @@ export interface MapInterior { id: string; poly: [number, number][] }
 
 /** Plná v2 mapa = BattleMapData + volitelná pole. */
 export interface MapV2 extends BattleMapData {
+  posunMrizky?: [number, number];
   trasy?:MapRoute[];
   interiery?: MapInterior[];
   pocasi?: MapWeather;

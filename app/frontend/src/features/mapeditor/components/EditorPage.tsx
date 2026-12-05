@@ -321,6 +321,8 @@ export default function EditorPage() {
       for (const kk in o) { const [x, y] = kk.split(",").map(Number); n[k2(x + dX, y + dY)] = o[kk]; }
       return n;
     };
+    const [x0, y0] = m.posunMrizky ?? [0, 0];
+    m.posunMrizky = [x0 + dX, y0 + dY];
     m.mrizka = nm; m.textury = shiftR(m.textury) as any; m.vyska = shiftR(m.vyska) as any;
     m.steny = (m.steny || []).map((w) => ({ ...w, a: [w.a[0] + dX, w.a[1] + dY] as [number, number], b: [w.b[0] + dX, w.b[1] + dY] as [number, number] }));
     m.objekty = (m.objekty || []).map((o) => ({ ...o, x: o.x + dX, y: o.y + dY }));
@@ -953,7 +955,11 @@ export default function EditorPage() {
                 } catch (e: any) { toast("UVTT import selhal: " + e.message, "err"); } }}
               onExportUvtt={() => download(exportUvtt(map), `${map.id}.uvtt`)}
               onExportJson={() => download(JSON.stringify(map, null, 2), `${map.id}.json`)}
-              onImportJson={async (f) => { try { const d = JSON.parse(await f.text()); push((m) => Object.assign(m, migrateMap(d, ASSETS))); } catch { toast("Neplatný JSON", "err"); } }}
+              onImportJson={async (f) => { try {
+                const imported = migrateMap(JSON.parse(await f.text()), ASSETS);
+                delete imported.posunMrizky;
+                push(m => Object.assign(m, imported));
+              } catch { toast("Neplatný JSON", "err"); } }}
               onExportPng={async () => {
                 const [{ renderToStaticMarkup }, { MapPreview }] = await Promise.all([import("react-dom/server"), import("./MapPreview")]);
                 const snapshot = new DOMParser().parseFromString(renderToStaticMarkup(<MapPreview map={map} staticLighting />), "image/svg+xml").documentElement;

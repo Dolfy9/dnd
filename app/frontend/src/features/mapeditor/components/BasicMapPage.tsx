@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Maximize, Minimize, Plus, Ruler } from "lucide-react";
-import { ApiError, get } from "../../../api";
-import { migrateMap, type MapV2 } from "../../boj/model/mapV2";
+import { ApiError } from "../../../api";
 import { PX, setManifests } from "../../boj/components/MapV2Layers";
 import { BasicTokenCoin } from "../../boj/components/TokenCoin";
 import { useAssetManifest, useTextureManifest } from "../assets/manifest";
@@ -19,12 +17,7 @@ const center = (n: number) => (n + .5) * PX;
 
 export default function BasicMapPage() {
   const id = useParams().id!;
-  const { query, mutation } = useBasicScene(id);
-  const mapQuery = useQuery({
-    queryKey: ["basic-map-art", id],
-    queryFn: async () => migrateMap(await get<MapV2>(`/api/map/bojove/${encodeURIComponent(id)}/zakladni/mapa`)),
-    retry: (count, error) => !(error instanceof ApiError && error.status === 404) && count < 2,
-  });
+  const { mapQuery, query, mutation } = useBasicScene(id);
   const assets = useAssetManifest(), textures = useTextureManifest();
   const [ready, setReady] = useState(false);
   useEffect(() => {

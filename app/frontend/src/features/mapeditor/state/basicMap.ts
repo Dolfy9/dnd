@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, get, post } from "../../../api";
+import { migrateMap, type MapV2 } from "../../boj/model/mapV2";
 
 export type Cell = { x: number; y: number };
 export type BasicToken = Cell & { id: string; name: string; color: string };
@@ -25,6 +26,8 @@ export function nextScene(current: Scene | undefined, incoming: Scene) {
   return current && current.version > incoming.version ? current : incoming;
 }
 
+const canRetry = (count: number, error: Error) => !(error instanceof ApiError && error.status === 404) && count < 2;
+
 export function useBasicScene(id: string) {
   const client = useQueryClient();
   const [live, setLive] = useState(false);
@@ -32,9 +35,15 @@ export function useBasicScene(id: string) {
   const key = ["basic-map-scene", id];
   const query = useQuery({
     queryKey: key, refetchInterval: live ? false : 3000,
-    retry: (count, error) => !(error instanceof ApiError && error.status === 404) && count < 2,
+    retry: canRetry,
     queryFn: () => get<Scene>(path),
     structuralSharing: (current, incoming) => nextScene(current as Scene | undefined, incoming as Scene),
+  });
+  const mapQuery = useQuery({
+    queryKey: ["basic-map-art", id],
+    queryFn: async () => migrateMap(await get<MapV2>(`${path}/mapa`)),
+    retry: canRetry,
+    refetchInterval: live ? false : 3000,
   });
   const mutation = useMutation({
     mutationFn: (op: Operation) => post<Scene>(path, op),
@@ -48,7 +57,10 @@ export function useBasicScene(id: string) {
     let stopped = false;
     const channel = `basic-map:${id}`;
     const queryKey = ["basic-map-scene", id];
+    const mapKey = ["basic-map-art", id];
     const refresh = () => void client.invalidateQueries({ queryKey });
+    const refreshMap = () => void client.cancelQueries({ queryKey: mapKey })
+      .then(() => client.invalidateQueries({ queryKey: mapKey }));
     const connect = () => {
       const proto = location.protocol === "https:" ? "wss" : "ws";
       socket = new WebSocket(`${proto}://${location.host}/api/ws`);
@@ -62,8 +74,12 @@ export function useBasicScene(id: string) {
           if (m.event === "subscribed") {
             setLive(true);
             void client.cancelQueries({ queryKey }).then(refresh);
-          } else if (m.event === "tokens" && Number.isInteger(m.data?.version) && Array.isArray(m.data?.tokens)) {
-            client.setQueryData<Scene>(queryKey, current => nextScene(current, m.data));
+            refreshMap();
+          } else if (m.event === "tokens" || m.event === "grid") {
+            if (Number.isInteger(m.data?.version) && Array.isArray(m.data?.tokens)) {
+              client.setQueryData<Scene>(queryKey, current => nextScene(current, m.data));
+            }
+            if (m.event === "grid") refreshMap();
           }
         } catch { /* neplatná zpráva */ }
       };
@@ -80,5 +96,5 @@ export function useBasicScene(id: string) {
       socket.close();
     };
   }, [client, id]);
-  return { query, mutation };
+  return { mapQuery, query, mutation };
 }

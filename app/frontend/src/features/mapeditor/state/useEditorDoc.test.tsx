@@ -29,6 +29,19 @@ afterEach(async () => { await flush(() => root?.unmount()); vi.unstubAllGlobals(
 const mapResponse = { bojove_mapy: [{ id: "test", data: { id: "test", nazev: "Mapa", mrizka: [".."] } }] };
 
 describe("stav bojové mapy", () => {
+  it("ukládá posun mřížky s konceptem a vrací ho při kroku zpět", async () => {
+    mocks.get.mockResolvedValue(mapResponse);
+    mocks.put.mockResolvedValue({});
+    await flush(() => { root = create(<Harness />); });
+    await flush(() => doc.push(m => { m.posunMrizky = [1, -2]; }));
+    expect(JSON.parse(storage.get("me-draft:test")!).map.posunMrizky).toEqual([1, -2]);
+    await flush(doc.save);
+    expect(mocks.put).toHaveBeenLastCalledWith("/api/map/bojove/test", expect.objectContaining({ posunMrizky: [1, -2] }));
+    await flush(doc.undo);
+    await flush(doc.save);
+    expect(mocks.put).toHaveBeenLastCalledWith("/api/map/bojove/test", expect.objectContaining({ posunMrizky: [0, 0] }));
+  });
+
   it("nerozlišitelné načítání nahradí stavem chyby nebo nenalezené mapy a umí načíst znovu", async () => {
     mocks.get.mockRejectedValueOnce(new Error("offline")).mockResolvedValueOnce({}).mockResolvedValueOnce(mapResponse);
     await flush(() => { root = create(<Harness />); });

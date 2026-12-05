@@ -170,6 +170,37 @@ def test_basic_scene_stops_broadcasting_to_revoked_session(editor, player, tmp_m
         con.commit()
 
 
+def test_save_grid_shifts_and_clamps_basic_tokens(editor, player, tmp_map, monkeypatch):
+    url = f"/api/map/bojove/{tmp_map}"
+    scene = f"{url}/zakladni"
+    channel = f"basic-map:{tmp_map}"
+    for name, x, y in [("Střed", 1, 1), ("Okraj", 3, 2)]:
+        assert player.post(scene, json={"op": "add", "name": name, "x": x, "y": y}).status_code == 200
+
+    monkeypatch.setattr(security, "get_user", lambda _token: {"role": "player"})
+    with player.websocket_connect("/api/ws") as socket:
+        socket.send_json({"op": "sub", "channel": channel})
+        assert socket.receive_json()["event"] == "subscribed"
+        expanded_grid = [".....", ".....", "..##.", "....."]
+        expanded = {"mrizka": expanded_grid, "posunMrizky": [1, 1]}
+        assert editor.put(url, json=expanded).status_code == 200
+        broadcast = socket.receive_json()
+        assert broadcast == {"channel": channel, "event": "grid", "data": player.get(scene).json()}
+        assert player.get(f"{scene}/mapa").json()["mrizka"] == expanded_grid
+        assert [(t["x"], t["y"]) for t in broadcast["data"]["tokens"]] == [(2, 2), (4, 3)]
+
+    assert editor.put(url, json=expanded).status_code == 200
+    assert player.get(scene).json() == broadcast["data"]
+    assert editor.put(url, json={"posunMrizky": [0, 0]}).status_code == 200
+    assert [(t["x"], t["y"]) for t in player.get(scene).json()["tokens"]] == [(1, 1), (3, 2)]
+    shrunk = {"mrizka": [".."], "posunMrizky": [-2, -1]}
+    assert editor.put(url, json=shrunk).status_code == 200
+    first, second = player.get(scene).json()["tokens"]
+    assert [(t["x"], t["y"]) for t in (first, second)] == [(0, 0), (1, 0)]
+    assert player.post(scene, json={"op": "move", "id": first["id"], "x": 1, "y": 0}).status_code == 200
+    assert player.post(scene, json={"op": "remove", "id": second["id"]}).status_code == 200
+
+
 def test_player_filter(editor, player, tmp_map):
     mid = tmp_map
     editor.put(f"/api/map/bojove/{mid}", json={

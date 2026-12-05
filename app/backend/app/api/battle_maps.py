@@ -47,11 +47,13 @@ def _find(doc: dict, mid: str) -> dict | None:
     return next((m for m in doc.get("mapy", []) if m.get("id") == mid), None)
 
 
-def _db_upsert(m: dict) -> None:
+def _db_upsert(m: dict, scene: dict | None = None) -> None:
     con = db.connect()
-    con.execute("INSERT OR REPLACE INTO battle_maps(id,name,misto,data) VALUES(?,?,?,?)",
-                (m.get("id", ""), m.get("nazev", ""), m.get("misto", ""), db.jdump(m)))
-    con.commit()
+    with con:
+        con.execute("INSERT OR REPLACE INTO battle_maps(id,name,misto,data) VALUES(?,?,?,?)",
+                    (m.get("id", ""), m.get("nazev", ""), m.get("misto", ""), db.jdump(m)))
+        if scene is not None:
+            _write_basic_scene(con, m["id"], scene)
 
 
 def _db_delete(mid: str) -> None:
@@ -131,6 +133,28 @@ def _basic_scene(con, mid: str) -> dict:
     return {"tokens": db.jload(row["tokens"]), "version": row["version"]} if row else {"tokens": [], "version": 0}
 
 
+def _write_basic_scene(con, mid: str, scene: dict) -> None:
+    con.execute("UPDATE basic_map_scenes SET tokens=?, version=? WHERE map_id=?",
+                (db.jdump(scene["tokens"]), scene["version"], mid))
+
+
+def _grid_widths(grid) -> list[int]:
+    return [len(row) if isinstance(row, str) else 0 for row in grid] if isinstance(grid, list) else []
+
+
+def _shift_basic_tokens(scene: dict, widths: list[int], dx: int, dy: int) -> None:
+    rows = [y for y, width in enumerate(widths) if width > 0]
+    if scene["tokens"] and not rows:
+        raise HTTPException(422, "Mapa se žetony musí mít alespoň jedno políčko")
+    visible_width = (widths[0] or 1) if widths else 1
+    for token in scene["tokens"]:
+        target_y = token["y"] + dy
+        y = min(rows, key=lambda row: abs(row - target_y))
+        x = max(0, min(token["x"] + dx, min(visible_width, widths[y]) - 1))
+        token.update(x=x, y=y)
+    scene["version"] += 1
+
+
 @router.get("/{mid}/zakladni/mapa")
 def basic_map(mid: str, u: dict = Depends(security.user)):
     m = strip_for_player(_basic_map(mid))
@@ -171,8 +195,7 @@ async def update_basic_scene(mid: str, operation: BasicOperation, u: dict = Depe
             else:
                 token.update(operation.model_dump(exclude={"op", "id"}))
         scene["version"] += 1
-        con.execute("UPDATE basic_map_scenes SET tokens=?, version=? WHERE map_id=?",
-                    (db.jdump(tokens), scene["version"], mid))
+        _write_basic_scene(con, mid, scene)
     await hub.broadcast(f"basic-map:{mid}", "tokens", scene)
     return scene
 
@@ -206,20 +229,39 @@ def create_map(b: dict, u: dict = Depends(security.require("editor"))):
 
 
 @router.put("/{mid}")
-def update_map(mid: str, b: dict, u: dict = Depends(security.require("editor"))):
+async def update_map(mid: str, b: dict, u: dict = Depends(security.require("editor"))):
     doc = _load()
     m = _find(doc, mid)
     if m is None:
         raise HTTPException(404, "mapa nenalezena")
     b = dict(b)
     b.pop("id", None)  # id se nemění
+    old_offset = m.get("posunMrizky", [0, 0])
+    offset = b.pop("posunMrizky", old_offset)
+    if not isinstance(offset, list) or len(offset) != 2 or any(type(n) is not int for n in offset):
+        raise HTTPException(422, "Neplatný posun mřížky")
+    if offset == [0, 0]:
+        m.pop("posunMrizky", None)
+    else:
+        m["posunMrizky"] = offset
+    old_widths = _grid_widths(m.get("mrizka"))
     for k, v in b.items():
         if v is None and k in m:
             m.pop(k)
         else:
             m[k] = v
+    widths = _grid_widths(m.get("mrizka"))
+    grid_changed = old_offset != offset or old_widths != widths
+    scene = None
+    if grid_changed:
+        current = _basic_scene(db.connect(), mid)
+        if current["version"]:
+            _shift_basic_tokens(current, widths, offset[0] - old_offset[0], offset[1] - old_offset[1])
+            scene = current
     _save(doc)
-    _db_upsert(m)
+    _db_upsert(m, scene)
+    if grid_changed:
+        await hub.broadcast(f"basic-map:{mid}", "grid", scene)
     return {"ok": True, "mapa": m}
 
 
