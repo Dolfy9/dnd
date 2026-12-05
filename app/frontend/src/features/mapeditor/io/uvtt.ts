@@ -6,7 +6,7 @@ export interface UvttDoc {
   resolution: { map_size: { x: number; y: number }; pixels_per_grid: number; map_origin?: { x: number; y: number } };
   line_of_sight?: { x: number; y: number }[][];
   objects_line_of_sight?: { x: number; y: number }[][];
-  portals?: { position: { x: number; y: number }; bounds: { x: number; y: number }[]; closed?: boolean; rotation?: number }[];
+  portals?: { position: { x: number; y: number }; bounds: { x: number; y: number }[]; closed?: boolean; locked?: boolean; rotation?: number }[];
   lights?: { position: { x: number; y: number }; range: number; intensity?: number; color?: string }[];
   image?: string; // base64 data URL
 }
@@ -44,7 +44,7 @@ export function importUvtt(doc: UvttDoc): Partial<MapV2> & { _image?: string } {
     if (p.bounds?.length >= 2) segs(p.bounds, "door", false);
     for (const wall of steny.slice(first)) {
       wall.open = p.closed === false;
-      wall.locked = !!p.closed;
+      wall.locked = p.locked === true;
     }
   }
   const svetla = (doc.lights || []).map((l, i) => ({
