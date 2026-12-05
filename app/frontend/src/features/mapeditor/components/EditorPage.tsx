@@ -41,7 +41,7 @@ import { LightHandles } from "./LightHandles";
 import { LIGHT_PRESETS, editedLight, updateLight, aimPlacedLight, dragLightHandle, lightRotationDelta, lightHandlesEnabled, lightPlacementTab, type LightHandle } from "../tools/lightEditing";
 import { CommandPalette, ShortcutHelp, ToolRail, EditorMinimap, type EditorCommand } from "./EditorChrome";
 import type { LibraryMode } from "./AssetLibrary";
-import { actOnObjects, canTogglePanel, liveSelection, panUpdate, playerPreviewMap, TOOL_HINTS, readPreference, writePreference, rememberAsset, type ObjectAction } from "../state/editorUx";
+import { actOnObjects, applyMapBackup, canTogglePanel, liveSelection, panUpdate, playerPreviewMap, TOOL_HINTS, readPreference, writePreference, rememberAsset, type ObjectAction } from "../state/editorUx";
 import { assetUrl } from "../assets/manifest";
 import "../editor.css";
 import "../editorPro.css";
@@ -957,8 +957,7 @@ export default function EditorPage() {
               onExportJson={() => download(JSON.stringify(map, null, 2), `${map.id}.json`)}
               onImportJson={async (f) => { try {
                 const imported = migrateMap(JSON.parse(await f.text()), ASSETS);
-                delete imported.posunMrizky;
-                push(m => Object.assign(m, imported));
+                push(m => applyMapBackup(m, imported));
               } catch { toast("Neplatný JSON", "err"); } }}
               onExportPng={async () => {
                 const [{ renderToStaticMarkup }, { MapPreview }] = await Promise.all([import("react-dom/server"), import("./MapPreview")]);

@@ -2,7 +2,8 @@ import React from "react";
 import { describe, expect, it, vi, afterEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { actOnObjects, canTogglePanel, liveSelection, panUpdate, playerPreviewMap, fuzzyScore, readPreference, rememberAsset, writePreference, TOOL_GROUPS, TOOL_HINTS } from "./editorUx";
+import { actOnObjects, applyMapBackup, canTogglePanel, liveSelection, panUpdate, playerPreviewMap, fuzzyScore, readPreference, rememberAsset, writePreference, TOOL_GROUPS, TOOL_HINTS } from "./editorUx";
+import { placeBasicToken, type BasicToken } from "./basicMap";
 import { pickAt, pickInRect } from "../tools/ops";
 import type { MapObject, MapV2 } from "../../boj/model/mapV2";
 import { migrateMap } from "../../boj/model/mapV2";
@@ -16,6 +17,19 @@ const object: MapObject = {id:"one",asset:"tree",x:2,y:3,w:1,h:2,v:2,light:{brig
 afterEach(() => vi.unstubAllGlobals());
 
 describe("editor productivity", () => {
+  it("restores the terrain frame from a backup of the same map", () => {
+    const map = migrateMap({ id: "m", mrizka: ["...."], posunMrizky: [-2, 0] });
+    const token: BasicToken = { id: "t", name: "Stráž", color: "#356e8d", terrain: [1, 0], image: [.375, .5] };
+    expect(placeBasicToken(token, map).clamped).toBe(true);
+    const backup = migrateMap({ id: "m", mrizka: ["....."], posunMrizky: [2, 0] });
+    applyMapBackup(map, backup);
+    expect(placeBasicToken(token, map)).toEqual({ at: { x: 3, y: 0 }, clamped: false });
+    applyMapBackup(map, migrateMap({ id: "other", mrizka: ["....."], posunMrizky: [-3, 0] }));
+    expect(map).toMatchObject({ id: "m", posunMrizky: [2, 0] });
+    applyMapBackup(map, migrateMap({ id: "m", mrizka: ["...."] }));
+    expect(placeBasicToken(token, map)).toEqual({ at: { x: 1, y: 0 }, clamped: false });
+  });
+
   it("lets effect cards replace legacy flicker after light migration", () => {
     const map=migrateMap({id:"m",nazev:"M",mrizka:[".."],svetla:[{id:"l",x:1,y:1,bright:5,dim:5,blikani:true}]});
     const panel=()=>PropertiesPanel({map,selObj:{kind:"svetlo",id:"l"},objects:[],assets:{},push:f=>f(map),onVariant:()=>{},onAction:()=>{},onDelete:()=>{}});
