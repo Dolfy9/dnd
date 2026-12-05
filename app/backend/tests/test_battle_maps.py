@@ -93,6 +93,44 @@ def test_battle_dependencies_prevent_map_deletion(editor, player, tmp_map):
     assert editor.get(f"{url}/zavislosti").json() == {"boje": []}
 
 
+def test_basic_scene_shares_only_public_map_and_tokens(editor, player, tmp_map, monkeypatch):
+    url = f"/api/map/bojove/{tmp_map}"
+    updated = editor.put(url, json={
+        "mlha": {"on": True},
+        "poznamky": [{"text": "Důvěrné"}],
+        "stretnuti": {"id": "tajné"},
+        "objekty": [{"id": "private", "dmOnly": True}, {"id": "public"}],
+    })
+    assert updated.status_code == 200
+    public_map = editor.get(f"{url}/zakladni/mapa").json()
+    assert player.get(f"{url}/zakladni/mapa").json() == public_map
+    assert {"mlha", "poznamky", "stretnuti"}.isdisjoint(public_map)
+    assert public_map["objekty"] == [{"id": "public"}]
+
+    monkeypatch.setattr(security, "get_user", lambda _token: {"role": "player"})
+    scene = f"{url}/zakladni"
+    channel = f"basic-map:{tmp_map}"
+    with player.websocket_connect("/api/ws") as socket:
+        socket.send_json({"op": "sub", "channel": channel})
+        assert socket.receive_json() == {"channel": channel, "event": "subscribed"}
+        added = editor.post(scene, json={"op": "add", "name": "  Stráž ", "x": 1, "y": 1, "hp": 40}).json()
+        token, = added["tokens"]
+        tid = token["id"]
+        assert token == {"id": tid, "name": "Stráž", "color": "#356e8d", "x": 1, "y": 1}
+        assert socket.receive_json() == {"channel": channel, "event": "tokens", "data": added}
+        assert player.get(scene).json() == added
+        assert player.post(scene, json={"op": "move", "id": tid, "x": 4, "y": 0}).status_code == 422
+        assert player.post(scene, json={"op": "move", "id": tid, "x": 3, "y": 2}).json()["version"] == 2
+        assert player.post(scene, json={"op": "rename", "id": tid, "name": "Hrdina"}).json()["version"] == 3
+        assert editor.get(scene).json() == {"tokens": [{**token, "x": 3, "y": 2, "name": "Hrdina"}], "version": 3}
+        assert player.post(scene, json={"op": "remove", "id": tid}).json() == {"tokens": [], "version": 4}
+        assert player.put(url, json={"nazev": "Ne"}).status_code == 403
+
+    assert editor.delete(url).status_code == 200
+    assert player.get(scene).status_code == 404
+    assert db.connect().execute("SELECT 1 FROM basic_map_scenes WHERE map_id=?", (tmp_map,)).fetchone() is None
+
+
 def test_player_filter(editor, player, tmp_map):
     mid = tmp_map
     editor.put(f"/api/map/bojove/{mid}", json={

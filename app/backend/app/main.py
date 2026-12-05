@@ -97,6 +97,8 @@ async def websocket(ws: WebSocket):
                 continue
             if msg["op"] == "sub":
                 await hub.subscribe(ws, ch, editor=editor)
+                if ch.startswith("basic-map:"):
+                    await ws.send_json({"channel": ch, "event": "subscribed"})
             else:
                 await hub.unsubscribe(ws, ch)
     except WebSocketDisconnect:

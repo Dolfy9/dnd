@@ -7,11 +7,14 @@ zůstávají byte-identické.
 import json
 import re
 import uuid
+from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, HTTPException, Response, UploadFile
+from pydantic import BaseModel, Field, StringConstraints
 
 from .. import db, security
 from ..config import ROOT
+from ..ws import hub
 
 router = APIRouter(prefix="/api/map/bojove", tags=["battle-maps"])
 
@@ -53,8 +56,9 @@ def _db_upsert(m: dict) -> None:
 
 def _db_delete(mid: str) -> None:
     con = db.connect()
-    con.execute("DELETE FROM battle_maps WHERE id=?", (mid,))
-    con.commit()
+    with con:
+        con.execute("DELETE FROM battle_maps WHERE id=?", (mid,))
+        con.execute("DELETE FROM basic_map_scenes WHERE map_id=?", (mid,))
 
 
 def _slug(nazev: str) -> str:
@@ -79,6 +83,98 @@ def strip_for_player(m: dict) -> dict:
         m["steny"] = [{**w, "typ": "wall"} if w.get("typ") == "secret" else w
                       for w in m["steny"]]
     return m
+
+
+class BasicTokenId(BaseModel):
+    id: Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{32}$")]
+
+
+class BasicPosition(BaseModel):
+    x: int = Field(ge=0)
+    y: int = Field(ge=0)
+
+
+BasicName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=60)]
+
+
+class BasicAdd(BasicPosition):
+    op: Literal["add"]
+    name: BasicName
+    color: Annotated[str, StringConstraints(pattern=r"^#[0-9a-fA-F]{6}$")] = "#356e8d"
+
+
+class BasicMove(BasicTokenId, BasicPosition):
+    op: Literal["move"]
+
+
+class BasicRename(BasicTokenId):
+    op: Literal["rename"]
+    name: BasicName
+
+
+class BasicRemove(BasicTokenId):
+    op: Literal["remove"]
+
+
+BasicOperation = Annotated[BasicAdd | BasicMove | BasicRename | BasicRemove, Field(discriminator="op")]
+
+
+def _basic_map(mid: str) -> dict:
+    m = _find(_load(), mid)
+    if m is None:
+        raise HTTPException(404, "Mapa nenalezena")
+    return m
+
+
+def _basic_scene(con, mid: str) -> dict:
+    row = con.execute("SELECT tokens, version FROM basic_map_scenes WHERE map_id=?", (mid,)).fetchone()
+    return {"tokens": db.jload(row["tokens"]), "version": row["version"]} if row else {"tokens": [], "version": 0}
+
+
+@router.get("/{mid}/zakladni/mapa")
+def basic_map(mid: str, u: dict = Depends(security.user)):
+    m = strip_for_player(_basic_map(mid))
+    m.pop("mlha", None)
+    m.pop("stretnuti", None)
+    return m
+
+
+@router.get("/{mid}/zakladni")
+def basic_scene(mid: str, response: Response, u: dict = Depends(security.user)):
+    _basic_map(mid)
+    response.headers["Cache-Control"] = "no-store"
+    return _basic_scene(db.connect(), mid)
+
+
+@router.post("/{mid}/zakladni")
+async def update_basic_scene(mid: str, operation: BasicOperation, u: dict = Depends(security.user)):
+    m = _basic_map(mid)
+    con = db.connect()
+    with con:
+        con.execute("INSERT INTO basic_map_scenes(map_id) VALUES(?) ON CONFLICT(map_id) DO NOTHING", (mid,))
+        scene = _basic_scene(con, mid)
+        tokens = scene["tokens"]
+        if isinstance(operation, BasicPosition):
+            grid = m.get("mrizka") or []
+            if operation.y >= len(grid) or operation.x >= len(grid[operation.y]):
+                raise HTTPException(422, "Žeton musí být uvnitř mapy")
+        if isinstance(operation, BasicAdd):
+            if len(tokens) >= 250:
+                raise HTTPException(409, "Mapa už má 250 žetonů")
+            tokens.append({"id": uuid.uuid4().hex, **operation.model_dump(exclude={"op"})})
+        else:
+            token = next((t for t in tokens if t["id"] == operation.id), None)
+            if token is None:
+                raise HTTPException(404, "Žeton už na mapě není")
+            if isinstance(operation, BasicRemove):
+                tokens.remove(token)
+            else:
+                token.update(operation.model_dump(exclude={"op", "id"}))
+        scene["version"] += 1
+        con.execute("UPDATE basic_map_scenes SET tokens=?, version=? WHERE map_id=?",
+                    (db.jdump(tokens), scene["version"], mid))
+    await hub.broadcast(f"basic-map:{mid}", "tokens", scene)
+    return scene
 
 
 @router.post("")
