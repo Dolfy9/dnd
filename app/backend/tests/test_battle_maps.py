@@ -221,6 +221,23 @@ def test_basic_colocated_light_and_fire_toggle_as_one(editor, player, tmp_map):
     }
 
 
+def test_basic_locked_door_requires_explicit_dm_unlock(editor, player, tmp_map):
+    url = f"/api/map/bojove/{tmp_map}"
+    door = {"id": "lock", "typ": "door", "a": [1, 0], "b": [1, 1], "locked": True}
+    assert editor.put(url, json={"steny": [door]}).status_code == 200
+    scene = f"{url}/zakladni"
+    toggle = {"op": "toggle-door", "id": "lock"}
+    unlock = {"op": "unlock-door", "id": "lock"}
+    assert player.post(scene, json=toggle).status_code == 403
+    assert player.post(scene, json=unlock).status_code == 403
+    assert editor.post(scene, json=toggle).status_code == 409
+    assert player.get(scene).json() == {"tokens": [], "version": 0}
+    assert editor.post(scene, json=unlock).json()["fixtures"] == {"doors": {"lock": True}}
+    assert player.get(scene).json()["fixtures"] == {"doors": {"lock": True}}
+    assert player.post(scene, json=toggle).json()["fixtures"] == {"doors": {"lock": False}}
+    assert player.post(scene, json=toggle).status_code == 403
+
+
 def test_basic_doors_and_lights_sync_without_exposing_private_fixtures(editor, player, tmp_map, monkeypatch):
     url = f"/api/map/bojove/{tmp_map}"
     scene = f"{url}/zakladni"

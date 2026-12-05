@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Maximize, Minimize, Plus, Ruler } from "lucide-react";
 import { ApiError } from "../../../api";
+import { canEditInView, useApp } from "../../../store";
 import { PX, setManifests } from "../../boj/components/MapV2Layers";
 import { BasicTokenCoin } from "../../boj/components/TokenCoin";
 import { sourceMap, sourceOn, toggleable } from "../../boj/model/sourceState";
@@ -21,6 +22,7 @@ const center = (n: number) => (n + .5) * PX;
 export default function BasicMapPage() {
   const id = useParams().id!;
   const { mapQuery, query, mutation } = useBasicScene(id);
+  const dm = useApp(canEditInView);
   const assets = useAssetManifest(), textures = useTextureManifest();
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -39,6 +41,8 @@ export default function BasicMapPage() {
   const [line, setLine] = useState<RulerLine>();
   const [dialog, setDialog] = useState<"add" | BasicToken>();
   const [confirmReset, setConfirmReset] = useState(false);
+  const [unlockDoor, setUnlockDoor] = useState<string>();
+  const [fixtureNotice, setFixtureNotice] = useState("");
   const [name, setName] = useState("");
   const [color, setColor] = useState("#356e8d");
   const [portrait, setPortrait] = useState<string>();
@@ -63,6 +67,19 @@ export default function BasicMapPage() {
   const fixtures = query.data?.fixtures;
   const visibleMap = useMemo(() => map && sourceMap(map, fixtures?.sources), [map, fixtures?.sources]);
   const doors = map?.steny?.filter(wall => wall.typ === "door") ?? [];
+  const doorOpen = (wall: typeof doors[number]) => fixtures?.doors?.[wall.id] ?? !!wall.open;
+  const activateFixture = (fixture: FixtureOperation) => {
+    if (!query.data || mutation.isPending) return;
+    mutation.reset();
+    setFixtureNotice("");
+    const door = fixture.op === "toggle-door" ? doors.find(wall => wall.id === fixture.id) : undefined;
+    if (door?.locked && !doorOpen(door)) {
+      if (dm) setUnlockDoor(door.id);
+      else setFixtureNotice("Dveře jsou zamčené.");
+      return;
+    }
+    mutation.mutate(fixture);
+  };
   const sources = [...(map?.svetla ?? []), ...(map?.objekty?.filter(o => toggleable(o, assets.data?.[o.asset])) ?? [])];
   const sourceControls = new Map<string, { source: typeof sources[number]; on: boolean }>();
   for (const source of sources) {
@@ -170,7 +187,7 @@ export default function BasicMapPage() {
     const at = canceled ? undefined : cellAt(event);
     gesture.current = undefined;
     if (active.fixture) {
-      if (at && !mutation.isPending) mutation.mutate({ op: active.fixture.op, id: active.fixture.id });
+      if (at) activateFixture({ op: active.fixture.op, id: active.fixture.id });
     } else if (active.token) {
       const token = active.token;
       if (at && !same(active.from, at)) {
@@ -201,7 +218,8 @@ export default function BasicMapPage() {
       <button className="me-btn" onClick={() => void toggleFullscreen()}><Maximize size={16} /> Celá obrazovka</button>
     </header>
     {fullscreen && <button className="me-btn basic-map-exit" onClick={() => void toggleFullscreen()}><Minimize size={16} /> Ukončit celou obrazovku</button>}
-    {(displayError || (saveError && !dialog && !confirmReset)) && <p className="basic-map-message" role="alert">{displayError || saveError}</p>}
+    {(displayError || (saveError && !dialog && !confirmReset && !unlockDoor)) && <p className="basic-map-message" role="alert">{displayError || saveError}</p>}
+    {fixtureNotice && <p className="basic-map-message" role="status">{fixtureNotice}</p>}
     <div className="basic-map-stage" ref={stage}>
       {visibleMap && canUseMap && ready && <MapPreview map={visibleMap} staticLighting doors={fixtures?.doors} surface={{
         className: `me-map-preview basic-map-surface${measure ? " measuring" : ""}${panning ? " panning" : ""}`,
@@ -210,14 +228,14 @@ export default function BasicMapPage() {
         onPointerCancel: e => end(e, true), onLostPointerCapture: e => end(e, true),
       }}>
         {doors.map(wall => {
-          const open = fixtures?.doors?.[wall.id] ?? !!wall.open;
-          const label = open ? "Zavřít dveře" : "Otevřít dveře";
+          const open = doorOpen(wall);
+          const label = open ? "Zavřít dveře" : wall.locked ? "Zamčené dveře" : "Otevřít dveře";
           return <circle key={wall.id} className="basic-fixture basic-door" data-door={wall.id} role="button" tabIndex={measure ? -1 : 0}
             aria-label={label} aria-pressed={open} cx={(wall.a[0] + wall.b[0]) * PX / 2} cy={(wall.a[1] + wall.b[1]) * PX / 2} r={8}
             onKeyDown={event => {
               if (!measure && query.data && !mutation.isPending && (event.key === "Enter" || event.key === " ")) {
                 event.preventDefault();
-                mutation.mutate({ op: "toggle-door", id: wall.id });
+                activateFixture({ op: "toggle-door", id: wall.id });
               }
             }}><title>{label}</title></circle>;
         })}
@@ -228,7 +246,7 @@ export default function BasicMapPage() {
             onKeyDown={event => {
               if (!measure && query.data && !mutation.isPending && (event.key === "Enter" || event.key === " ")) {
                 event.preventDefault();
-                mutation.mutate({ op: "toggle-source", id: source.id });
+                activateFixture({ op: "toggle-source", id: source.id });
               }
             }}>
             <title>{label}</title>
@@ -293,6 +311,18 @@ export default function BasicMapPage() {
             mutation.mutate({ op: "reset" }, { onSuccess: () => { setConfirmReset(false); setLine(undefined); } })}>
             {mutation.isPending ? "Ukládám…" : "Odebrat všechny žetony"}
           </button>
+        </div>
+      </div>
+    </EditorDialog>}
+    {unlockDoor && <EditorDialog title="Zamčené dveře" initialFocus="[data-cancel]"
+      onClose={() => { if (!mutation.isPending) setUnlockDoor(undefined); }}>
+      <div className="basic-map-form">
+        <p>Dveře jsou zamčené. Odemknout a otevřít?</p>
+        {saveError && <p role="alert">{saveError}</p>}
+        <div>
+          <button className="me-btn" data-cancel disabled={mutation.isPending} onClick={() => setUnlockDoor(undefined)}>Zrušit</button>
+          <button className="me-btn primary" disabled={mutation.isPending || !dm} onClick={() =>
+            mutation.mutate({ op: "unlock-door", id: unlockDoor }, { onSuccess: () => setUnlockDoor(undefined) })}>Odemknout</button>
         </div>
       </div>
     </EditorDialog>}

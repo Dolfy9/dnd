@@ -151,7 +151,7 @@ class BasicReset(BaseModel):
 
 
 class BasicToggle(BaseModel):
-    op: Literal["toggle-door", "toggle-source"]
+    op: Literal["toggle-door", "unlock-door", "toggle-source"]
     id: Annotated[str, StringConstraints(min_length=1, max_length=160)]
 
 
@@ -213,8 +213,8 @@ def _source_group(entries: list[dict], fixture: dict) -> list[dict]:
             (fixture.get("x"), fixture.get("y")) and toggleable(source)]
 
 
-def _toggle_basic_fixture(scene: dict, map_data: dict, operation: BasicToggle) -> None:
-    key = "doors" if operation.op == "toggle-door" else "sources"
+def _toggle_basic_fixture(scene: dict, map_data: dict, operation: BasicToggle, user: dict) -> None:
+    key = "sources" if operation.op == "toggle-source" else "doors"
     entries = _fixture_entries(map_data, key)
     fixture = next((f for f in entries if f.get("id") == operation.id), None)
     if fixture is None:
@@ -225,7 +225,17 @@ def _toggle_basic_fixture(scene: dict, map_data: dict, operation: BasicToggle) -
         on = not any(states.get(source["id"], source.get("zap") is not False) for source in group)
         states.update({source["id"]: on for source in group})
     else:
-        states[operation.id] = not states.get(operation.id, bool(fixture.get("open")))
+        opened = states.get(operation.id, bool(fixture.get("open")))
+        if operation.op == "unlock-door":
+            if not security.can_edit(user):
+                raise HTTPException(403, "Zamčené dveře může odemknout jen PJ")
+            if not fixture.get("locked"):
+                raise HTTPException(409, "Dveře nejsou zamčené")
+            states[operation.id] = True
+        elif fixture.get("locked") and not opened:
+            raise HTTPException(409 if security.can_edit(user) else 403, "Dveře jsou zamčené")
+        else:
+            states[operation.id] = not opened
 
 
 @router.get("/{mid}/zakladni/mapa")
@@ -268,7 +278,7 @@ async def update_basic_scene(mid: str, operation: BasicOperation, u: dict = Depe
         elif isinstance(operation, BasicReset):
             tokens.clear()
         elif isinstance(operation, BasicToggle):
-            _toggle_basic_fixture(scene, m, operation)
+            _toggle_basic_fixture(scene, m, operation, u)
         else:
             token = next((t for t in tokens if t["id"] == operation.id), None)
             if token is None:

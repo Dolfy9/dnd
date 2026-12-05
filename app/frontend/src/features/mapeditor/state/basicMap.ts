@@ -13,6 +13,7 @@ type Operation =
   | { op: "rename"; id: string; name: string; color?: string; portrait?: string | null }
   | { op: "remove"; id: string }
   | { op: "reset" }
+  | { op: "unlock-door"; id: string }
   | FixtureOperation;
 
 export function rulerDistance(a: Cell, b: Cell) {
