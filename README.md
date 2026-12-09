@@ -488,4 +488,16 @@ _(zatím prázdné)_
 
 ### [15_Podtridy](15_Podtridy/)
 _(zatím prázdné)_
+
+### [16_Featy](16_Featy/)
+_(zatím prázdné)_
+
+### [17_Kouzla](17_Kouzla/)
+_(zatím prázdné)_
+
+### [18_Predmety](18_Predmety/)
+_(zatím prázdné)_
+
+### [19_Pozadi](19_Pozadi/)
+_(zatím prázdné)_
 <!-- /INDEX -->
