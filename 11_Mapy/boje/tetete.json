@@ -1,0 +1,884 @@
+{
+ "id": "tetete",
+ "nazev": "tetete",
+ "stav": "priprava",
+ "kampan": "",
+ "kampane": [],
+ "auto_pohyb": false,
+ "quest": "",
+ "sezeni": "",
+ "mapa": "katakomby-bezejmennych",
+ "vytvoreno": "2026-11-29T00:33:02",
+ "upraveno": "2026-11-29T01:29:28",
+ "stav_boje": {
+  "fog": {
+   "on": true,
+   "revealed": {},
+   "visible": {}
+  },
+  "lights": [
+   {
+    "id": "svetla0",
+    "anchor": [
+     60,
+     46
+    ],
+    "bright": 12,
+    "dim": 20,
+    "nazev": "světlo mapy",
+    "color": "#bc6bff",
+    "intenzita": 0.6,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla1",
+    "anchor": [
+     60,
+     15
+    ],
+    "bright": 4,
+    "dim": 17,
+    "nazev": "světlo mapy",
+    "color": "#64bde5",
+    "intenzita": 0.6,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla2",
+    "anchor": [
+     18,
+     46
+    ],
+    "bright": 4,
+    "dim": 14,
+    "nazev": "světlo mapy",
+    "color": "#dac29a",
+    "intenzita": 0.6,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla3",
+    "anchor": [
+     18,
+     14
+    ],
+    "bright": 10,
+    "dim": 25,
+    "nazev": "světlo mapy",
+    "color": "#ffba70",
+    "intenzita": 0.6,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla4",
+    "anchor": [
+     37,
+     29
+    ],
+    "bright": 3,
+    "dim": 12,
+    "nazev": "světlo mapy",
+    "color": "#7bcbca",
+    "intenzita": 0.6,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla5",
+    "anchor": [
+     4.45,
+     4.45
+    ],
+    "bright": 5,
+    "dim": 13,
+    "nazev": "světlo mapy",
+    "color": "#ffc582",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla6",
+    "anchor": [
+     20.45,
+     4.45
+    ],
+    "bright": 5,
+    "dim": 13,
+    "nazev": "světlo mapy",
+    "color": "#ffc582",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla7",
+    "anchor": [
+     36.45,
+     4.45
+    ],
+    "bright": 5,
+    "dim": 13,
+    "nazev": "světlo mapy",
+    "color": "#ffc582",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla8",
+    "anchor": [
+     52.45,
+     4.45
+    ],
+    "bright": 5,
+    "dim": 13,
+    "nazev": "světlo mapy",
+    "color": "#ffc582",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla9",
+    "anchor": [
+     68.45,
+     4.45
+    ],
+    "bright": 5,
+    "dim": 13,
+    "nazev": "světlo mapy",
+    "color": "#ffc582",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla10",
+    "anchor": [
+     28.45,
+     12.45
+    ],
+    "bright": 5,
+    "dim": 13,
+    "nazev": "světlo mapy",
+    "color": "#ffc582",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla11",
+    "anchor": [
+     44.45,
+     12.45
+    ],
+    "bright": 5,
+    "dim": 13,
+    "nazev": "světlo mapy",
+    "color": "#ffc582",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla12",
+    "anchor": [
+     4.45,
+     20.45
+    ],
+    "bright": 5,
+    "dim": 13,
+    "nazev": "světlo mapy",
+    "color": "#ffc582",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla13",
+    "anchor": [
+     36.45,
+     20.45
+    ],
+    "bright": 5,
+    "dim": 13,
+    "nazev": "světlo mapy",
+    "color": "#ffc582",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla14",
+    "anchor": [
+     12.45,
+     28.45
+    ],
+    "bright": 5,
+    "dim": 13,
+    "nazev": "světlo mapy",
+    "color": "#ffc582",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla15",
+    "anchor": [
+     28.45,
+     28.45
+    ],
+    "bright": 5,
+    "dim": 13,
+    "nazev": "světlo mapy",
+    "color": "#ffc582",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla16",
+    "anchor": [
+     44.45,
+     28.45
+    ],
+    "bright": 5,
+    "dim": 13,
+    "nazev": "světlo mapy",
+    "color": "#ffc582",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla17",
+    "anchor": [
+     60.45,
+     28.45
+    ],
+    "bright": 5,
+    "dim": 13,
+    "nazev": "světlo mapy",
+    "color": "#ffc582",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla18",
+    "anchor": [
+     4.45,
+     36.45
+    ],
+    "bright": 5,
+    "dim": 13,
+    "nazev": "světlo mapy",
+    "color": "#ffc582",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla19",
+    "anchor": [
+     20.45,
+     36.45
+    ],
+    "bright": 5,
+    "dim": 13,
+    "nazev": "světlo mapy",
+    "color": "#ffc582",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla20",
+    "anchor": [
+     36.45,
+     36.45
+    ],
+    "bright": 5,
+    "dim": 13,
+    "nazev": "světlo mapy",
+    "color": "#ffc582",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla21",
+    "anchor": [
+     52.45,
+     36.45
+    ],
+    "bright": 5,
+    "dim": 13,
+    "nazev": "světlo mapy",
+    "color": "#ffc582",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla22",
+    "anchor": [
+     68.45,
+     36.45
+    ],
+    "bright": 5,
+    "dim": 13,
+    "nazev": "světlo mapy",
+    "color": "#ffc582",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla23",
+    "anchor": [
+     28.45,
+     44.45
+    ],
+    "bright": 5,
+    "dim": 13,
+    "nazev": "světlo mapy",
+    "color": "#ffc582",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla24",
+    "anchor": [
+     44.45,
+     44.45
+    ],
+    "bright": 5,
+    "dim": 13,
+    "nazev": "světlo mapy",
+    "color": "#ffc582",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla25",
+    "anchor": [
+     4.45,
+     52.45
+    ],
+    "bright": 5,
+    "dim": 13,
+    "nazev": "světlo mapy",
+    "color": "#ffc582",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   },
+   {
+    "id": "svetla26",
+    "anchor": [
+     36.45,
+     52.45
+    ],
+    "bright": 5,
+    "dim": 13,
+    "nazev": "světlo mapy",
+    "color": "#ffc582",
+    "intenzita": 0.65,
+    "efekt": "zadny",
+    "stiny": false,
+    "blikani": false
+   }
+  ],
+  "map": "katakomby-bezejmennych",
+  "tok": [
+   {
+    "id": "cj6xv9ky",
+    "nazev": "Allosaurus",
+    "kind": "mon",
+    "side": "nepratele",
+    "s": 2,
+    "x": 57,
+    "y": 46,
+    "hp": 51,
+    "max": 51,
+    "tmp": 0,
+    "ac": 13,
+    "initB": 1,
+    "init": null,
+    "speed": 60,
+    "swim": 0,
+    "fly": 0,
+    "climb": 0,
+    "saves": {},
+    "mods": {
+     "STR": 4,
+     "DEX": 1,
+     "CON": 3,
+     "INT": -4,
+     "WIS": 1,
+     "CHA": -3
+    },
+    "pb": 2,
+    "odolnosti": [],
+    "imunity": [],
+    "zranitelnosti": [],
+    "imunity_stavu": [],
+    "smysly": [],
+    "atk": [
+     {
+      "nazev": "Bite",
+      "kind": "feature",
+      "text": "Melee Attack Roll: +6, reach 5 ft. 15 (2d10 + 4) Piercing damage.",
+      "n": 1,
+      "dmg": "2d10+4",
+      "typ": "Piercing",
+      "avg": 15,
+      "bonus": 6,
+      "melee": true,
+      "reach": 5
+     },
+     {
+      "nazev": "Claws",
+      "kind": "feature",
+      "text": "Melee Attack Roll: +6, reach 5 ft. 8 (1d8 + 4) Slashing damage. If the target is a Large or smaller creature and the allosaurus moved 30+ feet straight toward it immediately before the hit, the target has the Prone condition, and the allosaurus can make one Bite attack against it.",
+      "n": 1,
+      "dmg": "1d8+4",
+      "typ": "Slashing",
+      "avg": 8,
+      "bonus": 6,
+      "melee": true,
+      "reach": 5,
+      "condOnHit": [
+       {
+        "n": "Prone"
+       }
+      ]
+     }
+    ],
+    "kouzla": [],
+    "cond": [],
+    "effects": [],
+    "conc": false,
+    "react": true,
+    "spent": {},
+    "slots": [],
+    "zdroje": [],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": false,
+    "xp": 450,
+    "cr": "2",
+    "src": {
+     "srd": "Allosaurus",
+     "id": "bestiar:Allosaurus",
+     "edition": "2024",
+     "source": "SRD 5.2.1"
+    },
+    "typ": "beast",
+    "velikost": "Large",
+    "exhaustion": 0,
+    "rysy": [],
+    "burrow": 0
+   },
+   {
+    "id": "gx62mm5g",
+    "nazev": "Axe Beak",
+    "kind": "mon",
+    "side": "nepratele",
+    "s": 2,
+    "x": 62,
+    "y": 42,
+    "hp": 19,
+    "max": 19,
+    "tmp": 0,
+    "ac": 11,
+    "initB": 1,
+    "init": null,
+    "speed": 50,
+    "swim": 0,
+    "fly": 0,
+    "climb": 0,
+    "saves": {},
+    "mods": {
+     "STR": 2,
+     "DEX": 1,
+     "CON": 1,
+     "INT": -4,
+     "WIS": 0,
+     "CHA": -3
+    },
+    "pb": 2,
+    "odolnosti": [],
+    "imunity": [],
+    "zranitelnosti": [],
+    "imunity_stavu": [],
+    "smysly": [],
+    "atk": [
+     {
+      "nazev": "Beak",
+      "kind": "feature",
+      "text": "Melee Attack Roll: +4, reach 5 ft. 5 (1d6 + 2) Slashing damage.",
+      "n": 1,
+      "dmg": "1d6+2",
+      "typ": "Slashing",
+      "avg": 5,
+      "bonus": 4,
+      "melee": true,
+      "reach": 5
+     }
+    ],
+    "kouzla": [],
+    "cond": [],
+    "effects": [],
+    "conc": false,
+    "react": true,
+    "spent": {},
+    "slots": [],
+    "zdroje": [],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": false,
+    "xp": 50,
+    "cr": "1/4",
+    "src": {
+     "srd": "Axe Beak",
+     "id": "bestiar:Axe Beak",
+     "edition": "2024",
+     "source": "SRD 5.2.1"
+    },
+    "typ": "monstrosity",
+    "velikost": "Large",
+    "exhaustion": 0,
+    "rysy": [],
+    "burrow": 0
+   },
+   {
+    "id": "bne5b9r0",
+    "nazev": "Que Dluben",
+    "kind": "pc",
+    "side": "nepratele",
+    "s": 1,
+    "x": 43,
+    "y": 2,
+    "hp": 10,
+    "max": 10,
+    "tmp": 0,
+    "ac": 16,
+    "initB": 1,
+    "init": null,
+    "speed": 30,
+    "swim": 0,
+    "fly": 0,
+    "climb": 0,
+    "saves": {
+     "STR": 4,
+     "DEX": 3,
+     "CON": 2,
+     "INT": 0,
+     "WIS": 1,
+     "CHA": -1
+    },
+    "mods": {
+     "STR": 2,
+     "DEX": 1,
+     "CON": 2,
+     "INT": 0,
+     "WIS": 1,
+     "CHA": -1
+    },
+    "pb": 2,
+    "odolnosti": [],
+    "imunity": [],
+    "zranitelnosti": [],
+    "imunity_stavu": [],
+    "smysly": [],
+    "extraAtk": 1,
+    "atk": [
+     {
+      "nazev": "Longsword",
+      "kind": "weapon",
+      "bonus": 4,
+      "dmg": "1d8+2+0",
+      "typ": "Slashing",
+      "mastery": "Sap",
+      "melee": true,
+      "n": 1,
+      "reach": 5
+     },
+     {
+      "nazev": "Unarmed Strike",
+      "kind": "weapon",
+      "bonus": 3,
+      "dmg": "@Martial Arts+1+0",
+      "typ": "Bludgeoning",
+      "mastery": "",
+      "melee": true,
+      "n": 1,
+      "reach": 5
+     }
+    ],
+    "kouzla": [],
+    "cond": [],
+    "effects": [],
+    "conc": false,
+    "react": true,
+    "spent": {},
+    "slots": [],
+    "zdroje": [],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": false,
+    "xp": 0,
+    "lvl": 1,
+    "src": {
+     "cesta": "04_Postavy/Postava_Que_Dluben.md",
+     "id": "04_Postavy/Postava_Que_Dluben.md",
+     "edition": "2024",
+     "source": "character-engine"
+    },
+    "velikost": "Medium",
+    "exhaustion": 0,
+    "skills": {
+     "Acrobatics": 1,
+     "Animal Handling": 1,
+     "Arcana": 0,
+     "Athletics": 4,
+     "Deception": -1,
+     "History": 0,
+     "Insight": 1,
+     "Intimidation": -1,
+     "Investigation": 0,
+     "Medicine": 1,
+     "Nature": 0,
+     "Perception": 3,
+     "Performance": -1,
+     "Persuasion": -1,
+     "Religion": 0,
+     "Sleight of Hand": 1,
+     "Stealth": 1,
+     "Survival": 1
+    },
+    "feats": [
+     "Savage Attacker"
+    ],
+    "features": [
+     {
+      "nazev": "Martial Arts",
+      "text": "Your practice of martial arts gives you mastery of combat styles that use your Unarmed Strike and Monk weapons, which are the following:\nSimple Melee weapons\nMartial Melee weapons that have the Light ",
+      "zdroj": "Monk",
+      "uroven": 1
+     },
+     {
+      "nazev": "Unarmored Defense",
+      "text": "While you aren’t wearing armor or wielding a Shield, your base Armor Class equals 10 plus your Dexterity and Wisdom modifiers.",
+      "zdroj": "Monk",
+      "uroven": 1
+     },
+     {
+      "nazev": "Resourceful",
+      "text": "Po dokončení Long Rest získáš Heroic Inspiration.",
+      "zdroj": "species",
+      "uroven": 0
+     },
+     {
+      "nazev": "Skillful",
+      "text": "Získáš Proficiency v jedné dovednosti dle svého výběru.",
+      "zdroj": "species",
+      "uroven": 0
+     },
+     {
+      "nazev": "Versatile",
+      "text": "Získáš jeden Origin feat dle svého výběru.",
+      "zdroj": "species",
+      "uroven": 0
+     }
+    ],
+    "items": [],
+    "heroicInspiration": false
+   }
+  ],
+  "ord": [
+   "cj6xv9ky",
+   "gx62mm5g",
+   "bne5b9r0"
+  ],
+  "turn": 1,
+  "round": 0,
+  "log": [
+   {
+    "k": 0,
+    "c": "01:29",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Svítící runa: zapnuto"
+   },
+   {
+    "k": 0,
+    "c": "01:27",
+    "kdo": "Axe Beak",
+    "typ": "move",
+    "t": "Axe Beak → (62,42) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "01:27",
+    "kdo": "Axe Beak",
+    "typ": "move",
+    "t": "Axe Beak → (64,48) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "01:26",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Axe Beak je na tahu"
+   },
+   {
+    "k": 0,
+    "c": "01:26",
+    "kdo": "Allosaurus",
+    "typ": "move",
+    "t": "Allosaurus → (57,46) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "01:25",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Svítící runa: vypnuto"
+   },
+   {
+    "k": 0,
+    "c": "01:25",
+    "kdo": "Allosaurus",
+    "typ": "move",
+    "t": "Allosaurus → (57,46) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "01:24",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Allosaurus je na tahu"
+   },
+   {
+    "k": 0,
+    "c": "01:24",
+    "kdo": "Allosaurus",
+    "typ": "move",
+    "t": "Allosaurus → (57,46) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "01:23",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Que Dluben přidán do boje"
+   },
+   {
+    "k": 0,
+    "c": "01:23",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Axe Beak přidán do boje"
+   },
+   {
+    "k": 0,
+    "c": "01:22",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Allosaurus přidán do boje"
+   }
+  ],
+  "eco": {
+   "cj6xv9ky": {
+    "a": 0,
+    "b": 0,
+    "r": 0,
+    "moved": 0,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   },
+   "gx62mm5g": {
+    "a": 0,
+    "b": 0,
+    "r": 0,
+    "moved": 0,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   },
+   "bne5b9r0": {
+    "a": 0,
+    "b": 0,
+    "r": 0,
+    "moved": 0,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   }
+  },
+  "zones": [],
+  "fx": [],
+  "privateSourceIds": [],
+  "pocasi": {
+   "typ": "mlha",
+   "sila": 0.7,
+   "vitr": 112
+  },
+  "turnMsgs": [],
+  "zdroje": {
+   "objekty233": true
+  }
+ }
+}

@@ -2,26 +2,19 @@
 postava:
   jmeno: Ve-Shakir Ommet
   titul: Obchodník
-  vek: 45 let
-  pohlavi: muž
   druh: Tiefling
   pozadi: Criminal
-  velikost: Medium
   zarovnani: Neutral
-  mesta:
-  - 03_Mesta/Mesto_Wortmir.md
-  zeme:
-  - 02_Zeme/Kralovstvi_Kharghae_Zia.md
-  frakce:
-  - 05_Frakce/Trh_Horni_Brany.md
-  stitky:
-  - Wortmir
-  - 'skupina: Trh u Horní brány'
-  - obyvatel
+  velikost: Medium
   tridy:
   - trida: Rogue
     uroven: 4
     podtrida: Thief
+  featy:
+  - nazev: Alert
+    zdroj: Pozadí (Criminal)
+  - nazev: Ability Score Improvement
+    zdroj: Rogue 4
   atributy:
     DEX: 19
     INT: 15
@@ -37,12 +30,8 @@ postava:
   - Athletics
   - Deception
   - Insight
-  expertiza: []
-  featy:
-  - nazev: Alert
-    zdroj: Pozadí (Criminal)
-  - nazev: Ability Score Improvement
-    zdroj: Rogue 4
+  jazyky:
+  - Common
   zbroj:
     nazev: Leather Armor
     typ: light
@@ -55,31 +44,38 @@ postava:
     mastery: Nick
   mastery:
   - Dagger (Nick)
-  kouzla: []
   vybava:
   - Leather Armor
   - Dagger
   - měřicí kružítko
   penize:
     GP: 8
-  jazyky:
-  - Common
-  nastroje: []
-  osobnost:
-    rysy: V každém rozhovoru si nejprve všimne toho, co ostatní přehlédli.
-    idealy: Důvěra se získává činy, ne sliby.
-    pouta: Závazek ke skupině stále určuje, kde zůstává.
-    vady: Když je pod tlakem, příliš dlouho mlčí.
-  vzhled: Tiefling (45 let; muž) má uhlově šedý pracovní oděv, na rukou stopy od řemesla
-    a u pasu měřicí kružítko. Jeho držení těla prozrazuje dlouhé směny ve Wortmiru.
-  prevod_2024: Subclass se získává na 3. úrovni; schopnosti, ASI a výbava vycházejí
-    z PHB 2024.
   boj:
     dpr: 10
     akce: []
     bonusove_akce: []
     reakce: []
     taktika: Využívá schopnosti povolání a chrání spojence.
+  osobnost:
+    rysy: V každém rozhovoru si nejprve všimne toho, co ostatní přehlédli.
+    idealy: Důvěra se získává činy, ne sliby.
+    pouta: Závazek ke skupině stále určuje, kde zůstává.
+    vady: Když je pod tlakem, příliš dlouho mlčí.
+  zeme: 02_Zeme/Kralovstvi_Kharghae_Zia.md
+  frakce: 05_Frakce/Trh_Horni_Brany.md
+  stitky:
+  - Wortmir
+  - 'skupina: Trh u Horní brány'
+  - obyvatel
+  vzhled: Tiefling (45 let; muž) má uhlově šedý pracovní oděv, na rukou stopy od řemesla a u pasu měřicí kružítko. Jeho držení
+    těla prozrazuje dlouhé směny ve Wortmiru.
+  prevod_2024: Subclass se získává na 3. úrovni; schopnosti, ASI a výbava vycházejí z PHB 2024.
+  volby:
+    'Tiefling: Fiendish Legacy|Fiendish Legacy': Infernal
+  vek: 45 let
+  pohlavi: muž
+  mesta:
+  - 03_Mesta/Mesto_Wortmir.md
 ---
 # Postava: Ve-Shakir Ommet
 

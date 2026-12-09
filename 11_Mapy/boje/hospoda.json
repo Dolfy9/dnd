@@ -1,0 +1,3249 @@
+{
+ "id": "hospoda",
+ "nazev": "Hospoda",
+ "stav": "priprava",
+ "kampan": "07_Kampane/Zlomena_pecet.md",
+ "kampane": [
+  "07_Kampane/Zlomena_pecet.md"
+ ],
+ "auto_pohyb": false,
+ "quest": "",
+ "sezeni": "",
+ "mapa": "epic-octowerin-zlaty-kanec",
+ "vytvoreno": "2026-11-30T20:25:02",
+ "upraveno": "2026-12-01T22:10:13",
+ "stav_boje": {
+  "lights": [
+   {
+    "id": "svetla0",
+    "anchor": [
+     18.5,
+     9.5
+    ],
+    "bright": 4,
+    "dim": 9,
+    "nazev": "světlo mapy",
+    "tvar": "bod",
+    "smer": 0,
+    "sirka": 60,
+    "delka": 3,
+    "color": "#ffbb70",
+    "intenzita": 0.6,
+    "efekt": "mihot",
+    "rychlost": 1,
+    "stiny": true,
+    "blikani": true
+   },
+   {
+    "id": "svetla1",
+    "anchor": [
+     17,
+     18
+    ],
+    "bright": 4,
+    "dim": 9,
+    "nazev": "světlo mapy",
+    "tvar": "bod",
+    "smer": 0,
+    "sirka": 60,
+    "delka": 3,
+    "color": "#ffbb70",
+    "intenzita": 0.6,
+    "efekt": "mihot",
+    "rychlost": 1,
+    "stiny": true,
+    "blikani": true
+   },
+   {
+    "id": "svetla2",
+    "anchor": [
+     27.6,
+     20
+    ],
+    "bright": 4,
+    "dim": 9,
+    "nazev": "světlo mapy",
+    "tvar": "bod",
+    "smer": 0,
+    "sirka": 60,
+    "delka": 3,
+    "color": "#ffbb70",
+    "intenzita": 0.6,
+    "efekt": "mihot",
+    "rychlost": 1,
+    "stiny": true,
+    "blikani": true
+   },
+   {
+    "id": "svetla3",
+    "anchor": [
+     8.7,
+     6.8
+    ],
+    "bright": 4,
+    "dim": 9,
+    "nazev": "světlo mapy",
+    "tvar": "bod",
+    "smer": 0,
+    "sirka": 60,
+    "delka": 3,
+    "color": "#ffbb70",
+    "intenzita": 0.6,
+    "efekt": "mihot",
+    "rychlost": 1,
+    "stiny": true,
+    "blikani": true
+   },
+   {
+    "id": "svetla5",
+    "anchor": [
+     10.5,
+     17.6
+    ],
+    "bright": 3,
+    "dim": 8,
+    "nazev": "světlo mapy",
+    "tvar": "bod",
+    "smer": 0,
+    "sirka": 60,
+    "delka": 3,
+    "color": "#ffbb70",
+    "intenzita": 0.5,
+    "efekt": "mihot",
+    "rychlost": 1,
+    "stiny": true,
+    "blikani": true
+   },
+   {
+    "id": "svetla9",
+    "anchor": [
+     14,
+     4
+    ],
+    "bright": 8,
+    "dim": 16,
+    "nazev": "světlo mapy",
+    "tvar": "bod",
+    "smer": 0,
+    "sirka": 60,
+    "delka": 3,
+    "color": "#ffbb70",
+    "intenzita": 0.8,
+    "efekt": "mihot",
+    "rychlost": 1,
+    "stiny": true,
+    "blikani": true
+   },
+   {
+    "id": "svetla11",
+    "anchor": [
+     23.7,
+     21.8
+    ],
+    "bright": 8,
+    "dim": 16,
+    "nazev": "světlo mapy",
+    "tvar": "bod",
+    "smer": 0,
+    "sirka": 60,
+    "delka": 3,
+    "color": "#ffbb70",
+    "intenzita": 0.8,
+    "efekt": "mihot",
+    "rychlost": 1,
+    "stiny": true,
+    "blikani": true
+   },
+   {
+    "id": "svetla12",
+    "anchor": [
+     18.7,
+     4.6
+    ],
+    "bright": 12,
+    "dim": 20,
+    "nazev": "světlo mapy",
+    "tvar": "bod",
+    "smer": 0,
+    "sirka": 60,
+    "delka": 3,
+    "color": "#ff9b42",
+    "intenzita": 0.8,
+    "efekt": "mihot",
+    "rychlost": 1,
+    "stiny": true,
+    "blikani": true
+   },
+   {
+    "id": "svetla13",
+    "anchor": [
+     20,
+     25
+    ],
+    "bright": 5,
+    "dim": 12,
+    "nazev": "světlo mapy",
+    "tvar": "bod",
+    "smer": 0,
+    "sirka": 60,
+    "delka": 3,
+    "color": "#9cc4e0",
+    "intenzita": 0.35,
+    "efekt": "zadny",
+    "rychlost": 1,
+    "stiny": true,
+    "blikani": false
+   }
+  ],
+  "map": "epic-octowerin-zlaty-kanec",
+  "tok": [
+   {
+    "id": "7d1yo6mt",
+    "nazev": "Dluben",
+    "kind": "pc",
+    "side": "druzina",
+    "s": 1,
+    "x": 32,
+    "y": 8,
+    "hp": 41,
+    "max": 59,
+    "tmp": 0,
+    "ac": 13,
+    "initB": 2,
+    "init": null,
+    "speed": 50,
+    "swim": 0,
+    "fly": 0,
+    "climb": 0,
+    "saves": {
+     "STR": 5,
+     "DEX": 5,
+     "CON": 2,
+     "INT": 1,
+     "WIS": 1,
+     "CHA": -1
+    },
+    "mods": {
+     "STR": 2,
+     "DEX": 2,
+     "CON": 2,
+     "INT": 1,
+     "WIS": 1,
+     "CHA": -1
+    },
+    "pb": 3,
+    "odolnosti": [],
+    "imunity": [],
+    "zranitelnosti": [],
+    "imunity_stavu": [],
+    "smysly": [
+     "Darkvision 60 ft"
+    ],
+    "extraAtk": 2,
+    "atk": [
+     {
+      "nazev": "Unarmed Strike",
+      "kind": "weapon",
+      "bonus": 5,
+      "dmg": "@Martial Arts+2+0",
+      "typ": "Bludgeoning",
+      "mastery": "",
+      "melee": true,
+      "n": 1,
+      "reach": 5
+     }
+    ],
+    "kouzla": [
+     {
+      "nazev": "Circle Of Death (6. úr.)",
+      "kouzlo": "Circle Of Death",
+      "kind": "spell",
+      "lvl": 6,
+      "dmg": "8d8",
+      "typ": "Necrotic",
+      "n": 1,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "durationRounds": 0,
+      "text": "Negative energy ripples out in a 60-foot-radius Sphere from a point you choose within range. Each creature in that area makes a Constitution saving throw, taking 8d8 Necrotic damage on a failed save or half as much damage on a successful one.\nUsing a Higher-Level Spell Slot. The damage increases by 2d8 for each spell slot level above 6.",
+      "area": {
+       "shape": "sphere",
+       "size": 60
+      },
+      "range": 150,
+      "save": "CON",
+      "dc": 10,
+      "half": true,
+      "pozn": "+2d8/slot >6",
+      "upcast": {
+       "dice": "2d8",
+       "per": 6
+      }
+     },
+     {
+      "nazev": "Clairvoyance (3. úr.)",
+      "kouzlo": "Clairvoyance",
+      "kind": "spell",
+      "lvl": 3,
+      "conc": true,
+      "ba": false,
+      "rea": false,
+      "ritual": false,
+      "text": "You create an Invisible sensor within range in a location familiar to you (a place you have visited or seen before) or in an obvious location that is unfamiliar to you (such as behind a door, around a corner, or in a grove of trees). The intangible, invulnerable sensor remains in place for the duration.\nWhen you cast the spell, choose seeing or hearing. You can use the chosen sense through the sensor as if you were in its space. As a Bonus Action, you can switch between seeing and hearing.\nA creature that sees the sensor (such as a creature benefiting from See Invisibility or Truesight) sees a luminous orb about the size of your fist.",
+      "durationRounds": 100,
+      "utility": true
+     },
+     {
+      "nazev": "Minor Illusion",
+      "kouzlo": "Minor Illusion",
+      "kind": "spell",
+      "lvl": 0,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "ritual": false,
+      "text": "You create a sound or an image of an object within range that lasts for the duration. See the descriptions below for the effects of each. The illusion ends if you cast this spell again.\nIf a creature takes a Study action to examine the sound or image, the creature can determine that it is an illusion with a successful Intelligence (Investigation) check against your spell save DC. If a creature discerns the illusion for what it is, the illusion becomes faint to the creature.\nSound. If you create a sound, its volume can range from a whisper to a scream. It can be your voice, someone else’s voice, a lion’s roar, a beating of drums, or any other sound you choose. The sound continues unabated throughout the duration, or you can make discrete sounds at different times before the spell ends.\nImage. If you create an image of an object—such as a chair, muddy footprints, or a small chest—it must be no larger than a 5-foot Cube. The image can’t create sound, light, smell, or any other sensory effect. Physical interaction with the image reveals it to be an illusion, since things can pass through it.",
+      "durationRounds": 10,
+      "range": 30,
+      "utility": true
+     },
+     {
+      "nazev": "Misty Step (2. úr.)",
+      "kouzlo": "Misty Step",
+      "kind": "spell",
+      "lvl": 2,
+      "conc": false,
+      "ba": true,
+      "rea": false,
+      "ritual": false,
+      "text": "Briefly surrounded by silvery mist, you teleport up to 30 feet to an unoccupied space you can see.",
+      "durationRounds": 0,
+      "range": 0,
+      "utility": true
+     }
+    ],
+    "cond": [
+     {
+      "n": "Prone",
+      "src": "53ltzjgp"
+     }
+    ],
+    "effects": [],
+    "conc": false,
+    "react": true,
+    "spent": {},
+    "slots": [],
+    "zdroje": [
+     {
+      "nazev": "Large Form",
+      "max": 1,
+      "used": 0,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Focus Points",
+      "max": 8,
+      "used": 4,
+      "obnova": "short"
+     }
+    ],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": false,
+    "dying": false,
+    "xp": 0,
+    "lvl": 8,
+    "portret": "04_Postavy/obrazky/Postava_Dluben.webp",
+    "src": {
+     "cesta": "04_Postavy/NPC/Postava_Dluben.md",
+     "id": "04_Postavy/NPC/Postava_Dluben.md",
+     "edition": "2024",
+     "source": "character-engine"
+    },
+    "velikost": "Medium",
+    "exhaustion": 0,
+    "skills": {
+     "Acrobatics": 2,
+     "Animal Handling": 1,
+     "Arcana": 4,
+     "Athletics": 2,
+     "Deception": -1,
+     "History": 4,
+     "Insight": 4,
+     "Intimidation": -1,
+     "Investigation": 1,
+     "Medicine": 1,
+     "Nature": 1,
+     "Perception": 1,
+     "Performance": -1,
+     "Persuasion": -1,
+     "Religion": 1,
+     "Sleight of Hand": 2,
+     "Stealth": 5,
+     "Survival": 1
+    },
+    "feats": [
+     "Magic Initiate",
+     "Fey Touched",
+     "Magic Initiate"
+    ],
+    "features": [
+     {
+      "nazev": "Martial Arts",
+      "text": "Your practice of martial arts gives you mastery of combat styles that use your Unarmed Strike and Monk weapons, which are the following:\nSimple Melee weapons\nMartial Melee weapons that have the Light ",
+      "zdroj": "Monk",
+      "uroven": 1
+     },
+     {
+      "nazev": "Unarmored Defense",
+      "text": "While you aren’t wearing armor or wielding a Shield, your base Armor Class equals 10 plus your Dexterity and Wisdom modifiers.",
+      "zdroj": "Monk",
+      "uroven": 1
+     },
+     {
+      "nazev": "Monk’s Focus",
+      "text": "Your focus and martial training allow you to harness a well of extraordinary energy within yourself. This energy is represented by Focus Points. Your Monk level determines the number of points you hav",
+      "zdroj": "Monk",
+      "uroven": 2
+     },
+     {
+      "nazev": "Unarmored Movement",
+      "text": "Your speed increases by 10 feet while you aren’t wearing armor or wielding a Shield. This bonus increases when you reach certain Monk levels, as shown on the Monk Features table.",
+      "zdroj": "Monk",
+      "uroven": 2
+     },
+     {
+      "nazev": "Uncanny Metabolism",
+      "text": "When you roll Initiative, you can regain all expended Focus Points. When you do so, roll your Martial Arts die, and regain a number of Hit Points equal to your Monk level plus the number rolled.\nOnce ",
+      "zdroj": "Monk",
+      "uroven": 2
+     },
+     {
+      "nazev": "Deflect Attacks",
+      "text": "When an attack roll hits you and its damage includes Bludgeoning, Piercing, or Slashing damage, you can take a Reaction to reduce the attack’s total damage against you. The reduction equals 1d10 plus ",
+      "zdroj": "Monk",
+      "uroven": 3
+     },
+     {
+      "nazev": "Monk Subclass",
+      "text": "You gain a Monk subclass of your choice. The Warrior of Mercy, Warrior of Shadow, Warrior of the Elements, and Warrior of the Open Hand subclasses are detailed after this class’s description. A subcla",
+      "zdroj": "Monk",
+      "uroven": 3
+     },
+     {
+      "nazev": "Shadow Arts",
+      "text": "You have learned to draw on the power of the Shadowfell, gaining the following benefits.\nDarkness. You can expend 1 Focus Point to cast the Darkness spell without spell components. You can see within ",
+      "zdroj": "Warrior of Shadow",
+      "uroven": 3
+     },
+     {
+      "nazev": "Ability Score Improvement",
+      "text": "You gain the Ability Score Improvement feat or another feat of your choice for which you qualify. You gain this feature again at Monk levels 8, 12, and 16.",
+      "zdroj": "Monk",
+      "uroven": 4
+     },
+     {
+      "nazev": "Slow Fall",
+      "text": "You can take a Reaction when you fall to reduce any damage you take from the fall by an amount equal to five times your Monk level.",
+      "zdroj": "Monk",
+      "uroven": 4
+     },
+     {
+      "nazev": "Extra Attack",
+      "text": "You can attack twice instead of once whenever you take the Attack action on your turn.",
+      "zdroj": "Monk",
+      "uroven": 5
+     },
+     {
+      "nazev": "Stunning Strike",
+      "text": "Once per turn when you hit a creature with a Monk weapon or an Unarmed Strike, you can expend 1 Focus Point to attempt a stunning strike. The target must make a Constitution saving throw. On a failed ",
+      "zdroj": "Monk",
+      "uroven": 5
+     },
+     {
+      "nazev": "Empowered Strikes",
+      "text": "Whenever you deal damage with your Unarmed Strike, it can deal your choice of Force damage or its normal damage type.",
+      "zdroj": "Monk",
+      "uroven": 6
+     },
+     {
+      "nazev": "Shadow Step",
+      "text": "While entirely within Dim Light or Darkness, you can use a Bonus Action to teleport up to 60 feet to an unoccupied space you can see that is also in Dim Light or Darkness. You then have Advantage on t",
+      "zdroj": "Warrior of Shadow",
+      "uroven": 6
+     },
+     {
+      "nazev": "Evasion",
+      "text": "When you’re subjected to an effect that allows you to make a Dexterity saving throw to take only half damage, you instead take no damage if you succeed on the saving throw and only half damage if you ",
+      "zdroj": "Monk",
+      "uroven": 7
+     },
+     {
+      "nazev": "Giant Ancestry",
+      "text": "Vyber Cloud, Fire, Frost, Hill, Stone nebo Storm Giant ancestry. Účinek své volby můžeš použít tolikrát, kolik činí Proficiency Bonus; použití obnovíš po Long Rest. Přesné dosahy, kostky a záchranné h",
+      "zdroj": "species",
+      "uroven": 0
+     },
+     {
+      "nazev": "Large Form",
+      "text": "Od 5. úrovně můžeš Bonus Actionem změnit svou velikost na Large, pokud máš dost místa. Na 10 minut získáš Advantage na Strength checks a Speed se zvýší o 10 stop; můžeš účinek ukončit bez akce. Použit",
+      "zdroj": "species",
+      "uroven": 0
+     },
+     {
+      "nazev": "Powerful Build",
+      "text": "Máš Advantage na ability checks k ukončení stavu Grappled. Pro určení nosnosti se počítáš jako o jednu velikost větší.",
+      "zdroj": "species",
+      "uroven": 0
+     }
+    ],
+    "items": [],
+    "heroicInspiration": false
+   },
+   {
+    "id": "53ltzjgp",
+    "nazev": "Boar 1",
+    "kind": "mon",
+    "side": "druzina",
+    "s": 1,
+    "x": 18,
+    "y": 21,
+    "hp": 0,
+    "max": 13,
+    "tmp": 0,
+    "ac": 11,
+    "initB": 0,
+    "init": null,
+    "speed": 40,
+    "swim": 0,
+    "fly": 0,
+    "climb": 0,
+    "saves": {},
+    "mods": {
+     "STR": 1,
+     "DEX": 0,
+     "CON": 2,
+     "INT": -4,
+     "WIS": -1,
+     "CHA": -3
+    },
+    "pb": 2,
+    "odolnosti": [],
+    "imunity": [],
+    "zranitelnosti": [],
+    "imunity_stavu": [],
+    "smysly": [],
+    "atk": [
+     {
+      "nazev": "Gore",
+      "kind": "feature",
+      "text": "Melee Attack Roll: +3, reach 5 ft. 4 (1d6 + 1) Piercing damage. If the target is a Medium or smaller creature and the boar moved 20+ feet straight toward it immediately before the hit, the target takes an extra 3 (1d6) Piercing damage and has the Prone condition.",
+      "n": 1,
+      "dmg": "1d6+1",
+      "typ": "Piercing",
+      "avg": 4,
+      "dmg2": "1d6",
+      "typ2": "Piercing",
+      "bonus": 3,
+      "melee": true,
+      "reach": 5,
+      "condOnHit": [
+       {
+        "n": "Prone"
+       }
+      ]
+     }
+    ],
+    "kouzla": [],
+    "cond": [],
+    "effects": [],
+    "conc": false,
+    "react": true,
+    "spent": {},
+    "slots": [],
+    "zdroje": [],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": true,
+    "dying": false,
+    "xp": 50,
+    "cr": "1/4",
+    "src": {
+     "srd": "Boar",
+     "id": "bestiar:Boar",
+     "edition": "2024",
+     "source": "SRD 5.2.1"
+    },
+    "typ": "beast",
+    "velikost": "Medium",
+    "exhaustion": 0,
+    "rysy": [
+     {
+      "nazev": "Bloodied Fury",
+      "text": "While Bloodied, the boar has Advantage on attack rolls."
+     }
+    ],
+    "burrow": 0
+   },
+   {
+    "id": "czbg4d29",
+    "nazev": "Boar 2",
+    "kind": "mon",
+    "side": "druzina",
+    "s": 1,
+    "x": 18,
+    "y": 20,
+    "hp": 0,
+    "max": 13,
+    "tmp": 0,
+    "ac": 11,
+    "initB": 0,
+    "init": null,
+    "speed": 40,
+    "swim": 0,
+    "fly": 0,
+    "climb": 0,
+    "saves": {},
+    "mods": {
+     "STR": 1,
+     "DEX": 0,
+     "CON": 2,
+     "INT": -4,
+     "WIS": -1,
+     "CHA": -3
+    },
+    "pb": 2,
+    "odolnosti": [],
+    "imunity": [],
+    "zranitelnosti": [],
+    "imunity_stavu": [],
+    "smysly": [],
+    "atk": [
+     {
+      "nazev": "Gore",
+      "kind": "feature",
+      "text": "Melee Attack Roll: +3, reach 5 ft. 4 (1d6 + 1) Piercing damage. If the target is a Medium or smaller creature and the boar moved 20+ feet straight toward it immediately before the hit, the target takes an extra 3 (1d6) Piercing damage and has the Prone condition.",
+      "n": 1,
+      "dmg": "1d6+1",
+      "typ": "Piercing",
+      "avg": 4,
+      "dmg2": "1d6",
+      "typ2": "Piercing",
+      "bonus": 3,
+      "melee": true,
+      "reach": 5,
+      "condOnHit": [
+       {
+        "n": "Prone"
+       }
+      ]
+     }
+    ],
+    "kouzla": [],
+    "cond": [],
+    "effects": [],
+    "conc": false,
+    "react": true,
+    "spent": {},
+    "slots": [],
+    "zdroje": [],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": true,
+    "dying": false,
+    "xp": 50,
+    "cr": "1/4",
+    "src": {
+     "srd": "Boar",
+     "id": "bestiar:Boar",
+     "edition": "2024",
+     "source": "SRD 5.2.1"
+    },
+    "typ": "beast",
+    "velikost": "Medium",
+    "exhaustion": 0,
+    "rysy": [
+     {
+      "nazev": "Bloodied Fury",
+      "text": "While Bloodied, the boar has Advantage on attack rolls."
+     }
+    ],
+    "burrow": 0
+   },
+   {
+    "id": "6zqh2bhi",
+    "nazev": "Boar 3",
+    "kind": "mon",
+    "side": "druzina",
+    "s": 1,
+    "x": 16,
+    "y": 21,
+    "hp": 0,
+    "max": 13,
+    "tmp": 0,
+    "ac": 11,
+    "initB": 0,
+    "init": null,
+    "speed": 40,
+    "swim": 0,
+    "fly": 0,
+    "climb": 0,
+    "saves": {},
+    "mods": {
+     "STR": 1,
+     "DEX": 0,
+     "CON": 2,
+     "INT": -4,
+     "WIS": -1,
+     "CHA": -3
+    },
+    "pb": 2,
+    "odolnosti": [],
+    "imunity": [],
+    "zranitelnosti": [],
+    "imunity_stavu": [],
+    "smysly": [],
+    "atk": [
+     {
+      "nazev": "Gore",
+      "kind": "feature",
+      "text": "Melee Attack Roll: +3, reach 5 ft. 4 (1d6 + 1) Piercing damage. If the target is a Medium or smaller creature and the boar moved 20+ feet straight toward it immediately before the hit, the target takes an extra 3 (1d6) Piercing damage and has the Prone condition.",
+      "n": 1,
+      "dmg": "1d6+1",
+      "typ": "Piercing",
+      "avg": 4,
+      "dmg2": "1d6",
+      "typ2": "Piercing",
+      "bonus": 3,
+      "melee": true,
+      "reach": 5,
+      "condOnHit": [
+       {
+        "n": "Prone"
+       }
+      ]
+     }
+    ],
+    "kouzla": [],
+    "cond": [],
+    "effects": [],
+    "conc": false,
+    "react": true,
+    "spent": {},
+    "slots": [],
+    "zdroje": [],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": true,
+    "dying": false,
+    "xp": 50,
+    "cr": "1/4",
+    "src": {
+     "srd": "Boar",
+     "id": "bestiar:Boar",
+     "edition": "2024",
+     "source": "SRD 5.2.1"
+    },
+    "typ": "beast",
+    "velikost": "Medium",
+    "exhaustion": 0,
+    "rysy": [
+     {
+      "nazev": "Bloodied Fury",
+      "text": "While Bloodied, the boar has Advantage on attack rolls."
+     }
+    ],
+    "burrow": 0
+   },
+   {
+    "id": "xtrr80u2",
+    "nazev": "Boar 4",
+    "kind": "mon",
+    "side": "druzina",
+    "s": 1,
+    "x": 17,
+    "y": 20,
+    "hp": 0,
+    "max": 13,
+    "tmp": 0,
+    "ac": 11,
+    "initB": 0,
+    "init": null,
+    "speed": 40,
+    "swim": 0,
+    "fly": 0,
+    "climb": 0,
+    "saves": {},
+    "mods": {
+     "STR": 1,
+     "DEX": 0,
+     "CON": 2,
+     "INT": -4,
+     "WIS": -1,
+     "CHA": -3
+    },
+    "pb": 2,
+    "odolnosti": [],
+    "imunity": [],
+    "zranitelnosti": [],
+    "imunity_stavu": [],
+    "smysly": [],
+    "atk": [
+     {
+      "nazev": "Gore",
+      "kind": "feature",
+      "text": "Melee Attack Roll: +3, reach 5 ft. 4 (1d6 + 1) Piercing damage. If the target is a Medium or smaller creature and the boar moved 20+ feet straight toward it immediately before the hit, the target takes an extra 3 (1d6) Piercing damage and has the Prone condition.",
+      "n": 1,
+      "dmg": "1d6+1",
+      "typ": "Piercing",
+      "avg": 4,
+      "dmg2": "1d6",
+      "typ2": "Piercing",
+      "bonus": 3,
+      "melee": true,
+      "reach": 5,
+      "condOnHit": [
+       {
+        "n": "Prone"
+       }
+      ]
+     }
+    ],
+    "kouzla": [],
+    "cond": [],
+    "effects": [],
+    "conc": false,
+    "react": true,
+    "spent": {},
+    "slots": [],
+    "zdroje": [],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": true,
+    "dying": false,
+    "xp": 50,
+    "cr": "1/4",
+    "src": {
+     "srd": "Boar",
+     "id": "bestiar:Boar",
+     "edition": "2024",
+     "source": "SRD 5.2.1"
+    },
+    "typ": "beast",
+    "velikost": "Medium",
+    "exhaustion": 0,
+    "rysy": [
+     {
+      "nazev": "Bloodied Fury",
+      "text": "While Bloodied, the boar has Advantage on attack rolls."
+     }
+    ],
+    "burrow": 0
+   }
+  ],
+  "ord": [
+   "7d1yo6mt"
+  ],
+  "turn": 0,
+  "round": 7,
+  "log": [
+   {
+    "k": 7,
+    "c": "21:47",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Mlha války: vypnuto"
+   },
+   {
+    "k": 7,
+    "c": "21:47",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Mlha války: zapnuto"
+   },
+   {
+    "k": 7,
+    "c": "21:47",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Mlha války: vypnuto"
+   },
+   {
+    "k": 7,
+    "c": "18:55",
+    "kdo": "Dluben",
+    "typ": "move",
+    "t": "Dluben → (32,8) (volný přesun)"
+   },
+   {
+    "k": 7,
+    "c": "18:55",
+    "kdo": "Dluben",
+    "typ": "move",
+    "t": "Dluben → (25,10) (volný přesun)"
+   },
+   {
+    "k": 7,
+    "c": "18:54",
+    "kdo": "Dluben",
+    "typ": "move",
+    "t": "Dluben → (18,10) (volný přesun)"
+   },
+   {
+    "k": 7,
+    "c": "18:53",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Dluben je na tahu (kolo 7)"
+   },
+   {
+    "k": 6,
+    "c": "18:53",
+    "kdo": "Dluben",
+    "typ": "attack",
+    "t": "Dluben: Circle Of Death (6. úr.) (Dluben, Boar 1, Boar 2, Boar 4)"
+   },
+   {
+    "k": 6,
+    "c": "18:53",
+    "kdo": "Boar 4",
+    "typ": "system",
+    "t": "Boar 4: okamžitá smrt (massive damage)"
+   },
+   {
+    "k": 6,
+    "c": "18:53",
+    "kdo": "Boar 4",
+    "typ": "save",
+    "t": "Boar 4: CON save 4+2 vs DC 10 → neúspěch",
+    "detail": "d20:4"
+   },
+   {
+    "k": 6,
+    "c": "18:53",
+    "kdo": "Boar 2",
+    "typ": "save",
+    "t": "Boar 2: CON save 13+2 vs DC 10 → úspěch",
+    "detail": "d20:13"
+   },
+   {
+    "k": 6,
+    "c": "18:53",
+    "kdo": "Boar 1",
+    "typ": "save",
+    "t": "Boar 1: CON save 15+2 vs DC 10 → úspěch",
+    "detail": "d20:15"
+   },
+   {
+    "k": 6,
+    "c": "18:53",
+    "kdo": "Dluben",
+    "typ": "save",
+    "t": "Dluben: CON save 18+2 vs DC 10 → úspěch",
+    "detail": "d20:18"
+   },
+   {
+    "k": 6,
+    "c": "18:53",
+    "kdo": "Dluben",
+    "typ": "system",
+    "t": "Dluben seslal Misty Step (2. slot)",
+    "detail": "Briefly surrounded by silvery mist, you teleport up to 30 feet to an unoccupied space you can see."
+   },
+   {
+    "k": 6,
+    "c": "18:52",
+    "kdo": "Dluben",
+    "typ": "move",
+    "t": "Dluben → (25,17) (volný přesun)"
+   },
+   {
+    "k": 6,
+    "c": "18:52",
+    "kdo": "Dluben",
+    "typ": "move",
+    "t": "Dluben → (18,10) (volný přesun)"
+   },
+   {
+    "k": 6,
+    "c": "00:46",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Zavřeny dveře"
+   },
+   {
+    "k": 6,
+    "c": "00:46",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Otevřeny dveře"
+   },
+   {
+    "k": 6,
+    "c": "00:46",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Zavřeny dveře"
+   },
+   {
+    "k": 6,
+    "c": "00:46",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Otevřeny dveře"
+   },
+   {
+    "k": 6,
+    "c": "00:46",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Zavřeny dveře"
+   },
+   {
+    "k": 6,
+    "c": "00:34",
+    "kdo": "Dluben",
+    "typ": "move",
+    "t": "Dluben → (25,18) (volný přesun)"
+   },
+   {
+    "k": 6,
+    "c": "00:30",
+    "kdo": "Boar 1",
+    "typ": "move",
+    "t": "Boar 1 → (18,21) (volný přesun)"
+   },
+   {
+    "k": 6,
+    "c": "00:30",
+    "kdo": "Dluben",
+    "typ": "move",
+    "t": "Dluben → (17,21) (volný přesun)"
+   },
+   {
+    "k": 6,
+    "c": "21:34",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Režim: Volný — bez pravidel"
+   },
+   {
+    "k": 6,
+    "c": "21:33",
+    "kdo": "Dluben",
+    "typ": "effect",
+    "t": "Dluben: Focus Points (4/8)"
+   },
+   {
+    "k": 6,
+    "c": "21:33",
+    "kdo": "Dluben",
+    "typ": "attack",
+    "t": "Dluben → Boar 4: Unarmed Strike d20(16/10)+5 = 15 vs AC 11 = 11 → 2 Bludgeoning",
+    "detail": "{\"d20\":[16,10],\"hit\":true,\"dmg\":[],\"adv\":[],\"dis\":[\"útočník oslabený / efekt\"],\"cover\":\"bez krytu\",\"chance\":56}"
+   },
+   {
+    "k": 6,
+    "c": "21:33",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Dluben je na tahu (kolo 6)"
+   },
+   {
+    "k": 5,
+    "c": "21:33",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Zavřeny dveře"
+   },
+   {
+    "k": 5,
+    "c": "21:31",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Dluben se vrací k při vědomí"
+   },
+   {
+    "k": 5,
+    "c": "21:31",
+    "kdo": "PJ",
+    "typ": "heal",
+    "t": "Dluben: +59 HP"
+   },
+   {
+    "k": 5,
+    "c": "20:53",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Mlha války: zapnuto"
+   },
+   {
+    "k": 5,
+    "c": "20:45",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Zavřeny dveře"
+   },
+   {
+    "k": 5,
+    "c": "20:45",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Otevřeny dveře"
+   },
+   {
+    "k": 5,
+    "c": "20:45",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Kovaný svíčkový lustr: zapnuto"
+   },
+   {
+    "k": 5,
+    "c": "20:43",
+    "kdo": "Boar 4",
+    "typ": "system",
+    "t": "☠ Dluben umírá"
+   },
+   {
+    "k": 5,
+    "c": "20:43",
+    "kdo": "Boar 4",
+    "typ": "system",
+    "t": "Dluben: zásah na 0 HP → 2× failed death save"
+   },
+   {
+    "k": 5,
+    "c": "20:43",
+    "kdo": "Boar 4",
+    "typ": "attack",
+    "t": "Boar 4 → Dluben: Gore d20(10/3)+3 = 13 vs AC 13 = 13 → CRIT 8 Piercing",
+    "detail": "{\"d20\":[10,3],\"hit\":true,\"dmg\":[4,1,1,1],\"adv\":[\"cíl oslabený (stav)\",\"cíl Prone (do 5 ft)\",\"cíl nevidí útočníka (skrytý/tma)\"],\"dis\":[],\"cover\":\"bez krytu\",\"chance\":80}"
+   },
+   {
+    "k": 5,
+    "c": "20:43",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Boar 4 je na tahu"
+   },
+   {
+    "k": 5,
+    "c": "20:43",
+    "kdo": "Boar 2",
+    "typ": "system",
+    "t": "Dluben: zásah na 0 HP → 2× failed death save"
+   },
+   {
+    "k": 5,
+    "c": "20:43",
+    "kdo": "Boar 2",
+    "typ": "attack",
+    "t": "Boar 2 → Dluben: Gore d20(19/19)+3 = 22 vs AC 13 +kryt 2 = 15 → CRIT 22 Piercing",
+    "detail": "{\"d20\":[19,19],\"hit\":true,\"dmg\":[6,6,4,5],\"adv\":[\"cíl oslabený (stav)\",\"cíl Prone (do 5 ft)\",\"cíl nevidí útočníka (skrytý/tma)\"],\"dis\":[],\"cover\":\"Half Cover (+2 AC)\",\"chance\":70}"
+   },
+   {
+    "k": 5,
+    "c": "20:43",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Boar 2 je na tahu"
+   },
+   {
+    "k": 5,
+    "c": "20:43",
+    "kdo": "Boar 1",
+    "typ": "system",
+    "t": "Dluben padá na 0 HP — Unconscious, death saves"
+   },
+   {
+    "k": 5,
+    "c": "20:43",
+    "kdo": "Boar 1",
+    "typ": "attack",
+    "t": "Boar 1 → Dluben: Gore d20(18/4)+3 = 21 vs AC 13 = 13 → 9 Piercing",
+    "detail": "{\"d20\":[18,4],\"hit\":true,\"dmg\":[5,3],\"adv\":[\"cíl Prone (do 5 ft)\"],\"dis\":[],\"cover\":\"bez krytu\",\"chance\":80}"
+   },
+   {
+    "k": 5,
+    "c": "20:43",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Boar 1 je na tahu"
+   },
+   {
+    "k": 5,
+    "c": "20:42",
+    "kdo": "Dluben",
+    "typ": "attack",
+    "t": "Dluben → Boar 4: Unarmed Strike d20(8/7)+5 = 12 vs AC 11 = 11 → 2 Bludgeoning",
+    "detail": "{\"d20\":[8,7],\"hit\":true,\"dmg\":[],\"adv\":[],\"dis\":[\"útočník oslabený / efekt\"],\"cover\":\"bez krytu\",\"chance\":56}"
+   },
+   {
+    "k": 5,
+    "c": "20:42",
+    "kdo": "Dluben",
+    "typ": "attack",
+    "t": "Dluben → Boar 4: Unarmed Strike d20(6/15)+5 = 11 vs AC 11 = 11 → 2 Bludgeoning",
+    "detail": "{\"d20\":[6,15],\"hit\":true,\"dmg\":[],\"adv\":[],\"dis\":[\"útočník oslabený / efekt\"],\"cover\":\"bez krytu\",\"chance\":56}"
+   },
+   {
+    "k": 5,
+    "c": "20:42",
+    "kdo": "Dluben",
+    "typ": "attack",
+    "t": "Dluben → Boar 4: Unarmed Strike d20(12/2)+5 = 7 vs AC 11 = 11 — mina",
+    "detail": "{\"d20\":[12,2],\"hit\":false,\"dmg\":[],\"adv\":[],\"dis\":[\"útočník oslabený / efekt\"],\"cover\":\"bez krytu\",\"chance\":56}"
+   },
+   {
+    "k": 5,
+    "c": "20:42",
+    "kdo": "Dluben",
+    "typ": "system",
+    "t": "Dluben: Flurry of Blows — 2 unarmed strikes (BA)"
+   },
+   {
+    "k": 5,
+    "c": "20:42",
+    "kdo": "Dluben",
+    "typ": "attack",
+    "t": "Dluben → Boar 4: Unarmed Strike d20(10/8)+5 = 13 vs AC 11 = 11 → 2 Bludgeoning",
+    "detail": "{\"d20\":[10,8],\"hit\":true,\"dmg\":[],\"adv\":[],\"dis\":[\"útočník oslabený / efekt\"],\"cover\":\"bez krytu\",\"chance\":56}"
+   },
+   {
+    "k": 5,
+    "c": "20:42",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Dluben se vrací k při vědomí"
+   },
+   {
+    "k": 5,
+    "c": "20:42",
+    "kdo": "PJ",
+    "typ": "heal",
+    "t": "Dluben: +6 HP"
+   },
+   {
+    "k": 5,
+    "c": "20:41",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Dluben je Incapacitated — žádné akce"
+   },
+   {
+    "k": 5,
+    "c": "20:41",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Dluben: death save ✗ (6)"
+   },
+   {
+    "k": 5,
+    "c": "20:41",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Dluben je na tahu (kolo 5)"
+   },
+   {
+    "k": 4,
+    "c": "20:41",
+    "kdo": "Boar 4",
+    "typ": "system",
+    "t": "Dluben padá na 0 HP — Unconscious, death saves"
+   },
+   {
+    "k": 4,
+    "c": "20:41",
+    "kdo": "Boar 4",
+    "typ": "attack",
+    "t": "Boar 4 → Dluben: Gore d20(18/1)+3 = 21 vs AC 13 = 13 → 10 Piercing",
+    "detail": "{\"d20\":[18,1],\"hit\":true,\"dmg\":[6,3],\"adv\":[\"cíl Prone (do 5 ft)\"],\"dis\":[],\"cover\":\"bez krytu\",\"chance\":80}"
+   },
+   {
+    "k": 4,
+    "c": "20:41",
+    "kdo": "Boar 4",
+    "typ": "move",
+    "t": "Boar 4 → (17,20)"
+   },
+   {
+    "k": 4,
+    "c": "20:41",
+    "kdo": "Boar 4",
+    "typ": "move",
+    "t": "Boar 4 → (17,20)"
+   },
+   {
+    "k": 4,
+    "c": "20:41",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Boar 4 je na tahu"
+   },
+   {
+    "k": 4,
+    "c": "20:41",
+    "kdo": "Boar 2",
+    "typ": "attack",
+    "t": "Boar 2 → Dluben: Gore d20(12/12)+3 = 15 vs AC 13 +kryt 2 = 15 → 9 Piercing",
+    "detail": "{\"d20\":[12,12],\"hit\":true,\"dmg\":[4,4],\"adv\":[\"cíl Prone (do 5 ft)\"],\"dis\":[],\"cover\":\"Half Cover (+2 AC)\",\"chance\":70}"
+   },
+   {
+    "k": 4,
+    "c": "20:41",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Boar 2 je na tahu"
+   },
+   {
+    "k": 4,
+    "c": "20:40",
+    "kdo": "Boar 1",
+    "typ": "attack",
+    "t": "Boar 1 → Dluben: Gore d20(14/6)+3 = 17 vs AC 13 = 13 → 9 Piercing",
+    "detail": "{\"d20\":[14,6],\"hit\":true,\"dmg\":[3,5],\"adv\":[\"cíl Prone (do 5 ft)\"],\"dis\":[],\"cover\":\"bez krytu\",\"chance\":80}"
+   },
+   {
+    "k": 4,
+    "c": "20:40",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Boar 1 je na tahu"
+   },
+   {
+    "k": 4,
+    "c": "20:40",
+    "kdo": "Dluben",
+    "typ": "attack",
+    "t": "Dluben → Boar 4: Unarmed Strike d20(18/20)+5 = 23 vs AC 11 = 11 → 2 Bludgeoning",
+    "detail": "{\"d20\":[18,20],\"hit\":true,\"dmg\":[],\"adv\":[],\"dis\":[\"útočník oslabený / efekt\"],\"cover\":\"bez krytu\",\"chance\":56}"
+   },
+   {
+    "k": 4,
+    "c": "20:40",
+    "kdo": "Dluben",
+    "typ": "attack",
+    "t": "Dluben → Boar 4: Unarmed Strike d20(20/6)+5 = 11 vs AC 11 = 11 → 2 Bludgeoning",
+    "detail": "{\"d20\":[20,6],\"hit\":true,\"dmg\":[],\"adv\":[],\"dis\":[\"útočník oslabený / efekt\"],\"cover\":\"bez krytu\",\"chance\":56}"
+   },
+   {
+    "k": 4,
+    "c": "20:40",
+    "kdo": "PJ",
+    "typ": "heal",
+    "t": "Dluben: temp HP 6"
+   },
+   {
+    "k": 4,
+    "c": "20:40",
+    "kdo": "PJ",
+    "typ": "heal",
+    "t": "Dluben: +6 HP"
+   },
+   {
+    "k": 4,
+    "c": "20:40",
+    "kdo": "PJ",
+    "typ": "heal",
+    "t": "Dluben: +6 HP"
+   },
+   {
+    "k": 4,
+    "c": "20:40",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Dluben se vrací k při vědomí"
+   },
+   {
+    "k": 4,
+    "c": "20:40",
+    "kdo": "PJ",
+    "typ": "heal",
+    "t": "Dluben: +6 HP"
+   },
+   {
+    "k": 4,
+    "c": "20:39",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Dluben je Incapacitated — žádné akce"
+   },
+   {
+    "k": 4,
+    "c": "20:39",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Dluben: death save ✓ (15)"
+   },
+   {
+    "k": 4,
+    "c": "20:39",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Dluben je na tahu (kolo 4)"
+   },
+   {
+    "k": 3,
+    "c": "20:39",
+    "kdo": "Boar 4",
+    "typ": "system",
+    "t": "Dluben padá na 0 HP — Unconscious, death saves"
+   },
+   {
+    "k": 3,
+    "c": "20:39",
+    "kdo": "Boar 4",
+    "typ": "attack",
+    "t": "Boar 4 → Dluben: Gore d20(11/12)+3 = 15 vs AC 13 = 13 → 6 Piercing",
+    "detail": "{\"d20\":[11,12],\"hit\":true,\"dmg\":[4,1],\"adv\":[\"cíl Prone (do 5 ft)\"],\"dis\":[],\"cover\":\"bez krytu\",\"chance\":80}"
+   },
+   {
+    "k": 3,
+    "c": "20:39",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Boar 4 je na tahu"
+   },
+   {
+    "k": 3,
+    "c": "20:39",
+    "kdo": "Boar 2",
+    "typ": "attack",
+    "t": "Boar 2 → Dluben: Gore d20(17/17)+3 = 20 vs AC 13 +kryt 2 = 15 → 7 Piercing",
+    "detail": "{\"d20\":[17,17],\"hit\":true,\"dmg\":[4,2],\"adv\":[\"cíl Prone (do 5 ft)\"],\"dis\":[],\"cover\":\"Half Cover (+2 AC)\",\"chance\":70}"
+   },
+   {
+    "k": 3,
+    "c": "20:39",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Boar 2 je na tahu"
+   },
+   {
+    "k": 3,
+    "c": "20:39",
+    "kdo": "Boar 1",
+    "typ": "attack",
+    "t": "Boar 1 → Dluben: Gore d20(2/7)+3 = 10 vs AC 13 = 13 — mina",
+    "detail": "{\"d20\":[2,7],\"hit\":false,\"dmg\":[],\"adv\":[\"cíl Prone (do 5 ft)\"],\"dis\":[],\"cover\":\"bez krytu\",\"chance\":80}"
+   },
+   {
+    "k": 3,
+    "c": "20:39",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Boar 1 je na tahu"
+   },
+   {
+    "k": 3,
+    "c": "20:38",
+    "kdo": "Dluben",
+    "typ": "attack",
+    "t": "Dluben → Boar 3: Unarmed Strike d20(12/15)+5 = 17 vs AC 11 = 11 → 2 Bludgeoning",
+    "detail": "{\"d20\":[12,15],\"hit\":true,\"dmg\":[],\"adv\":[],\"dis\":[\"útočník oslabený / efekt\"],\"cover\":\"bez krytu\",\"chance\":56}"
+   },
+   {
+    "k": 3,
+    "c": "20:38",
+    "kdo": "Dluben",
+    "typ": "attack",
+    "t": "Dluben → Boar 3: Unarmed Strike d20(1/4)+5 = 6 vs AC 11 = 11 — mina",
+    "detail": "{\"d20\":[1,4],\"hit\":false,\"dmg\":[],\"adv\":[],\"dis\":[\"útočník oslabený / efekt\"],\"cover\":\"bez krytu\",\"chance\":56}"
+   },
+   {
+    "k": 3,
+    "c": "20:38",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Dluben je na tahu (kolo 3)"
+   },
+   {
+    "k": 2,
+    "c": "20:38",
+    "kdo": "Boar 4",
+    "typ": "attack",
+    "t": "Boar 4 → Dluben: Gore d20(12/11)+3 = 15 vs AC 13 = 13 → 4 Piercing",
+    "detail": "{\"d20\":[12,11],\"hit\":true,\"dmg\":[1,2],\"adv\":[\"cíl Prone (do 5 ft)\"],\"dis\":[],\"cover\":\"bez krytu\",\"chance\":80}"
+   },
+   {
+    "k": 2,
+    "c": "20:38",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Boar 4 je na tahu"
+   },
+   {
+    "k": 2,
+    "c": "20:38",
+    "kdo": "Boar 3",
+    "typ": "attack",
+    "t": "Boar 3 → Dluben: Gore d20(7/2)+3 = 10 vs AC 13 = 13 — mina",
+    "detail": "{\"d20\":[7,2],\"hit\":false,\"dmg\":[],\"adv\":[\"cíl Prone (do 5 ft)\"],\"dis\":[],\"cover\":\"bez krytu\",\"chance\":80}"
+   },
+   {
+    "k": 2,
+    "c": "20:38",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Boar 3 je na tahu"
+   },
+   {
+    "k": 2,
+    "c": "20:38",
+    "kdo": "Boar 2",
+    "typ": "attack",
+    "t": "Boar 2 → Dluben: Gore d20(7/8)+3 = 11 vs AC 13 +kryt 2 = 15 — mina",
+    "detail": "{\"d20\":[7,8],\"hit\":false,\"dmg\":[],\"adv\":[\"cíl Prone (do 5 ft)\"],\"dis\":[],\"cover\":\"Half Cover (+2 AC)\",\"chance\":70}"
+   },
+   {
+    "k": 2,
+    "c": "20:38",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Boar 2 je na tahu"
+   },
+   {
+    "k": 2,
+    "c": "20:38",
+    "kdo": "Boar 1",
+    "typ": "attack",
+    "t": "Boar 1 → Dluben: Gore d20(5/7)+3 = 10 vs AC 13 = 13 — mina",
+    "detail": "{\"d20\":[5,7],\"hit\":false,\"dmg\":[],\"adv\":[\"cíl Prone (do 5 ft)\"],\"dis\":[],\"cover\":\"bez krytu\",\"chance\":80}"
+   },
+   {
+    "k": 2,
+    "c": "20:38",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Boar 1 je na tahu"
+   },
+   {
+    "k": 2,
+    "c": "20:37",
+    "kdo": "Dluben",
+    "typ": "attack",
+    "t": "Dluben → Boar 3: Unarmed Strike d20(8/7)+5 = 12 vs AC 11 = 11 → 2 Bludgeoning",
+    "detail": "{\"d20\":[8,7],\"hit\":true,\"dmg\":[],\"adv\":[],\"dis\":[\"útočník oslabený / efekt\"],\"cover\":\"bez krytu\",\"chance\":56}"
+   },
+   {
+    "k": 2,
+    "c": "20:37",
+    "kdo": "Dluben",
+    "typ": "attack",
+    "t": "Dluben → Boar 3: Unarmed Strike d20(16/9)+5 = 14 vs AC 11 = 11 → 2 Bludgeoning",
+    "detail": "{\"d20\":[16,9],\"hit\":true,\"dmg\":[],\"adv\":[],\"dis\":[\"útočník oslabený / efekt\"],\"cover\":\"bez krytu\",\"chance\":56}"
+   },
+   {
+    "k": 2,
+    "c": "20:37",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Dluben je na tahu (kolo 2)"
+   },
+   {
+    "k": 1,
+    "c": "20:37",
+    "kdo": "Boar 4",
+    "typ": "attack",
+    "t": "Boar 4 → Dluben: Gore d20(13/15)+3 = 18 vs AC 13 = 13 → 5 Piercing",
+    "detail": "{\"d20\":[13,15],\"hit\":true,\"dmg\":[3,1],\"adv\":[\"cíl Prone (do 5 ft)\"],\"dis\":[],\"cover\":\"bez krytu\",\"chance\":80}"
+   },
+   {
+    "k": 1,
+    "c": "20:36",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Boar 4 je na tahu"
+   },
+   {
+    "k": 1,
+    "c": "20:36",
+    "kdo": "Dluben",
+    "typ": "move",
+    "t": "Dluben → (17,21) (nucený přesun ⚙)"
+   },
+   {
+    "k": 1,
+    "c": "20:36",
+    "kdo": "Boar 3",
+    "typ": "attack",
+    "t": "Boar 3 → Dluben: Gore d20(15/2)+3 = 18 vs AC 13 = 13 → 8 Piercing",
+    "detail": "{\"d20\":[15,2],\"hit\":true,\"dmg\":[2,5],\"adv\":[\"cíl Prone (do 5 ft)\"],\"dis\":[],\"cover\":\"bez krytu\",\"chance\":80}"
+   },
+   {
+    "k": 1,
+    "c": "20:36",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Boar 3 je na tahu"
+   },
+   {
+    "k": 1,
+    "c": "20:36",
+    "kdo": "Boar 2",
+    "typ": "attack",
+    "t": "Boar 2 → Dluben: Gore d20(7/14)+3 = 17 vs AC 13 +kryt 2 = 15 → 8 Piercing",
+    "detail": "{\"d20\":[7,14],\"hit\":true,\"dmg\":[2,5],\"adv\":[\"cíl Prone (do 5 ft)\"],\"dis\":[],\"cover\":\"Half Cover (+2 AC)\",\"chance\":70}"
+   },
+   {
+    "k": 1,
+    "c": "20:36",
+    "kdo": "Boar 2",
+    "typ": "move",
+    "t": "Boar 2 → (18,20) — 20 ft"
+   },
+   {
+    "k": 1,
+    "c": "20:36",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Boar 2 je na tahu"
+   },
+   {
+    "k": 1,
+    "c": "20:36",
+    "kdo": "Boar 1",
+    "typ": "attack",
+    "t": "Boar 1 → Dluben: Gore d20(14/4)+3 = 17 vs AC 13 = 13 → 7 Piercing",
+    "detail": "{\"d20\":[14,4],\"hit\":true,\"dmg\":[4,2],\"adv\":[\"cíl Prone (do 5 ft)\"],\"dis\":[],\"cover\":\"bez krytu\",\"chance\":80}"
+   },
+   {
+    "k": 1,
+    "c": "20:36",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Boar 1 je na tahu"
+   },
+   {
+    "k": 1,
+    "c": "20:36",
+    "kdo": "Dluben",
+    "typ": "attack",
+    "t": "Dluben → Boar 3: Unarmed Strike d20(8/19)+5 = 13 vs AC 11 = 11 → 2 Bludgeoning",
+    "detail": "{\"d20\":[8,19],\"hit\":true,\"dmg\":[],\"adv\":[],\"dis\":[\"útočník oslabený / efekt\"],\"cover\":\"bez krytu\",\"chance\":56}"
+   },
+   {
+    "k": 1,
+    "c": "20:35",
+    "kdo": "Dluben",
+    "typ": "effect",
+    "t": "Dluben: Focus Points (2/8)"
+   },
+   {
+    "k": 1,
+    "c": "20:35",
+    "kdo": "Dluben",
+    "typ": "attack",
+    "t": "Dluben → Boar 3: Unarmed Strike d20(6/12)+5 = 11 vs AC 11 = 11 → 2 Bludgeoning",
+    "detail": "{\"d20\":[6,12],\"hit\":true,\"dmg\":[],\"adv\":[],\"dis\":[\"útočník oslabený / efekt\"],\"cover\":\"bez krytu\",\"chance\":56}"
+   },
+   {
+    "k": 1,
+    "c": "20:35",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Dluben je na tahu (kolo 1)"
+   },
+   {
+    "k": 0,
+    "c": "20:35",
+    "kdo": "Boar 4",
+    "typ": "attack",
+    "t": "Boar 4 → Dluben: Gore d20(5/9)+3 = 12 vs AC 13 = 13 — mina",
+    "detail": "{\"d20\":[5,9],\"hit\":false,\"dmg\":[],\"adv\":[\"cíl Prone (do 5 ft)\"],\"dis\":[],\"cover\":\"bez krytu\",\"chance\":80}"
+   },
+   {
+    "k": 0,
+    "c": "20:35",
+    "kdo": "Boar 4",
+    "typ": "move",
+    "t": "Boar 4 → (17,20) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "20:34",
+    "kdo": "Boar 4",
+    "typ": "move",
+    "t": "Boar 4 → (19,20) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "20:34",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Boar 4 je na tahu"
+   },
+   {
+    "k": 0,
+    "c": "20:34",
+    "kdo": "Boar 3",
+    "typ": "attack",
+    "t": "Boar 3 → Dluben: Gore d20(20/19)+3 = 23 vs AC 13 = 13 → CRIT 9 Piercing",
+    "detail": "{\"d20\":[20,19],\"hit\":true,\"dmg\":[1,2,1,4],\"adv\":[\"cíl Prone (do 5 ft)\"],\"dis\":[],\"cover\":\"bez krytu\",\"chance\":80}"
+   },
+   {
+    "k": 0,
+    "c": "20:34",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Boar 3 je na tahu"
+   },
+   {
+    "k": 0,
+    "c": "20:34",
+    "kdo": "Boar 2",
+    "typ": "move",
+    "t": "Boar 2 → (20,20) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "20:33",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Kovaný svíčkový lustr: vypnuto"
+   },
+   {
+    "k": 0,
+    "c": "20:33",
+    "kdo": "Boar 2",
+    "typ": "move",
+    "t": "Boar 2 → (14,14) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "20:33",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Otevřeny dveře"
+   },
+   {
+    "k": 0,
+    "c": "20:33",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Boar 2 je na tahu"
+   },
+   {
+    "k": 0,
+    "c": "20:33",
+    "kdo": "Boar 1",
+    "typ": "cond",
+    "t": "Dluben: Prone"
+   },
+   {
+    "k": 0,
+    "c": "20:33",
+    "kdo": "Boar 1",
+    "typ": "attack",
+    "t": "Boar 1 → Dluben: Gore d20(13)+3 = 16 vs AC 13 = 13 → 6 Piercing",
+    "detail": "{\"d20\":[13],\"hit\":true,\"dmg\":[4,1],\"adv\":[],\"dis\":[],\"cover\":\"bez krytu\",\"chance\":55}"
+   },
+   {
+    "k": 0,
+    "c": "20:33",
+    "kdo": "Boar 1",
+    "typ": "move",
+    "t": "Boar 1 → (18,21) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "20:33",
+    "kdo": "Boar 1",
+    "typ": "move",
+    "t": "Boar 1 → (23,19) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "20:33",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Otevřeny dveře"
+   },
+   {
+    "k": 0,
+    "c": "20:33",
+    "kdo": "Boar 1",
+    "typ": "move",
+    "t": "Boar 1 → (27,15) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "20:33",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Zavřeny dveře"
+   },
+   {
+    "k": 0,
+    "c": "20:32",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Otevřeny dveře"
+   },
+   {
+    "k": 0,
+    "c": "20:32",
+    "kdo": "Boar 1",
+    "typ": "move",
+    "t": "Boar 1 → (26,15) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "20:32",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Boar 1 je na tahu"
+   },
+   {
+    "k": 0,
+    "c": "20:32",
+    "kdo": "Dluben",
+    "typ": "effect",
+    "t": "Dluben: Focus Points (1/8)"
+   },
+   {
+    "k": 0,
+    "c": "20:32",
+    "kdo": "Dluben",
+    "typ": "attack",
+    "t": "Dluben → Boar 3: Unarmed Strike d20(17)+5 = 22 vs AC 11 = 11 → 2 Bludgeoning",
+    "detail": "{\"d20\":[17],\"hit\":true,\"dmg\":[],\"adv\":[],\"dis\":[],\"cover\":\"bez krytu\",\"chance\":75}"
+   },
+   {
+    "k": 0,
+    "c": "20:31",
+    "kdo": "Dluben",
+    "typ": "attack",
+    "t": "Dluben → Boar 3: Unarmed Strike d20(17)+5 = 22 vs AC 11 = 11 → 2 Bludgeoning",
+    "detail": "{\"d20\":[17],\"hit\":true,\"dmg\":[],\"adv\":[],\"dis\":[],\"cover\":\"bez krytu\",\"chance\":75}"
+   },
+   {
+    "k": 0,
+    "c": "20:31",
+    "kdo": "Dluben",
+    "typ": "move",
+    "t": "Dluben → (17,21) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "20:31",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Dluben je na tahu"
+   },
+   {
+    "k": 0,
+    "c": "20:31",
+    "kdo": "Dluben",
+    "typ": "move",
+    "t": "Dluben → (19,21) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "20:30",
+    "kdo": "Dluben",
+    "typ": "move",
+    "t": "Dluben → (19,21) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "20:30",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Otevřeny dveře"
+   },
+   {
+    "k": 0,
+    "c": "20:27",
+    "kdo": "Boar 2",
+    "typ": "move",
+    "t": "Boar 2 → (6,8) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "20:27",
+    "kdo": "Boar 2",
+    "typ": "move",
+    "t": "Boar 2 → (11,13) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "20:27",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Zavřeny dveře"
+   },
+   {
+    "k": 0,
+    "c": "20:27",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Otevřeny dveře"
+   },
+   {
+    "k": 0,
+    "c": "20:26",
+    "kdo": "Boar 3",
+    "typ": "move",
+    "t": "Boar 3 → (16,21) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "20:26",
+    "kdo": "Boar 1",
+    "typ": "move",
+    "t": "Boar 1 → (27,14) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "20:26",
+    "kdo": "Boar 4",
+    "typ": "move",
+    "t": "Boar 4 → (17,14) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "20:26",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Otevřeny dveře"
+   },
+   {
+    "k": 0,
+    "c": "20:26",
+    "kdo": "Boar 4",
+    "typ": "move",
+    "t": "Boar 4 → (21,23) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "20:26",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Zavřeny dveře"
+   },
+   {
+    "k": 0,
+    "c": "20:25",
+    "kdo": "Boar 4",
+    "typ": "move",
+    "t": "Boar 4 → (18,25) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "20:25",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Otevřeny dveře"
+   },
+   {
+    "k": 0,
+    "c": "20:25",
+    "kdo": "Boar 4",
+    "typ": "move",
+    "t": "Boar 4 → (20,23) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "20:25",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Boar 4 přidán do boje"
+   },
+   {
+    "k": 0,
+    "c": "20:25",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Boar 3 přidán do boje"
+   },
+   {
+    "k": 0,
+    "c": "20:25",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Boar 2 přidán do boje"
+   },
+   {
+    "k": 0,
+    "c": "20:25",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Boar přidán do boje"
+   },
+   {
+    "k": 0,
+    "c": "20:25",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Dluben přidán do boje"
+   }
+  ],
+  "eco": {
+   "7d1yo6mt": {
+    "a": 1,
+    "b": 1,
+    "r": 0,
+    "moved": 0,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   },
+   "53ltzjgp": {
+    "a": 1,
+    "b": 0,
+    "r": 0,
+    "moved": 0,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   },
+   "czbg4d29": {
+    "a": 1,
+    "b": 0,
+    "r": 0,
+    "moved": 0,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   },
+   "6zqh2bhi": {
+    "a": 1,
+    "b": 0,
+    "r": 0,
+    "moved": 0,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   },
+   "xtrr80u2": {
+    "a": 1,
+    "b": 0,
+    "r": 0,
+    "moved": 0,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   }
+  },
+  "zones": [],
+  "fx": [
+   {
+    "id": "9twnfpj5",
+    "typ": "dmg",
+    "to": [
+     17,
+     21
+    ],
+    "text": "9",
+    "dmgType": "Piercing",
+    "tokenId": "7d1yo6mt"
+   },
+   {
+    "id": "ln2dhg8o",
+    "typ": "slash",
+    "from": [
+     18,
+     20
+    ],
+    "to": [
+     17,
+     21
+    ],
+    "dmgType": "Piercing",
+    "tokenId": "7d1yo6mt"
+   },
+   {
+    "id": "irt4r9sv",
+    "typ": "dmg",
+    "to": [
+     17,
+     21
+    ],
+    "text": "9",
+    "dmgType": "Piercing",
+    "tokenId": "7d1yo6mt"
+   },
+   {
+    "id": "hrfejedg",
+    "typ": "slash",
+    "from": [
+     17,
+     20
+    ],
+    "to": [
+     17,
+     21
+    ],
+    "dmgType": "Piercing",
+    "tokenId": "7d1yo6mt"
+   },
+   {
+    "id": "edfktxzm",
+    "typ": "dmg",
+    "to": [
+     17,
+     21
+    ],
+    "text": "10",
+    "dmgType": "Piercing",
+    "tokenId": "7d1yo6mt"
+   },
+   {
+    "id": "f9queiic",
+    "typ": "heal",
+    "to": [
+     17,
+     21
+    ],
+    "text": "+6",
+    "dmgType": "heal",
+    "tokenId": "7d1yo6mt"
+   },
+   {
+    "id": "zlvxlw4u",
+    "typ": "slash",
+    "from": [
+     17,
+     21
+    ],
+    "to": [
+     17,
+     20
+    ],
+    "dmgType": "Bludgeoning",
+    "tokenId": "xtrr80u2"
+   },
+   {
+    "id": "j92rt8d3",
+    "typ": "dmg",
+    "to": [
+     17,
+     20
+    ],
+    "text": "2",
+    "dmgType": "Bludgeoning",
+    "tokenId": "xtrr80u2"
+   },
+   {
+    "id": "hwz9hdnb",
+    "typ": "slash",
+    "from": [
+     17,
+     21
+    ],
+    "to": [
+     17,
+     20
+    ],
+    "dmgType": "Bludgeoning"
+   },
+   {
+    "id": "l6l1qjr3",
+    "typ": "miss",
+    "to": [
+     17,
+     20
+    ],
+    "text": "Mine",
+    "tokenId": "xtrr80u2"
+   },
+   {
+    "id": "qogcnm2h",
+    "typ": "slash",
+    "from": [
+     17,
+     21
+    ],
+    "to": [
+     17,
+     20
+    ],
+    "dmgType": "Bludgeoning",
+    "tokenId": "xtrr80u2"
+   },
+   {
+    "id": "oqrydspj",
+    "typ": "dmg",
+    "to": [
+     17,
+     20
+    ],
+    "text": "2",
+    "dmgType": "Bludgeoning",
+    "tokenId": "xtrr80u2"
+   },
+   {
+    "id": "6br9j6po",
+    "typ": "slash",
+    "from": [
+     17,
+     21
+    ],
+    "to": [
+     17,
+     20
+    ],
+    "dmgType": "Bludgeoning",
+    "tokenId": "xtrr80u2"
+   },
+   {
+    "id": "m810jtow",
+    "typ": "dmg",
+    "to": [
+     17,
+     20
+    ],
+    "text": "2",
+    "dmgType": "Bludgeoning",
+    "tokenId": "xtrr80u2"
+   },
+   {
+    "id": "f680ux38",
+    "typ": "slash",
+    "from": [
+     18,
+     21
+    ],
+    "to": [
+     17,
+     21
+    ],
+    "dmgType": "Piercing",
+    "tokenId": "7d1yo6mt"
+   },
+   {
+    "id": "jhfw77un",
+    "typ": "dmg",
+    "to": [
+     17,
+     21
+    ],
+    "text": "9",
+    "dmgType": "Piercing",
+    "tokenId": "7d1yo6mt"
+   },
+   {
+    "id": "5etevxbp",
+    "typ": "slash",
+    "from": [
+     18,
+     20
+    ],
+    "to": [
+     17,
+     21
+    ],
+    "dmgType": "Piercing",
+    "tokenId": "7d1yo6mt"
+   },
+   {
+    "id": "f73ctmb9",
+    "typ": "crit",
+    "to": [
+     17,
+     21
+    ],
+    "text": "CRIT!",
+    "tokenId": "7d1yo6mt"
+   },
+   {
+    "id": "yt62q1u2",
+    "typ": "dmg",
+    "to": [
+     17,
+     21
+    ],
+    "text": "22",
+    "dmgType": "Piercing",
+    "tokenId": "7d1yo6mt"
+   },
+   {
+    "id": "xl8wqbwk",
+    "typ": "slash",
+    "from": [
+     17,
+     20
+    ],
+    "to": [
+     17,
+     21
+    ],
+    "dmgType": "Piercing",
+    "tokenId": "7d1yo6mt"
+   },
+   {
+    "id": "e5oqyhwu",
+    "typ": "crit",
+    "to": [
+     17,
+     21
+    ],
+    "text": "CRIT!",
+    "tokenId": "7d1yo6mt"
+   },
+   {
+    "id": "a7bkig4c",
+    "typ": "dmg",
+    "to": [
+     17,
+     21
+    ],
+    "text": "8",
+    "dmgType": "Piercing",
+    "tokenId": "7d1yo6mt"
+   },
+   {
+    "id": "km41l4xd",
+    "typ": "heal",
+    "to": [
+     17,
+     21
+    ],
+    "text": "+59",
+    "dmgType": "heal",
+    "tokenId": "7d1yo6mt"
+   },
+   {
+    "id": "vkju4b66",
+    "typ": "slash",
+    "from": [
+     17,
+     21
+    ],
+    "to": [
+     17,
+     20
+    ],
+    "dmgType": "Bludgeoning",
+    "tokenId": "xtrr80u2"
+   },
+   {
+    "id": "twn5m6fq",
+    "typ": "dmg",
+    "to": [
+     17,
+     20
+    ],
+    "text": "2",
+    "dmgType": "Bludgeoning",
+    "tokenId": "xtrr80u2"
+   },
+   {
+    "id": "dqahr61p",
+    "typ": "aoe",
+    "area": {
+     "shape": "sphere",
+     "size": 60,
+     "anchor": [
+      21,
+      17
+     ],
+     "dir": 0
+    },
+    "dmgType": "Necrotic",
+    "text": "Circle Of Death (6. úr.)"
+   },
+   {
+    "id": "forsj44w",
+    "typ": "dmg",
+    "to": [
+     25,
+     17
+    ],
+    "text": "18",
+    "dmgType": "Necrotic",
+    "tokenId": "7d1yo6mt"
+   },
+   {
+    "id": "0286waib",
+    "typ": "dmg",
+    "to": [
+     18,
+     21
+    ],
+    "text": "18",
+    "dmgType": "Necrotic",
+    "tokenId": "53ltzjgp"
+   },
+   {
+    "id": "mntkbx10",
+    "typ": "dmg",
+    "to": [
+     18,
+     20
+    ],
+    "text": "18",
+    "dmgType": "Necrotic",
+    "tokenId": "czbg4d29"
+   },
+   {
+    "id": "7clys0zl",
+    "typ": "dmg",
+    "to": [
+     17,
+     20
+    ],
+    "text": "37",
+    "dmgType": "Necrotic",
+    "tokenId": "xtrr80u2"
+   }
+  ],
+  "privateSourceIds": [],
+  "dvere": {
+   "steny13": false,
+   "steny24": false,
+   "steny30": true,
+   "steny19": true,
+   "steny27": false
+  },
+  "turnMsgs": [],
+  "pendingResolutions": [],
+  "zdroje": {
+   "objekty133": true,
+   "svetla8": false,
+   "svetla4": false
+  },
+  "pocasi": {
+   "typ": "bourka",
+   "sila": 0.32,
+   "vitr": 112
+  },
+  "fog": {
+   "on": false,
+   "revealed": {
+    "19,23": 1,
+    "20,23": 1,
+    "21,23": 1,
+    "22,23": 1,
+    "20,24": 1,
+    "21,24": 1,
+    "22,24": 1,
+    "23,24": 1,
+    "24,24": 1,
+    "20,25": 1,
+    "21,25": 1,
+    "22,25": 1,
+    "23,25": 1,
+    "24,25": 1,
+    "25,25": 1,
+    "26,25": 1,
+    "21,26": 1,
+    "22,26": 1,
+    "23,26": 1,
+    "24,26": 1,
+    "25,26": 1,
+    "26,26": 1,
+    "27,26": 1,
+    "28,26": 1,
+    "21,27": 1,
+    "22,27": 1,
+    "23,27": 1,
+    "24,27": 1,
+    "25,27": 1,
+    "26,27": 1,
+    "27,27": 1,
+    "28,27": 1,
+    "29,27": 1,
+    "30,27": 1,
+    "20,26": 1,
+    "25,24": 1,
+    "27,25": 1,
+    "29,26": 1,
+    "32,19": 1,
+    "33,19": 1,
+    "34,19": 1,
+    "35,19": 1,
+    "32,20": 1,
+    "33,20": 1,
+    "34,20": 1,
+    "35,20": 1,
+    "33,21": 1,
+    "34,21": 1,
+    "35,21": 1,
+    "18,0": 1,
+    "19,0": 1,
+    "18,1": 1,
+    "19,1": 1,
+    "18,2": 1,
+    "19,2": 1,
+    "35,22": 1,
+    "34,6": 1,
+    "35,6": 1,
+    "32,7": 1,
+    "33,7": 1,
+    "34,7": 1,
+    "35,7": 1,
+    "32,8": 1,
+    "33,8": 1,
+    "34,8": 1,
+    "35,8": 1,
+    "32,9": 1,
+    "32,0": 1,
+    "33,0": 1,
+    "34,0": 1,
+    "35,0": 1,
+    "32,1": 1,
+    "33,1": 1,
+    "34,1": 1,
+    "35,1": 1,
+    "32,2": 1,
+    "33,2": 1,
+    "34,2": 1,
+    "35,2": 1,
+    "32,3": 1,
+    "33,3": 1,
+    "34,3": 1,
+    "35,3": 1,
+    "32,4": 1,
+    "33,4": 1,
+    "34,4": 1,
+    "35,4": 1,
+    "32,5": 1,
+    "33,5": 1,
+    "34,5": 1,
+    "35,5": 1,
+    "32,6": 1,
+    "33,6": 1,
+    "33,9": 1,
+    "34,9": 1,
+    "35,9": 1,
+    "32,10": 1,
+    "33,10": 1,
+    "34,10": 1,
+    "35,10": 1,
+    "32,11": 1,
+    "33,11": 1,
+    "34,11": 1,
+    "35,11": 1,
+    "32,12": 1,
+    "33,12": 1,
+    "34,12": 1,
+    "35,12": 1,
+    "32,13": 1,
+    "33,13": 1,
+    "34,13": 1,
+    "35,13": 1,
+    "32,14": 1,
+    "33,14": 1,
+    "34,14": 1,
+    "35,14": 1,
+    "32,15": 1,
+    "33,15": 1,
+    "34,15": 1,
+    "35,15": 1,
+    "32,16": 1,
+    "33,16": 1,
+    "34,16": 1,
+    "35,16": 1,
+    "32,17": 1,
+    "33,17": 1,
+    "34,17": 1,
+    "35,17": 1,
+    "32,18": 1,
+    "33,18": 1,
+    "34,18": 1,
+    "35,18": 1
+   },
+   "visible": {
+    "32,0": 1,
+    "33,0": 1,
+    "34,0": 1,
+    "35,0": 1,
+    "32,1": 1,
+    "33,1": 1,
+    "34,1": 1,
+    "35,1": 1,
+    "32,2": 1,
+    "33,2": 1,
+    "34,2": 1,
+    "35,2": 1,
+    "32,3": 1,
+    "33,3": 1,
+    "34,3": 1,
+    "35,3": 1,
+    "32,4": 1,
+    "33,4": 1,
+    "34,4": 1,
+    "35,4": 1,
+    "32,5": 1,
+    "33,5": 1,
+    "34,5": 1,
+    "35,5": 1,
+    "32,6": 1,
+    "33,6": 1,
+    "34,6": 1,
+    "35,6": 1,
+    "32,7": 1,
+    "33,7": 1,
+    "34,7": 1,
+    "35,7": 1,
+    "32,8": 1,
+    "33,8": 1,
+    "34,8": 1,
+    "35,8": 1,
+    "32,9": 1,
+    "33,9": 1,
+    "34,9": 1,
+    "35,9": 1,
+    "32,10": 1,
+    "33,10": 1,
+    "34,10": 1,
+    "35,10": 1,
+    "32,11": 1,
+    "33,11": 1,
+    "34,11": 1,
+    "35,11": 1,
+    "32,12": 1,
+    "33,12": 1,
+    "34,12": 1,
+    "35,12": 1,
+    "32,13": 1,
+    "33,13": 1,
+    "34,13": 1,
+    "35,13": 1,
+    "32,14": 1,
+    "33,14": 1,
+    "34,14": 1,
+    "35,14": 1,
+    "32,15": 1,
+    "33,15": 1,
+    "34,15": 1,
+    "35,15": 1,
+    "32,16": 1,
+    "33,16": 1,
+    "34,16": 1,
+    "35,16": 1,
+    "32,17": 1,
+    "33,17": 1,
+    "34,17": 1,
+    "35,17": 1,
+    "32,18": 1,
+    "33,18": 1,
+    "34,18": 1,
+    "35,18": 1,
+    "32,19": 1,
+    "33,19": 1,
+    "34,19": 1,
+    "35,19": 1,
+    "32,20": 1,
+    "33,20": 1,
+    "34,20": 1,
+    "35,20": 1
+   },
+   "manual": {},
+   "hidden": {
+    "3,3": 1,
+    "4,3": 1,
+    "5,3": 1,
+    "6,3": 1,
+    "7,3": 1,
+    "8,3": 1,
+    "9,3": 1,
+    "10,3": 1,
+    "11,3": 1,
+    "12,3": 1,
+    "13,3": 1,
+    "14,3": 1,
+    "15,3": 1,
+    "16,3": 1,
+    "17,3": 1,
+    "18,3": 1,
+    "19,3": 1,
+    "20,3": 1,
+    "21,3": 1,
+    "22,3": 1,
+    "23,3": 1,
+    "24,3": 1,
+    "25,3": 1,
+    "26,3": 1,
+    "27,3": 1,
+    "28,3": 1,
+    "29,3": 1,
+    "30,3": 1,
+    "31,3": 1,
+    "3,4": 1,
+    "4,4": 1,
+    "5,4": 1,
+    "6,4": 1,
+    "7,4": 1,
+    "8,4": 1,
+    "9,4": 1,
+    "10,4": 1,
+    "11,4": 1,
+    "12,4": 1,
+    "13,4": 1,
+    "14,4": 1,
+    "15,4": 1,
+    "16,4": 1,
+    "17,4": 1,
+    "18,4": 1,
+    "19,4": 1,
+    "20,4": 1,
+    "21,4": 1,
+    "22,4": 1,
+    "23,4": 1,
+    "24,4": 1,
+    "25,4": 1,
+    "26,4": 1,
+    "27,4": 1,
+    "28,4": 1,
+    "29,4": 1,
+    "30,4": 1,
+    "31,4": 1,
+    "3,5": 1,
+    "4,5": 1,
+    "5,5": 1,
+    "6,5": 1,
+    "7,5": 1,
+    "8,5": 1,
+    "9,5": 1,
+    "10,5": 1,
+    "11,5": 1,
+    "12,5": 1,
+    "13,5": 1,
+    "14,5": 1,
+    "15,5": 1,
+    "16,5": 1,
+    "17,5": 1,
+    "18,5": 1,
+    "19,5": 1,
+    "20,5": 1,
+    "21,5": 1,
+    "22,5": 1,
+    "23,5": 1,
+    "24,5": 1,
+    "25,5": 1,
+    "26,5": 1,
+    "27,5": 1,
+    "28,5": 1,
+    "29,5": 1,
+    "30,5": 1,
+    "31,5": 1,
+    "3,6": 1,
+    "4,6": 1,
+    "5,6": 1,
+    "6,6": 1,
+    "7,6": 1,
+    "8,6": 1,
+    "9,6": 1,
+    "10,6": 1,
+    "11,6": 1,
+    "12,6": 1,
+    "13,6": 1,
+    "14,6": 1,
+    "15,6": 1,
+    "16,6": 1,
+    "17,6": 1,
+    "18,6": 1,
+    "19,6": 1,
+    "20,6": 1,
+    "21,6": 1,
+    "22,6": 1,
+    "23,6": 1,
+    "24,6": 1,
+    "25,6": 1,
+    "26,6": 1,
+    "27,6": 1,
+    "28,6": 1,
+    "29,6": 1,
+    "30,6": 1,
+    "31,6": 1,
+    "3,7": 1,
+    "4,7": 1,
+    "5,7": 1,
+    "6,7": 1,
+    "7,7": 1,
+    "8,7": 1,
+    "9,7": 1,
+    "10,7": 1,
+    "11,7": 1,
+    "12,7": 1,
+    "13,7": 1,
+    "14,7": 1,
+    "15,7": 1,
+    "16,7": 1,
+    "17,7": 1,
+    "18,7": 1,
+    "19,7": 1,
+    "20,7": 1,
+    "21,7": 1,
+    "22,7": 1,
+    "23,7": 1,
+    "24,7": 1,
+    "25,7": 1,
+    "26,7": 1,
+    "27,7": 1,
+    "28,7": 1,
+    "29,7": 1,
+    "30,7": 1,
+    "31,7": 1,
+    "3,8": 1,
+    "4,8": 1,
+    "5,8": 1,
+    "6,8": 1,
+    "7,8": 1,
+    "8,8": 1,
+    "9,8": 1,
+    "10,8": 1,
+    "11,8": 1,
+    "12,8": 1,
+    "13,8": 1,
+    "14,8": 1,
+    "15,8": 1,
+    "16,8": 1,
+    "17,8": 1,
+    "18,8": 1,
+    "19,8": 1,
+    "20,8": 1,
+    "21,8": 1,
+    "22,8": 1,
+    "23,8": 1,
+    "24,8": 1,
+    "25,8": 1,
+    "26,8": 1,
+    "27,8": 1,
+    "28,8": 1,
+    "29,8": 1,
+    "30,8": 1,
+    "31,8": 1,
+    "3,9": 1,
+    "4,9": 1,
+    "5,9": 1,
+    "6,9": 1,
+    "7,9": 1,
+    "8,9": 1,
+    "9,9": 1,
+    "10,9": 1,
+    "11,9": 1,
+    "12,9": 1,
+    "13,9": 1,
+    "14,9": 1,
+    "15,9": 1,
+    "16,9": 1,
+    "17,9": 1,
+    "18,9": 1,
+    "19,9": 1,
+    "20,9": 1,
+    "21,9": 1,
+    "22,9": 1,
+    "23,9": 1,
+    "24,9": 1,
+    "25,9": 1,
+    "26,9": 1,
+    "27,9": 1,
+    "28,9": 1,
+    "29,9": 1,
+    "30,9": 1,
+    "31,9": 1,
+    "3,10": 1,
+    "4,10": 1,
+    "5,10": 1,
+    "6,10": 1,
+    "7,10": 1,
+    "8,10": 1,
+    "9,10": 1,
+    "10,10": 1,
+    "11,10": 1,
+    "12,10": 1,
+    "13,10": 1,
+    "14,10": 1,
+    "15,10": 1,
+    "16,10": 1,
+    "17,10": 1,
+    "18,10": 1,
+    "19,10": 1,
+    "20,10": 1,
+    "21,10": 1,
+    "22,10": 1,
+    "23,10": 1,
+    "24,10": 1,
+    "25,10": 1,
+    "26,10": 1,
+    "27,10": 1,
+    "28,10": 1,
+    "29,10": 1,
+    "30,10": 1,
+    "31,10": 1,
+    "3,11": 1,
+    "4,11": 1,
+    "5,11": 1,
+    "6,11": 1,
+    "7,11": 1,
+    "8,11": 1,
+    "9,11": 1,
+    "10,11": 1,
+    "11,11": 1,
+    "12,11": 1,
+    "13,11": 1,
+    "14,11": 1,
+    "15,11": 1,
+    "16,11": 1,
+    "17,11": 1,
+    "18,11": 1,
+    "19,11": 1,
+    "20,11": 1,
+    "21,11": 1,
+    "22,11": 1,
+    "23,11": 1,
+    "24,11": 1,
+    "25,11": 1,
+    "26,11": 1,
+    "27,11": 1,
+    "28,11": 1,
+    "29,11": 1,
+    "30,11": 1,
+    "31,11": 1,
+    "3,12": 1,
+    "4,12": 1,
+    "5,12": 1,
+    "6,12": 1,
+    "7,12": 1,
+    "8,12": 1,
+    "9,12": 1,
+    "10,12": 1,
+    "11,12": 1,
+    "12,12": 1,
+    "13,12": 1,
+    "14,12": 1,
+    "15,12": 1,
+    "16,12": 1,
+    "17,12": 1,
+    "18,12": 1,
+    "19,12": 1,
+    "20,12": 1,
+    "21,12": 1,
+    "22,12": 1,
+    "23,12": 1,
+    "24,12": 1,
+    "25,12": 1,
+    "26,12": 1,
+    "27,12": 1,
+    "28,12": 1,
+    "29,12": 1,
+    "30,12": 1,
+    "31,12": 1,
+    "3,13": 1,
+    "4,13": 1,
+    "5,13": 1,
+    "6,13": 1,
+    "7,13": 1,
+    "8,13": 1,
+    "9,13": 1,
+    "10,13": 1,
+    "11,13": 1,
+    "12,13": 1,
+    "13,13": 1,
+    "14,13": 1,
+    "15,13": 1,
+    "16,13": 1,
+    "17,13": 1,
+    "18,13": 1,
+    "19,13": 1,
+    "20,13": 1,
+    "21,13": 1,
+    "22,13": 1,
+    "23,13": 1,
+    "24,13": 1,
+    "25,13": 1,
+    "26,13": 1,
+    "27,13": 1,
+    "28,13": 1,
+    "29,13": 1,
+    "30,13": 1,
+    "31,13": 1,
+    "3,14": 1,
+    "4,14": 1,
+    "5,14": 1,
+    "6,14": 1,
+    "7,14": 1,
+    "8,14": 1,
+    "9,14": 1,
+    "10,14": 1,
+    "11,14": 1,
+    "12,14": 1,
+    "13,14": 1,
+    "14,14": 1,
+    "15,14": 1,
+    "16,14": 1,
+    "17,14": 1,
+    "18,14": 1,
+    "19,14": 1,
+    "20,14": 1,
+    "21,14": 1,
+    "22,14": 1,
+    "23,14": 1,
+    "24,14": 1,
+    "25,14": 1,
+    "26,14": 1,
+    "27,14": 1,
+    "28,14": 1,
+    "29,14": 1,
+    "30,14": 1,
+    "31,14": 1,
+    "3,15": 1,
+    "4,15": 1,
+    "5,15": 1,
+    "6,15": 1,
+    "7,15": 1,
+    "8,15": 1,
+    "9,15": 1,
+    "10,15": 1,
+    "11,15": 1,
+    "12,15": 1,
+    "13,15": 1,
+    "14,15": 1,
+    "15,15": 1,
+    "16,15": 1,
+    "17,15": 1,
+    "18,15": 1,
+    "19,15": 1,
+    "20,15": 1,
+    "21,15": 1,
+    "22,15": 1,
+    "23,15": 1,
+    "24,15": 1,
+    "25,15": 1,
+    "26,15": 1,
+    "27,15": 1,
+    "28,15": 1,
+    "29,15": 1,
+    "30,15": 1,
+    "31,15": 1,
+    "3,16": 1,
+    "4,16": 1,
+    "5,16": 1,
+    "6,16": 1,
+    "7,16": 1,
+    "8,16": 1,
+    "9,16": 1,
+    "10,16": 1,
+    "11,16": 1,
+    "12,16": 1,
+    "13,16": 1,
+    "14,16": 1,
+    "15,16": 1,
+    "16,16": 1,
+    "17,16": 1,
+    "18,16": 1,
+    "19,16": 1,
+    "20,16": 1,
+    "21,16": 1,
+    "22,16": 1,
+    "23,16": 1,
+    "24,16": 1,
+    "25,16": 1,
+    "26,16": 1,
+    "27,16": 1,
+    "28,16": 1,
+    "29,16": 1,
+    "30,16": 1,
+    "31,16": 1,
+    "3,17": 1,
+    "4,17": 1,
+    "5,17": 1,
+    "6,17": 1,
+    "7,17": 1,
+    "8,17": 1,
+    "9,17": 1,
+    "10,17": 1,
+    "11,17": 1,
+    "12,17": 1,
+    "13,17": 1,
+    "14,17": 1,
+    "15,17": 1,
+    "16,17": 1,
+    "17,17": 1,
+    "18,17": 1,
+    "19,17": 1,
+    "20,17": 1,
+    "21,17": 1,
+    "22,17": 1,
+    "23,17": 1,
+    "24,17": 1,
+    "25,17": 1,
+    "26,17": 1,
+    "27,17": 1,
+    "28,17": 1,
+    "29,17": 1,
+    "30,17": 1,
+    "31,17": 1,
+    "3,18": 1,
+    "4,18": 1,
+    "5,18": 1,
+    "6,18": 1,
+    "7,18": 1,
+    "8,18": 1,
+    "9,18": 1,
+    "10,18": 1,
+    "11,18": 1,
+    "12,18": 1,
+    "13,18": 1,
+    "14,18": 1,
+    "15,18": 1,
+    "16,18": 1,
+    "17,18": 1,
+    "18,18": 1,
+    "19,18": 1,
+    "20,18": 1,
+    "21,18": 1,
+    "22,18": 1,
+    "23,18": 1,
+    "24,18": 1,
+    "25,18": 1,
+    "26,18": 1,
+    "27,18": 1,
+    "28,18": 1,
+    "29,18": 1,
+    "30,18": 1,
+    "31,18": 1,
+    "3,19": 1,
+    "4,19": 1,
+    "5,19": 1,
+    "6,19": 1,
+    "7,19": 1,
+    "8,19": 1,
+    "9,19": 1,
+    "10,19": 1,
+    "11,19": 1,
+    "12,19": 1,
+    "13,19": 1,
+    "14,19": 1,
+    "15,19": 1,
+    "16,19": 1,
+    "17,19": 1,
+    "18,19": 1,
+    "19,19": 1,
+    "20,19": 1,
+    "21,19": 1,
+    "22,19": 1,
+    "23,19": 1,
+    "24,19": 1,
+    "25,19": 1,
+    "26,19": 1,
+    "27,19": 1,
+    "28,19": 1,
+    "29,19": 1,
+    "30,19": 1,
+    "31,19": 1,
+    "3,20": 1,
+    "4,20": 1,
+    "5,20": 1,
+    "6,20": 1,
+    "7,20": 1,
+    "8,20": 1,
+    "9,20": 1,
+    "10,20": 1,
+    "11,20": 1,
+    "12,20": 1,
+    "13,20": 1,
+    "14,20": 1,
+    "15,20": 1,
+    "16,20": 1,
+    "17,20": 1,
+    "18,20": 1,
+    "19,20": 1,
+    "20,20": 1,
+    "21,20": 1,
+    "22,20": 1,
+    "23,20": 1,
+    "24,20": 1,
+    "25,20": 1,
+    "26,20": 1,
+    "27,20": 1,
+    "28,20": 1,
+    "29,20": 1,
+    "30,20": 1,
+    "31,20": 1,
+    "3,21": 1,
+    "4,21": 1,
+    "5,21": 1,
+    "6,21": 1,
+    "7,21": 1,
+    "8,21": 1,
+    "9,21": 1,
+    "10,21": 1,
+    "11,21": 1,
+    "12,21": 1,
+    "13,21": 1,
+    "14,21": 1,
+    "15,21": 1,
+    "16,21": 1,
+    "17,21": 1,
+    "18,21": 1,
+    "19,21": 1,
+    "20,21": 1,
+    "21,21": 1,
+    "22,21": 1,
+    "23,21": 1,
+    "24,21": 1,
+    "25,21": 1,
+    "26,21": 1,
+    "27,21": 1,
+    "28,21": 1,
+    "29,21": 1,
+    "30,21": 1,
+    "31,21": 1,
+    "3,22": 1,
+    "4,22": 1,
+    "5,22": 1,
+    "6,22": 1,
+    "7,22": 1,
+    "8,22": 1,
+    "9,22": 1,
+    "10,22": 1,
+    "11,22": 1,
+    "12,22": 1,
+    "13,22": 1,
+    "14,22": 1,
+    "15,22": 1,
+    "16,22": 1,
+    "17,22": 1,
+    "18,22": 1,
+    "19,22": 1,
+    "20,22": 1,
+    "21,22": 1,
+    "22,22": 1,
+    "23,22": 1,
+    "24,22": 1,
+    "25,22": 1,
+    "26,22": 1,
+    "27,22": 1,
+    "28,22": 1,
+    "29,22": 1,
+    "30,22": 1,
+    "31,22": 1
+   }
+  },
+  "nastaveni": {
+   "rezim": "volny"
+  }
+ }
+}
