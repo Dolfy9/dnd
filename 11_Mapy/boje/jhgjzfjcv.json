@@ -1,0 +1,1398 @@
+{
+ "id": "jhgjzfjcv",
+ "nazev": "jhgjzfjcv",
+ "stav": "priprava",
+ "kampan": "",
+ "kampane": [],
+ "auto_pohyb": false,
+ "quest": "",
+ "sezeni": "",
+ "mapa": "epic-octowerin-zlaty-kanec",
+ "vytvoreno": "2026-12-05T22:23:56",
+ "upraveno": "2026-12-05T22:27:52",
+ "stav_boje": {
+  "lights": [
+   {
+    "id": "svetla0",
+    "anchor": [
+     18.5,
+     9.5
+    ],
+    "bright": 4,
+    "dim": 9,
+    "nazev": "světlo mapy",
+    "tvar": "bod",
+    "smer": 0,
+    "sirka": 60,
+    "delka": 3,
+    "color": "#ffbb70",
+    "intenzita": 0.6,
+    "efekt": "mihot",
+    "rychlost": 1,
+    "stiny": true,
+    "blikani": true
+   },
+   {
+    "id": "svetla1",
+    "anchor": [
+     17,
+     18
+    ],
+    "bright": 4,
+    "dim": 9,
+    "nazev": "světlo mapy",
+    "tvar": "bod",
+    "smer": 0,
+    "sirka": 60,
+    "delka": 3,
+    "color": "#ffbb70",
+    "intenzita": 0.6,
+    "efekt": "mihot",
+    "rychlost": 1,
+    "stiny": true,
+    "blikani": true
+   },
+   {
+    "id": "svetla2",
+    "anchor": [
+     27.6,
+     20
+    ],
+    "bright": 4,
+    "dim": 9,
+    "nazev": "světlo mapy",
+    "tvar": "bod",
+    "smer": 0,
+    "sirka": 60,
+    "delka": 3,
+    "color": "#ffbb70",
+    "intenzita": 0.6,
+    "efekt": "mihot",
+    "rychlost": 1,
+    "stiny": true,
+    "blikani": true
+   },
+   {
+    "id": "svetla3",
+    "anchor": [
+     8.7,
+     6.8
+    ],
+    "bright": 4,
+    "dim": 9,
+    "nazev": "světlo mapy",
+    "tvar": "bod",
+    "smer": 0,
+    "sirka": 60,
+    "delka": 3,
+    "color": "#ffbb70",
+    "intenzita": 0.6,
+    "efekt": "mihot",
+    "rychlost": 1,
+    "stiny": true,
+    "blikani": true
+   },
+   {
+    "id": "svetla4",
+    "anchor": [
+     21.5,
+     14
+    ],
+    "bright": 4,
+    "dim": 9,
+    "nazev": "světlo mapy",
+    "tvar": "bod",
+    "smer": 0,
+    "sirka": 60,
+    "delka": 3,
+    "color": "#ffbb70",
+    "intenzita": 0.6,
+    "efekt": "mihot",
+    "rychlost": 1,
+    "stiny": true,
+    "blikani": true
+   },
+   {
+    "id": "svetla5",
+    "anchor": [
+     10.5,
+     17.6
+    ],
+    "bright": 3,
+    "dim": 8,
+    "nazev": "světlo mapy",
+    "tvar": "bod",
+    "smer": 0,
+    "sirka": 60,
+    "delka": 3,
+    "color": "#ffbb70",
+    "intenzita": 0.5,
+    "efekt": "mihot",
+    "rychlost": 1,
+    "stiny": true,
+    "blikani": true
+   },
+   {
+    "id": "svetla8",
+    "anchor": [
+     4,
+     4
+    ],
+    "bright": 8,
+    "dim": 16,
+    "nazev": "světlo mapy",
+    "tvar": "bod",
+    "smer": 0,
+    "sirka": 60,
+    "delka": 3,
+    "color": "#ffbb70",
+    "intenzita": 0.8,
+    "efekt": "mihot",
+    "rychlost": 1,
+    "stiny": true,
+    "blikani": true
+   },
+   {
+    "id": "svetla9",
+    "anchor": [
+     14,
+     4
+    ],
+    "bright": 8,
+    "dim": 16,
+    "nazev": "světlo mapy",
+    "tvar": "bod",
+    "smer": 0,
+    "sirka": 60,
+    "delka": 3,
+    "color": "#ffbb70",
+    "intenzita": 0.8,
+    "efekt": "mihot",
+    "rychlost": 1,
+    "stiny": true,
+    "blikani": true
+   },
+   {
+    "id": "svetla11",
+    "anchor": [
+     23.7,
+     21.8
+    ],
+    "bright": 8,
+    "dim": 16,
+    "nazev": "světlo mapy",
+    "tvar": "bod",
+    "smer": 0,
+    "sirka": 60,
+    "delka": 3,
+    "color": "#ffbb70",
+    "intenzita": 0.8,
+    "efekt": "mihot",
+    "rychlost": 1,
+    "stiny": true,
+    "blikani": true
+   },
+   {
+    "id": "svetla12",
+    "anchor": [
+     18.7,
+     4.6
+    ],
+    "bright": 12,
+    "dim": 20,
+    "nazev": "světlo mapy",
+    "tvar": "bod",
+    "smer": 0,
+    "sirka": 60,
+    "delka": 3,
+    "color": "#ff9b42",
+    "intenzita": 0.8,
+    "efekt": "mihot",
+    "rychlost": 1,
+    "stiny": true,
+    "blikani": true
+   },
+   {
+    "id": "svetla13",
+    "anchor": [
+     20,
+     25
+    ],
+    "bright": 5,
+    "dim": 12,
+    "nazev": "světlo mapy",
+    "tvar": "bod",
+    "smer": 0,
+    "sirka": 60,
+    "delka": 3,
+    "color": "#9cc4e0",
+    "intenzita": 0.35,
+    "efekt": "zadny",
+    "rychlost": 1,
+    "stiny": true,
+    "blikani": false
+   }
+  ],
+  "map": "epic-octowerin-zlaty-kanec",
+  "tok": [
+   {
+    "id": "0zke3hsq",
+    "nazev": "Adult Bronze Dragon",
+    "side": "nepratele",
+    "kind": "mon",
+    "s": 3,
+    "x": 24,
+    "y": 19,
+    "hp": 212,
+    "max": 212,
+    "tmp": 0,
+    "ac": 18,
+    "initB": 10,
+    "init": null,
+    "speed": 40,
+    "swim": 40,
+    "fly": 80,
+    "climb": 0,
+    "saves": {
+     "DEX": 5,
+     "WIS": 7
+    },
+    "mods": {
+     "STR": 7,
+     "DEX": 0,
+     "CON": 6,
+     "INT": 3,
+     "WIS": 2,
+     "CHA": 5
+    },
+    "atk": [
+     {
+      "nazev": "Rend",
+      "kind": "feature",
+      "text": "Melee Attack Roll: +12, reach 10 ft. 16 (2d8 + 7) Slashing damage plus 5 (1d10) Lightning damage.",
+      "n": 1,
+      "dmg": "2d8+7",
+      "typ": "Slashing",
+      "avg": 16,
+      "dmg2": "1d10",
+      "typ2": "Lightning",
+      "bonus": 12,
+      "melee": true,
+      "reach": 10
+     },
+     {
+      "nazev": "Lightning Breath (Recharge 5–6)",
+      "kind": "feature",
+      "text": "Dexterity Saving Throw: DC 19, each creature in a 90-foot-long, 5-foot-wide Line. Failure: 55 (10d10) Lightning damage. Success: Half damage.",
+      "n": 1,
+      "rc": 5,
+      "dmg": "10d10",
+      "typ": "Lightning",
+      "avg": 55,
+      "save": "DEX",
+      "dc": 19,
+      "half": true,
+      "area": {
+       "shape": "line",
+       "size": 90
+      },
+      "range": 0,
+      "self": true
+     },
+     {
+      "nazev": "Repulsion Breath",
+      "kind": "feature",
+      "text": "Strength Saving Throw: DC 19, each creature in a 30-foot Cone. Failure: The target is pushed up to 60 feet straight away from the dragon and has the Prone condition.",
+      "n": 1,
+      "save": "STR",
+      "dc": 19,
+      "half": false,
+      "area": {
+       "shape": "cone",
+       "size": 30
+      },
+      "range": 0,
+      "self": true,
+      "condOnHit": [
+       {
+        "n": "Prone"
+       }
+      ]
+     },
+     {
+      "nazev": "Guiding Light",
+      "kind": "feature",
+      "text": "The dragon uses Spellcasting to cast Guiding Bolt (level 2 version).",
+      "n": 1,
+      "legendaryCost": 1
+     },
+     {
+      "nazev": "Pounce",
+      "kind": "feature",
+      "text": "The dragon moves up to half its Speed, and it makes one Rend attack.",
+      "n": 1,
+      "legendaryCost": 1
+     },
+     {
+      "nazev": "Thunderclap",
+      "kind": "feature",
+      "text": "Constitution Saving Throw: DC 17, each creature in a 20-foot-radius Sphere centered on a point the dragon can see within 90 feet. Failure: 10 (3d6) Thunder damage, and the target has the Deafened condition until the end of its next turn.",
+      "n": 1,
+      "legendaryCost": 1,
+      "dmg": "3d6",
+      "typ": "Thunder",
+      "avg": 10,
+      "save": "CON",
+      "dc": 17,
+      "half": false,
+      "area": {
+       "shape": "sphere",
+       "size": 20
+      },
+      "range": 90,
+      "condOnHit": [
+       {
+        "n": "Deafened"
+       }
+      ]
+     }
+    ],
+    "cond": [],
+    "effects": [
+     {
+      "id": "0xgih7lj",
+      "nazev": "Shield",
+      "icon": "🛡️",
+      "style": "buff",
+      "src": "0zke3hsq",
+      "duration": {
+       "kind": "rounds",
+       "rounds": 1
+      },
+      "mods": {
+       "acBonus": 5
+      }
+     }
+    ],
+    "conc": "Web",
+    "react": true,
+    "spent": {},
+    "slots": [],
+    "zdroje": [
+     {
+      "nazev": "Detect Thoughts",
+      "max": 1,
+      "used": 0,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Water Breathing",
+      "max": 1,
+      "used": 0,
+      "obnova": "long"
+     }
+    ],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": false,
+    "xp": 13000,
+    "odolnosti": [],
+    "imunity": [
+     "Lightning"
+    ],
+    "zranitelnosti": [],
+    "imunity_stavu": [],
+    "smysly": [
+     "darkvision 120 ft",
+     "blindsight 60 ft"
+    ],
+    "typ": "dragon",
+    "velikost": "Huge",
+    "burrow": 0,
+    "pb": 5,
+    "cr": "15",
+    "src": {
+     "srd": "Adult Bronze Dragon",
+     "id": "bestiar:Adult Bronze Dragon",
+     "edition": "2024",
+     "source": "SRD 5.2.1"
+    },
+    "rysy": [
+     {
+      "nazev": "Amphibious",
+      "text": "The dragon can breathe air and water."
+     },
+     {
+      "nazev": "Legendary Resistance (3/Day, or 4/Day in Lair)",
+      "text": "If the dragon fails a saving throw, it can choose to succeed instead."
+     }
+    ],
+    "multiattack": {
+     "text": "The dragon makes three Rend attacks. It can replace one attack with a use of (A) Repulsion Breath or (B) Spellcasting to cast Guiding Bolt (level 2 version).",
+     "attacks": [
+      {
+       "name": "Rend",
+       "count": 3
+      }
+     ]
+    },
+    "dc": 17,
+    "casting": {
+     "ab": "CHA",
+     "dc": 17,
+     "atk": 10
+    },
+    "kouzla": [
+     {
+      "nazev": "Detect Magic (1. úr.)",
+      "kouzlo": "Detect Magic",
+      "kind": "spell",
+      "lvl": 1,
+      "conc": true,
+      "ba": false,
+      "rea": false,
+      "ritual": true,
+      "text": "For the duration, you sense the presence of magical effects within 30 feet of yourself. If you sense such effects, you can take the Magic action to see a faint aura around any visible creature or object in the area that bears the magic, and if an effect was created by a spell, you learn the spell's school of magic.\nThe spell is blocked by 1 foot of stone, dirt, or wood; 1 inch of metal; or a thin sheet of lead.",
+      "durationRounds": 100,
+      "range": 0,
+      "utility": true,
+      "innate": true
+     },
+     {
+      "nazev": "Guiding Bolt (1. úr.)",
+      "kouzlo": "Guiding Bolt",
+      "kind": "spell",
+      "lvl": 1,
+      "dmg": "4d6",
+      "typ": "Radiant",
+      "n": 1,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "durationRounds": 1,
+      "text": "You hurl a bolt of light toward a creature within range. Make a ranged spell attack against the target. On a hit, it takes 4d6 Radiant damage, and the next attack roll made against it before the end of your next turn has Advantage.\nUsing a Higher-Level Spell Slot. The damage increases by 1d6 for each spell slot level above 1.",
+      "range": 120,
+      "bonus": 10,
+      "innate": true
+     },
+     {
+      "nazev": "Shapechange",
+      "kouzlo": "Shapechange",
+      "kind": "spell",
+      "lvl": 9,
+      "text": "You shape-shift into another creature for the duration or until you take a Magic action to shape-shift into a different eligible form. The new form must be of a creature that has a Challenge Rating no higher than your level or Challenge Rating. You must have seen the sort of creature before, and it can't be a Construct or an Undead.\nWhen you cast the spell, you gain a number of Temporary Hit Points equal to the Hit Points of the first form into which you shape-shift. These Temporary Hit Points vanish if any remain when the spell ends.\nYour game statistics are replaced by the stat block of the chosen form, but you retain your creature type; alignment; personality; Intelligence, Wisdom, and Charisma scores; Hit Points; Hit Point Dice; proficiencies; and ability to communicate. If you have the Spellcasting feature, you retain it too.\nUpon shape-shifting, you determine whether your equipment drops to the ground or changes in size and shape to fit the new form while you're in it.",
+      "utility": true,
+      "innate": true
+     },
+     {
+      "nazev": "Speak with Animals (1. úr.)",
+      "kouzlo": "Speak with Animals",
+      "kind": "spell",
+      "lvl": 1,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "ritual": true,
+      "text": "For the duration, you can comprehend and verbally communicate with Beasts, and you can use any of the Influence action’s skill options with them.\nMost Beasts have little to say about topics that don’t pertain to survival or companionship, but at minimum, a Beast can give you information about nearby locations and monsters, including whatever it has perceived within the past day.",
+      "durationRounds": 100,
+      "range": 0,
+      "utility": true,
+      "innate": true
+     },
+     {
+      "nazev": "Thaumaturgy",
+      "kouzlo": "Thaumaturgy",
+      "kind": "spell",
+      "lvl": 0,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "ritual": false,
+      "text": "You manifest a minor wonder within range. You create one of the effects below within range. If you cast this spell multiple times, you can have up to three of its 1-minute effects active at a time.\nAltered Eyes. You alter the appearance of your eyes for 1 minute.\nBooming Voice. Your voice booms up to three times as loud as normal for 1 minute. For the duration, you have Advantage on Charisma (Intimidation) checks.\nFire Play. You cause flames to flicker, brighten, dim, or change color for 1 minute.\nInvisible Hand. You instantaneously cause an unlocked door or window to fly open or slam shut.\nPhantom Sound. You create an instantaneous sound that originates from a point of your choice within range, such as a rumble of thunder, the cry of a raven, or ominous whispers.\nTremors. You cause harmless tremors in the ground for 1 minute.",
+      "durationRounds": 10,
+      "range": 30,
+      "utility": true,
+      "innate": true
+     },
+     {
+      "nazev": "Detect Thoughts (2. úr.)",
+      "kouzlo": "Detect Thoughts",
+      "kind": "spell",
+      "lvl": 2,
+      "n": 1,
+      "conc": true,
+      "ba": false,
+      "rea": false,
+      "durationRounds": 10,
+      "text": "You activate one of the effects below. Until the spell ends, you can activate either effect as a Magic action on your later turns.\nSense Thoughts. You sense the presence of thoughts within 30 feet of yourself that belong to creatures that know languages or are telepathic. You don’t read the thoughts, but you know that a thinking creature is present.\nThe spell is blocked by 1 foot of stone, dirt, or wood; 1 inch of metal; or a thin sheet of lead.\nRead Thoughts. Target one creature you can see within 30 feet of yourself or one creature within 30 feet of yourself that you detected with the Sense Thoughts option. You learn what is most on the target’s mind right now. If the target doesn’t know any languages and isn’t telepathic, you learn nothing.\nAs a Magic action on your next turn, you can try to probe deeper into the target’s mind. If you probe deeper, the target makes a Wisdom saving throw. On a failed save, you discern the target’s reasoning, emotions, and something that looms large in its mind (such as a worry, love, or hate). On a successful save, the spell ends. Either way, the target knows that you are probing into its mind, and until you shift your attention away from the target’s mind, the target can take an action on its turn to make an Intelligence (Arcana) check against your spell save DC, ending the spell on a success.",
+      "range": 0,
+      "save": "WIS",
+      "dc": 17,
+      "half": false,
+      "innate": true,
+      "xd": 1,
+      "uses": "Detect Thoughts"
+     },
+     {
+      "nazev": "Water Breathing (3. úr.)",
+      "kouzlo": "Water Breathing",
+      "kind": "spell",
+      "lvl": 3,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "ritual": true,
+      "text": "This spell grants up to ten willing creatures of your choice within range the ability to breathe underwater until the spell ends. Affected creatures also retain their normal mode of respiration.",
+      "durationRounds": 14400,
+      "range": 30,
+      "utility": true,
+      "innate": true,
+      "xd": 1,
+      "uses": "Water Breathing"
+     }
+    ],
+    "legendary": {
+     "max": 3,
+     "used": 0,
+     "resist": {
+      "max": 3,
+      "used": 0
+     }
+    },
+    "startPos": [
+     24,
+     19
+    ]
+   },
+   {
+    "id": "ye7yco0c",
+    "nazev": "Archmage",
+    "side": "nepratele",
+    "kind": "mon",
+    "s": 1,
+    "x": 27,
+    "y": 17,
+    "hp": 145,
+    "max": 170,
+    "tmp": 0,
+    "ac": 17,
+    "initB": 7,
+    "init": null,
+    "speed": 30,
+    "swim": 0,
+    "fly": 0,
+    "climb": 0,
+    "saves": {
+     "INT": 9,
+     "WIS": 6
+    },
+    "mods": {
+     "STR": 0,
+     "DEX": 2,
+     "CON": 1,
+     "INT": 5,
+     "WIS": 2,
+     "CHA": 3
+    },
+    "atk": [
+     {
+      "nazev": "Arcane Burst",
+      "kind": "feature",
+      "text": "Melee or Ranged Attack Roll: +9, reach 5 ft. or range 150 ft. 27 (4d10 + 5) Force damage.",
+      "n": 1,
+      "dmg": "4d10+5",
+      "typ": "Force",
+      "avg": 27,
+      "bonus": 9,
+      "range": 150,
+      "long": 150,
+      "melee": true,
+      "reach": 5,
+      "thrown": [
+       150,
+       150
+      ]
+     },
+     {
+      "nazev": "Misty Step (3/Day)",
+      "kind": "feature",
+      "text": "The mage casts Misty Step, using the same spellcasting ability as Spellcasting.",
+      "n": 1,
+      "ba": true,
+      "xd": 3,
+      "uses": "Misty Step (3/Day)"
+     },
+     {
+      "nazev": "Protective Magic (3/Day)",
+      "kind": "feature",
+      "text": "The archmage casts Counterspell or Shield in response to the spell's trigger, using the same spellcasting ability as Spellcasting.",
+      "n": 1,
+      "rea": true,
+      "xd": 3,
+      "uses": "Protective Magic (3/Day)"
+     }
+    ],
+    "cond": [],
+    "effects": [],
+    "conc": false,
+    "react": true,
+    "spent": {},
+    "slots": [],
+    "zdroje": [
+     {
+      "nazev": "Fly",
+      "max": 2,
+      "used": 0,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Lightning Bolt",
+      "max": 2,
+      "used": 1,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Cone of Cold",
+      "max": 1,
+      "used": 0,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Mind Blank",
+      "max": 1,
+      "used": 0,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Scrying",
+      "max": 1,
+      "used": 0,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Teleport",
+      "max": 1,
+      "used": 0,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Misty Step (3/Day)",
+      "max": 3,
+      "used": 0,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Protective Magic (3/Day)",
+      "max": 3,
+      "used": 0,
+      "obnova": "long"
+     }
+    ],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": false,
+    "xp": 8400,
+    "odolnosti": [],
+    "imunity": [
+     "Psychic"
+    ],
+    "zranitelnosti": [],
+    "imunity_stavu": [
+     "Charmed"
+    ],
+    "smysly": [],
+    "typ": "humanoid",
+    "velikost": "Small",
+    "burrow": 0,
+    "pb": 4,
+    "cr": "12",
+    "src": {
+     "srd": "Archmage",
+     "id": "bestiar:Archmage",
+     "edition": "2024",
+     "source": "SRD 5.2.1"
+    },
+    "rysy": [
+     {
+      "nazev": "Magic Resistance",
+      "text": "The archmage has Advantage on saving throws against spells and other magical effects."
+     }
+    ],
+    "multiattack": {
+     "text": "The archmage makes four Arcane Burst attacks.",
+     "attacks": [
+      {
+       "name": "Arcane Burst",
+       "count": 4
+      }
+     ]
+    },
+    "dc": 17,
+    "casting": {
+     "ab": "INT",
+     "dc": 17,
+     "atk": 9
+    },
+    "kouzla": [
+     {
+      "nazev": "Detect Magic (1. úr.)",
+      "kouzlo": "Detect Magic",
+      "kind": "spell",
+      "lvl": 1,
+      "conc": true,
+      "ba": false,
+      "rea": false,
+      "ritual": true,
+      "text": "For the duration, you sense the presence of magical effects within 30 feet of yourself. If you sense such effects, you can take the Magic action to see a faint aura around any visible creature or object in the area that bears the magic, and if an effect was created by a spell, you learn the spell's school of magic.\nThe spell is blocked by 1 foot of stone, dirt, or wood; 1 inch of metal; or a thin sheet of lead.",
+      "durationRounds": 100,
+      "range": 0,
+      "utility": true,
+      "innate": true
+     },
+     {
+      "nazev": "Detect Thoughts (2. úr.)",
+      "kouzlo": "Detect Thoughts",
+      "kind": "spell",
+      "lvl": 2,
+      "n": 1,
+      "conc": true,
+      "ba": false,
+      "rea": false,
+      "durationRounds": 10,
+      "text": "You activate one of the effects below. Until the spell ends, you can activate either effect as a Magic action on your later turns.\nSense Thoughts. You sense the presence of thoughts within 30 feet of yourself that belong to creatures that know languages or are telepathic. You don’t read the thoughts, but you know that a thinking creature is present.\nThe spell is blocked by 1 foot of stone, dirt, or wood; 1 inch of metal; or a thin sheet of lead.\nRead Thoughts. Target one creature you can see within 30 feet of yourself or one creature within 30 feet of yourself that you detected with the Sense Thoughts option. You learn what is most on the target’s mind right now. If the target doesn’t know any languages and isn’t telepathic, you learn nothing.\nAs a Magic action on your next turn, you can try to probe deeper into the target’s mind. If you probe deeper, the target makes a Wisdom saving throw. On a failed save, you discern the target’s reasoning, emotions, and something that looms large in its mind (such as a worry, love, or hate). On a successful save, the spell ends. Either way, the target knows that you are probing into its mind, and until you shift your attention away from the target’s mind, the target can take an action on its turn to make an Intelligence (Arcana) check against your spell save DC, ending the spell on a success.",
+      "range": 0,
+      "save": "WIS",
+      "dc": 17,
+      "half": false,
+      "innate": true
+     },
+     {
+      "nazev": "Disguise Self (1. úr.)",
+      "kouzlo": "Disguise Self",
+      "kind": "spell",
+      "lvl": 1,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "ritual": false,
+      "text": "You make yourself - including your clothing, armor, weapons, and other belongings on your person - look different until the spell ends. You can seem 1 foot shorter or taller and can appear heavier or lighter. You must adopt a form that has the same basic arrangement of limbs as you have. Otherwise, the extent of the illusion is up to you.\nThe changes wrought by this spell fail to hold up to physical inspection. For example, if you use this spell to add a hat to your outfit, objects pass through the hat, and anyone who touches it would feel nothing.\nTo discern that you are disguised, a creature must take the Study action to inspect your appearance and succeed on an Intelligence (Investigation) check against your spell save DC.",
+      "durationRounds": 600,
+      "range": 0,
+      "utility": true,
+      "innate": true
+     },
+     {
+      "nazev": "Invisibility (2. úr.)",
+      "kouzlo": "Invisibility",
+      "kind": "spell",
+      "lvl": 2,
+      "conc": true,
+      "ba": false,
+      "rea": false,
+      "ritual": false,
+      "text": "A creature you touch has the Invisible condition until the spell ends. The spell ends early immediately after the target makes an attack roll, deals damage, or casts a spell.\nUsing a Higher-Level Spell Slot. You can target one additional creature for each spell slot level above 2.",
+      "durationRounds": 600,
+      "range": 5,
+      "utility": true,
+      "innate": true
+     },
+     {
+      "nazev": "Light",
+      "kouzlo": "Light",
+      "kind": "spell",
+      "lvl": 0,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "ritual": false,
+      "text": "You touch one Large or smaller object that isn’t being worn or carried by someone else. Until the spell ends, the object sheds Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. The light can be colored as you like.\nCovering the object with something opaque blocks the light. The spell ends if you cast it again.",
+      "durationRounds": 600,
+      "range": 5,
+      "utility": true,
+      "innate": true
+     },
+     {
+      "nazev": "Mage Armor (1. úr.)",
+      "kouzlo": "Mage Armor",
+      "kind": "spell",
+      "lvl": 1,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "ritual": false,
+      "text": "You touch a willing creature who isn’t wearing armor. Until the spell ends, the target’s base AC becomes 13 plus its Dexterity modifier. The spell ends early if the target dons armor.",
+      "durationRounds": 4800,
+      "range": 5,
+      "utility": true,
+      "innate": true
+     },
+     {
+      "nazev": "Mage Hand",
+      "kouzlo": "Mage Hand",
+      "kind": "spell",
+      "lvl": 0,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "ritual": false,
+      "text": "A spectral, floating hand appears at a point you choose within range. The hand lasts for the duration. The hand vanishes if it is ever more than 30 feet away from you or if you cast this spell again.\nWhen you cast the spell, you can use the hand to manipulate an object, open an unlocked door or container, stow or retrieve an item from an open container, or pour the contents out of a vial.\nAs a Magic action on your later turns, you can control the hand thus again. As part of that action, you can move the hand up to 30 feet.\nThe hand can’t attack, activate magic items, or carry more than 10 pounds.",
+      "durationRounds": 10,
+      "range": 30,
+      "utility": true,
+      "innate": true
+     },
+     {
+      "nazev": "Prestidigitation",
+      "kouzlo": "Prestidigitation",
+      "kind": "spell",
+      "lvl": 0,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "ritual": false,
+      "text": "You create a magical effect within range. Choose the effect from the options below. If you cast this spell multiple times, you can have up to three of its non-instantaneous effects active at a time.\nSensory Effect. You create an instantaneous, harmless sensory effect, such as a shower of sparks, a puff of wind, faint musical notes, or an odd odor.\nFire Play. You instantaneously light or snuff out a candle, a torch, or a small campfire.\nClean or Soil. You instantaneously clean or soil an object no larger than 1 cubic foot.\nMinor Sensation. You chill, warm, or flavor up to 1 cubic foot of nonliving material for 1 hour.\nMagic Mark. You make a color, a small mark, or a symbol appear on an object or a surface for 1 hour.\nMinor Creation. You create a nonmagical trinket or an illusory image that can fit in your hand. It lasts until the end of your next turn. A trinket can deal no damage and has no monetary worth.",
+      "durationRounds": 600,
+      "range": 10,
+      "utility": true,
+      "innate": true
+     },
+     {
+      "nazev": "Fly (3. úr.)",
+      "kouzlo": "Fly",
+      "kind": "spell",
+      "lvl": 3,
+      "conc": true,
+      "ba": false,
+      "rea": false,
+      "ritual": false,
+      "text": "You touch a willing creature. For the duration, the target gains a Fly Speed of 60 feet and can hover. When the spell ends, the target falls if it is still aloft unless it can stop the fall.\nUsing a Higher-Level Spell Slot. You can target one additional creature for each spell slot level above 3.",
+      "durationRounds": 100,
+      "range": 5,
+      "utility": true,
+      "innate": true,
+      "xd": 2,
+      "uses": "Fly"
+     },
+     {
+      "nazev": "Lightning Bolt (3. úr.)",
+      "kouzlo": "Lightning Bolt",
+      "kind": "spell",
+      "lvl": 3,
+      "dmg": "8d6",
+      "typ": "Lightning",
+      "n": 1,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "durationRounds": 0,
+      "text": "A stroke of lightning forming a 100-foot-long, 5-foot-wide Line blasts out from you in a direction you choose. Each creature in the Line makes a Dexterity saving throw, taking 8d6 Lightning damage on a failed save or half as much damage on a successful one.\nUsing a Higher-Level Spell Slot. The damage increases by 1d6 for each spell slot level above 3.",
+      "area": {
+       "shape": "line",
+       "size": 100
+      },
+      "range": 0,
+      "self": true,
+      "save": "DEX",
+      "dc": 17,
+      "half": true,
+      "pozn": "+1d6/slot >3",
+      "upcast": {
+       "dice": "1d6",
+       "per": 3
+      },
+      "innate": true,
+      "xd": 2,
+      "uses": "Lightning Bolt"
+     },
+     {
+      "nazev": "Cone of Cold (5. úr.)",
+      "kouzlo": "Cone of Cold",
+      "kind": "spell",
+      "lvl": 5,
+      "dmg": "8d8",
+      "typ": "Cold",
+      "n": 1,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "durationRounds": 0,
+      "text": "You unleash a blast of cold air. Each creature in a 60-foot Cone originating from you makes a Constitution saving throw, taking 8d8 Cold damage on a failed save or half as much damage on a successful one. A creature killed by this spell becomes a frozen statue until it thaws.\nUsing a Higher-Level Spell Slot. The damage increases by 1d8 for each spell slot level above 5.",
+      "area": {
+       "shape": "cone",
+       "size": 60
+      },
+      "range": 0,
+      "self": true,
+      "save": "CON",
+      "dc": 17,
+      "half": true,
+      "pozn": "+1d8/slot >5",
+      "upcast": {
+       "dice": "1d8",
+       "per": 5
+      },
+      "innate": true,
+      "xd": 1,
+      "uses": "Cone of Cold"
+     },
+     {
+      "nazev": "Mind Blank (8. úr.)",
+      "kouzlo": "Mind Blank",
+      "kind": "spell",
+      "lvl": 8,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "ritual": false,
+      "text": "Until the spell ends, one willing creature you touch has Immunity to Psychic damage and the Charmed condition. The target is also unaffected by anything that would sense its emotions or alignment, read its thoughts, or magically detect its location, and no spell - not even Wish - can gather information about the target, observe it remotely, or control its mind.",
+      "durationRounds": 14400,
+      "range": 5,
+      "utility": true,
+      "innate": true,
+      "xd": 1,
+      "uses": "Mind Blank"
+     },
+     {
+      "nazev": "Scrying (5. úr.)",
+      "kouzlo": "Scrying",
+      "kind": "spell",
+      "lvl": 5,
+      "n": 1,
+      "conc": true,
+      "ba": false,
+      "rea": false,
+      "durationRounds": 100,
+      "text": "You can see and hear a creature you choose that is on the same plane of existence as you. The target makes a Wisdom saving throw, which is modified (see the tables below) by how well you know the target and the sort of physical connection you have to it. The target doesn’t know what it is making the save against, only that it feels uneasy.\n | Your Knowledge of the Target Is…\n | Save Modifier\n | Secondhand (heard of the target)\n | +5\n | Firsthand (met the target)\n | +0\n | Extensive (know the target well)\n | -5\n | You Have the Target’s…\n | Save Modifier\n | Picture or other likeness\n | -2\n | Garment or other possession\n | -4\n | Body part, lock of hair, or bit of nail\n | -10\nOn a successful save, the target isn’t affected, and you can’t use this spell on it again for 24 hours.\nOn a failed save, the spell creates an Invisible, intangible sensor within 10 feet of the target. You can see and hear through the sensor as if you were there. The sensor moves with the target, remaining within 10 feet of it for the duration. If something can see the sensor, it appears as a luminous orb about the size of your fist.\nInstead of targeting a creature, you can target a location you have seen. When you do so, the sensor appears at that location and doesn’t move.",
+      "range": 0,
+      "save": "WIS",
+      "dc": 17,
+      "half": false,
+      "innate": true,
+      "xd": 1,
+      "uses": "Scrying"
+     },
+     {
+      "nazev": "Teleport (7. úr.)",
+      "kouzlo": "Teleport",
+      "kind": "spell",
+      "lvl": 7,
+      "dmg": "3d10",
+      "typ": "Force",
+      "n": 1,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "durationRounds": 0,
+      "text": "This spell instantly transports you and up to eight willing creatures that you can see within range, or a single object that you can see within range, to a destination you select. If you target an object, it must be Large or smaller, and it can’t be held or carried by an unwilling creature.\nThe destination you choose must be known to you, and it must be on the same plane of existence as you. Your familiarity with the destination determines whether you arrive there successfully. The DM rolls 1d100 and consults the Teleportation Outcome table and the explanations after it.\nTeleportation Outcome\n | Familiarity\n | Mishap\n | Similar Area\n | Off Target\n | On Target\n | Permanent circle\n | -\n | -\n | -\n | 01-00\n | Linked object\n | -\n | -\n | -\n | 01-00\n | Very familiar\n | 01-05\n | 06-13\n | 14-24\n | 25-00\n | Seen casually\n | 01-33\n | 34-43\n | 44-53\n | 54-00\n | Viewed once or described\n | 01-43\n | 44-53\n | 54-73\n | 74-00\n | False destination\n | 01-50\n | 51-00\n | -\n | -\nFamiliarity. Here are the meanings of the terms in the table’s Familiarity column:\n“Permanent circle” means a permanent teleportation circle whose sigil sequence you know.\n“Linked object” means you possess an object taken from the desired destination within the last six months, such as a book from a wizard’s library.\n“Very familiar” is a place you have visited often, a place you have carefully studied, or a place you can see when you cast the spell.\n“Seen casually” is a place you have seen more than once but with which you aren’t very familiar.\n“Viewed once or described” is a place you have seen once, possibly using magic, or a place you know through someone else’s description, perhaps from a map.\n“False destination” is a place that doesn’t exist. Perhaps you tried to scry an enemy’s sanctum but instead viewed an illusion, or you are attempting to teleport to a location that no longer exists.\nMishap. The spell’s unpredictable magic results in a difficult journey. Each teleporting creature (or the target object) takes 3d10 Force damage, and the DM rerolls on the table to see where you wind up (multiple mishaps can occur, dealing damage each time).\nSimilar Area. You and your group (or the target object) appear in a different area that’s visually or thematically similar to the target area. You appear in the closest similar place. If you are heading for your home laboratory, for example, you might appear in another person’s laboratory in the same city.\nOff Target. You and your group (or the target object) appear 2d12 miles away from the destination in a random direction. Roll 1d8 for the direction: 1, east; 2, southeast; 3, south; 4, southwest; 5, west; 6, northwest; 7, north; or 8, northeast.\nOn Target. You and your group (or the target object) appear where you intended.",
+      "range": 10,
+      "bonus": 9,
+      "innate": true,
+      "xd": 1,
+      "uses": "Teleport"
+     },
+     {
+      "nazev": "Misty Step (2. úr.)",
+      "kouzlo": "Misty Step",
+      "kind": "spell",
+      "lvl": 2,
+      "conc": false,
+      "ba": true,
+      "rea": false,
+      "ritual": false,
+      "text": "Briefly surrounded by silvery mist, you teleport up to 30 feet to an unoccupied space you can see.",
+      "durationRounds": 0,
+      "range": 0,
+      "utility": true,
+      "innate": true,
+      "xd": 3,
+      "uses": "Misty Step (3/Day)"
+     },
+     {
+      "nazev": "Counterspell (3. úr.)",
+      "kouzlo": "Counterspell",
+      "kind": "spell",
+      "lvl": 3,
+      "n": 1,
+      "conc": false,
+      "ba": false,
+      "rea": true,
+      "durationRounds": 0,
+      "text": "You attempt to interrupt a creature in the process of casting a spell. The creature makes a Constitution saving throw. On a failed save, the spell dissipates with no effect, and the action, Bonus Action, or Reaction used to cast it is wasted. If that spell was cast with a spell slot, the slot isn’t expended.",
+      "range": 60,
+      "save": "CON",
+      "dc": 17,
+      "half": false,
+      "innate": true,
+      "xd": 3,
+      "uses": "Protective Magic (3/Day)"
+     },
+     {
+      "nazev": "Shield (1. úr.)",
+      "kouzlo": "Shield",
+      "kind": "spell",
+      "lvl": 1,
+      "conc": false,
+      "ba": false,
+      "rea": true,
+      "ritual": false,
+      "text": "An imperceptible barrier of magical force protects you. Until the start of your next turn, you have a +5 bonus to AC, including against the triggering attack, and you take no damage from Magic Missile.",
+      "durationRounds": 1,
+      "range": 0,
+      "utility": true,
+      "innate": true,
+      "xd": 3,
+      "uses": "Protective Magic (3/Day)"
+     }
+    ],
+    "startPos": [
+     27,
+     17
+    ]
+   },
+   {
+    "id": "blzksiw8",
+    "nazev": "Commoner",
+    "side": "nepratele",
+    "kind": "mon",
+    "s": 1,
+    "x": 9,
+    "y": 9,
+    "hp": 4,
+    "max": 4,
+    "tmp": 0,
+    "ac": 10,
+    "initB": 0,
+    "init": null,
+    "speed": 30,
+    "swim": 0,
+    "fly": 0,
+    "climb": 0,
+    "saves": {},
+    "mods": {
+     "STR": 0,
+     "DEX": 0,
+     "CON": 0,
+     "INT": 0,
+     "WIS": 0,
+     "CHA": 0
+    },
+    "atk": [
+     {
+      "nazev": "Club",
+      "kind": "feature",
+      "text": "Melee Attack Roll: +2, reach 5 ft. 2 (1d4) Bludgeoning damage.",
+      "n": 1,
+      "dmg": "1d4",
+      "typ": "Bludgeoning",
+      "avg": 2,
+      "bonus": 2,
+      "melee": true,
+      "reach": 5
+     }
+    ],
+    "cond": [],
+    "effects": [],
+    "conc": false,
+    "react": true,
+    "spent": {},
+    "slots": [],
+    "zdroje": [],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": false,
+    "xp": 0,
+    "odolnosti": [],
+    "imunity": [],
+    "zranitelnosti": [],
+    "imunity_stavu": [],
+    "smysly": [],
+    "typ": "humanoid",
+    "velikost": "Small",
+    "burrow": 0,
+    "pb": 2,
+    "cr": "0",
+    "src": {
+     "srd": "Commoner",
+     "id": "bestiar:Commoner",
+     "edition": "2024",
+     "source": "SRD 5.2.1"
+    },
+    "rysy": [
+     {
+      "nazev": "Training",
+      "text": "The commoner has proficiency in one skill of the DM's choice and has Advantage whenever it makes an ability check using that skill."
+     }
+    ],
+    "kouzla": []
+   }
+  ],
+  "ord": [
+   "0zke3hsq",
+   "ye7yco0c",
+   "blzksiw8"
+  ],
+  "turn": -1,
+  "round": 0,
+  "log": [
+   {
+    "k": 0,
+    "c": "22:27",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Teren: 1 bunek → \"o\""
+   },
+   {
+    "k": 0,
+    "c": "22:27",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Teren: 1 bunek → \"o\""
+   },
+   {
+    "k": 0,
+    "c": "22:27",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Teren: 10 bunek → \"o\""
+   },
+   {
+    "k": 0,
+    "c": "22:27",
+    "kdo": "Adult Bronze Dragon",
+    "typ": "effect",
+    "t": "Zona Web na (22,19)"
+   },
+   {
+    "k": 0,
+    "c": "22:27",
+    "kdo": "PJ",
+    "typ": "effect",
+    "t": "Adult Bronze Dragon: konec efektu (Bless od Adult Bronze Dragon)"
+   },
+   {
+    "k": 0,
+    "c": "22:27",
+    "kdo": "Adult Bronze Dragon",
+    "typ": "effect",
+    "t": "Adult Bronze Dragon: konec Concentration (Bless)"
+   },
+   {
+    "k": 0,
+    "c": "22:27",
+    "kdo": "Adult Bronze Dragon",
+    "typ": "effect",
+    "t": "Adult Bronze Dragon: efekt Bless (Concentration)"
+   },
+   {
+    "k": 0,
+    "c": "22:27",
+    "kdo": "Adult Bronze Dragon",
+    "typ": "effect",
+    "t": "Adult Bronze Dragon: efekt Shield"
+   },
+   {
+    "k": 0,
+    "c": "22:26",
+    "kdo": "Archmage",
+    "typ": "attack",
+    "t": "Archmage: Lightning Bolt (3. úr.) (Adult Bronze Dragon, Archmage)"
+   },
+   {
+    "k": 0,
+    "c": "22:26",
+    "kdo": "Archmage",
+    "typ": "save",
+    "t": "Archmage: DEX save 15+2 vs DC 17 → úspěch",
+    "detail": "d20:15"
+   },
+   {
+    "k": 0,
+    "c": "22:26",
+    "kdo": "Adult Bronze Dragon",
+    "typ": "system",
+    "t": "Immune (Lightning)"
+   },
+   {
+    "k": 0,
+    "c": "22:26",
+    "kdo": "Adult Bronze Dragon",
+    "typ": "save",
+    "t": "Adult Bronze Dragon: DEX save 15+7 vs DC 17 → úspěch",
+    "detail": "d20:15"
+   },
+   {
+    "k": 0,
+    "c": "22:25",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Kovaný svíčkový lustr: zapnuto"
+   },
+   {
+    "k": 0,
+    "c": "22:25",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Kovaný svíčkový lustr: vypnuto"
+   },
+   {
+    "k": 0,
+    "c": "22:25",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Svíčka: vypnuto"
+   },
+   {
+    "k": 0,
+    "c": "22:25",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Otevřeny dveře"
+   },
+   {
+    "k": 0,
+    "c": "22:24",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Commoner přidán do boje"
+   },
+   {
+    "k": 0,
+    "c": "22:24",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Archmage přidán do boje"
+   },
+   {
+    "k": 0,
+    "c": "22:24",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Adult Bronze Dragon přidán do boje"
+   }
+  ],
+  "eco": {
+   "0zke3hsq": {
+    "a": 0,
+    "b": 0,
+    "r": 0,
+    "moved": 0,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   },
+   "ye7yco0c": {
+    "a": 1,
+    "b": 0,
+    "r": 0,
+    "moved": 0,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   }
+  },
+  "zones": [
+   {
+    "id": "wc1j66o6",
+    "nazev": "Web",
+    "style": "web",
+    "shape": {
+     "kind": "cube",
+     "size": 20
+    },
+    "anchor": [
+     22,
+     19
+    ],
+    "dir": 0,
+    "src": "0zke3hsq",
+    "conc": "Web",
+    "trigger": {
+     "on": "enter",
+     "cond": "Restrained",
+     "save": {
+      "ab": "DEX",
+      "dc": 0
+     }
+    },
+    "difficult": true,
+    "duration": {
+     "kind": "rounds",
+     "rounds": 600
+    }
+   }
+  ],
+  "fx": [
+   {
+    "id": "zp0jpl8o",
+    "typ": "aoe",
+    "area": {
+     "shape": "line",
+     "size": 100,
+     "anchor": [
+      27,
+      17
+     ],
+     "dir": 123.69006752597979
+    },
+    "dmgType": "Lightning",
+    "text": "Lightning Bolt (3. úr.)"
+   },
+   {
+    "id": "wd5s3xnf",
+    "typ": "dmg",
+    "to": [
+     24,
+     19
+    ],
+    "text": "0",
+    "dmgType": "Lightning",
+    "tokenId": "0zke3hsq"
+   },
+   {
+    "id": "vc4olocv",
+    "typ": "dmg",
+    "to": [
+     27,
+     17
+    ],
+    "text": "25",
+    "dmgType": "Lightning",
+    "tokenId": "ye7yco0c"
+   }
+  ],
+  "privateSourceIds": [],
+  "dvere": {
+   "steny30": true
+  },
+  "zdroje": {
+   "wpemt9ze": false,
+   "objekty133": true
+  },
+  "pendingResolutions": [],
+  "teren": {
+   "18,17": "o",
+   "19,17": "o",
+   "19,16": "o",
+   "20,16": "o",
+   "20,15": "o",
+   "20,14": "o",
+   "21,14": "o",
+   "21,13": "o",
+   "21,12": "o",
+   "22,12": "o",
+   "19,13": "o"
+  }
+ }
+}
