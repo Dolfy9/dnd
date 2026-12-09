@@ -1,0 +1,25 @@
+{
+ "id": "izfujdfzf",
+ "nazev": "izfujdfzf",
+ "stav": "priprava",
+ "kampan": "",
+ "kampane": [],
+ "auto_pohyb": false,
+ "quest": "",
+ "sezeni": "",
+ "mapa": "orden-prusmyk",
+ "vytvoreno": "2026-12-05T22:28:31",
+ "upraveno": "2026-12-05T22:28:32",
+ "stav_boje": {
+  "map": "orden-prusmyk",
+  "tok": [],
+  "ord": [],
+  "turn": -1,
+  "round": 0,
+  "log": [],
+  "eco": {},
+  "zones": [],
+  "fx": [],
+  "privateSourceIds": []
+ }
+}
