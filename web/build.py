@@ -654,12 +654,19 @@ def main():
     rules = P
     player_nav = {list(item)[0]: next(iter(item.values())) for item in rules[0]["Příručka hráče"]}
     dm_nav = {list(item)[0]: next(iter(item.values())) for item in rules[1]["Příručka PJ"]}
-    equipment = list(player_nav["Výbava"])
+
+    def nav_pick(nav, title):
+        for k, v in nav.items():
+            if k.split(": ", 1)[-1] == title:
+                return v
+        raise KeyError(title)
+
+    equipment = list(nav_pick(player_nav, "Výbava"))
     magic_items = [item for item in rules[1]["Příručka PJ"]
                    if next(iter(item)).startswith(("Kouzelné předměty", "Vzácnost:", "Lektvary", "Prsteny", "Hůlky", "Divotvorné"))]
     equipment.extend([{"Kouzelné předměty": magic_items}, {"Předměty a výbava (vše)": "predmety.md"}])
     character_nav = [
-        {"Tvorba postavy a level up": player_nav["Tvorba postavy a level up"]},
+        {"Tvorba postavy a level up": nav_pick(player_nav, "Tvorba postavy")},
         {"Druhy": "druhy.md"},
         {"Povolání": [{"Katalog povolání": "povolani.md"}] + section_items("Povolání")},
         {"Podtřídy": "podtridy.md"},
@@ -671,7 +678,7 @@ def main():
         {"Magie": "kouzla.md"},
         {"Výbava a předměty": equipment},
         {"Netvoři": rules[2]["Bestiář"]},
-        {"Pravidla hry": list(player_nav["Pravidla hry"]) + [{"Glosář pravidel": "glosar.md"}]},
+        {"Pravidla hry": [{"Pravidla hry": nav_pick(player_nav, "Hraní hry")}, {"Glosář pravidel": "glosar.md"}]},
         {"Nástroje PJ": list(dm_nav["Nástroje PJ"]) + [dm_nav["Pravidla kouzelných předmětů"]]},
     ]
     nav = [{"Úvod": "README.md"}, {"Mapa": "mapa.md"}, {"Svět": world}, {"Hra": game},
