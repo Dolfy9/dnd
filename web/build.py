@@ -334,7 +334,8 @@ def map_page():
     palette = json.loads((WEB / "assets" / "svet" / "paleta.json").read_text(encoding="utf-8"))
     heraldika = json.loads((ROOT / "tools" / "heraldika.json").read_text(encoding="utf-8"))
     for m in data["mista"]:
-        m["url"] = "../" + re.sub(r"(README)?\.md$", "", m["odkaz"]) + ("" if m["odkaz"].endswith("README.md") else "/")
+        odkaz = m.get("odkaz") or ""
+        m["url"] = "../" + re.sub(r"(README)?\.md$", "", odkaz) + ("" if odkaz.endswith("README.md") else "/") if odkaz else ""
     bm = json.loads((ROOT / "11_Mapy" / "bojove_mapy.json").read_text(encoding="utf-8"))
     data["boj"] = [{"id": x["id"], "nazev": x["nazev"], "misto": x.get("misto") or "", "obrazek": x.get("obrazek", "")} for x in bm["mapy"]]
     return f"""---

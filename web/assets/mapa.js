@@ -173,7 +173,7 @@
     c.bindPopup(function () {
       var city = (HER.mesta || []).find(function (entry) { return entry.soubor === m.odkaz; });
       var coat = city ? '<p class="mapa-heraldika-mesto"><img src="' + herPath(city, "znak") + '" alt="" onerror="this.remove()"></p>' : "";
-      return "<h4>" + esc(m.nazev) + "</h4>" + coat + "<p>" + esc(m.pozn || "") + "</p>" + bojHtml(m) + "<p><small>" + jistotaText[m.jistota] + "</small></p><a href='" + m.url + "'>Otevřít stránku →</a>";
+      return "<h4>" + esc(m.nazev) + "</h4>" + coat + "<p>" + esc(m.pozn || "") + "</p>" + bojHtml(m) + "<p><small>" + jistotaText[m.jistota] + "</small></p>" + (m.url ? "<a href='" + m.url + "'>Otevřít stránku →</a>" : "");
     });
     if (m.typ === "sidlo") { c.setRadius(MP.radius || 4); sidla.addLayer(c); } else body.addLayer(c);
     byName[m.nazev.toLowerCase()] = { m: m, c: c };

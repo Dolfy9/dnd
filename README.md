@@ -267,6 +267,8 @@ Repo je kompatibilní i s [Obsidianem](https://obsidian.md) (stačí otevřít s
   - [Král Veanor I.](04_Postavy/Vladci/Postava_Veanor_I.md)
   - [Vévoda Wort XXIV.](04_Postavy/Vladci/Postava_Wort_XXIV.md)
   - [Královna Yuthika](04_Postavy/Vladci/Postava_Yuthika.md)
+- [Csyan Marcian](04_Postavy/Postava_Csyan_Marcian.md)
+- [Que Dluben](04_Postavy/Postava_Que_Dluben.md)
 - [Quenthel Canraeh [Kvintel Kanrech]](04_Postavy/Postava_Quenthel_Canraeh_Kvintel_Kanrech.md)
 
 ### [05_Frakce](05_Frakce/)
@@ -316,7 +318,7 @@ Repo je kompatibilní i s [Obsidianem](https://obsidian.md) (stačí otevřít s
 - [Welcome to Khärghe](08_Questy/Quest_Welcome_to_Kharghe.md)
 
 ### [09_Hadanky](09_Hadanky/)
-_(zatím prázdné)_
+- [Pět prstů](09_Hadanky/Hadanka_Pet_prstu.md)
 
 ### [10_Sezeni](10_Sezeni/)
 - [Session zero](10_Sezeni/Sezeni_Session_zero.md)
