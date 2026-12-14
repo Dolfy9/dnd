@@ -34,7 +34,7 @@ import { fogPlayerState } from "../model/fog";
 import { useFogRaster } from "./FogSurface";
 import { StaticMapSurface, StaticRasterReady } from "./StaticMapSurface";
 import { PlayerFogCanvas } from "./PlayerFogCanvas";
-import {CameraContext,RasterViewportProvider,useMapCamera} from "./MapCamera";
+import {CameraContext,RasterViewportProvider,useMapCamera,rectFromView,viewForRect,type CameraRect} from "./MapCamera";
 
 export type Tool = "select" | "measure" | "zone" | "paint" | "fog" | "fog-room" | "light" | "kresba";
 
@@ -75,6 +75,9 @@ interface Props {
   hoverAtk?: AttackDef | null;         // hover v panelu → ukázat dosah
   names?: "hover" | "always";
   followTurn?: boolean;
+  chrome?: boolean;                        // false → jen scéna (displej): bez zoom baru, přepínačů, tooltipů, prstenců
+  camera?: CameraRect | null;              // externí kamera (PJ): mapa obsadí celý obdélník, vypne followTurn i persist
+  onCamera?: (r: CameraRect) => void;      // vyvoláno při každé změně pohledu (≤10/s, plus mount/resize)
   fx: FxEvent[];
   onFxDone: (ids: string[]) => void;
   onSelect: (id: string | null, additive?: boolean) => void;
@@ -112,6 +115,7 @@ export default function BattleMap(p: Props) {
   const fogRaster = useFogRaster(S.fog, W, H);
   const [atmosphereReady,setAtmosphereReady] = useState(false);
   const restricted = !p.dm && !!S.fog?.on;
+  const chrome = p.chrome !== false;
   const liveSvgMask = undefined;
   const PX = 48;
   const svgRef = useRef<SVGSVGElement>(null);
@@ -172,6 +176,7 @@ export default function BattleMap(p: Props) {
     let tries = 0, req = 0;
     const attempt = () => {
       if (fittedRef.current) return;
+      if (p.camera) { fittedRef.current = true; return; }  // externí kamera: persistovaný pohled se ignoruje
       const saved = (() => { try { return JSON.parse(localStorage.getItem(viewKey(p.bid)) || "null"); } catch { return null; } })();
       if (saved && typeof saved.k === "number") { setView(saved); fittedRef.current = true; return; }
       const r = rect(); if (!r) return;
@@ -199,10 +204,10 @@ export default function BattleMap(p: Props) {
     return () => cancelAnimationFrame(req);
   }, [p.bid, map.id, W, H, placedN]);
   useEffect(() => {
-    if (!view) return;
+    if (!view || p.camera) return;   // řízená kamera nic neukládá
     const t = setTimeout(() => { try { localStorage.setItem(viewKey(p.bid), JSON.stringify(view)); } catch { /* */ } }, 400);
     return () => clearTimeout(t);
-  }, [view, p.bid]);
+  }, [view, p.bid, p.camera]);
 
   const centerOn = (gx: number, gy: number, k?: number, anim = true) => {
     const r = rect(); if (!r) return;
@@ -249,10 +254,52 @@ export default function BattleMap(p: Props) {
     return () => { window.removeEventListener("boj-focus", focus); window.removeEventListener("boj-fit", fit); window.removeEventListener("boj-zoom", zm); };
   });
 
+  /* externí kamera (PJ): obdélník v buňkách obsadit vlastním viewportem */
+  const camRect = p.camera;
+  useEffect(() => {
+    const r = rect();
+    if (!camRect || !r || !r.width || !r.height) return;
+    const tgt = viewForRect(camRect, r.width, r.height, PX);
+    const cur = viewRef.current || tgt;
+    const jump = Math.abs(cur.x - tgt.x) + Math.abs(cur.y - tgt.y) + Math.abs(cur.k - tgt.k) * Math.max(r.width, r.height);
+    const reduced = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (jump > Math.max(r.width, r.height) * 3 || reduced) setView(tgt);
+    else animateTo(tgt);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [camRect?.cx, camRect?.cy, camRect?.w, camRect?.h]);
+
+  /* hlášení pohledu kamery DM: každá změna z feed.subscribe, ≤1/frame, ≤10/s, + mount/resize */
+  const camCbRef = useRef(p.onCamera);
+  camCbRef.current = p.onCamera;
+  useEffect(() => {
+    if (!camCbRef.current) return;
+    let last = 0, frame = 0, timer: ReturnType<typeof setTimeout> | undefined;
+    const emit = () => {
+      const r = rect(), V = cameraFeed.current();
+      if (r && r.width && r.height) camCbRef.current?.(rectFromView(V, r.width, r.height, PX));
+    };
+    const onFrame = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const now = performance.now();
+        if (now - last >= 100) { last = now; emit(); }
+        else { clearTimeout(timer); timer = setTimeout(() => { last = performance.now(); emit(); }, 100 - (now - last)); }
+      });
+    };
+    const unsub = cameraFeed.subscribe(onFrame);
+    const node = cameraRoot.current;
+    const ro = new ResizeObserver(onFrame);
+    if (node) ro.observe(node);
+    onFrame();
+    return () => { unsub(); ro.disconnect(); cancelAnimationFrame(frame); clearTimeout(timer); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cameraFeed]);
+
   /* auto-follow: nový tah → centruj, pokud je aktivní mimo obraz */
   const lastTurn = useRef(-1);
   useEffect(() => {
-    if (p.followTurn === false || S.turn === lastTurn.current) return;
+    if (p.followTurn === false || p.camera || S.turn === lastTurn.current) return;
     lastTurn.current = S.turn;
     const c = cur(S), r = rect(), V = viewRef.current;
     if (!c || c.x == null || !r || !V) return;
@@ -260,7 +307,7 @@ export default function BattleMap(p: Props) {
     const m = 60;
     if (sx < m || sx > r.width - m || sy < m || sy > r.height - m)
       centerOn((c.x + c.s / 2) * PX, (c.y! + c.s / 2) * PX);
-  }, [S.turn, S.ord, p.followTurn]);
+  }, [S.turn, S.ord, p.followTurn, p.camera]);
 
   const V = view || { x: 0, y: 0, k: 1 };
   const cs = clamp(1 / V.k, 0.55, 2.4);          // counter-scale pro popisky
@@ -684,8 +731,8 @@ export default function BattleMap(p: Props) {
                 onDrop={(e) => { const pid = e.dataTransfer.getData("text/preset"); if (pid) { e.preventDefault(); e.stopPropagation(); p.onPresetDrop?.(t.id, pid); } }}>
                 {ev && <title>{ev.reason || (ev.longRange ? "Dlouhý dostřel · nevýhoda" : "Legální cíl")} · {ev.dist} ft · {ev.coverText}</title>}
                 <TokenCoin t={t} px={PX * 0.94} step={PX} active={S.ord?.[S.turn] === t.id}
-                           selected={p.sel === t.id || !!p.selSet?.has(t.id)}
-                           hovered={hoverTok === t.id} dm={p.dm} lab={cs} names="none" plateClamp={plateClamp} />
+                           selected={chrome && (p.sel === t.id || !!p.selSet?.has(t.id))}
+                           hovered={chrome && hoverTok === t.id} dm={p.dm} lab={cs} names="none" plateClamp={plateClamp} />
                 {isTarget && ev && (
                   <Pill x={(t.x + t.s / 2) * PX} y={(t.y ?? 0) * PX - 8} w={148} h={30}>
                     <text textAnchor="middle" y={-4} fontSize={11.5} fill={ev.canTarget ? "#4ade80" : "#f87171"} fontWeight={800}>
@@ -746,44 +793,44 @@ export default function BattleMap(p: Props) {
       </svg>
       </div>
       {p.children}
-      <div className="battle-tactical-controls" role="group" aria-label="Taktické vrstvy">
+      {chrome && <div className="battle-tactical-controls" role="group" aria-label="Taktické vrstvy">
         <button aria-pressed={showMovement} onClick={() => setShowMovement(v => !v)} title="Zeleně: zbývající pohyb · modře: Dash (Action)">Pohyb</button>
         <button aria-pressed={showReach} onClick={() => setShowReach(v => !v)}>Dosah</button>
         <button aria-pressed={showThreat} onClick={() => setShowThreat(v => !v)} title="Červeně: buňky, z nichž opuštění dosahu vyvolá OA">Hrozby OA</button>
         <button aria-pressed={showElevation} onClick={()=>setShowElevation(v=>!v)}>Výšky</button>
         <small>● pohyb · <span>● Dash</span> · OA při opuštění dosahu</small>
-      </div>
-      {hoverEval && infoAttack && <aside className="battle-hover-odds" aria-label="Šance zásahu">
+      </div>}
+      {chrome && hoverEval && infoAttack && <aside className="battle-hover-odds" aria-label="Šance zásahu">
         <b>{infoTarget!.nazev}</b><span>{infoAttack.nazev} · {hoverEval.dist} ft · {hoverEval.coverText}</span>
         <strong>{hoverEval.highlighted ? p.dm ? `${Math.round(hoverEval.hitChance * 100)} % zásah${hoverEval.longRange ? " · nevýhoda" : ""}` : "Odhad zásahu určuje PJ" : hoverEval.reason}</strong>
       </aside>}
       <MapWeatherOverlay map={weatherMap} view={V} px={PX} />
       {restricted && <PlayerFogCanvas map={map as MapV2} S={S} fog={S.fog} image={img || undefined} base={base} view={V} px={PX} visible={fogRaster?.visible} memory={fogRaster?.memory}/>}
-      {p.dm && sourceMenu && <><div style={{position:"fixed",inset:0,zIndex:100}} onPointerDown={()=>setSourceMenu(null)}/><div role="menu" aria-label="Stav zdroje" className="boj-ctx" style={{position:"fixed",left:Math.min(sourceMenu.x,window.innerWidth-240),top:Math.min(sourceMenu.y,window.innerHeight-80),zIndex:101}} onKeyDown={e=>{if(e.key==="Escape")setSourceMenu(null);}}><button role="menuitem" autoFocus onClick={()=>{p.onSource?.(sourceMenu.id);setSourceMenu(null);}}>Zapnout / vypnout zdroj</button></div></>}
-      <div className="map-live-controls"><AnimationButton />{p.dm && p.onWeather && <WeatherPicker compact map={map as MapV2} value={weatherMap.pocasi} onChange={p.onWeather} />}</div>
+      {chrome && p.dm && sourceMenu && <><div style={{position:"fixed",inset:0,zIndex:100}} onPointerDown={()=>setSourceMenu(null)}/><div role="menu" aria-label="Stav zdroje" className="boj-ctx" style={{position:"fixed",left:Math.min(sourceMenu.x,window.innerWidth-240),top:Math.min(sourceMenu.y,window.innerHeight-80),zIndex:101}} onKeyDown={e=>{if(e.key==="Escape")setSourceMenu(null);}}><button role="menuitem" autoFocus onClick={()=>{p.onSource?.(sourceMenu.id);setSourceMenu(null);}}>Zapnout / vypnout zdroj</button></div></>}
+      {chrome && <div className="map-live-controls"><AnimationButton />{p.dm && p.onWeather && <WeatherPicker compact map={map as MapV2} value={weatherMap.pocasi} onChange={p.onWeather} />}</div>}
 
       {/* zoom ovládání */}
-      <div className={`boj-zoombar ${pctFlash ? "flash" : ""}`}>
+      {chrome && <div className={`boj-zoombar ${pctFlash ? "flash" : ""}`}>
         <button onClick={() => zoomBy(1.3)} title="Přiblížit (+)"><ZoomIn size={18} /></button>
         <button onClick={() => zoomBy(1 / 1.3)} title="Oddálit (−)"><ZoomOut size={18} /></button>
         <button onClick={fitCover} title="Přizpůsobit mapu (F / 0)"><Maximize2 size={18} /></button>
         <button onClick={centerActive} title="Na aktivního účastníka"><Crosshair size={18} /></button>
         <button className="boj-zoompct" onClick={fitCover} title="Zoom — klik = reset 100 %">{zoomPct}%</button>
-      </div>
+      </div>}
 
       {/* mode banner */}
-      {modeText && (
+      {chrome && modeText && (
         <div className="boj-modebar">
           <span>{modeText}</span>
           {p.onCancelMode && <button onClick={p.onCancelMode}><X size={13} /> Zrušit</button>}
         </div>
       )}
-      {p.targeting && <aside className="combat-targeting-help" aria-label="Zacílení">
+      {chrome && p.targeting && <aside className="combat-targeting-help" aria-label="Zacílení">
         <b>{p.targeting.atk.nazev}</b><span>{p.targeting.atk.melee ? p.targeting.atk.reach || 5 : p.targeting.atk.range || 0} ft{p.targeting.atk.long ? ` / ${p.targeting.atk.long} ft · přerušovaně` : ""}</span>
         <small>Klik / Enter: potvrdit · Esc: zrušit{p.targeting.area ? " · Q/E: otočit o 15°" : ""}</small>
         {p.targeting.area && <div aria-live="polite"><b>V oblasti ({caught.length})</b>{caught.map(t => <span key={t.id}>{t.nazev} · {srcTok && targetStatus(S, map, srcTok, t, p.targeting!.atk).coverText}</span>)}{!caught.length && <span>Nikdo</span>}</div>}
       </aside>}
-      {drag?.id && drag.moved && (
+      {chrome && drag?.id && drag.moved && (
         <div className="boj-draghint">Alt = teleport · Shift = nucený přesun · W / pravé tlačítko = bod trasy · Esc = zrušit</div>
       )}
     </RasterViewportProvider></div></StaticRasterReady.Provider></CameraContext.Provider>
