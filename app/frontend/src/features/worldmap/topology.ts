@@ -12,8 +12,8 @@ export function junctionAt(line: Border, index: number): JunctionKey | undefined
 }
 
 export function moveVertex<T extends Border>(lines: T[], i: number, j: number, point: Point): T[] {
-  const line = lines[i], key = junctionAt(line, j), link = key && line[key];
-  if (samePoint(line.body[j], point)) return lines;
+  const line = lines[i], key = line && junctionAt(line, j), link = key && line[key];
+  if (!line?.body[j] || samePoint(line.body[j], point)) return lines;
   return lines.map((record, index) => {
     const start = (index === i && j === 0) || (link && record.junctionStart === link);
     const end = (index === i && j === line.body.length - 1) || (link && record.junctionEnd === link);
