@@ -1,0 +1,53 @@
+/* Obrazovka hráčů – typy sdílené s backendem (/api/display). */
+import type { BattleStateDoc } from "../boj/types";
+
+export type DisplayMode = "prazdna" | "boj" | "iniciativa" | "obrazek" | "text" | "stranka";
+
+export interface DisplayOptions {
+  layout: "vpravo" | "dole";
+  camera: "cela" | "tah";
+  names: boolean;
+  kenburns: boolean;
+}
+
+export interface DisplayContent {
+  mode: DisplayMode;
+  curtain: boolean;
+  battle_id: string;
+  page_path: string;
+  image: string;
+  title: string;
+  text: string;
+  scroll: number;
+  options: DisplayOptions;
+}
+
+export const DEFAULT_OPTIONS: DisplayOptions = { layout: "vpravo", camera: "tah", names: true, kenburns: false };
+export const EMPTY_CONTENT: DisplayContent = {
+  mode: "prazdna", curtain: false, battle_id: "", page_path: "", image: "",
+  title: "", text: "", scroll: 0, options: DEFAULT_OPTIONS,
+};
+
+export interface DisplayResolved {
+  battle_id?: string;
+  name?: string;
+  title?: string;
+  html?: string;
+  src?: string;
+}
+
+export interface DisplayScreen {
+  id: string;
+  name: string;
+  version: number;
+  content: DisplayContent;
+  resolved?: DisplayResolved;
+  connected?: number;
+}
+
+export interface DisplayBattle {
+  id: string;
+  name: string;
+  version: number;
+  state: BattleStateDoc;
+}

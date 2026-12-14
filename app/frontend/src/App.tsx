@@ -30,6 +30,8 @@ import Category from "./pages/Category";
 import PostavaNova from "./pages/PostavaNova";
 import Obsah from "./pages/Obsah";
 import Prirucka, { PriruckaRedirect } from "./pages/Prirucka";
+import ObrazovkaPage from "./features/obrazovka/ObrazovkaPage";
+import ObrazovkaOvladani from "./features/obrazovka/OvladaniPage";
 
 function BojGuard() {
   const [sp] = useSearchParams();
@@ -78,6 +80,16 @@ export default function App() {
     return <Login />;
   }
 
+  // Obrazovka hráčů: promítaná obrazovka bez shellu, omniboxu, hudby i toastů.
+  if (loc.pathname === "/obrazovka" || loc.pathname.startsWith("/obrazovka/")) {
+    return (
+      <Routes>
+        <Route path="/obrazovka" element={<ObrazovkaPage />} />
+        <Route path="/obrazovka/:sid" element={<ObrazovkaPage />} />
+      </Routes>
+    );
+  }
+
   const admin = editor && isAdmin(user);
 
   return (
@@ -111,6 +123,7 @@ export default function App() {
           <Route path="/kampane" element={<Kampane />} />
           <Route path="/kampane/*" element={<KampanDetail />} />
           <Route path="/hudba" element={<Hudba />} />
+          <Route path="/obrazovka-ovladani" element={editor ? <ObrazovkaOvladani /> : <RestrictedPage />} />
           <Route path="/heraldika" element={<Heraldika />} />
           <Route path="/graf" element={<Graf />} />
           <Route path="/sprava/navrhy" element={editor ? <Navrhy /> : <RestrictedPage />} />

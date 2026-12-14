@@ -64,6 +64,7 @@ export async function upload<T = unknown>(url: string, file: Blob, filename: str
 export const get = <T = unknown>(url: string) => api<T>("GET", url);
 export const post = <T = unknown>(url: string, body?: unknown) => api<T>("POST", url, body);
 export const put = <T = unknown>(url: string, body?: unknown) => api<T>("PUT", url, body);
+export const patch = <T = unknown>(url: string, body?: unknown) => api<T>("PATCH", url, body);
 export const del = <T = unknown>(url: string) => api<T>("DELETE", url);
 
 // ---------- auth ----------
