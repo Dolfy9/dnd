@@ -11,7 +11,7 @@
  "sezeni": "",
  "mapa": "katakomby-bezejmennych",
  "vytvoreno": "2026-11-29T22:17:31",
- "upraveno": "2026-11-29T22:18:31",
+ "upraveno": "2026-12-14T17:52:45",
  "stav_boje": {
   "fog": {
    "on": true,
@@ -267,8 +267,8 @@
    {
     "id": "6cvuzix8",
     "nazev": "Dluben",
-    "side": "druzina",
     "kind": "pc",
+    "side": "druzina",
     "s": 1,
     "x": 4,
     "y": 4,
@@ -298,6 +298,15 @@
      "WIS": 1,
      "CHA": -1
     },
+    "pb": 3,
+    "odolnosti": [],
+    "imunity": [],
+    "zranitelnosti": [],
+    "imunity_stavu": [],
+    "smysly": [
+     "Darkvision 60 ft"
+    ],
+    "extraAtk": 2,
     "atk": [
      {
       "nazev": "Unarmed Strike",
@@ -309,6 +318,76 @@
       "melee": true,
       "n": 1,
       "reach": 5
+     }
+    ],
+    "kouzla": [
+     {
+      "nazev": "Circle Of Death (6. úr.)",
+      "kouzlo": "Circle Of Death",
+      "kind": "spell",
+      "lvl": 6,
+      "dmg": "8d8",
+      "typ": "Necrotic",
+      "n": 1,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "durationRounds": 0,
+      "text": "Negative energy ripples out in a 60-foot-radius Sphere from a point you choose within range. Each creature in that area makes a Constitution saving throw, taking 8d8 Necrotic damage on a failed save or half as much damage on a successful one.\nUsing a Higher-Level Spell Slot. The damage increases by 2d8 for each spell slot level above 6.",
+      "area": {
+       "shape": "sphere",
+       "size": 60
+      },
+      "range": 150,
+      "save": "CON",
+      "dc": 10,
+      "half": true,
+      "pozn": "+2d8/slot >6",
+      "upcast": {
+       "dice": "2d8",
+       "per": 6
+      }
+     },
+     {
+      "nazev": "Clairvoyance (3. úr.)",
+      "kouzlo": "Clairvoyance",
+      "kind": "spell",
+      "lvl": 3,
+      "conc": true,
+      "ba": false,
+      "rea": false,
+      "ritual": false,
+      "text": "You create an Invisible sensor within range in a location familiar to you (a place you have visited or seen before) or in an obvious location that is unfamiliar to you (such as behind a door, around a corner, or in a grove of trees). The intangible, invulnerable sensor remains in place for the duration.\nWhen you cast the spell, choose seeing or hearing. You can use the chosen sense through the sensor as if you were in its space. As a Bonus Action, you can switch between seeing and hearing.\nA creature that sees the sensor (such as a creature benefiting from See Invisibility or Truesight) sees a luminous orb about the size of your fist.",
+      "durationRounds": 100,
+      "utility": true
+     },
+     {
+      "nazev": "Minor Illusion",
+      "kouzlo": "Minor Illusion",
+      "kind": "spell",
+      "lvl": 0,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "ritual": false,
+      "text": "You create a sound or an image of an object within range that lasts for the duration. See the descriptions below for the effects of each. The illusion ends if you cast this spell again.\nIf a creature takes a Study action to examine the sound or image, the creature can determine that it is an illusion with a successful Intelligence (Investigation) check against your spell save DC. If a creature discerns the illusion for what it is, the illusion becomes faint to the creature.\nSound. If you create a sound, its volume can range from a whisper to a scream. It can be your voice, someone else’s voice, a lion’s roar, a beating of drums, or any other sound you choose. The sound continues unabated throughout the duration, or you can make discrete sounds at different times before the spell ends.\nImage. If you create an image of an object—such as a chair, muddy footprints, or a small chest—it must be no larger than a 5-foot Cube. The image can’t create sound, light, smell, or any other sensory effect. Physical interaction with the image reveals it to be an illusion, since things can pass through it.",
+      "durationRounds": 10,
+      "range": 30,
+      "utility": true
+     },
+     {
+      "nazev": "Misty Step (2. úr.)",
+      "kouzlo": "Misty Step",
+      "kind": "spell",
+      "lvl": 2,
+      "conc": false,
+      "ba": true,
+      "rea": false,
+      "ritual": false,
+      "text": "Briefly surrounded by silvery mist, you teleport up to 30 feet to an unoccupied space you can see.",
+      "durationRounds": 0,
+      "range": 0,
+      "utility": true
      }
     ],
     "cond": [],
@@ -337,16 +416,16 @@
     },
     "dead": false,
     "xp": 0,
-    "odolnosti": [],
-    "imunity": [],
-    "zranitelnosti": [],
-    "imunity_stavu": [],
-    "smysly": [
-     "Darkvision 60 ft"
-    ],
-    "pb": 3,
+    "lvl": 8,
+    "portret": "04_Postavy/obrazky/Postava_Dluben.webp",
+    "src": {
+     "cesta": "04_Postavy/NPC/Postava_Dluben.md",
+     "id": "04_Postavy/NPC/Postava_Dluben.md",
+     "edition": "2024",
+     "source": "character-engine"
+    },
     "velikost": "Medium",
-    "extraAtk": 2,
+    "exhaustion": 0,
     "skills": {
      "Acrobatics": 2,
      "Animal Handling": 1,
@@ -483,92 +562,13 @@
      }
     ],
     "items": [],
-    "heroicInspiration": false,
-    "exhaustion": 0,
-    "portret": "04_Postavy/obrazky/Postava_Dluben.webp",
-    "src": {
-     "cesta": "04_Postavy/NPC/Postava_Dluben.md",
-     "id": "04_Postavy/NPC/Postava_Dluben.md",
-     "edition": "2024",
-     "source": "character-engine"
-    },
-    "lvl": 8,
-    "kouzla": [
-     {
-      "nazev": "Circle Of Death (6. úr.)",
-      "kouzlo": "Circle Of Death",
-      "kind": "spell",
-      "lvl": 6,
-      "dmg": "8d8",
-      "typ": "Necrotic",
-      "n": 1,
-      "conc": false,
-      "ba": false,
-      "rea": false,
-      "durationRounds": 0,
-      "text": "Negative energy ripples out in a 60-foot-radius Sphere from a point you choose within range. Each creature in that area makes a Constitution saving throw, taking 8d8 Necrotic damage on a failed save or half as much damage on a successful one.\nUsing a Higher-Level Spell Slot. The damage increases by 2d8 for each spell slot level above 6.",
-      "area": {
-       "shape": "sphere",
-       "size": 60
-      },
-      "range": 150,
-      "save": "CON",
-      "dc": 10,
-      "half": true,
-      "pozn": "+2d8/slot >6",
-      "upcast": {
-       "dice": "2d8",
-       "per": 6
-      }
-     },
-     {
-      "nazev": "Clairvoyance (3. úr.)",
-      "kouzlo": "Clairvoyance",
-      "kind": "spell",
-      "lvl": 3,
-      "conc": true,
-      "ba": false,
-      "rea": false,
-      "ritual": false,
-      "text": "You create an Invisible sensor within range in a location familiar to you (a place you have visited or seen before) or in an obvious location that is unfamiliar to you (such as behind a door, around a corner, or in a grove of trees). The intangible, invulnerable sensor remains in place for the duration.\nWhen you cast the spell, choose seeing or hearing. You can use the chosen sense through the sensor as if you were in its space. As a Bonus Action, you can switch between seeing and hearing.\nA creature that sees the sensor (such as a creature benefiting from See Invisibility or Truesight) sees a luminous orb about the size of your fist.",
-      "durationRounds": 100,
-      "utility": true
-     },
-     {
-      "nazev": "Minor Illusion",
-      "kouzlo": "Minor Illusion",
-      "kind": "spell",
-      "lvl": 0,
-      "conc": false,
-      "ba": false,
-      "rea": false,
-      "ritual": false,
-      "text": "You create a sound or an image of an object within range that lasts for the duration. See the descriptions below for the effects of each. The illusion ends if you cast this spell again.\nIf a creature takes a Study action to examine the sound or image, the creature can determine that it is an illusion with a successful Intelligence (Investigation) check against your spell save DC. If a creature discerns the illusion for what it is, the illusion becomes faint to the creature.\nSound. If you create a sound, its volume can range from a whisper to a scream. It can be your voice, someone else’s voice, a lion’s roar, a beating of drums, or any other sound you choose. The sound continues unabated throughout the duration, or you can make discrete sounds at different times before the spell ends.\nImage. If you create an image of an object—such as a chair, muddy footprints, or a small chest—it must be no larger than a 5-foot Cube. The image can’t create sound, light, smell, or any other sensory effect. Physical interaction with the image reveals it to be an illusion, since things can pass through it.",
-      "durationRounds": 10,
-      "range": 30,
-      "utility": true
-     },
-     {
-      "nazev": "Misty Step (2. úr.)",
-      "kouzlo": "Misty Step",
-      "kind": "spell",
-      "lvl": 2,
-      "conc": false,
-      "ba": true,
-      "rea": false,
-      "ritual": false,
-      "text": "Briefly surrounded by silvery mist, you teleport up to 30 feet to an unoccupied space you can see.",
-      "durationRounds": 0,
-      "range": 0,
-      "utility": true
-     }
-    ]
+    "heroicInspiration": false
    },
    {
     "id": "n60sa4xj",
     "nazev": "Ogre Zombie",
-    "side": "druzina",
     "kind": "mon",
+    "side": "druzina",
     "s": 2,
     "x": 5,
     "y": 4,
@@ -593,6 +593,19 @@
      "WIS": -2,
      "CHA": -3
     },
+    "pb": 2,
+    "odolnosti": [],
+    "imunity": [
+     "Poison"
+    ],
+    "zranitelnosti": [],
+    "imunity_stavu": [
+     "Exhaustion",
+     "Poisoned"
+    ],
+    "smysly": [
+     "darkvision 60 ft"
+    ],
     "atk": [
      {
       "nazev": "Slam",
@@ -607,6 +620,7 @@
       "reach": 5
      }
     ],
+    "kouzla": [],
     "cond": [],
     "effects": [],
     "conc": false,
@@ -620,22 +634,6 @@
     },
     "dead": false,
     "xp": 450,
-    "odolnosti": [],
-    "imunity": [
-     "Poison"
-    ],
-    "zranitelnosti": [],
-    "imunity_stavu": [
-     "Exhaustion",
-     "Poisoned"
-    ],
-    "smysly": [
-     "darkvision 60 ft"
-    ],
-    "typ": "undead",
-    "velikost": "Large",
-    "burrow": 0,
-    "pb": 2,
     "cr": "2",
     "src": {
      "srd": "Ogre Zombie",
@@ -643,19 +641,22 @@
      "edition": "2024",
      "source": "SRD 5.2.1"
     },
+    "typ": "undead",
+    "velikost": "Large",
+    "exhaustion": 0,
     "rysy": [
      {
       "nazev": "Undead Fortitude",
       "text": "If damage reduces the zombie to 0 Hit Points, it makes a Constitution saving throw (DC 5 plus the damage taken) unless the damage is Radiant or from a Critical Hit. On a successful save, the zombie drops to 1 Hit Point instead."
      }
     ],
-    "kouzla": []
+    "burrow": 0
    },
    {
     "id": "mf9hrel8",
     "nazev": "Zombie 1",
-    "side": "druzina",
     "kind": "mon",
+    "side": "druzina",
     "s": 1,
     "x": 4,
     "y": 5,
@@ -680,6 +681,19 @@
      "WIS": -2,
      "CHA": -3
     },
+    "pb": 2,
+    "odolnosti": [],
+    "imunity": [
+     "Poison"
+    ],
+    "zranitelnosti": [],
+    "imunity_stavu": [
+     "Exhaustion",
+     "Poisoned"
+    ],
+    "smysly": [
+     "darkvision 60 ft"
+    ],
     "atk": [
      {
       "nazev": "Slam",
@@ -694,6 +708,7 @@
       "reach": 5
      }
     ],
+    "kouzla": [],
     "cond": [],
     "effects": [],
     "conc": false,
@@ -707,22 +722,6 @@
     },
     "dead": false,
     "xp": 50,
-    "odolnosti": [],
-    "imunity": [
-     "Poison"
-    ],
-    "zranitelnosti": [],
-    "imunity_stavu": [
-     "Exhaustion",
-     "Poisoned"
-    ],
-    "smysly": [
-     "darkvision 60 ft"
-    ],
-    "typ": "undead",
-    "velikost": "Medium",
-    "burrow": 0,
-    "pb": 2,
     "cr": "1/4",
     "src": {
      "srd": "Zombie",
@@ -730,19 +729,22 @@
      "edition": "2024",
      "source": "SRD 5.2.1"
     },
+    "typ": "undead",
+    "velikost": "Medium",
+    "exhaustion": 0,
     "rysy": [
      {
       "nazev": "Undead Fortitude",
       "text": "If damage reduces the zombie to 0 Hit Points, it makes a Constitution saving throw (DC 5 plus the damage taken) unless the damage is Radiant or from a Critical Hit. On a successful save, the zombie drops to 1 Hit Point instead."
      }
     ],
-    "kouzla": []
+    "burrow": 0
    },
    {
     "id": "e2nbdv34",
     "nazev": "Zombie 2",
-    "side": "druzina",
     "kind": "mon",
+    "side": "druzina",
     "s": 1,
     "x": 43,
     "y": 2,
@@ -767,6 +769,19 @@
      "WIS": -2,
      "CHA": -3
     },
+    "pb": 2,
+    "odolnosti": [],
+    "imunity": [
+     "Poison"
+    ],
+    "zranitelnosti": [],
+    "imunity_stavu": [
+     "Exhaustion",
+     "Poisoned"
+    ],
+    "smysly": [
+     "darkvision 60 ft"
+    ],
     "atk": [
      {
       "nazev": "Slam",
@@ -781,6 +796,7 @@
       "reach": 5
      }
     ],
+    "kouzla": [],
     "cond": [],
     "effects": [],
     "conc": false,
@@ -794,22 +810,6 @@
     },
     "dead": false,
     "xp": 50,
-    "odolnosti": [],
-    "imunity": [
-     "Poison"
-    ],
-    "zranitelnosti": [],
-    "imunity_stavu": [
-     "Exhaustion",
-     "Poisoned"
-    ],
-    "smysly": [
-     "darkvision 60 ft"
-    ],
-    "typ": "undead",
-    "velikost": "Medium",
-    "burrow": 0,
-    "pb": 2,
     "cr": "1/4",
     "src": {
      "srd": "Zombie",
@@ -817,19 +817,22 @@
      "edition": "2024",
      "source": "SRD 5.2.1"
     },
+    "typ": "undead",
+    "velikost": "Medium",
+    "exhaustion": 0,
     "rysy": [
      {
       "nazev": "Undead Fortitude",
       "text": "If damage reduces the zombie to 0 Hit Points, it makes a Constitution saving throw (DC 5 plus the damage taken) unless the damage is Radiant or from a Critical Hit. On a successful save, the zombie drops to 1 Hit Point instead."
      }
     ],
-    "kouzla": []
+    "burrow": 0
    },
    {
     "id": "povpdi53",
     "nazev": "Zombie 3",
-    "side": "druzina",
     "kind": "mon",
+    "side": "druzina",
     "s": 1,
     "x": 44,
     "y": 2,
@@ -854,6 +857,19 @@
      "WIS": -2,
      "CHA": -3
     },
+    "pb": 2,
+    "odolnosti": [],
+    "imunity": [
+     "Poison"
+    ],
+    "zranitelnosti": [],
+    "imunity_stavu": [
+     "Exhaustion",
+     "Poisoned"
+    ],
+    "smysly": [
+     "darkvision 60 ft"
+    ],
     "atk": [
      {
       "nazev": "Slam",
@@ -868,6 +884,7 @@
       "reach": 5
      }
     ],
+    "kouzla": [],
     "cond": [],
     "effects": [],
     "conc": false,
@@ -881,22 +898,6 @@
     },
     "dead": false,
     "xp": 50,
-    "odolnosti": [],
-    "imunity": [
-     "Poison"
-    ],
-    "zranitelnosti": [],
-    "imunity_stavu": [
-     "Exhaustion",
-     "Poisoned"
-    ],
-    "smysly": [
-     "darkvision 60 ft"
-    ],
-    "typ": "undead",
-    "velikost": "Medium",
-    "burrow": 0,
-    "pb": 2,
     "cr": "1/4",
     "src": {
      "srd": "Zombie",
@@ -904,19 +905,22 @@
      "edition": "2024",
      "source": "SRD 5.2.1"
     },
+    "typ": "undead",
+    "velikost": "Medium",
+    "exhaustion": 0,
     "rysy": [
      {
       "nazev": "Undead Fortitude",
       "text": "If damage reduces the zombie to 0 Hit Points, it makes a Constitution saving throw (DC 5 plus the damage taken) unless the damage is Radiant or from a Critical Hit. On a successful save, the zombie drops to 1 Hit Point instead."
      }
     ],
-    "kouzla": []
+    "burrow": 0
    },
    {
     "id": "c0sk9b50",
     "nazev": "Zombie 4",
-    "side": "druzina",
     "kind": "mon",
+    "side": "druzina",
     "s": 1,
     "x": 45,
     "y": 2,
@@ -941,6 +945,19 @@
      "WIS": -2,
      "CHA": -3
     },
+    "pb": 2,
+    "odolnosti": [],
+    "imunity": [
+     "Poison"
+    ],
+    "zranitelnosti": [],
+    "imunity_stavu": [
+     "Exhaustion",
+     "Poisoned"
+    ],
+    "smysly": [
+     "darkvision 60 ft"
+    ],
     "atk": [
      {
       "nazev": "Slam",
@@ -955,6 +972,7 @@
       "reach": 5
      }
     ],
+    "kouzla": [],
     "cond": [],
     "effects": [],
     "conc": false,
@@ -968,22 +986,6 @@
     },
     "dead": false,
     "xp": 50,
-    "odolnosti": [],
-    "imunity": [
-     "Poison"
-    ],
-    "zranitelnosti": [],
-    "imunity_stavu": [
-     "Exhaustion",
-     "Poisoned"
-    ],
-    "smysly": [
-     "darkvision 60 ft"
-    ],
-    "typ": "undead",
-    "velikost": "Medium",
-    "burrow": 0,
-    "pb": 2,
     "cr": "1/4",
     "src": {
      "srd": "Zombie",
@@ -991,19 +993,22 @@
      "edition": "2024",
      "source": "SRD 5.2.1"
     },
+    "typ": "undead",
+    "velikost": "Medium",
+    "exhaustion": 0,
     "rysy": [
      {
       "nazev": "Undead Fortitude",
       "text": "If damage reduces the zombie to 0 Hit Points, it makes a Constitution saving throw (DC 5 plus the damage taken) unless the damage is Radiant or from a Critical Hit. On a successful save, the zombie drops to 1 Hit Point instead."
      }
     ],
-    "kouzla": []
+    "burrow": 0
    },
    {
     "id": "vh9wm465",
     "nazev": "Zombie 5",
-    "side": "druzina",
     "kind": "mon",
+    "side": "druzina",
     "s": 1,
     "x": 46,
     "y": 2,
@@ -1028,6 +1033,19 @@
      "WIS": -2,
      "CHA": -3
     },
+    "pb": 2,
+    "odolnosti": [],
+    "imunity": [
+     "Poison"
+    ],
+    "zranitelnosti": [],
+    "imunity_stavu": [
+     "Exhaustion",
+     "Poisoned"
+    ],
+    "smysly": [
+     "darkvision 60 ft"
+    ],
     "atk": [
      {
       "nazev": "Slam",
@@ -1042,6 +1060,7 @@
       "reach": 5
      }
     ],
+    "kouzla": [],
     "cond": [],
     "effects": [],
     "conc": false,
@@ -1055,22 +1074,6 @@
     },
     "dead": false,
     "xp": 50,
-    "odolnosti": [],
-    "imunity": [
-     "Poison"
-    ],
-    "zranitelnosti": [],
-    "imunity_stavu": [
-     "Exhaustion",
-     "Poisoned"
-    ],
-    "smysly": [
-     "darkvision 60 ft"
-    ],
-    "typ": "undead",
-    "velikost": "Medium",
-    "burrow": 0,
-    "pb": 2,
     "cr": "1/4",
     "src": {
      "srd": "Zombie",
@@ -1078,19 +1081,22 @@
      "edition": "2024",
      "source": "SRD 5.2.1"
     },
+    "typ": "undead",
+    "velikost": "Medium",
+    "exhaustion": 0,
     "rysy": [
      {
       "nazev": "Undead Fortitude",
       "text": "If damage reduces the zombie to 0 Hit Points, it makes a Constitution saving throw (DC 5 plus the damage taken) unless the damage is Radiant or from a Critical Hit. On a successful save, the zombie drops to 1 Hit Point instead."
      }
     ],
-    "kouzla": []
+    "burrow": 0
    },
    {
     "id": "dqijoef0",
     "nazev": "Zombie 6",
-    "side": "druzina",
     "kind": "mon",
+    "side": "druzina",
     "s": 1,
     "x": 3,
     "y": 3,
@@ -1115,6 +1121,19 @@
      "WIS": -2,
      "CHA": -3
     },
+    "pb": 2,
+    "odolnosti": [],
+    "imunity": [
+     "Poison"
+    ],
+    "zranitelnosti": [],
+    "imunity_stavu": [
+     "Exhaustion",
+     "Poisoned"
+    ],
+    "smysly": [
+     "darkvision 60 ft"
+    ],
     "atk": [
      {
       "nazev": "Slam",
@@ -1129,6 +1148,7 @@
       "reach": 5
      }
     ],
+    "kouzla": [],
     "cond": [],
     "effects": [],
     "conc": false,
@@ -1142,22 +1162,6 @@
     },
     "dead": false,
     "xp": 50,
-    "odolnosti": [],
-    "imunity": [
-     "Poison"
-    ],
-    "zranitelnosti": [],
-    "imunity_stavu": [
-     "Exhaustion",
-     "Poisoned"
-    ],
-    "smysly": [
-     "darkvision 60 ft"
-    ],
-    "typ": "undead",
-    "velikost": "Medium",
-    "burrow": 0,
-    "pb": 2,
     "cr": "1/4",
     "src": {
      "srd": "Zombie",
@@ -1165,13 +1169,16 @@
      "edition": "2024",
      "source": "SRD 5.2.1"
     },
+    "typ": "undead",
+    "velikost": "Medium",
+    "exhaustion": 0,
     "rysy": [
      {
       "nazev": "Undead Fortitude",
       "text": "If damage reduces the zombie to 0 Hit Points, it makes a Constitution saving throw (DC 5 plus the damage taken) unless the damage is Radiant or from a Critical Hit. On a successful save, the zombie drops to 1 Hit Point instead."
      }
     ],
-    "kouzla": []
+    "burrow": 0
    }
   ],
   "ord": [
@@ -1244,7 +1251,104 @@
     "t": "Dluben přidán do boje"
    }
   ],
-  "eco": {},
+  "eco": {
+   "6cvuzix8": {
+    "a": 0,
+    "b": 0,
+    "r": 0,
+    "moved": 0,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   },
+   "n60sa4xj": {
+    "a": 0,
+    "b": 0,
+    "r": 0,
+    "moved": 0,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   },
+   "mf9hrel8": {
+    "a": 0,
+    "b": 0,
+    "r": 0,
+    "moved": 0,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   },
+   "e2nbdv34": {
+    "a": 0,
+    "b": 0,
+    "r": 0,
+    "moved": 0,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   },
+   "povpdi53": {
+    "a": 0,
+    "b": 0,
+    "r": 0,
+    "moved": 0,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   },
+   "c0sk9b50": {
+    "a": 0,
+    "b": 0,
+    "r": 0,
+    "moved": 0,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   },
+   "vh9wm465": {
+    "a": 0,
+    "b": 0,
+    "r": 0,
+    "moved": 0,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   },
+   "dqijoef0": {
+    "a": 0,
+    "b": 0,
+    "r": 0,
+    "moved": 0,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   }
+  },
   "zones": [],
   "fx": [],
   "privateSourceIds": []
