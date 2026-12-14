@@ -8,7 +8,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 START, END = "<!-- INDEX -->", "<!-- /INDEX -->"
 LINK = re.compile(r"\[[^\]]*\]\(([^)#\s]+)(?:#[^)]*)?\)")
-SKIP = {"_import", ".git", "tools", "web"}
+SKIP = {"_import", ".git", "tools", "web", "app", "node_modules", ".venv"}
 
 
 def md_files():

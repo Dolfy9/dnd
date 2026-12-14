@@ -1,5 +1,6 @@
 import asyncio
 import os
+import sys
 from io import BytesIO
 
 import pytest
@@ -19,7 +20,7 @@ def species(tmp_path, monkeypatch):
     path = "13_Druhy/Druh_Test.md"
     file = tmp_path / path
     file.parent.mkdir()
-    file.write_text("---\ndruh:\n  nazev: Testovací druh\n  velikost: Small\n---\n# Testovací druh\nTělo.\n")
+    file.write_text("---\ndruh:\n  nazev: Testovací druh\n  velikost: Small\n---\n# Testovací druh\nTělo.\n", encoding="utf-8")
     indexer = importer.Importer()
     indexer.upsert_entity(path, indexer.ingest_file(path))
     db.connect().commit()
@@ -147,7 +148,12 @@ def test_rejected_upload_preserves_species_thumbnail(species, monkeypatch):
     assert thumb.read_bytes() == b"preview"
 
 
-@pytest.mark.parametrize("extension", [".png", ".jpg", ".jpeg", ".WEBP"])
+@pytest.mark.parametrize("extension", [
+    ".png", ".jpg", ".jpeg",
+    pytest.param(".WEBP", marks=pytest.mark.skipif(
+        sys.platform == "win32",
+        reason="case-insensitive filesystem merges .WEBP into .webp")),
+])
 def test_upload_of_different_file_preserves_webp_thumbnail(species, monkeypatch, extension):
     path, base, _ = species
     monkeypatch.setattr(media, "ROOT", base.parents[1])

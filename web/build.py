@@ -12,7 +12,7 @@ import boje
 WEB = Path(__file__).resolve().parent
 ROOT = WEB.parent
 DOCS = WEB / "docs"
-SKIP = {"_import", "tools", "web", ".git", ".obsidian"}
+SKIP = {"_import", "tools", "web", ".git", ".obsidian", "app"}
 NAMES = {
     "01_Svet": "Svět", "Mista": "Místa", "02_Zeme": "Země", "03_Mesta": "Města",
     "04_Postavy": "Postavy", "Stavitele_a_Bohove": "Stavitelé a bohové",

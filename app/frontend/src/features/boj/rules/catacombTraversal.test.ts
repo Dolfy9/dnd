@@ -8,7 +8,7 @@ import { defaultSettings } from "./settings";
 
 it("routes a one-cell token from the entrance to every crypt and across every diagonal/octagon junction",()=>{
   const script="import sys,json;sys.path.insert(0,'../../tools');from mapa_katakomby import generate;a=[];m=generate(a);print(json.dumps({'map':m,'rooms':a}))";
-  const data=JSON.parse(execFileSync("python3",["-c",script],{encoding:"utf8"})) as {map:MapV2;rooms:{name:string;x:number;y:number}[]};
+  const data=JSON.parse(execFileSync(process.platform==="win32"?"python":"python3",["-c",script],{encoding:"utf8"})) as {map:MapV2;rooms:{name:string;x:number;y:number}[]};
   const map=migrateMap(data.map),start=map.start!.druzina![0];
   const S=migrate({tok:[{id:"probe",nazev:"Průzkumník",side:"druzina",s:1,x:start[0],y:start[1],hp:20,max:20,speed:30}],zones:[],teren:{},dvere:Object.fromEntries(map.steny!.filter(w=>w.typ==="door").map(w=>[w.id,true]))});
   const token=S.tok[0],settings=defaultSettings(),costs=movementCosts(S,map,token,Infinity,settings);

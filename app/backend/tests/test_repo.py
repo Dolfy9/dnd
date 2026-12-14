@@ -51,7 +51,10 @@ def test_manifest_alias_cannot_expose_map_data(repo):
     assets.mkdir(parents=True)
     data = maps / "bojove_mapy.json"
     data.write_text('{"secret":true}')
-    (assets / "assety.json").symlink_to(data)
+    try:
+        (assets / "assety.json").symlink_to(data)
+    except OSError:
+        pytest.skip("symlinks not permitted on this system")
     response = TestClient(app).get("/repo/11_Mapy/bojove/assets/assety.json")
     assert response.status_code == 404
 
