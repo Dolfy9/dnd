@@ -92,11 +92,14 @@ async def websocket(ws: WebSocket):
                 bid = ch.split(":", 1)[1]
                 row = con.execute("SELECT shared FROM battles WHERE id=?", (bid,)).fetchone()
                 allowed = editor or bool(row and row["shared"])
+            elif ch.startswith("display:"):
+                allowed = True
             if not allowed:
                 await ws.send_json({"channel": ch, "event": "denied"})
                 continue
             if msg["op"] == "sub":
-                await hub.subscribe(ws, ch, editor=editor)
+                await hub.subscribe(ws, ch, editor=editor,
+                                    preview=bool(msg.get("preview")))
                 if ch.startswith("basic-map:"):
                     await ws.send_json({"channel": ch, "event": "subscribed"})
             else:
