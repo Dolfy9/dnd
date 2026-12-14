@@ -58,6 +58,8 @@ import { resourceAction } from "../rules/resources";
 import { MousePointer2, Ruler, MapPin, Users, Eraser, ScrollText, ShieldQuestion, X, Sparkles, Globe2, HelpCircle, Settings, Type, PanelRightClose, PanelRightOpen, MoreHorizontal , Maximize, PenLine, Eye, MonitorUp} from "lucide-react";
 import { projectToScreen } from "../../obrazovka/api";
 import { useCameraRelay } from "../state/useCameraRelay";
+import { ProjectionChip } from "./ProjectionChip";
+import { registerFlush } from "../../../buildVersion";
 import { queryClient } from "../../../queryClient";
 
 type Panel = "akce" | "efekty" | "prostredi" | "inspektor" | "log" | "encounter";
@@ -69,6 +71,7 @@ export default function BattlePage() {
   const dm = isEditor(user) && !previewPlayer;
   const camRelay = useCameraRelay(bid, isEditor(user)); // relay běží i v náhledu hráče
   const b = useBattle(bid, dm);
+  useEffect(() => registerFlush(() => b.flush()), [b.flush]); // před reloadem nového buildu uložit
   const realPlayer = user?.role === "player";
   const intents = useIntents(bid, !!user && !previewPlayer, dm);
   const [proposed, setProposed] = useState<ProposedIntent | null>(null);
@@ -580,6 +583,7 @@ export default function BattlePage() {
                 .then(() => toast("Boj se promítá na obrazovce hráčů", "ok"))
                 .catch((e) => toast(e instanceof Error ? e.message : "Promítání selhalo", "err"));
             }}><MonitorUp size={14} /> Promítnout</button>}
+            {dm && <ProjectionChip bid={bid} onToast={toast} />}
             {moveAtk && (
               <button className="boj-btn2 warn" onClick={doMoveAttack} title="Přesunout a zaútočit">
                 ➤ {moveAtk.plan.ft} ft {moveAtk.plan.oas.length ? `⚠${moveAtk.plan.oas.length}` : ""}
