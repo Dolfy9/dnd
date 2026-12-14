@@ -11,6 +11,10 @@ import { fokusOf } from "./TokenCoin";
 import { Dices, SkipForward, RotateCcw, RotateCw } from "lucide-react";
 import { hpDescription, publicHpFraction } from "./combatHudModel";
 
+/** URL portrétu žetonu: http(s) / absolutní cesty beze změny, jinak /repo/<cesta>. */
+export const portraitUrl = (t: Pick<Token, "portret">): string | null =>
+  t.portret ? (/^(https?:)?\//.test(t.portret) ? t.portret : `/repo/${t.portret}`) : null;
+
 /** Mini mince pro iniciativní pás (44px SVG). */
 export function MiniCoin({ t, size = 40, active, exact = true }: { t: Token; size?: number; active?: boolean; exact?: boolean }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
@@ -19,7 +23,7 @@ export function MiniCoin({ t, size = 40, active, exact = true }: { t: Token; siz
   const ring = 2 * Math.PI * (R - 3);
   const frac = exact ? Math.max(0, Math.min(1, t.hp / Math.max(1, t.max))) : publicHpFraction(t);
   const hpC = t.dead ? "#666" : frac > 0.5 ? "#4ade80" : frac > 0.25 ? "#f59e0b" : "#ef4444";
-  const portUrl = t.portret ? (/^(https?:)?\//.test(t.portret) ? t.portret : `/repo/${t.portret}`) : null;
+  const portUrl = portraitUrl(t);
   const fok = fokusOf(t);
   const fR = R - 5, B = fR * 2 * Math.max(1, fok.zoom);
   const dup = dupNumber(t);
