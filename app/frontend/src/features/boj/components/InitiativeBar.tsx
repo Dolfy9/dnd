@@ -16,7 +16,7 @@ export const portraitUrl = (t: Pick<Token, "portret">): string | null =>
   t.portret ? (/^(https?:)?\//.test(t.portret) ? t.portret : `/repo/${t.portret}`) : null;
 
 /** Mini mince pro iniciativní pás (44px SVG). */
-export function MiniCoin({ t, size = 40, active, exact = true }: { t: Token; size?: number; active?: boolean; exact?: boolean }) {
+export function MiniCoin({ t, size = 40, active, exact = true, hp = true }: { t: Token; size?: number; active?: boolean; exact?: boolean; hp?: boolean }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const side = SIDE_STYLE[t.side] || SIDE_STYLE.neutral;
   const R = 20;
@@ -61,8 +61,8 @@ export function MiniCoin({ t, size = 40, active, exact = true }: { t: Token; siz
       {isProne(t) && !t.dead && <circle r={R} fill="#0f172a" opacity={0.25} />}
       {hasCond(t, "Invisible") && !t.dead && <circle r={R} fill="#e0e7ff" opacity={0.3} />}
       <circle r={R - 3} fill="none" stroke="#0007" strokeWidth={2} />
-      <circle r={R - 3} fill="none" stroke={hpC} strokeWidth={2}
-              strokeDasharray={`${frac * ring * 0.75} ${ring}`} transform="rotate(135)" strokeLinecap="round" />
+      {hp && <circle r={R - 3} fill="none" stroke={hpC} strokeWidth={2}
+              strokeDasharray={`${frac * ring * 0.75} ${ring}`} transform="rotate(135)" strokeLinecap="round" />}
       {t.conc && <circle r={R + 1.5} fill="none" stroke="#f5d76e" strokeWidth={1.2} strokeDasharray="0.5 4" strokeLinecap="round" className="boj-conc-ring" />}
       {t.dead && (
         <g>

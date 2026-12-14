@@ -11,7 +11,7 @@ import { Engraved, emblemFor, dupNumber } from "./emblems";
 export const PORTRAIT_DEFAULT = { x: 0.5, y: 0.28, zoom: 1.7 };
 export const fokusOf = (t: Token) => t.portretFokus || PORTRAIT_DEFAULT;
 
-export function BasicTokenCoin({ name, color, portrait, step, x, y }: { name: string; color: string; portrait?: string; step: number; x: number; y: number }) {
+export function BasicTokenCoin({ name, color, portrait, step, x, y, showName = true }: { name: string; color: string; portrait?: string; step: number; x: number; y: number; showName?: boolean }) {
   const clip = useId();
   const [failed, setFailed] = useState<string>();
   const inner = step * .35;
@@ -24,8 +24,8 @@ export function BasicTokenCoin({ name, color, portrait, step, x, y }: { name: st
     </> : <text y={step * .06} textAnchor="middle" dominantBaseline="middle" fill="white"
       fontSize={step * .43} fontWeight={700} pointerEvents="none">{Array.from(name)[0]?.toLocaleUpperCase("cs")}</text>}
     <circle r={step * .43} fill="none" stroke="#fff5dd" strokeWidth={1} />
-    <text y={step * .51} textAnchor="middle" fill="white" stroke="#15110d" strokeWidth={2.5}
-      paintOrder="stroke" fontSize={step * .37} fontWeight={700} pointerEvents="none">{name}</text>
+    {showName && <text y={step * .51} textAnchor="middle" fill="white" stroke="#15110d" strokeWidth={2.5}
+      paintOrder="stroke" fontSize={step * .37} fontWeight={700} pointerEvents="none">{name}</text>}
   </g>;
 }
 
@@ -41,6 +41,7 @@ interface Props {
   lab?: number;             // counter-scale (1/zoom) pro badges/jmenovky — konstantní on-screen
   names?: "hover" | "always" | "none";
   plateClamp?: [number, number]; // viditelné meze ve world px — jmenovka se clapne do obrazu
+  hideHp?: boolean;          // obrazovka hráčů bez HP: schovej HP oblouky i čísla
 }
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
@@ -48,7 +49,7 @@ const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const hpFrac = (t: Token) => Math.max(0, Math.min(1, t.hp / Math.max(1, t.max)));
 const hpColor = (f: number) => f > 0.5 ? "#4ade80" : f > 0.25 ? "#f59e0b" : "#ef4444";
 
-export default function TokenCoin({ t, step, active, selected, hovered, dm, lab = 1, names = "hover", plateClamp }: Props) {
+export default function TokenCoin({ t, step, active, selected, hovered, dm, lab = 1, names = "hover", plateClamp, hideHp }: Props) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const st = step || 48; // krok buňky — coin je centrovaný na buňku, ne na škálovanou mřížku
   const D = t.s * st * 0.9; // mince vyplní ~90 % své plochy (HP oblouk uvnitř lemu)
@@ -117,13 +118,15 @@ export default function TokenCoin({ t, step, active, selected, hovered, dm, lab 
         </g>
       )}
       {/* HP oblouk (od -225° po 270°) + temp */}
-      <circle r={R - 3} fill="none" stroke="#071019" strokeWidth={4} />
-      <circle r={R - 3} fill="none" stroke={t.dead ? "#666" : hpColor(health)} strokeWidth={2.8}
-              strokeDasharray={`${hpLen} ${ring}`} transform="rotate(135)" strokeLinecap="round" />
-      {tmpLen > 0 && (
-        <circle r={R - 3} fill="none" stroke="#60a5fa" strokeWidth={2.2}
-                strokeDasharray={`${tmpLen} ${ring}`} transform="rotate(45)" strokeLinecap="round" />
-      )}
+      {!hideHp && <>
+        <circle r={R - 3} fill="none" stroke="#071019" strokeWidth={4} />
+        <circle r={R - 3} fill="none" stroke={t.dead ? "#666" : hpColor(health)} strokeWidth={2.8}
+                strokeDasharray={`${hpLen} ${ring}`} transform="rotate(135)" strokeLinecap="round" />
+        {tmpLen > 0 && (
+          <circle r={R - 3} fill="none" stroke="#60a5fa" strokeWidth={2.2}
+                  strokeDasharray={`${tmpLen} ${ring}`} transform="rotate(45)" strokeLinecap="round" />
+        )}
+      </>}
       {/* concentration: rotující tečkovaný zlatý prstenec */}
       {t.conc && <circle r={R + 6} fill="none" stroke="#f5d76e" strokeWidth={1.6} strokeDasharray="0.5 4.5" strokeLinecap="round" className="boj-conc-ring" />}
       {/* elevation */}

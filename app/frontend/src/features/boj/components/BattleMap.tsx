@@ -76,6 +76,7 @@ interface Props {
   names?: "hover" | "always";
   followTurn?: boolean;
   chrome?: boolean;                        // false → jen scéna (displej): bez zoom baru, přepínačů, tooltipů, prstenců
+  hideHp?: boolean;                        // true → žádné HP oblouky/stavy na žetonech ani popiscích
   camera?: CameraRect | null;              // externí kamera (PJ): mapa obsadí celý obdélník, vypne followTurn i persist
   onCamera?: (r: CameraRect) => void;      // vyvoláno při každé změně pohledu (≤10/s, plus mount/resize)
   fx: FxEvent[];
@@ -329,7 +330,7 @@ export default function BattleMap(p: Props) {
   const labelData = labelTokens.map(t => {
     const full = t.id === hoverTok || t.id === p.sel;
     const name = full ? t.nazev : t.nazev.length > 12 ? `${t.nazev.slice(0, 11)}…` : t.nazev;
-    const detail = full ? p.dm ? `${t.hp}${t.tmp ? `+${t.tmp}` : ""}/${t.max} HP · AC ${t.ac}` : hpDescription(t) : "";
+    const detail = full && !p.hideHp ? p.dm ? `${t.hp}${t.tmp ? `+${t.tmp}` : ""}/${t.max} HP · AC ${t.ac}` : hpDescription(t) : "";
     const width = Math.min(250, Math.max(64, name.length * 7, detail.length * 6)) * labelScale;
     return { id: t.id, x: (t.x! + t.s / 2) * PX - width / 2, y: (t.y! + t.s) * PX + 4 * labelScale, width, height: (full ? 34 : 20) * labelScale,
       priority: t.id === hoverTok ? 3 : t.id === p.sel ? 2 : t.id === S.ord[S.turn] ? 1 : 0, name, detail, t };
@@ -732,7 +733,8 @@ export default function BattleMap(p: Props) {
                 {ev && <title>{ev.reason || (ev.longRange ? "Dlouhý dostřel · nevýhoda" : "Legální cíl")} · {ev.dist} ft · {ev.coverText}</title>}
                 <TokenCoin t={t} px={PX * 0.94} step={PX} active={S.ord?.[S.turn] === t.id}
                            selected={chrome && (p.sel === t.id || !!p.selSet?.has(t.id))}
-                           hovered={chrome && hoverTok === t.id} dm={p.dm} lab={cs} names="none" plateClamp={plateClamp} />
+                           hovered={chrome && hoverTok === t.id} dm={p.dm} lab={cs} names="none" plateClamp={plateClamp}
+                           hideHp={p.hideHp} />
                 {isTarget && ev && (
                   <Pill x={(t.x + t.s / 2) * PX} y={(t.y ?? 0) * PX - 8} w={148} h={30}>
                     <text textAnchor="middle" y={-4} fontSize={11.5} fill={ev.canTarget ? "#4ade80" : "#f87171"} fontWeight={800}>
