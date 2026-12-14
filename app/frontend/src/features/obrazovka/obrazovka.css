@@ -100,11 +100,12 @@
 
 /* ---------- boj ---------- */
 .obr-battle { position: absolute; inset: 0; display: flex; }
-.obr-battle-map { flex: 1; min-width: 0; position: relative; }
-.obr-battle-map .boj-maparea { position: absolute !important; inset: 0; }
+.obr-battle-map { flex: 1; min-width: 0; position: relative; height: 100%; background: #000; overflow: hidden; }
+.obr-battle-map .boj-maparea { position: absolute !important; inset: 0; height: 100%; overflow: hidden; }
+.obr-battle-map .boj-map { background: transparent; }
 .obr-battle-bottom { flex-direction: column; }
 .obr-rail {
-  width: clamp(180px, 16vw, 260px); background: linear-gradient(#0d0b0888, #0d0b08ee);
+  width: clamp(260px, 20vw, 380px); background: linear-gradient(#0d0b0888, #0d0b08ee);
   border-left: 1px solid #2a2418; overflow-y: auto; padding: .6em;
 }
 .obr-battle-bottom .obr-rail {
@@ -117,10 +118,12 @@
   display: flex; align-items: center; gap: .55em; padding: 3px 6px; border-radius: 8px;
   border-left: 3px solid var(--side, #666); background: #ffffff06; min-width: 0;
 }
-.obr-rail-item.on { background: #d8b45a14; box-shadow: 0 0 0 1px #8a6f3a66; }
+.obr-rail-item.on { background: #d8b45a18; box-shadow: 0 0 0 1px #d8b45a88, inset 0 0 12px #d8b45a10; }
 .obr-rail-item.dead { opacity: .45; filter: grayscale(.7); }
-.obr-rail-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  font-size: clamp(.8rem, 1vw, 1rem); color: #ddd2b4; }
+.obr-rail-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.obr-rail-name { min-width: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden; line-height: 1.2;
+  font-size: clamp(.85rem, 1vw, 1.05rem); color: #ddd2b4; }
 .obr-rail-hp { font-size: .8em; color: #a99e80; white-space: nowrap; }
 
 /* ---------- iniciativa ---------- */

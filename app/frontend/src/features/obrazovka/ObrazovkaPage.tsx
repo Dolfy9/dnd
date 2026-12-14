@@ -45,13 +45,14 @@ function useFx(S: StavBoje | null) {
   return { newFx, markFx };
 }
 
-function ModeView({ content, resolved, S, map, fx }: {
+function ModeView({ content, resolved, S, map, fx, camera }: {
   content: DisplayContent; resolved?: DisplayResolved; S: StavBoje | null;
   map: BattleMapData | null; fx: { newFx: FxEvent[]; markFx: (ids: string[]) => void };
+  camera?: import("../boj/components/MapCamera").CameraRect | null;
 }) {
   switch (effectiveMode(content, resolved)) {
     case "boj":
-      return <BattleScreen S={S} map={map} options={content.options} fx={fx} />;
+      return <BattleScreen S={S} map={map} options={content.options} fx={fx} camera={camera} />;
     case "iniciativa":
       return <InitiativeScreen S={S} battleName={resolved?.name || ""} />;
     case "obrazek":
@@ -183,13 +184,15 @@ export default function ObrazovkaPage() {
         <div className="obr-scene obr-loading">Montelien…</div>
       ) : (
         <Crossfade k={k}>
-          <ModeView content={content} resolved={resolved} S={S} map={map} fx={fx} />
+          <ModeView content={content} resolved={resolved} S={S} map={map} fx={fx} camera={display.camera} />
         </Crossfade>
       )}
 
       {S && content?.mode === "boj" && (
         <div className="obr-topline">
-          Kolo {S.round || 0}{curTok ? <> · Na tahu: <b>{curTok.nazev}</b></> : null}
+          {(S.turn ?? -1) < 0 || !S.round
+            ? resolved?.name || ""
+            : <>Kolo {S.round}{curTok ? <> · Na tahu: <b>{curTok.nazev}</b></> : null}</>}
         </div>
       )}
 

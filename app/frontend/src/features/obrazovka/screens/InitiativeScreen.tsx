@@ -52,7 +52,7 @@ export function InitiativeScreen({ S, battleName }: { S: StavBoje | null; battle
     <div className="obr-init">
       <header className="obr-init-head">
         <span className="obr-init-battle">{battleName || "Boj"}</span>
-        <span className="obr-init-round">Kolo {S.round || 0}</span>
+        <span className="obr-init-round">{S.round ? `Kolo ${S.round}` : "Příprava"}</span>
       </header>
       <ol className="obr-init-list">
         {list.map((t, idx) => {

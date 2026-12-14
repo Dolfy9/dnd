@@ -208,12 +208,13 @@ export default function ObrazovkaOvladani() {
         <span>Kamera</span>
         <select className="input" value={draft.options.camera}
           onChange={e => {
-            const o = { ...draft.options, camera: e.target.value as "cela" | "tah" };
+            const o = { ...draft.options, camera: e.target.value as "pj" | "tah" | "cela" };
             setDraftField("options", o);
             if (!dirty && draft.mode === "boj") void applyPatch({ options: o });
           }}>
-          <option value="tah">sleduje tah</option>
-          <option value="cela">celá mapa</option>
+          <option value="pj">Podle PJ (sleduje tvou kameru)</option>
+          <option value="tah">Sledovat tah</option>
+          <option value="cela">Celá mapa</option>
         </select>
       </label>
       <label className="obc-check">

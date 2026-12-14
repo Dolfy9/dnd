@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { get, put } from "../../api";
+import type { CameraRect } from "../boj/components/MapCamera";
 import { EMPTY_CONTENT } from "./types";
 import type { DisplayBattle, DisplayContent, DisplayScreen } from "./types";
 
@@ -97,10 +98,18 @@ export function useDisplay(sid: string, preview?: boolean) {
   const battleEnabled = mode === "boj" || mode === "iniciativa";
   const battle = useDisplayBattle(sid, battleEnabled);
   const [connected, setConnected] = useState(true);
+  const [camRect, setCamRect] = useState<CameraRect | null>(null);
 
-  const onEvent = useCallback((event: string) => {
+  const battleIdRef = useRef(screen.data?.content.battle_id);
+  battleIdRef.current = screen.data?.content.battle_id;
+
+  const onEvent = useCallback((event: string, data: unknown) => {
     if (event === "state") void qc.invalidateQueries({ queryKey: screenQK(sid) });
     if (event === "battle") void qc.invalidateQueries({ queryKey: battleQK(sid) });
+    if (event === "camera") {
+      const d = data as { battle?: string; rect?: CameraRect };
+      if (d?.rect && d.battle === battleIdRef.current) setCamRect(d.rect);
+    }
   }, [qc, sid]);
 
   useDisplayChannel(sid, onEvent, setConnected, preview);
@@ -116,7 +125,10 @@ export function useDisplay(sid: string, preview?: boolean) {
     return () => document.removeEventListener("visibilitychange", onVis);
   }, [qc, sid]);
 
-  return { screen, battle, connected };
+  // kamera: WS event má přednost, jinak poslední známá z GET /battle
+  const camera = camRect ?? battle.data?.camera ?? null;
+
+  return { screen, battle, connected, camera };
 }
 
 /** Otevření obrazovky v samostatném okně (případně na vybraném monitoru).

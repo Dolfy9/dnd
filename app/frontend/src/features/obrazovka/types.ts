@@ -5,7 +5,7 @@ export type DisplayMode = "prazdna" | "boj" | "iniciativa" | "obrazek" | "text" 
 
 export interface DisplayOptions {
   layout: "vpravo" | "dole";
-  camera: "cela" | "tah";
+  camera: "pj" | "tah" | "cela";
   names: boolean;
   kenburns: boolean;
 }
@@ -22,7 +22,7 @@ export interface DisplayContent {
   options: DisplayOptions;
 }
 
-export const DEFAULT_OPTIONS: DisplayOptions = { layout: "vpravo", camera: "tah", names: true, kenburns: false };
+export const DEFAULT_OPTIONS: DisplayOptions = { layout: "vpravo", camera: "pj", names: true, kenburns: false };
 export const EMPTY_CONTENT: DisplayContent = {
   mode: "prazdna", curtain: false, battle_id: "", page_path: "", image: "",
   title: "", text: "", scroll: 0, options: DEFAULT_OPTIONS,
@@ -50,4 +50,5 @@ export interface DisplayBattle {
   name: string;
   version: number;
   state: BattleStateDoc;
+  camera?: { cx: number; cy: number; w: number; h: number } | null;
 }
