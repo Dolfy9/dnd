@@ -201,6 +201,15 @@ CREATE TABLE IF NOT EXISTS nav_config (
   id INTEGER PRIMARY KEY CHECK (id = 1),
   data TEXT NOT NULL DEFAULT '{}'
 );
+
+-- Obrazovky hráčů: promítaný obsah pro hráčské displeje
+CREATE TABLE IF NOT EXISTS display_screens (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL DEFAULT '',
+  content TEXT NOT NULL DEFAULT '{}',
+  version INTEGER NOT NULL DEFAULT 0,
+  updated_at TEXT NOT NULL DEFAULT ''
+);
 """
 
 

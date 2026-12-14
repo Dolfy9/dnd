@@ -295,6 +295,8 @@ async def put_state(bid: str, b: BattleState, u: dict = Depends(security.require
     con.commit()
     _mirror(bid, state)
     await hub.broadcast(f"battle:{bid}", "state", {"version": r["version"] + 1})
+    from . import display
+    await display.battle_changed(bid, r["version"] + 1)
     db.audit(u["login"], "battle.state", bid)
     return {"ok": True, "version": r["version"] + 1}
 
@@ -356,6 +358,8 @@ async def share(bid: str, b: ShareBody, u: dict = Depends(security.require("edit
     con.execute("UPDATE battles SET shared=? WHERE id=?", (int(b.shared), bid))
     con.commit()
     await hub.broadcast(f"battle:{bid}", "shared", {"shared": b.shared})
+    from . import display
+    await display.battle_changed(bid, r["version"])
     db.audit(u["login"], "battle.share", bid, str(b.shared))
     return {"ok": True}
 
