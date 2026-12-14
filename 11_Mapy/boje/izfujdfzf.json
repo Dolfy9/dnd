@@ -9,14 +9,949 @@
  "sezeni": "",
  "mapa": "orden-prusmyk",
  "vytvoreno": "2026-12-05T22:28:31",
- "upraveno": "2026-12-14T18:25:42",
+ "upraveno": "2026-12-14T20:44:46",
  "stav_boje": {
   "map": "orden-prusmyk",
-  "tok": [],
-  "ord": [],
+  "tok": [
+   {
+    "id": "t0bkt6wg",
+    "nazev": "Aettar Szkunzi",
+    "kind": "pc",
+    "side": "nepratele",
+    "s": 1,
+    "x": 11,
+    "y": 12,
+    "hp": 115,
+    "max": 115,
+    "tmp": 0,
+    "ac": 14,
+    "initB": 1,
+    "init": null,
+    "speed": 45,
+    "swim": 0,
+    "fly": 0,
+    "climb": 0,
+    "saves": {
+     "STR": 9,
+     "DEX": 1,
+     "CON": 7,
+     "INT": -1,
+     "WIS": 1,
+     "CHA": 0
+    },
+    "mods": {
+     "STR": 5,
+     "DEX": 1,
+     "CON": 3,
+     "INT": -1,
+     "WIS": 1,
+     "CHA": 0
+    },
+    "pb": 4,
+    "odolnosti": [],
+    "imunity": [],
+    "zranitelnosti": [],
+    "imunity_stavu": [],
+    "smysly": [],
+    "extraAtk": 2,
+    "atk": [
+     {
+      "nazev": "Greataxe „Hora“",
+      "kind": "weapon",
+      "bonus": 9,
+      "dmg": "1d12+5+0",
+      "typ": "Slashing",
+      "mastery": "Cleave",
+      "melee": true,
+      "n": 1,
+      "reach": 5
+     },
+     {
+      "nazev": "Maul",
+      "kind": "weapon",
+      "bonus": 9,
+      "dmg": "2d6+5+0",
+      "typ": "Bludgeoning",
+      "mastery": "Topple",
+      "melee": true,
+      "n": 1,
+      "reach": 5
+     },
+     {
+      "nazev": "Javelin",
+      "kind": "weapon",
+      "bonus": 9,
+      "dmg": "1d6+5+0",
+      "typ": "Piercing",
+      "mastery": "Slow",
+      "melee": false,
+      "n": 1,
+      "range": 30,
+      "long": 120,
+      "thrown": [
+       30,
+       120
+      ]
+     }
+    ],
+    "kouzla": [],
+    "cond": [],
+    "effects": [],
+    "conc": false,
+    "react": true,
+    "spent": {},
+    "slots": [],
+    "zdroje": [
+     {
+      "nazev": "Stone's Endurance",
+      "max": 4,
+      "used": 0,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Large Form",
+      "max": 1,
+      "used": 0,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Rage",
+      "max": 4,
+      "used": 0,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Relentless Rage",
+      "max": 4,
+      "used": 0,
+      "obnova": "long"
+     }
+    ],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": false,
+    "xp": 0,
+    "lvl": 11,
+    "portret": "04_Postavy/obrazky/Postava_Szkunzi.webp",
+    "src": {
+     "cesta": "04_Postavy/Vladci/Postava_Szkunzi.md",
+     "id": "04_Postavy/Vladci/Postava_Szkunzi.md",
+     "edition": "2024",
+     "source": "character-engine"
+    },
+    "velikost": "Medium (about 7-8 feet tall)",
+    "exhaustion": 0,
+    "skills": {
+     "Acrobatics": 1,
+     "Animal Handling": 5,
+     "Arcana": -1,
+     "Athletics": 9,
+     "Deception": 0,
+     "History": -1,
+     "Insight": 1,
+     "Intimidation": 4,
+     "Investigation": -1,
+     "Medicine": 1,
+     "Nature": -1,
+     "Perception": 5,
+     "Performance": 0,
+     "Persuasion": 0,
+     "Religion": -1,
+     "Sleight of Hand": 1,
+     "Stealth": 1,
+     "Survival": 5
+    },
+    "feats": [
+     "Savage Attacker",
+     "Ability Score Improvement",
+     "Ability Score Improvement"
+    ],
+    "features": [
+     {
+      "nazev": "Rage",
+      "text": "You can imbue yourself with a primal power called Rage, a force that grants you extraordinary might and resilience. You can enter it as a Bonus Action if you aren't wearing Heavy armor.\nYou can enter ",
+      "zdroj": "Barbarian",
+      "uroven": 1
+     },
+     {
+      "nazev": "Unarmored Defense",
+      "text": "While you aren't wearing any armor, your base Armor Class equals 10 plus your Dexterity and Constitution modifiers. You can use a Shield and still gain this benefit.",
+      "zdroj": "Barbarian",
+      "uroven": 1
+     },
+     {
+      "nazev": "Weapon Mastery",
+      "text": "Your training with weapons allows you to use the mastery properties of two kinds of Simple or Martial Melee weapons of your choice, such as Greataxes and Handaxes. Whenever you finish a Long Rest, you",
+      "zdroj": "Barbarian",
+      "uroven": 1
+     },
+     {
+      "nazev": "Danger Sense",
+      "text": "You gain an uncanny sense of when things aren't as they should be, giving you an edge when you dodge perils. You have Advantage on Dexterity saving throws unless you have the Incapacitated condition.",
+      "zdroj": "Barbarian",
+      "uroven": 2
+     },
+     {
+      "nazev": "Reckless Attack",
+      "text": "You can throw aside all concern for defense to attack with increased ferocity. When you make your first attack roll on your turn, you can decide to attack recklessly. Doing so gives you Advantage on a",
+      "zdroj": "Barbarian",
+      "uroven": 2
+     },
+     {
+      "nazev": "Barbarian Subclass",
+      "text": "You gain a Barbarian subclass of your choice. The Path of the Berserker, Path of the Wild Heart, Path of the World Tree, and Path of the Zealot subclasses are detailed after this class’s description. ",
+      "zdroj": "Barbarian",
+      "uroven": 3
+     },
+     {
+      "nazev": "Primal Knowledge",
+      "text": "You gain proficiency in another skill of your choice from the skill list available to Barbarians at level 1.\nIn addition, while your Rage is active, you can channel primal power when you attempt certa",
+      "zdroj": "Barbarian",
+      "uroven": 3
+     },
+     {
+      "nazev": "Frenzy",
+      "text": "If you use Reckless Attack while your Rage is active, you deal extra damage to the first target you hit on your turn with a Strength-based attack. To determine the extra damage, roll a number of d6s e",
+      "zdroj": "Path of the Berserker",
+      "uroven": 3
+     },
+     {
+      "nazev": "Ability Score Improvement",
+      "text": "You gain the Ability Score Improvement feat or another feat of your choice for which you qualify. You gain this feature again at Barbarian levels 8, 12, and 16.",
+      "zdroj": "Barbarian",
+      "uroven": 4
+     },
+     {
+      "nazev": "Extra Attack",
+      "text": "You can attack twice instead of once whenever you take the Attack action on your turn.",
+      "zdroj": "Barbarian",
+      "uroven": 5
+     },
+     {
+      "nazev": "Fast Movement",
+      "text": "Your speed increases by 10 feet while you aren't wearing Heavy armor.",
+      "zdroj": "Barbarian",
+      "uroven": 5
+     },
+     {
+      "nazev": "Mindless Rage",
+      "text": "You have Immunity to the Charmed and Frightened conditions while your Rage is active. If you're Charmed or Frightened when you enter your Rage, the condition ends on you.",
+      "zdroj": "Path of the Berserker",
+      "uroven": 6
+     },
+     {
+      "nazev": "Feral Instinct",
+      "text": "Your instincts are so honed that you have Advantage on Initiative rolls.",
+      "zdroj": "Barbarian",
+      "uroven": 7
+     },
+     {
+      "nazev": "Instinctive Pounce",
+      "text": "As part of the Bonus Action you take to enter your Rage, you can move up to half your Speed.",
+      "zdroj": "Barbarian",
+      "uroven": 7
+     },
+     {
+      "nazev": "Brutal Strike",
+      "text": "If you use Reckless Attack, you can forgo any Advantage on one Strength-based attack roll of your choice on your turn. The chosen attack roll mustn't have Disadvantage. If the chosen attack roll hits,",
+      "zdroj": "Barbarian",
+      "uroven": 9
+     },
+     {
+      "nazev": "Retaliation",
+      "text": "When you take damage from a creature that is within 5 feet of you, you can take a Reaction to make one melee attack against that creature, using a weapon or an Unarmed Strike.",
+      "zdroj": "Path of the Berserker",
+      "uroven": 10
+     },
+     {
+      "nazev": "Relentless Rage",
+      "text": "Your Rage can keep you fighting despite grievous wounds. If you drop to 0 Hit Points while your Rage is active and don't die outright, you can make a DC 10 Constitution saving throw. If you succeed, y",
+      "zdroj": "Barbarian",
+      "uroven": 11
+     },
+     {
+      "nazev": "Giant Ancestry",
+      "text": "Vyber Cloud, Fire, Frost, Hill, Stone nebo Storm Giant ancestry. Účinek své volby můžeš použít tolikrát, kolik činí Proficiency Bonus; použití obnovíš po Long Rest. Přesné dosahy, kostky a záchranné h",
+      "zdroj": "species",
+      "uroven": 0
+     },
+     {
+      "nazev": "Large Form",
+      "text": "Od 5. úrovně můžeš Bonus Actionem změnit svou velikost na Large, pokud máš dost místa. Na 10 minut získáš Advantage na Strength checks a Speed se zvýší o 10 stop; můžeš účinek ukončit bez akce. Použit",
+      "zdroj": "species",
+      "uroven": 0
+     },
+     {
+      "nazev": "Powerful Build",
+      "text": "Máš Advantage na ability checks k ukončení stavu Grappled. Pro určení nosnosti se počítáš jako o jednu velikost větší.",
+      "zdroj": "species",
+      "uroven": 0
+     }
+    ],
+    "items": [
+     {
+      "nazev": "Greataxe „Hora“",
+      "qty": 1
+     },
+     {
+      "nazev": "Maul",
+      "qty": 1
+     },
+     {
+      "nazev": "4× Javelin",
+      "qty": 1
+     },
+     {
+      "nazev": "Explorer's Pack",
+      "qty": 1
+     },
+     {
+      "nazev": "Gaming Set (Dice)",
+      "qty": 1
+     },
+     {
+      "nazev": "Trofeje z ordenských výběrčích",
+      "qty": 1
+     }
+    ],
+    "heroicInspiration": false
+   },
+   {
+    "id": "rjzmpjlf",
+    "nazev": "Adult Brass Dragon",
+    "kind": "mon",
+    "side": "nepratele",
+    "s": 3,
+    "x": 13,
+    "y": 9,
+    "hp": 172,
+    "max": 172,
+    "tmp": 0,
+    "ac": 18,
+    "initB": 10,
+    "init": null,
+    "speed": 40,
+    "swim": 0,
+    "fly": 80,
+    "climb": 0,
+    "saves": {
+     "DEX": 5,
+     "WIS": 6
+    },
+    "mods": {
+     "STR": 6,
+     "DEX": 0,
+     "CON": 5,
+     "INT": 2,
+     "WIS": 1,
+     "CHA": 3
+    },
+    "pb": 5,
+    "odolnosti": [],
+    "imunity": [
+     "Fire"
+    ],
+    "zranitelnosti": [],
+    "imunity_stavu": [],
+    "smysly": [
+     "darkvision 120 ft",
+     "blindsight 60 ft"
+    ],
+    "dc": 16,
+    "casting": {
+     "ab": "CHA",
+     "dc": 16,
+     "atk": 8
+    },
+    "atk": [
+     {
+      "nazev": "Rend",
+      "kind": "feature",
+      "text": "Melee Attack Roll: +11, reach 10 ft. 17 (2d10 + 6) Slashing damage plus 4 (1d8) Fire damage.",
+      "n": 1,
+      "dmg": "2d10+6",
+      "typ": "Slashing",
+      "avg": 17,
+      "dmg2": "1d8",
+      "typ2": "Fire",
+      "bonus": 11,
+      "melee": true,
+      "reach": 10
+     },
+     {
+      "nazev": "Fire Breath (Recharge 5–6)",
+      "kind": "feature",
+      "text": "Dexterity Saving Throw: DC 18, each creature in a 60-foot-long, 5-foot-wide Line. Failure: 45 (10d8) Fire damage. Success: Half damage.",
+      "n": 1,
+      "rc": 5,
+      "dmg": "10d8",
+      "typ": "Fire",
+      "avg": 45,
+      "save": "DEX",
+      "dc": 18,
+      "half": true,
+      "area": {
+       "shape": "line",
+       "size": 60
+      },
+      "range": 0,
+      "self": true
+     },
+     {
+      "nazev": "Sleep Breath",
+      "kind": "feature",
+      "text": "Constitution Saving Throw: DC 18, each creature in a 60-foot Cone. Failure: The target has the Incapacitated condition until the end of its next turn, at which point it repeats the save. Second Failure The target has the Unconscious condition for 10 minutes. This effect ends for the target if it takes damage or a creature within 5 feet of it takes an action to wake it.",
+      "n": 1,
+      "save": "CON",
+      "dc": 18,
+      "half": false,
+      "area": {
+       "shape": "cone",
+       "size": 60
+      },
+      "range": 5,
+      "condOnHit": [
+       {
+        "n": "Incapacitated"
+       },
+       {
+        "n": "Unconscious"
+       }
+      ]
+     },
+     {
+      "nazev": "Blazing Light",
+      "kind": "feature",
+      "text": "The dragon uses Spellcasting to cast Scorching Ray.",
+      "n": 1,
+      "legendaryCost": 1
+     },
+     {
+      "nazev": "Pounce",
+      "kind": "feature",
+      "text": "The dragon moves up to half its Speed, and it makes one Rend attack.",
+      "n": 1,
+      "legendaryCost": 1
+     },
+     {
+      "nazev": "Scorching Sands",
+      "kind": "feature",
+      "text": "Dexterity Saving Throw: DC 16, one creature the dragon can see within 120 feet. Failure: 27 (6d8) Fire damage, and the target's Speed is halved until the end of its next turn. Failure or Success: The dragon can't take this action again until the start of its next turn.",
+      "n": 1,
+      "legendaryCost": 1,
+      "dmg": "6d8",
+      "typ": "Fire",
+      "avg": 27,
+      "save": "DEX",
+      "dc": 16,
+      "half": false,
+      "range": 120
+     }
+    ],
+    "kouzla": [
+     {
+      "nazev": "Detect Magic (1. úr.)",
+      "kouzlo": "Detect Magic",
+      "kind": "spell",
+      "lvl": 1,
+      "conc": true,
+      "ba": false,
+      "rea": false,
+      "ritual": true,
+      "text": "For the duration, you sense the presence of magical effects within 30 feet of yourself. If you sense such effects, you can take the Magic action to see a faint aura around any visible creature or object in the area that bears the magic, and if an effect was created by a spell, you learn the spell's school of magic.\nThe spell is blocked by 1 foot of stone, dirt, or wood; 1 inch of metal; or a thin sheet of lead.",
+      "durationRounds": 100,
+      "range": 0,
+      "utility": true,
+      "innate": true
+     },
+     {
+      "nazev": "Minor Illusion",
+      "kouzlo": "Minor Illusion",
+      "kind": "spell",
+      "lvl": 0,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "ritual": false,
+      "text": "You create a sound or an image of an object within range that lasts for the duration. See the descriptions below for the effects of each. The illusion ends if you cast this spell again.\nIf a creature takes a Study action to examine the sound or image, the creature can determine that it is an illusion with a successful Intelligence (Investigation) check against your spell save DC. If a creature discerns the illusion for what it is, the illusion becomes faint to the creature.\nSound. If you create a sound, its volume can range from a whisper to a scream. It can be your voice, someone else’s voice, a lion’s roar, a beating of drums, or any other sound you choose. The sound continues unabated throughout the duration, or you can make discrete sounds at different times before the spell ends.\nImage. If you create an image of an object—such as a chair, muddy footprints, or a small chest—it must be no larger than a 5-foot Cube. The image can’t create sound, light, smell, or any other sensory effect. Physical interaction with the image reveals it to be an illusion, since things can pass through it.",
+      "durationRounds": 10,
+      "range": 30,
+      "utility": true,
+      "innate": true
+     },
+     {
+      "nazev": "Scorching Ray (2. úr.)",
+      "kouzlo": "Scorching Ray",
+      "kind": "spell",
+      "lvl": 2,
+      "dmg": "2d6",
+      "typ": "Fire",
+      "n": 1,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "durationRounds": 0,
+      "text": "You hurl three fiery rays. You can hurl them at one target within range or at several. Make a ranged spell attack for each ray. On a hit, the target takes 2d6 Fire damage.\nUsing a Higher-Level Spell Slot. You create one additional ray for each spell slot level above 2.",
+      "range": 120,
+      "bonus": 8,
+      "innate": true
+     },
+     {
+      "nazev": "Shapechange",
+      "kouzlo": "Shapechange",
+      "kind": "spell",
+      "lvl": 9,
+      "text": "You shape-shift into another creature for the duration or until you take a Magic action to shape-shift into a different eligible form. The new form must be of a creature that has a Challenge Rating no higher than your level or Challenge Rating. You must have seen the sort of creature before, and it can't be a Construct or an Undead.\nWhen you cast the spell, you gain a number of Temporary Hit Points equal to the Hit Points of the first form into which you shape-shift. These Temporary Hit Points vanish if any remain when the spell ends.\nYour game statistics are replaced by the stat block of the chosen form, but you retain your creature type; alignment; personality; Intelligence, Wisdom, and Charisma scores; Hit Points; Hit Point Dice; proficiencies; and ability to communicate. If you have the Spellcasting feature, you retain it too.\nUpon shape-shifting, you determine whether your equipment drops to the ground or changes in size and shape to fit the new form while you're in it.",
+      "utility": true,
+      "innate": true
+     },
+     {
+      "nazev": "Speak with Animals (1. úr.)",
+      "kouzlo": "Speak with Animals",
+      "kind": "spell",
+      "lvl": 1,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "ritual": true,
+      "text": "For the duration, you can comprehend and verbally communicate with Beasts, and you can use any of the Influence action’s skill options with them.\nMost Beasts have little to say about topics that don’t pertain to survival or companionship, but at minimum, a Beast can give you information about nearby locations and monsters, including whatever it has perceived within the past day.",
+      "durationRounds": 100,
+      "range": 0,
+      "utility": true,
+      "innate": true
+     },
+     {
+      "nazev": "Detect Thoughts (2. úr.)",
+      "kouzlo": "Detect Thoughts",
+      "kind": "spell",
+      "lvl": 2,
+      "n": 1,
+      "conc": true,
+      "ba": false,
+      "rea": false,
+      "durationRounds": 10,
+      "text": "You activate one of the effects below. Until the spell ends, you can activate either effect as a Magic action on your later turns.\nSense Thoughts. You sense the presence of thoughts within 30 feet of yourself that belong to creatures that know languages or are telepathic. You don’t read the thoughts, but you know that a thinking creature is present.\nThe spell is blocked by 1 foot of stone, dirt, or wood; 1 inch of metal; or a thin sheet of lead.\nRead Thoughts. Target one creature you can see within 30 feet of yourself or one creature within 30 feet of yourself that you detected with the Sense Thoughts option. You learn what is most on the target’s mind right now. If the target doesn’t know any languages and isn’t telepathic, you learn nothing.\nAs a Magic action on your next turn, you can try to probe deeper into the target’s mind. If you probe deeper, the target makes a Wisdom saving throw. On a failed save, you discern the target’s reasoning, emotions, and something that looms large in its mind (such as a worry, love, or hate). On a successful save, the spell ends. Either way, the target knows that you are probing into its mind, and until you shift your attention away from the target’s mind, the target can take an action on its turn to make an Intelligence (Arcana) check against your spell save DC, ending the spell on a success.",
+      "range": 0,
+      "save": "WIS",
+      "dc": 16,
+      "half": false,
+      "innate": true,
+      "xd": 1,
+      "uses": "Detect Thoughts"
+     },
+     {
+      "nazev": "Control Weather (8. úr.)",
+      "kouzlo": "Control Weather",
+      "kind": "spell",
+      "lvl": 8,
+      "conc": true,
+      "ba": false,
+      "rea": false,
+      "ritual": false,
+      "text": "You take control of the weather within 5 miles of you for the duration. You must be outdoors to cast this spell, and it ends early if you go indoors.\nWhen you cast the spell, you change the current weather conditions, which are determined by the DM. You can change precipitation, temperature, and wind. It takes 1d4 × 10 minutes for the new conditions to take effect. Once they do so, you can change the conditions again. When the spell ends, the weather gradually returns to normal.\nWhen you change the weather conditions, find a current condition on the following tables and change its stage by one, up or down. When changing the wind, you can change its direction.\nPrecipitation\n | Stage\n | Condition\n | 1\n | Clear\n | 2\n | Light clouds\n | 3\n | Overcast or ground fog\n | 4\n | Rain, hail, or snow\n | 5\n | Torrential rain, driving hail, or blizzard\nTemperature\n | Stage\n | Condition\n | 1\n | Heat wave\n | 2\n | Hot\n | 3\n | Warm\n | 4\n | Cool\n | 5\n | Cold\n | 6\n | Freezing\nWind\n | Stage\n | Condition\n | 1\n | Calm\n | 2\n | Moderate wind\n | 3\n | Strong wind\n | 4\n | Gale\n | 5\n | Storm",
+      "durationRounds": 4800,
+      "range": 0,
+      "utility": true,
+      "innate": true,
+      "xd": 1,
+      "uses": "Control Weather"
+     }
+    ],
+    "cond": [],
+    "effects": [],
+    "conc": false,
+    "react": true,
+    "spent": {},
+    "legendary": {
+     "max": 3,
+     "used": 0,
+     "resist": {
+      "max": 3,
+      "used": 0
+     }
+    },
+    "slots": [],
+    "zdroje": [
+     {
+      "nazev": "Detect Thoughts",
+      "max": 1,
+      "used": 0,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Control Weather",
+      "max": 1,
+      "used": 0,
+      "obnova": "long"
+     }
+    ],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": false,
+    "xp": 10000,
+    "cr": "13",
+    "src": {
+     "srd": "Adult Brass Dragon",
+     "id": "bestiar:Adult Brass Dragon",
+     "edition": "2024",
+     "source": "SRD 5.2.1"
+    },
+    "typ": "dragon",
+    "velikost": "Huge",
+    "exhaustion": 0,
+    "rysy": [
+     {
+      "nazev": "Legendary Resistance (3/Day, or 4/Day in Lair)",
+      "text": "If the dragon fails a saving throw, it can choose to succeed instead."
+     }
+    ],
+    "multiattack": {
+     "text": "The dragon makes three Rend attacks. It can replace one attack with a use of (A) Sleep Breath or (B) Spellcasting to cast Scorching Ray.",
+     "attacks": [
+      {
+       "name": "Rend",
+       "count": 3
+      }
+     ]
+    },
+    "burrow": 30
+   },
+   {
+    "id": "g3ge53ce",
+    "nazev": "Adult Green Dragon",
+    "kind": "mon",
+    "side": "nepratele",
+    "s": 3,
+    "x": 25,
+    "y": 7,
+    "hp": 207,
+    "max": 207,
+    "tmp": 0,
+    "ac": 19,
+    "initB": 11,
+    "init": null,
+    "speed": 40,
+    "swim": 40,
+    "fly": 80,
+    "climb": 0,
+    "saves": {
+     "DEX": 6,
+     "WIS": 7
+    },
+    "mods": {
+     "STR": 6,
+     "DEX": 1,
+     "CON": 5,
+     "INT": 4,
+     "WIS": 2,
+     "CHA": 4
+    },
+    "pb": 5,
+    "odolnosti": [],
+    "imunity": [
+     "Poison"
+    ],
+    "zranitelnosti": [],
+    "imunity_stavu": [
+     "Poisoned"
+    ],
+    "smysly": [
+     "darkvision 120 ft",
+     "blindsight 60 ft"
+    ],
+    "dc": 17,
+    "casting": {
+     "ab": "CHA",
+     "dc": 17,
+     "atk": 9
+    },
+    "atk": [
+     {
+      "nazev": "Rend",
+      "kind": "feature",
+      "text": "Melee Attack Roll: +11, reach 10 ft. 15 (2d8 + 6) Slashing damage plus 7 (2d6) Poison damage.",
+      "n": 1,
+      "dmg": "2d8+6",
+      "typ": "Slashing",
+      "avg": 15,
+      "dmg2": "2d6",
+      "typ2": "Poison",
+      "bonus": 11,
+      "melee": true,
+      "reach": 10
+     },
+     {
+      "nazev": "Poison Breath (Recharge 5–6)",
+      "kind": "feature",
+      "text": "Constitution Saving Throw: DC 18, each creature in a 60-foot Cone. Failure: 56 (16d6) Poison damage. Success: Half damage.",
+      "n": 1,
+      "rc": 5,
+      "dmg": "16d6",
+      "typ": "Poison",
+      "avg": 56,
+      "save": "CON",
+      "dc": 18,
+      "half": true,
+      "area": {
+       "shape": "cone",
+       "size": 60
+      },
+      "range": 0,
+      "self": true
+     },
+     {
+      "nazev": "Mind Invasion",
+      "kind": "feature",
+      "text": "The dragon uses Spellcasting to cast Mind Spike (level 3 version).",
+      "n": 1,
+      "legendaryCost": 1
+     },
+     {
+      "nazev": "Noxious Miasma",
+      "kind": "feature",
+      "text": "Constitution Saving Throw: DC 17, each creature in a 20-foot-radius Sphere centered on a point the dragon can see within 90 feet. Failure: 7 (2d6) Poison damage, and the target takes a -2 penalty to AC until the end of its next turn. Failure or Success: The dragon can't take this action again until the start of its next turn.",
+      "n": 1,
+      "legendaryCost": 1,
+      "dmg": "2d6",
+      "typ": "Poison",
+      "avg": 7,
+      "save": "CON",
+      "dc": 17,
+      "half": false,
+      "area": {
+       "shape": "sphere",
+       "size": 20
+      },
+      "range": 90
+     },
+     {
+      "nazev": "Pounce",
+      "kind": "feature",
+      "text": "The dragon moves up to half its Speed, and it makes one Rend attack.",
+      "n": 1,
+      "legendaryCost": 1
+     }
+    ],
+    "kouzla": [
+     {
+      "nazev": "Detect Magic (1. úr.)",
+      "kouzlo": "Detect Magic",
+      "kind": "spell",
+      "lvl": 1,
+      "conc": true,
+      "ba": false,
+      "rea": false,
+      "ritual": true,
+      "text": "For the duration, you sense the presence of magical effects within 30 feet of yourself. If you sense such effects, you can take the Magic action to see a faint aura around any visible creature or object in the area that bears the magic, and if an effect was created by a spell, you learn the spell's school of magic.\nThe spell is blocked by 1 foot of stone, dirt, or wood; 1 inch of metal; or a thin sheet of lead.",
+      "durationRounds": 100,
+      "range": 0,
+      "utility": true,
+      "innate": true
+     },
+     {
+      "nazev": "Mind Spike (2. úr.)",
+      "kouzlo": "Mind Spike",
+      "kind": "spell",
+      "lvl": 2,
+      "dmg": "3d8",
+      "typ": "Psychic",
+      "n": 1,
+      "conc": true,
+      "ba": false,
+      "rea": false,
+      "durationRounds": 600,
+      "text": "You drive a spike of psionic energy into the mind of one creature you can see within range. The target makes a Wisdom saving throw, taking 3d8 Psychic damage on a failed save or half as much damage on a successful one. On a failed save, you also always know the target’s location until the spell ends, but only while the two of you are on the same plane of existence. While you have this knowledge, the target can’t become hidden from you, and if it has the Invisible condition, it gains no benefit from that condition against you.\nUsing a Higher-Level Spell Slot. The damage increases by 1d8 for each spell slot level above 2.",
+      "range": 120,
+      "save": "WIS",
+      "dc": 17,
+      "half": true,
+      "pozn": "+1d8/slot >2",
+      "upcast": {
+       "dice": "1d8",
+       "per": 2
+      },
+      "condOnHit": [
+       {
+        "n": "Invisible"
+       }
+      ],
+      "innate": true
+     },
+     {
+      "nazev": "Geas (5. úr.)",
+      "kouzlo": "Geas",
+      "kind": "spell",
+      "lvl": 5,
+      "dmg": "5d10",
+      "typ": "Psychic",
+      "n": 1,
+      "conc": false,
+      "ba": false,
+      "rea": false,
+      "text": "You give a verbal command to a creature that you can see within range, ordering it to carry out some service or refrain from an action or a course of activity as you decide. The target must succeed on a Wisdom saving throw or have the Charmed condition for the duration. The target automatically succeeds if it can’t understand your command.\nWhile Charmed, the creature takes 5d10 Psychic damage if it acts in a manner directly counter to your command. It takes this damage no more than once each day.\nYou can issue any command you choose, short of an activity that would result in certain death. Should you issue a suicidal command, the spell ends.\nA Remove Curse, Greater Restoration, or Wish spell ends this spell.\nUsing a Higher-Level Spell Slot. If you use a level 7 or 8 spell slot, the duration is 365 days. If you use a level 9 spell slot, the spell lasts until it is ended by one of the spells mentioned above.",
+      "range": 60,
+      "save": "WIS",
+      "dc": 17,
+      "half": false,
+      "condOnHit": [
+       {
+        "n": "Charmed"
+       }
+      ],
+      "innate": true,
+      "xd": 1,
+      "uses": "Geas"
+     }
+    ],
+    "cond": [],
+    "effects": [],
+    "conc": false,
+    "react": true,
+    "spent": {},
+    "legendary": {
+     "max": 3,
+     "used": 0,
+     "resist": {
+      "max": 3,
+      "used": 0
+     }
+    },
+    "slots": [],
+    "zdroje": [
+     {
+      "nazev": "Geas",
+      "max": 1,
+      "used": 0,
+      "obnova": "long"
+     }
+    ],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": false,
+    "xp": 13000,
+    "cr": "15",
+    "src": {
+     "srd": "Adult Green Dragon",
+     "id": "bestiar:Adult Green Dragon",
+     "edition": "2024",
+     "source": "SRD 5.2.1"
+    },
+    "typ": "dragon",
+    "velikost": "Huge",
+    "exhaustion": 0,
+    "rysy": [
+     {
+      "nazev": "Amphibious",
+      "text": "The dragon can breathe air and water."
+     },
+     {
+      "nazev": "Legendary Resistance (3/Day, or 4/Day in Lair)",
+      "text": "If the dragon fails a saving throw, it can choose to succeed instead."
+     }
+    ],
+    "multiattack": {
+     "text": "The dragon makes three Rend attacks. It can replace one attack with a use of Spellcasting to cast Mind Spike (level 3 version).",
+     "attacks": [
+      {
+       "name": "Rend",
+       "count": 3
+      }
+     ]
+    },
+    "burrow": 0
+   }
+  ],
+  "ord": [
+   "t0bkt6wg",
+   "rjzmpjlf",
+   "g3ge53ce"
+  ],
   "turn": -1,
   "round": 0,
   "log": [
+   {
+    "k": 0,
+    "c": "20:28",
+    "kdo": "Adult Brass Dragon",
+    "typ": "move",
+    "t": "Adult Brass Dragon → (13,9) (volný přesun)"
+   },
+   {
+    "k": 0,
+    "c": "20:28",
+    "kdo": "Adult Brass Dragon",
+    "typ": "move",
+    "t": "Adult Brass Dragon → (14,9) (volný přesun)"
+   },
+   {
+    "k": 0,
+    "c": "20:27",
+    "kdo": "Aettar Szkunzi",
+    "typ": "move",
+    "t": "Aettar Szkunzi → (11,12) (volný přesun)"
+   },
+   {
+    "k": 0,
+    "c": "20:27",
+    "kdo": "Adult Brass Dragon",
+    "typ": "move",
+    "t": "Adult Brass Dragon → (12,11) (volný přesun)"
+   },
+   {
+    "k": 0,
+    "c": "20:27",
+    "kdo": "Aettar Szkunzi",
+    "typ": "move",
+    "t": "Aettar Szkunzi → (9,11) (volný přesun)"
+   },
+   {
+    "k": 0,
+    "c": "20:22",
+    "kdo": "Aettar Szkunzi",
+    "typ": "move",
+    "t": "Aettar Szkunzi → (14,9) (volný přesun)"
+   },
+   {
+    "k": 0,
+    "c": "20:22",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Adult Green Dragon přidán do boje"
+   },
+   {
+    "k": 0,
+    "c": "20:22",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Adult Brass Dragon přidán do boje"
+   },
+   {
+    "k": 0,
+    "c": "20:22",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Aettar Szkunzi přidán do boje"
+   },
+   {
+    "k": 0,
+    "c": "20:21",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Režim: Volný — bez pravidel"
+   },
+   {
+    "k": 0,
+    "c": "20:21",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Režim: Pravidla"
+   },
    {
     "k": 0,
     "c": "18:25",
@@ -39,7 +974,44 @@
     "t": "Režim: Volný — bez pravidel"
    }
   ],
-  "eco": {},
+  "eco": {
+   "t0bkt6wg": {
+    "a": 0,
+    "b": 0,
+    "r": 0,
+    "moved": 0,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   },
+   "rjzmpjlf": {
+    "a": 0,
+    "b": 0,
+    "r": 0,
+    "moved": 0,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   },
+   "g3ge53ce": {
+    "a": 0,
+    "b": 0,
+    "r": 0,
+    "moved": 0,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   }
+  },
   "zones": [],
   "fx": [],
   "privateSourceIds": [],
