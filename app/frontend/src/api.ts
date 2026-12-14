@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { noteBuild } from "./buildVersion";
 import type { MeResponse, NavSection, PageData, SearchResult, User } from "./types";
 
 let csrf = "";
@@ -29,6 +30,7 @@ export async function api<T = unknown>(
     body: body ? JSON.stringify(body) : undefined,
     credentials: "same-origin",
   });
+  noteBuild(r.headers.get("X-Montelien-Build"));
   const text = await r.text();
   let data: unknown = {};
   try {

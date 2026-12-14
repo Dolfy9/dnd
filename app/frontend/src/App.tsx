@@ -32,6 +32,19 @@ import Obsah from "./pages/Obsah";
 import Prirucka, { PriruckaRedirect } from "./pages/Prirucka";
 import ObrazovkaPage from "./features/obrazovka/ObrazovkaPage";
 import ObrazovkaOvladani from "./features/obrazovka/OvladaniPage";
+import { runFlush, useBuildStatus, useBuildWatcher } from "./buildVersion";
+
+function BuildBanner() {
+  useBuildWatcher();
+  const st = useBuildStatus();
+  if (st !== "different") return null;
+  return (
+    <div className="build-banner" role="status">
+      Je k dispozici nová verze Montelienu
+      <button onClick={() => { void runFlush().then(() => location.reload()); }}>Obnovit</button>
+    </div>
+  );
+}
 
 function BojGuard() {
   const [sp] = useSearchParams();
@@ -98,6 +111,7 @@ export default function App() {
       <MusicPlayer />
       <Toaster />
       <ConfirmHost />
+      <BuildBanner />
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/boj/mapa/:id" element={editor ? <EditorErrorBoundary key={loc.pathname}><EditorPage /></EditorErrorBoundary> : <BattleMapViewer />} />
