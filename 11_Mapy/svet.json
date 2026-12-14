@@ -1692,7 +1692,8 @@
    "typ": "vinice",
    "x": 1205,
    "y": 893,
-   "vrstva": "ilustrace"
+   "vrstva": "ilustrace",
+   "m": 0.7
   },
   {
    "id": "6e18c83c-e34e-4da8-bc52-7c6dc8bbb8f2",
@@ -4815,21 +4816,24 @@
    "typ": "vinice",
    "x": 1224,
    "y": 894,
-   "vrstva": "ilustrace"
+   "vrstva": "ilustrace",
+   "m": 0.7
   },
   {
    "id": "7c8b3751-7612-4a43-8249-e07890e537a4",
    "typ": "vinice",
    "x": 1200,
    "y": 908,
-   "vrstva": "ilustrace"
+   "vrstva": "ilustrace",
+   "m": 0.7
   },
   {
    "id": "761cb9e7-6517-486a-b9f0-83749ede7f3a",
    "typ": "vinice",
    "x": 1206,
    "y": 916,
-   "vrstva": "ilustrace"
+   "vrstva": "ilustrace",
+   "m": 0.7
   },
   {
    "id": "b9fe3b4c-c6af-49eb-8248-e867872de5ac",
@@ -7883,6 +7887,24 @@
    },
    "m": 0.7,
    "id": "c0071a16-941e-47f4-ba11-8da42c921fb6"
+  },
+  {
+   "typ": "hora_f",
+   "x": 1073,
+   "y": 920,
+   "rot": 0,
+   "zrcadlo": true,
+   "puvodniSprite": {
+    "klic": "hora_f:1073.654422:919.3473599999998:0",
+    "sirka": 30.957479810484216,
+    "minNaObrazovce": 0,
+    "kotva": [
+     0.5,
+     1
+    ],
+    "tmavy": false
+   },
+   "id": "3c1698f8-07fd-4ba0-ba55-3dfffaea03a4"
   }
  ],
  "cesty": [
