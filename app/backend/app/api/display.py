@@ -5,6 +5,7 @@ bez ohledu na roli volajícího (boj přes player_view, stránka přes player_bo
 Ovládání (PUT/PATCH/POST/DELETE) je jen pro editory.
 """
 import re
+import time
 import unicodedata
 from typing import Literal, Optional
 
@@ -160,11 +161,20 @@ def _resolved(sid: str, c: Content, u: dict | None) -> dict:
     return {}
 
 
+def _camera_age(content: Content) -> float | None:
+    """Sekundy od poslední kamery PJ pro promítaný boj; None = žádný signál."""
+    if content.mode not in ("boj", "iniciativa") or not content.battle_id:
+        return None
+    ts = last_camera_at.get(content.battle_id)
+    return round(time.time() - ts, 1) if ts else None
+
+
 def _screen_out(r, resolved: dict | None = None) -> dict:
     content = Content(**db.jload(r["content"]))
     out = {"id": r["id"], "name": r["name"], "version": r["version"],
            "content": content.model_dump(),
-           "connected": hub.count(f"display:{r['id']}")}
+           "connected": hub.count(f"display:{r['id']}"),
+           "camera_age": _camera_age(content)}
     if resolved is not None:
         out["resolved"] = resolved
     return out
@@ -273,6 +283,7 @@ async def battle_changed(bid: str, version: int) -> None:
 # ---------- kamera PJ → displeje ----------
 
 last_camera: dict[str, dict] = {}
+last_camera_at: dict[str, float] = {}  # battle_id → čas posledního cam (epoch s)
 _cam_sids: dict[str, set[str]] | None = None  # battle_id → {sid} pro options.camera=="pj"
 
 BID_RE = re.compile(r"^[a-zA-Z0-9_-]{1,60}$")
@@ -309,6 +320,7 @@ async def handle_camera(bid: str, rect: dict) -> bool:
         return False
     rect = {"cx": cx, "cy": cy, "w": w, "h": h}
     last_camera[bid] = rect
+    last_camera_at[bid] = time.time()
     for sid in _cam_sids_map().get(bid, ()):
         await hub.broadcast(f"display:{sid}", "camera", {"battle": bid, "rect": rect})
     return True

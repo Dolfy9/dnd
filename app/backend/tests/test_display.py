@@ -342,3 +342,25 @@ def test_camera_relay_routing_and_validation(editor, monkeypatch):
     editor.delete(f"/api/battles/{bid2}")
     editor.delete(f"/api/display/{other}")
     d.last_camera.clear()
+
+
+def test_camera_age_in_screen_out(editor):
+    """GET /api/display/{sid} hlásí stáří kamery PJ pro promítaný boj."""
+    from app.api import display as d
+    bid = _mk_battle(editor, "Age Battle")
+    _put(editor, {"mode": "boj", "battle_id": bid, "options": {"camera": "pj"}})
+    d.last_camera_at.pop(bid, None)
+    assert editor.get("/api/display/hlavni").json()["camera_age"] is None
+    asyncio.run(d.handle_camera(bid, {"cx": 1, "cy": 2, "w": 10, "h": 10}))
+    age = editor.get("/api/display/hlavni").json()["camera_age"]
+    assert age is not None and 0 <= age < 5
+    editor.delete(f"/api/battles/{bid}")
+    d.last_camera.clear(); d.last_camera_at.clear()
+
+
+def test_build_header_and_endpoint(editor):
+    """Odpovědi /api/* nesou X-Montelien-Build; /api/build vrací stejné id."""
+    r = editor.get("/api/health")
+    assert r.headers.get("x-montelien-build")
+    b = editor.get("/api/build").json()["build"]
+    assert b == r.headers["x-montelien-build"] and len(b) >= 3
