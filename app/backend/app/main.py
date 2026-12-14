@@ -5,6 +5,7 @@ Produkce: v Dockeru na :8000, frontend build se servíruje z app/static.
 """
 import asyncio
 import contextlib
+import hashlib
 import logging
 import mimetypes
 import re
@@ -25,9 +26,26 @@ log = logging.getLogger("montelien")
 
 STATIC = Path(__file__).resolve().parent / "static"
 
+# ID aktuálního frontend buildu — klient si pozná zastaralé JS a nabídne reload.
+_build = {"id": "dev", "mtime": -1.0}
+
+
+def build_id() -> str:
+    idx = STATIC / "index.html"
+    try:
+        mt = idx.stat().st_mtime
+    except OSError:
+        return "dev"
+    if mt != _build["mtime"]:
+        m = re.search(r'/assets/(index-[^"/]+\.js)', idx.read_text(encoding="utf-8"))
+        _build["id"] = m.group(1) if m else hashlib.sha1(idx.read_bytes()).hexdigest()[:12]
+        _build["mtime"] = mt
+    return _build["id"]
+
 
 @contextlib.asynccontextmanager
 async def lifespan(app: FastAPI):
+    build_id()
     seed.run()
     loop = asyncio.get_running_loop()
     watchers.start(loop)
@@ -36,6 +54,33 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Montelien", lifespan=lifespan)
+
+
+class BuildHeaderMiddleware:
+    """Přidá X-Montelien-Build k /api/* odpovědím a po každém HTTP požadavku uvolní
+    zanechanou transakci na sdíleném spojení event-loop vlákna (jinak by trvale
+    blokovala zápisy: database is locked). Čisté ASGI – nemění tělo ani Content-Length."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        api = scope["path"].startswith("/api/")
+
+        async def send_with_header(message):
+            if api and message["type"] == "http.response.start":
+                message.setdefault("headers", []).append((b"x-montelien-build", build_id().encode()))
+            await send(message)
+
+        try:
+            await self.app(scope, receive, send_with_header)
+        finally:
+            try:
+                db.connect().rollback()
+            except Exception:
+                pass
 
 
 class AtlasGZipMiddleware(GZipMiddleware):
@@ -66,6 +111,7 @@ class AtlasGZipMiddleware(GZipMiddleware):
 
 
 app.add_middleware(AtlasGZipMiddleware, minimum_size=1024, compresslevel=4)
+app.add_middleware(BuildHeaderMiddleware)
 for r in routers:
     app.include_router(r)
 
@@ -142,6 +188,11 @@ async def repo_file(path: str, u: dict | None = Depends(security.optional)):
 @app.get("/api/health")
 def health():
     return {"ok": True, "name": "Montelien"}
+
+
+@app.get("/api/build")
+def build():
+    return {"build": build_id()}
 
 
 # --- frontend build (produkce) ---
