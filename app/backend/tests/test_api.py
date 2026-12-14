@@ -311,3 +311,33 @@ def test_prune_stale_rows():
     assert importer.prune_stale() >= 1
     assert not con.execute("SELECT 1 FROM pages WHERE path=?", (fake,)).fetchone()
     assert not con.execute("SELECT 1 FROM entities WHERE path=?", (fake,)).fetchone()
+
+
+def test_upload_unique_does_not_overwrite(client_editor, tmp_repo):
+    """unique=1: kolize jména s jiným obsahem → -2, -3, …; stejný obsah → reuse."""
+    d = "06_Knihy_a_Dokumenty/obrazky"
+    r1 = client_editor.post("/api/media/upload", params={"dir": d, "unique": "1"},
+                            files={"file": ("handout.png", io.BytesIO(b"AAA"), "image/png")})
+    assert r1.status_code == 200, r1.text
+    p1 = r1.json()["path"]
+    r2 = client_editor.post("/api/media/upload", params={"dir": d, "unique": "1"},
+                            files={"file": ("handout.png", io.BytesIO(b"BBB"), "image/png")})
+    assert r2.status_code == 200, r2.text
+    p2 = r2.json()["path"]
+    assert p2 != p1 and "-2.png" in p2
+    # původní soubor zůstal beze změny
+    assert (tmp_repo / p1).read_bytes() == b"AAA"
+    assert (tmp_repo / p2).read_bytes() == b"BBB"
+    # třetí obsah → -3
+    r3 = client_editor.post("/api/media/upload", params={"dir": d, "unique": "1"},
+                            files={"file": ("handout.png", io.BytesIO(b"CCC"), "image/png")})
+    assert "-3.png" in r3.json()["path"]
+    # stejný obsah → stejné jméno
+    r4 = client_editor.post("/api/media/upload", params={"dir": d, "unique": "1"},
+                            files={"file": ("handout.png", io.BytesIO(b"AAA"), "image/png")})
+    assert r4.json()["path"] == p1
+    # bez unique → přepíše (výchozí chování)
+    r5 = client_editor.post("/api/media/upload", params={"dir": d},
+                            files={"file": ("handout.png", io.BytesIO(b"ZZZ"), "image/png")})
+    assert r5.json()["path"] == p1
+    assert (tmp_repo / p1).read_bytes() == b"ZZZ"

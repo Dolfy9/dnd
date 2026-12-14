@@ -19,6 +19,7 @@ IMG_DIRS = ("04_Postavy/obrazky", "13_Druhy/obrazky", "14_Povolani/obrazky",
 
 @router.post("/upload")
 async def upload(file: UploadFile, dir: str = "04_Postavy/obrazky",
+                 unique: bool = False,
                  u: dict = Depends(security.require("editor"))):
     dir = dir.strip("/")
     if dir not in IMG_DIRS and not dir.endswith("/obrazky"):
@@ -33,6 +34,13 @@ async def upload(file: UploadFile, dir: str = "04_Postavy/obrazky",
     target = (ROOT / dir / name).resolve()
     if target.parent != (ROOT / dir).resolve():
         raise HTTPException(400, "neplatný název souboru")
+    if unique:
+        # nepřepisovat existující soubor s jiným obsahem: name-2.ext, name-3.ext, …
+        stem, suffix = target.stem, target.suffix
+        n = 2
+        while target.is_file() and target.read_bytes() != data:
+            target = target.with_name(f"{stem}-{n}{suffix}")
+            n += 1
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(data)
     if (target.is_relative_to(ROOT / "13_Druhy" / "obrazky")
