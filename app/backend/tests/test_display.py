@@ -305,3 +305,40 @@ def test_preview_subscriptions_not_counted():
     assert any('"presence"' in m and '"connected": 0' in m for m in prev.sent)
     asyncio.run(h.disconnect(prev))
     assert h.count("display:hlavni") == 0
+
+
+def test_camera_relay_routing_and_validation(editor, monkeypatch):
+    """Editorova kamera → jen obrazovky promítající ten boj v režimu 'pj'; nevalidní rect ignorováno."""
+    from app.api import display as d
+    bid, bid2 = _mk_battle(editor, "Cam Battle"), _mk_battle(editor, "Cam Battle 2")
+    _put(editor, {"mode": "boj", "battle_id": bid, "options": {"camera": "pj"}})
+    editor.post("/api/display", json={"name": "Druha"})
+    other = next(s["id"] for s in editor.get("/api/display").json()["screens"] if s["id"] != "hlavni")
+    _put(editor, {"mode": "boj", "battle_id": bid, "options": {"camera": "cela"}}, sid=other)
+    sent = []
+    async def fake(channel, event, data):
+        sent.append((channel, event, data))
+    monkeypatch.setattr(hub, "broadcast", fake)
+    rect = {"cx": 10.5, "cy": 7.5, "w": 30, "h": 20}
+    assert asyncio.run(d.handle_camera(bid, rect)) is True
+    assert sent == [("display:hlavni", "camera", {"battle": bid, "rect": rect})]
+    assert d.last_camera[bid] == rect
+    # nevalidní rect → ignorováno, last_camera zůstane
+    assert asyncio.run(d.handle_camera(bid, {"cx": 0, "cy": 0, "w": -5, "h": 10})) is False
+    for bad in ({"cx": "x", "cy": 0, "w": 1, "h": 1}, {"cx": 0}, "neco", None):
+        assert asyncio.run(d.handle_camera(bid, bad)) is False
+    assert asyncio.run(d.handle_camera("../path", rect)) is False
+    assert d.last_camera[bid] == rect
+    # /battle vrací poslední kameru
+    b = editor.get("/api/display/hlavni/battle").json()
+    assert b["camera"] == rect
+    # jiná obrazovka (cela) nic nedostala; cache po PUT aktualizovaná
+    sent.clear()
+    _put(editor, {"mode": "boj", "battle_id": bid2, "options": {"camera": "pj"}}, sid=other)
+    asyncio.run(d.handle_camera(bid2, rect))
+    assert sent[-1] == (f"display:{other}", "camera", {"battle": bid2, "rect": rect})
+    assert not any(s[0] == "display:hlavni" and s[1] == "camera" for s in sent)
+    editor.delete(f"/api/battles/{bid}")
+    editor.delete(f"/api/battles/{bid2}")
+    editor.delete(f"/api/display/{other}")
+    d.last_camera.clear()

@@ -82,6 +82,13 @@ async def websocket(ws: WebSocket):
     try:
         while True:
             msg = await ws.receive_json()
+            if msg.get("op") == "cam":
+                # předání kamery PJ → promítané obrazovky (jen editor)
+                if editor:
+                    from .api import display as _display
+                    await _display.handle_camera(str(msg.get("battle", ""))[:60],
+                                                 msg.get("rect") or {})
+                continue
             if msg.get("op") not in ("sub", "unsub"):
                 continue
             ch = str(msg.get("channel", ""))[:100]

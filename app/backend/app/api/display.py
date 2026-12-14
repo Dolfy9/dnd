@@ -29,7 +29,7 @@ DEFAULT_SID = "hlavni"
 class Options(BaseModel):
     model_config = ConfigDict(extra="forbid")
     layout: Literal["vpravo", "dole"] = "vpravo"
-    camera: Literal["cela", "tah"] = "tah"
+    camera: Literal["pj", "tah", "cela"] = "pj"
     names: bool = True
     kenburns: bool = False
 
@@ -202,6 +202,7 @@ def delete_screen(sid: str, u: dict = Depends(security.require("editor"))):
     _row(sid)
     db.connect().execute("DELETE FROM display_screens WHERE id=?", (sid,))
     db.connect().commit()
+    invalidate_cam_cache()
     db.audit(u["login"], "display.delete", sid)
     return {"ok": True}
 
@@ -224,7 +225,8 @@ def get_battle(sid: str, u: dict = Depends(security.user)):
     if not b:
         raise HTTPException(404, "boj nenalezen")
     state = battles_mod.player_view(db.jload(b["state"]), None)
-    return {"id": b["id"], "name": b["name"], "version": b["version"], "state": state}
+    return {"id": b["id"], "name": b["name"], "version": b["version"], "state": state,
+            "camera": last_camera.get(b["id"])}
 
 
 async def _save(sid: str, c: Content, u: dict, action: str, validate: bool = True):
@@ -235,6 +237,7 @@ async def _save(sid: str, c: Content, u: dict, action: str, validate: bool = Tru
                 (db.jdump(c.model_dump()), db.now(), sid))
     con.commit()
     version = con.execute("SELECT version FROM display_screens WHERE id=?", (sid,)).fetchone()["version"]
+    invalidate_cam_cache()
     await hub.broadcast(f"display:{sid}", "state", {"version": version})
     db.audit(u["login"], action, sid, c.mode)
     return {"ok": True, "version": version}
@@ -265,3 +268,47 @@ async def battle_changed(bid: str, version: int) -> None:
         c = db.jload(r["content"])
         if c.get("battle_id") == bid and c.get("mode") in ("boj", "iniciativa"):
             await hub.broadcast(f"display:{r['id']}", "battle", {"version": version})
+
+
+# ---------- kamera PJ → displeje ----------
+
+last_camera: dict[str, dict] = {}
+_cam_sids: dict[str, set[str]] | None = None  # battle_id → {sid} pro options.camera=="pj"
+
+BID_RE = re.compile(r"^[a-zA-Z0-9_-]{1,60}$")
+
+
+def _cam_sids_map() -> dict[str, set[str]]:
+    """Lazy mapa boj → obrazovky v režimu 'Podle PJ'. Zinvaliduje se při zápisu/smazání obrazovky."""
+    global _cam_sids
+    if _cam_sids is None:
+        _cam_sids = {}
+        for r in db.connect().execute("SELECT id,content FROM display_screens").fetchall():
+            c = db.jload(r["content"])
+            if (c.get("battle_id") and c.get("mode") in ("boj", "iniciativa")
+                    and (c.get("options") or {}).get("camera") == "pj"):
+                _cam_sids.setdefault(c["battle_id"], set()).add(r["id"])
+    return _cam_sids
+
+
+def invalidate_cam_cache() -> None:
+    global _cam_sids
+    _cam_sids = None
+
+
+async def handle_camera(bid: str, rect: dict) -> bool:
+    """WS op 'cam' od editora: validace, paměť, fan-out na obrazovky v režimu pj."""
+    if not BID_RE.match(str(bid)):
+        return False
+    try:
+        cx, cy, w, h = (float(rect[k]) for k in ("cx", "cy", "w", "h"))
+    except (KeyError, TypeError, ValueError):
+        return False
+    import math
+    if not all(math.isfinite(v) for v in (cx, cy, w, h)) or not (0 < w <= 10000) or not (0 < h <= 10000):
+        return False
+    rect = {"cx": cx, "cy": cy, "w": w, "h": h}
+    last_camera[bid] = rect
+    for sid in _cam_sids_map().get(bid, ()):
+        await hub.broadcast(f"display:{sid}", "camera", {"battle": bid, "rect": rect})
+    return True

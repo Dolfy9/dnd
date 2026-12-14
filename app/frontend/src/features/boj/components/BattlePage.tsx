@@ -57,6 +57,7 @@ import { difficulty } from "../rules/encounter";
 import { resourceAction } from "../rules/resources";
 import { MousePointer2, Ruler, MapPin, Users, Eraser, ScrollText, ShieldQuestion, X, Sparkles, Globe2, HelpCircle, Settings, Type, PanelRightClose, PanelRightOpen, MoreHorizontal , Maximize, PenLine, Eye, MonitorUp} from "lucide-react";
 import { projectToScreen } from "../../obrazovka/api";
+import { useCameraRelay } from "../state/useCameraRelay";
 import { queryClient } from "../../../queryClient";
 
 type Panel = "akce" | "efekty" | "prostredi" | "inspektor" | "log" | "encounter";
@@ -66,6 +67,7 @@ export default function BattlePage() {
   const bid = params.get("boj") || "";
   const { user, previewPlayer } = useApp();
   const dm = isEditor(user) && !previewPlayer;
+  const camRelay = useCameraRelay(bid, isEditor(user)); // relay běží i v náhledu hráče
   const b = useBattle(bid, dm);
   const realPlayer = user?.role === "player";
   const intents = useIntents(bid, !!user && !previewPlayer, dm);
@@ -613,6 +615,7 @@ export default function BattlePage() {
             paintTile={paintTile} fogMode={fogMode}
             targeting={targeting} zonePlace={zonePlace} moveAtk={moveAtk?.plan}
             hoverAtk={hoverAtk} names={names} followTurn={settingsOf(S).pohyb.sledujTah !== false}
+            onCamera={camRelay}
             onCancelMode={cancelMode}
             fx={b.newFx} onFxDone={b.markFx}
             onHoverToken={setHoverToken}
