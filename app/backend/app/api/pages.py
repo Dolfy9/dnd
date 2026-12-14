@@ -420,6 +420,7 @@ def nav(u: dict | None = Depends(security.optional)):
         {"id": "sablony", "title": "Šablony", "url": "/p/_Sablony", "children": items("_Sablony"), "type": "group"},
         {"id": "graf", "title": "Graf vazeb", "url": "/graf", "type": "tool"},
         {"id": "heraldika", "title": "Heraldika", "url": "/heraldika", "type": "tool"},
+        {"id": "obrazovka", "title": "Obrazovka hráčů", "url": "/obrazovka-ovladani", "type": "tool"},
     ]
     if u and u["role"] == "admin":
         sprava += [
