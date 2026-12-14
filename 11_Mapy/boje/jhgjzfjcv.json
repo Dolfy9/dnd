@@ -9,7 +9,7 @@
  "sezeni": "",
  "mapa": "epic-octowerin-zlaty-kanec",
  "vytvoreno": "2026-12-05T22:23:56",
- "upraveno": "2026-12-14T21:19:33",
+ "upraveno": "2026-12-14T23:26:30",
  "stav_boje": {
   "lights": [
    {
@@ -546,7 +546,11 @@
       }
      ]
     },
-    "burrow": 0
+    "burrow": 0,
+    "startPos": [
+     24,
+     19
+    ]
    },
    {
     "id": "ye7yco0c",
@@ -556,7 +560,7 @@
     "s": 1,
     "x": 27,
     "y": 17,
-    "hp": 138,
+    "hp": 81,
     "max": 170,
     "tmp": 0,
     "ac": 17,
@@ -946,7 +950,7 @@
     "cond": [],
     "effects": [],
     "conc": false,
-    "react": false,
+    "react": true,
     "spent": {},
     "slots": [],
     "zdroje": [
@@ -971,7 +975,7 @@
      {
       "nazev": "Mind Blank",
       "max": 1,
-      "used": 0,
+      "used": 1,
       "obnova": "long"
      },
      {
@@ -1030,7 +1034,11 @@
       }
      ]
     },
-    "burrow": 0
+    "burrow": 0,
+    "startPos": [
+     27,
+     17
+    ]
    },
    {
     "id": "blzksiw8",
@@ -1117,9 +1125,75 @@
    "ye7yco0c",
    "blzksiw8"
   ],
-  "turn": 2,
-  "round": 0,
+  "turn": 1,
+  "round": 1,
   "log": [
+   {
+    "k": 1,
+    "c": "23:26",
+    "kdo": "Archmage",
+    "typ": "system",
+    "t": "Archmage seslal Mind Blank (8. slot)",
+    "detail": "Until the spell ends, one willing creature you touch has Immunity to Psychic damage and the Charmed condition. The target is also unaffected by anything that would sense its emotions or alignment, read its thoughts, or magically detect its location, and no spell - not even Wish - can gather information about the target, observe it remotely, or control its mind."
+   },
+   {
+    "k": 1,
+    "c": "23:26",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Konec tahu Archmage — okno pro legendární akce; Další pokračuje"
+   },
+   {
+    "k": 1,
+    "c": "23:26",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Archmage je na tahu"
+   },
+   {
+    "k": 1,
+    "c": "23:25",
+    "kdo": "Adult Bronze Dragon",
+    "typ": "attack",
+    "t": "Adult Bronze Dragon: Lightning Breath (Recharge 5–6) (Adult Bronze Dragon, Archmage)"
+   },
+   {
+    "k": 1,
+    "c": "23:25",
+    "kdo": "Archmage",
+    "typ": "save",
+    "t": "Archmage: DEX save 13+4 vs DC 19 → neúspěch",
+    "detail": "d20:13"
+   },
+   {
+    "k": 1,
+    "c": "23:25",
+    "kdo": "Adult Bronze Dragon",
+    "typ": "system",
+    "t": "Immune (Lightning)"
+   },
+   {
+    "k": 1,
+    "c": "23:25",
+    "kdo": "Adult Bronze Dragon",
+    "typ": "save",
+    "t": "Adult Bronze Dragon: DEX save 6+5 vs DC 19 → neúspěch",
+    "detail": "d20:6"
+   },
+   {
+    "k": 1,
+    "c": "23:23",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Adult Bronze Dragon je na tahu (kolo 1)"
+   },
+   {
+    "k": 0,
+    "c": "23:23",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Konec tahu Commoner — okno pro legendární akce; Další pokračuje"
+   },
    {
     "k": 0,
     "c": "21:19",
@@ -1402,7 +1476,7 @@
   ],
   "eco": {
    "0zke3hsq": {
-    "a": 0,
+    "a": 1,
     "b": 0,
     "r": 0,
     "moved": 0,
@@ -1415,8 +1489,8 @@
    },
    "ye7yco0c": {
     "a": 1,
-    "b": 1,
-    "r": 1,
+    "b": 0,
+    "r": 0,
     "moved": 0,
     "objInt": 0,
     "spell": 0,
@@ -1456,7 +1530,7 @@
     "conc": "Web",
     "duration": {
      "kind": "rounds",
-     "rounds": 599
+     "rounds": 598
     },
     "trigger": {
      "on": "enter",
@@ -1556,6 +1630,43 @@
      ]
     },
     "text": "Counterspell (3. úr.)"
+   },
+   {
+    "id": "l01jt3tf",
+    "typ": "aoe",
+    "area": {
+     "shape": "line",
+     "size": 90,
+     "anchor": [
+      24,
+      19
+     ],
+     "dir": -33.690067525979785
+    },
+    "dmgType": "Lightning",
+    "text": "Lightning Breath (Recharge 5–6)"
+   },
+   {
+    "id": "qi50go6s",
+    "typ": "dmg",
+    "to": [
+     24,
+     19
+    ],
+    "text": "0",
+    "dmgType": "Lightning",
+    "tokenId": "0zke3hsq"
+   },
+   {
+    "id": "q645kzqg",
+    "typ": "dmg",
+    "to": [
+     27,
+     17
+    ],
+    "text": "57",
+    "dmgType": "Lightning",
+    "tokenId": "ye7yco0c"
    }
   ],
   "privateSourceIds": [],
@@ -1582,11 +1693,17 @@
    "22,12": "o",
    "19,13": "o"
   },
-  "turnMsgs": [],
+  "turnMsgs": [
+   "Konec tahu Archmage — okno pro legendární akce; Další pokračuje"
+  ],
   "pocasi": {
    "typ": "bourka",
    "sila": 0.32,
    "vitr": 112
+  },
+  "legendaryWindow": {
+   "actorId": "ye7yco0c",
+   "usedBy": []
   }
  }
 }
