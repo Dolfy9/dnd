@@ -9,17 +9,42 @@
  "sezeni": "",
  "mapa": "orden-prusmyk",
  "vytvoreno": "2026-12-05T22:28:31",
- "upraveno": "2026-12-05T22:28:32",
+ "upraveno": "2026-12-14T18:25:42",
  "stav_boje": {
   "map": "orden-prusmyk",
   "tok": [],
   "ord": [],
   "turn": -1,
   "round": 0,
-  "log": [],
+  "log": [
+   {
+    "k": 0,
+    "c": "18:25",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Režim: Volný — bez pravidel"
+   },
+   {
+    "k": 0,
+    "c": "18:25",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Režim: Pravidla"
+   },
+   {
+    "k": 0,
+    "c": "18:25",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Režim: Volný — bez pravidel"
+   }
+  ],
   "eco": {},
   "zones": [],
   "fx": [],
-  "privateSourceIds": []
+  "privateSourceIds": [],
+  "nastaveni": {
+   "rezim": "volny"
+  }
  }
 }
