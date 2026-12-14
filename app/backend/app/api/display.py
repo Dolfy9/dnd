@@ -23,7 +23,7 @@ router = APIRouter(prefix="/api/display", tags=["display"])
 
 SID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,40}$")
 IMG_EXT = {".webp", ".png", ".jpg", ".jpeg", ".gif", ".svg"}
-MODES = ("prazdna", "boj", "iniciativa", "obrazek", "text", "stranka")
+MODES = ("prazdna", "boj", "iniciativa", "mapa", "obrazek", "text", "stranka")
 DEFAULT_SID = "hlavni"
 
 
@@ -33,13 +33,15 @@ class Options(BaseModel):
     camera: Literal["pj", "tah", "cela"] = "pj"
     names: bool = True
     kenburns: bool = False
+    hp: bool = False
 
 
 class Content(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    mode: Literal["prazdna", "boj", "iniciativa", "obrazek", "text", "stranka"] = "prazdna"
+    mode: Literal["prazdna", "boj", "iniciativa", "mapa", "obrazek", "text", "stranka"] = "prazdna"
     curtain: bool = False
     battle_id: str = ""
+    map_id: str = ""
     page_path: str = ""
     image: str = ""
     title: str = ""
@@ -50,9 +52,10 @@ class Content(BaseModel):
 
 class ContentPatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    mode: Optional[Literal["prazdna", "boj", "iniciativa", "obrazek", "text", "stranka"]] = None
+    mode: Optional[Literal["prazdna", "boj", "iniciativa", "mapa", "obrazek", "text", "stranka"]] = None
     curtain: Optional[bool] = None
     battle_id: Optional[str] = None
+    map_id: Optional[str] = None
     page_path: Optional[str] = None
     image: Optional[str] = None
     title: Optional[str] = None
@@ -128,6 +131,12 @@ def _validate(c: Content) -> Content:
         if not c.battle_id:
             raise HTTPException(422, "chybí battle_id")
         _battle_or_422(c.battle_id)
+    elif c.mode == "mapa":
+        if not c.map_id:
+            raise HTTPException(422, "chybí map_id")
+        from . import battle_maps
+        if not battle_maps._find(battle_maps._load(), c.map_id):
+            raise HTTPException(422, "mapa neexistuje")
     elif c.mode == "stranka":
         c.page_path = _page_or_422(c.page_path)
     elif c.mode == "obrazek":
@@ -139,6 +148,10 @@ def _resolved(sid: str, c: Content, u: dict | None) -> dict:
     if c.mode in ("boj", "iniciativa"):
         r = db.connect().execute("SELECT id,name FROM battles WHERE id=?", (c.battle_id,)).fetchone()
         return {"battle_id": r["id"], "name": r["name"]} if r else {}
+    if c.mode == "mapa":
+        from . import battle_maps
+        m = battle_maps._find(battle_maps._load(), c.map_id)
+        return {"map_id": m["id"], "name": m.get("nazev", "")} if m else {}
     if c.mode == "stranka":
         try:
             rel = _page_or_422(c.page_path)
@@ -161,11 +174,19 @@ def _resolved(sid: str, c: Content, u: dict | None) -> dict:
     return {}
 
 
+def _camera_target(content: Content) -> str | None:
+    """Klíč kamery PJ promítaného cíle: 'boj:<id>' nebo 'mapa:<id>'."""
+    if content.mode in ("boj", "iniciativa") and content.battle_id:
+        return f"boj:{content.battle_id}"
+    if content.mode == "mapa" and content.map_id:
+        return f"mapa:{content.map_id}"
+    return None
+
+
 def _camera_age(content: Content) -> float | None:
-    """Sekundy od poslední kamery PJ pro promítaný boj; None = žádný signál."""
-    if content.mode not in ("boj", "iniciativa") or not content.battle_id:
-        return None
-    ts = last_camera_at.get(content.battle_id)
+    """Sekundy od poslední kamery PJ pro promítaný cíl; None = žádný signál."""
+    key = _camera_target(content)
+    ts = last_camera_at.get(key) if key else None
     return round(time.time() - ts, 1) if ts else None
 
 
@@ -174,7 +195,8 @@ def _screen_out(r, resolved: dict | None = None) -> dict:
     out = {"id": r["id"], "name": r["name"], "version": r["version"],
            "content": content.model_dump(),
            "connected": hub.count(f"display:{r['id']}"),
-           "camera_age": _camera_age(content)}
+           "camera_age": _camera_age(content),
+           "camera": last_camera.get(_camera_target(content) or "")}
     if resolved is not None:
         out["resolved"] = resolved
     return out
@@ -235,8 +257,10 @@ def get_battle(sid: str, u: dict = Depends(security.user)):
     if not b:
         raise HTTPException(404, "boj nenalezen")
     state = battles_mod.player_view(db.jload(b["state"]), None)
+    if not c.options.hp:
+        _strip_hp(state)
     return {"id": b["id"], "name": b["name"], "version": b["version"], "state": state,
-            "camera": last_camera.get(b["id"])}
+            "camera": last_camera.get(f"boj:{b['id']}")}
 
 
 async def _save(sid: str, c: Content, u: dict, action: str, validate: bool = True):
@@ -282,23 +306,42 @@ async def battle_changed(bid: str, version: int) -> None:
 
 # ---------- kamera PJ → displeje ----------
 
+HP_KEYS = ("hp", "max", "tmp", "hp_stav", "ds")
+
 last_camera: dict[str, dict] = {}
-last_camera_at: dict[str, float] = {}  # battle_id → čas posledního cam (epoch s)
-_cam_sids: dict[str, set[str]] | None = None  # battle_id → {sid} pro options.camera=="pj"
+last_camera_at: dict[str, float] = {}  # klíč 'boj:<id>'/'mapa:<id>' → čas posledního cam (epoch s)
+_cam_sids: dict[str, set[str]] | None = None  # klíč → {sid} pro options.camera=="pj"
 
 BID_RE = re.compile(r"^[a-zA-Z0-9_-]{1,60}$")
 
 
+def _strip_hp(state: dict) -> None:
+    """Obrazovka bez HP: sundej hp/max/tmp/hp_stav/ds ze VŠECH žetonů (i družiny)."""
+    for t in ((state.get("stav_boje") or {}).get("tok") or []):
+        for k in HP_KEYS:
+            t.pop(k, None)
+
+
+def _cam_target(content: dict) -> str | None:
+    if content.get("battle_id") and content.get("mode") in ("boj", "iniciativa"):
+        return f"boj:{content['battle_id']}"
+    if content.get("map_id") and content.get("mode") == "mapa":
+        return f"mapa:{content['map_id']}"
+    return None
+
+
 def _cam_sids_map() -> dict[str, set[str]]:
-    """Lazy mapa boj → obrazovky v režimu 'Podle PJ'. Zinvaliduje se při zápisu/smazání obrazovky."""
+    """Lazy mapa cíl → obrazovky v režimu 'Podle PJ'. Zinvaliduje se při zápisu/smazání obrazovky."""
     global _cam_sids
     if _cam_sids is None:
         _cam_sids = {}
         for r in db.connect().execute("SELECT id,content FROM display_screens").fetchall():
             c = db.jload(r["content"])
-            if (c.get("battle_id") and c.get("mode") in ("boj", "iniciativa")
-                    and (c.get("options") or {}).get("camera") == "pj"):
-                _cam_sids.setdefault(c["battle_id"], set()).add(r["id"])
+            if (c.get("options") or {}).get("camera") != "pj":
+                continue
+            key = _cam_target(c)
+            if key:
+                _cam_sids.setdefault(key, set()).add(r["id"])
     return _cam_sids
 
 
@@ -307,10 +350,16 @@ def invalidate_cam_cache() -> None:
     _cam_sids = None
 
 
-async def handle_camera(bid: str, rect: dict) -> bool:
-    """WS op 'cam' od editora: validace, paměť, fan-out na obrazovky v režimu pj."""
-    if not BID_RE.match(str(bid)):
+async def handle_camera(battle: str = "", map_: str = "", rect: dict | None = None) -> bool:
+    """WS op 'cam' od editora: validace, paměť, fan-out na obrazovky v režimu pj.
+    Cíl je právě jeden z battle/map."""
+    battle, map_ = str(battle or "")[:60], str(map_ or "")[:60]
+    if bool(battle) == bool(map_):
         return False
+    key = f"boj:{battle}" if battle else f"mapa:{map_}"
+    if not BID_RE.match(battle or map_):
+        return False
+    rect = rect or {}
     try:
         cx, cy, w, h = (float(rect[k]) for k in ("cx", "cy", "w", "h"))
     except (KeyError, TypeError, ValueError):
@@ -319,8 +368,11 @@ async def handle_camera(bid: str, rect: dict) -> bool:
     if not all(math.isfinite(v) for v in (cx, cy, w, h)) or not (0 < w <= 10000) or not (0 < h <= 10000):
         return False
     rect = {"cx": cx, "cy": cy, "w": w, "h": h}
-    last_camera[bid] = rect
-    last_camera_at[bid] = time.time()
-    for sid in _cam_sids_map().get(bid, ()):
-        await hub.broadcast(f"display:{sid}", "camera", {"battle": bid, "rect": rect})
+    last_camera[key] = rect
+    last_camera_at[key] = time.time()
+    payload = {"target": key, "rect": rect}
+    if battle:
+        payload["battle"] = battle
+    for sid in _cam_sids_map().get(key, ()):
+        await hub.broadcast(f"display:{sid}", "camera", payload)
     return True

@@ -132,8 +132,9 @@ async def websocket(ws: WebSocket):
                 # předání kamery PJ → promítané obrazovky (jen editor)
                 if editor:
                     from .api import display as _display
-                    await _display.handle_camera(str(msg.get("battle", ""))[:60],
-                                                 msg.get("rect") or {})
+                    await _display.handle_camera(battle=msg.get("battle", ""),
+                                                 map_=msg.get("map", ""),
+                                                 rect=msg.get("rect") or {})
                 continue
             if msg.get("op") not in ("sub", "unsub"):
                 continue

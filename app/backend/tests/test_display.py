@@ -106,7 +106,7 @@ def test_screen_crud(editor):
 def test_projected_battle_is_player_safe_for_dm(editor):
     bid = _mk_battle(editor)
     editor.put(f"/api/battles/{bid}/state", json={"state": _mk_state(), "version": 0})
-    r = _put(editor, {"mode": "boj", "battle_id": bid})
+    r = _put(editor, {"mode": "boj", "battle_id": bid, "options": {"hp": True}})
     assert r.status_code == 200, r.text
     # DM vidí plný stav přes /api/battles
     full = editor.get(f"/api/battles/{bid}").json()["state"]["stav_boje"]
@@ -320,23 +320,26 @@ def test_camera_relay_routing_and_validation(editor, monkeypatch):
         sent.append((channel, event, data))
     monkeypatch.setattr(hub, "broadcast", fake)
     rect = {"cx": 10.5, "cy": 7.5, "w": 30, "h": 20}
-    assert asyncio.run(d.handle_camera(bid, rect)) is True
-    assert sent == [("display:hlavni", "camera", {"battle": bid, "rect": rect})]
-    assert d.last_camera[bid] == rect
+    assert asyncio.run(d.handle_camera(battle=bid, rect=rect)) is True
+    assert sent == [("display:hlavni", "camera", {"target": f"boj:{bid}", "battle": bid, "rect": rect})]
+    assert d.last_camera[f"boj:{bid}"] == rect
     # nevalidní rect → ignorováno, last_camera zůstane
-    assert asyncio.run(d.handle_camera(bid, {"cx": 0, "cy": 0, "w": -5, "h": 10})) is False
+    assert asyncio.run(d.handle_camera(battle=bid, rect={"cx": 0, "cy": 0, "w": -5, "h": 10})) is False
     for bad in ({"cx": "x", "cy": 0, "w": 1, "h": 1}, {"cx": 0}, "neco", None):
-        assert asyncio.run(d.handle_camera(bid, bad)) is False
-    assert asyncio.run(d.handle_camera("../path", rect)) is False
-    assert d.last_camera[bid] == rect
+        assert asyncio.run(d.handle_camera(battle=bid, rect=bad)) is False
+    assert asyncio.run(d.handle_camera(battle="../path", rect=rect)) is False
+    # právě jeden cíl: battle i map najednou (nebo nic) → ignorováno
+    assert asyncio.run(d.handle_camera(battle=bid, map_="m1", rect=rect)) is False
+    assert asyncio.run(d.handle_camera(rect=rect)) is False
+    assert d.last_camera[f"boj:{bid}"] == rect
     # /battle vrací poslední kameru
     b = editor.get("/api/display/hlavni/battle").json()
     assert b["camera"] == rect
     # jiná obrazovka (cela) nic nedostala; cache po PUT aktualizovaná
     sent.clear()
     _put(editor, {"mode": "boj", "battle_id": bid2, "options": {"camera": "pj"}}, sid=other)
-    asyncio.run(d.handle_camera(bid2, rect))
-    assert sent[-1] == (f"display:{other}", "camera", {"battle": bid2, "rect": rect})
+    asyncio.run(d.handle_camera(battle=bid2, rect=rect))
+    assert sent[-1] == (f"display:{other}", "camera", {"target": f"boj:{bid2}", "battle": bid2, "rect": rect})
     assert not any(s[0] == "display:hlavni" and s[1] == "camera" for s in sent)
     editor.delete(f"/api/battles/{bid}")
     editor.delete(f"/api/battles/{bid2}")
@@ -349,13 +352,61 @@ def test_camera_age_in_screen_out(editor):
     from app.api import display as d
     bid = _mk_battle(editor, "Age Battle")
     _put(editor, {"mode": "boj", "battle_id": bid, "options": {"camera": "pj"}})
-    d.last_camera_at.pop(bid, None)
+    d.last_camera_at.pop(f"boj:{bid}", None)
     assert editor.get("/api/display/hlavni").json()["camera_age"] is None
-    asyncio.run(d.handle_camera(bid, {"cx": 1, "cy": 2, "w": 10, "h": 10}))
-    age = editor.get("/api/display/hlavni").json()["camera_age"]
-    assert age is not None and 0 <= age < 5
+    asyncio.run(d.handle_camera(battle=bid, rect={"cx": 1, "cy": 2, "w": 10, "h": 10}))
+    out = editor.get("/api/display/hlavni").json()
+    assert out["camera_age"] is not None and 0 <= out["camera_age"] < 5
+    assert out["camera"] == {"cx": 1, "cy": 2, "w": 10, "h": 10}
     editor.delete(f"/api/battles/{bid}")
     d.last_camera.clear(); d.last_camera_at.clear()
+
+
+TEST_MAP_ID = "octowerin-ulicka"  # testovací mapa z conftest repa
+
+
+def test_mapa_mode_and_camera(editor, monkeypatch):
+    """Režim mapa: validace mapy, resolved, kamera 'mapa:<id>' → jen mapa obrazovky."""
+    from app.api import display as d
+    mid = TEST_MAP_ID
+    assert _put(editor, {"mode": "mapa", "map_id": mid, "options": {"camera": "pj"}}).status_code == 200
+    out = editor.get("/api/display/hlavni").json()
+    assert out["resolved"]["map_id"] == mid and out["resolved"]["name"]
+    assert _put(editor, {"mode": "mapa", "map_id": "neni"}).status_code == 422
+    sent = []
+    async def fake(channel, event, data):
+        sent.append((channel, event, data))
+    monkeypatch.setattr(hub, "broadcast", fake)
+    rect = {"cx": 4, "cy": 3, "w": 12, "h": 8}
+    assert asyncio.run(d.handle_camera(map_=mid, rect=rect)) is True
+    assert sent == [("display:hlavni", "camera", {"target": f"mapa:{mid}", "rect": rect})]
+    assert d.last_camera[f"mapa:{mid}"] == rect
+    out = editor.get("/api/display/hlavni").json()
+    assert out["camera"] == rect and out["camera_age"] is not None
+    # boj cam nemá na mapa obrazovku vliv
+    sent.clear()
+    asyncio.run(d.handle_camera(battle="neco", rect=rect))
+    assert not sent
+    _put(editor, {"mode": "prazdna"})
+    d.last_camera.clear(); d.last_camera_at.clear()
+
+
+def test_battle_hp_stripped_when_option_off(editor):
+    """options.hp=False → /battle žetony bez hp/max/tmp/hp_stav/ds; True → původní chování."""
+    bid = _mk_battle(editor, "HP Battle")
+    editor.put(f"/api/battles/{bid}/state", json={"state": _mk_state(), "version": 0})
+    _put(editor, {"mode": "boj", "battle_id": bid, "options": {"hp": False}})
+    toks = editor.get("/api/display/hlavni/battle").json()["state"]["stav_boje"]["tok"]
+    for t in toks:
+        for k in ("hp", "max", "tmp", "hp_stav", "ds"):
+            assert k not in t, k
+    _put(editor, {"mode": "boj", "battle_id": bid, "options": {"hp": True}})
+    toks = editor.get("/api/display/hlavni/battle").json()["state"]["stav_boje"]["tok"]
+    party = [t for t in toks if t.get("side") == "druzina"]
+    assert party and all("hp" in t and "max" in t for t in party)
+    assert all("hp_stav" in t for t in toks if t.get("side") != "druzina")
+    editor.delete(f"/api/battles/{bid}")
+    _put(editor, {"mode": "prazdna"})
 
 
 def test_build_header_and_endpoint(editor):
