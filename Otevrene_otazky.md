@@ -64,3 +64,4 @@ Seznam věcí k rozhodnutí DM. Po rozhodnutí položku přesuň do sekce *Vyře
 
 ## Postavy a pravidla
 - **Mystické druhy bez pravidel:** `Turandar (Stavitel)`, `Turandar (Stavitelka)`, `Ferienský bůh` a `Ferienská bytost` se používají u postav, ale nemají stránku v `13_Druhy/` ani pravidlová data, takže jim karta postavy nepřiřazuje žádné rysy. Mají mít vlastní mechaniku (vlastní druh s efekty)? *(čeká na DM)*
+- **Optar Mirold:** [Dragonborn](13_Druhy/Druh_Dragonborn.md) ho uvádí mezi postavami tohoto druhu, ale stránka `04_Postavy/NPC/Postava_Optar_Mirold.md` nikdy neexistovala a jméno se jinde nevyskytuje. Kdo to je – založit stránku, nebo odkaz odebrat? *(čeká na DM)*
