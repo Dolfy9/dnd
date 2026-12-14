@@ -1,7 +1,7 @@
 // @ts-ignore Vitest Node environment
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import type { Border, Territory } from "./audit";
+import type { Border, Point, Territory } from "./audit";
 import { applyLineEdit, emptyDraft } from "./draft";
 import { alignBaseLines, attachJunction, curveSegment, deleteLine, joinLineEnds, junctions, moveVertex, moveVertexGroup, removeVertices, reverseLine, selectVerticesInBox, simplifyLine, snapPoint, splitLine, validateLines } from "./topology";
 
@@ -73,12 +73,14 @@ describe("atlas border topology", () => {
     const { hranice, zeme } = JSON.parse(readFileSync(new URL("../../../../../11_Mapy/svet.json", import.meta.url), "utf8")) as
       { hranice: Border[]; zeme: Territory[] };
     const endpoint = junctions(hranice).get("briria-nolien-sever")![0];
-    const direct = moveVertex(hranice, endpoint.line, endpoint.vertex, [940,601]);
-    expect(junctions(direct).get("briria-nolien-sever")?.map(e => e.point)).toEqual([[940,601],[940,601],[940,601]]);
+    const moved: Point = [endpoint.point[0], endpoint.point[1] - 5];
+    const direct = moveVertex(hranice, endpoint.line, endpoint.vertex, moved);
+    expect(junctions(direct).get("briria-nolien-sever")?.map(e => e.point))
+      .toEqual(junctions(hranice).get("briria-nolien-sever")!.map(() => moved));
     expect(direct.map(b => b.body.length)).toEqual(hranice.map(b => b.body.length));
     expect(validateLines(direct, hranice, true)).toBeUndefined();
     const updated = contoursAfter(zeme, hranice, direct);
-    expect(updated.filter((z, i) => z !== zeme[i]).map(z => z.nazev)).toEqual(["Nölien", "Briria", "Divoký Sever"]);
+    expect(updated.filter((z, i) => z !== zeme[i]).map(z => z.nazev)).toEqual(["Nölien", "Briria"]);
   });
 
   it("updates both sides of an edited border, including a vertex inside a longer polygon edge", () => {

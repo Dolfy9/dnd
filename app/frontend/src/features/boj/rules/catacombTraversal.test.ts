@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 // @ts-ignore vitest node env
 import { execFileSync } from "node:child_process";
+import process from "node:process";
 import { migrateMap, type MapV2 } from "../model/mapV2";
 import { migrate } from "./migrate";
 import { movementCosts, planMovement } from "./movement";
