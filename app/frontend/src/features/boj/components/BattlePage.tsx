@@ -55,7 +55,9 @@ import CtxMenu from "./CtxMenu";
 import HelpOverlay from "./HelpOverlay";
 import { difficulty } from "../rules/encounter";
 import { resourceAction } from "../rules/resources";
-import { MousePointer2, Ruler, MapPin, Users, Eraser, ScrollText, ShieldQuestion, X, Sparkles, Globe2, HelpCircle, Settings, Type, PanelRightClose, PanelRightOpen, MoreHorizontal , Maximize, PenLine, Eye} from "lucide-react";
+import { MousePointer2, Ruler, MapPin, Users, Eraser, ScrollText, ShieldQuestion, X, Sparkles, Globe2, HelpCircle, Settings, Type, PanelRightClose, PanelRightOpen, MoreHorizontal , Maximize, PenLine, Eye, MonitorUp} from "lucide-react";
+import { projectToScreen } from "../../obrazovka/api";
+import { queryClient } from "../../../queryClient";
 
 type Panel = "akce" | "efekty" | "prostredi" | "inspektor" | "log" | "encounter";
 
@@ -571,6 +573,11 @@ export default function BattlePage() {
             <span className="boj-mapname">{map.nazev}{map.osvetleni ? ` · ${map.osvetleni}` : ""}</span>
             {diff && <span className={`boj-diff ${diff.cls}`}>{diff.label}</span>}
             {dm && <button className="boj-btn2 pri" onClick={() => setAddOpen(true)}><Users size={14} /> Přidat</button>}
+            {dm && <button className="boj-btn2" title="Promítnout boj na hlavní obrazovku hráčů" onClick={() => {
+              void projectToScreen(queryClient, "hlavni", { mode: "boj", battle_id: bid })
+                .then(() => toast("Boj se promítá na obrazovce hráčů", "ok"))
+                .catch((e) => toast(e instanceof Error ? e.message : "Promítání selhalo", "err"));
+            }}><MonitorUp size={14} /> Promítnout</button>}
             {moveAtk && (
               <button className="boj-btn2 warn" onClick={doMoveAttack} title="Přesunout a zaútočit">
                 ➤ {moveAtk.plan.ft} ft {moveAtk.plan.oas.length ? `⚠${moveAtk.plan.oas.length}` : ""}

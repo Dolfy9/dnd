@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, Link, useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { FilePlus2, Folder, Lock, Map as MapIcon, PencilLine, Plus, SlidersHorizontal, Trash2, Wand2 } from "lucide-react";
+import { FilePlus2, Folder, Lock, Map as MapIcon, MonitorUp, PencilLine, Plus, SlidersHorizontal, Trash2, Wand2 } from "lucide-react";
 import { del, post, usePage } from "../api";
+import { projectToScreen } from "../features/obrazovka/api";
 import Markdown from "../components/Markdown";
 import RightRail from "../layout/RightRail";
 import { pushRecent } from "../layout/Sidebar";
@@ -165,6 +166,16 @@ export default function PageView() {
                   <button className={"btn !text-xs !py-1" + (editData ? " btn-primary" : "")}
                     onClick={() => setEditData(!editData)} title="Upravit atributy entity">
                     <SlidersHorizontal size={13} /> Atributy
+                  </button>
+                )}
+                {!d.secret && (
+                  <button className="btn !text-xs !py-1" title="Promítnout stránku na hlavní obrazovku hráčů"
+                    onClick={() => {
+                      void projectToScreen(qc, "hlavni", { mode: "stranka", page_path: d.path })
+                        .then(() => toast("Stránka se promítá na obrazovce hráčů", "ok"))
+                        .catch((e) => toast(e instanceof Error ? e.message : "Promítání selhalo", "err"));
+                    }}>
+                    <MonitorUp size={13} /> Promítnout
                   </button>
                 )}
                 <button className="btn btn-danger !text-xs !py-1" onClick={remove} title="Smazat stránku">
