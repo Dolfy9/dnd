@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, Maximize, Minimize, Plus, Ruler } from "lucide-react";
+import { ArrowLeft, Maximize, Minimize, MonitorUp, Plus, Ruler } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
 import { ApiError } from "../../../api";
 import { canEditInView, useApp } from "../../../store";
 import { PX, setManifests } from "../../boj/components/MapV2Layers";
@@ -8,11 +9,15 @@ import { BasicTokenCoin } from "../../boj/components/TokenCoin";
 import { WEATHER, type MapWeather } from "../../boj/model/mapV2";
 import { sourceMap, sourceOn, toggleable } from "../../boj/model/sourceState";
 import { useAssetManifest, useTextureManifest } from "../assets/manifest";
-import { distance, FIT, midpoint, moveCamera, type Point } from "../state/basicCamera";
+import { basicRectFromCamera, distance, FIT, midpoint, moveCamera, type Point } from "../state/basicCamera";
 import { basicEnvironmentMap, DAYTIMES, mapCell, placeBasicToken, rulerDistance, useBasicScene, type BasicToken, type Cell, type Daytime, type FixtureOperation } from "../state/basicMap";
 import { EditorDialog } from "./EditorChrome";
 import { BasicPortraitPicker, portraitUrl } from "./BasicPortraitPicker";
 import { MapPreview } from "./MapPreview";
+import { ProjectionChip } from "../../boj/components/ProjectionChip";
+import { useCameraRelay } from "../../boj/state/useCameraRelay";
+import { projectToScreen } from "../../obrazovka/api";
+import { toast } from "../../../components/ui";
 import "./basicMap.css";
 
 type RulerLine = { from: Cell; to: Cell };
@@ -23,6 +28,7 @@ const center = (n: number) => (n + .5) * PX;
 export default function BasicMapPage() {
   const id = useParams().id!;
   const { mapQuery, query, mutation } = useBasicScene(id);
+  const qc = useQueryClient();
   const dm = useApp(canEditInView);
   const assets = useAssetManifest(), textures = useTextureManifest();
   const [ready, setReady] = useState(false);
@@ -94,6 +100,30 @@ export default function BasicMapPage() {
   const grid = map?.mrizka ?? [];
   const width = (grid[0]?.length || 1) * PX, height = grid.length * PX;
   useEffect(() => { setCamera(FIT); }, [width, height]);
+
+  // předání kamery PJ na obrazovku hráčů (režim "mapa")
+  const camRelay = useCameraRelay({ map: id }, dm);
+  const camRelayRef = useRef(camRelay);
+  camRelayRef.current = camRelay;
+  const lastCamSent = useRef(0);
+  useEffect(() => {
+    if (!dm || !width || !height) return;
+    const emit = () => {
+      lastCamSent.current = Date.now();
+      camRelayRef.current(basicRectFromCamera(camera, width, height, PX));
+    };
+    const delay = 100 - (Date.now() - lastCamSent.current);
+    if (delay <= 0) emit();
+    else { const t = setTimeout(emit, delay); return () => clearTimeout(t); }
+  }, [camera, dm, width, height]);
+  useEffect(() => {
+    if (!dm || !stage.current) return;
+    const ro = new ResizeObserver(() => {
+      camRelayRef.current(basicRectFromCamera(camera, width, height, PX));
+    });
+    ro.observe(stage.current);
+    return () => ro.disconnect();
+  }, [dm, camera, width, height]);
   const world = (svg: SVGSVGElement, client: Point) => {
     const matrix = svg.getScreenCTM();
     return matrix && new DOMPoint(client.x, client.y).matrixTransform(matrix.inverse());
@@ -223,6 +253,12 @@ export default function BasicMapPage() {
       }}>Resetovat</button>
       <button className="me-btn" aria-pressed={measure} onClick={() => { setMeasure(!measure); setLine(undefined); }}><Ruler size={16} /> Měřit</button>
       {!fullscreen && environmentButton}
+      {dm && <button className="me-btn" disabled={!canUseMap}
+        onClick={() => void projectToScreen(qc, "hlavni", { mode: "mapa", map_id: id })
+          .then(() => toast("Mapa se promítá na obrazovce hráčů", "ok"))
+          .catch(e => toast(e instanceof Error ? e.message : "Promítání selhalo", "err"))}>
+        <MonitorUp size={16} /> Promítnout</button>}
+      {dm && <ProjectionChip target={{ map: id }} onToast={toast} />}
       <button className="me-btn" onClick={() => void toggleFullscreen()}><Maximize size={16} /> Celá obrazovka</button>
     </header>
     {fullscreen && <button className="me-btn basic-map-exit" onClick={() => void toggleFullscreen()}><Minimize size={16} /> Ukončit celou obrazovku</button>}

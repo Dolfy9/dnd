@@ -1,23 +1,30 @@
-/* Předání kamery PJ na promítané obrazovky: malý WS odesílající {op:"cam"}. */
+/* Předání kamery PJ na promítané obrazovky: malý WS odesílající {op:"cam"}.
+ * Cíl je právě jeden z { battle } / { map }. */
 import { useEffect, useRef } from "react";
 import type { CameraRect } from "../components/MapCamera";
 
-export function useCameraRelay(bid: string, enabled: boolean) {
+export type CameraTarget = { battle?: string; map?: string };
+
+export function useCameraRelay(target: CameraTarget, enabled: boolean) {
   const wsRef = useRef<WebSocket | null>(null);
   const enabledRef = useRef(enabled);
   enabledRef.current = enabled;
+  const targetRef = useRef(target);
+  targetRef.current = target;
   const lastRect = useRef<CameraRect | null>(null);
   const send = (rect: CameraRect) => {
     const ws = wsRef.current;
+    const t = targetRef.current;
     if (ws && ws.readyState === WebSocket.OPEN) {
-      ws.send(JSON.stringify({ op: "cam", battle: bid, rect }));
+      ws.send(JSON.stringify({ op: "cam", battle: t.battle || undefined, map: t.map || undefined, rect }));
     }
   };
   const sendRef = useRef(send);
   sendRef.current = send;
 
+  const id = target.battle || target.map || "";
   useEffect(() => {
-    if (!enabled || !bid) return;
+    if (!enabled || !id) return;
     let ws: WebSocket | null = null;
     let closed = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -41,7 +48,8 @@ export function useCameraRelay(bid: string, enabled: boolean) {
     };
     connect();
     return () => { closed = true; clearTimeout(timer); clearInterval(beat); ws?.close(); wsRef.current = null; };
-  }, [bid, enabled]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id, enabled]);
 
   // schválně bez useCallback/useMemo — hook se volá i mimo React dispatcher (testy)
   return (rect: CameraRect) => {

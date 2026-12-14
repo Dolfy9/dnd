@@ -69,7 +69,7 @@ export default function BattlePage() {
   const bid = params.get("boj") || "";
   const { user, previewPlayer } = useApp();
   const dm = isEditor(user) && !previewPlayer;
-  const camRelay = useCameraRelay(bid, isEditor(user)); // relay běží i v náhledu hráče
+  const camRelay = useCameraRelay({ battle: bid }, isEditor(user)); // relay běží i v náhledu hráče
   const b = useBattle(bid, dm);
   useEffect(() => registerFlush(() => b.flush()), [b.flush]); // před reloadem nového buildu uložit
   const realPlayer = user?.role === "player";
@@ -583,7 +583,7 @@ export default function BattlePage() {
                 .then(() => toast("Boj se promítá na obrazovce hráčů", "ok"))
                 .catch((e) => toast(e instanceof Error ? e.message : "Promítání selhalo", "err"));
             }}><MonitorUp size={14} /> Promítnout</button>}
-            {dm && <ProjectionChip bid={bid} onToast={toast} />}
+            {dm && <ProjectionChip target={{ battle: bid }} onToast={toast} />}
             {moveAtk && (
               <button className="boj-btn2 warn" onClick={doMoveAttack} title="Přesunout a zaútočit">
                 ➤ {moveAtk.plan.ft} ft {moveAtk.plan.oas.length ? `⚠${moveAtk.plan.oas.length}` : ""}
