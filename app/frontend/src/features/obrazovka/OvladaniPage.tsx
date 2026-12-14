@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ExternalLink, FileText, Image as ImageIcon, LayoutList, ListOrdered,
-  MonitorUp, Plus, ScrollText, Sparkles, Swords, Trash2, Upload,
+  Map as MapIcon, MonitorUp, Plus, ScrollText, Sparkles, Swords, Trash2, Upload,
 } from "lucide-react";
 import { ApiError, del, get, patch, post, put, search, upload } from "../../api";
 import { confirmDialog, toast } from "../../components/ui";
@@ -12,11 +12,13 @@ import { openScreenWindow, screenQK, useDisplayChannel, useDisplayScreen } from 
 import { EMPTY_CONTENT, type DisplayContent, type DisplayMode, type DisplayScreen } from "./types";
 
 interface BattleRow { id: string; name: string; status: string }
+interface MapRow { id: string; name?: string; data?: { nazev?: string } }
 
 const MODES: { mode: DisplayMode; label: string; icon: ReactNode }[] = [
   { mode: "prazdna", label: "Prázdná", icon: <Sparkles size={22} /> },
   { mode: "boj", label: "Boj", icon: <Swords size={22} /> },
   { mode: "iniciativa", label: "Iniciativa", icon: <ListOrdered size={22} /> },
+  { mode: "mapa", label: "Mapa (základní režim)", icon: <MapIcon size={22} /> },
   { mode: "obrazek", label: "Obrázek", icon: <ImageIcon size={22} /> },
   { mode: "text", label: "Text", icon: <ScrollText size={22} /> },
   { mode: "stranka", label: "Stránka", icon: <FileText size={22} /> },
@@ -140,8 +142,8 @@ export default function ObrazovkaOvladani() {
     }
   }, undefined, true);
 
-  // kamera PJ: lehký 3s poll stáří signálu, dokud obrazovka promítá boj v režimu "Podle PJ"
-  const camPj = server?.mode === "boj" && server?.options?.camera === "pj";
+  // kamera PJ: lehký 3s poll stáří signálu, dokud obrazovka promítá boj/mapu v režimu "Podle PJ"
+  const camPj = (server?.mode === "boj" || server?.mode === "mapa") && server?.options?.camera === "pj";
   useEffect(() => {
     if (!camPj) return;
     const t = setInterval(() => void qc.invalidateQueries({ queryKey: screenQK(sid) }), 3000);
@@ -152,6 +154,11 @@ export default function ObrazovkaOvladani() {
     queryKey: ["battles-for-display"],
     queryFn: () => get<{ battles: BattleRow[] }>("/api/battles"),
     staleTime: 15_000,
+  });
+  const maps = useQuery({
+    queryKey: ["maps-for-display"],
+    queryFn: () => get<{ bojove_mapy: MapRow[] }>("/api/map/data"),
+    staleTime: 60_000,
   });
 
   const save = async (next: DisplayContent) => {
@@ -199,6 +206,19 @@ export default function ObrazovkaOvladani() {
     </label>
   );
 
+  const mapSelect = (
+    <label className="obc-field">
+      <span>Mapa</span>
+      <select className="input" value={draft.map_id}
+              onChange={e => setDraftField("map_id", e.target.value)}>
+        <option value="">— vyber mapu —</option>
+        {(maps.data?.bojove_mapy || []).map(m => (
+          <option key={m.id} value={m.id}>{m.data?.nazev || m.name || m.id}</option>
+        ))}
+      </select>
+    </label>
+  );
+
   const optionChecks = (
     <div className="obc-opts">
       <label className="obc-check">
@@ -232,6 +252,42 @@ export default function ObrazovkaOvladani() {
             const o = { ...draft.options, names: e.target.checked };
             setDraftField("options", o);
             if (!dirty && draft.mode === "boj") void applyPatch({ options: o });
+          }} />
+        <span>Jména žetonů</span>
+      </label>
+      <label className="obc-check">
+        <input type="checkbox" checked={draft.options.hp}
+          onChange={e => {
+            const o = { ...draft.options, hp: e.target.checked };
+            setDraftField("options", o);
+            if (!dirty && (draft.mode === "boj" || draft.mode === "iniciativa")) void applyPatch({ options: o });
+          }} />
+        <span>Ukazovat zdraví (HP)</span>
+      </label>
+    </div>
+  );
+
+  // volby pro režim mapa: kamera jen pj/cela + jména
+  const mapaOpts = (
+    <div className="obc-opts">
+      <label className="obc-check">
+        <span>Kamera</span>
+        <select className="input" value={draft.options.camera === "tah" ? "cela" : draft.options.camera}
+          onChange={e => {
+            const o = { ...draft.options, camera: e.target.value as "pj" | "cela" };
+            setDraftField("options", o);
+            if (!dirty && draft.mode === "mapa") void applyPatch({ options: o });
+          }}>
+          <option value="pj">Podle PJ (sleduje tvou kameru)</option>
+          <option value="cela">Celá mapa</option>
+        </select>
+      </label>
+      <label className="obc-check">
+        <input type="checkbox" checked={draft.options.names}
+          onChange={e => {
+            const o = { ...draft.options, names: e.target.checked };
+            setDraftField("options", o);
+            if (!dirty && draft.mode === "mapa") void applyPatch({ options: o });
           }} />
         <span>Jména žetonů</span>
       </label>
@@ -292,11 +348,15 @@ export default function ObrazovkaOvladani() {
       )}
 
       {(draft.mode === "boj" || draft.mode === "iniciativa") && battleSelect}
-      {draft.mode === "boj" && optionChecks}
+      {(draft.mode === "boj" || draft.mode === "iniciativa") && optionChecks}
+      {draft.mode === "mapa" && mapSelect}
+      {draft.mode === "mapa" && mapaOpts}
       {camPj && (
         (screenQ.data?.camera_age ?? Infinity) < 5
           ? <div className="obc-camsig on">Kamera PJ: živě</div>
-          : <div className="obc-camsig off">Kamera PJ: žádný signál — <Link to={`/boj?boj=${server!.battle_id}`}>otevři boj {screenQ.data?.resolved?.name || server!.battle_id}</Link> a obnov jeho stránku (F5)</div>
+          : server!.mode === "mapa"
+            ? <div className="obc-camsig off">Kamera PJ: žádný signál — <Link to={`/boj/mapa/${server!.map_id}/zakladni`}>otevři mapu {screenQ.data?.resolved?.name || server!.map_id}</Link> a obnov její stránku (F5)</div>
+            : <div className="obc-camsig off">Kamera PJ: žádný signál — <Link to={`/boj?boj=${server!.battle_id}`}>otevři boj {screenQ.data?.resolved?.name || server!.battle_id}</Link> a obnov jeho stránku (F5)</div>
       )}
 
       {draft.mode === "obrazek" && (

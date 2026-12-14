@@ -42,6 +42,22 @@ describe("<InitiativeScreen>", () => {
     expect(html).toContain("Boj u Kaeru");
     expect(html).toContain("Další na řadě");
   });
+  it("hp=false → žádný HP text ani oblouk", () => {
+    // stav jak jej vrací server se zapnutým strip: žetony bez hp polí
+    const stripped = state();
+    stripped.tok = stripped.tok.map(t => {
+      const { hp, max, tmp, hp_stav, ds, ...rest } = t;
+      return rest as Token;
+    });
+    const html = renderToStaticMarkup(<InitiativeScreen S={stripped} battleName="Boj" hp={false} />);
+    expect(html).not.toContain("obr-init-hp");
+    expect(html).not.toContain("Těžce zraněný");
+    expect(html).not.toContain("Nezraněný");
+    expect(html).not.toContain("NaN");
+    // jména, podmínky a pořadí zůstávají
+    expect(html).toContain("Hrdina");
+    expect(html).toContain("Goblin Vůdce");
+  });
   it("prázdný stav → čekací obrazovka", () => {
     const html = renderToStaticMarkup(<InitiativeScreen S={null} />);
     expect(html).toContain("Čeká se na boj");

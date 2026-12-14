@@ -100,15 +100,24 @@ export function useDisplay(sid: string, preview?: boolean) {
   const [connected, setConnected] = useState(true);
   const [camRect, setCamRect] = useState<CameraRect | null>(null);
 
-  const battleIdRef = useRef(screen.data?.content.battle_id);
-  battleIdRef.current = screen.data?.content.battle_id;
+  // klíč kamery aktuálně promítaného cíle: "boj:<id>" / "mapa:<id>"
+  const targetRef = useRef<string | null>(null);
+  targetRef.current = (() => {
+    const c = screen.data?.content;
+    if (!c) return null;
+    if ((c.mode === "boj" || c.mode === "iniciativa") && c.battle_id) return `boj:${c.battle_id}`;
+    if (c.mode === "mapa" && c.map_id) return `mapa:${c.map_id}`;
+    return null;
+  })();
 
   const onEvent = useCallback((event: string, data: unknown) => {
     if (event === "state") void qc.invalidateQueries({ queryKey: screenQK(sid) });
     if (event === "battle") void qc.invalidateQueries({ queryKey: battleQK(sid) });
     if (event === "camera") {
-      const d = data as { battle?: string; rect?: CameraRect };
-      if (d?.rect && d.battle === battleIdRef.current) setCamRect(d.rect);
+      const d = data as { target?: string; battle?: string; rect?: CameraRect };
+      if (!d?.rect) return;
+      const cur = targetRef.current;
+      if (d.target ? d.target === cur : cur === `boj:${d.battle}`) setCamRect(d.rect);
     }
   }, [qc, sid]);
 
@@ -125,8 +134,8 @@ export function useDisplay(sid: string, preview?: boolean) {
     return () => document.removeEventListener("visibilitychange", onVis);
   }, [qc, sid]);
 
-  // kamera: WS event má přednost, jinak poslední známá z GET /battle
-  const camera = camRect ?? battle.data?.camera ?? null;
+  // kamera: WS event má přednost, jinak poslední známá z GET /battle či GET screen (mapa)
+  const camera = camRect ?? battle.data?.camera ?? screen.data?.camera ?? null;
 
   return { screen, battle, connected, camera };
 }

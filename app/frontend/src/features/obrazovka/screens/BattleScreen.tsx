@@ -47,6 +47,7 @@ export function BattleScreen({ S, map, options, fx, camera }: {
           dm={false} tool="select" sel={null} selSet={undefined}
           targeting={null} zonePlace={null} moveAtk={null}
           names={options.names ? "always" : "hover"}
+          hideHp={!options.hp}
           followTurn={followTurn}
           camera={options.camera === "pj" ? camera ?? null : null}
           chrome={false}
@@ -66,12 +67,12 @@ export function BattleScreen({ S, map, options, fx, camera }: {
               return (
                 <li key={t.id} className={`obr-rail-item${on ? " on" : ""}${t.dead ? " dead" : ""}`}
                     style={{ ["--side" as string]: side.ring }}>
-                  <MiniCoin t={t} size={40} active={on} exact={t.side === "druzina"} />
+                  <MiniCoin t={t} size={40} active={on} exact={t.side === "druzina"} hp={options.hp} />
                   <span className="obr-rail-text">
                     <span className="obr-rail-name">{t.nazev}</span>
-                    <span className="obr-rail-hp">
+                    {options.hp && <span className="obr-rail-hp">
                       {hp.kind === "exact" ? `${hp.hp}/${hp.max}` : hp.label}
-                    </span>
+                    </span>}
                   </span>
                 </li>
               );

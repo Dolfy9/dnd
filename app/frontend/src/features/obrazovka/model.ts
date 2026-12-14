@@ -63,6 +63,7 @@ export function effectiveMode(content: DisplayContent | undefined, resolved: Dis
   if (mode === "stranka" && resolved && !resolved.html) return "prazdna";
   if (mode === "text" && resolved && !resolved.html) return "prazdna";
   if ((mode === "boj" || mode === "iniciativa") && resolved && !resolved.battle_id) return "prazdna";
+  if (mode === "mapa" && resolved && !resolved.map_id) return "prazdna";
   if (mode === "obrazek" && resolved && !resolved.src) return "prazdna";
   return mode;
 }
@@ -74,6 +75,7 @@ export function transitionKey(content: DisplayContent | undefined): string {
   switch (c.mode) {
     case "boj":
     case "iniciativa": return `${c.mode}:${c.battle_id}`;
+    case "mapa": return `mapa:${c.map_id}`;
     case "stranka": return `stranka:${c.page_path}`;
     case "obrazek": return `obrazek:${c.image}`;
     case "text": return `text:${c.title}`;

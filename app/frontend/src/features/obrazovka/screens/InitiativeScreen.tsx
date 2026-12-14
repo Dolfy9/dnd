@@ -13,7 +13,7 @@ export function hpBadge(t: Token) {
     : <span className="obr-init-hp" data-hp="bucket">{hp.label}</span>;
 }
 
-export function InitiativeScreen({ S, battleName }: { S: StavBoje | null; battleName?: string }) {
+export function InitiativeScreen({ S, battleName, hp = true }: { S: StavBoje | null; battleName?: string; hp?: boolean }) {
   const list = initiativeList(S);
   const active = activeToken(S);
   const next = upcoming(S, 2);
@@ -63,14 +63,14 @@ export function InitiativeScreen({ S, battleName }: { S: StavBoje | null; battle
                 className={`obr-init-item${on ? " on" : ""}${t.dead ? " dead" : ""}`}
                 style={{ ["--side" as string]: side.ring }}>
               <span className="obr-init-ord">{idx + 1}</span>
-              <MiniCoin t={t} size={on ? 96 : 56} active={on} exact={t.side === "druzina"} />
+              <MiniCoin t={t} size={on ? 96 : 56} active={on} exact={t.side === "druzina"} hp={hp} />
               <span className="obr-init-name">{t.nazev}</span>
               <span className="obr-init-conds">
                 {(t.cond || []).slice(0, 5).map((c, i) => <ConditionIcon key={i} n={c.n} lvl={c.lvl} size={on ? 22 : 16} />)}
                 {t.conc ? <span className="obr-init-conc" title={`Concentration: ${t.conc}`}>◈</span> : null}
                 {t.dying && !t.dead ? <span className="obr-init-dying">umírá</span> : null}
               </span>
-              {hpBadge(t)}
+              {hp && hpBadge(t)}
             </li>
           );
         })}

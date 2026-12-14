@@ -17,6 +17,7 @@ import { IdleScreen } from "./screens/IdleScreen";
 import { BattleScreen } from "./screens/BattleScreen";
 import { InitiativeScreen } from "./screens/InitiativeScreen";
 import { ImageScreen, PageScreen, TextScreen } from "./screens/MediaScreens";
+import { BasicMapScreen } from "./screens/BasicMapScreen";
 import "./obrazovka.css";
 
 /** Dokument boje → StavBoje (migrate vyrobí povinná pole). */
@@ -55,7 +56,9 @@ function ModeView({ content, resolved, S, map, fx, camera }: {
     case "boj":
       return <BattleScreen S={S} map={map} options={content.options} fx={fx} camera={camera} />;
     case "iniciativa":
-      return <InitiativeScreen S={S} battleName={resolved?.name || ""} />;
+      return <InitiativeScreen S={S} battleName={resolved?.name || ""} hp={content.options.hp} />;
+    case "mapa":
+      return <BasicMapScreen mapId={content.map_id} options={content.options} camera={camera} />;
     case "obrazek":
       return <ImageScreen content={content} resolved={resolved} />;
     case "text":
