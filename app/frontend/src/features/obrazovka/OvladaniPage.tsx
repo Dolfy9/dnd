@@ -1,5 +1,6 @@
 /* Ovládání obrazovek hráčů (editor): výběr obsahu, živý náhled, opona, monitory. */
 import { useEffect, useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ExternalLink, FileText, Image as ImageIcon, LayoutList, ListOrdered,
@@ -138,6 +139,14 @@ export default function ObrazovkaOvladani() {
       void qc.invalidateQueries({ queryKey: ["display-screens"] });
     }
   }, undefined, true);
+
+  // kamera PJ: lehký 3s poll stáří signálu, dokud obrazovka promítá boj v režimu "Podle PJ"
+  const camPj = server?.mode === "boj" && server?.options?.camera === "pj";
+  useEffect(() => {
+    if (!camPj) return;
+    const t = setInterval(() => void qc.invalidateQueries({ queryKey: screenQK(sid) }), 3000);
+    return () => clearInterval(t);
+  }, [camPj, sid, qc]);
 
   const battles = useQuery({
     queryKey: ["battles-for-display"],
@@ -284,6 +293,11 @@ export default function ObrazovkaOvladani() {
 
       {(draft.mode === "boj" || draft.mode === "iniciativa") && battleSelect}
       {draft.mode === "boj" && optionChecks}
+      {camPj && (
+        (screenQ.data?.camera_age ?? Infinity) < 5
+          ? <div className="obc-camsig on">Kamera PJ: živě</div>
+          : <div className="obc-camsig off">Kamera PJ: žádný signál — <Link to={`/boj?boj=${server!.battle_id}`}>otevři boj {screenQ.data?.resolved?.name || server!.battle_id}</Link> a obnov jeho stránku (F5)</div>
+      )}
 
       {draft.mode === "obrazek" && (
         <>

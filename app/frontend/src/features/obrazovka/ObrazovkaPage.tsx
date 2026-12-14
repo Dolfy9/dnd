@@ -9,6 +9,7 @@ import type { BattleMapData, FxEvent, StavBoje } from "../boj/types";
 import { setManifests } from "../boj/components/MapV2Layers";
 import { useAssetManifest, useTextureManifest } from "../mapeditor/assets/manifest";
 import { useDisplay } from "./api";
+import { displayShouldReload, latestBuild, useBuildStatus, useBuildWatcher } from "../../buildVersion";
 import { portraitUrl } from "../boj/components/InitiativeBar";
 import { effectiveMode, transitionKey } from "./model";
 import type { DisplayContent, DisplayResolved } from "./types";
@@ -96,6 +97,17 @@ export default function ObrazovkaPage() {
   const display = useDisplay(sid, nahled);
   const content = display.screen.data?.content;
   const resolved = display.screen.data?.resolved;
+
+  // nový build → tiše se obnovit (jednou za build id, až po načtení dat obrazovky)
+  useBuildWatcher();
+  const buildSt = useBuildStatus();
+  const screenReady = !!display.screen.data;
+  useEffect(() => {
+    if (buildSt === "different" && screenReady &&
+        displayShouldReload(latestBuild(), sessionStorage)) {
+      location.reload();
+    }
+  }, [buildSt, screenReady]);
 
   // manifesty mapových assetů (stejně jako BattlePage)
   const assetsQ = useAssetManifest();

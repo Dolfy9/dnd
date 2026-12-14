@@ -43,6 +43,7 @@ export interface DisplayScreen {
   content: DisplayContent;
   resolved?: DisplayResolved;
   connected?: number;
+  camera_age?: number | null;   // sekundy od poslední kamery PJ pro promítaný boj
 }
 
 export interface DisplayBattle {

@@ -306,3 +306,9 @@
 .obr-curtain-btn.on { background: #000; color: #e8e0cd; border-color: #000; }
 @media (max-width: 900px) { .obc-cols { grid-template-columns: 1fr; } .obc-preview { position: static; } }
 .obc-newname { max-width: 160px; padding: .2em .6em; font-size: .85rem; }
+
+/* ---------- signál kamery PJ ---------- */
+.obc-camsig { font-size: .85rem; padding: .4em .7em; border-radius: 8px; border: 1px solid var(--line); }
+.obc-camsig.on { color: #4ade80; border-color: #16a34a55; background: #16a34a10; }
+.obc-camsig.off { color: #fbbf24; border-color: #f59e0b55; background: #f59e0b10; }
+.obc-camsig a { color: inherit; text-decoration: underline; }
