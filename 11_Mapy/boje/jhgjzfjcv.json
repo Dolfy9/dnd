@@ -9,7 +9,7 @@
  "sezeni": "",
  "mapa": "epic-octowerin-zlaty-kanec",
  "vytvoreno": "2026-12-05T22:23:56",
- "upraveno": "2026-12-05T22:27:52",
+ "upraveno": "2026-12-14T21:19:33",
  "stav_boje": {
   "lights": [
    {
@@ -238,8 +238,8 @@
    {
     "id": "0zke3hsq",
     "nazev": "Adult Bronze Dragon",
-    "side": "nepratele",
     "kind": "mon",
+    "side": "nepratele",
     "s": 3,
     "x": 24,
     "y": 19,
@@ -264,6 +264,23 @@
      "INT": 3,
      "WIS": 2,
      "CHA": 5
+    },
+    "pb": 5,
+    "odolnosti": [],
+    "imunity": [
+     "Lightning"
+    ],
+    "zranitelnosti": [],
+    "imunity_stavu": [],
+    "smysly": [
+     "darkvision 120 ft",
+     "blindsight 60 ft"
+    ],
+    "dc": 17,
+    "casting": {
+     "ab": "CHA",
+     "dc": 17,
+     "atk": 10
     },
     "atk": [
      {
@@ -357,93 +374,6 @@
       ]
      }
     ],
-    "cond": [],
-    "effects": [
-     {
-      "id": "0xgih7lj",
-      "nazev": "Shield",
-      "icon": "🛡️",
-      "style": "buff",
-      "src": "0zke3hsq",
-      "duration": {
-       "kind": "rounds",
-       "rounds": 1
-      },
-      "mods": {
-       "acBonus": 5
-      }
-     }
-    ],
-    "conc": "Web",
-    "react": true,
-    "spent": {},
-    "slots": [],
-    "zdroje": [
-     {
-      "nazev": "Detect Thoughts",
-      "max": 1,
-      "used": 0,
-      "obnova": "long"
-     },
-     {
-      "nazev": "Water Breathing",
-      "max": 1,
-      "used": 0,
-      "obnova": "long"
-     }
-    ],
-    "ds": {
-     "s": 0,
-     "f": 0
-    },
-    "dead": false,
-    "xp": 13000,
-    "odolnosti": [],
-    "imunity": [
-     "Lightning"
-    ],
-    "zranitelnosti": [],
-    "imunity_stavu": [],
-    "smysly": [
-     "darkvision 120 ft",
-     "blindsight 60 ft"
-    ],
-    "typ": "dragon",
-    "velikost": "Huge",
-    "burrow": 0,
-    "pb": 5,
-    "cr": "15",
-    "src": {
-     "srd": "Adult Bronze Dragon",
-     "id": "bestiar:Adult Bronze Dragon",
-     "edition": "2024",
-     "source": "SRD 5.2.1"
-    },
-    "rysy": [
-     {
-      "nazev": "Amphibious",
-      "text": "The dragon can breathe air and water."
-     },
-     {
-      "nazev": "Legendary Resistance (3/Day, or 4/Day in Lair)",
-      "text": "If the dragon fails a saving throw, it can choose to succeed instead."
-     }
-    ],
-    "multiattack": {
-     "text": "The dragon makes three Rend attacks. It can replace one attack with a use of (A) Repulsion Breath or (B) Spellcasting to cast Guiding Bolt (level 2 version).",
-     "attacks": [
-      {
-       "name": "Rend",
-       "count": 3
-      }
-     ]
-    },
-    "dc": 17,
-    "casting": {
-     "ab": "CHA",
-     "dc": 17,
-     "atk": 10
-    },
     "kouzla": [
      {
       "nazev": "Detect Magic (1. úr.)",
@@ -553,6 +483,11 @@
       "uses": "Water Breathing"
      }
     ],
+    "cond": [],
+    "effects": [],
+    "conc": "Web",
+    "react": true,
+    "spent": {},
     "legendary": {
      "max": 3,
      "used": 0,
@@ -561,20 +496,67 @@
       "used": 0
      }
     },
-    "startPos": [
-     24,
-     19
-    ]
+    "slots": [],
+    "zdroje": [
+     {
+      "nazev": "Detect Thoughts",
+      "max": 1,
+      "used": 0,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Water Breathing",
+      "max": 1,
+      "used": 0,
+      "obnova": "long"
+     }
+    ],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": false,
+    "xp": 13000,
+    "cr": "15",
+    "src": {
+     "srd": "Adult Bronze Dragon",
+     "id": "bestiar:Adult Bronze Dragon",
+     "edition": "2024",
+     "source": "SRD 5.2.1"
+    },
+    "typ": "dragon",
+    "velikost": "Huge",
+    "exhaustion": 0,
+    "rysy": [
+     {
+      "nazev": "Amphibious",
+      "text": "The dragon can breathe air and water."
+     },
+     {
+      "nazev": "Legendary Resistance (3/Day, or 4/Day in Lair)",
+      "text": "If the dragon fails a saving throw, it can choose to succeed instead."
+     }
+    ],
+    "multiattack": {
+     "text": "The dragon makes three Rend attacks. It can replace one attack with a use of (A) Repulsion Breath or (B) Spellcasting to cast Guiding Bolt (level 2 version).",
+     "attacks": [
+      {
+       "name": "Rend",
+       "count": 3
+      }
+     ]
+    },
+    "burrow": 0
    },
    {
     "id": "ye7yco0c",
     "nazev": "Archmage",
-    "side": "nepratele",
     "kind": "mon",
+    "side": "nepratele",
     "s": 1,
     "x": 27,
     "y": 17,
-    "hp": 145,
+    "hp": 138,
     "max": 170,
     "tmp": 0,
     "ac": 17,
@@ -595,6 +577,22 @@
      "INT": 5,
      "WIS": 2,
      "CHA": 3
+    },
+    "pb": 4,
+    "odolnosti": [],
+    "imunity": [
+     "Psychic"
+    ],
+    "zranitelnosti": [],
+    "imunity_stavu": [
+     "Charmed"
+    ],
+    "smysly": [],
+    "dc": 17,
+    "casting": {
+     "ab": "INT",
+     "dc": 17,
+     "atk": 9
     },
     "atk": [
      {
@@ -634,109 +632,6 @@
       "uses": "Protective Magic (3/Day)"
      }
     ],
-    "cond": [],
-    "effects": [],
-    "conc": false,
-    "react": true,
-    "spent": {},
-    "slots": [],
-    "zdroje": [
-     {
-      "nazev": "Fly",
-      "max": 2,
-      "used": 0,
-      "obnova": "long"
-     },
-     {
-      "nazev": "Lightning Bolt",
-      "max": 2,
-      "used": 1,
-      "obnova": "long"
-     },
-     {
-      "nazev": "Cone of Cold",
-      "max": 1,
-      "used": 0,
-      "obnova": "long"
-     },
-     {
-      "nazev": "Mind Blank",
-      "max": 1,
-      "used": 0,
-      "obnova": "long"
-     },
-     {
-      "nazev": "Scrying",
-      "max": 1,
-      "used": 0,
-      "obnova": "long"
-     },
-     {
-      "nazev": "Teleport",
-      "max": 1,
-      "used": 0,
-      "obnova": "long"
-     },
-     {
-      "nazev": "Misty Step (3/Day)",
-      "max": 3,
-      "used": 0,
-      "obnova": "long"
-     },
-     {
-      "nazev": "Protective Magic (3/Day)",
-      "max": 3,
-      "used": 0,
-      "obnova": "long"
-     }
-    ],
-    "ds": {
-     "s": 0,
-     "f": 0
-    },
-    "dead": false,
-    "xp": 8400,
-    "odolnosti": [],
-    "imunity": [
-     "Psychic"
-    ],
-    "zranitelnosti": [],
-    "imunity_stavu": [
-     "Charmed"
-    ],
-    "smysly": [],
-    "typ": "humanoid",
-    "velikost": "Small",
-    "burrow": 0,
-    "pb": 4,
-    "cr": "12",
-    "src": {
-     "srd": "Archmage",
-     "id": "bestiar:Archmage",
-     "edition": "2024",
-     "source": "SRD 5.2.1"
-    },
-    "rysy": [
-     {
-      "nazev": "Magic Resistance",
-      "text": "The archmage has Advantage on saving throws against spells and other magical effects."
-     }
-    ],
-    "multiattack": {
-     "text": "The archmage makes four Arcane Burst attacks.",
-     "attacks": [
-      {
-       "name": "Arcane Burst",
-       "count": 4
-      }
-     ]
-    },
-    "dc": 17,
-    "casting": {
-     "ab": "INT",
-     "dc": 17,
-     "atk": 9
-    },
     "kouzla": [
      {
       "nazev": "Detect Magic (1. úr.)",
@@ -1048,19 +943,103 @@
       "uses": "Protective Magic (3/Day)"
      }
     ],
-    "startPos": [
-     27,
-     17
-    ]
+    "cond": [],
+    "effects": [],
+    "conc": false,
+    "react": false,
+    "spent": {},
+    "slots": [],
+    "zdroje": [
+     {
+      "nazev": "Fly",
+      "max": 2,
+      "used": 0,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Lightning Bolt",
+      "max": 2,
+      "used": 2,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Cone of Cold",
+      "max": 1,
+      "used": 0,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Mind Blank",
+      "max": 1,
+      "used": 0,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Scrying",
+      "max": 1,
+      "used": 0,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Teleport",
+      "max": 1,
+      "used": 0,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Misty Step (3/Day)",
+      "max": 3,
+      "used": 1,
+      "obnova": "long"
+     },
+     {
+      "nazev": "Protective Magic (3/Day)",
+      "max": 3,
+      "used": 1,
+      "obnova": "long"
+     }
+    ],
+    "ds": {
+     "s": 0,
+     "f": 0
+    },
+    "dead": false,
+    "xp": 8400,
+    "cr": "12",
+    "src": {
+     "srd": "Archmage",
+     "id": "bestiar:Archmage",
+     "edition": "2024",
+     "source": "SRD 5.2.1"
+    },
+    "typ": "humanoid",
+    "velikost": "Small",
+    "exhaustion": 0,
+    "rysy": [
+     {
+      "nazev": "Magic Resistance",
+      "text": "The archmage has Advantage on saving throws against spells and other magical effects."
+     }
+    ],
+    "multiattack": {
+     "text": "The archmage makes four Arcane Burst attacks.",
+     "attacks": [
+      {
+       "name": "Arcane Burst",
+       "count": 4
+      }
+     ]
+    },
+    "burrow": 0
    },
    {
     "id": "blzksiw8",
     "nazev": "Commoner",
-    "side": "nepratele",
     "kind": "mon",
+    "side": "nepratele",
     "s": 1,
-    "x": 9,
-    "y": 9,
+    "x": 18,
+    "y": 15,
     "hp": 4,
     "max": 4,
     "tmp": 0,
@@ -1080,6 +1059,12 @@
      "WIS": 0,
      "CHA": 0
     },
+    "pb": 2,
+    "odolnosti": [],
+    "imunity": [],
+    "zranitelnosti": [],
+    "imunity_stavu": [],
+    "smysly": [],
     "atk": [
      {
       "nazev": "Club",
@@ -1094,6 +1079,7 @@
       "reach": 5
      }
     ],
+    "kouzla": [],
     "cond": [],
     "effects": [],
     "conc": false,
@@ -1107,15 +1093,6 @@
     },
     "dead": false,
     "xp": 0,
-    "odolnosti": [],
-    "imunity": [],
-    "zranitelnosti": [],
-    "imunity_stavu": [],
-    "smysly": [],
-    "typ": "humanoid",
-    "velikost": "Small",
-    "burrow": 0,
-    "pb": 2,
     "cr": "0",
     "src": {
      "srd": "Commoner",
@@ -1123,13 +1100,16 @@
      "edition": "2024",
      "source": "SRD 5.2.1"
     },
+    "typ": "humanoid",
+    "velikost": "Small",
+    "exhaustion": 0,
     "rysy": [
      {
       "nazev": "Training",
       "text": "The commoner has proficiency in one skill of the DM's choice and has Advantage whenever it makes an ability check using that skill."
      }
     ],
-    "kouzla": []
+    "burrow": 0
    }
   ],
   "ord": [
@@ -1137,9 +1117,153 @@
    "ye7yco0c",
    "blzksiw8"
   ],
-  "turn": -1,
+  "turn": 2,
   "round": 0,
   "log": [
+   {
+    "k": 0,
+    "c": "21:19",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Kovaný svíčkový lustr: vypnuto"
+   },
+   {
+    "k": 0,
+    "c": "21:01",
+    "kdo": "Commoner",
+    "typ": "move",
+    "t": "Commoner → (18,15) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "21:01",
+    "kdo": "Commoner",
+    "typ": "move",
+    "t": "Commoner → (12,14) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "21:01",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Otevřeny dveře"
+   },
+   {
+    "k": 0,
+    "c": "21:01",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Otevřeny dveře"
+   },
+   {
+    "k": 0,
+    "c": "21:01",
+    "kdo": "Commoner",
+    "typ": "move",
+    "t": "Commoner → (9,9) (nucený přesun ⚙)"
+   },
+   {
+    "k": 0,
+    "c": "21:01",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Commoner je na tahu"
+   },
+   {
+    "k": 0,
+    "c": "21:00",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Konec tahu Archmage — okno pro legendární akce; Další pokračuje"
+   },
+   {
+    "k": 0,
+    "c": "21:00",
+    "kdo": "Archmage",
+    "typ": "system",
+    "t": "Archmage seslal Misty Step (2. slot)",
+    "detail": "Briefly surrounded by silvery mist, you teleport up to 30 feet to an unoccupied space you can see."
+   },
+   {
+    "k": 0,
+    "c": "21:00",
+    "kdo": "Archmage",
+    "typ": "attack",
+    "t": "Archmage: Counterspell (3. úr.) (Adult Bronze Dragon)"
+   },
+   {
+    "k": 0,
+    "c": "21:00",
+    "kdo": "Adult Bronze Dragon",
+    "typ": "save",
+    "t": "Adult Bronze Dragon: CON save 14+6 vs DC 17 → úspěch",
+    "detail": "d20:14"
+   },
+   {
+    "k": 0,
+    "c": "20:59",
+    "kdo": "Archmage",
+    "typ": "attack",
+    "t": "Archmage: Lightning Bolt (3. úr.) (Adult Bronze Dragon, Archmage)"
+   },
+   {
+    "k": 0,
+    "c": "20:59",
+    "kdo": "Archmage",
+    "typ": "save",
+    "t": "Archmage: DEX save 15+2 vs DC 17 → úspěch",
+    "detail": "d20:15"
+   },
+   {
+    "k": 0,
+    "c": "20:59",
+    "kdo": "Adult Bronze Dragon",
+    "typ": "system",
+    "t": "Immune (Lightning)"
+   },
+   {
+    "k": 0,
+    "c": "20:59",
+    "kdo": "Adult Bronze Dragon",
+    "typ": "save",
+    "t": "Adult Bronze Dragon: DEX save 11+7 vs DC 17 → úspěch",
+    "detail": "d20:11"
+   },
+   {
+    "k": 0,
+    "c": "20:55",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Kovaný svíčkový lustr: zapnuto"
+   },
+   {
+    "k": 0,
+    "c": "20:55",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Kovaný svíčkový lustr: vypnuto"
+   },
+   {
+    "k": 0,
+    "c": "20:55",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Archmage je na tahu"
+   },
+   {
+    "k": 0,
+    "c": "20:55",
+    "kdo": "PJ",
+    "typ": "system",
+    "t": "Adult Bronze Dragon: efekt Shield skončil"
+   },
+   {
+    "k": 0,
+    "c": "20:55",
+    "kdo": "PJ",
+    "typ": "turn",
+    "t": "Adult Bronze Dragon je na tahu"
+   },
    {
     "k": 0,
     "c": "22:27",
@@ -1291,6 +1415,18 @@
    },
    "ye7yco0c": {
     "a": 1,
+    "b": 1,
+    "r": 1,
+    "moved": 0,
+    "objInt": 0,
+    "spell": 0,
+    "baSpell": 0,
+    "dash": 0,
+    "disengage": 0,
+    "extraA": 0
+   },
+   "blzksiw8": {
+    "a": 0,
     "b": 0,
     "r": 0,
     "moved": 0,
@@ -1318,6 +1454,10 @@
     "dir": 0,
     "src": "0zke3hsq",
     "conc": "Web",
+    "duration": {
+     "kind": "rounds",
+     "rounds": 599
+    },
     "trigger": {
      "on": "enter",
      "cond": "Restrained",
@@ -1326,11 +1466,7 @@
       "dc": 0
      }
     },
-    "difficult": true,
-    "duration": {
-     "kind": "rounds",
-     "rounds": 600
-    }
+    "difficult": true
    }
   ],
   "fx": [
@@ -1370,15 +1506,67 @@
     "text": "25",
     "dmgType": "Lightning",
     "tokenId": "ye7yco0c"
+   },
+   {
+    "id": "znxc3yz5",
+    "typ": "aoe",
+    "area": {
+     "shape": "line",
+     "size": 100,
+     "anchor": [
+      27,
+      17
+     ],
+     "dir": 123.69006752597979
+    },
+    "dmgType": "Lightning",
+    "text": "Lightning Bolt (3. úr.)"
+   },
+   {
+    "id": "h4bvk19s",
+    "typ": "dmg",
+    "to": [
+     24,
+     19
+    ],
+    "text": "0",
+    "dmgType": "Lightning",
+    "tokenId": "0zke3hsq"
+   },
+   {
+    "id": "ovo3h4yi",
+    "typ": "dmg",
+    "to": [
+     27,
+     17
+    ],
+    "text": "7",
+    "dmgType": "Lightning",
+    "tokenId": "ye7yco0c"
+   },
+   {
+    "id": "ga9kydy0",
+    "typ": "aoe",
+    "area": {
+     "shape": "sphere",
+     "size": 0,
+     "anchor": [
+      24,
+      19
+     ]
+    },
+    "text": "Counterspell (3. úr.)"
    }
   ],
   "privateSourceIds": [],
   "dvere": {
-   "steny30": true
+   "steny30": true,
+   "steny19": true,
+   "steny24": true
   },
   "zdroje": {
    "wpemt9ze": false,
-   "objekty133": true
+   "objekty133": false
   },
   "pendingResolutions": [],
   "teren": {
@@ -1393,6 +1581,12 @@
    "21,12": "o",
    "22,12": "o",
    "19,13": "o"
+  },
+  "turnMsgs": [],
+  "pocasi": {
+   "typ": "bourka",
+   "sila": 0.32,
+   "vitr": 112
   }
  }
 }
