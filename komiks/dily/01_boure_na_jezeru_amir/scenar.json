@@ -1725,7 +1725,7 @@
     {
       "cislo": 17,
       "typ": "pribeh",
-      "layout": "battle_finale_3row",
+      "layout": "battle_boss_5panel",
       "denni_doba": "mlhave_rano",
       "panely": [
         {
@@ -1794,6 +1794,78 @@
               "ocas": "tl",
               "text_en": "Then we don't give her a second bite!",
               "text_cs": "Tak jí nenecháme čas na další sousto!"
+            }
+          ]
+        },
+        {
+          "id": "p17_2b",
+          "obrazek": "panely/p17_2b.png",
+          "velikost": "1024x1024",
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "lineup",
+            "quenthel",
+            "dhampirka"
+          ],
+          "focal_x": 50,
+          "focal_y": 22,
+          "prompt_en": "Quenthel (175cm, rounded human ears, compact twin 50cm shortswords) drives a fierce flat-blade cross-slash and booted kick into the 122cm pale dhampir girl, knocking her staggering backward across the mossy stones in bright misty morning light.",
+          "bubliny": [
+            {
+              "typ": "krik",
+              "mluvci": "Quenthel",
+              "x": 34,
+              "y": 2,
+              "w": 48,
+              "ocas": "bl",
+              "text_en": "DON'T KILL HER — KNOCK HER OUT!",
+              "text_cs": "NEZABÍJEJ JI — OMRAČ JI!"
+            },
+            {
+              "typ": "sfx",
+              "x": 60,
+              "y": 76,
+              "w": 34,
+              "ocas": "none",
+              "text_en": "CRACK-SLASH!",
+              "text_cs": "PRÁSK-ŠVIH!"
+            }
+          ]
+        },
+        {
+          "id": "p17_2c",
+          "obrazek": "panely/p17_2c.png",
+          "velikost": "1024x1024",
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "lineup",
+            "aspen",
+            "dhampirka"
+          ],
+          "focal_x": 50,
+          "focal_y": 22,
+          "prompt_en": "Tiny 110cm Brother Aspen blasts a point-blank violet-silver concussive shockwave into the battered dhampir girl, slamming her against a mossy stone pillar as her eyes roll dim and the compact 30cm bone spine reliquary drops from her hand.",
+          "bubliny": [
+            {
+              "typ": "krik",
+              "mluvci": "Aspen",
+              "x": 3,
+              "y": 4,
+              "w": 42,
+              "ocas": "bl",
+              "text_en": "SLEEP ALREADY!!",
+              "text_cs": "UŽ SPI!!"
+            },
+            {
+              "typ": "sfx",
+              "x": 28,
+              "y": 80,
+              "w": 40,
+              "ocas": "none",
+              "text_en": "KRA-BOOM!!",
+              "text_cs": "BUM-PRÁSK!!"
             }
           ]
         },

@@ -180,6 +180,7 @@ def render_page_html(page: dict, scenar: dict, episode_dir: Path, lang: str = "c
         "finale_4panel_angled": 4,
         "finale_4panel": 4,
         "dialogue_5panel": 5,
+        "battle_boss_5panel": 5,
     }
     if layout in fixed_counts and len(panels) != fixed_counts[layout]:
         layout = "auto_grid"

@@ -177,6 +177,19 @@
   clip-path: polygon(0 3.6%, 100% 0.4%, 100% 100%, 0 100%);
 }
 
+/* 5-panel boss-fight climax: 2 top action + 2 mid square damage blows + 1 huge bottom knockout finale */
+.layout-battle_boss_5panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 27fr 33fr 40fr;
+  gap: 14px;
+}
+.layout-battle_boss_5panel .slot-0 { grid-column: 1; grid-row: 1; }
+.layout-battle_boss_5panel .slot-1 { grid-column: 2; grid-row: 1; }
+.layout-battle_boss_5panel .slot-2 { grid-column: 1; grid-row: 2; }
+.layout-battle_boss_5panel .slot-3 { grid-column: 2; grid-row: 2; }
+.layout-battle_boss_5panel .slot-4 { grid-column: 1 / -1; grid-row: 3; }
+
 /* Top wide with gentle slant + 2 asymmetrical angled columns */
 .layout-top_wide_bottom_2col_angled {
   display: block;
