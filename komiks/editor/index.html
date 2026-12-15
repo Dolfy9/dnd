@@ -556,7 +556,7 @@ function renderEditor() {
     });
     const fixedMax = { cover: 1, splash_angled_bottom: 2, angled_3row: 3, battle_finale_3row: 3, battle_boss_5panel: 5, top_wide_bottom_2col_angled: 3, top_2col_bottom_wide: 3, '3row_cinematic': 3 };
     if (fixedMax[page.layout] && page.panely.length > fixedMax[page.layout]) {
-      page.layout = page.panely.length === 4 ? 'finale_4panel_angled' : '3row_cinematic';
+      page.layout = page.panely.length === 4 ? 'finale_4panel_angled' : (page.panely.length === 5 ? 'battle_boss_5panel' : 'auto_grid');
     }
     markPageDirty();
     renderAll();
