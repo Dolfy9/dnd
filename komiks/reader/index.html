@@ -124,10 +124,17 @@
   .stage.spread img {
     max-width: 47vw;
   }
+  .stage.zoomed {
+    justify-content: flex-start;
+    overflow-x: auto;
+    width: 100%;
+    padding: 0 16px;
+  }
   .stage.zoomed img {
     max-height: none;
-    max-width: 96vw;
+    max-width: none;
     width: 1100px;
+    flex-shrink: 0;
   }
   .nav-bar {
     display: flex;
@@ -146,32 +153,23 @@
     padding: 8px 10px 14px;
   }
   .thumb {
-    width: 54px;
-    height: 81px;
-    border: 2px solid var(--border);
-    opacity: 0.62;
+    min-width: 44px;
+    height: 36px;
+    border: 1.5px solid var(--border);
+    background: var(--panel);
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 4px;
     cursor: pointer;
     flex-shrink: 0;
-    position: relative;
-    transition: opacity 0.15s, border-color 0.15s, transform 0.15s;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
   }
-  .thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .thumb span {
-    position: absolute;
-    bottom: 2px;
-    right: 3px;
-    background: rgba(0, 0, 0, 0.8);
-    color: #fff;
-    font-size: 12px;
-    padding: 0 4px;
-  }
-  .thumb:hover { opacity: 0.9; transform: translateY(-2px); }
-  .thumb.current { opacity: 1; border-color: var(--gold); }
+  .thumb:hover { color: var(--text); border-color: var(--gold); background: #1a1f2e; }
+  .thumb.current { color: #090a0e; background: var(--gold); border-color: var(--gold); }
 
   /* Reference gallery modal */
   .modal-backdrop {
@@ -344,14 +342,36 @@ function loadEpisode(ep) {
   pdfLink.href = `../${ep.pdf}`;
   thumbs.innerHTML = '';
   for (let i = 1; i <= ep.stran; i++) {
-    const d = document.createElement('div');
+    const d = document.createElement('button');
+    d.type = 'button';
     d.className = 'thumb';
     d.dataset.page = i;
-    d.innerHTML = `<img src="${pageImgUrl(ep, i)}" loading="lazy" alt="Strana ${i}"/><span>${i}</span>`;
+    d.textContent = String(i).padStart(2, '0');
+    d.title = `Strana ${i}`;
     d.onclick = () => { pageIndex = i; renderStage(); };
     thumbs.appendChild(d);
   }
   renderStage();
+}
+
+let refsLoaded = false;
+async function ensureRefsLoaded() {
+  if (refsLoaded) return;
+  refsLoaded = true;
+  const refRes = await fetch('../postavy.json');
+  const postavy = await refRes.json();
+  const refGrid = document.getElementById('refGrid');
+  const entries = [
+    ...Object.values(postavy.postavy),
+    ...Object.values(postavy.prostredi),
+  ];
+  for (const item of entries) {
+    const relImg = '../' + item.reference_img.replace(/^komiks\//, '');
+    const card = document.createElement('div');
+    card.className = 'ref-card';
+    card.innerHTML = `<img src="${relImg}" loading="lazy" alt="${item.jmeno}"/><h3>${item.jmeno}</h3><p>${item.titul || ''}${item.vyska_pomer ? ' • ' + item.vyska_pomer : ''}</p>`;
+    refGrid.appendChild(card);
+  }
 }
 
 async function init() {
@@ -369,21 +389,6 @@ async function init() {
     if (ep) loadEpisode(ep);
   };
   loadEpisode(catalog.dily[0]);
-
-  const refRes = await fetch('../postavy.json');
-  const postavy = await refRes.json();
-  const refGrid = document.getElementById('refGrid');
-  const entries = [
-    ...Object.values(postavy.postavy),
-    ...Object.values(postavy.prostredi),
-  ];
-  for (const item of entries) {
-    const relImg = '../' + item.reference_img.replace(/^komiks\//, '');
-    const card = document.createElement('div');
-    card.className = 'ref-card';
-    card.innerHTML = `<img src="${relImg}" alt="${item.jmeno}"/><h3>${item.jmeno}</h3><p>${item.titul || ''}${item.vyska_pomer ? ' • ' + item.vyska_pomer : ''}</p>`;
-    refGrid.appendChild(card);
-  }
 }
 
 document.getElementById('prevBtn').onclick = () => step(-1);
@@ -406,14 +411,20 @@ document.getElementById('zoomBtn').onclick = (e) => {
   renderStage();
 };
 const refsModal = document.getElementById('refsModal');
-document.getElementById('refsBtn').onclick = () => refsModal.classList.add('open');
+document.getElementById('refsBtn').onclick = () => {
+  ensureRefsLoaded();
+  refsModal.classList.add('open');
+};
 document.getElementById('closeRefs').onclick = () => refsModal.classList.remove('open');
 refsModal.onclick = (e) => { if (e.target === refsModal) refsModal.classList.remove('open'); };
 
 window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { refsModal.classList.remove('open'); return; }
+  if (refsModal.classList.contains('open')) return;
+  const tag = document.activeElement?.tagName;
+  if (e.key === ' ' && (tag === 'BUTTON' || tag === 'SELECT' || tag === 'A' || tag === 'INPUT')) return;
   if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); step(1); }
   else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
-  else if (e.key === 'Escape') { refsModal.classList.remove('open'); }
 });
 
 init();
