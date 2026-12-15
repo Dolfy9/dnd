@@ -3,6 +3,7 @@
 
 import json
 import sys
+import threading
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -11,6 +12,8 @@ from urllib.parse import parse_qs, urlparse
 KOMIKS_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import render  # noqa: E402
+
+RENDER_LOCK = threading.Lock()
 
 
 class KomiksHandler(SimpleHTTPRequestHandler):
@@ -102,8 +105,9 @@ class KomiksHandler(SimpleHTTPRequestHandler):
                     return self._send_json({"error": "invalid episode"}, 400)
                 pages = body.get("pages")
                 only = {int(x) for x in pages} if pages else None
-                res_cs = render.render_episode(ep, lang="cs", only_pages=only)
-                res_en = render.render_episode(ep, lang="en", only_pages=only)
+                with RENDER_LOCK:
+                    res_cs = render.render_episode(ep, lang="cs", only_pages=only)
+                    res_en = render.render_episode(ep, lang="en", only_pages=only)
                 return self._send_json({"ok": True, "cs": res_cs, "en": res_en})
             except Exception as exc:
                 return self._send_json({"error": str(exc)}, 500)
