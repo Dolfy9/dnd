@@ -6,6 +6,7 @@ DB je kanonická; při uložení se zrcadlí JSON do 11_Mapy/boje/<id>.json (git
 import json
 import re
 import time
+from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException
 
@@ -224,6 +225,7 @@ class NewBattle(BaseModel):
     sezeni: str = ""
     map_ref: str = ""
     auto_pohyb: bool = False
+    rezim: Literal["pravidla", "volny"] | None = None
 
 
 @router.post("")
@@ -238,7 +240,7 @@ def create_battle(b: NewBattle, u: dict = Depends(security.require("editor"))):
         i += 1
     kampane = list(dict.fromkeys(b.kampane or ([b.kampan] if b.kampan else [])))
     kampan = kampane[0] if kampane else ""
-    stav_boje: dict = {}
+    stav_boje: dict = {"nastaveni": {"rezim": b.rezim}} if b.rezim else {}
     if b.map_ref:
         row = db.connect().execute("SELECT data FROM battle_maps WHERE id=?", (b.map_ref,)).fetchone()
         if row:

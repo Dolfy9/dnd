@@ -263,3 +263,23 @@ def test_fog_persistence_and_player_memory_filtering(editor, player, monkeypatch
         assert [t["id"] for t in player.get(f"/api/battles/{bid}").json()["state"]["stav_boje"]["tok"]] == ["a", "b"]
     finally:
         editor.delete(f"/api/battles/{bid}")
+
+
+def test_rezim_volny_seeded_on_create(editor, monkeypatch):
+    """rezim="volny" při vytvoření → stav_boje.nastaveni.rezim; bez něj klíč chybí; blbá hodnota → 422."""
+    monkeypatch.setattr(battles_mod, "_mirror", lambda *args: None)
+    r = editor.post("/api/battles", json={"name": "Test volny boj", "map_ref": "octowerin-ulicka", "rezim": "volny"})
+    assert r.status_code == 200, r.text
+    bid = r.json()["id"]
+    state = editor.get(f"/api/battles/{bid}").json()["state"]["stav_boje"]
+    assert state["nastaveni"]["rezim"] == "volny"
+    editor.delete(f"/api/battles/{bid}")
+
+    r = editor.post("/api/battles", json={"name": "Test klasic boj", "map_ref": "octowerin-ulicka"})
+    assert r.status_code == 200, r.text
+    bid = r.json()["id"]
+    state = editor.get(f"/api/battles/{bid}").json()["state"]["stav_boje"]
+    assert "nastaveni" not in state
+    editor.delete(f"/api/battles/{bid}")
+
+    assert editor.post("/api/battles", json={"name": "X", "rezim": "blbost"}).status_code == 422

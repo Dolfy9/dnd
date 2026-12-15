@@ -682,7 +682,11 @@ export default function EditorPage() {
       {doc.loadState === "error" && <button className="me-btn" onClick={doc.retryLoad}>Zkusit znovu</button>}
     </div>}
   </div>;
-  const openBattle = async () => { if (await doc.save()) nav("/boj"); };
+  const openBattle = async () => {
+    if (!(await doc.save())) return;
+    const r = await post<{ id: string }>("/api/battles", { name: `${map.nazev || id} – volný boj`, map_ref: id, rezim: "volny" });
+    nav(`/boj?boj=${r.id}`);
+  };
   const selObject = sel.length === 1 && sel[0].kind === "objekt" ? (map.objekty || []).find((o) => o.id === sel[0].id) : null;
   const toolInfo = TOOLS.find((t) => t.id === tool)!;
   const previewMap = playerMap!;
@@ -707,7 +711,7 @@ export default function EditorPage() {
         <div className="me-view-controls me-segments"><button aria-pressed={layerVis.mrizka} onClick={() => setLayerVis(s => ({...s,mrizka:!s.mrizka}))}><Grid2X2 size={15} /> Mřížka</button><AnimationButton /><button aria-pressed={playerPreview} onClick={() => setPlayerPreview(!playerPreview)}><Eye size={15} /> Náhled hráče</button></div>
         <div className="me-head-actions"><button className="me-btn me-keys" onClick={() => setHelpOpen(true)}><Keyboard size={15} /> Klávesy <kbd>?</kbd></button>
         <button className="me-btn primary" disabled={doc.saving} onClick={doc.save} title="Ctrl+S"><Save size={15} /> Uložit <kbd>Ctrl S</kbd></button>
-        <button className="me-btn me-battle-link" disabled={doc.saving} onClick={openBattle} title="Uložit a otevřít boj"><Swords size={15} /><span>Otevřít v boji</span></button>
+        <button className="me-btn me-battle-link" disabled={doc.saving} onClick={openBattle} title="Uložit a založit volný boj na této mapě"><Swords size={15} /><span>Otevřít v boji</span></button>
         <Link className="me-btn me-basic-link" aria-label="Základní režim" title="Základní režim" to={`/boj/mapa/${id}/zakladni`} onClick={e => {
           if ((doc.dirty || doc.saving) && !confirm("Základní režim ukazuje uloženou mapu. Opravdu opustit editor?")) e.preventDefault();
         }}><MousePointer2 size={15} /><span>Základní režim</span></Link>
