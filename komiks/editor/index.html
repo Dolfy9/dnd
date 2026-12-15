@@ -423,6 +423,13 @@ function schedulePreview() {
 async function updatePreview() {
   if (!scenar) return;
   const page = scenar.stranky[currentPageIdx];
+  if (!apiAvailable) {
+    const dir = previewLang === 'en' ? 'stranky_en' : 'stranky';
+    const num = String(page.cislo).padStart(2, '0');
+    document.getElementById('previewFrame').srcdoc =
+      `<html><body style="margin:0;background:#08090d"><img src="../dily/${EP}/${dir}/strana_${num}.png" style="width:1600px;height:2400px;display:block"/></body></html>`;
+    return;
+  }
   const res = await fetch('/api/preview-page', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -609,7 +616,13 @@ function renderAll() {
   schedulePreview();
 }
 
+let apiAvailable = true;
+
 async function saveScenar() {
+  if (!apiAvailable) {
+    showToast('Statický režim (jen pro čtení) — spusťte python3 komiks/src/server.py pro ukládání.');
+    return;
+  }
   const res = await fetch(`/api/scenar?ep=${EP}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -642,7 +655,12 @@ window.addEventListener('keydown', (e) => {
 });
 
 (async () => {
-  const res = await fetch(`/api/scenar?ep=${EP}`);
+  let res = await fetch(`/api/scenar?ep=${EP}`);
+  if (!res.ok) {
+    apiAvailable = false;
+    res = await fetch(`../dily/${EP}/scenar.json`);
+    showToast('Statický server: scénář načten jen pro čtení (pro ukládání spusťte python3 komiks/src/server.py).');
+  }
   scenar = await res.json();
   renderAll();
 })();

@@ -28,9 +28,10 @@ Samostatný, znovupoužitelný komiksový subprojekt v rámci repozitáře `dnd`
 python3 komiks/src/render.py 01_boure_na_jezeru_amir
 ```
 
-## Spuštění webové čtečky
+## Spuštění webové čtečky a editoru scénáře
 
 ```bash
-python3 -m http.server 8765 --directory komiks
-# Otevři http://localhost:8765/reader/
+python3 komiks/src/server.py
+# Čtečka (CZ/EN): http://127.0.0.1:8766/reader/
+# Editor scénáře: http://127.0.0.1:8766/editor/
 ```
