@@ -16,9 +16,14 @@
           "id": "p01_1",
           "obrazek": "panely/p01_1.png",
           "velikost": "1024x1536",
-          "stav": "pregenerovat",
-          "duvod": "Aspen a Quenthel musí stát přímo NA PALUBĚ nakloněné lodi (ne před ní) + přesná výška Aspen 110 cm vs Quenthel 175 cm.",
-          "reference": ["aspen", "quenthel", "dhampirka", "styl_lokace"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "aspen",
+            "quenthel",
+            "dhampirka",
+            "styl_lokace"
+          ],
           "prompt": "Iconic Dark Marvel comic book cover illustration (vertical composition, leave top 22% dark stormy sky clear for masthead title). Camera is ON THE RAIN-SLICKED WOODEN DECK of the tilting merchant sailing ship during a lightning storm on Lake Amir. Standing firmly ON THE DECK in foreground combat stances: TALL (175cm) athletic blonde elf-like Aasimar ranger Quenthel in dark leather armor and deep forest-green cloak drawing her twin steel shortswords (right eye bright icy light-blue, left eye deep dark forest-green), beside SMALL (110cm — reaching only to Quenthel's waist/lower chest!) raven-headed Kenku warlock Brother Aspen (hood pulled completely down showing glossy black feathered crow head, midnight-blue Cult of the Moon robe with silver crescent moon and stars, silver-violet arcane sparks crackling from his clawed hand). Just beyond the ship's splintered wooden railing rises a colossal slick dark squid tentacle towering into the lightning-split indigo clouds, with the tiny eerie pale barefoot 8-year-old blonde dhampir girl in a drenched white dress standing atop the tentacle, eyes glowing crimson-violet. Heavy black inks, dramatic chiaroscuro. NO text, NO letters, NO title, NO borders.",
           "bubliny": []
         }
@@ -43,50 +48,109 @@
           "id": "p02_1",
           "obrazek": "panely/p02_1.png",
           "velikost": "1536x1024",
-          "stav": "pregenerovat",
-          "duvod": "Odstranit vysoké hory v pozadí — kolem jezera Amir jsou jen hluboké temné lesy a sem tam zvlněné kopce v dálce.",
-          "reference": ["styl_lokace"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "styl_lokace"
+          ],
           "prompt": "Wide cinematic establishing shot of a large medieval-fantasy wooden merchant sailing ship with billowing canvas sails gliding across the vast dark misty waters of Lake Amir under heavy overcast grey daytime clouds. CRITICAL GEOGRAPHY: NO tall alpine mountains and NO snowy peaks anywhere! The shoreline and distant horizon consist ONLY of dense, deep dark primeval forests, gentle wooded hills, and occasional low rolling hills fading into mist in the far distance. Warm brass lanterns glow softly along the wooden hull. Dark Marvel comic style, heavy black inks. NO text, NO borders.",
           "bubliny": [
-            { "typ": "vypravec", "x": 3, "y": 5, "sirka": 44, "text_en": "LAKE AMIR. THREE DAYS OUT FROM THE EASTERN ISLES, BOUND FOR WORTMIR.", "text_cs": "JEZERO AMIR. TŘI DNY OD VÝCHODNÍCH OSTROVŮ, KURZ WORTMIR." },
-            { "typ": "vypravec", "x": 62, "y": 76, "sirka": 35, "text_en": "DEAD CALM WATER. THE KIND THAT LIES.", "text_cs": "MRTVĚ KLIDNÁ VODA. TAKOVÁ, CO LŽE." }
+            {
+              "typ": "vypravec",
+              "x": 3,
+              "y": 5,
+              "sirka": 44,
+              "text_en": "LAKE AMIR. THREE DAYS OUT FROM THE EASTERN ISLES, BOUND FOR WORTMIR.",
+              "text_cs": "JEZERO AMIR. TŘI DNY OD VÝCHODNÍCH OSTROVŮ, KURZ WORTMIR."
+            },
+            {
+              "typ": "vypravec",
+              "x": 62,
+              "y": 76,
+              "sirka": 35,
+              "text_en": "DEAD CALM WATER. THE KIND THAT LIES.",
+              "text_cs": "MRTVĚ KLIDNÁ VODA. TAKOVÁ, CO LŽE."
+            }
           ]
         },
         {
           "id": "p02_2",
           "obrazek": "panely/p02_2.png",
           "velikost": "1024x1536",
-          "stav": "pregenerovat",
-          "duvod": "Přesná výška: Aspen má 110 cm (sahá Quenthel po pas/spodní hrudník) + za nimi jen lesy a jezero za dne.",
-          "reference": ["quenthel", "aspen"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "quenthel",
+            "aspen"
+          ],
           "prompt": "Full-body medium shot on the overcast daytime wooden deck of the merchant sailing ship, clearly showcasing the dramatic height difference: TALL (175cm) blonde elf-like Aasimar ranger Quenthel (green cloak, dark leather light armor, bow on back, two shortswords at hips, right eye icy light-blue, left eye dark forest-green) leans casually against the wooden railing looking down with a half-smile at SMALL (110cm — reaching only to Quenthel's waist/lower chest!) raven-headed Kenku warlock Brother Aspen (hood completely pulled down, glossy black crow head, midnight-blue Cult of the Moon robe with silver crescent moon and stars). Background: misty open Lake Amir and low dark forested hills (NO mountains, NO castles). Dark Marvel comic ink style. NO text, NO borders.",
           "bubliny": [
-            { "typ": "rec", "mluvci": "Quenthel", "x": 4, "y": 3, "sirka": 52, "ocas": "bl", "text_en": "Brother Aspen. Still alive, I see.", "text_cs": "Bratře Aspene. Koukám, že pořád dýcháš." },
-            { "typ": "rec", "mluvci": "Aspen", "x": 36, "y": 74, "sirka": 58, "ocas": "tr", "text_en": "*Krrk.* Bad omens are hard to kill, Quenthel.", "text_cs": "*Krrk.* Špatná znamení se zabíjejí těžko, Quenthel." }
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 4,
+              "y": 3,
+              "sirka": 52,
+              "ocas": "bl",
+              "text_en": "Brother Aspen. Still alive, I see.",
+              "text_cs": "Bratře Aspene. Koukám, že pořád dýcháš."
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 36,
+              "y": 74,
+              "sirka": 58,
+              "ocas": "tr",
+              "text_en": "*Krrk.* Bad omens are hard to kill, Quenthel.",
+              "text_cs": "*Krrk.* Špatná znamení se zabíjejí těžko, Quenthel."
+            }
           ]
         },
         {
           "id": "p02_3",
           "obrazek": "panely/p02_3.png",
           "velikost": "1024x1024",
-          "stav": "pregenerovat",
-          "duvod": "Opravit heterochromii Quenthel (pravé světle modré, levé tmavě zelené) + přirozený dialog: ptá se kam jede a proč.",
-          "reference": ["quenthel"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "quenthel"
+          ],
           "prompt": "Striking dramatic close-up portrait of blonde elf-like Aasimar ranger Quenthel on the misty overcast ship deck, wind catching strands of golden-blonde hair. VERY CLEAR HETEROCHROMIA: her right eye is bright icy light-blue and her left eye is deep dark forest-green. Wry, observant, slightly guarded expression as she looks down toward Aspen. Soft overcast daylight, wooden ship rigging and misty lake behind her (NO moon, NO castle). Dark Marvel gritty ink style. NO text, NO borders.",
           "bubliny": [
-            { "typ": "rec", "mluvci": "Quenthel", "x": 4, "y": 64, "sirka": 88, "ocas": "tl", "text_en": "Last time I saw you was on a corsair deck, pulling my neck out of a noose. What drags a Moon Priest to Wortmir?", "text_cs": "Naposledy jsi mi na korzárské palubě vytáhl krk ze smyčky. Co táhne kněze Měsíce do Wortmiru?" }
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 4,
+              "y": 64,
+              "sirka": 88,
+              "ocas": "tl",
+              "text_en": "Last time I saw you was on a corsair deck, pulling my neck out of a noose. What drags a Moon Priest to Wortmir?",
+              "text_cs": "Naposledy jsi mi na korzárské palubě vytáhl krk ze smyčky. Co táhne kněze Měsíce do Wortmiru?"
+            }
           ]
         },
         {
           "id": "p02_4",
           "obrazek": "panely/p02_4.png",
           "velikost": "1024x1024",
-          "stav": "pregenerovat",
-          "duvod": "Nový detailní panel: reakce Aspena (záběr na oči a zobák), temná i vtipná odpověď a pohled k pasažérům.",
-          "reference": ["aspen"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "aspen"
+          ],
           "prompt": "Sharp close-up on SMALL raven-headed Kenku warlock Brother Aspen (hood pulled completely down, glossy black feathers, sharp curved dark-grey beak, intense dark glistening bird eyes, silver crescent moon on collar) glancing sidelong across the sunlit-overcast wooden deck with dry, cryptic avian amusement. Dark Marvel heavy ink crosshatching. NO text, NO borders.",
           "bubliny": [
-            { "typ": "rec", "mluvci": "Aspen", "x": 6, "y": 6, "sirka": 86, "ocas": "bl", "text_en": "The Moon whispers, I walk. Mostly because staying where I was meant losing my feathers.", "text_cs": "Měsíc šeptá, já jdu. Hlavně proto, že zůstat na místě by mě stálo peří." }
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 6,
+              "y": 6,
+              "sirka": 86,
+              "ocas": "bl",
+              "text_en": "The Moon whispers, I walk. Mostly because staying where I was meant losing my feathers.",
+              "text_cs": "Měsíc šeptá, já jdu. Hlavně proto, že zůstat na místě by mě stálo peří."
+            }
           ]
         }
       ]
@@ -101,39 +165,101 @@
           "id": "p03_1",
           "obrazek": "panely/p03_1.png",
           "velikost": "1536x1024",
-          "stav": "pregenerovat",
-          "duvod": "V původním obrázku měl Minotaur uříznutou hlavu a bublinu přes obličej. Potřebujeme celou hlavu + denní světlo na palubě.",
-          "reference": ["vedlejsi"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "vedlejsi"
+          ],
           "prompt": "Medium wide shot on the overcast daytime wooden ship deck with plenty of headroom above the character: the massive muscular brown-furred Minotaur passenger (FULL HEAD AND CURVED HORNS CLEARLY VISIBLE inside frame) sits hunched on a cargo barrel, huge calloused fingers fumbling desperately with a tiny wooden harp whose snapped strings curl wildly. Passing sailors give him a wide berth. Dark Marvel comic ink style. NO text, NO borders.",
           "bubliny": [
-            { "typ": "sfx", "x": 62, "y": 12, "sirka": 26, "text_en": "TWANG—SNAP!", "text_cs": "BRNK—PRÁSK!" },
-            { "typ": "rec", "mluvci": "Minotaur", "x": 4, "y": 66, "sirka": 36, "ocas": "tr", "text_en": "Hrrgh... *Ghor-thak, nash'ur!*", "text_cs": "Hrrgh... *Ghor-thak, nash'ur!*" }
+            {
+              "typ": "sfx",
+              "x": 62,
+              "y": 12,
+              "sirka": 26,
+              "text_en": "TWANG—SNAP!",
+              "text_cs": "BRNK—PRÁSK!"
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Minotaur",
+              "x": 4,
+              "y": 66,
+              "sirka": 36,
+              "ocas": "tr",
+              "text_en": "Hrrgh... *Ghor-thak, nash'ur!*",
+              "text_cs": "Hrrgh... *Ghor-thak, nash'ur!*"
+            }
           ]
         },
         {
           "id": "p03_2",
           "obrazek": "panely/p03_2.png",
           "velikost": "1536x1024",
-          "stav": "pregenerovat",
-          "duvod": "Aspen 110 cm (miniaturní vedle obřího Minotaura!), bez názvu kouzla v bublině — jen magické runy u ucha a ruky.",
-          "reference": ["aspen", "quenthel", "vedlejsi"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "aspen",
+            "quenthel",
+            "vedlejsi"
+          ],
           "prompt": "Comedic scale-contrast shot on the overcast wooden ship deck: TINY (110cm) raven-headed Kenku Brother Aspen (hood down, moon robe) tilts his head way up to speak to the towering 230cm Minotaur seated on the barrel; faint glowing silver-violet arcane crescent runes orbit Aspen's clawed hand and ear (visually showing translation magic without text). Tall (175cm) blonde Quenthel stands behind Aspen, arms folded with dry amusement. Dark Marvel ink style. NO text, NO borders.",
           "bubliny": [
-            { "typ": "kouzlo", "mluvci": "Aspen", "x": 36, "y": 6, "sirka": 32, "ocas": "bl", "text_en": "Hold on... let me tune my ears. What's wrong, big guy?", "text_cs": "Moment... naladím si uši. Co tě žere, obr?" },
-            { "typ": "krik", "mluvci": "Minotaur", "x": 4, "y": 64, "sirka": 34, "ocas": "tr", "text_en": "STRINGS! It sounds like a dying goat!", "text_cs": "STRUNY! Zní to jak chcípající koza!" }
+            {
+              "typ": "kouzlo",
+              "mluvci": "Aspen",
+              "x": 36,
+              "y": 13,
+              "sirka": 32,
+              "ocas": "bl",
+              "text_en": "Hold on... let me tune my ears. What's wrong, big guy?",
+              "text_cs": "Moment... naladím si uši. Co tě žere, obr?"
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Minotaur",
+              "x": 4,
+              "y": 64,
+              "sirka": 34,
+              "ocas": "tr",
+              "text_en": "STRINGS! It sounds like a dying goat!",
+              "text_cs": "STRUNY! Zní to jak chcípající koza!"
+            }
           ]
         },
         {
           "id": "p03_3",
           "obrazek": "panely/p03_3.png",
           "velikost": "1536x1024",
-          "stav": "pregenerovat",
-          "duvod": "V původním obrázku byl v pozadí kamenný hrad s ohništi místo dřevěné paluby lodi! Opravit pozadí + výšku Aspena.",
-          "reference": ["aspen", "quenthel", "vedlejsi"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "aspen",
+            "quenthel",
+            "vedlejsi"
+          ],
           "prompt": "Deadpan comedic Dark Marvel shot strictly ON THE WOODEN SHIP DECK (wooden planks, coiled ropes, ship railing, misty Lake Amir behind — NO stone walls, NO castle, NO braziers): on the left, the giant Minotaur stares intensely and awkwardly clutching his tiny broken harp; on the right, tall (175cm) Quenthel raises a dry eyebrow while tiny (110cm, waist-high to Quenthel!) raven-headed Aspen spreads his empty clawed hands in an apologetic shrug. NO text, NO borders.",
           "bubliny": [
-            { "typ": "rec", "mluvci": "Quenthel", "x": 58, "y": 6, "sirka": 38, "ocas": "bl", "text_en": "Two blades, a bowstring, and bad luck. Fresh out of harp strings.", "text_cs": "Dva meče, tětiva a smůla. Struny na harfu mi zrovna došly." },
-            { "typ": "rec", "mluvci": "Aspen", "x": 44, "y": 72, "sirka": 44, "ocas": "tl", "text_en": "Sorry, friend. The Moon only deals in omens, not sheet music.", "text_cs": "Promiň, kamaráde. Měsíc rozdává znamení, ne noty." }
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 58,
+              "y": 6,
+              "sirka": 38,
+              "ocas": "bl",
+              "text_en": "Two blades, a bowstring, and bad luck. Fresh out of harp strings.",
+              "text_cs": "Dva meče, tětiva a smůla. Struny na harfu mi zrovna došly."
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 44,
+              "y": 72,
+              "sirka": 44,
+              "ocas": "tl",
+              "text_en": "Sorry, friend. The Moon only deals in omens, not sheet music.",
+              "text_cs": "Promiň, kamaráde. Měsíc rozdává znamení, ne noty."
+            }
           ]
         }
       ]
@@ -148,38 +274,92 @@
           "id": "p04_1",
           "obrazek": "panely/p04_1.png",
           "velikost": "1536x1024",
-          "stav": "pregenerovat",
-          "duvod": "Kapitán (135 cm) musí být VYŠŠÍ než Aspen (110 cm), ale nižší než Quenthel (175 cm)! + denní zatažená obloha.",
-          "reference": ["kapitan", "aspen", "quenthel"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "kapitan",
+            "aspen",
+            "quenthel"
+          ],
           "prompt": "Dramatic medium shot on the overcast daytime wooden ship deck with EXACT height proportions: on the left, stout 135cm Dwarven Captain (braided red-brown beard, blue-and-white striped sailor shirt under open dark navy coat, tricorn hat, scimitar at belt) jabs a scarred finger furiously at them — he is shorter than tall 175cm blonde Quenthel in the center, yet noticeably TALLER than tiny 110cm raven-headed Kenku Brother Aspen on the right (hood down, moon robe)! Dark Marvel ink style. NO text, NO borders.",
           "bubliny": [
-            { "typ": "krik", "mluvci": "Kapitán", "x": 3, "y": 4, "sirka": 42, "ocas": "bl", "text_en": "I heard that! Not ONE word about the Moon Cult — or corsairs!", "text_cs": "Slyšel jsem vás! Ani SLOVO o Kultu měsíce — a ani o korzárech!" },
-            { "typ": "rec", "mluvci": "Kapitán", "x": 5, "y": 74, "sirka": 38, "ocas": "tl", "text_en": "Pay your fare, shut your beaks, or swim.", "text_cs": "Zaplaťte, zavřete zobáky, nebo plavte." }
+            {
+              "typ": "krik",
+              "mluvci": "Kapitán",
+              "x": 3,
+              "y": 4,
+              "sirka": 42,
+              "ocas": "bl",
+              "text_en": "I heard that! Not ONE word about the Moon Cult — or corsairs!",
+              "text_cs": "Slyšel jsem vás! Ani SLOVO o Kultu měsíce — a ani o korzárech!"
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Kapitán",
+              "x": 5,
+              "y": 74,
+              "sirka": 38,
+              "ocas": "tl",
+              "text_en": "Pay your fare, shut your beaks, or swim.",
+              "text_cs": "Zaplaťte, zavřete zobáky, nebo plavte."
+            }
           ]
         },
         {
           "id": "p04_2",
           "obrazek": "panely/p04_2.png",
           "velikost": "1024x1536",
-          "stav": "pregenerovat",
-          "duvod": "Faun má být ZRZAVÝ (zrzavé vlasy i bradka) + v původním obrázku byla bublina přes hlavu.",
-          "reference": ["vedlejsi"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "vedlejsi"
+          ],
           "prompt": "Full-length Dark Marvel comic character shot on the merchant ship's cargo deck under overcast daylight: a flamboyant slender GINGER / RED-HAIRED Faun merchant with tousled copper-red hair, matching ginger goatee, small curved goat horns, and goat-hoofed legs, wearing a luxurious draping teal blue-green silk toga with gold trim. He paces briskly around stacked wooden crates of expensive silks and fabrics, holding a large iridescent sea conch shell to his ear like a telephone. Clear breathing room at the bottom for a speech bubble, head fully visible near upper third. NO text, NO borders.",
           "bubliny": [
-            { "typ": "rec", "mluvci": "Faun", "x": 8, "y": 68, "sirka": 82, "ocas": "tl", "text_en": "Hello?! No, fifty gold minimum for eastern brocade! What do you mean the sea's breaking up?!", "text_cs": "Haló?! Ne, pod padesát zlatých ten brokát nedám! Jak že to šumí?!" }
+            {
+              "typ": "rec",
+              "mluvci": "Faun",
+              "x": 8,
+              "y": 68,
+              "sirka": 82,
+              "ocas": "tl",
+              "text_en": "Hello?! No, fifty gold minimum for eastern brocade! What do you mean the sea's breaking up?!",
+              "text_cs": "Haló?! Ne, pod padesát zlatých ten brokát nedám! Jak že to šumí?!"
+            }
           ]
         },
         {
           "id": "p04_3",
           "obrazek": "panely/p04_3.png",
           "velikost": "1024x1536",
-          "stav": "pregenerovat",
-          "duvod": "V původním obrázku byl v mlze vzadu NAKLONOVANÝ DRUHÝ ASPEN! Musí tam být jen Quenthel (175cm) a Aspen (110cm), vzadu prázdná mlha.",
-          "reference": ["aspen", "quenthel"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "aspen",
+            "quenthel"
+          ],
           "prompt": "Tight two-shot on the misty ship deck: ONLY TWO CHARACTERS in the entire frame — tall (175cm) blonde Quenthel (green cloak, heterochromia: right eye icy blue, left eye dark green) looking toward the ship's bow with sudden unease, and beside her waist/chest, tiny (110cm) raven-headed Brother Aspen (hood down, moon robe) looking wryly back toward the Faun. Background is ONLY empty grey lake mist and wooden ship ropes — ZERO background figures, NO duplicate characters! Dark Marvel comic style. NO text, NO borders.",
           "bubliny": [
-            { "typ": "rec", "mluvci": "Aspen", "x": 38, "y": 6, "sirka": 58, "ocas": "bl", "text_en": "Talking into a seashell. Either brilliant arcana or sunstroke.", "text_cs": "Mluví do mušle. Buď geniální magie, nebo úpal." },
-            { "typ": "sepot", "mluvci": "Quenthel", "x": 6, "y": 76, "sirka": 76, "ocas": "tl", "text_en": "Forget him. Look at the bow... why is a kid sitting on the rail?", "text_cs": "Nech ho. Koukni na příď... proč na zábradlí sedí dítě?" }
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 38,
+              "y": 6,
+              "sirka": 58,
+              "ocas": "bl",
+              "text_en": "Talking into a seashell. Either brilliant arcana or sunstroke.",
+              "text_cs": "Mluví do mušle. Buď geniální magie, nebo úpal."
+            },
+            {
+              "typ": "sepot",
+              "mluvci": "Quenthel",
+              "x": 6,
+              "y": 76,
+              "sirka": 76,
+              "ocas": "tl",
+              "text_en": "Forget him. Look at the bow... why is a kid sitting on the rail?",
+              "text_cs": "Nech ho. Koukni na příď... proč na zábradlí sedí dítě?"
+            }
           ]
         }
       ]
@@ -196,10 +376,21 @@
           "velikost": "1536x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["dhampirka"],
+          "reference": [
+            "dhampirka"
+          ],
           "prompt": "Pale barefoot 8-year-old blonde girl in white dress sitting on the ship's bow railing swinging bare feet over the dark water, singing into the fog.",
           "bubliny": [
-            { "typ": "zpev", "mluvci": "Holčička", "x": 52, "y": 8, "sirka": 42, "ocas": "bl", "text_en": "♪ Deep below, no shore to keep... water rocks the dead to sleep... ♪", "text_cs": "♪ Hluboko spí, kdo ztratil břeh... voda si bere tichý dech... ♪" }
+            {
+              "typ": "zpev",
+              "mluvci": "Holčička",
+              "x": 52,
+              "y": 8,
+              "sirka": 42,
+              "ocas": "bl",
+              "text_en": "♪ Deep below, no shore to keep... water rocks the dead to sleep... ♪",
+              "text_cs": "♪ Hluboko spí, kdo ztratil břeh... voda si bere tichý dech... ♪"
+            }
           ]
         },
         {
@@ -208,11 +399,32 @@
           "velikost": "1024x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["aspen", "quenthel"],
+          "reference": [
+            "aspen",
+            "quenthel"
+          ],
           "prompt": "Aspen whispering in avian dread to Quenthel whether he should push the creepy girl off the railing.",
           "bubliny": [
-            { "typ": "sepot", "mluvci": "Aspen", "x": 4, "y": 4, "sirka": 66, "ocas": "bl", "text_en": "My feathers are screaming. Should I... nudge her over?", "text_cs": "Vstává mi z ní peří. Nemám ji... trochu popostrčit?" },
-            { "typ": "sepot", "mluvci": "Quenthel", "x": 38, "y": 74, "sirka": 56, "ocas": "tr", "text_en": "Aspen! She's eight. Let me talk first.", "text_cs": "Aspene! Je to dítě. Nejdřív se zeptám." }
+            {
+              "typ": "sepot",
+              "mluvci": "Aspen",
+              "x": 4,
+              "y": 4,
+              "sirka": 66,
+              "ocas": "bl",
+              "text_en": "My feathers are screaming. Should I... nudge her over?",
+              "text_cs": "Vstává mi z ní peří. Nemám ji... trochu popostrčit?"
+            },
+            {
+              "typ": "sepot",
+              "mluvci": "Quenthel",
+              "x": 38,
+              "y": 74,
+              "sirka": 56,
+              "ocas": "tr",
+              "text_en": "Aspen! She's eight. Let me talk first.",
+              "text_cs": "Aspene! Je to dítě. Nejdřív se zeptám."
+            }
           ]
         },
         {
@@ -221,24 +433,65 @@
           "velikost": "1024x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["dhampirka", "quenthel", "aspen"],
+          "reference": [
+            "dhampirka",
+            "quenthel",
+            "aspen"
+          ],
           "prompt": "Quenthel leaning gently near the bow railing asking where her parents are; pale girl smiling coldly.",
           "bubliny": [
-            { "typ": "rec", "mluvci": "Quenthel", "x": 4, "y": 4, "sirka": 54, "ocas": "bl", "text_en": "Hey, little one. Where are your parents?", "text_cs": "Maličká, co tu děláš? Kde máš rodiče?" },
-            { "typ": "dhampir", "mluvci": "Holčička", "x": 28, "y": 64, "sirka": 68, "ocas": "tr", "text_en": "Dead. I'm going home... want to come with me?", "text_cs": "Mrtví. Jedu domů... nechcete jet se mnou?" }
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 4,
+              "y": 4,
+              "sirka": 54,
+              "ocas": "bl",
+              "text_en": "Hey, little one. Where are your parents?",
+              "text_cs": "Maličká, co tu děláš? Kde máš rodiče?"
+            },
+            {
+              "typ": "dhampir",
+              "mluvci": "Holčička",
+              "x": 28,
+              "y": 64,
+              "sirka": 68,
+              "ocas": "tr",
+              "text_en": "Dead. I'm going home... want to come with me?",
+              "text_cs": "Mrtví. Jedu domů... nechcete jet se mnou?"
+            }
           ]
         },
         {
           "id": "p05_4",
           "obrazek": "panely/p05_4.png",
           "velikost": "1536x1024",
-          "stav": "pregenerovat",
-          "duvod": "LOGICKÁ CHYBA: V původním obrázku byla holčička stále vidět vpravo! Musí být ÚPLNĚ PRYČ — jen prázdné zábradlí, tichá černá voda bez šplouchnutí, šokovaná Quenthel (175cm) a Aspen (110cm).",
-          "reference": ["quenthel", "aspen"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "quenthel",
+            "aspen"
+          ],
           "prompt": "Chilling Dark Marvel horror shot at the wooden bow railing: THE GIRL IS 100% GONE — DO NOT DRAW ANY GIRL OR CHILD ANYWHERE IN THIS IMAGE! Tall (175cm) blonde Quenthel and tiny (110cm) raven-headed Brother Aspen (hood down, moon robe) lean far over the EMPTY wooden railing staring down in stunned disbelief at completely flat, unbroken, silent black water and swirling grey mist below — ZERO splash, ZERO ripples, ZERO trace of anyone! Heavy black ink atmosphere. NO girl, NO text, NO borders.",
           "bubliny": [
-            { "typ": "dhampir", "mluvci": "Holčička (ozvěna)", "x": 5, "y": 6, "sirka": 32, "ocas": "none", "text_en": "Heh... Suit yourselves.", "text_cs": "Hi hi... Jak myslíte." },
-            { "typ": "vypravec", "x": 46, "y": 74, "sirka": 50, "text_en": "SHE JUMPED. NO SPLASH. NO RIPPLE. AS IF THE LAKE SIMPLY SWALLOWED HER.", "text_cs": "SKOČILA. ŽÁDNÉ ŠPLOUCHNUTÍ. ŽÁDNÁ STOPA. JAKOBY HLADINA ANI NEEXISTOVALA." }
+            {
+              "typ": "dhampir",
+              "mluvci": "Holčička (ozvěna)",
+              "x": 5,
+              "y": 6,
+              "sirka": 32,
+              "ocas": "none",
+              "text_en": "Heh... Suit yourselves.",
+              "text_cs": "Hi hi... Jak myslíte."
+            },
+            {
+              "typ": "vypravec",
+              "x": 46,
+              "y": 74,
+              "sirka": 50,
+              "text_en": "SHE JUMPED. NO SPLASH. NO RIPPLE. AS IF THE LAKE SIMPLY SWALLOWED HER.",
+              "text_cs": "SKOČILA. ŽÁDNÉ ŠPLOUCHNUTÍ. ŽÁDNÁ STOPA. JAKOBY HLADINA ANI NEEXISTOVALA."
+            }
           ]
         }
       ]
@@ -255,11 +508,29 @@
           "velikost": "1536x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["styl_lokace"],
+          "reference": [
+            "styl_lokace"
+          ],
           "prompt": "Black storm wall chasing the merchant ship astern, waves surging violently against the howling wind.",
           "bubliny": [
-            { "typ": "vypravec", "x": 3, "y": 6, "sirka": 42, "text_en": "MINUTES LATER, THE SKY BEHIND THEM TURNED TO IRON.", "text_cs": "O CHVÍLI POZDĚJI SE ZA ZÁDÍ ZATÁHLO DO ČERNA." },
-            { "typ": "rec", "mluvci": "Quenthel", "x": 58, "y": 74, "sirka": 38, "ocas": "tl", "text_en": "Aspen... those waves are moving AGAINST the wind.", "text_cs": "Aspene... ty vlny jdou PROTI větru." }
+            {
+              "typ": "vypravec",
+              "x": 3,
+              "y": 6,
+              "sirka": 42,
+              "text_en": "MINUTES LATER, THE SKY BEHIND THEM TURNED TO IRON.",
+              "text_cs": "O CHVÍLI POZDĚJI SE ZA ZÁDÍ ZATÁHLO DO ČERNA."
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 58,
+              "y": 74,
+              "sirka": 38,
+              "ocas": "tl",
+              "text_en": "Aspen... those waves are moving AGAINST the wind.",
+              "text_cs": "Aspene... ty vlny jdou PROTI větru."
+            }
           ]
         },
         {
@@ -268,24 +539,63 @@
           "velikost": "1536x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["aspen", "quenthel", "kapitan"],
+          "reference": [
+            "aspen",
+            "quenthel",
+            "kapitan"
+          ],
           "prompt": "Stormy deck with Captain, Quenthel, and Aspen scanning the empty rain-swept fog as ghostly singing echoes.",
           "bubliny": [
-            { "typ": "zpev", "mluvci": "Holčička", "x": 4, "y": 6, "sirka": 36, "ocas": "none", "text_en": "♪ Down to the deep... back home to sleep... ♪", "text_cs": "♪ Zpátky do hlubin... zpátky domů... ♪" },
-            { "typ": "rec", "mluvci": "Aspen", "x": 60, "y": 72, "sirka": 36, "ocas": "tr", "text_en": "She's singing — right next to us — where IS she?!", "text_cs": "Zpívá... ale nikde tu není!" }
+            {
+              "typ": "zpev",
+              "mluvci": "Holčička",
+              "x": 4,
+              "y": 13,
+              "sirka": 36,
+              "ocas": "none",
+              "text_en": "♪ Down to the deep... back home to sleep... ♪",
+              "text_cs": "♪ Zpátky do hlubin... zpátky domů... ♪"
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 60,
+              "y": 72,
+              "sirka": 36,
+              "ocas": "tr",
+              "text_en": "She's singing — right next to us — where IS she?!",
+              "text_cs": "Zpívá... ale nikde tu není!"
+            }
           ]
         },
         {
           "id": "p06_3",
           "obrazek": "panely/p06_3.png",
           "velikost": "1536x1024",
-          "stav": "pregenerovat",
-          "duvod": "DUPLIKACE POSTAVY: V původním obrázku byly DVĚ QUENTHEL a žádný Aspen! Musí tam být Quenthel (175cm) + malý Aspen (110cm).",
-          "reference": ["quenthel", "aspen"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "quenthel",
+            "aspen"
+          ],
           "prompt": "Surreal Dark Marvel shockwave panel on the storm-lashed wooden ship deck: ONLY TWO CHARACTERS — on the left, TALL (175cm) blonde Quenthel (green cloak) clutching her ears in agony, and on the right, SMALL (110cm) raven-headed Kenku Brother Aspen (hood down, black feathers, moon robe) gripping his bird head in pain! Visible concentric sonic distortion ripples tear through the rain and surrounding lake water as an impossible chord shakes every plank and shatters a brass lantern into sparks. ZERO duplicate characters! NO text, NO borders.",
           "bubliny": [
-            { "typ": "sfx", "x": 30, "y": 10, "sirka": 44, "text_en": "VVVRRRIIIIIIIII!!!", "text_cs": "VVVVVŘŘŘÍÍÍÍÍ!!!" },
-            { "typ": "vypravec", "x": 4, "y": 76, "sirka": 54, "text_en": "A NOTE IMPOSSIBLY LOW AND RAZOR-HIGH AT ONCE. WOOD, WATER, AND BONE TREMBLED.", "text_cs": "TÓN HLUBOKÝ I VYSOKÝ ZÁROVEŇ. ROZECHVĚL DŘEVO, VODU I KOSTI." }
+            {
+              "typ": "sfx",
+              "x": 30,
+              "y": 13,
+              "sirka": 44,
+              "text_en": "VVVRRRIIIIIIIII!!!",
+              "text_cs": "VVVVVŘŘŘÍÍÍÍÍ!!!"
+            },
+            {
+              "typ": "vypravec",
+              "x": 4,
+              "y": 76,
+              "sirka": 54,
+              "text_en": "A NOTE IMPOSSIBLY LOW AND RAZOR-HIGH AT ONCE. WOOD, WATER, AND BONE TREMBLED.",
+              "text_cs": "TÓN HLUBOKÝ I VYSOKÝ ZÁROVEŇ. ROZECHVĚL DŘEVO, VODU I KOSTI."
+            }
           ]
         }
       ]
@@ -303,25 +613,68 @@
           "pozice": "center top",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["dhampirka"],
+          "reference": [
+            "dhampirka"
+          ],
           "prompt": "Colossal squid tentacle erupting beside the merchant ship with the pale barefoot girl standing atop it singing amid lightning.",
           "bubliny": [
-            { "typ": "sfx", "x": 6, "y": 6, "sirka": 38, "text_en": "KRA-BOOOOM!", "text_cs": "KRA-BOOOOM!" },
-            { "typ": "zpev", "mluvci": "Holčička", "x": 54, "y": 13, "sirka": 32, "ocas": "bl", "text_en": "♪ Home at last... ♪", "text_cs": "♪ A jsem doma... ♪" }
+            {
+              "typ": "sfx",
+              "x": 6,
+              "y": 6,
+              "sirka": 38,
+              "text_en": "KRA-BOOOOM!",
+              "text_cs": "KRA-BOOOOM!"
+            },
+            {
+              "typ": "zpev",
+              "mluvci": "Holčička",
+              "x": 54,
+              "y": 13,
+              "sirka": 32,
+              "ocas": "bl",
+              "text_en": "♪ Home at last... ♪",
+              "text_cs": "♪ A jsem doma... ♪"
+            }
           ]
         },
         {
           "id": "p07_2_portal",
           "obrazek": "panely/p07_2_portal.png",
           "velikost": "1536x1024",
-          "stav": "pregenerovat",
-          "duvod": "NOVÁ SCÉNA: Při objevení chapadel zrzavý Faun mušlí rozřízne díru v prostoru, která ho nasaje i s jeho bednami a sama se za ním zacelí!",
-          "reference": ["vedlejsi"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "vedlejsi"
+          ],
           "prompt": "Dramatic Dark Marvel comic action panel on the storm-lashed wooden ship deck as massive squid tentacles loom in the background rain: the flamboyant GINGER / RED-HAIRED Faun merchant (copper-red hair, ginger goatee, small goat horns, luxurious teal blue-green toga) holds his glowing iridescent sea conch shell up — and a razor-sharp, jagged, luminous spatial rift tears open right through empty air like a knife slicing reality itself! A violent arcane vacuum sucks the Faun AND all his wooden cargo crates of luxury fabrics straight into the glowing slit in space, while the edges of the spatial tear are ALREADY stitching and sealing themselves completely shut behind him in crackling teal-silver sparks. Dynamic motion blur, cinematic Dutch angle. NO text, NO borders.",
           "bubliny": [
-            { "typ": "sfx", "x": 64, "y": 6, "sirka": 32, "text_en": "RIIIIP-SNAP!", "text_cs": "SŠŠKRT-ZAP!" },
-            { "typ": "krik", "mluvci": "Faun", "x": 4, "y": 8, "sirka": 40, "ocas": "br", "text_en": "My cargo isn't insured for krakens! CLOSE THE TAB!", "text_cs": "Na tohle nemám pojištění! ZAVÍRÁME KRÁM!" },
-            { "typ": "vypravec", "x": 38, "y": 74, "sirka": 58, "text_en": "AS IF SOMEONE SLICED A HOLE IN SPACE — AND IT STITCHED ITSELF SHUT BEHIND HIM.", "text_cs": "JAKOBY NĚKDO ROZŘÍZL DÍRU V PROSTORU — A TA SE ZA NÍM I S NÁKLADEM SAMA ZACELILA." }
+            {
+              "typ": "sfx",
+              "x": 64,
+              "y": 6,
+              "sirka": 32,
+              "text_en": "RIIIIP-SNAP!",
+              "text_cs": "SŠŠKRT-ZAP!"
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Faun",
+              "x": 4,
+              "y": 13,
+              "sirka": 40,
+              "ocas": "br",
+              "text_en": "My cargo isn't insured for krakens! CLOSE THE TAB!",
+              "text_cs": "Na tohle nemám pojištění! ZAVÍRÁME KRÁM!"
+            },
+            {
+              "typ": "vypravec",
+              "x": 38,
+              "y": 74,
+              "sirka": 58,
+              "text_en": "AS IF SOMEONE SLICED A HOLE IN SPACE — AND IT STITCHED ITSELF SHUT BEHIND HIM.",
+              "text_cs": "JAKOBY NĚKDO ROZŘÍZL DÍRU V PROSTORU — A TA SE ZA NÍM I S NÁKLADEM SAMA ZACELILA."
+            }
           ]
         },
         {
@@ -330,11 +683,30 @@
           "velikost": "1536x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["dhampirka", "kapitan"],
+          "reference": [
+            "dhampirka",
+            "kapitan"
+          ],
           "prompt": "Dhampir girl leaping onto the dwarven Captain and sinking needle-sharp fangs into his neck.",
           "bubliny": [
-            { "typ": "sfx", "x": 6, "y": 8, "sirka": 26, "text_en": "CRUNCH!", "text_cs": "CHŇAP!" },
-            { "typ": "krik", "mluvci": "Kapitán", "x": 56, "y": 64, "sirka": 38, "ocas": "tl", "text_en": "AAAGH! LITTLE DEMON— TO ARMS!", "text_cs": "ÁÁÁRH! TY MALÁ STVŮRO— DO ZBRANĚ!" }
+            {
+              "typ": "sfx",
+              "x": 6,
+              "y": 13,
+              "sirka": 26,
+              "text_en": "CRUNCH!",
+              "text_cs": "CHŇAP!"
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Kapitán",
+              "x": 56,
+              "y": 64,
+              "sirka": 38,
+              "ocas": "tl",
+              "text_en": "AAAGH! LITTLE DEMON— TO ARMS!",
+              "text_cs": "ÁÁÁRH! TY MALÁ STVŮRO— DO ZBRANĚ!"
+            }
           ]
         }
       ]
@@ -351,24 +723,65 @@
           "velikost": "1536x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["kapitan", "dhampirka"],
+          "reference": [
+            "kapitan",
+            "dhampirka"
+          ],
           "prompt": "Bleeding dwarven Captain slashing with scimitar as sailors rush the blood-splattered dhampir girl.",
           "bubliny": [
-            { "typ": "sfx", "x": 42, "y": 8, "sirka": 26, "text_en": "SHING-CLANG!", "text_cs": "ŠVIH-CINK!" },
-            { "typ": "krik", "mluvci": "Kapitán", "x": 58, "y": 68, "sirka": 38, "ocas": "tl", "text_en": "GET THE PASSENGERS BELOW DECK! NOW!", "text_cs": "PASAŽÉRY DO PODPALUBÍ! RYCHLE!" }
+            {
+              "typ": "sfx",
+              "x": 42,
+              "y": 8,
+              "sirka": 26,
+              "text_en": "SHING-CLANG!",
+              "text_cs": "ŠVIH-CINK!"
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Kapitán",
+              "x": 58,
+              "y": 68,
+              "sirka": 38,
+              "ocas": "tl",
+              "text_en": "GET THE PASSENGERS BELOW DECK! NOW!",
+              "text_cs": "PASAŽÉRY DO PODPALUBÍ! RYCHLE!"
+            }
           ]
         },
         {
           "id": "p08_2",
           "obrazek": "panely/p08_2.png",
           "velikost": "1536x1024",
-          "stav": "pregenerovat",
-          "duvod": "KONTINUITA: Faun už na str. 7 zmizel portálem — do podpalubí nahánějí jen 18letou Quenthel (175cm), 19letého Aspena (110cm) a Minotaura!",
-          "reference": ["quenthel", "aspen", "vedlejsi"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "quenthel",
+            "aspen",
+            "vedlejsi"
+          ],
           "prompt": "Chaotic Dark Marvel comic panel on the rain-slicked ship deck: panicked armed sailors shoving the remaining passengers — ONLY tall 18-year-old blonde Quenthel (175cm, green cloak), small 19-year-old raven-headed Brother Aspen (110cm, hood down, moon robe), and the huge Minotaur clutching his harp — down an open wooden deck hatch into the dark lower hold. NO Faun (he already escaped via portal)! Storm rain, dramatic lantern light. NO text, NO borders.",
           "bubliny": [
-            { "typ": "krik", "mluvci": "Námořník", "x": 62, "y": 72, "sirka": 34, "ocas": "tr", "text_en": "DOWN THE HATCH! ALL OF YOU!", "text_cs": "DOLŮ! VŠICHNI DO PODPALUBÍ!" },
-            { "typ": "rec", "mluvci": "Quenthel", "x": 4, "y": 6, "sirka": 38, "ocas": "br", "text_en": "Let us fight! She'll slaughter you up here!", "text_cs": "Nech nás bojovat! Všechny vás tu pobije!" }
+            {
+              "typ": "krik",
+              "mluvci": "Námořník",
+              "x": 62,
+              "y": 72,
+              "sirka": 34,
+              "ocas": "tr",
+              "text_en": "DOWN THE HATCH! ALL OF YOU!",
+              "text_cs": "DOLŮ! VŠICHNI DO PODPALUBÍ!"
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 4,
+              "y": 13,
+              "sirka": 38,
+              "ocas": "br",
+              "text_en": "Let us fight! She'll slaughter you up here!",
+              "text_cs": "Nech nás bojovat! Všechny vás tu pobije!"
+            }
           ]
         },
         {
@@ -377,11 +790,31 @@
           "velikost": "1536x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["quenthel", "aspen", "dhampirka"],
+          "reference": [
+            "quenthel",
+            "aspen",
+            "dhampirka"
+          ],
           "prompt": "Horror POV from dark lower hold looking up through wooden deck grate as the dhampir girl tears through sailors.",
           "bubliny": [
-            { "typ": "vypravec", "x": 3, "y": 5, "sirka": 46, "text_en": "LOCKED BELOW, THEY COULD ONLY WATCH THE CREW FALL ONE BY ONE.", "text_cs": "Z PODPALUBÍ NEZBYLO NEŽ SE DÍVAT, JAK POSÁDKA PADÁ JEDEN PO DRUHÉM." },
-            { "typ": "sepot", "mluvci": "Aspen", "x": 42, "y": 76, "sirka": 34, "ocas": "br", "text_en": "Moon have mercy... that's no child.", "text_cs": "Měsíci smiluj se... to není dítě." }
+            {
+              "typ": "vypravec",
+              "x": 3,
+              "y": 13,
+              "sirka": 46,
+              "text_en": "LOCKED BELOW, THEY COULD ONLY WATCH THE CREW FALL ONE BY ONE.",
+              "text_cs": "Z PODPALUBÍ NEZBYLO NEŽ SE DÍVAT, JAK POSÁDKA PADÁ JEDEN PO DRUHÉM."
+            },
+            {
+              "typ": "sepot",
+              "mluvci": "Aspen",
+              "x": 42,
+              "y": 76,
+              "sirka": 34,
+              "ocas": "br",
+              "text_en": "Moon have mercy... that's no child.",
+              "text_cs": "Měsíci smiluj se... to není dítě."
+            }
           ]
         }
       ]
@@ -398,23 +831,51 @@
           "velikost": "1536x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["dhampirka", "kapitan"],
+          "reference": [
+            "dhampirka",
+            "kapitan"
+          ],
           "prompt": "Blood-drenched dhampir girl plunging her hand into the fallen Captain's abdomen in a flash of lightning.",
           "bubliny": [
-            { "typ": "sfx", "x": 64, "y": 10, "sirka": 28, "text_en": "KRACK—RIP!", "text_cs": "KŘUP—TRH!" },
-            { "typ": "dhampir", "mluvci": "Holčička", "x": 4, "y": 8, "sirka": 36, "ocas": "br", "text_en": "Hid it well, old man... not deep enough.", "text_cs": "Schoval jsi ji dobře, starče... ne dost hluboko." }
+            {
+              "typ": "sfx",
+              "x": 64,
+              "y": 10,
+              "sirka": 28,
+              "text_en": "KRACK—RIP!",
+              "text_cs": "KŘUP—TRH!"
+            },
+            {
+              "typ": "dhampir",
+              "mluvci": "Holčička",
+              "x": 4,
+              "y": 8,
+              "sirka": 36,
+              "ocas": "br",
+              "text_en": "Hid it well, old man... not deep enough.",
+              "text_cs": "Schoval jsi ji dobře, starče... ne dost hluboko."
+            }
           ]
         },
         {
           "id": "p09_2",
           "obrazek": "panely/p09_2.png",
           "velikost": "1024x1536",
-          "stav": "pregenerovat",
-          "duvod": "Schránka-páteř byla obří jak kufr! Musí být kompaktní (cca 30 cm, velikost předloktí), aby reálně vyšla z trpasličí páteře.",
-          "reference": ["dhampirka"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "dhampirka"
+          ],
           "prompt": "Eerie Dark Marvel close-up on the storm-lashed deck: the small pale blood-streaked 8-year-old dhampir girl holds up in BOTH small hands a COMPACT, forearm-sized (only 30 cm long!) macabre relic — a realistic-scale section of articulated bone spine forged into a slender hollow reliquary box, fitted cleanly along the center vertebrae with an ornate dark-iron mechanical keyhole lock. Rain streams off the bone and metal. Heavy black ink shadows, dramatic lightning backlight. NO oversized coffin, NO text, NO borders.",
           "bubliny": [
-            { "typ": "vypravec", "x": 5, "y": 5, "sirka": 86, "text_en": "A SECTION OF SPINE... FITTED WITH A LOCK. A CASKET CARVED FROM BONE.", "text_cs": "KUS PÁTEŘE... ALE SE ZÁMKEM. SCHRÁNKA VE TVARU PÁTEŘE." }
+            {
+              "typ": "vypravec",
+              "x": 5,
+              "y": 5,
+              "sirka": 86,
+              "text_en": "A SECTION OF SPINE... FITTED WITH A LOCK. A CASKET CARVED FROM BONE.",
+              "text_cs": "KUS PÁTEŘE... ALE SE ZÁMKEM. SCHRÁNKA VE TVARU PÁTEŘE."
+            }
           ]
         },
         {
@@ -423,11 +884,32 @@
           "velikost": "1024x1536",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["quenthel", "aspen"],
+          "reference": [
+            "quenthel",
+            "aspen"
+          ],
           "prompt": "Quenthel and Aspen prying open the side lifeboat launch hatch in the flooding lower hold.",
           "bubliny": [
-            { "typ": "rec", "mluvci": "Quenthel", "x": 30, "y": 5, "sirka": 64, "ocas": "bl", "text_en": "Here! Side hatch for the lifeboats — pry it!", "text_cs": "Tady! Boční vrata pro čluny — zaber!" },
-            { "typ": "rec", "mluvci": "Aspen", "x": 6, "y": 76, "sirka": 58, "ocas": "tl", "text_en": "Latch is giving! Out, now!", "text_cs": "Povoluje to! Ven, rychle!" }
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 30,
+              "y": 5,
+              "sirka": 64,
+              "ocas": "bl",
+              "text_en": "Here! Side hatch for the lifeboats — pry it!",
+              "text_cs": "Tady! Boční vrata pro čluny — zaber!"
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 6,
+              "y": 76,
+              "sirka": 58,
+              "ocas": "tl",
+              "text_en": "Latch is giving! Out, now!",
+              "text_cs": "Povoluje to! Ven, rychle!"
+            }
           ]
         }
       ]
@@ -444,11 +926,32 @@
           "velikost": "1536x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["aspen", "dhampirka"],
+          "reference": [
+            "aspen",
+            "dhampirka"
+          ],
           "prompt": "Aspen trying to strike the dhampir girl, her crimson-violet eyes locking onto his in mind control.",
           "bubliny": [
-            { "typ": "krik", "mluvci": "Aspen", "x": 4, "y": 6, "sirka": 34, "ocas": "br", "text_en": "For the Captain, you—!", "text_cs": "Za kapitána, ty zrůdo—!" },
-            { "typ": "dhampir", "mluvci": "Holčička", "x": 58, "y": 64, "sirka": 38, "ocas": "tl", "text_en": "JUMP OVERBOARD, LITTLE BIRD.", "text_cs": "SKOČ PŘES PALUBU, PTÁČKU." }
+            {
+              "typ": "krik",
+              "mluvci": "Aspen",
+              "x": 4,
+              "y": 6,
+              "sirka": 34,
+              "ocas": "br",
+              "text_en": "For the Captain, you—!",
+              "text_cs": "Za kapitána, ty zrůdo—!"
+            },
+            {
+              "typ": "dhampir",
+              "mluvci": "Holčička",
+              "x": 58,
+              "y": 64,
+              "sirka": 38,
+              "ocas": "tl",
+              "text_en": "JUMP OVERBOARD, LITTLE BIRD.",
+              "text_cs": "SKOČ PŘES PALUBU, PTÁČKU."
+            }
           ]
         },
         {
@@ -457,10 +960,22 @@
           "velikost": "1536x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["aspen", "quenthel"],
+          "reference": [
+            "aspen",
+            "quenthel"
+          ],
           "prompt": "Mind-controlled Aspen stepping off the shattered rail as Quenthel sprints with rigging rope.",
           "bubliny": [
-            { "typ": "krik", "mluvci": "Quenthel", "x": 54, "y": 8, "sirka": 38, "ocas": "bl", "text_en": "ASPEN, NO!! SNAP OUT OF IT!", "text_cs": "ASPENE, NE!! PROBER SE!" }
+            {
+              "typ": "krik",
+              "mluvci": "Quenthel",
+              "x": 54,
+              "y": 8,
+              "sirka": 38,
+              "ocas": "bl",
+              "text_en": "ASPEN, NO!! SNAP OUT OF IT!",
+              "text_cs": "ASPENE, NE!! PROBER SE!"
+            }
           ]
         },
         {
@@ -469,12 +984,40 @@
           "velikost": "1536x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["quenthel", "aspen"],
+          "reference": [
+            "quenthel",
+            "aspen"
+          ],
           "prompt": "Quenthel catching Aspen last-second by whipping a rigging rope around his ankle over the black waves.",
           "bubliny": [
-            { "typ": "sfx", "x": 38, "y": 8, "sirka": 26, "text_en": "YANK!!", "text_cs": "ŠKUB!!" },
-            { "typ": "rec", "mluvci": "Quenthel", "x": 4, "y": 72, "sirka": 36, "ocas": "tr", "text_en": "Thank me in the boat! Hold on!", "text_cs": "Poděkuj mi v člunu! Drž se!" },
-            { "typ": "rec", "mluvci": "Aspen", "x": 54, "y": 72, "sirka": 42, "ocas": "tl", "text_en": "*Krrk!* What—?! I owe you two necks now!", "text_cs": "*Krrk!* Co—?! Teď už ti dlužím dva krky!" }
+            {
+              "typ": "sfx",
+              "x": 38,
+              "y": 13,
+              "sirka": 26,
+              "text_en": "YANK!!",
+              "text_cs": "ŠKUB!!"
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 4,
+              "y": 72,
+              "sirka": 36,
+              "ocas": "tr",
+              "text_en": "Thank me in the boat! Hold on!",
+              "text_cs": "Poděkuj mi v člunu! Drž se!"
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 54,
+              "y": 72,
+              "sirka": 42,
+              "ocas": "tl",
+              "text_en": "*Krrk!* What—?! I owe you two necks now!",
+              "text_cs": "*Krrk!* Co—?! Teď už ti dlužím dva krky!"
+            }
           ]
         }
       ]
@@ -491,11 +1034,27 @@
           "velikost": "1536x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["styl_lokace"],
+          "reference": [
+            "styl_lokace"
+          ],
           "prompt": "Giant squid tentacles coiling around the entire merchant ship snapping timber like matchsticks.",
           "bubliny": [
-            { "typ": "sfx", "x": 16, "y": 8, "sirka": 44, "text_en": "KRRRAAK—SNAP!", "text_cs": "KRRRAAAK—PRÁÁÁSK!" },
-            { "typ": "vypravec", "x": 50, "y": 76, "sirka": 46, "text_en": "THE GIANT SQUID WRAPPED THE HULL AND SNAPPED OAK LIKE MATCHSTICKS.", "text_cs": "OBŘÍ OLIHEŇ OBEPNULA CELOU LOĎ A LÁMALA JI JAKO SIRKY." }
+            {
+              "typ": "sfx",
+              "x": 16,
+              "y": 8,
+              "sirka": 44,
+              "text_en": "KRRRAAK—SNAP!",
+              "text_cs": "KRRRAAAK—PRÁÁÁSK!"
+            },
+            {
+              "typ": "vypravec",
+              "x": 50,
+              "y": 76,
+              "sirka": 46,
+              "text_en": "THE GIANT SQUID WRAPPED THE HULL AND SNAPPED OAK LIKE MATCHSTICKS.",
+              "text_cs": "OBŘÍ OLIHEŇ OBEPNULA CELOU LOĎ A LÁMALA JI JAKO SIRKY."
+            }
           ]
         },
         {
@@ -504,10 +1063,21 @@
           "velikost": "1536x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["styl_lokace"],
+          "reference": [
+            "styl_lokace"
+          ],
           "prompt": "Sweeping giant tentacles smashing across the tilting deck, hurling sailors overboard.",
           "bubliny": [
-            { "typ": "krik", "mluvci": "Námořník", "x": 52, "y": 54, "sirka": 32, "ocas": "bl", "text_en": "HOLD ON— AAAAGH!!", "text_cs": "DRŽTE SE— ÁÁÁÁÁ!!" }
+            {
+              "typ": "krik",
+              "mluvci": "Námořník",
+              "x": 52,
+              "y": 54,
+              "sirka": 32,
+              "ocas": "bl",
+              "text_en": "HOLD ON— AAAAGH!!",
+              "text_cs": "DRŽTE SE— ÁÁÁÁÁ!!"
+            }
           ]
         },
         {
@@ -516,11 +1086,32 @@
           "velikost": "1536x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["quenthel", "aspen"],
+          "reference": [
+            "quenthel",
+            "aspen"
+          ],
           "prompt": "Quenthel and Aspen rowing furiously in the small wooden lifeboat away from the collapsing ship.",
           "bubliny": [
-            { "typ": "rec", "mluvci": "Quenthel", "x": 4, "y": 5, "sirka": 36, "ocas": "br", "text_en": "Pull! Clear the tentacles!", "text_cs": "Zaber! Musíme z dosahu chapadel!" },
-            { "typ": "rec", "mluvci": "Aspen", "x": 52, "y": 74, "sirka": 44, "ocas": "tl", "text_en": "Rowing as fast as my wings allow — and I don't have any!", "text_cs": "Vesluju, co mi křídla stačí — a já žádná nemám!" }
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 4,
+              "y": 13,
+              "sirka": 36,
+              "ocas": "br",
+              "text_en": "Pull! Clear the tentacles!",
+              "text_cs": "Zaber! Musíme z dosahu chapadel!"
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 52,
+              "y": 74,
+              "sirka": 44,
+              "ocas": "tl",
+              "text_en": "Rowing as fast as my wings allow — and I don't have any!",
+              "text_cs": "Vesluju, co mi křídla stačí — a já žádná nemám!"
+            }
           ]
         }
       ]
@@ -537,35 +1128,72 @@
           "velikost": "1024x1536",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["styl_lokace"],
+          "reference": [
+            "styl_lokace"
+          ],
           "prompt": "Surviving sailors leaping heroically with spears straight into the giant squid's gaping maw.",
           "bubliny": [
-            { "typ": "vypravec", "x": 5, "y": 4, "sirka": 86, "text_en": "THE LAST SAILORS LEAPT SPEARS-FIRST INTO THE MONSTER'S MAW.", "text_cs": "POSLEDNÍ NÁMOŘNÍCI SKÁKALI S KOPÍMI PŘÍMO DO CHŘTÁNU NETVORA." },
-            { "typ": "krik", "mluvci": "Námořník", "x": 14, "y": 54, "sirka": 54, "ocas": "tr", "text_en": "FOR THE CAPTAIN!! TO HELL WITH YOU!", "text_cs": "ZA KAPITÁNA!! DO PEKLA S TEBOU!" }
+            {
+              "typ": "vypravec",
+              "x": 5,
+              "y": 4,
+              "sirka": 86,
+              "text_en": "THE LAST SAILORS LEAPT SPEARS-FIRST INTO THE MONSTER'S MAW.",
+              "text_cs": "POSLEDNÍ NÁMOŘNÍCI SKÁKALI S KOPÍMI PŘÍMO DO CHŘTÁNU NETVORA."
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Námořník",
+              "x": 14,
+              "y": 54,
+              "sirka": 54,
+              "ocas": "tr",
+              "text_en": "FOR THE CAPTAIN!! TO HELL WITH YOU!",
+              "text_cs": "ZA KAPITÁNA!! DO PEKLA S TEBOU!"
+            }
           ]
         },
         {
           "id": "p12_2",
           "obrazek": "panely/p12_2.png",
           "velikost": "1024x1536",
-          "stav": "pregenerovat",
-          "duvod": "Schránka-páteř byla obří jako rakev! Musí být kompaktní (30 cm), aby seděla s p09_2.",
-          "reference": ["dhampirka"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "dhampirka"
+          ],
           "prompt": "Haunting Dark Marvel gothic horror shot on the steeply tilting sinking ship deck: the small pale 8-year-old blonde dhampir girl is drenched in dark crimson blood, torn white dress, bruises and cuts on her face, visibly staggering at the very brink of collapse — clutching tightly against her chest a COMPACT, forearm-sized (only 30 cm long!) bone spine reliquary fitted with a dark iron keyhole lock. Crashing storm spray behind her. NO oversized coffin, NO text, NO borders.",
           "bubliny": [
-            { "typ": "vypravec", "x": 5, "y": 5, "sirka": 86, "text_en": "THE GIRL WAS SOAKED IN BLOOD, BARELY STANDING. YET SHE NEVER LET GO.", "text_cs": "HOLČIČKA BYLA ZKRVAVENÁ A NA POKRAJI SIL. ALE SCHRÁNKU NEPUSTILA." }
+            {
+              "typ": "vypravec",
+              "x": 5,
+              "y": 5,
+              "sirka": 86,
+              "text_en": "THE GIRL WAS SOAKED IN BLOOD, BARELY STANDING. YET SHE NEVER LET GO.",
+              "text_cs": "HOLČIČKA BYLA ZKRVAVENÁ A NA POKRAJI SIL. ALE SCHRÁNKU NEPUSTILA."
+            }
           ]
         },
         {
           "id": "p12_3",
           "obrazek": "panely/p12_3.png",
           "velikost": "1536x1024",
-          "stav": "pregenerovat",
-          "duvod": "Aspen zezadu vypadal jako člověk s vlasy místo havraní hlavy + musí být výrazně menší (110 cm) než Quenthel (175 cm).",
-          "reference": ["quenthel", "aspen"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "quenthel",
+            "aspen"
+          ],
           "prompt": "Somber widescreen Dark Marvel shot seen from behind two figures sitting silently in a small wooden rowboat in the foreground: on the left, TALL (175cm) blonde Quenthel (long braided blonde hair, green cloak, bow on back); on the right, noticeably SMALLER (110cm) raven-headed Kenku Brother Aspen with an UNMISTAKABLE glossy black feathered crow/raven head and sharp beak silhouette in 3/4 rear profile (hood completely down, silver crescent moon on back of midnight-blue robe — NO human hair!). Across the dark moonlit waves ahead, colossal squid tentacles drag the shattered merchant ship completely beneath Lake Amir. NO text, NO borders.",
           "bubliny": [
-            { "typ": "vypravec", "x": 4, "y": 76, "sirka": 58, "text_en": "THE TENTACLES PULLED THE WRECK UNDER. THEN ONLY THE LAKE REMAINED.", "text_cs": "CHAPADLA STÁHLA VRAK POD HLADINU. A PAK ZŮSTALO JEN TICHO." }
+            {
+              "typ": "vypravec",
+              "x": 4,
+              "y": 76,
+              "sirka": 58,
+              "text_en": "THE TENTACLES PULLED THE WRECK UNDER. THEN ONLY THE LAKE REMAINED.",
+              "text_cs": "CHAPADLA STÁHLA VRAK POD HLADINU. A PAK ZŮSTALO JEN TICHO."
+            }
           ]
         }
       ]
@@ -582,11 +1210,30 @@
           "velikost": "1536x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["quenthel", "aspen"],
+          "reference": [
+            "quenthel",
+            "aspen"
+          ],
           "prompt": "Nighttime beach camp with campfire, Quenthel and Aspen roasting meat on sticks.",
           "bubliny": [
-            { "typ": "vypravec", "x": 3, "y": 5, "sirka": 40, "text_en": "SHORE OF LAKE AMIR. FIRE, MEAT, AND A FIRST QUIET BREATH.", "text_cs": "BŘEH JEZERA AMIR. OHEŇ, MASO A PRVNÍ KLIDNÝ DECH." },
-            { "typ": "rec", "mluvci": "Quenthel", "x": 54, "y": 72, "sirka": 42, "ocas": "tl", "text_en": "First watch is yours. If another kid walks out of the dark, shoot first.", "text_cs": "První hlídka je tvoje. Jestli ze tmy vyleze další dítě, rovnou střílej." }
+            {
+              "typ": "vypravec",
+              "x": 3,
+              "y": 5,
+              "sirka": 40,
+              "text_en": "SHORE OF LAKE AMIR. FIRE, MEAT, AND A FIRST QUIET BREATH.",
+              "text_cs": "BŘEH JEZERA AMIR. OHEŇ, MASO A PRVNÍ KLIDNÝ DECH."
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 54,
+              "y": 72,
+              "sirka": 42,
+              "ocas": "tl",
+              "text_en": "First watch is yours. If another kid walks out of the dark, shoot first.",
+              "text_cs": "První hlídka je tvoje. Jestli ze tmy vyleze další dítě, rovnou střílej."
+            }
           ]
         },
         {
@@ -595,10 +1242,23 @@
           "velikost": "1024x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["aspen", "quenthel", "vedlejsi"],
+          "reference": [
+            "aspen",
+            "quenthel",
+            "vedlejsi"
+          ],
           "prompt": "Quenthel sleeping in green cloak by campfire; Aspen on watch spotting a woodland squirrel.",
           "bubliny": [
-            { "typ": "sepot", "mluvci": "Aspen", "x": 4, "y": 5, "sirka": 60, "ocas": "bl", "text_en": "Hmm... a spy? Or just a very judgmental night watch?", "text_cs": "Hmm... špeh? Nebo jen přísný noční hlídač?" }
+            {
+              "typ": "sepot",
+              "mluvci": "Aspen",
+              "x": 4,
+              "y": 5,
+              "sirka": 60,
+              "ocas": "bl",
+              "text_en": "Hmm... a spy? Or just a very judgmental night watch?",
+              "text_cs": "Hmm... špeh? Nebo jen přísný noční hlídač?"
+            }
           ]
         },
         {
@@ -607,11 +1267,30 @@
           "velikost": "1024x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["aspen", "vedlejsi"],
+          "reference": [
+            "aspen",
+            "vedlejsi"
+          ],
           "prompt": "Aspen offering dried jerky; squirrel crossing arms with a disgusted grimace.",
           "bubliny": [
-            { "typ": "rec", "mluvci": "Aspen", "x": 4, "y": 5, "sirka": 44, "ocas": "bl", "text_en": "Dried jerky? No?", "text_cs": "Sušené maso? Ne?" },
-            { "typ": "sfx", "x": 62, "y": 14, "sirka": 32, "text_en": "BLEGH—PFF!", "text_cs": "BLEE—PFF!" }
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 4,
+              "y": 5,
+              "sirka": 44,
+              "ocas": "bl",
+              "text_en": "Dried jerky? No?",
+              "text_cs": "Sušené maso? Ne?"
+            },
+            {
+              "typ": "sfx",
+              "x": 62,
+              "y": 14,
+              "sirka": 32,
+              "text_en": "BLEGH—PFF!",
+              "text_cs": "BLEE—PFF!"
+            }
           ]
         },
         {
@@ -620,11 +1299,30 @@
           "velikost": "1536x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["aspen", "vedlejsi"],
+          "reference": [
+            "aspen",
+            "vedlejsi"
+          ],
           "prompt": "Aspen tossing a slice of dried melon; squirrel happily munching it from the bushes.",
           "bubliny": [
-            { "typ": "rec", "mluvci": "Aspen", "x": 4, "y": 6, "sirka": 46, "ocas": "br", "text_en": "Fine, fine — dried melon. Picky little critic.", "text_cs": "Dobře, dobře — sušený meloun. Náročná dáma." },
-            { "typ": "vypravec", "x": 58, "y": 76, "sirka": 38, "text_en": "AN ALLY EARNED. AT LEAST UNTIL DAWN.", "text_cs": "SPOJENEC ZÍSKÁN. ALESPOŇ DO ÚSVITU." }
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 4,
+              "y": 6,
+              "sirka": 46,
+              "ocas": "br",
+              "text_en": "Fine, fine — dried melon. Picky little critic.",
+              "text_cs": "Dobře, dobře — sušený meloun. Náročná dáma."
+            },
+            {
+              "typ": "vypravec",
+              "x": 58,
+              "y": 76,
+              "sirka": 38,
+              "text_en": "AN ALLY EARNED. AT LEAST UNTIL DAWN.",
+              "text_cs": "SPOJENEC ZÍSKÁN. ALESPOŇ DO ÚSVITU."
+            }
           ]
         }
       ]
@@ -639,13 +1337,32 @@
           "id": "p14_1",
           "obrazek": "panely/p14_1.png",
           "velikost": "1536x1024",
-          "stav": "pregenerovat",
-          "duvod": "V původním obrázku měla Quenthel uříznutou horní část hlavy. Celá hlava + zřetelná heterochromie + menší spící Aspen (110cm).",
-          "reference": ["quenthel", "aspen"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "quenthel",
+            "aspen"
+          ],
           "prompt": "Atmospheric moonlit second watch on the pebble beach with generous headroom: on the left, SMALL (110cm) raven-headed Brother Aspen sleeps curled up in his midnight-blue moon robe beside dying amber embers; on the right, TALL (175cm) blonde Quenthel (FULL HEAD AND HAIR COMPLETELY INSIDE FRAME, heterochromatic light-blue right eye and dark-green left eye narrowed sharply) sits alert with her recurve bow across her knees, gazing down the misty moonlit shoreline. Dark Marvel moody ink style. NO text, NO borders.",
           "bubliny": [
-            { "typ": "vypravec", "x": 3, "y": 5, "sirka": 42, "text_en": "SECOND WATCH. MOONLIGHT REVEALED SOMETHING DOWN THE SHORE.", "text_cs": "DRUHÁ HLÍDKA. MĚSÍC ODHALIL POHYB DÁL NA PLÁŽI." },
-            { "typ": "myslenka", "mluvci": "Quenthel", "x": 56, "y": 6, "sirka": 40, "ocas": "bl", "text_en": "Wait... what just washed onto the sand?", "text_cs": "Počkat... co se to vyvalilo na břeh?" }
+            {
+              "typ": "vypravec",
+              "x": 3,
+              "y": 5,
+              "sirka": 42,
+              "text_en": "SECOND WATCH. MOONLIGHT REVEALED SOMETHING DOWN THE SHORE.",
+              "text_cs": "DRUHÁ HLÍDKA. MĚSÍC ODHALIL POHYB DÁL NA PLÁŽI."
+            },
+            {
+              "typ": "myslenka",
+              "mluvci": "Quenthel",
+              "x": 56,
+              "y": 6,
+              "sirka": 40,
+              "ocas": "bl",
+              "text_en": "Wait... what just washed onto the sand?",
+              "text_cs": "Počkat... co se to vyvalilo na břeh?"
+            }
           ]
         },
         {
@@ -654,22 +1371,41 @@
           "velikost": "1536x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["styl_lokace"],
+          "reference": [
+            "styl_lokace"
+          ],
           "prompt": "Empty moonlit misty beach with enormous dark tentacled mass washed ashore in the distance.",
           "bubliny": [
-            { "typ": "vypravec", "x": 50, "y": 8, "sirka": 46, "text_en": "SOMETHING MASSIVE. MOTIONLESS. CAST UP FROM THE DEEP.", "text_cs": "NĚCO OBROVSKÉHO. NEHYBNÉHO. VYVRŽENÉHO Z HLUBIN." }
+            {
+              "typ": "vypravec",
+              "x": 50,
+              "y": 8,
+              "sirka": 46,
+              "text_en": "SOMETHING MASSIVE. MOTIONLESS. CAST UP FROM THE DEEP.",
+              "text_cs": "NĚCO OBROVSKÉHO. NEHYBNÉHO. VYVRŽENÉHO Z HLUBIN."
+            }
           ]
         },
         {
           "id": "p14_3",
           "obrazek": "panely/p14_3.png",
           "velikost": "1536x1024",
-          "stav": "pregenerovat",
-          "duvod": "Z dálky ji Quenthel jen zahlédla plazit se od vody k pevnosti — ne detail obličeje přímo do kamery!",
-          "reference": ["dhampirka", "styl_lokace"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "dhampirka",
+            "styl_lokace"
+          ],
           "prompt": "Distant, haunting moonlit long-shot seen from far down the beach: exiting the pale silver surf, a TINY distant pale-white blood-streaked figure in a torn white dress (seen from behind/side at a distance, NOT facing camera) crawls painfully inland across the dark wet sand, dragging herself up a rocky slope toward a small crumbling ruined stone watchtower whose broken archway glows with warm orange campfire light! Eerie Dark Marvel graphic novel framing. NO text, NO borders.",
           "bubliny": [
-            { "typ": "vypravec", "x": 4, "y": 6, "sirka": 56, "text_en": "AND BESIDE IT — A SMALL WHITE FIGURE, CRAWLING TOWARD A RUINED WATCHTOWER'S FIRE.", "text_cs": "A VEDLE TOHO — MALÁ BÍLÁ POSTAVA. PLAZÍ SE KE SVĚTLU STARÉ HLÍDKOVÉ PEVNOSTI." }
+            {
+              "typ": "vypravec",
+              "x": 4,
+              "y": 13,
+              "sirka": 56,
+              "text_en": "AND BESIDE IT — A SMALL WHITE FIGURE, CRAWLING TOWARD A RUINED WATCHTOWER'S FIRE.",
+              "text_cs": "A VEDLE TOHO — MALÁ BÍLÁ POSTAVA. PLAZÍ SE KE SVĚTLU STARÉ HLÍDKOVÉ PEVNOSTI."
+            }
           ]
         }
       ]
@@ -684,25 +1420,57 @@
           "id": "p15_1",
           "obrazek": "panely/p15_1.png",
           "velikost": "1536x1024",
-          "stav": "pregenerovat",
-          "duvod": "Upřesnit výškový rozdíl Aspen (110 cm) vs Quenthel (175 cm) vedle mrtvé obří olihně za mlhavého rána.",
-          "reference": ["quenthel", "aspen"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "quenthel",
+            "aspen"
+          ],
           "prompt": "Wide misty morning dawn shot on the pebble beach of Lake Amir (pale grey-gold morning daylight, NO mountains — dark forested hills behind): TALL (175cm) blonde Quenthel (green cloak, bow in hand) and SMALL (110cm, waist-high to Quenthel!) raven-headed Kenku Brother Aspen (hood down, moon robe) stand dwarfed before the colossal DEAD giant squid washed ashore — its dark body and severed tentacles bristling with broken wooden sailors' spears jammed deep into its maw! Pale morning gulls circling. Dark Marvel graphic novel inks. NO text, NO borders.",
           "bubliny": [
-            { "typ": "rec", "mluvci": "Aspen", "x": 4, "y": 6, "sirka": 40, "ocas": "br", "text_en": "Those madmen with spears... they actually killed it.", "text_cs": "Ti blázni s kopími... oni ji vážně dostali." },
-            { "typ": "rec", "mluvci": "Quenthel", "x": 54, "y": 74, "sirka": 40, "ocas": "tl", "text_en": "Rest their souls. Now look at the sand.", "text_cs": "Čest jejich památce. Teď koukni do písku." }
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 4,
+              "y": 6,
+              "sirka": 40,
+              "ocas": "br",
+              "text_en": "Those madmen with spears... they actually killed it.",
+              "text_cs": "Ti blázni s kopími... oni ji vážně dostali."
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 54,
+              "y": 74,
+              "sirka": 40,
+              "ocas": "tl",
+              "text_en": "Rest their souls. Now look at the sand.",
+              "text_cs": "Čest jejich památce. Teď koukni do písku."
+            }
           ]
         },
         {
           "id": "p15_2",
           "obrazek": "panely/p15_2.png",
           "velikost": "1024x1536",
-          "stav": "pregenerovat",
-          "duvod": "CHYBA DENNÍ DOBY: V původním obrázku byla noční obloha s měsícem! Musí být mlhavé RANNÍ světlo jako v p15_1 a p15_3.",
-          "reference": ["quenthel"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "quenthel"
+          ],
           "prompt": "Close-up tracking shot in PALE MISTY MORNING DAYLIGHT (overcast silver-grey dawn sky, cool morning mist — ABSOLUTELY NO night sky, NO moon, NO campfire glow): blonde ranger Quenthel (green cloak, leather armor) crouches on one knee inspecting a dark crimson blood trail and tiny bare footprints dragging across wet coastal pebbles and dewy grass leading up toward the inland ridge. Dark Marvel detailed ink crosshatching. NO text, NO borders.",
           "bubliny": [
-            { "typ": "rec", "mluvci": "Quenthel", "x": 6, "y": 5, "sirka": 82, "ocas": "bl", "text_en": "Fresh blood. She dragged herself straight to that ruined watchtower.", "text_cs": "Čerstvá krev. Plazila se přímo k té rozpadlé pevnosti." }
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 6,
+              "y": 5,
+              "sirka": 82,
+              "ocas": "bl",
+              "text_en": "Fresh blood. She dragged herself straight to that ruined watchtower.",
+              "text_cs": "Čerstvá krev. Plazila se přímo k té rozpadlé pevnosti."
+            }
           ]
         },
         {
@@ -711,10 +1479,22 @@
           "velikost": "1024x1536",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["quenthel", "aspen"],
+          "reference": [
+            "quenthel",
+            "aspen"
+          ],
           "prompt": "Quenthel and Aspen climbing the rocky path in misty morning daylight toward the ruined stone watchtower.",
           "bubliny": [
-            { "typ": "rec", "mluvci": "Aspen", "x": 8, "y": 74, "sirka": 82, "ocas": "tl", "text_en": "Someone camped there last night. I doubt they're happy about their guest.", "text_cs": "V noci tam někdo tábořil. Pochybuju, že měl z návštěvy radost." }
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 8,
+              "y": 74,
+              "sirka": 82,
+              "ocas": "tl",
+              "text_en": "Someone camped there last night. I doubt they're happy about their guest.",
+              "text_cs": "V noci tam někdo tábořil. Pochybuju, že měl z návštěvy radost."
+            }
           ]
         }
       ]
@@ -729,13 +1509,34 @@
           "id": "p16_1",
           "obrazek": "panely/p16_1.png",
           "velikost": "1536x1024",
-          "stav": "pregenerovat",
-          "duvod": "CHYBA DENNÍ DOBY: Boj s trpaslíky je RÁNO (mlhavé denní světlo), ne v noci pod měsícem!",
-          "reference": ["vedlejsi", "dhampirka"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "vedlejsi",
+            "dhampirka"
+          ],
           "prompt": "Tense confrontation in PALE MISTY MORNING DAYLIGHT (bright overcast grey morning sky, cool dawn mist — ABSOLUTELY NO night sky, NO moon, NO dark night): at the mossy ruined stone watchtower archway, TWO stocky Dwarven Royal Guards of Wortmir in heavy steel splint armor, iron helms, and black tabards bearing Wortmir's golden mountain gate, crossed orange pickaxes, and small red flame raise their halberds aggressively — their eyes glazed with eerie crimson-violet mind-control light! Partially hidden behind a broken stone wall behind them peeks the pale bloodied 8-year-old dhampir girl with glowing eyes. Dark Marvel comic inks. NO text, NO borders.",
           "bubliny": [
-            { "typ": "rec", "mluvci": "Strážný", "x": 4, "y": 5, "sirka": 34, "ocas": "br", "text_en": "KILL... INTRUDERS...", "text_cs": "ZABÍT... VETŘELCE..." },
-            { "typ": "rec", "mluvci": "Quenthel", "x": 54, "y": 72, "sirka": 42, "ocas": "tl", "text_en": "Wortmir Royal Guard! She's puppeting them from behind that wall!", "text_cs": "Královská stráž Wortmiru! Ovládá je zpoza té zdi!" }
+            {
+              "typ": "rec",
+              "mluvci": "Strážný",
+              "x": 4,
+              "y": 5,
+              "sirka": 34,
+              "ocas": "br",
+              "text_en": "KILL... INTRUDERS...",
+              "text_cs": "ZABÍT... VETŘELCE..."
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 54,
+              "y": 72,
+              "sirka": 42,
+              "ocas": "tl",
+              "text_en": "Wortmir Royal Guard! She's puppeting them from behind that wall!",
+              "text_cs": "Královská stráž Wortmiru! Ovládá je zpoza té zdi!"
+            }
           ]
         },
         {
@@ -744,37 +1545,97 @@
           "velikost": "1024x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["quenthel", "vedlejsi"],
+          "reference": [
+            "quenthel",
+            "vedlejsi"
+          ],
           "prompt": "Quenthel leaping off ruined stone firing a glowing emerald-gold tracked arrow at a Wortmir dwarven guard in morning daylight.",
           "bubliny": [
-            { "typ": "rec", "mluvci": "Quenthel", "x": 4, "y": 4, "sirka": 48, "ocas": "br", "text_en": "Got my mark — just put them down, don't kill them!", "text_cs": "Mám ho v hledáčku — jen je vyřadit, nezabíjet!" },
-            { "typ": "sfx", "x": 56, "y": 72, "sirka": 38, "text_en": "THWIP—CLANG!", "text_cs": "FVIIÍ—CINK!" }
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 4,
+              "y": 4,
+              "sirka": 48,
+              "ocas": "br",
+              "text_en": "Got my mark — just put them down, don't kill them!",
+              "text_cs": "Mám ho v hledáčku — jen je vyřadit, nezabíjet!"
+            },
+            {
+              "typ": "sfx",
+              "x": 56,
+              "y": 72,
+              "sirka": 38,
+              "text_en": "THWIP—CLANG!",
+              "text_cs": "FVIIÍ—CINK!"
+            }
           ]
         },
         {
           "id": "p16_3",
           "obrazek": "panely/p16_3.png",
           "velikost": "1024x1024",
-          "stav": "pregenerovat",
-          "duvod": "CHYBA DENNÍ DOBY (byla noc) + Aspen 110 cm + bez názvu kouzla v bublině (rázová vlna mluví sama za sebe!).",
-          "reference": ["aspen", "vedlejsi"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "aspen",
+            "vedlejsi"
+          ],
           "prompt": "Explosive combat action in PALE MISTY MORNING DAYLIGHT (overcast morning sky, cool daylight on mossy stone ruins — NO night sky, NO torches): SMALL (110cm) raven-headed Kenku Brother Aspen (hood down, moon robe swirling) hurls a glinting curved dagger and slams his clawed palms together unleashing a blinding cyan-violet sonic shockwave that blasts dust and pebbles outward, knocking a stocky 135cm Wortmir Dwarven Royal Guard (black tabard with golden mountain gate & crossed pickaxes) flying backwards! Dark Marvel comic FX. NO text, NO borders.",
           "bubliny": [
-            { "typ": "krik", "mluvci": "Aspen", "x": 4, "y": 5, "sirka": 44, "ocas": "br", "text_en": "COVER YOUR EARS!", "text_cs": "ZACPĚTE SI UŠI!" },
-            { "typ": "sfx", "x": 44, "y": 68, "sirka": 52, "text_en": "KRA-BOOOOM!!", "text_cs": "BŘŘŘÁÁÁSK!!" }
+            {
+              "typ": "krik",
+              "mluvci": "Aspen",
+              "x": 4,
+              "y": 5,
+              "sirka": 44,
+              "ocas": "br",
+              "text_en": "COVER YOUR EARS!",
+              "text_cs": "ZACPĚTE SI UŠI!"
+            },
+            {
+              "typ": "sfx",
+              "x": 44,
+              "y": 68,
+              "sirka": 52,
+              "text_en": "KRA-BOOOOM!!",
+              "text_cs": "BŘŘŘÁÁÁSK!!"
+            }
           ]
         },
         {
           "id": "p16_4",
           "obrazek": "panely/p16_4.png",
           "velikost": "1536x1024",
-          "stav": "pregenerovat",
-          "duvod": "CHYBA DENNÍ DOBY (byla noc) + přesná výška Aspen 110 cm vs Quenthel 175 cm.",
-          "reference": ["quenthel", "aspen", "vedlejsi"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "quenthel",
+            "aspen",
+            "vedlejsi"
+          ],
           "prompt": "Action beat in the mossy ruined stone watchtower courtyard in PALE MISTY MORNING DAYLIGHT (bright overcast grey morning sky — NO night!): TALL (175cm) blonde Quenthel parries with her twin steel shortswords and knocks the second Wortmir dwarven guard unconscious with a clean pommel strike while the first lies groaning on the cobblestones, violet glow fading from their eyes. Beside her, SMALL (110cm, waist-high to Quenthel!) raven-headed Aspen draws another dagger, suddenly glancing sharply past Quenthel's shoulder! Dark Marvel inks. NO text, NO borders.",
           "bubliny": [
-            { "typ": "rec", "mluvci": "Quenthel", "x": 4, "y": 5, "sirka": 44, "ocas": "br", "text_en": "Guards are down! Nowhere left to hide!", "text_cs": "Stráže jsou dole! Teď se nemá za koho schovat!" },
-            { "typ": "krik", "mluvci": "Aspen", "x": 62, "y": 72, "sirka": 34, "ocas": "tl", "text_en": "LOOK OUT — BEHIND YOU!", "text_cs": "POZOR — ZA TEBOU!" }
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 4,
+              "y": 5,
+              "sirka": 44,
+              "ocas": "br",
+              "text_en": "Guards are down! Nowhere left to hide!",
+              "text_cs": "Stráže jsou dole! Teď se nemá za koho schovat!"
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Aspen",
+              "x": 62,
+              "y": 72,
+              "sirka": 34,
+              "ocas": "tl",
+              "text_en": "LOOK OUT — BEHIND YOU!",
+              "text_cs": "POZOR — ZA TEBOU!"
+            }
           ]
         }
       ]
@@ -789,39 +1650,99 @@
           "id": "p17_1",
           "obrazek": "panely/p17_1.png",
           "velikost": "1536x1024",
-          "stav": "pregenerovat",
-          "duvod": "CHYBA DENNÍ DOBY (byla noc s pochodněmi) — musí být mlhavé RÁNO + správná výška Aspena (110 cm).",
-          "reference": ["dhampirka", "quenthel", "aspen"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "dhampirka",
+            "quenthel",
+            "aspen"
+          ],
           "prompt": "Feral combat panel in the mossy ruined stone watchtower courtyard in PALE MISTY MORNING DAYLIGHT (overcast morning sky, cool daylight — NO night, NO torches): the battered, blood-stained pale 8-year-old blonde dhampir girl vaults like a spider over the broken stone wall, fangs bared and eyes crimson, lunging wildly at TALL (175cm) blonde Quenthel (twin shortswords raised) and SMALL (110cm) raven-headed Brother Aspen (hood down, dagger ready). Heavy Dark Marvel ink speed lines. NO text, NO borders.",
           "bubliny": [
-            { "typ": "dhampir", "mluvci": "Holčička", "x": 4, "y": 5, "sirka": 40, "ocas": "br", "text_en": "YOU WON'T TAKE IT! IT'S MINE!", "text_cs": "TU SCHRÁNKU MI NEVEZMETE! JE MOJE!" },
-            { "typ": "sfx", "x": 66, "y": 10, "sirka": 28, "text_en": "HSSSSSS!!", "text_cs": "HSSSSSS!!" }
+            {
+              "typ": "dhampir",
+              "mluvci": "Holčička",
+              "x": 4,
+              "y": 5,
+              "sirka": 40,
+              "ocas": "br",
+              "text_en": "YOU WON'T TAKE IT! IT'S MINE!",
+              "text_cs": "TU SCHRÁNKU MI NEVEZMETE! JE MOJE!"
+            },
+            {
+              "typ": "sfx",
+              "x": 66,
+              "y": 10,
+              "sirka": 28,
+              "text_en": "HSSSSSS!!",
+              "text_cs": "HSSSSSS!!"
+            }
           ]
         },
         {
           "id": "p17_2",
           "obrazek": "panely/p17_2.png",
           "velikost": "1536x1024",
-          "stav": "pregenerovat",
-          "duvod": "DUPLIKACE/CHYBA: V původním obrázku byla napravo náhodná obří zombie příšera + uříznutá hlava Quenthel + noc! Jen 3 postavy za mlhavého rána.",
-          "reference": ["dhampirka", "quenthel", "aspen"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "dhampirka",
+            "quenthel",
+            "aspen"
+          ],
           "prompt": "Desperate close-quarters fight in the mossy ruined stone courtyard in PALE MISTY MORNING DAYLIGHT (overcast grey morning sky — NO night, NO extra monsters!): ONLY THREE CHARACTERS in the entire frame — on the left, the small pale blood-stained 8-year-old dhampir girl latches onto SMALL (110cm) raven-headed Brother Aspen's forearm sinking her fangs in, eerie crimson life-energy wisps curling from the bite visibly healing cuts on her pale cheek; on the right, TALL (175cm) blonde Quenthel (FULL HEAD CLEARLY INSIDE FRAME) slashes down with both twin steel shortswords to drive her off him! Dark Marvel gritty ink style. NO extra creatures, NO text, NO borders.",
           "bubliny": [
-            { "typ": "krik", "mluvci": "Aspen", "x": 4, "y": 5, "sirka": 40, "ocas": "br", "text_en": "AGH! EVERY BITE HEALS HER!!", "text_cs": "ÁÁH! ONA SE TÍM KOUSÁNÍM LÉČÍ!!" },
-            { "typ": "rec", "mluvci": "Quenthel", "x": 54, "y": 72, "sirka": 42, "ocas": "tl", "text_en": "Then we don't give her a second bite!", "text_cs": "Tak jí nenecháme čas na další sousto!" }
+            {
+              "typ": "krik",
+              "mluvci": "Aspen",
+              "x": 4,
+              "y": 13,
+              "sirka": 40,
+              "ocas": "br",
+              "text_en": "AGH! EVERY BITE HEALS HER!!",
+              "text_cs": "ÁÁH! ONA SE TÍM KOUSÁNÍM LÉČÍ!!"
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 54,
+              "y": 72,
+              "sirka": 42,
+              "ocas": "tl",
+              "text_en": "Then we don't give her a second bite!",
+              "text_cs": "Tak jí nenecháme čas na další sousto!"
+            }
           ]
         },
         {
           "id": "p17_3",
           "obrazek": "panely/p17_3.png",
           "velikost": "1536x1024",
-          "stav": "pregenerovat",
-          "duvod": "Aspen měl uříznutou hlavu, schránka dole byla moc velká + slazení mlhavého rána a výšky Aspen 110 cm vs Quenthel 175 cm.",
-          "reference": ["dhampirka", "quenthel", "aspen"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "dhampirka",
+            "quenthel",
+            "aspen"
+          ],
           "prompt": "Decisive climactic finish in the mossy ruined stone watchtower courtyard in PALE MISTY MORNING DAYLIGHT (generous headroom so BOTH heads are 100% visible!): TALL (175cm) blonde Quenthel's twin steel shortswords cross in a sharp gleaming strike synchronized with a burst of silver-violet eldritch energy from SMALL (110cm, waist-high to Quenthel!) raven-headed Brother Aspen's clawed hand (hood down, FULL RAVEN HEAD CLEARLY VISIBLE), sending the dhampir girl collapsing motionless onto the mossy cobblestones; beside her limp hand lies the COMPACT forearm-sized (30 cm) bone-and-iron locked spine casket. Dark Marvel dramatic ink finale. NO text, NO borders.",
           "bubliny": [
-            { "typ": "sfx", "x": 38, "y": 6, "sirka": 28, "text_en": "SLASH—CRACK!", "text_cs": "ŠVIH—PRÁSK!" },
-            { "typ": "vypravec", "x": 4, "y": 76, "sirka": 52, "text_en": "SHE ENDURED MORE THAN TEN MEN. THIS TIME, SHE STAYED DOWN.", "text_cs": "VYDRŽELA VÍC NEŽ DESET CHLAPŮ. TENTOKRÁT UŽ NEVSTALA." }
+            {
+              "typ": "sfx",
+              "x": 38,
+              "y": 13,
+              "sirka": 28,
+              "text_en": "SLASH—CRACK!",
+              "text_cs": "ŠVIH—PRÁSK!"
+            },
+            {
+              "typ": "vypravec",
+              "x": 4,
+              "y": 76,
+              "sirka": 52,
+              "text_en": "SHE ENDURED MORE THAN TEN MEN. THIS TIME, SHE STAYED DOWN.",
+              "text_cs": "VYDRŽELA VÍC NEŽ DESET CHLAPŮ. TENTOKRÁT UŽ NEVSTALA."
+            }
           ]
         }
       ]
@@ -836,12 +1757,23 @@
           "id": "p18_1",
           "obrazek": "panely/p18_1.png",
           "velikost": "1536x1024",
-          "stav": "pregenerovat",
-          "duvod": "Upřesnit výšku Aspena (110 cm) vedle Quenthel (175 cm) při příchodu do monumentálního art-deco gotického Wortmiru.",
-          "reference": ["quenthel", "aspen", "styl_lokace"],
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "quenthel",
+            "aspen",
+            "styl_lokace"
+          ],
           "prompt": "Breathtaking wide establishing shot at twilight: TALL (175cm) blonde Quenthel (green cloak) and SMALL (110cm, reaching only to Quenthel's waist/lower chest!) raven-headed Brother Aspen (moon robe, hood down) walk along the wide stone road approaching WORTMIR, the monumental dwarven capital of Khärghe Zhie — massive robust carved dark-stone buildings fusing Art Deco geometric symmetry with soaring Gothic arches, bronze trim, glowing amber forge chimneys, and warm golden streetlamps against a deep indigo dusk sky. Dark Marvel architectural grandeur. NO text, NO borders.",
           "bubliny": [
-            { "typ": "vypravec", "x": 3, "y": 5, "sirka": 52, "text_en": "WORTMIR. CAPITAL OF THE DWARVEN KINGDOM OF KHÄRGHE ZHIE.", "text_cs": "WORTMIR. HLAVNÍ MĚSTO TRPASLIČÍHO KRÁLOVSTVÍ KHÄRGHE ZHIE." }
+            {
+              "typ": "vypravec",
+              "x": 3,
+              "y": 5,
+              "sirka": 52,
+              "text_en": "WORTMIR. CAPITAL OF THE DWARVEN KINGDOM OF KHÄRGHE ZHIE.",
+              "text_cs": "WORTMIR. HLAVNÍ MĚSTO TRPASLIČÍHO KRÁLOVSTVÍ KHÄRGHE ZHIE."
+            }
           ]
         },
         {
@@ -850,11 +1782,30 @@
           "velikost": "1024x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["quenthel", "aspen"],
+          "reference": [
+            "quenthel",
+            "aspen"
+          ],
           "prompt": "Warm Art Deco-Gothic dwarven tavern interior 'U Sedmi korbelů', Quenthel and Aspen taking a room key.",
           "bubliny": [
-            { "typ": "vypravec", "x": 4, "y": 5, "sirka": 54, "text_en": "THE SEVEN TANKARDS INN.", "text_cs": "HOSTINEC U SEDMI KORBELŮ." },
-            { "typ": "rec", "mluvci": "Quenthel", "x": 32, "y": 70, "sirka": 62, "ocas": "tl", "text_en": "Two beds, a heavy bolt... and nothing that sings.", "text_cs": "Dvě postele, pevnou závoru... a nic, co zpívá." }
+            {
+              "typ": "vypravec",
+              "x": 4,
+              "y": 5,
+              "sirka": 54,
+              "text_en": "THE SEVEN TANKARDS INN.",
+              "text_cs": "HOSTINEC U SEDMI KORBELŮ."
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 32,
+              "y": 70,
+              "sirka": 62,
+              "ocas": "tl",
+              "text_en": "Two beds, a heavy bolt... and nothing that sings.",
+              "text_cs": "Dvě postele, pevnou závoru... a nic, co zpívá."
+            }
           ]
         },
         {
@@ -863,10 +1814,19 @@
           "velikost": "1024x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["dhampirka"],
+          "reference": [
+            "dhampirka"
+          ],
           "prompt": "Candlelit inn bedroom table with the mysterious locked bone spine reliquary casket beside weapons.",
           "bubliny": [
-            { "typ": "vypravec", "x": 5, "y": 6, "sirka": 86, "text_en": "WHAT IS THAT LOCKED SPINE? WHY DID SHE BLEED FOR IT?", "text_cs": "CO JE TA ZAMČENÁ PÁTEŘ ZAČ? PROČ PRO NI TOLIK KRVÁCELI?" }
+            {
+              "typ": "vypravec",
+              "x": 5,
+              "y": 6,
+              "sirka": 86,
+              "text_en": "WHAT IS THAT LOCKED SPINE? WHY DID SHE BLEED FOR IT?",
+              "text_cs": "CO JE TA ZAMČENÁ PÁTEŘ ZAČ? PROČ PRO NI TOLIK KRVÁCELI?"
+            }
           ]
         },
         {
@@ -875,11 +1835,28 @@
           "velikost": "1536x1024",
           "stav": "ponechat",
           "duvod": "",
-          "reference": ["quenthel", "aspen"],
+          "reference": [
+            "quenthel",
+            "aspen"
+          ],
           "prompt": "High-angle quiet closing panel of Quenthel and Aspen lying on two beds staring at the shadowed ceiling before sleep.",
           "bubliny": [
-            { "typ": "vypravec", "x": 4, "y": 6, "sirka": 56, "text_en": "AND WHY DID SO MANY HAVE TO DIE? THEY STARED AT THE CEILING LONG INTO THE NIGHT, UNTIL SLEEP FINALLY FOUND THEM.", "text_cs": "A PROČ MUSELO ZEMŘÍT TOLIK LIDÍ? DLOUHO KOUKALI DO STROPU, NEŽ JE KONEČNĚ PŘEMOHL SPÁNEK." },
-            { "typ": "titulek", "x": 54, "y": 76, "sirka": 42, "text_en": "END OF ISSUE #1 • TO BE CONTINUED", "text_cs": "KONEC 1. DÍLU • POKRAČOVÁNÍ PŘÍŠTĚ" }
+            {
+              "typ": "vypravec",
+              "x": 4,
+              "y": 6,
+              "sirka": 56,
+              "text_en": "AND WHY DID SO MANY HAVE TO DIE? THEY STARED AT THE CEILING LONG INTO THE NIGHT, UNTIL SLEEP FINALLY FOUND THEM.",
+              "text_cs": "A PROČ MUSELO ZEMŘÍT TOLIK LIDÍ? DLOUHO KOUKALI DO STROPU, NEŽ JE KONEČNĚ PŘEMOHL SPÁNEK."
+            },
+            {
+              "typ": "titulek",
+              "x": 54,
+              "y": 76,
+              "sirka": 42,
+              "text_en": "END OF ISSUE #1 • TO BE CONTINUED",
+              "text_cs": "KONEC 1. DÍLU • POKRAČOVÁNÍ PŘÍŠTĚ"
+            }
           ]
         }
       ]

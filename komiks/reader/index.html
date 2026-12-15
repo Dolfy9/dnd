@@ -243,10 +243,13 @@
     </div>
     <div class="controls">
       <select id="episodeSelect" title="Vybrat díl"></select>
+      <button id="langCs" class="active">CZ</button>
+      <button id="langEn">EN</button>
       <button id="modeSingle" class="active">1 STRANA</button>
       <button id="modeSpread">2 STRANY</button>
       <button id="zoomBtn">LUPA</button>
       <button id="refsBtn">POSTAVY &amp; STYL</button>
+      <a class="btn" href="../editor/">EDITOR</a>
       <a id="pdfLink" class="btn btn-primary" href="#" download>STÁHNOUT PDF</a>
     </div>
   </header>
@@ -277,6 +280,7 @@ let currentEp = null;
 let pageIndex = 1; // 1-based
 let spreadMode = false;
 let zoomed = false;
+let lang = 'cs';
 
 const stage = document.getElementById('stage');
 const pageLabel = document.getElementById('pageLabel');
@@ -286,7 +290,14 @@ const pdfLink = document.getElementById('pdfLink');
 const epBadge = document.getElementById('epBadge');
 
 function pageImgUrl(ep, n) {
-  return `../dily/${ep.id}/stranky/strana_${String(n).padStart(2, '0')}.png`;
+  const dir = lang === 'en' ? 'stranky_en' : 'stranky';
+  return `../dily/${ep.id}/${dir}/strana_${String(n).padStart(2, '0')}.png`;
+}
+
+function updatePdfLink() {
+  if (!currentEp) return;
+  const pdf = lang === 'en' ? currentEp.pdf.replace(/\.pdf$/i, '_EN.pdf') : currentEp.pdf;
+  pdfLink.href = `../${pdf}`;
 }
 
 function renderStage() {
@@ -339,7 +350,7 @@ function loadEpisode(ep) {
   currentEp = ep;
   pageIndex = 1;
   epBadge.textContent = `DÍL #${ep.cislo} • ${ep.nazev.toUpperCase()}`;
-  pdfLink.href = `../${ep.pdf}`;
+  updatePdfLink();
   thumbs.innerHTML = '';
   for (let i = 1; i <= ep.stran; i++) {
     const d = document.createElement('button');
@@ -393,6 +404,20 @@ async function init() {
 
 document.getElementById('prevBtn').onclick = () => step(-1);
 document.getElementById('nextBtn').onclick = () => step(1);
+document.getElementById('langCs').onclick = () => {
+  lang = 'cs';
+  document.getElementById('langCs').classList.add('active');
+  document.getElementById('langEn').classList.remove('active');
+  updatePdfLink();
+  renderStage();
+};
+document.getElementById('langEn').onclick = () => {
+  lang = 'en';
+  document.getElementById('langEn').classList.add('active');
+  document.getElementById('langCs').classList.remove('active');
+  updatePdfLink();
+  renderStage();
+};
 document.getElementById('modeSingle').onclick = () => {
   spreadMode = false;
   document.getElementById('modeSingle').classList.add('active');
