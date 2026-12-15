@@ -1810,7 +1810,6 @@
           ],
           "focal_x": 50,
           "focal_y": 22,
-          "prompt_en": "Quenthel (175cm, rounded human ears, compact twin 50cm shortswords) drives a fierce flat-blade cross-slash and booted kick into the 122cm pale dhampir girl, knocking her staggering backward across the mossy stones in bright misty morning light.",
           "bubliny": [
             {
               "typ": "krik",
@@ -1831,7 +1830,8 @@
               "text_en": "CRACK-SLASH!",
               "text_cs": "PRÁSK-ŠVIH!"
             }
-          ]
+          ],
+          "prompt": "Quenthel (175cm, rounded human ears, compact twin 50cm shortswords) drives a fierce flat-blade cross-slash and booted kick into the 122cm pale dhampir girl, knocking her staggering backward across the mossy stones in bright misty morning light."
         },
         {
           "id": "p17_2c",
@@ -1846,7 +1846,6 @@
           ],
           "focal_x": 50,
           "focal_y": 22,
-          "prompt_en": "Tiny 110cm Brother Aspen blasts a point-blank violet-silver concussive shockwave into the battered dhampir girl, slamming her against a mossy stone pillar as her eyes roll dim and the compact 30cm bone spine reliquary drops from her hand.",
           "bubliny": [
             {
               "typ": "krik",
@@ -1867,7 +1866,8 @@
               "text_en": "KRA-BOOM!!",
               "text_cs": "BUM-PRÁSK!!"
             }
-          ]
+          ],
+          "prompt": "Tiny 110cm Brother Aspen blasts a point-blank violet-silver concussive shockwave into the battered dhampir girl, slamming her against a mossy stone pillar as her eyes roll dim and the compact 30cm bone spine reliquary drops from her hand."
         },
         {
           "id": "p17_3",
