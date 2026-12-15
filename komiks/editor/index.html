@@ -384,6 +384,13 @@ let scenar = null;
 let currentPageIdx = 0;
 let previewLang = 'cs';
 let previewTimer = null;
+const dirtyPages = new Set();
+
+function markPageDirty() {
+  if (scenar && scenar.stranky[currentPageIdx]) {
+    dirtyPages.add(scenar.stranky[currentPageIdx].cislo);
+  }
+}
 
 function showToast(msg) {
   const t = document.getElementById('toast');
@@ -419,6 +426,7 @@ function renderSidebar() {
 }
 
 function schedulePreview() {
+  markPageDirty();
   clearTimeout(previewTimer);
   previewTimer = setTimeout(updatePreview, 220);
 }
@@ -485,6 +493,7 @@ function wirePreviewDrag(frame) {
           bEl.style.cursor = 'grab';
           doc.removeEventListener('mousemove', onMove);
           doc.removeEventListener('mouseup', onUp);
+          markPageDirty();
           renderEditor();
         };
         doc.addEventListener('mousemove', onMove);
@@ -548,6 +557,7 @@ function renderEditor() {
     if (fixedMax[page.layout] && page.panely.length > fixedMax[page.layout]) {
       page.layout = page.panely.length === 4 ? 'finale_4panel_angled' : '3row_cinematic';
     }
+    markPageDirty();
     renderAll();
   };
 
@@ -619,6 +629,7 @@ function renderEditor() {
     card.querySelector('[data-del-panel]').onclick = () => {
       if (confirm(`Smazat panel ${panel.id}?`)) {
         page.panely.splice(pIdx, 1);
+        markPageDirty();
         renderAll();
       }
     };
@@ -626,6 +637,7 @@ function renderEditor() {
     card.querySelector('[data-prompt]').oninput = (e) => { panel.prompt = e.target.value; };
     card.querySelector('[data-add-bubble]').onclick = () => {
       panel.bubliny.push({ typ: 'rec', mluvci: '', x: 8, y: 8, sirka: 40, ocas: 'bl', text_en: '', text_cs: '' });
+      markPageDirty();
       renderAll();
     };
 
@@ -723,9 +735,12 @@ async function saveScenar() {
       return;
     }
     const curPageNum = scenar.stranky[currentPageIdx].cislo;
-    const r = await renderPagesToDisk([curPageNum]);
-    if (r.ok) showToast(`Uloženo! Strana ${curPageNum} i obě PDF (CZ/EN) přerenderovány.`);
-    else showToast('Scénář uložen, chyba renderu: ' + r.error);
+    const pagesToRender = dirtyPages.size ? Array.from(dirtyPages) : [curPageNum];
+    const r = await renderPagesToDisk(pagesToRender);
+    if (r.ok) {
+      pagesToRender.forEach((n) => dirtyPages.delete(n));
+      showToast(`Uloženo! Strany [${pagesToRender.join(', ')}] i obě PDF (CZ/EN) přerenderovány.`);
+    } else showToast('Scénář uložen, chyba renderu: ' + r.error);
   } finally {
     btn.disabled = false;
     btn.textContent = 'ULOŽIT & VYRENDEROVAT (Ctrl+S)';
@@ -745,8 +760,10 @@ document.getElementById('renderAllBtn').onclick = async () => {
       body: JSON.stringify(scenar),
     });
     const r = await renderPagesToDisk(null);
-    if (r.ok) showToast('Hotovo! Všech 18 stran (CZ + EN) i obě PDF jsou aktuální.');
-    else showToast('Chyba renderu: ' + r.error);
+    if (r.ok) {
+      dirtyPages.clear();
+      showToast('Hotovo! Všech 18 stran (CZ + EN) i obě PDF jsou aktuální.');
+    } else showToast('Chyba renderu: ' + r.error);
   } finally {
     btn.disabled = false;
     btn.textContent = 'VŠECHNY STRANY → PDF';
