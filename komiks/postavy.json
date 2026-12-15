@@ -4,15 +4,17 @@
       "jmeno": "Bratr Aspen",
       "titul": "Kenku Warlock — Kult měsíce",
       "reference_img": "komiks/reference/ref_aspen.png",
-      "vyska_pomer": "155 cm (compact, slightly hunched avian build, noticeably shorter than Quenthel)",
-      "popis_en": "Brother Aspen, a male Kenku warlock (crow/raven-headed humanoid, sleek glossy jet-black feathers on head, sharp dark-grey curved beak, intense dark glistening bird eyes, black feathered hands with dark claws). Hood is PULLED DOWN behind his neck so his raven head is fully visible. Wears a tattered dark midnight-blue and charcoal Cult of the Moon robe adorned with a prominent silver crescent moon and delicate silver stars embroidered on the chest and hem, rope sash, leather belt with curved throwing daggers and a small ritual pouch. Compact agile build (shorter than Quenthel)."
+      "vyska_cm": 110,
+      "vyska_pomer": "110 cm (SMALL compact Kenku — reaches only to Quenthel's waist/lower chest; shorter than the 135cm Dwarf Captain!)",
+      "popis_en": "Brother Aspen, a SMALL male Kenku warlock (ONLY 110 cm tall — reaches only to Quenthel's waist/lower chest, shorter than the 135 cm Dwarf Captain!). Crow/raven-headed humanoid, sleek glossy jet-black feathers on head, sharp dark-grey curved beak, intense dark glistening bird eyes, black feathered hands with dark claws. Hood is ALWAYS PULLED DOWN behind his neck so his raven head is 100% uncovered. Wears a tattered dark midnight-blue and charcoal Cult of the Moon robe adorned with a prominent silver crescent moon and delicate silver stars embroidered on the chest and hem, rope sash, leather belt with curved throwing daggers and a small ritual pouch."
     },
     "quenthel": {
       "jmeno": "Quenthel Canraeh",
       "titul": "Aasimar Ranger",
       "reference_img": "komiks/reference/ref_quenthel.png",
-      "vyska_pomer": "176 cm (tall, athletic, graceful elf-like build)",
-      "popis_en": "Quenthel, a female Aasimar ranger who closely resembles a striking blonde elf. Long flowing pale-golden blonde hair (partially braided back for combat), slightly pointed ears, sharp noble features, and DISTINCTIVE HETEROCHROMIA: her right eye is bright icy light-blue and her left eye is deep forest dark-green. Wears fitted dark leather light armor with subtle silver trim, a weathered deep forest-green hooded ranger cloak clasped at the shoulders, two matching steel shortswords sheathed at her hips, and a recurve hunting bow with a quiver of arrows slung across her back. Tall athletic proportions."
+      "vyska_cm": 175,
+      "vyska_pomer": "175 cm (tall, athletic, graceful elf-like build — towers 65 cm above 110 cm Aspen!)",
+      "popis_en": "Quenthel, a TALL (175 cm) athletic female Aasimar ranger who closely resembles a striking blonde elf (towers 65 cm taller than 110 cm Aspen!). Long flowing pale-golden blonde hair (partially braided back for combat), slightly pointed ears, sharp noble features, and DISTINCTIVE HETEROCHROMIA: her right eye is bright icy light-blue and her left eye is deep forest dark-green. Wears fitted dark leather light armor with subtle silver trim, a weathered deep forest-green hooded ranger cloak clasped at the shoulders, two matching steel shortswords sheathed at her hips, and a recurve hunting bow with a quiver of arrows slung across her back."
     },
     "dhampirka": {
       "jmeno": "Holčička (Dhampírka)",

@@ -29,8 +29,12 @@
     }
   },
   "konzistence_pravidla": [
+    "VÝŠKOVÉ PROPORCE: Quenthel = 175 cm, Trpasličí kapitán = 135 cm, Holčička dhampírka = 122 cm, Bratr Aspen = 110 cm (Aspen sahá Quenthel zhruba po pas/spodní hrudník a je menší než kapitán!).",
+    "GEOGRAFIE JEZERA AMIR: Kolem jezera NEJSOU žádné vysoké zasněžené hory — pouze hluboké temné lesy, občasné zvlněné kopce a nízké vzdálené vrchy na obzoru.",
+    "DIALOGY A KOUZLA: V bublinách NIKDY nepsat herní názvy kouzel (Comprehend Languages, Hunter's Mark, Thunderclap). Magii ukázat vizuálně (runy, záře, rázová vlna) a přirozeným kontextem.",
+    "DVOJJAZYČNÝ SCÉNÁŘ: Každá bublina má text_en (autentická marvelovská angličtina) a text_cs (přirozený, temný, hluboký i vtipný český překlad).",
+    "ZÁKAZ DUPLIKACE POSTAV: Každý panel po vygenerování vizuálně zkontrolovat, že žádná postava není naklonovaná dvakrát a že odpovídá denní doba (plavba = zatažený den/bouře, tábor = noc, boj u pevnosti = mlhavé ráno, Wortmir = soumrak).",
     "Každý panel s postavou MUSÍ v input_image_paths obsahovat příslušný kanonický referenční list z komiks/reference/.",
-    "Všechny texty, bubliny, vypravěčské rámečky a SFX se skládají vektorově v komiksovém rendereru — nikdy se negenerují jako text uvnitř AI ilustrace.",
-    "Každý nový díl přidej do komiks/dily/XX_nazev_dilu/scenar.json a zaregistruj v komiks/dily/index.json."
+    "Všechny bubliny se vykreslují jako autentické organické ručně tušované SVG komiksové bubliny, které nikdy nezakrývají obličeje."
   ]
 }

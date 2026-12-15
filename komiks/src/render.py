@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Render a Zlomena pecet comic episode from scenar.json into high-res PNG pages and a print-ready PDF."""
+"""Render a Zlomena pecet comic episode from scenar.json into high-res PNG pages and a print-ready PDF.
 
+Usage:
+  python3 komiks/src/render.py 01_boure_na_jezeru_amir [--lang cs|en] [--pages 1,2,5]
+"""
+
+import argparse
 import html
 import json
-import os
 import shutil
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 from PIL import Image
@@ -16,101 +19,141 @@ READER_CSS = KOMIKS_DIR / "reader" / "comic.css"
 CHROME_BIN = shutil.which("google-chrome") or "/home/ubuntu/.local/bin/google-chrome"
 
 
-def tail_svg(b_type: str) -> str:
-    if b_type == "dhampir":
-        fill, stroke = "#140a0f", "#c92634"
-    elif b_type == "kouzlo":
-        fill, stroke = "#1b1533", "#a88bff"
-    elif b_type == "zpev":
-        fill, stroke = "#cfe0ef", "#2b4466"
-    elif b_type == "sepot":
-        fill, stroke = "#e8eff6", "#243044"
-    else:
-        fill, stroke = "#f8f5ec", "#0a0b0f"
+def curved_tail_svg(b_type: str) -> str:
+    palette = {
+        "dhampir": ("#15080d", "#cc2434"),
+        "kouzlo": ("#1b1336", "#a88bff"),
+        "zpev": ("#cde0f0", "#233c5e"),
+        "sepot": ("#ebf1f8", "#202d42"),
+        "krik": ("#f7d98a", "#090a0e"),
+    }
+    fill, stroke = palette.get(b_type, ("#f5efe0", "#090a0e"))
     return (
-        f'<svg viewBox="0 0 24 22" width="24" height="22">'
-        f'<path d="M4,0 L2,20 L20,0 Z" fill="{fill}" stroke="{stroke}" stroke-width="3.2" stroke-linejoin="round"/>'
-        f'<line x1="5" y1="0" x2="19" y2="0" stroke="{fill}" stroke-width="5"/>'
+        f'<svg viewBox="0 0 30 28" width="30" height="28">'
+        f'<path d="M6,0 C7,11 4,19 1,26 C11,20 19,12 24,0 Z" '
+        f'fill="{fill}" stroke="{stroke}" stroke-width="3.2" stroke-linejoin="round"/>'
+        f'<line x1="7" y1="0" x2="23" y2="0" stroke="{fill}" stroke-width="6"/>'
         f'</svg>'
     )
 
 
-def render_bubble(b: dict) -> str:
+def bubble_text(b: dict, lang: str) -> str:
+    if lang == "en":
+        return b.get("text_en") or b.get("text_cs") or b.get("text", "")
+    return b.get("text_cs") or b.get("text") or b.get("text_en", "")
+
+
+def render_bubble(b: dict, lang: str = "cs") -> str:
     b_type = b.get("typ", "rec")
     x = b.get("x", 5)
     y = b.get("y", 5)
-    w = b.get("sirka", 45)
+    w = b.get("sirka", 40)
     ocas = b.get("ocas", "none")
-    text = html.escape(b.get("text", ""))
+    text = html.escape(bubble_text(b, lang))
 
     extra = ""
     if b_type == "myslenka":
-        extra = '<div class="thought-dots"><span></span><span></span></div>'
-    elif ocas and ocas != "none" and b_type in ("rec", "sepot", "zpev", "dhampir", "kouzlo"):
-        extra = f'<div class="tail tail-{html.escape(ocas)}">{tail_svg(b_type)}</div>'
+        extra = '<div class="thought-dots"><span></span><span></span><span></span></div>'
+    elif ocas and ocas != "none" and b_type in ("rec", "krik", "sepot", "zpev", "dhampir", "kouzlo"):
+        extra = f'<div class="tail tail-{html.escape(ocas)}">{curved_tail_svg(b_type)}</div>'
 
+    inner = f"<span>{text}</span>" if b_type == "vypravec" else text
     return (
         f'<div class="bubble bubble-{html.escape(b_type)}" '
-        f'style="left:{x}%; top:{y}%; width:{w}%;">{text}{extra}</div>'
+        f'style="left:{x}%; top:{y}%; max-width:{w}%;">{inner}{extra}</div>'
     )
 
 
-def render_panel(panel: dict, episode_dir: Path) -> str:
+def render_panel(panel: dict, episode_dir: Path, idx: int, lang: str = "cs", web_base: str | None = None, extra_cls: str = "") -> str:
     img_path = (episode_dir / panel["obrazek"]).resolve()
-    if not img_path.exists():
-        raise FileNotFoundError(f"Missing panel artwork: {img_path}")
+    if web_base is not None:
+        src = f"{web_base}/{panel['obrazek']}"
+    else:
+        if not img_path.exists():
+            src = ""
+        else:
+            src = f"file://{img_path}"
     pos = panel.get("pozice")
     img_style = f' style="object-position:{html.escape(pos)};"' if pos else ""
-    bubbles_html = "\n".join(render_bubble(b) for b in panel.get("bubliny", []))
-    return f'<div class="panel" data-panel="{html.escape(panel["id"])}"><img src="file://{img_path}" alt="{html.escape(panel["id"])}"{img_style}/>{bubbles_html}</div>'
+    bubbles_html = "\n".join(render_bubble(b, lang) for b in panel.get("bubliny", []))
+    img_tag = (
+        f'<img src="{src}" alt="{html.escape(panel["id"])}"{img_style}/>'
+        if src
+        else f'<div style="width:100%;height:100%;display:grid;place-items:center;color:#d4a24c;font-size:28px;font-weight:700;padding:24px;text-align:center;">ČEKÁ NA VYGENEROVÁNÍ ({html.escape(panel["id"])})</div>'
+    )
+    slot_cls = f"panel-slot slot-{idx} {extra_cls}".strip()
+    return f'<div class="{slot_cls}"><div class="panel" data-panel="{html.escape(panel["id"])}">{img_tag}{bubbles_html}</div></div>'
 
 
-def render_page_html(page: dict, scenar: dict, episode_dir: Path) -> str:
-    layout = page.get("layout", "3row_cinematic")
+def render_page_html(page: dict, scenar: dict, episode_dir: Path, lang: str = "cs", web_base: str | None = None) -> str:
+    layout = page.get("layout", "angled_3row")
     is_cover = page.get("typ") == "obalka"
     panels = page.get("panely", [])
-    rendered_panels = [render_panel(p, episode_dir) for p in panels]
 
-    if layout == "2x2_asymmetric" and len(rendered_panels) == 4:
+    if layout == "top_wide_bottom_3panel" and len(panels) == 4:
+        p0 = render_panel(panels[0], episode_dir, 0, lang, web_base)
+        p1 = render_panel(panels[1], episode_dir, 1, lang, web_base)
+        p2 = render_panel(panels[2], episode_dir, 2, lang, web_base)
+        p3 = render_panel(panels[3], episode_dir, 3, lang, web_base)
         grid_inner = (
-            f'<div class="row-top">{rendered_panels[0]}{rendered_panels[1]}</div>'
-            f'<div class="row-bot">{rendered_panels[2]}{rendered_panels[3]}</div>'
+            f'<div class="row-top">{p0}</div>'
+            f'<div class="row-bot">{p1}<div class="col-right">{p2}{p3}</div></div>'
         )
-    elif layout == "finale_4panel" and len(rendered_panels) == 4:
+    elif layout == "finale_4panel_angled" and len(panels) == 4:
+        p0 = render_panel(panels[0], episode_dir, 0, lang, web_base)
+        p1 = render_panel(panels[1], episode_dir, 1, lang, web_base, "slot-mid-0")
+        p2 = render_panel(panels[2], episode_dir, 2, lang, web_base, "slot-mid-1")
+        p3 = render_panel(panels[3], episode_dir, 3, lang, web_base)
         grid_inner = (
-            f'<div class="row-top">{rendered_panels[0]}</div>'
-            f'<div class="row-mid">{rendered_panels[1]}{rendered_panels[2]}</div>'
-            f'<div class="row-bot">{rendered_panels[3]}</div>'
+            f'<div class="row-top">{p0}</div>'
+            f'<div class="row-mid">{p1}{p2}</div>'
+            f'<div class="row-bot">{p3}</div>'
+        )
+    elif layout == "finale_4panel" and len(panels) == 4:
+        p0 = render_panel(panels[0], episode_dir, 0, lang, web_base)
+        p1 = render_panel(panels[1], episode_dir, 1, lang, web_base)
+        p2 = render_panel(panels[2], episode_dir, 2, lang, web_base)
+        p3 = render_panel(panels[3], episode_dir, 3, lang, web_base)
+        grid_inner = (
+            f'<div class="row-top">{p0}</div>'
+            f'<div class="row-mid">{p1}{p2}</div>'
+            f'<div class="row-bot">{p3}</div>'
         )
     else:
-        grid_inner = "\n".join(rendered_panels)
+        grid_inner = "\n".join(render_panel(p, episode_dir, i, lang, web_base) for i, p in enumerate(panels))
 
     cover_overlay = ""
     footer_html = ""
     if is_cover:
         meta = page.get("obalka_meta", {})
+        serie = meta.get("serie_en" if lang == "en" else "serie", scenar["serie"]).upper()
+        sub = meta.get("podtitul_en" if lang == "en" else "podtitul", scenar["nazev_dilu"]).upper()
+        foot = meta.get("paticka_en" if lang == "en" else "paticka", "")
+        issue_label = "ISSUE" if lang == "en" else "SEŠIT"
         cover_overlay = f"""
         <div class="cover-overlay">
           <div class="cover-top">
             <div class="cover-issue-box">
               <div class="cover-issue-brand">MONTELIEN</div>
               <div class="cover-issue-num">{html.escape(meta.get('cislo', '#1'))}</div>
-              <div class="cover-issue-sub">SEŠIT</div>
+              <div class="cover-issue-sub">{issue_label}</div>
             </div>
             <div class="cover-masthead">
-              <div class="cover-series">{html.escape(meta.get('serie', scenar['serie']).upper())}</div>
+              <div class="cover-series">{html.escape(serie)}</div>
             </div>
           </div>
           <div class="cover-bottom">
-            <div class="cover-episode-title">{html.escape(meta.get('podtitul', scenar['nazev_dilu']).upper())}</div>
-            <div class="cover-footer">{html.escape(meta.get('paticka', ''))}</div>
+            <div class="cover-episode-title">{html.escape(sub)}</div>
+            <div class="cover-footer">{html.escape(foot)}</div>
           </div>
         </div>
         """
     else:
+        serie_lbl = scenar.get("serie_en" if lang == "en" else "serie", scenar["serie"])
+        ep_lbl = scenar.get("nazev_dilu_en" if lang == "en" else "nazev_dilu", scenar["nazev_dilu"])
         footer_html = f"""
         <div class="page-footer">
-          <span>{html.escape(scenar['serie'])} #{scenar['cislo_dilu']} — {html.escape(scenar['nazev_dilu'])}</span>
+          <span>{html.escape(serie_lbl)} #{scenar['cislo_dilu']} — {html.escape(ep_lbl)}</span>
           <span class="page-num-badge">{page['cislo']:02d} / {len(scenar['stranky']):02d}</span>
         </div>
         """
@@ -119,7 +162,7 @@ def render_page_html(page: dict, scenar: dict, episode_dir: Path) -> str:
     page_cls = "comic-page page-cover" if is_cover else "comic-page"
 
     return f"""<!DOCTYPE html>
-<html lang="cs">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8"/>
 <title>{html.escape(scenar['serie'])} #{scenar['cislo_dilu']} - Strana {page['cislo']}</title>
@@ -131,7 +174,7 @@ html, body {{
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background: #090a0e;
+  background: #08090d;
 }}
 </style>
 </head>
@@ -167,10 +210,7 @@ def screenshot_html(html_path: Path, out_png: Path) -> None:
 
 
 def build_pdf(png_paths: list[Path], out_pdf: Path) -> None:
-    images = []
-    for p in png_paths:
-        im = Image.open(p).convert("RGB")
-        images.append(im)
+    images = [Image.open(p).convert("RGB") for p in png_paths]
     if not images:
         raise ValueError("No pages to build PDF")
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
@@ -184,29 +224,38 @@ def build_pdf(png_paths: list[Path], out_pdf: Path) -> None:
 
 
 def main() -> None:
-    ep_id = sys.argv[1] if len(sys.argv) > 1 else "01_boure_na_jezeru_amir"
-    episode_dir = KOMIKS_DIR / "dily" / ep_id
-    scenar_path = episode_dir / "scenar.json"
-    scenar = json.loads(scenar_path.read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("episode", nargs="?", default="01_boure_na_jezeru_amir")
+    parser.add_argument("--lang", choices=["cs", "en"], default="cs")
+    parser.add_argument("--pages", default="", help="Comma-separated page numbers to render (default: all)")
+    args = parser.parse_args()
 
-    stranky_dir = episode_dir / "stranky"
+    episode_dir = KOMIKS_DIR / "dily" / args.episode
+    scenar = json.loads((episode_dir / "scenar.json").read_text(encoding="utf-8"))
+
+    sub = "stranky" if args.lang == "cs" else "stranky_en"
+    stranky_dir = episode_dir / sub
     stranky_dir.mkdir(parents=True, exist_ok=True)
     export_dir = episode_dir / "export"
     export_dir.mkdir(parents=True, exist_ok=True)
 
+    only_pages = {int(x) for x in args.pages.split(",") if x.strip()} if args.pages else None
     rendered_pngs = []
     with tempfile.TemporaryDirectory(prefix="komiks_render_") as tmpdir:
         tmp = Path(tmpdir)
         for page in scenar["stranky"]:
             num = page["cislo"]
-            html_file = tmp / f"strana_{num:02d}.html"
             out_png = stranky_dir / f"strana_{num:02d}.png"
-            html_file.write_text(render_page_html(page, scenar, episode_dir), encoding="utf-8")
-            screenshot_html(html_file, out_png)
-            rendered_pngs.append(out_png)
-            print(f"Rendered {out_png.name} ({out_png.stat().st_size // 1024} KB)")
+            if only_pages is None or num in only_pages:
+                html_file = tmp / f"strana_{num:02d}.html"
+                html_file.write_text(render_page_html(page, scenar, episode_dir, lang=args.lang), encoding="utf-8")
+                screenshot_html(html_file, out_png)
+                print(f"Rendered {out_png.name} ({out_png.stat().st_size // 1024} KB)")
+            if out_png.exists():
+                rendered_pngs.append(out_png)
 
-    pdf_name = f"Zlomena_pecet_{scenar['cislo_dilu']:02d}_Boure_na_jezeru_Amir.pdf"
+    suffix = "" if args.lang == "cs" else "_EN"
+    pdf_name = f"Zlomena_pecet_{scenar['cislo_dilu']:02d}_Boure_na_jezeru_Amir{suffix}.pdf"
     out_pdf = export_dir / pdf_name
     build_pdf(rendered_pngs, out_pdf)
     print(f"Built PDF: {out_pdf} ({out_pdf.stat().st_size // (1024 * 1024):.1f} MB)")

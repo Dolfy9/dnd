@@ -1,12 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Cinzel:wght@700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Cinzel:wght@700;900&family=Comic+Neue:ital,wght@0,700;1,700&display=swap');
 
 :root {
-  --page-bg: #090a0e;
-  --ink: #0a0b0f;
+  --page-bg: #08090d;
+  --ink: #090a0e;
+  --frame: #ece6d8;
   --gold: #d4a24c;
   --crimson: #b8202a;
   --arcane: #a88bff;
-  --bubble-bg: #f8f5ec;
 }
 
 * {
@@ -19,12 +19,12 @@
   width: 1600px;
   height: 2400px;
   background:
-    radial-gradient(circle at 50% 0%, rgba(36, 48, 72, 0.25), transparent 55%),
+    radial-gradient(circle at 50% 0%, rgba(36, 48, 72, 0.22), transparent 55%),
     var(--page-bg);
   position: relative;
   overflow: hidden;
-  padding: 44px 44px 58px 44px;
-  font-family: 'Barlow Condensed', 'Liberation Sans Narrow', sans-serif;
+  padding: 40px 40px 56px 40px;
+  font-family: 'Comic Neue', 'Barlow Condensed', sans-serif;
   color: #f4f1ea;
 }
 
@@ -32,113 +32,29 @@
   padding: 0;
 }
 
-/* ---------- GRID LAYOUTS ---------- */
-.page-grid {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  gap: 18px;
-}
-
-.layout-cover {
-  grid-template-columns: 1fr;
-  grid-template-rows: 1fr;
-}
-
-.layout-top_wide_bottom_2col {
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 44fr 56fr;
-}
-.layout-top_wide_bottom_2col .panel:nth-child(1) {
-  grid-column: 1 / -1;
-}
-
-.layout-top_2col_bottom_wide {
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 56fr 44fr;
-}
-.layout-top_2col_bottom_wide .panel:nth-child(3) {
-  grid-column: 1 / -1;
-}
-
-.layout-3row_cinematic {
-  grid-template-columns: 1fr;
-  grid-template-rows: 32fr 34fr 34fr;
-}
-
-.layout-2x2_asymmetric {
-  grid-template-columns: 58fr 42fr;
-  grid-template-rows: 48fr 52fr;
-}
-.layout-2x2_asymmetric .panel:nth-child(3) {
-  grid-column: 1;
-}
-.layout-2x2_asymmetric .panel:nth-child(4) {
-  grid-column: 2;
-}
-/* Make row 2 invert cleanly via sub-grid wrapper */
-.layout-2x2_asymmetric {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-.layout-2x2_asymmetric .row-top {
-  display: grid;
-  grid-template-columns: 58fr 42fr;
-  gap: 18px;
-  flex: 49;
+/* ---------- PANEL WRAPPER (supports crisp borders on angled polygons!) ---------- */
+.panel-slot {
+  position: relative;
+  background: var(--frame);
+  padding: 4px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.78);
   min-height: 0;
-}
-.layout-2x2_asymmetric .row-bot {
-  display: grid;
-  grid-template-columns: 42fr 58fr;
-  gap: 18px;
-  flex: 51;
-  min-height: 0;
+  min-width: 0;
 }
 
-.layout-splash_top_wide_bottom {
-  grid-template-columns: 1fr;
-  grid-template-rows: 66fr 34fr;
+.page-cover .panel-slot {
+  background: none;
+  padding: 0;
+  box-shadow: none;
 }
 
-.layout-finale_4panel {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-.layout-finale_4panel .row-top {
-  flex: 35;
-  min-height: 0;
-  display: grid;
-}
-.layout-finale_4panel .row-mid {
-  flex: 31;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-}
-.layout-finale_4panel .row-bot {
-  flex: 34;
-  min-height: 0;
-  display: grid;
-}
-
-/* ---------- PANEL FRAME ---------- */
 .panel {
   position: relative;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  border: 4px solid #e9e4d8;
-  box-shadow:
-    inset 0 0 0 3px #090a0e,
-    0 10px 28px rgba(0, 0, 0, 0.72);
-  background: #11131a;
-}
-
-.page-cover .panel {
-  border: none;
-  box-shadow: none;
+  background: #10121a;
+  box-shadow: inset 0 0 0 3px var(--ink);
 }
 
 .panel > img {
@@ -148,13 +64,200 @@
   display: block;
 }
 
-/* Subtle inner vignette on panels for cohesive dark-Marvel ink depth */
 .panel::after {
   content: '';
   position: absolute;
   inset: 0;
-  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.42);
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.45);
   pointer-events: none;
+}
+
+/* ---------- LAYOUTS ---------- */
+.page-grid {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: grid;
+  gap: 16px;
+}
+
+.layout-cover {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+
+/* Page 2: Wide top + tall left + 2 stacked close-ups right */
+.layout-top_wide_bottom_3panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.layout-top_wide_bottom_3panel .row-top {
+  flex: 42;
+  min-height: 0;
+  display: grid;
+}
+.layout-top_wide_bottom_3panel .row-bot {
+  flex: 58;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 52fr 48fr;
+  gap: 16px;
+}
+.layout-top_wide_bottom_3panel .col-right {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 16px;
+  min-height: 0;
+}
+
+/* Dynamic angled 3-row action layout */
+.layout-angled_3row {
+  display: block;
+  position: relative;
+}
+.layout-angled_3row .panel-slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.layout-angled_3row .slot-0 {
+  top: 0;
+  height: 34.5%;
+  clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+}
+.layout-angled_3row .slot-0 .panel {
+  clip-path: polygon(0 0, 100% 0, 100% 89.6%, 0 99.6%);
+}
+.layout-angled_3row .slot-1 {
+  top: 32%;
+  height: 36.5%;
+  clip-path: polygon(0 9%, 100% 0, 100% 91%, 0 100%);
+}
+.layout-angled_3row .slot-1 .panel {
+  clip-path: polygon(0 9.4%, 100% 0.4%, 100% 90.6%, 0 99.6%);
+}
+.layout-angled_3row .slot-2 {
+  top: 66%;
+  bottom: 0;
+  clip-path: polygon(0 9%, 100% 0, 100% 100%, 0 100%);
+}
+.layout-angled_3row .slot-2 .panel {
+  clip-path: polygon(0 9.4%, 100% 0.4%, 100% 100%, 0 100%);
+}
+
+/* Top wide with angled bottom + 2 asymmetrical angled columns */
+.layout-top_wide_bottom_2col_angled {
+  display: block;
+  position: relative;
+}
+.layout-top_wide_bottom_2col_angled .panel-slot {
+  position: absolute;
+}
+.layout-top_wide_bottom_2col_angled .slot-0 {
+  top: 0; left: 0; right: 0;
+  height: 45%;
+  clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);
+}
+.layout-top_wide_bottom_2col_angled .slot-0 .panel {
+  clip-path: polygon(0 0, 100% 0, 100% 93.5%, 0 99.5%);
+}
+.layout-top_wide_bottom_2col_angled .slot-1 {
+  top: 43.2%; bottom: 0; left: 0;
+  width: 51%;
+  clip-path: polygon(0 4.5%, 100% 2.1%, 94% 100%, 0 100%);
+}
+.layout-top_wide_bottom_2col_angled .slot-1 .panel {
+  clip-path: polygon(0 4.9%, 99.4% 2.5%, 93.4% 100%, 0 100%);
+}
+.layout-top_wide_bottom_2col_angled .slot-2 {
+  top: 43.2%; bottom: 0; right: 0;
+  width: 51%;
+  clip-path: polygon(6% 2.1%, 100% 0, 100% 100%, 0 100%);
+}
+.layout-top_wide_bottom_2col_angled .slot-2 .panel {
+  clip-path: polygon(6.6% 2.5%, 100% 0.4%, 100% 100%, 0.6% 100%);
+}
+
+/* Splash with diagonal slice into impact bottom panel */
+.layout-splash_angled_bottom {
+  display: block;
+  position: relative;
+}
+.layout-splash_angled_bottom .panel-slot {
+  position: absolute;
+  left: 0; right: 0;
+}
+.layout-splash_angled_bottom .slot-0 {
+  top: 0;
+  height: 67.5%;
+  clip-path: polygon(0 0, 100% 0, 100% 93%, 0 100%);
+}
+.layout-splash_angled_bottom .slot-0 .panel {
+  clip-path: polygon(0 0, 100% 0, 100% 92.6%, 0 99.6%);
+}
+.layout-splash_angled_bottom .slot-1 {
+  top: 63.5%;
+  bottom: 0;
+  clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%);
+}
+.layout-splash_angled_bottom .slot-1 .panel {
+  clip-path: polygon(0 12.6%, 100% 0.6%, 100% 100%, 0 100%);
+}
+
+/* 4-panel angled drama (top wide, slanted mid 2-col, bottom wide) */
+.layout-finale_4panel_angled {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.layout-finale_4panel_angled .row-top {
+  flex: 35; min-height: 0; display: grid;
+}
+.layout-finale_4panel_angled .row-mid {
+  flex: 31; min-height: 0; position: relative;
+}
+.layout-finale_4panel_angled .row-mid .slot-mid-0 {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 51.5%;
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%);
+}
+.layout-finale_4panel_angled .row-mid .slot-mid-0 .panel {
+  clip-path: polygon(0 0, 99.4% 0, 93.4% 100%, 0 100%);
+}
+.layout-finale_4panel_angled .row-mid .slot-mid-1 {
+  position: absolute; top: 0; bottom: 0; right: 0; width: 51.5%;
+  clip-path: polygon(6% 0, 100% 0, 100% 100%, 0 100%);
+}
+.layout-finale_4panel_angled .row-mid .slot-mid-1 .panel {
+  clip-path: polygon(6.6% 0, 100% 0, 100% 100%, 0.6% 100%);
+}
+.layout-finale_4panel_angled .row-bot {
+  flex: 34; min-height: 0; display: grid;
+}
+
+/* Classic clean 4-panel (quiet camp / finale) */
+.layout-finale_4panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.layout-finale_4panel .row-top { flex: 35; min-height: 0; display: grid; }
+.layout-finale_4panel .row-mid { flex: 31; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.layout-finale_4panel .row-bot { flex: 34; min-height: 0; display: grid; }
+
+/* Top 2-col + wide bottom */
+.layout-top_2col_bottom_wide {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 56fr 44fr;
+}
+.layout-top_2col_bottom_wide .slot-2 {
+  grid-column: 1 / -1;
+}
+
+/* Fallback 3-row straight */
+.layout-3row_cinematic {
+  grid-template-columns: 1fr;
+  grid-template-rows: 32fr 34fr 34fr;
 }
 
 /* ---------- COVER OVERLAY ---------- */
@@ -168,290 +271,274 @@
   justify-content: space-between;
   padding: 46px 52px 44px 52px;
   background:
-    linear-gradient(to bottom, rgba(6, 8, 14, 0.88) 0%, rgba(6, 8, 14, 0.45) 18%, transparent 32%),
+    linear-gradient(to bottom, rgba(6, 8, 14, 0.9) 0%, rgba(6, 8, 14, 0.45) 18%, transparent 32%),
     linear-gradient(to top, rgba(6, 8, 14, 0.92) 0%, rgba(6, 8, 14, 0.55) 13%, transparent 25%);
 }
-
-.cover-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 28px;
-}
-
+.cover-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 28px; }
 .cover-issue-box {
   width: 162px;
   border: 4px solid #f4efe3;
-  background: rgba(11, 13, 20, 0.92);
+  background: rgba(11, 13, 20, 0.94);
   box-shadow: 6px 6px 0 #000;
   text-align: center;
   flex-shrink: 0;
 }
-
 .cover-issue-brand {
-  background: var(--crimson);
-  color: #fff;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 800;
-  font-size: 24px;
-  letter-spacing: 3px;
-  padding: 6px 4px;
+  background: var(--crimson); color: #fff;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+  font-size: 24px; letter-spacing: 3px; padding: 6px 4px;
   border-bottom: 3px solid #f4efe3;
 }
-
 .cover-issue-num {
-  font-family: 'Bangers', sans-serif;
-  font-size: 74px;
-  line-height: 1.02;
-  color: #f4efe3;
-  padding: 6px 0 2px;
-  letter-spacing: 2px;
+  font-family: 'Bangers', sans-serif; font-size: 74px; line-height: 1.02;
+  color: #f4efe3; padding: 6px 0 2px; letter-spacing: 2px;
 }
-
 .cover-issue-sub {
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: var(--gold);
-  padding-bottom: 8px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px; font-weight: 700; letter-spacing: 2px;
+  color: var(--gold); padding-bottom: 8px;
 }
-
-.cover-masthead {
-  flex: 1;
-  text-align: center;
-}
-
+.cover-masthead { flex: 1; text-align: center; }
 .cover-series {
-  font-family: 'Cinzel', serif;
-  font-weight: 900;
-  font-size: 112px;
-  line-height: 0.96;
-  letter-spacing: 5px;
-  color: #f6f0e1;
-  text-shadow:
-    0 5px 0 #1c070a,
-    0 10px 26px rgba(0, 0, 0, 0.95),
-    0 0 36px rgba(184, 32, 42, 0.55);
-  border-bottom: 4px solid var(--crimson);
-  padding-bottom: 12px;
-  display: inline-block;
+  font-family: 'Cinzel', serif; font-weight: 900; font-size: 110px;
+  line-height: 0.96; letter-spacing: 5px; color: #f6f0e1;
+  text-shadow: 0 5px 0 #1c070a, 0 10px 26px rgba(0, 0, 0, 0.95), 0 0 36px rgba(184, 32, 42, 0.55);
+  border-bottom: 4px solid var(--crimson); padding-bottom: 12px; display: inline-block;
 }
-
-.cover-bottom {
-  text-align: center;
-}
-
+.cover-bottom { text-align: center; }
 .cover-episode-title {
-  display: inline-block;
-  font-family: 'Bangers', sans-serif;
-  font-size: 74px;
-  letter-spacing: 4px;
-  color: #f7f1e3;
+  display: inline-block; font-family: 'Bangers', sans-serif;
+  font-size: 72px; letter-spacing: 4px; color: #f7f1e3;
   background: linear-gradient(90deg, rgba(14, 16, 24, 0.92), rgba(140, 22, 32, 0.92), rgba(14, 16, 24, 0.92));
-  border-top: 3px solid var(--gold);
-  border-bottom: 3px solid var(--gold);
-  padding: 10px 44px;
-  text-shadow: 4px 4px 0 #090a0e;
+  border-top: 3px solid var(--gold); border-bottom: 3px solid var(--gold);
+  padding: 10px 44px; text-shadow: 4px 4px 0 #090a0e;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
 }
-
 .cover-footer {
-  margin-top: 16px;
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: 5px;
-  color: var(--gold);
-  text-shadow: 0 2px 8px #000;
+  margin-top: 16px; font-family: 'Barlow Condensed', sans-serif;
+  font-size: 23px; font-weight: 800; letter-spacing: 5px;
+  color: var(--gold); text-shadow: 0 2px 8px #000;
 }
 
-/* ---------- BUBBLES, CAPTIONS, SFX ---------- */
+/* ---------- AUTHENTIC ORGANIC COMIC BUBBLES (v2) ---------- */
 .bubble {
   position: absolute;
-  z-index: 10;
-  line-height: 1.16;
-  letter-spacing: 0.3px;
+  z-index: 12;
+  width: fit-content;
+  min-width: 120px;
+  line-height: 1.15;
+  text-align: center;
   word-wrap: break-word;
 }
 
-/* Standard speech bubble */
+/* Standard organic elliptical speech balloon */
 .bubble-rec {
-  background: var(--bubble-bg);
-  color: #101218;
-  border: 3.5px solid #0a0b0f;
-  border-radius: 26px;
-  padding: 15px 22px;
-  font-size: 27px;
+  background: radial-gradient(ellipse at 50% 35%, #fdfbf5 0%, #f1ead8 100%);
+  color: #0e1015;
+  border: 3.5px solid #090a0e;
+  border-radius: 50% / 44%;
+  padding: 18px 28px;
+  font-family: 'Comic Neue', 'Barlow Condensed', sans-serif;
+  font-size: 24px;
   font-weight: 700;
   text-transform: uppercase;
-  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.72);
+  letter-spacing: 0.4px;
+  filter: drop-shadow(4px 5px 0 rgba(0, 0, 0, 0.78));
 }
 
-/* Whisper bubble */
-.bubble-sepot {
-  background: rgba(232, 239, 246, 0.94);
-  color: #1c2430;
-  border: 3px dashed #243044;
-  border-radius: 24px;
-  padding: 14px 20px;
-  font-size: 25px;
-  font-weight: 700;
-  font-style: italic;
-  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
-}
-
-/* Thought bubble */
-.bubble-myslenka {
-  background: #f2f4f8;
-  color: #141926;
-  border: 3.5px solid #0e121c;
-  border-radius: 34px;
-  padding: 15px 22px;
+/* Shout / battle cry jagged comic burst */
+.bubble-krik {
+  background: radial-gradient(ellipse at center, #fff7db 0%, #f7d98a 100%);
+  color: #16090b;
+  border: 4px solid #090a0e;
+  border-radius: 18% 42% 20% 38% / 36% 22% 40% 24%;
+  padding: 18px 26px;
+  font-family: 'Comic Neue', 'Barlow Condensed', sans-serif;
   font-size: 26px;
   font-weight: 700;
-  font-style: italic;
-  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.65);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  transform: rotate(-1.5deg);
+  filter: drop-shadow(5px 5px 0 #8a141d);
 }
 
-/* Haunting singing bubble */
-.bubble-zpev {
-  background: linear-gradient(135deg, rgba(226, 238, 248, 0.94), rgba(196, 214, 232, 0.94));
-  color: #0e1624;
-  border: 3px solid #2b4466;
-  border-radius: 30px 12px 30px 12px;
+/* Whisper balloon */
+.bubble-sepot {
+  background: rgba(235, 241, 248, 0.94);
+  color: #1d2635;
+  border: 3px dashed #202d42;
+  border-radius: 50% / 44%;
   padding: 15px 24px;
-  font-size: 27px;
+  font-family: 'Comic Neue', sans-serif;
+  font-size: 22px;
   font-weight: 700;
   font-style: italic;
-  box-shadow:
-    0 0 18px rgba(130, 175, 220, 0.45),
-    4px 4px 0 rgba(0, 0, 0, 0.7);
+  filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.62));
 }
 
-/* Dhampir monstrous / mind-control bubble */
+/* Thought cloud balloon */
+.bubble-myslenka {
+  background: #f3f6fb;
+  color: #141a28;
+  border: 3.5px solid #0b0e18;
+  border-radius: 48% 52% 46% 54% / 48% 44% 56% 52%;
+  padding: 17px 26px;
+  font-family: 'Comic Neue', sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  font-style: italic;
+  filter: drop-shadow(4px 4px 0 rgba(0, 0, 0, 0.68));
+}
+
+/* Haunting singing balloon */
+.bubble-zpev {
+  background: linear-gradient(135deg, rgba(226, 239, 250, 0.95), rgba(188, 210, 232, 0.95));
+  color: #0d1626;
+  border: 3px solid #233c5e;
+  border-radius: 44% 24% 46% 22% / 38% 52% 36% 50%;
+  padding: 16px 26px;
+  font-family: 'Comic Neue', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  font-style: italic;
+  filter: drop-shadow(0 0 14px rgba(130, 180, 235, 0.5)) drop-shadow(4px 4px 0 rgba(0, 0, 0, 0.72));
+}
+
+/* Dhampir horror / mind-control balloon */
 .bubble-dhampir {
-  background: linear-gradient(145deg, #1a0c12, #0d070a);
-  color: #f7dce0;
-  border: 3.5px solid #c92634;
-  border-radius: 8px 22px 8px 22px;
-  padding: 16px 22px;
-  font-size: 27px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  text-shadow: 0 0 10px rgba(201, 38, 52, 0.65);
-  box-shadow:
-    0 0 22px rgba(184, 32, 42, 0.55),
-    5px 5px 0 #000;
-}
-
-/* Spell / Arcane bubble */
-.bubble-kouzlo {
-  background: linear-gradient(135deg, #17132c, #241b44);
-  color: #efe9ff;
-  border: 3.5px solid var(--arcane);
-  border-radius: 16px;
-  padding: 15px 22px;
-  font-size: 27px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.7px;
-  text-shadow: 0 0 12px rgba(168, 139, 255, 0.8);
-  box-shadow:
-    0 0 22px rgba(138, 102, 255, 0.55),
-    5px 5px 0 #000;
-}
-
-/* Narration caption box (classic Dark Marvel) */
-.bubble-vypravec {
-  background: linear-gradient(180deg, rgba(16, 19, 28, 0.95), rgba(10, 12, 18, 0.96));
-  color: #f3ead6;
-  border: 3px solid var(--gold);
-  border-left: 8px solid var(--gold);
-  padding: 13px 18px;
-  font-size: 25px;
+  background: radial-gradient(ellipse at center, #220b14 0%, #0d0508 100%);
+  color: #fbdce2;
+  border: 3.5px solid #cc2434;
+  border-radius: 16% 42% 18% 44% / 36% 22% 40% 24%;
+  padding: 18px 26px;
+  font-family: 'Comic Neue', sans-serif;
+  font-size: 24px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.8);
+  letter-spacing: 0.9px;
+  text-shadow: 0 0 10px rgba(215, 36, 56, 0.8);
+  filter: drop-shadow(0 0 16px rgba(190, 24, 42, 0.55)) drop-shadow(4px 5px 0 #000);
 }
 
-/* Closing / Chapter title banner */
+/* Arcane / Warlock balloon */
+.bubble-kouzlo {
+  background: radial-gradient(ellipse at center, #251a48 0%, #130e26 100%);
+  color: #f0eaff;
+  border: 3.5px solid var(--arcane);
+  border-radius: 42% 28% 40% 30% / 38% 46% 36% 44%;
+  padding: 17px 26px;
+  font-family: 'Comic Neue', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  text-shadow: 0 0 10px rgba(168, 139, 255, 0.85);
+  filter: drop-shadow(0 0 16px rgba(138, 102, 255, 0.55)) drop-shadow(4px 5px 0 #000);
+}
+
+/* Classic Dark Marvel slanted narration caption box */
+.bubble-vypravec {
+  background: linear-gradient(180deg, rgba(18, 21, 31, 0.96), rgba(10, 12, 18, 0.97));
+  color: #f4ebd4;
+  border: 3px solid var(--gold);
+  border-left: 9px solid var(--gold);
+  padding: 12px 18px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: left;
+  letter-spacing: 1.1px;
+  transform: skewX(-4deg);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.86);
+}
+.bubble-vypravec > span {
+  display: inline-block;
+  transform: skewX(4deg);
+}
+
+/* Closing title banner */
 .bubble-titulek {
-  background: linear-gradient(90deg, #16090c, #7e151e, #16090c);
+  background: linear-gradient(90deg, #16090c, #881620, #16090c);
   color: #f8efd8;
   border: 3px solid var(--gold);
-  padding: 14px 24px;
+  padding: 13px 26px;
   font-family: 'Bangers', sans-serif;
-  font-size: 36px;
+  font-size: 35px;
   letter-spacing: 3px;
   text-align: center;
+  transform: skewX(-4deg);
   box-shadow: 6px 6px 0 #000;
 }
 
-/* Comic SFX */
+/* Layered Comic SFX */
 .bubble-sfx {
   font-family: 'Bangers', sans-serif;
-  font-size: 62px;
-  line-height: 0.95;
+  font-size: 64px;
+  line-height: 0.92;
   letter-spacing: 3px;
-  color: #ffcf54;
-  -webkit-text-stroke: 3.5px #090a0e;
+  color: #ffd352;
+  -webkit-text-stroke: 4px #090a0e;
   text-shadow:
-    5px 5px 0 #9e1722,
-    8px 8px 18px rgba(0, 0, 0, 0.9);
-  transform: rotate(-7deg);
+    5px 5px 0 #a31522,
+    9px 9px 18px rgba(0, 0, 0, 0.92);
+  transform: rotate(-8deg);
   text-align: center;
   pointer-events: none;
+  background: none;
+  border: none;
+  padding: 0;
 }
 
-/* Speech bubble directional tails */
+/* Curved hand-inked SVG comic tails */
 .tail {
   position: absolute;
-  width: 24px;
-  height: 22px;
+  width: 30px;
+  height: 28px;
   pointer-events: none;
 }
-.tail-bl { bottom: -19px; left: 26px; }
-.tail-br { bottom: -19px; right: 26px; transform: scaleX(-1); }
-.tail-tl { top: -19px; left: 26px; transform: scaleY(-1); }
-.tail-tr { top: -19px; right: 26px; transform: scale(-1, -1); }
-.tail-t  { top: -19px; left: 50%; margin-left: -12px; transform: scaleY(-1); }
-.tail-b  { bottom: -19px; left: 50%; margin-left: -12px; }
+.tail-bl { bottom: -23px; left: 26px; }
+.tail-br { bottom: -23px; right: 26px; transform: scaleX(-1); }
+.tail-tl { top: -23px; left: 26px; transform: scaleY(-1); }
+.tail-tr { top: -23px; right: 26px; transform: scale(-1, -1); }
+.tail-t  { top: -23px; left: 50%; margin-left: -15px; transform: scaleY(-1); }
+.tail-b  { bottom: -23px; left: 50%; margin-left: -15px; }
 
 /* Thought dots */
 .thought-dots {
   position: absolute;
-  bottom: -24px;
-  left: 28px;
+  bottom: -26px;
+  left: 30px;
   display: flex;
   gap: 6px;
-  align-items: center;
+  align-items: flex-start;
 }
 .thought-dots span {
   display: block;
-  background: #f2f4f8;
-  border: 2.5px solid #0e121c;
+  background: #f3f6fb;
+  border: 2.5px solid #0b0e18;
   border-radius: 50%;
 }
-.thought-dots span:nth-child(1) { width: 14px; height: 14px; }
-.thought-dots span:nth-child(2) { width: 9px; height: 9px; margin-top: 8px; }
+.thought-dots span:nth-child(1) { width: 15px; height: 15px; }
+.thought-dots span:nth-child(2) { width: 10px; height: 10px; margin-top: 9px; }
+.thought-dots span:nth-child(3) { width: 6px; height: 6px; margin-top: 16px; }
 
 /* ---------- PAGE FOOTER ---------- */
 .page-footer {
   position: absolute;
-  bottom: 14px;
-  left: 44px;
-  right: 44px;
+  bottom: 13px;
+  left: 40px;
+  right: 40px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  font-family: 'Barlow Condensed', sans-serif;
   font-size: 20px;
   font-weight: 700;
   letter-spacing: 3px;
-  color: rgba(212, 162, 76, 0.72);
+  color: rgba(212, 162, 76, 0.76);
   text-transform: uppercase;
 }
-
 .page-num-badge {
   background: #141722;
   border: 2px solid rgba(212, 162, 76, 0.65);
