@@ -95,8 +95,9 @@ class KomiksHandler(SimpleHTTPRequestHandler):
 
 def main() -> None:
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8766
-    srv = ThreadingHTTPServer(("0.0.0.0", port), KomiksHandler)
-    print(f"Komiks server running on http://0.0.0.0:{port} (editor: /editor/, reader: /reader/)", flush=True)
+    host = sys.argv[2] if len(sys.argv) > 2 else "127.0.0.1"
+    srv = ThreadingHTTPServer((host, port), KomiksHandler)
+    print(f"Komiks server running on http://{host}:{port} (editor: /editor/, reader: /reader/)", flush=True)
     srv.serve_forever()
 
 
