@@ -37,6 +37,18 @@
       "titul": "Minotaur, Faun, Stráže Wortmiru, Veverka",
       "reference_img": "komiks/reference/ref_vedlejsi.png",
       "popis_en": "Supporting cast in matching Dark Marvel comic style: (1) A massive muscular brown-furred Minotaur passenger with curved horns, simple travel vest, gently hunched trying to fix a small wooden harp with snapped strings; (2) A flamboyant slender RED-HAIRED / GINGER Faun merchant with wavy copper-ginger hair, ginger goatee, small curved goat horns, and luxurious draping teal blue-green silk toga with gold trim, holding a large iridescent sea conch shell up to his ear like a telephone (which can slice open a self-sealing spatial rift portal!); (3) Two stocky Dwarven Royal Guards of Wortmir in heavy dark steel splint armor and iron helms, wearing black tabards emblazoned with Wortmir's golden mountain gate, two crossed copper-orange pickaxes, and a small red flame inside the gate; (4) A small expressive reddish-brown woodland squirrel."
+    },
+    "ep3_npc": {
+      "jmeno": "NPC 3. dílu (Trpasličí hostinský, Bláznivá bába, Severský pirátský kapitán)",
+      "titul": "Postavy trpasličí vesnice a dolů",
+      "reference_img": "komiks/reference/ref_ep3_npc.png",
+      "popis_en": "Stocky balding Dwarf Tavernkeeper with ONLY a thick red mustache braided into twin braids (NO full beard) and facial scar; wild-haired Crazy Old Dwarf Woman hermit with tattered shawls and steaming teacup; rugged Northern Montelien Pirate Captain in fur-trimmed naval coat wielding a 4-shot revolving drum rifle and curved steel scimitar."
+    },
+    "ep4_npc": {
+      "jmeno": "Tvorové a konstrukty 3.–4. dílu (Modří pavouci, Koně, Divočák, Jezevec, Mechanický dudek)",
+      "titul": "Podzemí, zvířata a steampunk konstrukt",
+      "reference_img": "komiks/reference/ref_ep4_npc.png",
+      "popis_en": "Giant glowing cobalt-blue teleporting spider spinning luminous blue webs; chestnut bay and dapple-grey riding horses; dark-bristled wild boar and striped giant badger; steampunk brass-and-copper mechanical hoopoe bird construct with fanned articulated crest and glowing amber lens eyes."
     }
   },
   "prostredi": {
