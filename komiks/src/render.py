@@ -131,11 +131,13 @@ def render_panel(panel: dict, episode_dir: Path, idx: int, lang: str = "cs", web
         src = f"file://{img_path}" if img_path.exists() else ""
 
     # Per-panel focal point & zoom (defaults to top-weighted 50% 24% so heads are NEVER chopped off!)
-    fx = panel.get("focal_x", 50)
-    fy = panel.get("focal_y", 24)
+    if "focal_x" in panel or "focal_y" in panel:
+        obj_pos = f'{panel.get("focal_x", 50)}% {panel.get("focal_y", 24)}%'
+    elif panel.get("pozice"):
+        obj_pos = html.escape(panel["pozice"])
+    else:
+        obj_pos = "50% 24%"
     zm = panel.get("zoom", 1.0)
-    pos = panel.get("pozice")
-    obj_pos = html.escape(pos) if pos else f"{fx}% {fy}%"
     transform_css = f" transform:scale({zm}); transform-origin:{obj_pos};" if zm and float(zm) != 1.0 else ""
     img_style = f' style="object-position:{obj_pos};{transform_css}"'
 

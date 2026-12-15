@@ -445,8 +445,13 @@ async function updatePreview() {
 function wirePreviewDrag(frame) {
   const doc = frame.contentDocument;
   if (!doc || !scenar) return;
+  doc.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+      e.preventDefault();
+      saveScenar();
+    }
+  });
   const page = scenar.stranky[currentPageIdx];
-  const scale = 0.28;
   doc.querySelectorAll('.panel[data-panel]').forEach((panelEl) => {
     const pid = panelEl.dataset.panel;
     const panelObj = page.panely.find((p) => p.id === pid);
@@ -455,6 +460,7 @@ function wirePreviewDrag(frame) {
       const bIdx = Number(bEl.dataset.bidx);
       const bObj = panelObj.bubliny[bIdx];
       if (!bObj) return;
+      bEl.style.pointerEvents = 'auto';
       bEl.style.cursor = 'grab';
       bEl.title = 'Přetáhni myší pro posun bubliny';
       bEl.addEventListener('mousedown', (ev) => {
