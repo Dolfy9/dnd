@@ -346,7 +346,8 @@
   <div class="toast" id="toast">Uloženo do scenar.json</div>
 
 <script>
-let EP = new URLSearchParams(location.search).get('ep') || '01_boure_na_jezeru_amir';
+const _rawEp = new URLSearchParams(location.search).get('ep') || '01_boure_na_jezeru_amir';
+let EP = /^[A-Za-z0-9_-]+$/.test(_rawEp) ? _rawEp : '01_boure_na_jezeru_amir';
 const LAYOUTS = [
   ['cover', 'Obálka (cover)'],
   ['top_wide_bottom_3panel', 'Horní široký + levý vysoký + 2 detaily vpravo (4 panely)'],
@@ -792,18 +793,26 @@ window.addEventListener('keydown', (e) => {
 });
 
 async function loadEpisode(epId) {
-  EP = epId;
-  currentPageIdx = 0;
-  dirtyPages.clear();
-  apiAvailable = true;
-  let res = await fetch(`/api/scenar?ep=${EP}`);
+  if (!/^[A-Za-z0-9_-]+$/.test(epId)) return false;
+  let nextApi = true;
+  let res = await fetch(`/api/scenar?ep=${encodeURIComponent(epId)}`);
   if (!res.ok) {
-    apiAvailable = false;
-    res = await fetch(`../dily/${EP}/scenar.json`);
+    nextApi = false;
+    res = await fetch(`../dily/${encodeURIComponent(epId)}/scenar.json`);
+    if (!res.ok) {
+      showToast('Nepodařilo se načíst scénář dílu.');
+      return false;
+    }
     showToast('Statický server: úpravy lze stáhnout přes ULOŽIT SCÉNÁŘ (pro přímý zápis spusťte python3 komiks/src/server.py).');
   }
-  scenar = await res.json();
+  const nextScenar = await res.json();
+  EP = epId;
+  apiAvailable = nextApi;
+  scenar = nextScenar;
+  currentPageIdx = 0;
+  dirtyPages.clear();
   renderAll();
+  return true;
 }
 
 (async () => {
@@ -812,6 +821,8 @@ async function loadEpisode(epId) {
     const idx = await idxRes.json();
     const sel = document.getElementById('epSelect');
     sel.innerHTML = '';
+    const validIds = new Set(idx.dily.map((d) => d.id));
+    if (!validIds.has(EP) && idx.dily.length) EP = idx.dily[0].id;
     for (const d of idx.dily) {
       const opt = document.createElement('option');
       opt.value = d.id;
@@ -819,7 +830,16 @@ async function loadEpisode(epId) {
       if (d.id === EP) opt.selected = true;
       sel.appendChild(opt);
     }
-    sel.onchange = () => loadEpisode(sel.value);
+    sel.onchange = async () => {
+      const target = sel.value;
+      if (target === EP) return;
+      if (dirtyPages.size > 0 && !confirm('Máte neuložené úpravy. Přepnout díl bez uložení?')) {
+        sel.value = EP;
+        return;
+      }
+      const ok = await loadEpisode(target);
+      if (!ok) sel.value = EP;
+    };
   } catch (e) {}
   await loadEpisode(EP);
 })();
