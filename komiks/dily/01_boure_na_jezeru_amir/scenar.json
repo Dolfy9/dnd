@@ -88,8 +88,8 @@
             {
               "typ": "rec",
               "mluvci": "Quenthel",
-              "x": 4,
-              "y": 3,
+              "x": 58,
+              "y": 1,
               "sirka": 52,
               "ocas": "bl",
               "text_en": "Brother Aspen. Still alive, I see.",
@@ -144,8 +144,8 @@
             {
               "typ": "rec",
               "mluvci": "Aspen",
-              "x": 6,
-              "y": 6,
+              "x": 5,
+              "y": 66,
               "sirka": 86,
               "ocas": "bl",
               "text_en": "The Moon whispers, I walk. Mostly because staying where I was meant losing my feathers.",
@@ -208,8 +208,8 @@
             {
               "typ": "kouzlo",
               "mluvci": "Aspen",
-              "x": 36,
-              "y": 13,
+              "x": 46,
+              "y": 64,
               "sirka": 32,
               "ocas": "bl",
               "text_en": "Hold on... let me tune my ears. What's wrong, big guy?",
@@ -218,8 +218,8 @@
             {
               "typ": "krik",
               "mluvci": "Minotaur",
-              "x": 4,
-              "y": 64,
+              "x": 7,
+              "y": 83,
               "sirka": 34,
               "ocas": "tr",
               "text_en": "STRINGS! It sounds like a dying goat!",
@@ -243,8 +243,8 @@
             {
               "typ": "rec",
               "mluvci": "Quenthel",
-              "x": 58,
-              "y": 6,
+              "x": 73,
+              "y": 1,
               "sirka": 38,
               "ocas": "bl",
               "text_en": "Two blades, a bowstring, and bad luck. Fresh out of harp strings.",
@@ -253,10 +253,10 @@
             {
               "typ": "rec",
               "mluvci": "Aspen",
-              "x": 44,
-              "y": 72,
+              "x": 47,
+              "y": 80,
               "sirka": 44,
-              "ocas": "tl",
+              "ocas": "tr",
               "text_en": "Sorry, friend. The Moon only deals in omens, not sheet music.",
               "text_cs": "Promiň, kamaráde. Měsíc rozdává znamení, ne noty."
             }
@@ -286,10 +286,10 @@
             {
               "typ": "krik",
               "mluvci": "Kapitán",
-              "x": 3,
-              "y": 4,
+              "x": 5,
+              "y": 2,
               "sirka": 42,
-              "ocas": "bl",
+              "ocas": "b",
               "text_en": "I heard that! Not ONE word about the Moon Cult — or corsairs!",
               "text_cs": "Slyšel jsem vás! Ani SLOVO o Kultu měsíce — a ani o korzárech!"
             },
@@ -299,7 +299,7 @@
               "x": 5,
               "y": 74,
               "sirka": 38,
-              "ocas": "tl",
+              "ocas": "t",
               "text_en": "Pay your fare, shut your beaks, or swim.",
               "text_cs": "Zaplaťte, zavřete zobáky, nebo plavte."
             }
@@ -343,8 +343,8 @@
             {
               "typ": "rec",
               "mluvci": "Aspen",
-              "x": 38,
-              "y": 6,
+              "x": 49,
+              "y": 4,
               "sirka": 58,
               "ocas": "bl",
               "text_en": "Talking into a seashell. Either brilliant arcana or sunstroke.",
@@ -356,7 +356,7 @@
               "x": 6,
               "y": 76,
               "sirka": 76,
-              "ocas": "tl",
+              "ocas": "tr",
               "text_en": "Forget him. Look at the bow... why is a kid sitting on the rail?",
               "text_cs": "Nech ho. Koukni na příď... proč na zábradlí sedí dítě?"
             }
@@ -385,13 +385,15 @@
               "typ": "zpev",
               "mluvci": "Holčička",
               "x": 52,
-              "y": 8,
+              "y": 40,
               "sirka": 42,
               "ocas": "bl",
               "text_en": "♪ Deep below, no shore to keep... water rocks the dead to sleep... ♪",
               "text_cs": "♪ Hluboko spí, kdo ztratil břeh... voda si bere tichý dech... ♪"
             }
-          ]
+          ],
+          "focal_y": 7,
+          "zoom": 1.15
         },
         {
           "id": "p05_2",
@@ -443,10 +445,10 @@
             {
               "typ": "rec",
               "mluvci": "Quenthel",
-              "x": 4,
-              "y": 4,
+              "x": 2,
+              "y": 1,
               "sirka": 46,
-              "ocas": "bl",
+              "ocas": "br",
               "text_en": "Hey, kid. What are you doing out here? Where are your parents?",
               "text_cs": "Hej, maličká. Co tu děláš? Kde máš rodiče?"
             },
@@ -460,7 +462,9 @@
               "text_en": "Going home. My parents are dead.",
               "text_cs": "Jedu domů. Rodiče jsou mrtví."
             }
-          ]
+          ],
+          "zoom": 1.2,
+          "focal_x": 20
         },
         {
           "id": "p05_3b",
@@ -506,7 +510,8 @@
               "text_en": "Hard pass. Definitely no.",
               "text_cs": "Rozhodně ne."
             }
-          ]
+          ],
+          "focal_x": 31
         },
         {
           "id": "p05_4",
@@ -532,8 +537,8 @@
             },
             {
               "typ": "vypravec",
-              "x": 46,
-              "y": 74,
+              "x": 64,
+              "y": 77,
               "sirka": 50,
               "text_en": "SHE JUMPED. NO SPLASH. NO RIPPLE. AS IF THE LAKE SIMPLY SWALLOWED HER.",
               "text_cs": "SKOČILA. ŽÁDNÉ ŠPLOUCHNUTÍ. ŽÁDNÁ STOPA. JAKOBY HLADINA ANI NEEXISTOVALA."
@@ -606,10 +611,10 @@
             {
               "typ": "rec",
               "mluvci": "Aspen",
-              "x": 60,
-              "y": 72,
+              "x": 74,
+              "y": 74,
               "sirka": 36,
-              "ocas": "tr",
+              "ocas": "tl",
               "text_en": "She's singing — right next to us — where IS she?!",
               "text_cs": "Zpívá... ale nikde tu není!"
             }
@@ -629,7 +634,7 @@
           "bubliny": [
             {
               "typ": "sfx",
-              "x": 30,
+              "x": 48,
               "y": 13,
               "sirka": 44,
               "text_en": "VVVRRRIIIIIIIII!!!",
@@ -637,8 +642,8 @@
             },
             {
               "typ": "vypravec",
-              "x": 4,
-              "y": 76,
+              "x": 68,
+              "y": 85,
               "sirka": 54,
               "text_en": "A NOTE IMPOSSIBLY LOW AND RAZOR-HIGH AT ONCE. WOOD, WATER, AND BONE TREMBLED.",
               "text_cs": "TÓN HLUBOKÝ I VYSOKÝ ZÁROVEŇ. ROZECHVĚL DŘEVO, VODU I KOSTI."
@@ -702,8 +707,8 @@
             {
               "typ": "krik",
               "mluvci": "Faun",
-              "x": 5,
-              "y": 5,
+              "x": 11,
+              "y": 0,
               "sirka": 64,
               "ocas": "bl",
               "text_en": "My cargo isn't insured for krakens! Emergency exit—NOW!",
@@ -732,16 +737,16 @@
           "bubliny": [
             {
               "typ": "sfx",
-              "x": 54,
-              "y": 5,
+              "x": 41,
+              "y": 43,
               "sirka": 42,
               "text_en": "VVVWOOP-SNAP!",
               "text_cs": "VVVŽŽŽ-ZAP!"
             },
             {
               "typ": "vypravec",
-              "x": 4,
-              "y": 72,
+              "x": 40,
+              "y": 78,
               "sirka": 90,
               "text_en": "IT SUCKED HIM AND EVERY CRATE INSIDE — THEN STITCHED REALITY SHUT BEHIND HIM.",
               "text_cs": "NASÁLO TO JEHO I VŠECHNY BEDNY — A DÍRA V PROSTORU SE SAMA ZACELILA."
@@ -771,8 +776,8 @@
             {
               "typ": "krik",
               "mluvci": "Kapitán",
-              "x": 56,
-              "y": 64,
+              "x": 68,
+              "y": 77,
               "sirka": 38,
               "ocas": "tl",
               "text_en": "AAAGH! LITTLE DEMON— TO ARMS!",
@@ -811,8 +816,8 @@
             {
               "typ": "krik",
               "mluvci": "Kapitán",
-              "x": 58,
-              "y": 68,
+              "x": 62,
+              "y": 66,
               "sirka": 38,
               "ocas": "tl",
               "text_en": "GET THE PASSENGERS BELOW DECK! NOW!",
@@ -836,8 +841,8 @@
             {
               "typ": "krik",
               "mluvci": "Námořník",
-              "x": 62,
-              "y": 72,
+              "x": 65,
+              "y": 73,
               "sirka": 34,
               "ocas": "tr",
               "text_en": "DOWN THE HATCH! ALL OF YOU!",
@@ -846,8 +851,8 @@
             {
               "typ": "rec",
               "mluvci": "Quenthel",
-              "x": 4,
-              "y": 13,
+              "x": 2,
+              "y": 7,
               "sirka": 38,
               "ocas": "br",
               "text_en": "Let us fight! She'll slaughter you up here!",
@@ -879,8 +884,8 @@
             {
               "typ": "sepot",
               "mluvci": "Aspen",
-              "x": 42,
-              "y": 76,
+              "x": 44,
+              "y": 80,
               "sirka": 34,
               "ocas": "br",
               "text_en": "Moon have mercy... that's no child.",
@@ -974,8 +979,8 @@
             {
               "typ": "rec",
               "mluvci": "Aspen",
-              "x": 6,
-              "y": 76,
+              "x": 4,
+              "y": 51,
               "sirka": 58,
               "ocas": "tl",
               "text_en": "Latch is giving! Out, now!",
@@ -1006,8 +1011,8 @@
             {
               "typ": "krik",
               "mluvci": "Aspen",
-              "x": 4,
-              "y": 6,
+              "x": 0,
+              "y": 0,
               "sirka": 34,
               "ocas": "br",
               "text_en": "For the Captain, you—!",
@@ -1016,8 +1021,8 @@
             {
               "typ": "dhampir",
               "mluvci": "Holčička",
-              "x": 58,
-              "y": 64,
+              "x": 73,
+              "y": 58,
               "sirka": 38,
               "ocas": "tl",
               "text_en": "JUMP OVERBOARD, LITTLE BIRD.",
@@ -1041,8 +1046,8 @@
             {
               "typ": "krik",
               "mluvci": "Quenthel",
-              "x": 54,
-              "y": 8,
+              "x": 44,
+              "y": 6,
               "sirka": 38,
               "ocas": "bl",
               "text_en": "ASPEN, NO!! SNAP OUT OF IT!",
@@ -1073,8 +1078,8 @@
             {
               "typ": "rec",
               "mluvci": "Quenthel",
-              "x": 4,
-              "y": 72,
+              "x": 0,
+              "y": 34,
               "sirka": 36,
               "ocas": "tr",
               "text_en": "Thank me in the boat! Hold on!",
@@ -1083,8 +1088,8 @@
             {
               "typ": "rec",
               "mluvci": "Aspen",
-              "x": 54,
-              "y": 72,
+              "x": 80,
+              "y": 49,
               "sirka": 42,
               "ocas": "tl",
               "text_en": "*Krrk!* What—?! I owe you two necks now!",
@@ -1122,8 +1127,8 @@
             },
             {
               "typ": "vypravec",
-              "x": 50,
-              "y": 76,
+              "x": 67,
+              "y": 77,
               "sirka": 46,
               "text_en": "THE GIANT SQUID WRAPPED THE HULL AND SNAPPED OAK LIKE MATCHSTICKS.",
               "text_cs": "OBŘÍ OLIHEŇ OBEPNULA CELOU LOĎ A LÁMALA JI JAKO SIRKY."
@@ -1144,8 +1149,8 @@
             {
               "typ": "krik",
               "mluvci": "Námořník",
-              "x": 52,
-              "y": 54,
+              "x": 17,
+              "y": 6,
               "sirka": 32,
               "ocas": "bl",
               "text_en": "HOLD ON— AAAAGH!!",
@@ -1179,8 +1184,8 @@
             {
               "typ": "rec",
               "mluvci": "Aspen",
-              "x": 52,
-              "y": 74,
+              "x": 78,
+              "y": 61,
               "sirka": 44,
               "ocas": "tl",
               "text_en": "Rowing as fast as my wings allow — and I don't have any!",
@@ -1262,8 +1267,8 @@
           "bubliny": [
             {
               "typ": "vypravec",
-              "x": 4,
-              "y": 76,
+              "x": 69,
+              "y": 83,
               "sirka": 58,
               "text_en": "THE TENTACLES PULLED THE WRECK UNDER. THEN ONLY THE LAKE REMAINED.",
               "text_cs": "CHAPADLA STÁHLA VRAK POD HLADINU. A PAK ZŮSTALO JEN TICHO."
@@ -1326,9 +1331,9 @@
           "bubliny": [
             {
               "typ": "sepot",
-              "mluvci": "Aspen",
-              "x": 4,
-              "y": 5,
+              "mluvci": "Quenthel",
+              "x": 55,
+              "y": 3,
               "sirka": 60,
               "ocas": "bl",
               "text_en": "Hmm... a spy? Or just a very judgmental night watch?",
@@ -1350,9 +1355,9 @@
           "bubliny": [
             {
               "typ": "rec",
-              "mluvci": "Aspen",
-              "x": 4,
-              "y": 5,
+              "mluvci": "Quenthel",
+              "x": 0,
+              "y": 44,
               "sirka": 44,
               "ocas": "bl",
               "text_en": "Dried jerky? No?",
@@ -1383,8 +1388,8 @@
             {
               "typ": "rec",
               "mluvci": "Aspen",
-              "x": 4,
-              "y": 6,
+              "x": 0,
+              "y": 42,
               "sirka": 46,
               "ocas": "br",
               "text_en": "Fine, fine — dried melon. Picky little critic.",
@@ -1392,8 +1397,8 @@
             },
             {
               "typ": "vypravec",
-              "x": 58,
-              "y": 76,
+              "x": 83,
+              "y": 81,
               "sirka": 38,
               "text_en": "AN ALLY EARNED. AT LEAST UNTIL DAWN.",
               "text_cs": "SPOJENEC ZÍSKÁN. ALESPOŇ DO ÚSVITU."
@@ -1422,15 +1427,15 @@
           "bubliny": [
             {
               "typ": "vypravec",
-              "x": 3,
-              "y": 5,
+              "x": 0,
+              "y": 0,
               "sirka": 42,
-              "text_en": "SECOND WATCH. MOONLIGHT REVEALED SOMETHING DOWN THE SHORE.",
-              "text_cs": "DRUHÁ HLÍDKA. MĚSÍC ODHALIL POHYB DÁL NA PLÁŽI."
+              "text_en": "SECOND WATCH. QUENTHEL SLEEPS.",
+              "text_cs": "DRUHÁ HLÍDKA. QUENTHEL SPÍ."
             },
             {
               "typ": "myslenka",
-              "mluvci": "Quenthel",
+              "mluvci": "Aspen",
               "x": 46,
               "y": 72,
               "sirka": 40,
@@ -1454,8 +1459,8 @@
           "bubliny": [
             {
               "typ": "vypravec",
-              "x": 50,
-              "y": 8,
+              "x": 74,
+              "y": 7,
               "sirka": 46,
               "text_en": "SOMETHING MASSIVE. MOTIONLESS. CAST UP FROM THE DEEP.",
               "text_cs": "NĚCO OBROVSKÉHO. NEHYBNÉHO. VYVRŽENÉHO Z HLUBIN."
@@ -1476,8 +1481,8 @@
           "bubliny": [
             {
               "typ": "vypravec",
-              "x": 4,
-              "y": 13,
+              "x": 68,
+              "y": 77,
               "sirka": 56,
               "text_en": "AND BESIDE IT — A SMALL WHITE FIGURE, CRAWLING TOWARD A RUINED WATCHTOWER'S FIRE.",
               "text_cs": "A VEDLE TOHO — MALÁ BÍLÁ POSTAVA. PLAZÍ SE KE SVĚTLU STARÉ HLÍDKOVÉ PEVNOSTI."
@@ -1507,8 +1512,8 @@
             {
               "typ": "rec",
               "mluvci": "Aspen",
-              "x": 4,
-              "y": 6,
+              "x": 0,
+              "y": 2,
               "sirka": 40,
               "ocas": "br",
               "text_en": "Those madmen with spears... they actually killed it.",
@@ -1540,8 +1545,8 @@
             {
               "typ": "rec",
               "mluvci": "Quenthel",
-              "x": 6,
-              "y": 5,
+              "x": 68,
+              "y": 4,
               "sirka": 82,
               "ocas": "bl",
               "text_en": "Fresh blood. She dragged herself straight to that ruined watchtower.",
@@ -1606,8 +1611,8 @@
             {
               "typ": "rec",
               "mluvci": "Quenthel",
-              "x": 54,
-              "y": 72,
+              "x": 62,
+              "y": 70,
               "sirka": 42,
               "ocas": "tl",
               "text_en": "Wortmir Royal Guard! She's puppeting them from behind that wall!",
@@ -1630,10 +1635,10 @@
             {
               "typ": "rec",
               "mluvci": "Quenthel",
-              "x": 4,
-              "y": 4,
+              "x": 5,
+              "y": 59,
               "sirka": 48,
-              "ocas": "br",
+              "ocas": "tl",
               "text_en": "Got my mark — just put them down, don't kill them!",
               "text_cs": "Mám ho v hledáčku — jen je vyřadit, nezabíjet!"
             },
@@ -1808,8 +1813,8 @@
           "bubliny": [
             {
               "typ": "sfx",
-              "x": 38,
-              "y": 13,
+              "x": 47,
+              "y": 6,
               "sirka": 28,
               "text_en": "SLASH—CRACK!",
               "text_cs": "ŠVIH—PRÁSK!"
@@ -1817,7 +1822,7 @@
             {
               "typ": "vypravec",
               "x": 4,
-              "y": 76,
+              "y": 79,
               "sirka": 52,
               "text_en": "SHE ENDURED MORE THAN TEN MEN. THIS TIME, SHE STAYED DOWN.",
               "text_cs": "VYDRŽELA VÍC NEŽ DESET CHLAPŮ. TENTOKRÁT UŽ NEVSTALA."
@@ -1902,8 +1907,8 @@
           "bubliny": [
             {
               "typ": "vypravec",
-              "x": 5,
-              "y": 6,
+              "x": 57,
+              "y": 7,
               "sirka": 86,
               "text_en": "WHAT IS THAT LOCKED SPINE? WHY DID SHE BLEED FOR IT?",
               "text_cs": "CO JE TA ZAMČENÁ PÁTEŘ ZAČ? PROČ PRO NI TOLIK KRVÁCELI?"
@@ -1932,8 +1937,8 @@
             },
             {
               "typ": "titulek",
-              "x": 54,
-              "y": 76,
+              "x": 57,
+              "y": 86,
               "sirka": 42,
               "text_en": "END OF ISSUE #1 • TO BE CONTINUED",
               "text_cs": "KONEC 1. DÍLU • POKRAČOVÁNÍ PŘÍŠTĚ"
