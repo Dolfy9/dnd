@@ -321,7 +321,7 @@
       <button id="langCs" class="active">NÁHLED CZ</button>
       <button id="langEn">NÁHLED EN</button>
       <button id="saveBtn" class="primary">ULOŽIT SCÉNÁŘ (Ctrl+S)</button>
-      <a href="/reader/" target="_blank" style="color:var(--gold);text-decoration:none;font-weight:700;padding:0 6px;">OTEVŘÍT ČTEČKU ↗</a>
+      <a href="../reader/" target="_blank" style="color:var(--gold);text-decoration:none;font-weight:700;padding:0 6px;">OTEVŘÍT ČTEČKU ↗</a>
     </div>
   </header>
 
@@ -501,7 +501,7 @@ function renderEditor() {
     const isRegen = panel.stav === 'pregenerovat';
     card.className = 'panel-card ' + (isRegen ? 'needs-regen' : 'keep');
 
-    const imgSrc = `/dily/${EP}/${panel.obrazek}`;
+    const imgSrc = `../dily/${EP}/${panel.obrazek}`;
     card.innerHTML = `
       <div class="panel-head">
         <h3>Panel ${esc(panel.id)} <small style="color:var(--muted);font-weight:600">(${esc(panel.velikost)})</small></h3>
@@ -620,7 +620,13 @@ let apiAvailable = true;
 
 async function saveScenar() {
   if (!apiAvailable) {
-    showToast('Statický režim (jen pro čtení) — spusťte python3 komiks/src/server.py pro ukládání.');
+    const blob = new Blob([JSON.stringify(scenar, null, 2) + '\n'], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'scenar.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast('Statický režim: stažen upravený scenar.json.');
     return;
   }
   const res = await fetch(`/api/scenar?ep=${EP}`, {
@@ -659,7 +665,7 @@ window.addEventListener('keydown', (e) => {
   if (!res.ok) {
     apiAvailable = false;
     res = await fetch(`../dily/${EP}/scenar.json`);
-    showToast('Statický server: scénář načten jen pro čtení (pro ukládání spusťte python3 komiks/src/server.py).');
+    showToast('Statický server: úpravy lze stáhnout přes ULOŽIT SCÉNÁŘ (pro přímý zápis spusťte python3 komiks/src/server.py).');
   }
   scenar = await res.json();
   renderAll();
