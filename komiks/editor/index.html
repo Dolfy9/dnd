@@ -320,7 +320,8 @@
       <span class="stat-pill" id="statsPill">Načítám…</span>
       <button id="langCs" class="active">NÁHLED CZ</button>
       <button id="langEn">NÁHLED EN</button>
-      <button id="saveBtn" class="primary">ULOŽIT SCÉNÁŘ (Ctrl+S)</button>
+      <button id="saveBtn" class="primary">ULOŽIT &amp; VYRENDEROVAT (Ctrl+S)</button>
+      <button id="renderAllBtn" title="Přerenderuje všech 18 stran (CZ + EN) a obě PDF">VŠECHNY STRANY → PDF</button>
       <a href="../reader/" target="_blank" style="color:var(--gold);text-decoration:none;font-weight:700;padding:0 6px;">OTEVŘÍT ČTEČKU ↗</a>
     </div>
   </header>
@@ -687,6 +688,15 @@ function renderAll() {
 
 let apiAvailable = true;
 
+async function renderPagesToDisk(pages) {
+  const res = await fetch('/api/render', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ep: EP, pages }),
+  });
+  return res.json();
+}
+
 async function saveScenar() {
   if (!apiAvailable) {
     const blob = new Blob([JSON.stringify(scenar, null, 2) + '\n'], { type: 'application/json' });
@@ -698,17 +708,50 @@ async function saveScenar() {
     showToast('Statický režim: stažen upravený scenar.json.');
     return;
   }
-  const res = await fetch(`/api/scenar?ep=${EP}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(scenar),
-  });
-  const data = await res.json();
-  if (data.ok) showToast(`Uloženo! K přegenerování označeno ${data.pregenerovat} panelů.`);
-  else showToast('Chyba při ukládání: ' + data.error);
+  const btn = document.getElementById('saveBtn');
+  btn.disabled = true;
+  btn.textContent = 'UKLÁDÁM A RENDERUJI…';
+  try {
+    const res = await fetch(`/api/scenar?ep=${EP}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(scenar),
+    });
+    const data = await res.json();
+    if (!data.ok) {
+      showToast('Chyba při ukládání: ' + data.error);
+      return;
+    }
+    const curPageNum = scenar.stranky[currentPageIdx].cislo;
+    const r = await renderPagesToDisk([curPageNum]);
+    if (r.ok) showToast(`Uloženo! Strana ${curPageNum} i obě PDF (CZ/EN) přerenderovány.`);
+    else showToast('Scénář uložen, chyba renderu: ' + r.error);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'ULOŽIT & VYRENDEROVAT (Ctrl+S)';
+  }
 }
 
 document.getElementById('saveBtn').onclick = saveScenar;
+document.getElementById('renderAllBtn').onclick = async () => {
+  if (!apiAvailable) return;
+  const btn = document.getElementById('renderAllBtn');
+  btn.disabled = true;
+  btn.textContent = 'RENDERUJI VŠECH 18 STRAN…';
+  try {
+    await fetch(`/api/scenar?ep=${EP}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(scenar),
+    });
+    const r = await renderPagesToDisk(null);
+    if (r.ok) showToast('Hotovo! Všech 18 stran (CZ + EN) i obě PDF jsou aktuální.');
+    else showToast('Chyba renderu: ' + r.error);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'VŠECHNY STRANY → PDF';
+  }
+};
 document.getElementById('refreshPreview').onclick = updatePreview;
 document.getElementById('langCs').onclick = () => {
   previewLang = 'cs';

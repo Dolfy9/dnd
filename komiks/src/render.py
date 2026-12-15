@@ -16,7 +16,24 @@ from PIL import Image
 
 KOMIKS_DIR = Path(__file__).resolve().parent.parent
 READER_CSS = KOMIKS_DIR / "reader" / "comic.css"
-CHROME_BIN = shutil.which("google-chrome") or "/home/ubuntu/.local/bin/google-chrome"
+def find_chrome() -> str:
+    candidates = [
+        shutil.which("google-chrome"),
+        shutil.which("chromium"),
+        shutil.which("chrome"),
+        "/home/ubuntu/.local/bin/google-chrome",
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    ]
+    for c in candidates:
+        if c and Path(c).exists():
+            return str(c)
+    raise RuntimeError("Chrome/Edge binary not found for headless rendering")
+
+
+CHROME_BIN = find_chrome()
 
 
 def unified_balloon_svg(b_type: str, ocas: str) -> str:
@@ -128,7 +145,7 @@ def render_panel(panel: dict, episode_dir: Path, idx: int, lang: str = "cs", web
     if web_base is not None:
         src = f"{web_base}/{panel['obrazek']}"
     else:
-        src = f"file://{img_path}" if img_path.exists() else ""
+        src = img_path.as_uri() if img_path.exists() else ""
 
     # Per-panel focal point & zoom (defaults to top-weighted 50% 24% so heads are NEVER chopped off!)
     if "focal_x" in panel or "focal_y" in panel:
@@ -274,7 +291,7 @@ def screenshot_html(html_path: Path, out_png: Path) -> None:
         "--window-size=1600,2400",
         "--virtual-time-budget=4000",
         f"--screenshot={out_png}",
-        f"file://{html_path}",
+        html_path.resolve().as_uri(),
     ]
     res = subprocess.run(cmd, capture_output=True, text=True)
     if res.returncode != 0 or not out_png.exists():
@@ -295,24 +312,18 @@ def build_pdf(png_paths: list[Path], out_pdf: Path) -> None:
     )
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("episode", nargs="?", default="01_boure_na_jezeru_amir")
-    parser.add_argument("--lang", choices=["cs", "en"], default="cs")
-    parser.add_argument("--pages", default="", help="Comma-separated page numbers to render (default: all)")
-    args = parser.parse_args()
-
-    episode_dir = KOMIKS_DIR / "dily" / args.episode
+def render_episode(episode: str = "01_boure_na_jezeru_amir", lang: str = "cs", only_pages: set[int] | None = None) -> dict:
+    episode_dir = KOMIKS_DIR / "dily" / episode
     scenar = json.loads((episode_dir / "scenar.json").read_text(encoding="utf-8"))
 
-    sub = "stranky" if args.lang == "cs" else "stranky_en"
+    sub = "stranky" if lang == "cs" else "stranky_en"
     stranky_dir = episode_dir / sub
     stranky_dir.mkdir(parents=True, exist_ok=True)
     export_dir = episode_dir / "export"
     export_dir.mkdir(parents=True, exist_ok=True)
 
-    only_pages = {int(x) for x in args.pages.split(",") if x.strip()} if args.pages else None
     rendered_pngs = []
+    rendered_nums = []
     with tempfile.TemporaryDirectory(prefix="komiks_render_") as tmpdir:
         tmp = Path(tmpdir)
         for page in scenar["stranky"]:
@@ -320,24 +331,39 @@ def main() -> None:
             out_png = stranky_dir / f"strana_{num:02d}.png"
             if only_pages is None or num in only_pages:
                 html_file = tmp / f"strana_{num:02d}.html"
-                html_file.write_text(render_page_html(page, scenar, episode_dir, lang=args.lang), encoding="utf-8")
+                html_file.write_text(render_page_html(page, scenar, episode_dir, lang=lang), encoding="utf-8")
                 screenshot_html(html_file, out_png)
-                print(f"Rendered {out_png.name} ({out_png.stat().st_size // 1024} KB)")
+                rendered_nums.append(num)
+                print(f"Rendered {out_png.name} ({out_png.stat().st_size // 1024} KB)", flush=True)
             if out_png.exists():
                 rendered_pngs.append(out_png)
 
     total_pages = len(scenar["stranky"])
+    pdf_built = False
     if len(rendered_pngs) < total_pages:
         print(
-            f"Skipping full-issue PDF export: only {len(rendered_pngs)}/{total_pages} pages exist in {stranky_dir.name}."
+            f"Skipping full-issue PDF export: only {len(rendered_pngs)}/{total_pages} pages exist in {stranky_dir.name}.",
+            flush=True,
         )
-        return
+    else:
+        suffix = "" if lang == "cs" else "_EN"
+        pdf_name = f"Zlomena_pecet_{scenar['cislo_dilu']:02d}_Boure_na_jezeru_Amir{suffix}.pdf"
+        out_pdf = export_dir / pdf_name
+        build_pdf(rendered_pngs, out_pdf)
+        pdf_built = True
+        print(f"Built PDF: {out_pdf} ({out_pdf.stat().st_size // (1024 * 1024):.1f} MB)", flush=True)
 
-    suffix = "" if args.lang == "cs" else "_EN"
-    pdf_name = f"Zlomena_pecet_{scenar['cislo_dilu']:02d}_Boure_na_jezeru_Amir{suffix}.pdf"
-    out_pdf = export_dir / pdf_name
-    build_pdf(rendered_pngs, out_pdf)
-    print(f"Built PDF: {out_pdf} ({out_pdf.stat().st_size // (1024 * 1024):.1f} MB)")
+    return {"rendered": rendered_nums, "pdf_built": pdf_built}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("episode", nargs="?", default="01_boure_na_jezeru_amir")
+    parser.add_argument("--lang", choices=["cs", "en"], default="cs")
+    parser.add_argument("--pages", default="", help="Comma-separated page numbers to render (default: all)")
+    args = parser.parse_args()
+    only_pages = {int(x) for x in args.pages.split(",") if x.strip()} if args.pages else None
+    render_episode(args.episode, lang=args.lang, only_pages=only_pages)
 
 
 if __name__ == "__main__":

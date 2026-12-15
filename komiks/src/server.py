@@ -17,6 +17,10 @@ class KomiksHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(KOMIKS_DIR), **kwargs)
 
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
     def _send_json(self, payload: dict, status: int = 200) -> None:
         raw = json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")
         self.send_response(status)
@@ -89,6 +93,20 @@ class KomiksHandler(SimpleHTTPRequestHandler):
                 return
             except Exception as exc:
                 return self._send_json({"error": str(exc)}, 400)
+
+        if parsed.path == "/api/render":
+            try:
+                body = json.loads(self._read_body().decode("utf-8") or "{}")
+                ep = body.get("ep", "01_boure_na_jezeru_amir")
+                if "/" in ep or ".." in ep:
+                    return self._send_json({"error": "invalid episode"}, 400)
+                pages = body.get("pages")
+                only = {int(x) for x in pages} if pages else None
+                res_cs = render.render_episode(ep, lang="cs", only_pages=only)
+                res_en = render.render_episode(ep, lang="en", only_pages=only)
+                return self._send_json({"ok": True, "cs": res_cs, "en": res_en})
+            except Exception as exc:
+                return self._send_json({"error": str(exc)}, 500)
 
         self.send_error(HTTPStatus.NOT_FOUND)
 

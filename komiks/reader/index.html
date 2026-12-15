@@ -289,15 +289,17 @@ const episodeSelect = document.getElementById('episodeSelect');
 const pdfLink = document.getElementById('pdfLink');
 const epBadge = document.getElementById('epBadge');
 
+const cacheBust = Date.now();
+
 function pageImgUrl(ep, n) {
   const dir = lang === 'en' ? 'stranky_en' : 'stranky';
-  return `../dily/${ep.id}/${dir}/strana_${String(n).padStart(2, '0')}.png`;
+  return `../dily/${ep.id}/${dir}/strana_${String(n).padStart(2, '0')}.png?v=${cacheBust}`;
 }
 
 function updatePdfLink() {
   if (!currentEp) return;
   const pdf = lang === 'en' ? currentEp.pdf.replace(/\.pdf$/i, '_EN.pdf') : currentEp.pdf;
-  pdfLink.href = `../${pdf}`;
+  pdfLink.href = `../${pdf}?v=${cacheBust}`;
 }
 
 function renderStage() {
