@@ -33,9 +33,6 @@ def find_chrome() -> str:
     raise RuntimeError("Chrome/Edge binary not found for headless rendering")
 
 
-CHROME_BIN = find_chrome()
-
-
 def unified_balloon_svg(b_type: str, ocas: str) -> str:
     """Return a single seamless hand-inked SVG balloon + integrated tail (zero CSS-pill seams)."""
     styles = {
@@ -282,7 +279,7 @@ html, body {{
 
 def screenshot_html(html_path: Path, out_png: Path) -> None:
     cmd = [
-        CHROME_BIN,
+        find_chrome(),
         "--headless=new",
         "--no-sandbox",
         "--disable-gpu",
