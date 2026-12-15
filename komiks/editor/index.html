@@ -432,6 +432,15 @@ async function updatePreview() {
   document.getElementById('previewFrame').srcdoc = html;
 }
 
+function esc(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function renderEditor() {
   const pane = document.getElementById('editorPane');
   const page = scenar.stranky[currentPageIdx];
@@ -477,7 +486,7 @@ function renderEditor() {
     const imgSrc = `/dily/${EP}/${panel.obrazek}`;
     card.innerHTML = `
       <div class="panel-head">
-        <h3>Panel ${panel.id} <small style="color:var(--muted);font-weight:600">(${panel.velikost})</small></h3>
+        <h3>Panel ${esc(panel.id)} <small style="color:var(--muted);font-weight:600">(${esc(panel.velikost)})</small></h3>
         <div style="display:flex;gap:8px;align-items:center;">
           <button class="small ${isRegen ? 'primary' : ''}" data-toggle-stav>
             ${isRegen ? '↻ PŘEGENEROVAT' : '✓ PONECHAT OBRÁZEK'}
@@ -491,15 +500,15 @@ function renderEditor() {
         </div>
       </div>
       <div class="panel-top-grid">
-        <img class="panel-thumb" src="${imgSrc}" onerror="this.style.opacity=0.25" alt="${panel.id}"/>
+        <img class="panel-thumb" src="${esc(imgSrc)}" onerror="this.style.opacity=0.25" alt="${esc(panel.id)}"/>
         <div style="display:flex;flex-direction:column;gap:8px;">
           <div class="field">
             <label>Poznámka / důvod úpravy obrázku</label>
-            <input type="text" data-duvod value="${(panel.duvod || '').replace(/"/g, '&quot;')}" placeholder="Např. opravit výšku Aspena, změnit na ráno…"/>
+            <input type="text" data-duvod placeholder="Např. opravit výšku Aspena, změnit na ráno…"/>
           </div>
           <div class="field">
             <label>Zadání / Prompt ilustrace (EN nebo CZ popis — použije se jen při přegenerování)</label>
-            <textarea data-prompt>${panel.prompt || ''}</textarea>
+            <textarea data-prompt></textarea>
           </div>
         </div>
       </div>
@@ -511,6 +520,8 @@ function renderEditor() {
         <div data-bubbles-list style="display:flex;flex-direction:column;gap:8px;"></div>
       </div>
     `;
+    card.querySelector('[data-duvod]').value = panel.duvod || '';
+    card.querySelector('[data-prompt]').value = panel.prompt || '';
 
     card.querySelector('[data-toggle-stav]').onclick = () => {
       panel.stav = panel.stav === 'pregenerovat' ? 'ponechat' : 'pregenerovat';
@@ -537,24 +548,30 @@ function renderEditor() {
       row.innerHTML = `
         <div class="bubble-meta">
           <select data-b-typ>${BUBBLE_TYPES.map(([v, l]) => `<option value="${v}" ${b.typ === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
-          <input type="text" data-b-mluvci value="${(b.mluvci || '').replace(/"/g, '&quot;')}" placeholder="Mluvčí"/>
-          <input type="number" data-b-x value="${b.x}" title="Pozice X (%)" min="0" max="95"/>
-          <input type="number" data-b-y value="${b.y}" title="Pozice Y (%)" min="0" max="95"/>
-          <input type="number" data-b-w value="${b.sirka}" title="Max šířka (%)" min="15" max="95"/>
+          <input type="text" data-b-mluvci placeholder="Mluvčí"/>
+          <input type="number" data-b-x title="Pozice X (%)" min="0" max="95"/>
+          <input type="number" data-b-y title="Pozice Y (%)" min="0" max="95"/>
+          <input type="number" data-b-w title="Max šířka (%)" min="15" max="95"/>
           <select data-b-ocas title="Ocas bubliny">${TAILS.map((t) => `<option value="${t}" ${(b.ocas || 'none') === t ? 'selected' : ''}>ocas: ${t}</option>`).join('')}</select>
           <button class="small danger" data-b-del>✕</button>
         </div>
         <div class="bubble-texts">
           <div class="field">
             <label>English (EN originál)</label>
-            <textarea data-b-en>${b.text_en || ''}</textarea>
+            <textarea data-b-en></textarea>
           </div>
           <div class="field">
             <label>Čeština (CZ překlad)</label>
-            <textarea data-b-cs>${b.text_cs || b.text || ''}</textarea>
+            <textarea data-b-cs></textarea>
           </div>
         </div>
       `;
+      row.querySelector('[data-b-mluvci]').value = b.mluvci || '';
+      row.querySelector('[data-b-x]').value = b.x ?? 0;
+      row.querySelector('[data-b-y]').value = b.y ?? 0;
+      row.querySelector('[data-b-w]').value = b.sirka ?? 40;
+      row.querySelector('[data-b-en]').value = b.text_en || '';
+      row.querySelector('[data-b-cs]').value = b.text_cs || b.text || '';
       row.querySelector('[data-b-typ]').onchange = (e) => { b.typ = e.target.value; schedulePreview(); };
       row.querySelector('[data-b-mluvci]').oninput = (e) => { b.mluvci = e.target.value; };
       row.querySelector('[data-b-x]').oninput = (e) => { b.x = Number(e.target.value); schedulePreview(); };
