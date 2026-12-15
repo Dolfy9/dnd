@@ -159,6 +159,7 @@ def render_page_html(page: dict, scenar: dict, episode_dir: Path, lang: str = "c
     fixed_counts = {
         "splash_angled_bottom": 2,
         "angled_3row": 3,
+        "battle_finale_3row": 3,
         "top_wide_bottom_2col_angled": 3,
         "top_2col_bottom_wide": 3,
         "top_wide_bottom_3panel": 4,

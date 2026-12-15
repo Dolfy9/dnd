@@ -65,6 +65,7 @@
   object-fit: cover;
   display: block;
   transform-origin: center center;
+  filter: contrast(1.08) saturate(1.06);
 }
 
 .panel::after {
@@ -142,6 +143,38 @@
 }
 .layout-angled_3row .slot-2 .panel {
   clip-path: polygon(0 4%, 100% 0.4%, 100% 100%, 0 100%);
+}
+
+/* Page 17 battle finale: slightly taller bottom slot (39%) so full-height climactic panel shows head AND floor casket */
+.layout-battle_finale_3row {
+  display: block;
+  position: relative;
+}
+.layout-battle_finale_3row .panel-slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.layout-battle_finale_3row .slot-0 {
+  top: 0; height: 30.2%;
+  clip-path: polygon(0 0, 100% 0, 100% 96%, 0 100%);
+}
+.layout-battle_finale_3row .slot-0 .panel {
+  clip-path: polygon(0 0, 100% 0, 100% 95.6%, 0 99.6%);
+}
+.layout-battle_finale_3row .slot-1 {
+  top: 29.8%; height: 31.2%;
+  clip-path: polygon(0 3.6%, 100% 0, 100% 96.4%, 0 100%);
+}
+.layout-battle_finale_3row .slot-1 .panel {
+  clip-path: polygon(0 4%, 100% 0.4%, 100% 96%, 0 99.6%);
+}
+.layout-battle_finale_3row .slot-2 {
+  top: 60.6%; bottom: 0;
+  clip-path: polygon(0 3.2%, 100% 0, 100% 100%, 0 100%);
+}
+.layout-battle_finale_3row .slot-2 .panel {
+  clip-path: polygon(0 3.6%, 100% 0.4%, 100% 100%, 0 100%);
 }
 
 /* Top wide with gentle slant + 2 asymmetrical angled columns */

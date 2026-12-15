@@ -657,7 +657,6 @@
           "id": "p07_1",
           "obrazek": "panely/p07_1.png",
           "velikost": "1536x1024",
-          "pozice": "center top",
           "stav": "ponechat",
           "duvod": "",
           "reference": [
@@ -684,7 +683,9 @@
               "text_en": "♪ Time to play... ♪",
               "text_cs": "♪ Budeme si hrát... ♪"
             }
-          ]
+          ],
+          "focal_x": 50,
+          "focal_y": 10
         },
         {
           "id": "p07_2a_portal",
@@ -1430,14 +1431,15 @@
             {
               "typ": "myslenka",
               "mluvci": "Quenthel",
-              "x": 56,
-              "y": 6,
+              "x": 46,
+              "y": 72,
               "sirka": 40,
               "ocas": "bl",
               "text_en": "Wait... what just washed onto the sand?",
               "text_cs": "Počkat... co se to vyvalilo na břeh?"
             }
-          ]
+          ],
+          "focal_y": 6
         },
         {
           "id": "p14_2",
@@ -1710,14 +1712,15 @@
               "text_en": "LOOK OUT — BEHIND YOU!",
               "text_cs": "POZOR — ZA TEBOU!"
             }
-          ]
+          ],
+          "focal_y": 6
         }
       ]
     },
     {
       "cislo": 17,
       "typ": "pribeh",
-      "layout": "angled_3row",
+      "layout": "battle_finale_3row",
       "denni_doba": "mlhave_rano",
       "panely": [
         {
@@ -1819,7 +1822,8 @@
               "text_en": "SHE ENDURED MORE THAN TEN MEN. THIS TIME, SHE STAYED DOWN.",
               "text_cs": "VYDRŽELA VÍC NEŽ DESET CHLAPŮ. TENTOKRÁT UŽ NEVSTALA."
             }
-          ]
+          ],
+          "focal_y": 42
         }
       ]
     },
@@ -1850,7 +1854,8 @@
               "text_en": "WORTMIR. CAPITAL OF THE DWARVEN KINGDOM OF KHÄRGHE ZHIE.",
               "text_cs": "WORTMIR. HLAVNÍ MĚSTO TRPASLIČÍHO KRÁLOVSTVÍ KHÄRGHE ZHIE."
             }
-          ]
+          ],
+          "focal_y": 6
         },
         {
           "id": "p18_2",
