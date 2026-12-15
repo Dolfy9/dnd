@@ -254,10 +254,14 @@
   grid-column: 1 / -1;
 }
 
-/* Fallback 3-row straight */
+/* Fallback 3-row straight & flexible multi-panel auto grid */
 .layout-3row_cinematic {
   grid-template-columns: 1fr;
   grid-template-rows: 32fr 34fr 34fr;
+}
+.layout-auto_grid {
+  grid-template-columns: 1fr;
+  grid-auto-rows: minmax(0, 1fr);
 }
 
 /* ---------- COVER OVERLAY ---------- */

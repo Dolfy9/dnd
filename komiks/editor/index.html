@@ -463,8 +463,15 @@ function renderEditor() {
   bar.querySelector('#pageLayout').onchange = (e) => { page.layout = e.target.value; schedulePreview(); };
   bar.querySelector('#pageTime').onchange = (e) => { page.denni_doba = e.target.value; };
   bar.querySelector('#addPanelBtn').onclick = () => {
-    const n = page.panely.length + 1;
-    const pid = `p${String(page.cislo).padStart(2, '0')}_${n}`;
+    const prefix = `p${String(page.cislo).padStart(2, '0')}_`;
+    const existingIds = new Set(page.panely.map((p) => p.id));
+    let n = 1;
+    for (const p of page.panely) {
+      const m = String(p.id || '').match(/_(\d+)$/);
+      if (m) n = Math.max(n, Number(m[1]) + 1);
+    }
+    while (existingIds.has(`${prefix}${n}`)) n++;
+    const pid = `${prefix}${n}`;
     page.panely.push({
       id: pid,
       obrazek: `panely/${pid}.png`,
@@ -475,6 +482,10 @@ function renderEditor() {
       prompt: '',
       bubliny: [],
     });
+    const fixedMax = { cover: 1, splash_angled_bottom: 2, angled_3row: 3, top_wide_bottom_2col_angled: 3, top_2col_bottom_wide: 3, '3row_cinematic': 3 };
+    if (fixedMax[page.layout] && page.panely.length > fixedMax[page.layout]) {
+      page.layout = page.panely.length === 4 ? 'finale_4panel_angled' : '3row_cinematic';
+    }
     renderAll();
   };
 

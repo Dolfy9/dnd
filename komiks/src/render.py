@@ -90,6 +90,18 @@ def render_page_html(page: dict, scenar: dict, episode_dir: Path, lang: str = "c
     is_cover = page.get("typ") == "obalka"
     panels = page.get("panely", [])
 
+    fixed_counts = {
+        "splash_angled_bottom": 2,
+        "angled_3row": 3,
+        "top_wide_bottom_2col_angled": 3,
+        "top_2col_bottom_wide": 3,
+        "top_wide_bottom_3panel": 4,
+        "finale_4panel_angled": 4,
+        "finale_4panel": 4,
+    }
+    if layout in fixed_counts and len(panels) != fixed_counts[layout]:
+        layout = "auto_grid"
+
     if layout == "top_wide_bottom_3panel" and len(panels) == 4:
         p0 = render_panel(panels[0], episode_dir, 0, lang, web_base)
         p1 = render_panel(panels[1], episode_dir, 1, lang, web_base)
