@@ -8,6 +8,7 @@ Usage:
 import argparse
 import html
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -345,7 +346,8 @@ def render_episode(episode: str = "01_boure_na_jezeru_amir", lang: str = "cs", o
         )
     else:
         suffix = "" if lang == "cs" else "_EN"
-        slug = scenar.get("pdf_slug") or ("Boure_na_jezeru_Amir" if scenar["cislo_dilu"] == 1 else episode)
+        raw_slug = scenar.get("pdf_slug") or ("Boure_na_jezeru_Amir" if scenar["cislo_dilu"] == 1 else episode)
+        slug = re.sub(r"[^A-Za-z0-9_-]+", "_", str(raw_slug)).strip("_") or f"dil_{scenar['cislo_dilu']:02d}"
         pdf_name = f"Zlomena_pecet_{scenar['cislo_dilu']:02d}_{slug}{suffix}.pdf"
         out_pdf = export_dir / pdf_name
         build_pdf(rendered_pngs, out_pdf)
