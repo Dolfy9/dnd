@@ -125,8 +125,8 @@
               "y": 64,
               "sirka": 88,
               "ocas": "tl",
-              "text_en": "Last time I saw you was on a corsair deck, pulling my neck out of a noose. What drags a Moon Priest to Wortmir?",
-              "text_cs": "Naposledy jsi mi na korzárské palubě vytáhl krk ze smyčky. Co táhne kněze Měsíce do Wortmiru?"
+              "text_en": "Last time we crossed paths, you helped me out on that corsair ship. So — where is a Moon priest headed, and why?",
+              "text_cs": "Naposledy jsi mi na korzárské lodi pomohl. Tak co — kam teď míří kněz Měsíce a proč?"
             }
           ]
         },
@@ -367,7 +367,7 @@
     {
       "cislo": 5,
       "typ": "pribeh",
-      "layout": "finale_4panel_angled",
+      "layout": "dialogue_5panel",
       "denni_doba": "zatazeny_den",
       "panely": [
         {
@@ -445,20 +445,66 @@
               "mluvci": "Quenthel",
               "x": 4,
               "y": 4,
-              "sirka": 54,
+              "sirka": 46,
               "ocas": "bl",
-              "text_en": "Hey, little one. Where are your parents?",
-              "text_cs": "Maličká, co tu děláš? Kde máš rodiče?"
+              "text_en": "Hey, kid. What are you doing out here? Where are your parents?",
+              "text_cs": "Hej, maličká. Co tu děláš? Kde máš rodiče?"
             },
             {
               "typ": "dhampir",
               "mluvci": "Holčička",
-              "x": 28,
-              "y": 64,
-              "sirka": 68,
+              "x": 50,
+              "y": 66,
+              "sirka": 46,
+              "ocas": "tl",
+              "text_en": "Going home. My parents are dead.",
+              "text_cs": "Jedu domů. Rodiče jsou mrtví."
+            }
+          ]
+        },
+        {
+          "id": "p05_3b",
+          "obrazek": "panely/p05_3b.png",
+          "velikost": "1024x1024",
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "dhampirka",
+            "quenthel",
+            "aspen",
+            "lineup"
+          ],
+          "prompt": "Eerie Dark Marvel comic reaction shot on the misty overcast wooden ship deck: in foreground, close three-quarter angle on the pale 8-year-old blonde dhampir girl in her white dress tilting her head with a chilling, too-wide innocent smile and huge dark-ringed eyes; across from her, tall 18-year-old blonde Quenthel (175cm) stiffens warily while tiny 19-year-old raven-headed Brother Aspen (110cm, reaching only to Quenthel waist, hood down, black feathers, moon robe) backs half a step away, feathers bristling. Leave clean upper and lower margins for speech bubbles without covering faces. Heavy black inks. NO text, NO borders.",
+          "bubliny": [
+            {
+              "typ": "dhampir",
+              "mluvci": "Holčička",
+              "x": 4,
+              "y": 4,
+              "sirka": 52,
+              "ocas": "bl",
+              "text_en": "Don't you want to come home with me?",
+              "text_cs": "Nechcete jet domů se mnou?"
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 52,
+              "y": 62,
+              "sirka": 42,
               "ocas": "tr",
-              "text_en": "Dead. I'm going home... want to come with me?",
-              "text_cs": "Mrtví. Jedu domů... nechcete jet se mnou?"
+              "text_en": "No. We're staying right here.",
+              "text_cs": "Ne. Díky, zůstaneme tady."
+            },
+            {
+              "typ": "sepot",
+              "mluvci": "Aspen",
+              "x": 6,
+              "y": 74,
+              "sirka": 42,
+              "ocas": "tr",
+              "text_en": "Hard pass. Definitely no.",
+              "text_cs": "Rozhodně ne."
             }
           ]
         },
@@ -540,11 +586,12 @@
           "stav": "ponechat",
           "duvod": "",
           "reference": [
-            "aspen",
+            "lineup",
+            "kapitan",
             "quenthel",
-            "kapitan"
+            "aspen"
           ],
-          "prompt": "Stormy deck with Captain, Quenthel, and Aspen scanning the empty rain-swept fog as ghostly singing echoes.",
+          "prompt": "Storm-lashed wooden ship deck in pouring rain, Dark Marvel comic style, STRICTLY matching the height lineup reference: left/center stout 135cm Dwarven Captain (striped blue-white shirt, dark coat, braided red-brown beard, tricorn hat) pointing into the fog, beside TALL 18-year-old 175cm blonde Quenthel (green cloak, towering 40cm above Captain), and beside her waist TINY 19-year-old 110cm raven-headed Kenku Brother Aspen (hood down, black feathers, moon robe — VISIBLY SHORTER than BOTH Quenthel and the Captain!). ONLY THREE FOREGROUND CHARACTERS, ZERO duplicates! Leave upper sky clear for bubbles. NO text, NO borders.",
           "bubliny": [
             {
               "typ": "zpev",
@@ -603,20 +650,21 @@
     {
       "cislo": 7,
       "typ": "pribeh",
-      "layout": "angled_3row",
+      "layout": "finale_4panel_angled",
       "denni_doba": "boure",
       "panely": [
         {
           "id": "p07_1",
           "obrazek": "panely/p07_1.png",
-          "velikost": "1024x1536",
+          "velikost": "1536x1024",
           "pozice": "center top",
           "stav": "ponechat",
           "duvod": "",
           "reference": [
-            "dhampirka"
+            "dhampirka",
+            "olihen"
           ],
-          "prompt": "Colossal squid tentacle erupting beside the merchant ship with the pale barefoot girl standing atop it singing amid lightning.",
+          "prompt": "Widescreen Dark Marvel graphic novel storm panel on Lake Amir: erupting out of the black storm waves right beside the tilting wooden merchant ship rises a COLOSSAL mottled dark slate-indigo and charcoal-violet squid tentacle (EXACTLY matching the abyssal squid reference with pale bruised-lavender underside and ivory serrated suction cups — NOT red!). Perched barefoot atop the towering slick tentacle stands the tiny pale 8-year-old blonde dhampir girl in her drenched white dress, arms spread, eyes glowing crimson-violet beneath jagged lightning. Leave clear sky space left and right for SFX and song bubble. NO text, NO borders.",
           "bubliny": [
             {
               "typ": "sfx",
@@ -633,15 +681,47 @@
               "y": 13,
               "sirka": 32,
               "ocas": "bl",
-              "text_en": "♪ Home at last... ♪",
-              "text_cs": "♪ A jsem doma... ♪"
+              "text_en": "♪ Time to play... ♪",
+              "text_cs": "♪ Budeme si hrát... ♪"
+            }
+          ]
+        },
+        {
+          "id": "p07_2a_portal",
+          "obrazek": "panely/p07_2a_portal.png",
+          "velikost": "1024x1024",
+          "stav": "ponechat",
+          "duvod": "",
+          "reference": [
+            "vedlejsi",
+            "olihen"
+          ],
+          "prompt": "Dynamic Dark Marvel comic action panel on the storm-lashed wooden ship cargo deck (massive dark slate-indigo squid tentacles rising in the rainy background): the flamboyant slender GINGER / RED-HAIRED Faun merchant (copper-red wavy hair, ginger goatee, small goat horns, luxurious teal blue-green silk toga) calmly yet urgently speaks a command into his brightly glowing iridescent sea conch shell — and right beside his stacked luxury cargo crates, a razor-sharp vertical glowing teal-white tear slices open through empty space like a blade cutting reality! Clean room at top for speech bubble. Heavy black inks. NO text, NO borders.",
+          "bubliny": [
+            {
+              "typ": "krik",
+              "mluvci": "Faun",
+              "x": 5,
+              "y": 5,
+              "sirka": 64,
+              "ocas": "bl",
+              "text_en": "My cargo isn't insured for krakens! Emergency exit—NOW!",
+              "text_cs": "Na tohle nemám pojištění! Nouzový východ — TEĎ!"
+            },
+            {
+              "typ": "sfx",
+              "x": 58,
+              "y": 68,
+              "sirka": 38,
+              "text_en": "SLICEEE!",
+              "text_cs": "ŠKRTTT!"
             }
           ]
         },
         {
           "id": "p07_2_portal",
           "obrazek": "panely/p07_2_portal.png",
-          "velikost": "1536x1024",
+          "velikost": "1024x1024",
           "stav": "ponechat",
           "duvod": "",
           "reference": [
@@ -651,29 +731,19 @@
           "bubliny": [
             {
               "typ": "sfx",
-              "x": 64,
-              "y": 6,
-              "sirka": 32,
-              "text_en": "RIIIIP-SNAP!",
-              "text_cs": "SŠŠKRT-ZAP!"
-            },
-            {
-              "typ": "krik",
-              "mluvci": "Faun",
-              "x": 4,
-              "y": 13,
-              "sirka": 40,
-              "ocas": "br",
-              "text_en": "My cargo isn't insured for krakens! CLOSE THE TAB!",
-              "text_cs": "Na tohle nemám pojištění! ZAVÍRÁME KRÁM!"
+              "x": 54,
+              "y": 5,
+              "sirka": 42,
+              "text_en": "VVVWOOP-SNAP!",
+              "text_cs": "VVVŽŽŽ-ZAP!"
             },
             {
               "typ": "vypravec",
-              "x": 38,
-              "y": 74,
-              "sirka": 58,
-              "text_en": "AS IF SOMEONE SLICED A HOLE IN SPACE — AND IT STITCHED ITSELF SHUT BEHIND HIM.",
-              "text_cs": "JAKOBY NĚKDO ROZŘÍZL DÍRU V PROSTORU — A TA SE ZA NÍM I S NÁKLADEM SAMA ZACELILA."
+              "x": 4,
+              "y": 72,
+              "sirka": 90,
+              "text_en": "IT SUCKED HIM AND EVERY CRATE INSIDE — THEN STITCHED REALITY SHUT BEHIND HIM.",
+              "text_cs": "NASÁLO TO JEHO I VŠECHNY BEDNY — A DÍRA V PROSTORU SE SAMA ZACELILA."
             }
           ]
         },
@@ -961,10 +1031,11 @@
           "stav": "ponechat",
           "duvod": "",
           "reference": [
-            "aspen",
-            "quenthel"
+            "lineup",
+            "quenthel",
+            "aspen"
           ],
-          "prompt": "Mind-controlled Aspen stepping off the shattered rail as Quenthel sprints with rigging rope.",
+          "prompt": "Dramatic storm-deck Dark Marvel action panel STRICTLY matching the height lineup reference: TALL (175cm) 18-year-old blonde Quenthel (green cloak) lunges desperately grabbing a coil of heavy ship rope while TINY (110cm — ONLY waist-high to Quenthel!) 19-year-old raven-headed Kenku Brother Aspen (hood down, black crow head, moon robe, eyes glowing eerie crimson-violet in mind-control trance) walks mechanically toward the splintered ship railing to leap overboard into the raging waves! ONLY TWO CHARACTERS, ZERO duplicates! NO text, NO borders.",
           "bubliny": [
             {
               "typ": "krik",
@@ -1035,9 +1106,10 @@
           "stav": "ponechat",
           "duvod": "",
           "reference": [
+            "olihen",
             "styl_lokace"
           ],
-          "prompt": "Giant squid tentacles coiling around the entire merchant ship snapping timber like matchsticks.",
+          "prompt": "Apocalyptic widescreen Dark Marvel storm panel on Lake Amir: the COLOSSAL mottled dark slate-indigo and charcoal-violet giant squid (EXACTLY matching ref_olihen — dark indigo-charcoal rubbery skin, pale bruised-lavender undersides with ivory serrated suction cups, sinister amber-yellow slit eye — ABSOLUTELY NOT red or orange!) wraps its massive tentacles around the entire wooden merchant sailing ship, splintering masts and cracking the hull like matchsticks while tossing sailors into the storm. NO text, NO borders.",
           "bubliny": [
             {
               "typ": "sfx",
@@ -1064,9 +1136,9 @@
           "stav": "ponechat",
           "duvod": "",
           "reference": [
-            "styl_lokace"
+            "olihen"
           ],
-          "prompt": "Sweeping giant tentacles smashing across the tilting deck, hurling sailors overboard.",
+          "prompt": "Heroic tragic Dark Marvel action panel in storm rain: brave desperate sailors leap from the shattered ship deck gripping wooden spears, plunging straight toward the gaping dark chitinous hooked parrot-beak and sinister amber-yellow eye of the COLOSSAL mottled dark slate-indigo and charcoal-violet giant squid (EXACTLY matching ref_olihen — NOT red, NOT orange!), massive indigo tentacles thrashing amid white lightning spray. NO text, NO borders.",
           "bubliny": [
             {
               "typ": "krik",
@@ -1087,10 +1159,11 @@
           "stav": "ponechat",
           "duvod": "",
           "reference": [
+            "lineup",
             "quenthel",
             "aspen"
           ],
-          "prompt": "Quenthel and Aspen rowing furiously in the small wooden lifeboat away from the collapsing ship.",
+          "prompt": "Urgent Dark Marvel storm panel inside a small wooden rowboat pitching on wild dark Lake Amir waves away from the burning sinking ship behind: TALL (175cm) 18-year-old blonde Quenthel (green cloak, drenched hair) rows hard with heavy wooden oars, while sitting opposite her, noticeably TINY (110cm — much smaller torso and shoulders than Quenthel!) 19-year-old raven-headed Kenku Brother Aspen (hood down, glossy black crow head, moon robe) frantically pulls on the second oar. ONLY TWO CHARACTERS, ZERO duplicates! NO text, NO borders.",
           "bubliny": [
             {
               "typ": "rec",
@@ -1129,9 +1202,9 @@
           "stav": "ponechat",
           "duvod": "",
           "reference": [
-            "styl_lokace"
+            "olihen"
           ],
-          "prompt": "Surviving sailors leaping heroically with spears straight into the giant squid's gaping maw.",
+          "prompt": "Dramatic distant storm panel on Lake Amir: seen across stormy waves, the last heroic sailors leap with long spears directly into the dark chitinous hooked beak and thrashing dark slate-indigo / charcoal-violet tentacles of the colossal abyssal giant squid (EXACTLY matching ref_olihen — mottled dark indigo-violet skin, pale serrated suction cups, amber-yellow eye — NOT red!). Lightning splits the sky. NO text, NO borders.",
           "bubliny": [
             {
               "typ": "vypravec",
@@ -1211,10 +1284,11 @@
           "stav": "ponechat",
           "duvod": "",
           "reference": [
+            "lineup",
             "quenthel",
             "aspen"
           ],
-          "prompt": "Nighttime beach camp with campfire, Quenthel and Aspen roasting meat on sticks.",
+          "prompt": "Quiet atmospheric moonlit night campfire scene on the dark pebble beach of Lake Amir with rowboat pulled ashore behind, Dark Marvel graphic novel inks, STRICTLY matching height lineup: TALL (175cm) 18-year-old blonde Quenthel (green cloak) sits roasting meat on a stick over warm orange flames on the left, while on the right sits TINY (110cm — visibly much smaller and compact, hood completely down showing glossy black raven head and beak, midnight-blue moon robe) 19-year-old Kenku Brother Aspen warming his clawed hands. Dense dark forest behind. ONLY TWO CHARACTERS! NO text, NO borders.",
           "bubliny": [
             {
               "typ": "vypravec",
@@ -1686,11 +1760,12 @@
           "stav": "ponechat",
           "duvod": "",
           "reference": [
+            "lineup",
             "dhampirka",
             "quenthel",
             "aspen"
           ],
-          "prompt": "Desperate close-quarters fight in the mossy ruined stone courtyard in PALE MISTY MORNING DAYLIGHT (overcast grey morning sky — NO night, NO extra monsters!): ONLY THREE CHARACTERS in the entire frame — on the left, the small pale blood-stained 8-year-old dhampir girl latches onto SMALL (110cm) raven-headed Brother Aspen's forearm sinking her fangs in, eerie crimson life-energy wisps curling from the bite visibly healing cuts on her pale cheek; on the right, TALL (175cm) blonde Quenthel (FULL HEAD CLEARLY INSIDE FRAME) slashes down with both twin steel shortswords to drive her off him! Dark Marvel gritty ink style. NO extra creatures, NO text, NO borders.",
+          "prompt": "Desperate close-quarters fight in the mossy ruined stone courtyard in BRIGHT OVERCAST MISTY MORNING DAYLIGHT (NO night, NO extra monsters!), STRICTLY matching ref_lineup heights: ONLY THREE CHARACTERS — on the left, the small 122cm pale blood-stained 8-year-old blonde dhampir girl latches onto TINY (110cm — visibly SMALLER than the 122cm girl and ONLY waist-high to Quenthel!) raven-headed Kenku Brother Aspen's forearm biting him as crimson healing wisps curl onto her cheek; on the right, TALL (175cm — towering way above both!) 18-year-old blonde Quenthel (FULL HEAD INSIDE FRAME) slashes down with twin steel shortswords to drive the girl off him! NO text, NO borders.",
           "bubliny": [
             {
               "typ": "krik",
@@ -1721,11 +1796,12 @@
           "stav": "ponechat",
           "duvod": "",
           "reference": [
+            "lineup",
             "dhampirka",
             "quenthel",
             "aspen"
           ],
-          "prompt": "Decisive climactic finish in the mossy ruined stone watchtower courtyard in PALE MISTY MORNING DAYLIGHT (generous headroom so BOTH heads are 100% visible!): TALL (175cm) blonde Quenthel's twin steel shortswords cross in a sharp gleaming strike synchronized with a burst of silver-violet eldritch energy from SMALL (110cm, waist-high to Quenthel!) raven-headed Brother Aspen's clawed hand (hood down, FULL RAVEN HEAD CLEARLY VISIBLE), sending the dhampir girl collapsing motionless onto the mossy cobblestones; beside her limp hand lies the COMPACT forearm-sized (30 cm) bone-and-iron locked spine casket. Dark Marvel dramatic ink finale. NO text, NO borders.",
+          "prompt": "Decisive climactic finish in the mossy ruined stone watchtower courtyard in BRIGHT OVERCAST MISTY MORNING DAYLIGHT (generous headroom so ALL heads are 100% visible!), STRICTLY matching ref_lineup heights: TALL (175cm — towering 65cm above Aspen!) 18-year-old blonde Quenthel (green cloak) crosses her twin steel shortswords in a gleaming strike synchronized with a burst of silver-violet eldritch energy from TINY (110cm — reaching ONLY to Quenthel's waist!) raven-headed Kenku Brother Aspen's clawed hand (hood down, full black crow head), sending the pale dhampir girl collapsing motionless on the mossy cobblestones beside the COMPACT 30cm locked bone spine reliquary. ONLY THREE CHARACTERS! NO text, NO borders.",
           "bubliny": [
             {
               "typ": "sfx",

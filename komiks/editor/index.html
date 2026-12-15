@@ -291,7 +291,7 @@
     border: 0;
     transform: scale(0.28);
     transform-origin: top left;
-    pointer-events: none;
+    pointer-events: auto;
   }
   .toast {
     position: fixed;
@@ -348,6 +348,7 @@ const EP = '01_boure_na_jezeru_amir';
 const LAYOUTS = [
   ['cover', 'Obálka (cover)'],
   ['top_wide_bottom_3panel', 'Horní široký + levý vysoký + 2 detaily vpravo (4 panely)'],
+  ['dialogue_5panel', '5panelový dialog (horní + 3 reakce střed + spodní)'],
   ['angled_3row', '3 šikmé akční pásy (angled_3row)'],
   ['top_wide_bottom_2col_angled', 'Široký horní + 2 šikmé spodní (3 panely)'],
   ['finale_4panel_angled', '4 panely se šikmým středem (4 panely)'],
@@ -436,7 +437,53 @@ async function updatePreview() {
     body: JSON.stringify({ ep: EP, lang: previewLang, page, scenar }),
   });
   const html = await res.text();
-  document.getElementById('previewFrame').srcdoc = html;
+  const frame = document.getElementById('previewFrame');
+  frame.onload = () => wirePreviewDrag(frame);
+  frame.srcdoc = html;
+}
+
+function wirePreviewDrag(frame) {
+  const doc = frame.contentDocument;
+  if (!doc || !scenar) return;
+  const page = scenar.stranky[currentPageIdx];
+  const scale = 0.28;
+  doc.querySelectorAll('.panel[data-panel]').forEach((panelEl) => {
+    const pid = panelEl.dataset.panel;
+    const panelObj = page.panely.find((p) => p.id === pid);
+    if (!panelObj) return;
+    panelEl.querySelectorAll('.bubble[data-bidx]').forEach((bEl) => {
+      const bIdx = Number(bEl.dataset.bidx);
+      const bObj = panelObj.bubliny[bIdx];
+      if (!bObj) return;
+      bEl.style.cursor = 'grab';
+      bEl.title = 'Přetáhni myší pro posun bubliny';
+      bEl.addEventListener('mousedown', (ev) => {
+        ev.preventDefault();
+        bEl.style.cursor = 'grabbing';
+        const pRect = panelEl.getBoundingClientRect();
+        const startX = ev.clientX;
+        const startY = ev.clientY;
+        const origX = Number(bObj.x || 0);
+        const origY = Number(bObj.y || 0);
+        const onMove = (mv) => {
+          const dxPct = ((mv.clientX - startX) / (pRect.width || 1)) * 100;
+          const dyPct = ((mv.clientY - startY) / (pRect.height || 1)) * 100;
+          bObj.x = Math.max(0, Math.min(92, Math.round(origX + dxPct)));
+          bObj.y = Math.max(0, Math.min(92, Math.round(origY + dyPct)));
+          bEl.style.left = bObj.x + '%';
+          bEl.style.top = bObj.y + '%';
+        };
+        const onUp = () => {
+          bEl.style.cursor = 'grab';
+          doc.removeEventListener('mousemove', onMove);
+          doc.removeEventListener('mouseup', onUp);
+          renderEditor();
+        };
+        doc.addEventListener('mousemove', onMove);
+        doc.addEventListener('mouseup', onUp);
+      });
+    });
+  });
 }
 
 function esc(s) {
@@ -525,6 +572,15 @@ function renderEditor() {
             <input type="text" data-duvod placeholder="Např. opravit výšku Aspena, změnit na ráno…"/>
           </div>
           <div class="field">
+            <label>Centrování obrázku (X% / Y% / Zoom — aby nebyly uříznuté hlavy)</label>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <input type="number" data-fx min="0" max="100" title="Focal X (%)" style="width:74px;"/>
+              <input type="number" data-fy min="0" max="100" title="Focal Y (%)" style="width:74px;"/>
+              <input type="number" data-zoom min="1" max="2" step="0.05" title="Zoom" style="width:74px;"/>
+              <span style="font-size:13px;color:var(--muted)">výchozí Y=24% (hlavy nahoře)</span>
+            </div>
+          </div>
+          <div class="field">
             <label>Zadání / Prompt ilustrace (EN nebo CZ popis — použije se jen při přegenerování)</label>
             <textarea data-prompt></textarea>
           </div>
@@ -532,7 +588,7 @@ function renderEditor() {
       </div>
       <div class="bubbles-box">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-size:14px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;">Bubliny, popisky a SFX (${panel.bubliny.length})</span>
+          <span style="font-size:14px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;">Bubliny, popisky a SFX (${panel.bubliny.length}) — táhni myší v náhledu vpravo!</span>
           <button class="small" data-add-bubble>+ Přidat bublinu</button>
         </div>
         <div data-bubbles-list style="display:flex;flex-direction:column;gap:8px;"></div>
@@ -540,6 +596,12 @@ function renderEditor() {
     `;
     card.querySelector('[data-duvod]').value = panel.duvod || '';
     card.querySelector('[data-prompt]').value = panel.prompt || '';
+    card.querySelector('[data-fx]').value = panel.focal_x ?? 50;
+    card.querySelector('[data-fy]').value = panel.focal_y ?? 24;
+    card.querySelector('[data-zoom]').value = panel.zoom ?? 1;
+    card.querySelector('[data-fx]').oninput = (e) => { panel.focal_x = Number(e.target.value); schedulePreview(); };
+    card.querySelector('[data-fy]').oninput = (e) => { panel.focal_y = Number(e.target.value); schedulePreview(); };
+    card.querySelector('[data-zoom]').oninput = (e) => { panel.zoom = Number(e.target.value); schedulePreview(); };
 
     card.querySelector('[data-toggle-stav]').onclick = () => {
       panel.stav = panel.stav === 'pregenerovat' ? 'ponechat' : 'pregenerovat';

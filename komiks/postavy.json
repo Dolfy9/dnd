@@ -40,6 +40,18 @@
     }
   },
   "prostredi": {
+    "lineup": {
+      "jmeno": "Kanonický výškový lineup (175 / 135 / 122 / 110 cm)",
+      "titul": "Závazné měřítko proporcí postav",
+      "reference_img": "komiks/reference/ref_lineup.png",
+      "popis_en": "Strict height comparison chart: Quenthel 175cm > Captain 135cm > Dhampir girl 122cm > Brother Aspen 110cm. Pass into EVERY multi-character panel."
+    },
+    "olihen": {
+      "jmeno": "Obří jezerní oliheň (Kanonický model)",
+      "titul": "Netvor z jezera Amir",
+      "reference_img": "komiks/reference/ref_olihen.png",
+      "popis_en": "Colossal abyssal Lake Amir squid with mottled dark slate-indigo and charcoal-violet skin (NOT red!), bruised-lavender undersides with pale serrated suction cups, amber-yellow slit eye, and dark chitinous parrot-like beak."
+    },
     "styl_a_lokace": {
       "jmeno": "Stylová reference, loď na jezeře Amir a Wortmir",
       "reference_img": "komiks/reference/ref_styl_lokace.png",
