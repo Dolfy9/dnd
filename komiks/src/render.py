@@ -266,6 +266,13 @@ def main() -> None:
             if out_png.exists():
                 rendered_pngs.append(out_png)
 
+    total_pages = len(scenar["stranky"])
+    if len(rendered_pngs) < total_pages:
+        print(
+            f"Skipping full-issue PDF export: only {len(rendered_pngs)}/{total_pages} pages exist in {stranky_dir.name}."
+        )
+        return
+
     suffix = "" if args.lang == "cs" else "_EN"
     pdf_name = f"Zlomena_pecet_{scenar['cislo_dilu']:02d}_Boure_na_jezeru_Amir{suffix}.pdf"
     out_pdf = export_dir / pdf_name
