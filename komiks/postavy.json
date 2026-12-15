@@ -4,17 +4,19 @@
       "jmeno": "Bratr Aspen",
       "titul": "Kenku Warlock — Kult měsíce",
       "reference_img": "komiks/reference/ref_aspen.png",
+      "vek": 19,
       "vyska_cm": 110,
-      "vyska_pomer": "110 cm (SMALL compact Kenku — reaches only to Quenthel's waist/lower chest; shorter than the 135cm Dwarf Captain!)",
-      "popis_en": "Brother Aspen, a SMALL male Kenku warlock (ONLY 110 cm tall — reaches only to Quenthel's waist/lower chest, shorter than the 135 cm Dwarf Captain!). Crow/raven-headed humanoid, sleek glossy jet-black feathers on head, sharp dark-grey curved beak, intense dark glistening bird eyes, black feathered hands with dark claws. Hood is ALWAYS PULLED DOWN behind his neck so his raven head is 100% uncovered. Wears a tattered dark midnight-blue and charcoal Cult of the Moon robe adorned with a prominent silver crescent moon and delicate silver stars embroidered on the chest and hem, rope sash, leather belt with curved throwing daggers and a small ritual pouch."
+      "vyska_pomer": "110 cm (SMALL compact 19-year-old Kenku — reaches only to Quenthel's waist/lower chest; shorter than the 135cm Dwarf Captain!)",
+      "popis_en": "Brother Aspen, a YOUNG (19 years old), SMALL male Kenku warlock (ONLY 110 cm tall — reaches only to Quenthel's waist/lower chest, shorter than the 135 cm Dwarf Captain!). Crow/raven-headed humanoid, sleek glossy jet-black feathers on head, sharp dark-grey curved beak, intense dark glistening bird eyes, black feathered hands with dark claws. Hood is ALWAYS PULLED DOWN behind his neck so his raven head is 100% uncovered. Wears a tattered dark midnight-blue and charcoal Cult of the Moon robe adorned with a prominent silver crescent moon and delicate silver stars embroidered on the chest and hem, rope sash, leather belt with curved throwing daggers and a small ritual pouch."
     },
     "quenthel": {
       "jmeno": "Quenthel Canraeh",
       "titul": "Aasimar Ranger",
       "reference_img": "komiks/reference/ref_quenthel.png",
+      "vek": 18,
       "vyska_cm": 175,
-      "vyska_pomer": "175 cm (tall, athletic, graceful elf-like build — towers 65 cm above 110 cm Aspen!)",
-      "popis_en": "Quenthel, a TALL (175 cm) athletic female Aasimar ranger who closely resembles a striking blonde elf (towers 65 cm taller than 110 cm Aspen!). Long flowing pale-golden blonde hair (partially braided back for combat), slightly pointed ears, sharp noble features, and DISTINCTIVE HETEROCHROMIA: her right eye is bright icy light-blue and her left eye is deep forest dark-green. Wears fitted dark leather light armor with subtle silver trim, a weathered deep forest-green hooded ranger cloak clasped at the shoulders, two matching steel shortswords sheathed at her hips, and a recurve hunting bow with a quiver of arrows slung across her back."
+      "vyska_pomer": "175 cm (tall, athletic, graceful 18-year-old elf-like build — towers 65 cm above 110 cm Aspen!)",
+      "popis_en": "Quenthel, a YOUNG (18 years old), TALL (175 cm) athletic female Aasimar ranger who closely resembles a striking young blonde elf (towers 65 cm taller than 110 cm Aspen!). Youthful sharp noble features, long flowing pale-golden blonde hair (partially braided back for combat), slightly pointed ears, and DISTINCTIVE HETEROCHROMIA: her right eye is bright icy light-blue and her left eye is deep forest dark-green. Wears fitted dark leather light armor with subtle silver trim, a weathered deep forest-green hooded ranger cloak clasped at the shoulders, two matching steel shortswords sheathed at her hips, and a recurve hunting bow with a quiver of arrows slung across her back."
     },
     "dhampirka": {
       "jmeno": "Holčička (Dhampírka)",
@@ -34,7 +36,7 @@
       "jmeno": "Vedlejší postavy 1. dílu",
       "titul": "Minotaur, Faun, Stráže Wortmiru, Veverka",
       "reference_img": "komiks/reference/ref_vedlejsi.png",
-      "popis_en": "Supporting cast in matching Dark Marvel comic style: (1) A massive muscular brown-furred Minotaur passenger with curved horns, simple travel vest, gently hunched trying to fix a small wooden harp with snapped strings; (2) A flamboyant slender Faun merchant with small curved goat horns, goatee, and luxurious draping teal blue-green silk toga with gold trim, holding a large iridescent sea conch shell up to his ear like a telephone; (3) Two stocky Dwarven Royal Guards of Wortmir in heavy dark steel splint armor and iron helms, wearing black tabards emblazoned with Wortmir's golden mountain gate, two crossed copper-orange pickaxes, and a small red flame inside the gate; (4) A small expressive reddish-brown woodland squirrel."
+      "popis_en": "Supporting cast in matching Dark Marvel comic style: (1) A massive muscular brown-furred Minotaur passenger with curved horns, simple travel vest, gently hunched trying to fix a small wooden harp with snapped strings; (2) A flamboyant slender RED-HAIRED / GINGER Faun merchant with wavy copper-ginger hair, ginger goatee, small curved goat horns, and luxurious draping teal blue-green silk toga with gold trim, holding a large iridescent sea conch shell up to his ear like a telephone (which can slice open a self-sealing spatial rift portal!); (3) Two stocky Dwarven Royal Guards of Wortmir in heavy dark steel splint armor and iron helms, wearing black tabards emblazoned with Wortmir's golden mountain gate, two crossed copper-orange pickaxes, and a small red flame inside the gate; (4) A small expressive reddish-brown woodland squirrel."
     }
   },
   "prostredi": {
