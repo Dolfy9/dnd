@@ -88,8 +88,8 @@
             {
               "typ": "rec",
               "mluvci": "Quenthel",
-              "x": 58,
-              "y": 1,
+              "x": 3,
+              "y": 2,
               "sirka": 52,
               "ocas": "bl",
               "text_en": "Brother Aspen. Still alive, I see.",
@@ -1311,8 +1311,8 @@
               "y": 72,
               "sirka": 42,
               "ocas": "tl",
-              "text_en": "First watch is yours. If another kid walks out of the dark, shoot first.",
-              "text_cs": "První hlídka je tvoje. Jestli ze tmy vyleze další dítě, rovnou střílej."
+              "text_en": "Eat up and get some sleep. I'll take first watch.",
+              "text_cs": "Najez se a vyspi se. První hlídku si beru já."
             }
           ]
         },
@@ -1360,8 +1360,8 @@
               "y": 44,
               "sirka": 44,
               "ocas": "bl",
-              "text_en": "Dried jerky? No?",
-              "text_cs": "Sušené maso? Ne?"
+              "text_en": "Hungry? Here — dried jerky.",
+              "text_cs": "Máš hlad? Tady — sušené maso."
             },
             {
               "typ": "sfx",
@@ -1387,13 +1387,13 @@
           "bubliny": [
             {
               "typ": "rec",
-              "mluvci": "Aspen",
+              "mluvci": "Quenthel",
               "x": 0,
               "y": 42,
               "sirka": 46,
               "ocas": "br",
-              "text_en": "Fine, fine — dried melon. Picky little critic.",
-              "text_cs": "Dobře, dobře — sušený meloun. Náročná dáma."
+              "text_en": "Picky little thing. Fine — dried melon then.",
+              "text_cs": "Vybíravá potvůrka. Dobře — tak sušený meloun."
             },
             {
               "typ": "vypravec",
