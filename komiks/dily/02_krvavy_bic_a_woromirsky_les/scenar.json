@@ -6,7 +6,7 @@
   "cislo_dilu": 2,
   "podtitul": "Díl II — Krvavý bič a Woromirský les",
   "podtitul_en": "Issue II — The Blood Whip and Woromir Forest",
-  "pocet_stran": 18,
+  "pocet_stran": 22,
   "stranky": [
     {
       "cislo": 1,
@@ -94,9 +94,11 @@
           "focal_x": 50,
           "focal_y": 18,
           "reference": [
-            "wren"
+            "wren",
+            "quenthel",
+            "aspen"
           ],
-          "prompt": "CRITICAL WREN ANATOMY: Wren MUST be a TRUE D&D 5e BLACK DRAGONBORN matching ref_wren.png — FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED DRACONIC SNOUT, sharp reptilian jaw, swept-back curved black-dragon horns, golden-amber slit-pupil eyes, matte black scales, LONG FLOWING BLACK HAIR behind her draconic skull (NEVER a human face, NEVER a human nose/lips!), black cloak with gold embroidery, gnarled druid staff. Dark Marvel comic portrait panel in the warm tavern common room: seated at a scarred oak breakfast table beside a steaming mug and carved gnarled druidic staff is WREN — a striking TALL (184 cm) female Black Dragonborn Druid with sleek charcoal-black scales, long flowing black hair, swept-back dark horns, golden-amber eyes, and a dramatic black cloak with intricate gold embroidery, glancing up calmly as newcomers approach. NO speech bubbles, NO text, NO borders.",
+          "prompt": "Warm moody vertical Dark Marvel comic tavern panel at The Seven Tankards inn at morning breakfast: seated at a rustic dark wooden table with a steaming mug sits tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, curved black-dragon horns, golden slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled druid staff leaning beside her); approaching her table are TALL (175 cm) WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — STRICTLY BLONDE, NEVER BRUNETTE OR REDHEAD! Normal rounded human ears, dark green cloak, leather armor) and TINY (110 cm — waist-high!) black raven-headed Kenku BROTHER ASPEN! Warm morning sunlight through leaded tavern windows, heavy black ink linework. ABSOLUTELY NO GOBLIN! NO text, NO borders.",
           "bubliny": [
             {
               "typ": "rec",
@@ -626,10 +628,8 @@
           "duvod": "",
           "focal_x": 50,
           "focal_y": 22,
-          "reference": [
-            "lineup_ep2"
-          ],
-          "prompt": "Dramatic-comedic Dark Marvel comic close-up panel in the forest camp: a burly scarred leather-clad bandit drops to one knee in heartbroken fury staring at his fallen giant hound, throwing his head back screaming in pure grief while his two bandit companions charge forward with raised axes and shortbows! Bold black inks, expressive Marvel comic face. NO speech bubbles, NO text, NO borders.",
+          "reference": [],
+          "prompt": "Dramatic-comedic widescreen Dark Marvel comic panel in the forest bandit camp: in foreground center, a burly scarred bearded HUMAN BANDIT in rugged brown leather drops to both knees beside his slain giant dark hound on the mossy ground, throwing his head back screaming in heartbroken fury; charging past him from the tents in the background are TWO OTHER GRITTY HUMAN BANDITS (rugged bearded scruffy human men in ragged brown/grey leather — STRICTLY HUMAN BANDITS, NOT Quenthel, NOT Aspen, NO blue cloak, NO blonde woman, NO raven!) brandishing a rusty woodcutter axe and a rough wooden shortbow! Bold black inks, expressive Marvel comic faces. NO text, NO borders.",
           "bubliny": [
             {
               "typ": "krik",
@@ -685,6 +685,111 @@
     },
     {
       "cislo": 8,
+      "layout": "angled_3row",
+      "denni_doba": "zatazeny_den",
+      "panely": [
+        {
+          "id": "p_brawl_1",
+          "obrazek": "panely/p_brawl_1.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "quenthel"
+          ],
+          "prompt": "High-tension Dark Marvel comic combat panel in the forest bandit camp: two desperate scarred human bandits press in hard with heavy hand-axes — one bandit axe blade grazes across tall 175cm white-blonde Aasimar QUENTHEL green cloak and leather shoulder guard (NORMAL ROUNDED HUMAN EARS — NO elf ears! Blonde hair flying) as she pivots low, deflecting the second axe with ONE COMPACT 45cm SHORT SWORD (forearm-length steel blade, NEVER a longsword!). Flying sparks, shredded cloak cloth, bold black ink motion lines. NO goblin, NO text, NO borders.",
+          "bubliny": [
+            {
+              "typ": "sfx",
+              "mluvci": "",
+              "x": 58,
+              "y": 6,
+              "max_w": 26,
+              "ocas": "none",
+              "text_en": "CLANG-RIP!",
+              "text_cs": "ŘINK-TRH!"
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Quenthel",
+              "x": 6,
+              "y": 68,
+              "max_w": 44,
+              "ocas": "tr",
+              "text_en": "Okay — they fight way harder than they look!",
+              "text_cs": "Dobře — na lapky se bijou až moc urputně!"
+            }
+          ]
+        },
+        {
+          "id": "p_brawl_2",
+          "obrazek": "panely/p_brawl_2.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "aspen"
+          ],
+          "prompt": "Dynamic diagonal Dark Marvel comic action panel in the wooded bandit camp: arrows from a human bandit archer thunk into an overturned supply wagon as tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD & ELONGATED SNOUT, curved black-dragon horns, golden slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled druid staff) sweeps her clawed hand to shield her flank with a swirling arc of orange druid fire, while TINY (110 cm) black raven-headed Kenku BROTHER ASPEN dashes low beneath the wagon frame gripping two curved steel daggers! ABSOLUTELY NO GOBLIN! NO text, NO borders.",
+          "bubliny": [
+            {
+              "typ": "krik",
+              "mluvci": "Wren",
+              "x": 6,
+              "y": 8,
+              "max_w": 44,
+              "ocas": "br",
+              "text_en": "Archer on the cart! Aspen — flank him!",
+              "text_cs": "Lučištník na voze! Aspene — z boku!"
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 54,
+              "y": 70,
+              "max_w": 40,
+              "ocas": "tl",
+              "text_en": "Low profile is literally my whole career.",
+              "text_cs": "Nízký profil je doslova celá moje kariéra."
+            }
+          ]
+        },
+        {
+          "id": "p_brawl_3",
+          "obrazek": "panely/p_brawl_3.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "aspen",
+            "quenthel"
+          ],
+          "prompt": "Explosive Dark Marvel comic counter-attack panel in the forest bandit camp: TINY (110 cm) black raven-headed Kenku BROTHER ASPEN springs from behind a wooden barrel unleashing a spinning curved dagger that knocks the shortbow straight out of the surprised human bandit archer hands, while in the midground tall 175cm white-blonde Aasimar QUENTHEL (NORMAL ROUNDED HUMAN EARS — NO elf ears!) drives a clean pommel strike with her ONE COMPACT 45cm SHORT SWORD into the jaw of the charging axe bandit! Bold Marvel black ink shadows, dynamic depth. NO goblin, NO text, NO borders.",
+          "bubliny": [
+            {
+              "typ": "sfx",
+              "mluvci": "",
+              "x": 42,
+              "y": 8,
+              "max_w": 26,
+              "ocas": "none",
+              "text_en": "THWACK!",
+              "text_cs": "PRÁSK!"
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Bandita",
+              "x": 60,
+              "y": 70,
+              "max_w": 36,
+              "ocas": "tl",
+              "text_en": "My bow! Watch the little bird!",
+              "text_cs": "Můj luk! Pozor na toho malýho ptáka!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 9,
       "typ": "pribeh",
       "layout": "top_wide_bottom_2col_angled",
       "denni_doba": "soumrak",
@@ -775,7 +880,7 @@
       ]
     },
     {
-      "cislo": 9,
+      "cislo": 10,
       "typ": "pribeh",
       "layout": "angled_3row",
       "denni_doba": "noc",
@@ -790,9 +895,10 @@
           "focal_y": 20,
           "reference": [
             "wren",
-            "vedlejsi"
+            "quenthel",
+            "aspen"
           ],
-          "prompt": "CRITICAL WREN ANATOMY: Wren MUST be a TRUE D&D 5e BLACK DRAGONBORN matching ref_wren.png — FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED DRACONIC SNOUT, sharp reptilian jaw, swept-back curved black-dragon horns, golden-amber slit-pupil eyes, matte black scales, LONG FLOWING BLACK HAIR behind her draconic skull (NEVER a human face, NEVER a human nose/lips!), black cloak with gold embroidery, gnarled druid staff. Widescreen Dark Marvel comic night watch panel: warm orange campfire glow against cool indigo Woromir Forest pines — Black Dragonborn druid Wren (long black hair, black cloak with gold embroidery, golden-amber eyes) sits calmly on watch as the SAME small curious reddish-brown woodland squirrel hops right out of the dark ferns onto a mossy log beside her, twitching its nose! Sleeping Quenthel & tiny Aspen in soft background. NO speech bubbles, NO text, NO borders.",
+          "prompt": "Atmospheric moonlit Dark Marvel comic night-watch panel in the forest bandit camp: beside the glowing orange campfire sits tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD & ELONGATED SNOUT, curved horns, golden slit eyes, long flowing black hair, black-and-gold cloak, gnarled druid staff), turning gently toward a cute fluffy red-brown forest squirrel peeking out onto a mossy log; sleeping peacefully wrapped in cloaks in the background behind the fire are TALL WHITE-BLONDE AASIMAR QUENTHEL (STRICTLY LONG WHITE-BLONDE HAIR — NEVER A BRUNETTE MAN!) and TINY (110 cm) black raven-headed Kenku BROTHER ASPEN! Deep indigo pine shadows vs warm firelight, crisp black inks. ABSOLUTELY NO GOBLIN! NO text, NO borders.",
           "bubliny": [
             {
               "typ": "vypravec",
@@ -851,9 +957,10 @@
           "focal_y": 22,
           "reference": [
             "wren",
-            "vedlejsi"
+            "quenthel",
+            "aspen"
           ],
-          "prompt": "CRITICAL WREN ANATOMY: Wren MUST be a TRUE D&D 5e BLACK DRAGONBORN matching ref_wren.png — FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED DRACONIC SNOUT, sharp reptilian jaw, swept-back curved black-dragon horns, golden-amber slit-pupil eyes, matte black scales, LONG FLOWING BLACK HAIR behind her draconic skull (NEVER a human face, NEVER a human nose/lips!), black cloak with gold embroidery, gnarled druid staff. Widescreen Dark Marvel comic suspense panel at pale misty FIRST DAWN light filtering through the forest pines: the reddish-brown squirrel suddenly FREEZES, ears flat, dropping its fruit and darting up a tree as Wren rises smoothly gripping her gnarled druid staff, staring into the pale dawn mist where a dark crimson silhouette emerges between the trees! NO speech bubbles, NO text, NO borders.",
+          "prompt": "Chilling misty-dawn Dark Marvel comic warning panel in the forest bandit camp: the cute red-brown squirrel bolts frantically up a pine trunk dropping its dried fruit as tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN DRAGON HEAD & SNOUT, black-and-gold cloak, glowing staff) jumps to her feet alongside TALL (175 cm) WHITE-BLONDE AASIMAR QUENTHEL (STRICTLY LONG WAVY WHITE-BLONDE HAIR — NEVER A BRUNETTE! Normal rounded human ears, green cloak, drawing ONE compact 45cm short sword!) and TINY (110 cm) black raven-headed Kenku BROTHER ASPEN! In the pale misty pine treeline behind them stands ONLY THE SILHOUETTE OF A GAUNT PALE FIGURE IN A TATTERED CRIMSON-BLACK ROBE (NO winged dragon, NO giant monster in sky!). Crisp black inks. ABSOLUTELY NO GOBLIN! NO text, NO borders.",
           "bubliny": [
             {
               "typ": "vypravec",
@@ -879,7 +986,7 @@
       ]
     },
     {
-      "cislo": 10,
+      "cislo": 11,
       "typ": "pribeh",
       "layout": "splash_angled_bottom",
       "denni_doba": "mlhave_rano",
@@ -960,7 +1067,102 @@
       ]
     },
     {
-      "cislo": 11,
+      "cislo": 12,
+      "layout": "top_wide_bottom_2col_angled",
+      "denni_doba": "mlhave_rano",
+      "panely": [
+        {
+          "id": "p_cover_1",
+          "obrazek": "panely/p_cover_1.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "aspen",
+            "ep2_npc"
+          ],
+          "prompt": "Explosive wide-angle Dark Marvel comic action panel at misty dawn in the bandit camp: the gaunt pale Blood-Whip Cultist in tattered crimson-black robes cracks his blazing crimson BLOOD WHIP straight down onto the wooden camp table, SHATTERING THE HEAVY WOODEN TABLE INTO FLYING SPLINTERS inches above TINY (110 cm) black raven-headed Kenku BROTHER ASPEN as Aspen dives rolling behind thick mossy forest bushes! Heavy black ink debris, glowing crimson whip trails, pale morning mist. ABSOLUTELY NO GOBLIN, NO ARCANIST! NO text, NO borders.",
+          "bubliny": [
+            {
+              "typ": "sfx",
+              "mluvci": "",
+              "x": 36,
+              "y": 6,
+              "max_w": 32,
+              "ocas": "none",
+              "text_en": "KRAAAK-SNAP!",
+              "text_cs": "PRÁSK-TŘESK!"
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Aspen",
+              "x": 8,
+              "y": 72,
+              "max_w": 42,
+              "ocas": "tr",
+              "text_en": "That table just saved my feathers!",
+              "text_cs": "Ten stůl mi právě zachránil peří!"
+            }
+          ]
+        },
+        {
+          "id": "p_cover_2",
+          "obrazek": "panely/p_cover_2.png",
+          "velikost": "1024x1536",
+          "stav": "ponechat",
+          "reference": [
+            "quenthel"
+          ],
+          "prompt": "High-drama vertical Dark Marvel comic cover panel at misty dawn: TALL (175 cm) white-blonde Aasimar QUENTHEL (NORMAL ROUNDED HUMAN EARS — NO elf ears! Green cloak, heterochromia pale-blue right / dark-green left eye) presses her back tight against a thick mossy pine trunk and boulder as THREE TELEKINETIC VIOLET-SMOKING DAGGERS slam deep into the bark mere centimeters from her cheek, trailing eerie purple smoke! She calmly reaches over her shoulder to draw an arrow from her quiver. Bold black inks, intense close-up suspense. NO goblin, NO text, NO borders.",
+          "bubliny": [
+            {
+              "typ": "sfx",
+              "mluvci": "",
+              "x": 54,
+              "y": 8,
+              "max_w": 36,
+              "ocas": "none",
+              "text_en": "THUNK-THUNK!",
+              "text_cs": "ZABOD-ZABOD!"
+            },
+            {
+              "typ": "myslenka",
+              "mluvci": "Quenthel",
+              "x": 8,
+              "y": 74,
+              "max_w": 80,
+              "ocas": "tr",
+              "text_en": "Keep throwing them. Every dagger you send leaves you open.",
+              "text_cs": "Jen je házej. Každá dýka, co pošleš, tě odkryje."
+            }
+          ]
+        },
+        {
+          "id": "p_cover_3",
+          "obrazek": "panely/p_cover_3.png",
+          "velikost": "1024x1536",
+          "stav": "ponechat",
+          "reference": [
+            "aspen",
+            "ep2_npc"
+          ],
+          "prompt": "Dynamic vertical Dark Marvel comic action panel at misty dawn: peering over a mossy fallen log in foreground left, TINY (110 cm) black raven-headed Kenku BROTHER ASPEN whips TWO CURVED STEEL DAGGERS through the misty air toward the distant pale crimson-robed Blood-Whip Cultist in background right, forcing the cultist to whirl his glowing crimson whip defensively in a shower of sparks! Dramatic foreground-to-background depth, bold black inks. ABSOLUTELY NO GOBLIN, NO ARCANIST! NO text, NO borders.",
+          "bubliny": [
+            {
+              "typ": "krik",
+              "mluvci": "Aspen",
+              "x": 8,
+              "y": 8,
+              "max_w": 80,
+              "ocas": "br",
+              "text_en": "Two can play the flying-knife game!",
+              "text_cs": "Létající nože umíme hrát oba!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 13,
       "typ": "pribeh",
       "layout": "angled_3row",
       "denni_doba": "mlhave_rano",
@@ -1012,7 +1214,7 @@
             "wren",
             "ep2_npc"
           ],
-          "prompt": "CRITICAL WREN ANATOMY: Wren MUST be a TRUE D&D 5e BLACK DRAGONBORN matching ref_wren.png — FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED DRACONIC SNOUT, sharp reptilian jaw, swept-back curved black-dragon horns, golden-amber slit-pupil eyes, matte black scales, LONG FLOWING BLACK HAIR behind her draconic skull (NEVER a human face, NEVER a human nose/lips!), black cloak with gold embroidery, gnarled druid staff. Widescreen Dark Marvel comic action panel at misty dawn: leaning out from cover behind dense mossy forest bushes, TALL (184 cm) black Dragonborn druid Wren (long black hair, gold-trimmed black cloak, gnarled druid staff glowing) hurls a roaring torrent of GOLDEN-ORANGE DRUIDIC FLAME straight at the pale Blood-Whip Cultist, forcing him back as his crimson whip deflects sparks! NO speech bubbles, NO text, NO borders.",
+          "prompt": "Widescreen Dark Marvel comic magic-duel panel at misty dawn: leaning out from cover behind dense mossy forest bushes on the left, tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD & ELONGATED SNOUT, curved horns, long flowing black hair, black cloak with gold embroidery, gnarled druid staff) hurls a roaring torrent of GOLDEN-ORANGE DRUIDIC FLAME straight across the clearing at the gaunt pale crimson-robed Blood-Whip Cultist on the right, who lashes his crimson blood whip deflecting blazing sparks! ONLY WREN AND THE CULTIST IN THIS PANEL (NO random brunette man, NO extra characters, NO goblin, NO Arcanist!). Bold black inks. NO text, NO borders.",
           "bubliny": [
             {
               "typ": "krik",
@@ -1076,9 +1278,9 @@
       ]
     },
     {
-      "cislo": 12,
+      "cislo": 14,
       "typ": "pribeh",
-      "layout": "angled_3row",
+      "layout": "splash_angled_bottom",
       "denni_doba": "mlhave_rano",
       "panely": [
         {
@@ -1118,7 +1320,7 @@
             "quenthel",
             "ep2_npc"
           ],
-          "prompt": "High-impact dramatic low-angle Dark Marvel comic melee panel at misty dawn: tall 175cm blonde Aasimar QUENTHEL (NORMAL ROUNDED HUMAN EARS — NO elf ears! Green cloak whipping) dashes in low and fast, slicing cleanly through the pale Blood-Whip Cultist glowing crimson blood whip with her COMPACT 45cm TWIN SHORT SWORDS (STRICTLY SHORT FOREARM-LENGTH BLADES — 45-50cm maximum, NEVER longswords!) held in dynamic asymmetric opposite angles, sending crimson sparks spraying as the pale gaunt cultist staggers back! Crisp Marvel ink lineart, dramatic foreshortening. NO goblin, NO text, NO borders.",
+          "prompt": "High-impact dramatic low-angle Dark Marvel comic 1v1 melee panel at misty dawn: ONLY TWO FIGURES IN THIS PANEL — tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR, NORMAL ROUNDED HUMAN EARS — NO elf ears! Green cloak whipping) dashes in low and fast, slicing cleanly through the pale crimson-robed Blood-Whip Cultist glowing crimson blood whip with her COMPACT 45cm TWIN SHORT SWORDS (STRICTLY SHORT FOREARM-LENGTH STEEL BLADES — 45cm max, NEVER longswords!) held in dynamic asymmetric opposite angles, sending crimson sparks spraying as the pale gaunt cultist staggers backward! NO extra dragonborn clone, NO extra characters, NO goblin, NO Arcanist! Crisp Marvel ink lineart. NO text, NO borders.",
           "bubliny": [
             {
               "typ": "krik",
@@ -1131,40 +1333,98 @@
               "max_w": 38
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "cislo": 15,
+      "layout": "angled_3row",
+      "denni_doba": "mlhave_rano",
+      "panely": [
         {
-          "id": "p12_3",
-          "obrazek": "panely/p12_3.png",
+          "id": "p_surge_1",
+          "obrazek": "panely/p_surge_1.png",
           "velikost": "1536x1024",
           "stav": "ponechat",
-          "duvod": "",
-          "focal_x": 50,
-          "focal_y": 22,
           "reference": [
-            "lineup_ep2",
+            "ep2_npc"
+          ],
+          "prompt": "Terrifying low-angle Dark Marvel comic villain-rage panel at misty dawn: ONLY ONE FIGURE — the wounded gaunt pale Blood-Whip Cultist (ONLY the crimson-black robed pale cultist with dark under-eye circles, Quenthel arrow snapped in his shoulder — ABSOLUTELY NO ARCANIST, NO GOBLIN!) throws his head back howling in unholy fury, summoning a blinding cyclone of lashing crimson blood-whip tendrils and FIVE hovering violet-smoking daggers swirling around him in the mist! Heavy Mike Mignola black ink shadows, crimson and violet energy glow. NO text, NO borders.",
+          "bubliny": [
+            {
+              "typ": "krik",
+              "mluvci": "Kultista",
+              "x": 8,
+              "y": 6,
+              "max_w": 50,
+              "ocas": "br",
+              "text_en": "ENOUGH! YOUR BLOOD BELONGS TO THE MASTER!",
+              "text_cs": "DOST! VAŠE KREV PATŘÍ MISTROVI!"
+            }
+          ]
+        },
+        {
+          "id": "p_surge_2",
+          "obrazek": "panely/p_surge_2.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "aspen"
+          ],
+          "prompt": "Heroic dynamic Dark Marvel comic teamwork panel at misty dawn (strict heights: tall 184cm Wren > tiny 110cm Aspen, ABSOLUTELY NO GOBLIN!): tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD & ELONGATED SNOUT, curved black-dragon horns, golden slit eyes, long flowing black hair, black cloak with gold embroidery) slams her gnarled emerald-gold druidic staff into the mossy earth, erupting a roaring golden-orange wall of DRUID FIRE that incinerates the incoming violet daggers, while beside her tiny 110cm black raven-headed Kenku BROTHER ASPEN plants his feet and fires a blinding crackling VIOLET ELDRITCH BEAM across the clearing! Bold black inks. NO text, NO borders.",
+          "bubliny": [
+            {
+              "typ": "krik",
+              "mluvci": "Wren",
+              "x": 6,
+              "y": 8,
+              "max_w": 44,
+              "ocas": "br",
+              "text_en": "Now, Quenthel! Through the flame!",
+              "text_cs": "Teď, Quenthel! Skrz plamen!"
+            },
+            {
+              "typ": "sfx",
+              "mluvci": "",
+              "x": 58,
+              "y": 68,
+              "max_w": 32,
+              "ocas": "none",
+              "text_en": "WHOOOSH-KRAKK!",
+              "text_cs": "FUUUŠ-PRÁSK!"
+            }
+          ]
+        },
+        {
+          "id": "p_surge_3",
+          "obrazek": "panely/p_surge_3.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
             "wren",
             "quenthel",
             "aspen",
             "ep2_npc"
           ],
-          "prompt": "Epic panoramic Dark Marvel comic finishing-blow panel at misty dawn (strict heights: Wren 184cm > Quenthel 175cm > tiny Aspen 110cm, ABSOLUTELY NO GOBLIN!): dramatic triangular composition converging on the pale crimson-robed Blood-Whip Cultist in center-right — from left, tall 184cm TRUE D&D BLACK DRAGONBORN WREN (FULL REPTILIAN DRAGON HEAD & ELONGATED SNOUT, long black hair, black-and-gold cloak) unleashes a swirling stream of golden druid fire; tiny 110cm raven-headed Kenku Aspen fires a crackling violet eldritch beam from low cover; and tall 175cm Quenthel (NORMAL ROUNDED HUMAN EARS) lunges through the smoke with ONE COMPACT 45cm SHORT SWORD (forearm-length blade!) delivering the final slash as the cultist shrieks and violently dissolves into dark crimson mist and blood! Bold black inks. NO text, NO borders.",
+          "prompt": "Epic panoramic Dark Marvel comic finishing-blow climax panel at misty dawn (strict heights: Wren 184cm > Quenthel 175cm > tiny Aspen 110cm, ABSOLUTELY NO GOBLIN, NO ARCANIST!): as Wren golden druid fire and tiny Aspen violet eldritch beam pin the shrieking pale crimson-robed Blood-Whip Cultist in place on the right, tall 175cm white-blonde Aasimar QUENTHEL (NORMAL ROUNDED HUMAN EARS — NO elf ears! Green cloak blazing with embers) bursts through the smoke delivering a decisive final slash with ONE COMPACT 45cm SHORT SWORD (forearm-length blade!) — and the cultist body violently erupts and liquefies into dark crimson mist and pouring blood! Masterwork Jim Lee comic lineart. NO text, NO borders.",
           "bubliny": [
             {
               "typ": "dhampir",
               "mluvci": "Kultista",
-              "x": 54,
-              "y": 6,
+              "x": 56,
+              "y": 8,
+              "max_w": 38,
               "ocas": "bl",
-              "text_en": "THE MASTER... SEES YOU...",
-              "text_cs": "MISTR... VÁS VIDÍ...",
-              "max_w": 42
+              "text_en": "He... still sees you...",
+              "text_cs": "Mistr... vás pořád vidí..."
             }
           ]
         }
       ]
     },
     {
-      "cislo": 13,
+      "cislo": 16,
       "typ": "pribeh",
       "layout": "top_wide_bottom_2col_angled",
       "denni_doba": "mlhave_rano",
@@ -1280,7 +1540,7 @@
       ]
     },
     {
-      "cislo": 14,
+      "cislo": 17,
       "typ": "pribeh",
       "layout": "top_wide_bottom_2col_angled",
       "denni_doba": "zatazeny_den",
@@ -1388,7 +1648,7 @@
       ]
     },
     {
-      "cislo": 15,
+      "cislo": 18,
       "typ": "pribeh",
       "layout": "angled_3row",
       "denni_doba": "zatazeny_den",
@@ -1498,7 +1758,7 @@
       ]
     },
     {
-      "cislo": 16,
+      "cislo": 19,
       "typ": "pribeh",
       "layout": "angled_3row",
       "denni_doba": "zatazeny_den",
@@ -1604,7 +1864,7 @@
       ]
     },
     {
-      "cislo": 17,
+      "cislo": 20,
       "typ": "pribeh",
       "layout": "angled_3row",
       "denni_doba": "soumrak",
@@ -1618,10 +1878,12 @@
           "focal_x": 50,
           "focal_y": 20,
           "reference": [
-            "ep2_npc",
-            "wren"
+            "lineup_ep2",
+            "wren",
+            "quenthel",
+            "aspen"
           ],
-          "prompt": "CRITICAL WREN ANATOMY: Wren MUST be a TRUE D&D 5e BLACK DRAGONBORN matching ref_wren.png — FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED DRACONIC SNOUT, sharp reptilian jaw, swept-back curved black-dragon horns, golden-amber slit-pupil eyes, matte black scales, LONG FLOWING BLACK HAIR behind her draconic skull (NEVER a human face, NEVER a human nose/lips!), black cloak with gold embroidery, gnarled druid staff. Dark Marvel comic solemn panel under towering dark Woromir oaks: the tiny 105cm elderly Goblin Archdruid (sparse hair, huge protruding mutton-chop sideburns, NO full beard, ancient simple robes) rests a gnarled hand gently on tall kneeling Wren's black-scaled forearm, his gaze solemn and unyielding. NO speech bubbles, NO text, NO borders.",
+          "prompt": "Quiet dramatic Dark Marvel comic forest panel in the ancient sun-dappled Woromir Forest: kneeling respectfully on the mossy forest floor on the left, tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD & ELONGATED SNOUT, long black hair, black-and-gold cloak) listens intently as the tiny 105cm elderly GOBLIN ARCHDRUID (ancient simple ragged robes, sparse grey hair, HUGE protruding mutton-chop sideburns, NO full beard, gnarled staff) gently touches her forearm delivering his solemn warning; standing quietly behind Wren in the mossy forest glade are ONLY tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (long white-blonde hair, rounded human ears, green cloak) and tiny 110cm black raven-headed Kenku BROTHER ASPEN! ABSOLUTELY NO ARCANIST AND NO CRIMSON CULTIST ANYWHERE IN THIS PANEL! Rich dappled forest sunlight, heavy black inks. NO text, NO borders.",
           "bubliny": [
             {
               "typ": "rec",
@@ -1704,7 +1966,105 @@
       ]
     },
     {
-      "cislo": 18,
+      "cislo": 21,
+      "layout": "top_wide_bottom_2col_angled",
+      "denni_doba": "soumrak",
+      "panely": [
+        {
+          "id": "p_road_1",
+          "obrazek": "panely/p_road_1.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "Gorgeous atmospheric widescreen Dark Marvel comic travel panel at golden-crimson dusk along a winding forest road through tall Woromir pines (strict heights: Wren 184cm > Quenthel 175cm > tiny Aspen 110cm, ABSOLUTELY NO GOBLIN!): tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD & ELONGATED SNOUT, curved horns, long black hair, black-and-gold cloak, gnarled staff) walks beside tall 175cm white-blonde Aasimar QUENTHEL (NORMAL ROUNDED HUMAN EARS, green cloak, checking the crude bandit map) and tiny 110cm black raven-headed Kenku BROTHER ASPEN gesturing dramatically with one clawed hand while joking. Long dramatic sunset shadows across pine needles, rich graphic cel shading. NO text, NO borders.",
+          "bubliny": [
+            {
+              "typ": "vypravec",
+              "mluvci": "",
+              "x": 4,
+              "y": 5,
+              "max_w": 46,
+              "ocas": "none",
+              "text_en": "LATE DUSK — ON THE BANDITS MOUNTAIN TRAIL...",
+              "text_cs": "POZDNÍ SOUMRAK — NA STOPĚ PODLE MAPY BANDITŮ..."
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 50,
+              "y": 68,
+              "max_w": 44,
+              "ocas": "tl",
+              "text_en": "For the record, cursed blood tastes like rusted copper and bad decisions.",
+              "text_cs": "Jen pro pořádek — prokletá krev chutná jako rezavá měď a špatná rozhodnutí."
+            }
+          ]
+        },
+        {
+          "id": "p_road_2",
+          "obrazek": "panely/p_road_2.png",
+          "velikost": "1024x1536",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel"
+          ],
+          "prompt": "Quiet emotional vertical Dark Marvel comic campfire panel at early blue-indigo night beside the forest road: tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD & ELONGATED SNOUT, golden-amber eyes gleaming softly in warm campfire light, long flowing black hair, black-and-gold cloak) sits by the crackling fire gazing somberly at a small carved wooden charm in her clawed hand; beside her, tall 175cm white-blonde Aasimar QUENTHEL (NORMAL ROUNDED HUMAN EARS — NO elf ears!) rests a reassuring hand near her shoulder. Warm orange firelight vs deep moonlit pines. ABSOLUTELY NO GOBLIN! NO text, NO borders.",
+          "bubliny": [
+            {
+              "typ": "sepot",
+              "mluvci": "Wren",
+              "x": 8,
+              "y": 8,
+              "max_w": 82,
+              "ocas": "br",
+              "text_en": "If my mother truly survived the pyre... I will find her. Even if it breaks me.",
+              "text_cs": "Jestli matka tu hranici opravdu přežila... najdu ji. I kdyby mě to mělo zlomit."
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 10,
+              "y": 74,
+              "max_w": 80,
+              "ocas": "tr",
+              "text_en": "You will not walk into that fire alone.",
+              "text_cs": "Do toho ohně nepůjdeš sama."
+            }
+          ]
+        },
+        {
+          "id": "p_road_3",
+          "obrazek": "panely/p_road_3.png",
+          "velikost": "1024x1536",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "Moody vertical Dark Marvel comic night-watch panel by the dying campfire under a bright silver full moon: in the background left, tall 184cm TRUE D&D BLACK DRAGONBORN WREN and tall 175cm white-blonde Aasimar QUENTHEL (NORMAL ROUNDED HUMAN EARS) sleep wrapped in their cloaks; in the foreground right, TINY (110 cm) black raven-headed Kenku BROTHER ASPEN sits perched on a mossy log taking his watch, tilting his feathered head upward toward the dark moonlit pine canopy with sharp alert eyes! ABSOLUTELY NO GOBLIN! NO text, NO borders.",
+          "bubliny": [
+            {
+              "typ": "myslenka",
+              "mluvci": "Aspen",
+              "x": 8,
+              "y": 8,
+              "max_w": 82,
+              "ocas": "br",
+              "text_en": "Quiet road. Bright moon. Just me and whatever is rustling up in those pines...",
+              "text_cs": "Tichá cesta. Jasný měsíc. Jen já a cokoliv, co se šustí tam nahoře v borovicích..."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 22,
       "typ": "pribeh",
       "layout": "finale_4panel_angled",
       "denni_doba": "noc",
