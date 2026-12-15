@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Zlomená pečeť — Komiksová čtečka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@600;700;800&family=Cinzel:wght@700;900&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #08090d;
+    --panel: #11141d;
+    --border: #252b3b;
+    --gold: #d4a24c;
+    --crimson: #b8202a;
+    --text: #f1ece0;
+    --muted: #939bb0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at 50% 0%, #151c2d 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: 'Barlow Condensed', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 24px;
+    background: rgba(11, 13, 20, 0.94);
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .brand h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+    color: var(--text);
+  }
+  .brand .badge {
+    background: var(--crimson);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 2px 10px;
+    border-radius: 3px;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  select, button, a.btn {
+    background: var(--panel);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    padding: 7px 14px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  button:hover, a.btn:hover, select:hover {
+    border-color: var(--gold);
+    background: #1a1f2e;
+  }
+  button.active {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  a.btn-primary {
+    background: var(--crimson);
+    border-color: #e03a45;
+  }
+  a.btn-primary:hover {
+    background: #cf2430;
+  }
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px 12px;
+    gap: 14px;
+  }
+  .stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    max-width: 100%;
+    position: relative;
+  }
+  .stage img {
+    max-height: calc(100vh - 180px);
+    max-width: 94vw;
+    width: auto;
+    height: auto;
+    border: 2px solid #2b3244;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85);
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .stage.spread img {
+    max-width: 47vw;
+  }
+  .stage.zoomed img {
+    max-height: none;
+    max-width: 96vw;
+    width: 1100px;
+  }
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+  }
+  .thumbs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    max-width: 96vw;
+    padding: 8px 10px 14px;
+  }
+  .thumb {
+    width: 54px;
+    height: 81px;
+    border: 2px solid var(--border);
+    opacity: 0.62;
+    cursor: pointer;
+    flex-shrink: 0;
+    position: relative;
+    transition: opacity 0.15s, border-color 0.15s, transform 0.15s;
+  }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .thumb span {
+    position: absolute;
+    bottom: 2px;
+    right: 3px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    font-size: 12px;
+    padding: 0 4px;
+  }
+  .thumb:hover { opacity: 0.9; transform: translateY(-2px); }
+  .thumb.current { opacity: 1; border-color: var(--gold); }
+
+  /* Reference gallery modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 6, 10, 0.88);
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--panel);
+    border: 2px solid var(--gold);
+    max-width: 1160px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+    border-radius: 6px;
+  }
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .modal-header h2 {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 2px;
+    color: var(--gold);
+  }
+  .ref-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 16px;
+  }
+  .ref-card {
+    background: #0b0d14;
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 4px;
+  }
+  .ref-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 8px;
+    border: 1px solid #222838;
+  }
+  .ref-card h3 {
+    font-size: 20px;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  .ref-card p {
+    font-size: 16px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1 id="seriesTitle">ZLOMENÁ PEČEŤ</h1>
+      <span class="badge" id="epBadge">DÍL #1</span>
+    </div>
+    <div class="controls">
+      <select id="episodeSelect" title="Vybrat díl"></select>
+      <button id="modeSingle" class="active">1 STRANA</button>
+      <button id="modeSpread">2 STRANY</button>
+      <button id="zoomBtn">LUPA</button>
+      <button id="refsBtn">POSTAVY &amp; STYL</button>
+      <a id="pdfLink" class="btn btn-primary" href="#" download>STÁHNOUT PDF</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="stage" id="stage"></div>
+    <div class="nav-bar">
+      <button id="prevBtn">← PŘEDCHOZÍ</button>
+      <span id="pageLabel">1 / 18</span>
+      <button id="nextBtn">DALŠÍ →</button>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+  </main>
+
+  <div class="modal-backdrop" id="refsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>KANONICKÉ REFERENČNÍ LISTY POSTAV A STYLU</h2>
+        <button id="closeRefs">ZAVŘÍT ✕</button>
+      </div>
+      <div class="ref-grid" id="refGrid"></div>
+    </div>
+  </div>
+
+<script>
+let catalog = null;
+let currentEp = null;
+let pageIndex = 1; // 1-based
+let spreadMode = false;
+let zoomed = false;
+
+const stage = document.getElementById('stage');
+const pageLabel = document.getElementById('pageLabel');
+const thumbs = document.getElementById('thumbs');
+const episodeSelect = document.getElementById('episodeSelect');
+const pdfLink = document.getElementById('pdfLink');
+const epBadge = document.getElementById('epBadge');
+
+function pageImgUrl(ep, n) {
+  return `../dily/${ep.id}/stranky/strana_${String(n).padStart(2, '0')}.png`;
+}
+
+function renderStage() {
+  if (!currentEp) return;
+  stage.innerHTML = '';
+  stage.className = 'stage' + (spreadMode ? ' spread' : '') + (zoomed ? ' zoomed' : '');
+
+  const pagesToShow = [];
+  if (!spreadMode || pageIndex === 1) {
+    pagesToShow.push(pageIndex);
+  } else {
+    const left = pageIndex % 2 === 0 ? pageIndex : pageIndex - 1;
+    pagesToShow.push(left);
+    if (left + 1 <= currentEp.stran) pagesToShow.push(left + 1);
+  }
+
+  for (const n of pagesToShow) {
+    const img = document.createElement('img');
+    img.src = pageImgUrl(currentEp, n);
+    img.alt = `Strana ${n}`;
+    img.onclick = () => step(1);
+    stage.appendChild(img);
+  }
+
+  pageLabel.textContent = pagesToShow.length === 2
+    ? `STRANY ${pagesToShow[0]}–${pagesToShow[1]} / ${currentEp.stran}`
+    : `STRANA ${pagesToShow[0]} / ${currentEp.stran}`;
+
+  document.querySelectorAll('.thumb').forEach((el) => {
+    const n = Number(el.dataset.page);
+    el.classList.toggle('current', pagesToShow.includes(n));
+  });
+}
+
+function step(dir) {
+  if (!currentEp) return;
+  if (!spreadMode) {
+    pageIndex = Math.max(1, Math.min(currentEp.stran, pageIndex + dir));
+  } else if (dir > 0) {
+    if (pageIndex === 1) pageIndex = 2;
+    else pageIndex = Math.min(currentEp.stran, (pageIndex % 2 === 0 ? pageIndex : pageIndex - 1) + 2);
+  } else {
+    if (pageIndex <= 2) pageIndex = 1;
+    else pageIndex = Math.max(1, (pageIndex % 2 === 0 ? pageIndex : pageIndex - 1) - 2);
+  }
+  renderStage();
+}
+
+function loadEpisode(ep) {
+  currentEp = ep;
+  pageIndex = 1;
+  epBadge.textContent = `DÍL #${ep.cislo} • ${ep.nazev.toUpperCase()}`;
+  pdfLink.href = `../${ep.pdf}`;
+  thumbs.innerHTML = '';
+  for (let i = 1; i <= ep.stran; i++) {
+    const d = document.createElement('div');
+    d.className = 'thumb';
+    d.dataset.page = i;
+    d.innerHTML = `<img src="${pageImgUrl(ep, i)}" loading="lazy" alt="Strana ${i}"/><span>${i}</span>`;
+    d.onclick = () => { pageIndex = i; renderStage(); };
+    thumbs.appendChild(d);
+  }
+  renderStage();
+}
+
+async function init() {
+  const res = await fetch('../dily/index.json');
+  catalog = await res.json();
+  document.getElementById('seriesTitle').textContent = catalog.serie.toUpperCase();
+  for (const ep of catalog.dily) {
+    const opt = document.createElement('option');
+    opt.value = ep.id;
+    opt.textContent = `#${ep.cislo} — ${ep.nazev} (${ep.stran} stran)`;
+    episodeSelect.appendChild(opt);
+  }
+  episodeSelect.onchange = () => {
+    const ep = catalog.dily.find((e) => e.id === episodeSelect.value);
+    if (ep) loadEpisode(ep);
+  };
+  loadEpisode(catalog.dily[0]);
+
+  const refRes = await fetch('../postavy.json');
+  const postavy = await refRes.json();
+  const refGrid = document.getElementById('refGrid');
+  const entries = [
+    ...Object.values(postavy.postavy),
+    ...Object.values(postavy.prostredi),
+  ];
+  for (const item of entries) {
+    const relImg = '../' + item.reference_img.replace(/^komiks\//, '');
+    const card = document.createElement('div');
+    card.className = 'ref-card';
+    card.innerHTML = `<img src="${relImg}" alt="${item.jmeno}"/><h3>${item.jmeno}</h3><p>${item.titul || ''}${item.vyska_pomer ? ' • ' + item.vyska_pomer : ''}</p>`;
+    refGrid.appendChild(card);
+  }
+}
+
+document.getElementById('prevBtn').onclick = () => step(-1);
+document.getElementById('nextBtn').onclick = () => step(1);
+document.getElementById('modeSingle').onclick = () => {
+  spreadMode = false;
+  document.getElementById('modeSingle').classList.add('active');
+  document.getElementById('modeSpread').classList.remove('active');
+  renderStage();
+};
+document.getElementById('modeSpread').onclick = () => {
+  spreadMode = true;
+  document.getElementById('modeSpread').classList.add('active');
+  document.getElementById('modeSingle').classList.remove('active');
+  renderStage();
+};
+document.getElementById('zoomBtn').onclick = (e) => {
+  zoomed = !zoomed;
+  e.target.classList.toggle('active', zoomed);
+  renderStage();
+};
+const refsModal = document.getElementById('refsModal');
+document.getElementById('refsBtn').onclick = () => refsModal.classList.add('open');
+document.getElementById('closeRefs').onclick = () => refsModal.classList.remove('open');
+refsModal.onclick = (e) => { if (e.target === refsModal) refsModal.classList.remove('open'); };
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); step(1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  else if (e.key === 'Escape') { refsModal.classList.remove('open'); }
+});
+
+init();
+</script>
+</body>
+</html>

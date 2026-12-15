@@ -1,0 +1,730 @@
+{
+  "serie": "Zlomená pečeť",
+  "cislo_dilu": 1,
+  "nazev_dilu": "Bouře na jezeru Amir",
+  "svet": "Montelien — Khärghe Zhie, Jezero Amir",
+  "stranky": [
+    {
+      "cislo": 1,
+      "typ": "obalka",
+      "layout": "cover",
+      "panely": [
+        {
+          "id": "p01_1",
+          "obrazek": "panely/p01_1.png",
+          "velikost": "1024x1536",
+          "reference": ["aspen", "quenthel", "dhampirka", "styl_lokace"],
+          "prompt": "Iconic Dark Marvel comic book cover illustration (vertical composition, leave top 22% dark stormy sky clear for masthead title). Center-foreground hero poses: tall athletic blonde elf-like Aasimar ranger Quenthel in dark leather armor and deep forest-green cloak drawing her twin steel shortswords (one icy light-blue eye, one dark forest-green eye), standing back-to-back with compact raven-headed Kenku warlock Brother Aspen (hood pulled down showing black feathered crow head, midnight-blue Cult of the Moon robe with silver crescent moon and stars, silver-violet eldritch sparks crackling from his clawed hand). Midground: a wooden merchant sailing ship tossing violently on black storm-lashed Lake Amir. Towering behind them out of crashing waves: a colossal dark wet squid tentacle coiled around the sky, with the tiny eerie pale barefoot blonde 8-year-old dhampir girl in a white dress standing atop the tentacle, eyes glowing crimson-violet. Lightning splits the indigo storm clouds. Heavy black inks, dramatic chiaroscuro, crosshatching. NO text, NO letters, NO title, NO borders.",
+          "bubliny": []
+        }
+      ],
+      "obalka_meta": {
+        "serie": "ZLOMENÁ PEČEŤ",
+        "cislo": "#1",
+        "podtitul": "BOUŘE NA JEZERU AMIR",
+        "paticka": "MONTELIEN • TEMNÁ KRONIKA • DÍL PRVNÍ"
+      }
+    },
+    {
+      "cislo": 2,
+      "typ": "pribeh",
+      "layout": "top_wide_bottom_2col",
+      "panely": [
+        {
+          "id": "p02_1",
+          "obrazek": "panely/p02_1.png",
+          "velikost": "1536x1024",
+          "reference": ["styl_lokace"],
+          "prompt": "Wide cinematic establishing shot of a large medieval-fantasy wooden merchant sailing ship with billowing canvas sails gliding across the vast dark misty waters of Lake Amir under overcast slate-grey clouds, distant eastern islands fading behind, dark mountain peaks of Khärghe Zhie on the horizon. Warm lantern light along the wooden hull. Dark Marvel comic style, heavy black inks, moody atmospheric shading. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "vypravec", "x": 3, "y": 4, "sirka": 48, "text": "JEZERO AMIR. PLAVBA Z VÝCHODNÍCH OSTROVŮ DO WORTMIRU — HLAVNÍHO MĚSTA KHÄRGHE ZHIE." },
+            { "typ": "vypravec", "x": 58, "y": 78, "sirka": 39, "text": "VODA JE KLIDNÁ. AŽ PŘÍLIŠ KLIDNÁ." }
+          ]
+        },
+        {
+          "id": "p02_2",
+          "obrazek": "panely/p02_2.png",
+          "velikost": "1024x1536",
+          "reference": ["quenthel", "aspen", "styl_lokace"],
+          "prompt": "Medium full shot on the wooden deck of the merchant sailing ship. Tall blonde Aasimar ranger Quenthel (176cm, green cloak, dark leather light armor, bow on back, two shortswords at hips, right eye light-blue, left eye dark-green) leans casually against the ship railing beside compact raven-headed Kenku warlock Brother Aspen (155cm, noticeably shorter than Quenthel, hood pulled down showing glossy black crow head, midnight-blue Cult of the Moon robe with silver moon and stars). Both looking at each other in warm recognition while dark lake mist drifts behind them. Dark Marvel comic book inks and shading. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "rec", "mluvci": "Quenthel", "x": 4, "y": 4, "sirka": 54, "ocas": "bl", "text": "Bratře Aspene? Ze všech lodí na Amiru zrovna tahle?" },
+            { "typ": "rec", "mluvci": "Aspen", "x": 42, "y": 74, "sirka": 54, "ocas": "tr", "text": "Quenthel... *krrrk*... Měsíc rád míchá karty. Už nesloužíš korzárům?" }
+          ]
+        },
+        {
+          "id": "p02_3",
+          "obrazek": "panely/p02_3.png",
+          "velikost": "1024x1536",
+          "reference": ["quenthel", "aspen"],
+          "prompt": "Expressive over-the-shoulder close-up of Quenthel smirking subtly (clearly showing her one icy light-blue eye and one dark forest-green eye, blonde hair blowing in the lake breeze) talking to raven-headed Brother Aspen (hood down, black feathers, silver moon emblem on collar) as they glance across the busy deck toward other passengers in the background. Dark Marvel gritty ink style. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "rec", "mluvci": "Quenthel", "x": 5, "y": 5, "sirka": 62, "ocas": "bl", "text": "Některé dluhy se splatí a jde se dál. Tehdy na palubě jsi mi zachránil krk." },
+            { "typ": "rec", "mluvci": "Aspen", "x": 34, "y": 73, "sirka": 61, "ocas": "tl", "text": "A dneska si jen užíváme vybranou společnost. Podívej na toho obra..." }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 3,
+      "typ": "pribeh",
+      "layout": "3row_cinematic",
+      "panely": [
+        {
+          "id": "p03_1",
+          "obrazek": "panely/p03_1.png",
+          "velikost": "1536x1024",
+          "reference": ["vedlejsi", "styl_lokace"],
+          "prompt": "Medium wide shot on the ship deck: the massive muscular brown-furred Minotaur passenger with curved horns and worn traveler vest sitting on a wooden barrel, hunched gently with intense concentration as his huge fingers clumsily poke at a tiny wooden harp with snapped dangling strings. Sailors walk past giving him wide berth. Dark Marvel comic ink style with subtle comedic contrast. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "sfx", "x": 56, "y": 14, "sirka": 26, "text": "BRNK—PRÁSK!" },
+            { "typ": "rec", "mluvci": "Minotaur", "x": 4, "y": 8, "sirka": 44, "ocas": "br", "text": "Hrrgh... *Ghor-thak, nash'ur!*" }
+          ]
+        },
+        {
+          "id": "p03_2",
+          "obrazek": "panely/p03_2.png",
+          "velikost": "1536x1024",
+          "reference": ["aspen", "quenthel", "vedlejsi"],
+          "prompt": "Dynamic medium shot on deck: raven-headed Kenku warlock Brother Aspen (hood down, midnight-blue moon robe with silver moon and stars) steps close to the towering Minotaur, casting Comprehend Languages — faint silver-violet arcane crescent runes shimmer around Aspen's outstretched clawed hand and ear. Quenthel stands right behind Aspen watching with amused caution, hand near her shortsword hilt. Dark Marvel comic style. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "kouzlo", "mluvci": "Aspen", "x": 4, "y": 6, "sirka": 42, "ocas": "br", "text": "Comprehend Languages... Řekni, příteli, co tě trápí?" },
+            { "typ": "rec", "mluvci": "Minotaur", "x": 54, "y": 60, "sirka": 42, "ocas": "tl", "text": "Struny! Potřebuju struny! Bez nich to zní jak umírající koza!" }
+          ]
+        },
+        {
+          "id": "p03_3",
+          "obrazek": "panely/p03_3.png",
+          "velikost": "1536x1024",
+          "reference": ["aspen", "quenthel", "vedlejsi"],
+          "prompt": "Comedic Dark Marvel reaction shot: the giant Minotaur stares intensely and awkwardly at Aspen and Quenthel while clutching his broken harp, snorting nervously. In the foreground, shorter raven-headed Aspen tilts his bird head and shrugs his feathered palms empty while taller blonde Quenthel gives a dry, deadpan raised eyebrow. Heavy ink shadows, expressive comic timing. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "rec", "mluvci": "Quenthel", "x": 5, "y": 7, "sirka": 46, "ocas": "br", "text": "Mám tětivu, dva meče a šípy. Harfové struny mi došly včera." },
+            { "typ": "rec", "mluvci": "Aspen", "x": 52, "y": 64, "sirka": 44, "ocas": "tl", "text": "Promiň, velký. Kult měsíce hudební nástroje nefasuje." }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 4,
+      "typ": "pribeh",
+      "layout": "top_wide_bottom_2col",
+      "panely": [
+        {
+          "id": "p04_1",
+          "obrazek": "panely/p04_1.png",
+          "velikost": "1536x1024",
+          "reference": ["kapitan", "aspen", "quenthel"],
+          "prompt": "Dramatic low-angle medium shot on the ship deck: the stout dwarven Captain (135cm, thick braided reddish-brown beard with brass beads, blue-and-white striped sailor shirt under open dark navy coat, battered tricorn hat, scimitar at belt) marches right up to taller Quenthel and raven-headed Aspen, jabbing a thick scarred finger angrily upward at them as he barks a warning. Aspen leans back slightly, Quenthel stays cool and composed. Dark Marvel ink style. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "rec", "mluvci": "Kapitán", "x": 4, "y": 5, "sirka": 52, "ocas": "br", "text": "Slyšel jsem vás, holoubci! Ani slovo o Kultu měsíce — a ani slovo o korzárech!" },
+            { "typ": "rec", "mluvci": "Kapitán", "x": 50, "y": 68, "sirka": 46, "ocas": "tl", "text": "Na mojí palubě se jen mlčí a platí jízdné. Jasné?!" }
+          ]
+        },
+        {
+          "id": "p04_2",
+          "obrazek": "panely/p04_2.png",
+          "velikost": "1024x1536",
+          "reference": ["vedlejsi", "styl_lokace"],
+          "prompt": "Full-length character shot on the ship's cargo deck: the flamboyant slender Faun merchant (small curved goat horns, goatee, hooved legs, draped in a luxurious blue-green teal silk toga with gold trim) strutting pompously around stacked wooden crates spilling with rich crimson and gold fabrics, holding a large iridescent sea conch shell pressed against his ear like a telephone while gesturing dramatically with his free hand. Dark Marvel comic ink style. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "rec", "mluvci": "Faun", "x": 5, "y": 4, "sirka": 68, "ocas": "br", "text": "Haló? Slyšíš mě? Ne, brokát z východu pod padesát zlatých nedám! Jak že šumí moře?!" }
+          ]
+        },
+        {
+          "id": "p04_3",
+          "obrazek": "panely/p04_3.png",
+          "velikost": "1024x1536",
+          "reference": ["aspen", "quenthel"],
+          "prompt": "Tight two-shot of Quenthel (green cloak, blonde hair, heterochromatic blue/green eyes) and shorter raven-headed Brother Aspen (hood down, moon robe) watching the Faun from a few paces away, both looking wryly bemused while dark grey mist thickens around the ship's bow in the background. Dark Marvel comic style. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "rec", "mluvci": "Aspen", "x": 4, "y": 6, "sirka": 58, "ocas": "bl", "text": "Mluví do mušle. Buď je to geniální magie, nebo úpal." },
+            { "typ": "rec", "mluvci": "Quenthel", "x": 28, "y": 72, "sirka": 68, "ocas": "tl", "text": "Nech ho. Ale podívej se na příď... tam sedí nějaké dítě." }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 5,
+      "typ": "pribeh",
+      "layout": "finale_4panel",
+      "panely": [
+        {
+          "id": "p05_1",
+          "obrazek": "panely/p05_1.png",
+          "velikost": "1536x1024",
+          "reference": ["dhampirka", "styl_lokace"],
+          "prompt": "Haunting atmospheric shot of the merchant ship's wooden bow cutting through dark misty water: perched precariously on top of the outer wooden railing with her pale bare feet dangling over the dark drop sits the small 8-year-old pale blonde dhampir girl in her simple off-white cotton dress, wispy blonde hair blowing in the wind, head tilted slightly as she sings into the fog. Chilling Dark Marvel horror-comic lighting. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "zpev", "mluvci": "Holčička", "x": 48, "y": 8, "sirka": 48, "ocas": "bl", "text": "♪ Hluboko spí, kdo ztratil břeh... voda si bere svůj dech... ♪" }
+          ]
+        },
+        {
+          "id": "p05_2",
+          "obrazek": "panely/p05_2.png",
+          "velikost": "1024x1024",
+          "reference": ["aspen", "quenthel"],
+          "prompt": "Expressive close-up of raven-headed Kenku Brother Aspen (hood down, black feathers bristling in nervous terror, wide glistening bird eyes staring at the girl) leaning sideways to whisper frantically to Quenthel, who looks cautiously concerned. Dark comedy meets dread in Dark Marvel ink style. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "sepot", "mluvci": "Aspen", "x": 4, "y": 5, "sirka": 68, "ocas": "bl", "text": "Quenthel... z ní mi vstává peří. Nemám ji radši nenápadně strčit dolů?" },
+            { "typ": "sepot", "mluvci": "Quenthel", "x": 38, "y": 74, "sirka": 58, "ocas": "tr", "text": "Aspene! Je to dítě! Nejdřív se jí zeptám." }
+          ]
+        },
+        {
+          "id": "p05_3",
+          "obrazek": "panely/p05_3.png",
+          "velikost": "1024x1024",
+          "reference": ["dhampirka", "quenthel", "aspen"],
+          "prompt": "Tense close-up on the bow railing: Quenthel leans near the railing speaking gently, while the tiny porcelain-pale blonde girl turns her head slowly toward Quenthel and Aspen with huge, unnaturally dark-ringed eyes and a cold hollow smile. Mist curls around her white dress. Dark Marvel horror comic style. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "rec", "mluvci": "Quenthel", "x": 3, "y": 4, "sirka": 56, "ocas": "bl", "text": "Maličká, co tu děláš? Kde máš rodiče?" },
+            { "typ": "dhampir", "mluvci": "Holčička", "x": 30, "y": 64, "sirka": 67, "ocas": "tr", "text": "Jedu domů. Rodiče jsou mrtví... Nechcete jet domů se mnou?" }
+          ]
+        },
+        {
+          "id": "p05_4",
+          "obrazek": "panely/p05_4.png",
+          "velikost": "1536x1024",
+          "reference": ["dhampirka", "quenthel", "aspen"],
+          "prompt": "Chilling dramatic shot: Quenthel and Aspen both recoil slightly shaking their heads; the pale blonde girl lets out an eerie laugh and tips backwards off the wooden railing, vanishing into the swirling grey mist over the black water — below the rail there is ONLY empty swirling mist and flat black water, NO splash, NO ripples, completely gone. Dark Marvel ink style. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "dhampir", "mluvci": "Holčička", "x": 5, "y": 6, "sirka": 36, "ocas": "br", "text": "Hi hi... Jak myslíte." },
+            { "typ": "vypravec", "x": 48, "y": 74, "sirka": 49, "text": "ŽÁDNÉ ŠPLOUCHNUTÍ. ŽÁDNÁ STOPA. JAKOBY VODA ANI NEEXISTOVALA." }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 6,
+      "typ": "pribeh",
+      "layout": "3row_cinematic",
+      "panely": [
+        {
+          "id": "p06_1",
+          "obrazek": "panely/p06_1.png",
+          "velikost": "1536x1024",
+          "reference": ["styl_lokace"],
+          "prompt": "Ominous wide shot looking past the merchant ship's stern: a towering black-indigo storm wall barrels rapidly across Lake Amir toward the ship, while impossibly steep foaming waves surge violently AGAINST the howling wind direction (sails whipping one way while jagged whitecaps rush the opposite way). Lightning flickers deep inside the clouds. Dark Marvel graphic novel style. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "vypravec", "x": 3, "y": 5, "sirka": 48, "text": "O CHVÍLI POZDĚJI SE ZA ZÁDÍ ZATÁHLO. NĚCO NEBYLO V POŘÁDKU." },
+            { "typ": "rec", "mluvci": "Quenthel", "x": 56, "y": 74, "sirka": 41, "ocas": "tl", "text": "Aspene... ty vlny jdou proti větru!" }
+          ]
+        },
+        {
+          "id": "p06_2",
+          "obrazek": "panely/p06_2.png",
+          "velikost": "1536x1024",
+          "reference": ["aspen", "quenthel", "kapitan"],
+          "prompt": "Tense stormy deck shot: rain begins lashing sideways, sailors scramble at the rigging, the dwarven Captain shouts orders from the helm, while Quenthel and raven-headed Aspen brace against the wet mast scanning the empty storm-swept deck and dark fog for the source of an eerie high singing voice echoing from nowhere. Dark Marvel heavy ink style. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "zpev", "mluvci": "Holčička", "x": 26, "y": 5, "sirka": 52, "ocas": "none", "text": "♪ Zpátky do hlubin... zpátky domů... ♪" },
+            { "typ": "rec", "mluvci": "Aspen", "x": 4, "y": 72, "sirka": 46, "ocas": "tr", "text": "Slyšíš to?! Zpívá — ale nikde tu není!" }
+          ]
+        },
+        {
+          "id": "p06_3",
+          "obrazek": "panely/p06_3.png",
+          "velikost": "1536x1024",
+          "reference": ["aspen", "quenthel"],
+          "prompt": "Visceral surreal Dark Marvel shockwave panel: concentric distorted sonic ripples tear visibly through the rain and surrounding lake water as an impossible chord — both sub-bass deep and razor-high — vibrates every plank and rope; brass deck lanterns shatter into sparks, Quenthel and Aspen clap their hands over their ears/head in agony as water droplets freeze and tremble in midair. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "sfx", "x": 24, "y": 14, "sirka": 52, "text": "VVVVVŘŘŘÍÍÍÍÍÍÍÍÍ!!!" },
+            { "typ": "vypravec", "x": 4, "y": 76, "sirka": 56, "text": "TÓN HLUBOKÝ I VYSOKÝ ZÁROVEŇ. ROZECHVĚL DŘEVO, KOSTI I SAMOTNOU VODU." }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 7,
+      "typ": "pribeh",
+      "layout": "splash_top_wide_bottom",
+      "panely": [
+        {
+          "id": "p07_1",
+          "obrazek": "panely/p07_1.png",
+          "velikost": "1024x1536",
+          "pozice": "center top",
+          "reference": ["dhampirka", "styl_lokace"],
+          "prompt": "JAW-DROPPING Dark Marvel splash page illustration: erupting vertically out of the churning storm-lit waters right beside the wooden merchant ship is a GIGANTIC slick dark-crimson-and-indigo squid tentacle lined with huge pale suckers, dwarfing the ship's masts. Standing serenely barefoot atop the curling tip of the colossal tentacle is the tiny pale 8-year-old blonde dhampir girl in her drenched white dress, arms slightly out, mouth open singing as lightning illuminates the sky behind her. Terrified tiny sailors stare upward from the deck below. Heavy black inks, epic scale, chiaroscuro masterpiece. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "sfx", "x": 5, "y": 7, "sirka": 42, "text": "KRA-BOOOOM!" },
+            { "typ": "zpev", "mluvci": "Holčička", "x": 52, "y": 14, "sirka": 44, "ocas": "bl", "text": "♪ A jsem doma... ♪" }
+          ]
+        },
+        {
+          "id": "p07_2",
+          "obrazek": "panely/p07_2.png",
+          "velikost": "1536x1024",
+          "reference": ["dhampirka", "kapitan"],
+          "prompt": "Brutal dynamic Dark Marvel action panel: the gigantic tentacle sets the pale girl onto the rain-slicked deck and in a blur of speed she leaps straight onto the stout dwarven Captain (braided red beard, striped shirt, tricorn hat knocked flying), clamping onto his shoulders and sinking long needle-sharp vampiric fangs deep into his neck, dark crimson blood spraying in the lightning flash! Heavy black ink motion lines. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "sfx", "x": 6, "y": 10, "sirka": 32, "text": "CHŇAP!" },
+            { "typ": "rec", "mluvci": "Kapitán", "x": 54, "y": 66, "sirka": 42, "ocas": "tl", "text": "ÁÁÁRH! TY MALÁ STVŮRO— DO ZBRANĚ!" }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 8,
+      "typ": "pribeh",
+      "layout": "3row_cinematic",
+      "panely": [
+        {
+          "id": "p08_1",
+          "obrazek": "panely/p08_1.png",
+          "velikost": "1536x1024",
+          "reference": ["kapitan", "dhampirka"],
+          "prompt": "Chaotic rain-drenched deck battle: bleeding from his neck, the fierce dwarven Captain swings his curved steel scimitar wildly in a bright arc of sparks as four armed sailors rush in with cutlasses and boarding pikes to surround the snarling, blood-splattered pale dhampir girl who ducks with unnatural inhuman agility. Dark Marvel gritty comic action. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "sfx", "x": 46, "y": 10, "sirka": 28, "text": "ŠVIH-CINK!" },
+            { "typ": "rec", "mluvci": "Kapitán", "x": 4, "y": 72, "sirka": 46, "ocas": "tr", "text": "PASAŽÉRY DO PODPALUBÍ! RYCHLE!" }
+          ]
+        },
+        {
+          "id": "p08_2",
+          "obrazek": "panely/p08_2.png",
+          "velikost": "1536x1024",
+          "reference": ["quenthel", "aspen", "vedlejsi"],
+          "prompt": "Urgent chaotic shot on the rain-swept deck: two desperate sailors shove passengers — including the tall blonde ranger Quenthel (green cloak, protesting), raven-headed Kenku Aspen (moon robe, hood down), the panicking Faun still clutching his conch shell, and the Minotaur — down the open wooden hatchway ladder into the dimly lit lower deck hold. Dark Marvel ink style. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "rec", "mluvci": "Námořník", "x": 4, "y": 6, "sirka": 44, "ocas": "br", "text": "Dolů! Všichni dolů do podpalubí!" },
+            { "typ": "rec", "mluvci": "Quenthel", "x": 54, "y": 68, "sirka": 43, "ocas": "tl", "text": "Nech nás bojovat! Tam nahoře vás všechny pobije!" }
+          ]
+        },
+        {
+          "id": "p08_3",
+          "obrazek": "panely/p08_3.png",
+          "velikost": "1536x1024",
+          "reference": ["quenthel", "aspen", "dhampirka"],
+          "prompt": "Cinematic horror POV from inside the dark shadowed lower hold looking UP through the heavy wooden slatted deck grate: in the foreground, Quenthel's heterochromatic eyes and Aspen's wide raven eyes stare up in horror; through the grate bars backlit by flashes of lightning and rain, the tiny pale silhouette of the dhampir girl tears ferociously through grown sailors one by one, crimson droplets dripping through the wooden slats. Dark Marvel noir horror masterpiece. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "vypravec", "x": 4, "y": 6, "sirka": 52, "text": "Z PODPALUBÍ NEZBYLO NEŽ SE DÍVAT, JAK JEDEN NÁMOŘNÍK PO DRUHÉM PADÁ." },
+            { "typ": "sepot", "mluvci": "Aspen", "x": 58, "y": 76, "sirka": 38, "ocas": "tl", "text": "Měsíci smiluj se... to není dítě." }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 9,
+      "typ": "pribeh",
+      "layout": "top_wide_bottom_2col",
+      "panely": [
+        {
+          "id": "p09_1",
+          "obrazek": "panely/p09_1.png",
+          "velikost": "1536x1024",
+          "reference": ["dhampirka", "kapitan"],
+          "prompt": "Visceral dark-fantasy horror shot on the blood-slicked storm deck (dramatic shadows obscuring gore artistically like a Dark Marvel Daredevil/Blade panel): the dwarven Captain lies fallen against the broken mast, his scimitar dropped; the small blood-drenched pale blonde dhampir girl kneels over him and plunges her bare hand straight into his torn abdomen with terrifying unnatural strength, lightning flashing behind her wild silhouette. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "sfx", "x": 58, "y": 10, "sirka": 34, "text": "KŘUP—TRH!" },
+            { "typ": "dhampir", "mluvci": "Holčička", "x": 4, "y": 70, "sirka": 46, "ocas": "tr", "text": "Schoval jsi ji dobře, starče... ale ne dost hluboko." }
+          ]
+        },
+        {
+          "id": "p09_2",
+          "obrazek": "panely/p09_2.png",
+          "velikost": "1024x1536",
+          "reference": ["dhampirka"],
+          "prompt": "Stark, eerie close-up: the dhampir girl's pale blood-streaked hands lift up into the lightning glow a macabre relic — a section of articulated bone spine forged into a hollow reliquary casket, fitted directly along the vertebrae with an ornate dark-iron mechanical keyhole lock! Rain streams off the bone and metal. Heavy black ink shadows, iconic Dark Marvel mystery object shot. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "vypravec", "x": 5, "y": 5, "sirka": 88, "text": "VYTRHLA MU KUS PÁTEŘE... ALE NA KOSTI BYL ZÁMEK. SCHRÁNKA VE TVARU PÁTEŘE." }
+          ]
+        },
+        {
+          "id": "p09_3",
+          "obrazek": "panely/p09_3.png",
+          "velikost": "1024x1536",
+          "reference": ["quenthel", "aspen"],
+          "prompt": "Action shot inside the creaking, flooding wooden lower deck hold: Quenthel (green cloak, leather armor) braces her boot and heaves open a heavy wooden side-hull hatch gate used for launching lifeboats, while raven-headed Kenku Brother Aspen (hood down, moon robe) pries the iron latch with a dagger, stormy spray blasting through the opening. Dark Marvel ink style. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "rec", "mluvci": "Quenthel", "x": 5, "y": 6, "sirka": 68, "ocas": "bl", "text": "Tady! Boční vrata pro záchranné čluny — zaber!" },
+            { "typ": "rec", "mluvci": "Aspen", "x": 36, "y": 78, "sirka": 60, "ocas": "tr", "text": "Už to povoluje! Ven, rychle!" }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 10,
+      "typ": "pribeh",
+      "layout": "3row_cinematic",
+      "panely": [
+        {
+          "id": "p10_1",
+          "obrazek": "panely/p10_1.png",
+          "velikost": "1536x1024",
+          "reference": ["aspen", "dhampirka"],
+          "prompt": "Intense dramatic face-off on the rain-lashed side deck near the lifeboat launch: raven-headed Brother Aspen (hood down, moon robe) raises his clawed hand crackling with warlock magic and a dagger to strike the blood-splattered dhampir girl — but she snaps her head toward him, her huge eyes blazing with piercing supernatural crimson-violet mind-control light aimed straight into Aspen's eyes! Dark Marvel comic style. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "rec", "mluvci": "Aspen", "x": 4, "y": 6, "sirka": 40, "ocas": "br", "text": "Za kapitána, ty zrůdo—!" },
+            { "typ": "dhampir", "mluvci": "Holčička", "x": 54, "y": 62, "sirka": 42, "ocas": "tl", "text": "SKOČ PŘES PALUBU, PTÁČKU." }
+          ]
+        },
+        {
+          "id": "p10_2",
+          "obrazek": "panely/p10_2.png",
+          "velikost": "1536x1024",
+          "reference": ["aspen", "quenthel"],
+          "prompt": "Heart-stopping suspense panel: Aspen's raven eyes glazed with faint violet mind-control glow, arms limp at his sides, stepping trance-like straight off the shattered wooden ship railing into the black raging waves below — while tall blonde Quenthel sprints desperately toward him grabbing a loose hemp rope from the ship's rigging! Dark Marvel dynamic angle. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "rec", "mluvci": "Quenthel", "x": 52, "y": 8, "sirka": 44, "ocas": "bl", "text": "ASPENE, NE!! PROBER SE!" }
+          ]
+        },
+        {
+          "id": "p10_3",
+          "obrazek": "panely/p10_3.png",
+          "velikost": "1536x1024",
+          "reference": ["quenthel", "aspen"],
+          "prompt": "Heroic last-second rescue action panel: Quenthel braced hard against a splintered wooden bollard, muscles straining, having whipped and knotted a thick rigging rope tightly around Aspen's feathered ankle/leg just as he dangles upside-down over the foaming black abyss of Lake Amir, snapping him out of the trance! Rain and lightning, Dark Marvel cinematic ink style. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "sfx", "x": 38, "y": 10, "sirka": 28, "text": "ŠKUB!!" },
+            { "typ": "rec", "mluvci": "Quenthel", "x": 5, "y": 72, "sirka": 42, "ocas": "tr", "text": "Poděkuj mi v člunu! Drž se!" },
+            { "typ": "rec", "mluvci": "Aspen", "x": 52, "y": 72, "sirka": 44, "ocas": "tl", "text": "*Krrk!* Co... co se stalo?! Mám tě rád, Quenthel!" }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 11,
+      "typ": "pribeh",
+      "layout": "3row_cinematic",
+      "panely": [
+        {
+          "id": "p11_1",
+          "obrazek": "panely/p11_1.png",
+          "velikost": "1536x1024",
+          "reference": ["styl_lokace"],
+          "prompt": "Epic catastrophic Dark Marvel wide shot: the colossal giant squid's massive dark tentacles coil completely around the entire wooden merchant sailing ship, squeezing the hull inward as thick oak beams and masts snap in half like dry matchsticks amid towering waves and blinding forked lightning! Heavy black inks, awe-inspiring disaster scale. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "sfx", "x": 18, "y": 10, "sirka": 44, "text": "KRRRAAAK—PRÁÁÁSK!" },
+            { "typ": "vypravec", "x": 52, "y": 76, "sirka": 45, "text": "OBŘÍ OLIHEŇ OBPJALA CELOU LOĎ A LÁMALA JI JAKO SIRKY." }
+          ]
+        },
+        {
+          "id": "p11_2",
+          "obrazek": "panely/p11_2.png",
+          "velikost": "1536x1024",
+          "reference": ["styl_lokace"],
+          "prompt": "Dramatic chaos panel on the breaking ship: sweeping giant tentacles hurl terrified sailors high through the storm-lit air far overboard into the dark lake as cargo crates and torn sails scatter in the gale. Dark Marvel comic inks and motion lines. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "rec", "mluvci": "Námořník", "x": 54, "y": 12, "sirka": 40, "ocas": "bl", "text": "DRŽTE SE— ÁÁÁÁÁ!!" }
+          ]
+        },
+        {
+          "id": "p11_3",
+          "obrazek": "panely/p11_3.png",
+          "velikost": "1536x1024",
+          "reference": ["quenthel", "aspen"],
+          "prompt": "Urgent escape shot on the churning black waves: Quenthel (green cloak soaked, blonde hair plastered by rain) and raven-headed Brother Aspen (hood down, drenched feathers) are inside a small wooden rowboat/lifeboat, rowing furiously with wooden oars away from the splintering, tentacle-wrapped merchant ship burning with overturned lanterns in the background. Dark Marvel comic style. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "rec", "mluvci": "Quenthel", "x": 4, "y": 6, "sirka": 44, "ocas": "br", "text": "Zaber! Musíme z dosahu těch chapadel!" },
+            { "typ": "rec", "mluvci": "Aspen", "x": 54, "y": 72, "sirka": 42, "ocas": "tl", "text": "Vesluju, co mi křídla stačí — a já křídla nemám!" }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 12,
+      "typ": "pribeh",
+      "layout": "top_2col_bottom_wide",
+      "panely": [
+        {
+          "id": "p12_1",
+          "obrazek": "panely/p12_1.png",
+          "velikost": "1024x1536",
+          "reference": ["styl_lokace"],
+          "prompt": "Heroic tragic Dark Marvel action shot seen across the stormy waves: the last surviving brave sailors leap fearlessly off the sinking bow with long wooden spears held forward, diving straight into the colossal giant squid's gaping beaked maw rising from the foaming black lake! Lightning illuminates their defiant silhouettes. Heavy black ink drama. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "vypravec", "x": 5, "y": 4, "sirka": 88, "text": "Z DÁLKY VIDĚLI POSLEDNÍ NÁMOŘNÍKY SKÁKAT S KOPÍMI PŘÍMO DO CHŘTÁNU NETVORA." },
+            { "typ": "rec", "mluvci": "Námořník", "x": 18, "y": 80, "sirka": 64, "ocas": "t", "text": "ZA KAPITÁNA!! DO PEKLA S TEBOU!" }
+          ]
+        },
+        {
+          "id": "p12_2",
+          "obrazek": "panely/p12_2.png",
+          "velikost": "1024x1536",
+          "reference": ["dhampirka"],
+          "prompt": "Haunting close-medium shot on the steeply tilting sinking deck: the small pale blonde dhampir girl looks battered and on the very brink of collapse — her white dress is torn and heavily soaked in dark blood, bruises and cuts on her pale face, breathing raggedly as she clutches the bone-and-iron locked spine casket tightly to her chest against the crashing spray. Dark Marvel gothic horror inks. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "vypravec", "x": 5, "y": 5, "sirka": 88, "text": "A TA HOLČIČKA... ZKRVAVENÁ A NA POKRAJI SIL. ALE SCHRÁNKU NEPUSTILA." }
+          ]
+        },
+        {
+          "id": "p12_3",
+          "obrazek": "panely/p12_3.png",
+          "velikost": "1536x1024",
+          "reference": ["quenthel", "aspen", "styl_lokace"],
+          "prompt": "Widescreen somber finale of the shipwreck: seen from behind Quenthel and Aspen sitting silently in their small wooden rowboat in the foreground, across the dark moon-pierced lake the colossal squid's writhing tentacles drag the shattered merchant ship completely beneath the black waves of Lake Amir, leaving only swirling foam and floating splinters. Dark Marvel graphic novel mood. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "vypravec", "x": 4, "y": 74, "sirka": 62, "text": "OBŘÍ CHAPADLA STÁHLA LOĎ POD HLADINU. A PAK ZŮSTALO JEN TICHO." }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 13,
+      "typ": "pribeh",
+      "layout": "finale_4panel",
+      "panely": [
+        {
+          "id": "p13_1",
+          "obrazek": "panely/p13_1.png",
+          "velikost": "1536x1024",
+          "reference": ["quenthel", "aspen"],
+          "prompt": "Warm atmospheric night camp on a rocky pebble beach beside dark Lake Amir, their small rowboat pulled ashore behind them. A crackling amber campfire casts rich warm highlights against deep indigo shadows as exhausted blonde Quenthel (green cloak drying) and compact raven-headed Brother Aspen (hood down, moon robe) sit on driftwood roasting chunks of meat on wooden sticks over the flames. Dark Marvel chiaroscuro warmth. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "vypravec", "x": 3, "y": 5, "sirka": 44, "text": "BŘEH JEZERA AMIR. OHEŇ, MASO A PRVNÍ KLIDNÝ DECH." },
+            { "typ": "rec", "mluvci": "Quenthel", "x": 52, "y": 72, "sirka": 44, "ocas": "tl", "text": "Vezmi první hlídku, Aspene. Jestli uvidíš další dítě, rovnou střílej." }
+          ]
+        },
+        {
+          "id": "p13_2",
+          "obrazek": "panely/p13_2.png",
+          "velikost": "1024x1024",
+          "reference": ["aspen", "vedlejsi"],
+          "prompt": "Quiet nighttime watch shot: Quenthel sleeps wrapped in her green cloak by the low campfire in the background; raven-headed Brother Aspen sits awake on watch and spots a tiny reddish-brown woodland squirrel perched on a bush branch just outside the firelight, staring intently right at him. Dark Marvel comic style. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "sepot", "mluvci": "Aspen", "x": 5, "y": 6, "sirka": 64, "ocas": "bl", "text": "Hmm... špeh? Nebo jen hladový noční hlídač?" }
+          ]
+        },
+        {
+          "id": "p13_3",
+          "obrazek": "panely/p13_3.png",
+          "velikost": "1024x1024",
+          "reference": ["aspen", "vedlejsi"],
+          "prompt": "Hilarious Dark Marvel comic close-up: Aspen's black feathered clawed hand gently holds out a strip of dried meat jerky toward the little reddish-brown woodland squirrel — and the squirrel leans back with arms crossed, squinting its eyes and making an unmistakably disgusted, offended grimace! Crisp comic inks, warm firelight. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "rec", "mluvci": "Aspen", "x": 4, "y": 5, "sirka": 48, "ocas": "bl", "text": "Sušené maso? Ne?" },
+            { "typ": "sfx", "x": 62, "y": 14, "sirka": 32, "text": "BLEE—PFF!" }
+          ]
+        },
+        {
+          "id": "p13_4",
+          "obrazek": "panely/p13_4.png",
+          "velikost": "1536x1024",
+          "reference": ["aspen", "vedlejsi"],
+          "prompt": "Charming warm nocturnal beat: Aspen chuckles softly as he tosses a sweet orange slice of dried melon; the little woodland squirrel happily clutches the dried melon slice in both tiny paws, munching contentedly while continuing to watch over their camp from the leafy bushes. Warm firelight against deep blue night, Dark Marvel ink style. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "rec", "mluvci": "Aspen", "x": 4, "y": 6, "sirka": 52, "ocas": "br", "text": "Dobře, dobře — sušený meloun. Náročná dáma." },
+            { "typ": "vypravec", "x": 56, "y": 76, "sirka": 41, "text": "ASPEN ZÍSKAL SPOJENCE. ALESPOŇ NA JEDNU NOC." }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 14,
+      "typ": "pribeh",
+      "layout": "3row_cinematic",
+      "panely": [
+        {
+          "id": "p14_1",
+          "obrazek": "panely/p14_1.png",
+          "velikost": "1536x1024",
+          "reference": ["quenthel", "aspen"],
+          "prompt": "Quiet moonlit second watch: raven-headed Brother Aspen sleeps curled up in his midnight-blue moon robe beside glowing dying embers; tall blonde Quenthel sits alert on a rock with her recurve bow resting across her knees, suddenly narrowing her heterochromatic eyes (one light-blue, one dark-green) as she spots movement far down the misty moonlit shoreline. Dark Marvel moody lighting. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "vypravec", "x": 3, "y": 5, "sirka": 44, "text": "DRUHÁ HLÍDKA. MĚSÍC ODHALIL NĚCO NA OBZORU." },
+            { "typ": "myslenka", "mluvci": "Quenthel", "x": 54, "y": 68, "sirka": 42, "ocas": "tl", "text": "Počkat... co se to vyvalilo na pláž?" }
+          ]
+        },
+        {
+          "id": "p14_2",
+          "obrazek": "panely/p14_2.png",
+          "velikost": "1536x1024",
+          "reference": ["styl_lokace"],
+          "prompt": "Long-distance atmospheric moonlit view along the curving beach of Lake Amir: half-submerged in the pale silver surf lies an enormous, grotesque dark mound washed onto the wet sand — massive limp tentacles draped across the shoreline like fallen tree trunks in the fog. Eerie Dark Marvel horror atmosphere. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "vypravec", "x": 50, "y": 8, "sirka": 46, "text": "NĚCO OBROVSKÉHO. NEHYBNÉHO. VYVRŽENÉHO Z HLUBIN." }
+          ]
+        },
+        {
+          "id": "p14_3",
+          "obrazek": "panely/p14_3.png",
+          "velikost": "1536x1024",
+          "reference": ["dhampirka", "styl_lokace"],
+          "prompt": "Chilling moonlit silhouette shot: dragging itself out of the foaming surf onto the wet sand is a tiny pale blood-streaked figure in a torn white dress — the weakened dhampir girl crawling desperately inland across the beach toward a crumbling mossy stone coastal watchtower on a rocky rise, from whose broken archway flickers warm orange campfire light! Dark Marvel gothic ink style. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "vypravec", "x": 4, "y": 6, "sirka": 58, "text": "A VEDLE TOHO — MALÁ BÍLÁ POSTAVA. PLAZÍ SE KE SVĚTLU STARÉ HLÍDKOVÉ PEVNOSTI." }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 15,
+      "typ": "pribeh",
+      "layout": "top_wide_bottom_2col",
+      "panely": [
+        {
+          "id": "p15_1",
+          "obrazek": "panely/p15_1.png",
+          "velikost": "1536x1024",
+          "reference": ["quenthel", "aspen", "styl_lokace"],
+          "prompt": "Wide misty dawn shot on the pebble beach: Quenthel (green cloak, blonde hair, bow in hand) and shorter raven-headed Brother Aspen (hood down, moon robe) stand dwarfed beside the colossal DEAD giant squid washed ashore on the sand — its massive dark body and severed tentacles bristling with broken wooden sailors' spears jammed deep into its maw! Pale cold morning light, gulls circling. Dark Marvel graphic novel style. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "rec", "mluvci": "Aspen", "x": 4, "y": 6, "sirka": 46, "ocas": "br", "text": "Ti blázni s kopími... oni ji vážně dostali." },
+            { "typ": "rec", "mluvci": "Quenthel", "x": 54, "y": 72, "sirka": 43, "ocas": "tl", "text": "Čest jejich památce. A podívej do písku." }
+          ]
+        },
+        {
+          "id": "p15_2",
+          "obrazek": "panely/p15_2.png",
+          "velikost": "1024x1536",
+          "reference": ["quenthel"],
+          "prompt": "Close-up tracking shot: Quenthel crouches on one knee inspecting a dark crimson smeared blood trail and tiny bare footprints dragging away from the water across wet coastal pebbles and dry grass toward the inland ridge. Dark Marvel detailed ink crosshatching. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "rec", "mluvci": "Quenthel", "x": 6, "y": 6, "sirka": 82, "ocas": "bl", "text": "Čerstvá krev. Plazila se tudy — přímo k té rozpadlé věži." }
+          ]
+        },
+        {
+          "id": "p15_3",
+          "obrazek": "panely/p15_3.png",
+          "velikost": "1024x1536",
+          "reference": ["quenthel", "aspen", "styl_lokace"],
+          "prompt": "Atmospheric approach shot from behind Quenthel and Aspen climbing the rocky coastal path toward the mossy ruined stone watchtower under pale grey morning clouds; thin wisps of dying campfire smoke curl above the broken stone walls. Quenthel nocks an arrow, Aspen draws a throwing dagger. Dark Marvel comic style. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "rec", "mluvci": "Aspen", "x": 6, "y": 72, "sirka": 86, "ocas": "tl", "text": "V noci tam svítil oheň. Někdo tam tábořil... a teď už asi není sám." }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 16,
+      "typ": "pribeh",
+      "layout": "finale_4panel",
+      "panely": [
+        {
+          "id": "p16_1",
+          "obrazek": "panely/p16_1.png",
+          "velikost": "1536x1024",
+          "reference": ["vedlejsi", "dhampirka", "styl_lokace"],
+          "prompt": "Tense confrontation at the ruined stone watchtower entrance: TWO stocky Dwarven Royal Guards of Wortmir in heavy dark iron splint armor and bearded iron helms, wearing black tabards bearing Wortmir's golden mountain gate, crossed orange-copper pickaxes, and small red flame emblem, raise their heavy halberds aggressively — their eyes glazed with eerie crimson-violet mind-control light! Partially hidden behind a broken stone wall behind them peeks the pale bloodied dhampir girl with glowing eyes. Dark Marvel comic style. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "rec", "mluvci": "Strážný", "x": 4, "y": 5, "sirka": 42, "ocas": "br", "text": "ZABÍT... VETŘELCE..." },
+            { "typ": "rec", "mluvci": "Quenthel", "x": 52, "y": 72, "sirka": 44, "ocas": "tl", "text": "Královská stráž Wortmiru! Ovládá je zpoza té zdi!" }
+          ]
+        },
+        {
+          "id": "p16_2",
+          "obrazek": "panely/p16_2.png",
+          "velikost": "1024x1024",
+          "reference": ["quenthel", "vedlejsi"],
+          "prompt": "High-energy Dark Marvel combat panel: athletic blonde ranger Quenthel (green cloak billowing) leaps off a ruined stone block, firing an arrow glowing with an emerald-gold Hunter's Mark sigil straight at a Wortmir dwarven guard's armor while her hand already reaches for her twin steel shortswords! Crisp motion lines, dramatic ink shadows. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "kouzlo", "mluvci": "Quenthel", "x": 4, "y": 5, "sirka": 52, "ocas": "br", "text": "Hunter's Mark! Zkusím je jen vyřadit!" },
+            { "typ": "sfx", "x": 58, "y": 72, "sirka": 36, "text": "FVIIÍ—CINK!" }
+          ]
+        },
+        {
+          "id": "p16_3",
+          "obrazek": "panely/p16_3.png",
+          "velikost": "1024x1024",
+          "reference": ["aspen", "vedlejsi"],
+          "prompt": "Explosive Warlock magic action panel: raven-headed Kenku Brother Aspen (hood down, moon robe swirling) throws a glinting curved dagger with one hand and slams his clawed palms together unleashing a blazing cyan-violet sonic shockwave of THUNDERCLAP that blasts dust and loose stones outward, hurling a Wortmir dwarven guard backwards off his feet! Dark Marvel comic FX. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "kouzlo", "mluvci": "Aspen", "x": 4, "y": 6, "sirka": 46, "ocas": "br", "text": "THUNDERCLAP!!" },
+            { "typ": "sfx", "x": 46, "y": 68, "sirka": 50, "text": "BŘŘŘÁÁÁÁSK!!" }
+          ]
+        },
+        {
+          "id": "p16_4",
+          "obrazek": "panely/p16_4.png",
+          "velikost": "1536x1024",
+          "reference": ["quenthel", "aspen", "vedlejsi"],
+          "prompt": "Mid-battle turning point in the ruined stone watchtower courtyard: Quenthel parries with her twin steel shortswords and knocks the second mind-controlled Wortmir dwarven guard down with a pommel strike while the first lies groaning on the cobblestones; the violet haze fades from the guards' eyes as dust settles. Aspen reloads another dagger beside her. Dark Marvel comic inks. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "rec", "mluvci": "Quenthel", "x": 4, "y": 6, "sirka": 48, "ocas": "br", "text": "Stráže jsou dole! Teď už se nemá za koho schovat!" },
+            { "typ": "rec", "mluvci": "Aspen", "x": 56, "y": 72, "sirka": 40, "ocas": "tl", "text": "POZOR! ZA TEBOU!" }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 17,
+      "typ": "pribeh",
+      "layout": "3row_cinematic",
+      "panely": [
+        {
+          "id": "p17_1",
+          "obrazek": "panely/p17_1.png",
+          "velikost": "1536x1024",
+          "reference": ["dhampirka", "quenthel", "aspen"],
+          "prompt": "Feral horror-action panel in the ruined stone courtyard: the battered, blood-stained pale blonde dhampir girl vaults like a spider over the broken wall with jaws wide open showing long needle-sharp fangs and crimson eyes, slashing wildly at Quenthel and Aspen with unnatural speed! Heavy black ink speed lines, Dark Marvel combat intensity. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "dhampir", "mluvci": "Holčička", "x": 4, "y": 6, "sirka": 44, "ocas": "br", "text": "TU SCHRÁNKU MI NEVEZMETE! JE MOJE!" },
+            { "typ": "sfx", "x": 62, "y": 12, "sirka": 32, "text": "HSSSSSS!!" }
+          ]
+        },
+        {
+          "id": "p17_2",
+          "obrazek": "panely/p17_2.png",
+          "velikost": "1536x1024",
+          "reference": ["dhampirka", "quenthel", "aspen"],
+          "prompt": "Desperate close-quarters struggle: the dhampir girl clings fiercely to Aspen's forearm sinking her fangs in — eerie crimson life-energy wisps curl from the bite visibly closing cuts on her pale cheek as she heals! Right beside them, fierce blonde Quenthel slashes downward with both twin steel shortswords to pry the monster off him. Dark Marvel gritty violence. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "rec", "mluvci": "Aspen", "x": 4, "y": 6, "sirka": 42, "ocas": "br", "text": "ÁÁH! ONA SE TÍM KOUSÁNÍM LÉČÍ!!" },
+            { "typ": "rec", "mluvci": "Quenthel", "x": 52, "y": 70, "sirka": 44, "ocas": "tl", "text": "Tak jí nenecháme čas na další sousto!" }
+          ]
+        },
+        {
+          "id": "p17_3",
+          "obrazek": "panely/p17_3.png",
+          "velikost": "1536x1024",
+          "reference": ["dhampirka", "quenthel", "aspen"],
+          "prompt": "Decisive climactic finish in the sunlit ruined watchtower: Quenthel's twin steel shortswords cross in a sharp gleaming strike synchronized with a burst of silver-violet warlock eldritch energy from Aspen's hand, sending the dhampir girl crashing motionless onto the mossy cobblestones; a few feet away from her limp hand lies the bone-and-iron locked spine reliquary casket glinting on the stone. Exhausted, bruised Quenthel and Aspen stand panting over the battlefield. Dark Marvel dramatic ink finale. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "sfx", "x": 34, "y": 8, "sirka": 32, "text": "PRÁSK—ŠVIH!" },
+            { "typ": "vypravec", "x": 4, "y": 76, "sirka": 54, "text": "VYDRŽELA VÍC NEŽ DESET CHLAPŮ. ALE TENTOKRÁT UŽ NEVSTALA." }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 18,
+      "typ": "pribeh",
+      "layout": "finale_4panel",
+      "panely": [
+        {
+          "id": "p18_1",
+          "obrazek": "panely/p18_1.png",
+          "velikost": "1536x1024",
+          "reference": ["quenthel", "aspen", "styl_lokace"],
+          "prompt": "Breathtaking wide establishing shot at twilight: Quenthel (green cloak) and shorter raven-headed Brother Aspen (moon robe, hood down) walk along the wide stone road approaching WORTMIR, the monumental dwarven capital of Khärghe Zhie — massive robust carved dark-stone buildings fusing Art Deco geometric symmetry with soaring Gothic arches, bronze trim, glowing amber forge chimneys, and warm golden streetlamps against a deep indigo dusk sky. Dark Marvel architectural grandeur. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "vypravec", "x": 3, "y": 5, "sirka": 56, "text": "WORTMIR. HLAVNÍ MĚSTO TRPASLIČÍHO KRÁLOVSTVÍ KHÄRGHE ZHIE." }
+          ]
+        },
+        {
+          "id": "p18_2",
+          "obrazek": "panely/p18_2.png",
+          "velikost": "1024x1024",
+          "reference": ["quenthel", "aspen"],
+          "prompt": "Warm moody interior of a robust stone Art Deco-Gothic dwarven tavern ('U Sedmi korbelů'): carved stone arches, brass chandeliers, seven decorative pewter tankards hanging above the bar. Exhausted, bruised Quenthel and raven-headed Brother Aspen lean at the counter receiving an iron room key from a sturdy bearded dwarven innkeeper. Rich amber firelight, heavy Dark Marvel ink shadows. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "vypravec", "x": 4, "y": 5, "sirka": 56, "text": "HOSTINEC U SEDMI KORBELŮ." },
+            { "typ": "rec", "mluvci": "Quenthel", "x": 36, "y": 72, "sirka": 60, "ocas": "tl", "text": "Pokoj se dvěma postelemi, pevnou závorou... a nic, co zpívá." }
+          ]
+        },
+        {
+          "id": "p18_3",
+          "obrazek": "panely/p18_3.png",
+          "velikost": "1024x1024",
+          "reference": ["dhampirka"],
+          "prompt": "Moody still-life close-up inside the dim stone inn bedroom: illuminated only by a single flickering candle and cold moonlight through a gothic window, the macabre bone-and-dark-iron spine reliquary casket with its mysterious locked keyhole rests wrapped half-open in cloth on a heavy oak table beside Quenthel's shortsword and Aspen's dagger. Deep Dark Marvel mystery atmosphere. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "vypravec", "x": 5, "y": 6, "sirka": 88, "text": "CO JE TA PÁTEŘ ZAČ? PROČ JI TA HOLČIČKA TAK ZOUFALE CHTĚLA?" }
+          ]
+        },
+        {
+          "id": "p18_4",
+          "obrazek": "panely/p18_4.png",
+          "velikost": "1536x1024",
+          "reference": ["quenthel", "aspen"],
+          "prompt": "Quiet poetic Dark Marvel closing panel: high-angle shot inside the dark moonlit stone inn room at Wortmir. On two separate wooden beds, bruised blonde Quenthel (in her tunic, green cloak draped over a chair) and compact raven-headed Brother Aspen (moon robe folded beside him) both lie flat on their backs wide awake in the pale blue moonlight, staring silently up at the shadowed stone ceiling, haunted by the night's tragedy before sleep finally claims them. Deep chiaroscuro, emotional stillness. NO text, NO borders.",
+          "bubliny": [
+            { "typ": "vypravec", "x": 4, "y": 6, "sirka": 58, "text": "A PROČ KVŮLI NÍ MUSELO ZEMŘÍT TOLIK LIDÍ? DLOUHO KOUKALI DO STROPU, NEŽ KONEČNĚ USNULI." },
+            { "typ": "titulek", "x": 54, "y": 76, "sirka": 43, "text": "KONEC 1. DÍLU • POKRAČOVÁNÍ PŘÍŠTĚ" }
+          ]
+        }
+      ]
+    }
+  ]
+}

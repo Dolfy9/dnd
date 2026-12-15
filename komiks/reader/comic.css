@@ -1,0 +1,462 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Cinzel:wght@700;900&display=swap');
+
+:root {
+  --page-bg: #090a0e;
+  --ink: #0a0b0f;
+  --gold: #d4a24c;
+  --crimson: #b8202a;
+  --arcane: #a88bff;
+  --bubble-bg: #f8f5ec;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.comic-page {
+  width: 1600px;
+  height: 2400px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(36, 48, 72, 0.25), transparent 55%),
+    var(--page-bg);
+  position: relative;
+  overflow: hidden;
+  padding: 44px 44px 58px 44px;
+  font-family: 'Barlow Condensed', 'Liberation Sans Narrow', sans-serif;
+  color: #f4f1ea;
+}
+
+.comic-page.page-cover {
+  padding: 0;
+}
+
+/* ---------- GRID LAYOUTS ---------- */
+.page-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  gap: 18px;
+}
+
+.layout-cover {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+
+.layout-top_wide_bottom_2col {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 44fr 56fr;
+}
+.layout-top_wide_bottom_2col .panel:nth-child(1) {
+  grid-column: 1 / -1;
+}
+
+.layout-top_2col_bottom_wide {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 56fr 44fr;
+}
+.layout-top_2col_bottom_wide .panel:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+.layout-3row_cinematic {
+  grid-template-columns: 1fr;
+  grid-template-rows: 32fr 34fr 34fr;
+}
+
+.layout-2x2_asymmetric {
+  grid-template-columns: 58fr 42fr;
+  grid-template-rows: 48fr 52fr;
+}
+.layout-2x2_asymmetric .panel:nth-child(3) {
+  grid-column: 1;
+}
+.layout-2x2_asymmetric .panel:nth-child(4) {
+  grid-column: 2;
+}
+/* Make row 2 invert cleanly via sub-grid wrapper */
+.layout-2x2_asymmetric {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.layout-2x2_asymmetric .row-top {
+  display: grid;
+  grid-template-columns: 58fr 42fr;
+  gap: 18px;
+  flex: 49;
+  min-height: 0;
+}
+.layout-2x2_asymmetric .row-bot {
+  display: grid;
+  grid-template-columns: 42fr 58fr;
+  gap: 18px;
+  flex: 51;
+  min-height: 0;
+}
+
+.layout-splash_top_wide_bottom {
+  grid-template-columns: 1fr;
+  grid-template-rows: 66fr 34fr;
+}
+
+.layout-finale_4panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.layout-finale_4panel .row-top {
+  flex: 35;
+  min-height: 0;
+  display: grid;
+}
+.layout-finale_4panel .row-mid {
+  flex: 31;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.layout-finale_4panel .row-bot {
+  flex: 34;
+  min-height: 0;
+  display: grid;
+}
+
+/* ---------- PANEL FRAME ---------- */
+.panel {
+  position: relative;
+  overflow: hidden;
+  border: 4px solid #e9e4d8;
+  box-shadow:
+    inset 0 0 0 3px #090a0e,
+    0 10px 28px rgba(0, 0, 0, 0.72);
+  background: #11131a;
+}
+
+.page-cover .panel {
+  border: none;
+  box-shadow: none;
+}
+
+.panel > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Subtle inner vignette on panels for cohesive dark-Marvel ink depth */
+.panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.42);
+  pointer-events: none;
+}
+
+/* ---------- COVER OVERLAY ---------- */
+.cover-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 46px 52px 44px 52px;
+  background:
+    linear-gradient(to bottom, rgba(6, 8, 14, 0.88) 0%, rgba(6, 8, 14, 0.45) 18%, transparent 32%),
+    linear-gradient(to top, rgba(6, 8, 14, 0.92) 0%, rgba(6, 8, 14, 0.55) 13%, transparent 25%);
+}
+
+.cover-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.cover-issue-box {
+  width: 162px;
+  border: 4px solid #f4efe3;
+  background: rgba(11, 13, 20, 0.92);
+  box-shadow: 6px 6px 0 #000;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.cover-issue-brand {
+  background: var(--crimson);
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: 3px;
+  padding: 6px 4px;
+  border-bottom: 3px solid #f4efe3;
+}
+
+.cover-issue-num {
+  font-family: 'Bangers', sans-serif;
+  font-size: 74px;
+  line-height: 1.02;
+  color: #f4efe3;
+  padding: 6px 0 2px;
+  letter-spacing: 2px;
+}
+
+.cover-issue-sub {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--gold);
+  padding-bottom: 8px;
+}
+
+.cover-masthead {
+  flex: 1;
+  text-align: center;
+}
+
+.cover-series {
+  font-family: 'Cinzel', serif;
+  font-weight: 900;
+  font-size: 112px;
+  line-height: 0.96;
+  letter-spacing: 5px;
+  color: #f6f0e1;
+  text-shadow:
+    0 5px 0 #1c070a,
+    0 10px 26px rgba(0, 0, 0, 0.95),
+    0 0 36px rgba(184, 32, 42, 0.55);
+  border-bottom: 4px solid var(--crimson);
+  padding-bottom: 12px;
+  display: inline-block;
+}
+
+.cover-bottom {
+  text-align: center;
+}
+
+.cover-episode-title {
+  display: inline-block;
+  font-family: 'Bangers', sans-serif;
+  font-size: 74px;
+  letter-spacing: 4px;
+  color: #f7f1e3;
+  background: linear-gradient(90deg, rgba(14, 16, 24, 0.92), rgba(140, 22, 32, 0.92), rgba(14, 16, 24, 0.92));
+  border-top: 3px solid var(--gold);
+  border-bottom: 3px solid var(--gold);
+  padding: 10px 44px;
+  text-shadow: 4px 4px 0 #090a0e;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
+}
+
+.cover-footer {
+  margin-top: 16px;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: var(--gold);
+  text-shadow: 0 2px 8px #000;
+}
+
+/* ---------- BUBBLES, CAPTIONS, SFX ---------- */
+.bubble {
+  position: absolute;
+  z-index: 10;
+  line-height: 1.16;
+  letter-spacing: 0.3px;
+  word-wrap: break-word;
+}
+
+/* Standard speech bubble */
+.bubble-rec {
+  background: var(--bubble-bg);
+  color: #101218;
+  border: 3.5px solid #0a0b0f;
+  border-radius: 26px;
+  padding: 15px 22px;
+  font-size: 27px;
+  font-weight: 700;
+  text-transform: uppercase;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.72);
+}
+
+/* Whisper bubble */
+.bubble-sepot {
+  background: rgba(232, 239, 246, 0.94);
+  color: #1c2430;
+  border: 3px dashed #243044;
+  border-radius: 24px;
+  padding: 14px 20px;
+  font-size: 25px;
+  font-weight: 700;
+  font-style: italic;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
+}
+
+/* Thought bubble */
+.bubble-myslenka {
+  background: #f2f4f8;
+  color: #141926;
+  border: 3.5px solid #0e121c;
+  border-radius: 34px;
+  padding: 15px 22px;
+  font-size: 26px;
+  font-weight: 700;
+  font-style: italic;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.65);
+}
+
+/* Haunting singing bubble */
+.bubble-zpev {
+  background: linear-gradient(135deg, rgba(226, 238, 248, 0.94), rgba(196, 214, 232, 0.94));
+  color: #0e1624;
+  border: 3px solid #2b4466;
+  border-radius: 30px 12px 30px 12px;
+  padding: 15px 24px;
+  font-size: 27px;
+  font-weight: 700;
+  font-style: italic;
+  box-shadow:
+    0 0 18px rgba(130, 175, 220, 0.45),
+    4px 4px 0 rgba(0, 0, 0, 0.7);
+}
+
+/* Dhampir monstrous / mind-control bubble */
+.bubble-dhampir {
+  background: linear-gradient(145deg, #1a0c12, #0d070a);
+  color: #f7dce0;
+  border: 3.5px solid #c92634;
+  border-radius: 8px 22px 8px 22px;
+  padding: 16px 22px;
+  font-size: 27px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  text-shadow: 0 0 10px rgba(201, 38, 52, 0.65);
+  box-shadow:
+    0 0 22px rgba(184, 32, 42, 0.55),
+    5px 5px 0 #000;
+}
+
+/* Spell / Arcane bubble */
+.bubble-kouzlo {
+  background: linear-gradient(135deg, #17132c, #241b44);
+  color: #efe9ff;
+  border: 3.5px solid var(--arcane);
+  border-radius: 16px;
+  padding: 15px 22px;
+  font-size: 27px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  text-shadow: 0 0 12px rgba(168, 139, 255, 0.8);
+  box-shadow:
+    0 0 22px rgba(138, 102, 255, 0.55),
+    5px 5px 0 #000;
+}
+
+/* Narration caption box (classic Dark Marvel) */
+.bubble-vypravec {
+  background: linear-gradient(180deg, rgba(16, 19, 28, 0.95), rgba(10, 12, 18, 0.96));
+  color: #f3ead6;
+  border: 3px solid var(--gold);
+  border-left: 8px solid var(--gold);
+  padding: 13px 18px;
+  font-size: 25px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.8);
+}
+
+/* Closing / Chapter title banner */
+.bubble-titulek {
+  background: linear-gradient(90deg, #16090c, #7e151e, #16090c);
+  color: #f8efd8;
+  border: 3px solid var(--gold);
+  padding: 14px 24px;
+  font-family: 'Bangers', sans-serif;
+  font-size: 36px;
+  letter-spacing: 3px;
+  text-align: center;
+  box-shadow: 6px 6px 0 #000;
+}
+
+/* Comic SFX */
+.bubble-sfx {
+  font-family: 'Bangers', sans-serif;
+  font-size: 62px;
+  line-height: 0.95;
+  letter-spacing: 3px;
+  color: #ffcf54;
+  -webkit-text-stroke: 3.5px #090a0e;
+  text-shadow:
+    5px 5px 0 #9e1722,
+    8px 8px 18px rgba(0, 0, 0, 0.9);
+  transform: rotate(-7deg);
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Speech bubble directional tails */
+.tail {
+  position: absolute;
+  width: 24px;
+  height: 22px;
+  pointer-events: none;
+}
+.tail-bl { bottom: -19px; left: 26px; }
+.tail-br { bottom: -19px; right: 26px; transform: scaleX(-1); }
+.tail-tl { top: -19px; left: 26px; transform: scaleY(-1); }
+.tail-tr { top: -19px; right: 26px; transform: scale(-1, -1); }
+.tail-t  { top: -19px; left: 50%; margin-left: -12px; transform: scaleY(-1); }
+.tail-b  { bottom: -19px; left: 50%; margin-left: -12px; }
+
+/* Thought dots */
+.thought-dots {
+  position: absolute;
+  bottom: -24px;
+  left: 28px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.thought-dots span {
+  display: block;
+  background: #f2f4f8;
+  border: 2.5px solid #0e121c;
+  border-radius: 50%;
+}
+.thought-dots span:nth-child(1) { width: 14px; height: 14px; }
+.thought-dots span:nth-child(2) { width: 9px; height: 9px; margin-top: 8px; }
+
+/* ---------- PAGE FOOTER ---------- */
+.page-footer {
+  position: absolute;
+  bottom: 14px;
+  left: 44px;
+  right: 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: rgba(212, 162, 76, 0.72);
+  text-transform: uppercase;
+}
+
+.page-num-badge {
+  background: #141722;
+  border: 2px solid rgba(212, 162, 76, 0.65);
+  color: #f3ead6;
+  padding: 2px 14px;
+  font-size: 21px;
+  letter-spacing: 2px;
+}

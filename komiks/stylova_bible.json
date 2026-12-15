@@ -1,0 +1,36 @@
+{
+  "serie": "Zlomená pečeť",
+  "svet": "Montelien (D&D 5e)",
+  "art_direction": {
+    "styl": "Dark Marvel graphic novel / modern dark superhero-fantasy comic book illustration (inspired by Moon Knight, Daredevil, Blade, and Mike Mignola / Alex Maleev / Greg Capullo dark ink aesthetics).",
+    "master_prompt_prefix": "Dark Marvel comic book illustration, gritty modern graphic novel art style, bold dynamic black ink linework, heavy dramatic chiaroscuro shadows, expressive crosshatching, moody atmospheric color grading with deep indigo-slate shadows, cold moonlit highlights, warm amber torchlight, and stark crimson accents. Realistic heroic comic book anatomy and consistent character proportions. Cinematic camera framing. ABSOLUTELY NO text, NO speech bubbles, NO captions, NO watermarks, NO borders, NO panel frames inside the artwork.",
+    "barevna_paleta": {
+      "stiny": "#090a0e",
+      "bourkova_modra": "#162233",
+      "mesicni_stribro": "#c8d8e8",
+      "krev_karma": "#a61c24",
+      "ohen_jantar": "#e38b29",
+      "lesni_zelena": "#2b4d36",
+      "wortmir_zlato": "#d4a24c"
+    },
+    "strankovy_format": {
+      "sirka_px": 1600,
+      "vyska_px": 2400,
+      "pomer": "2:3 (standard US comic book)",
+      "pozadi_stranky": "#090a0e",
+      "okraj_px": 44,
+      "mezera_px": 18
+    },
+    "typografie": {
+      "titulky_sfx": "Bangers",
+      "bubliny": "Barlow Condensed",
+      "vypravec": "Barlow Condensed",
+      "jazyk": "cs-CZ (plná česká diakritika)"
+    }
+  },
+  "konzistence_pravidla": [
+    "Každý panel s postavou MUSÍ v input_image_paths obsahovat příslušný kanonický referenční list z komiks/reference/.",
+    "Všechny texty, bubliny, vypravěčské rámečky a SFX se skládají vektorově v komiksovém rendereru — nikdy se negenerují jako text uvnitř AI ilustrace.",
+    "Každý nový díl přidej do komiks/dily/XX_nazev_dilu/scenar.json a zaregistruj v komiks/dily/index.json."
+  ]
+}

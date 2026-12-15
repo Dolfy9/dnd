@@ -1,0 +1,15 @@
+{
+  "serie": "Zlomená pečeť",
+  "podtitul": "Temný komiks ze světa Montelien",
+  "dily": [
+    {
+      "id": "01_boure_na_jezeru_amir",
+      "cislo": 1,
+      "nazev": "Bouře na jezeru Amir",
+      "stran": 18,
+      "scenar": "dily/01_boure_na_jezeru_amir/scenar.json",
+      "obalka": "dily/01_boure_na_jezeru_amir/stranky/strana_01.png",
+      "pdf": "dily/01_boure_na_jezeru_amir/export/Zlomena_pecet_01_Boure_na_jezeru_Amir.pdf"
+    }
+  ]
+}
