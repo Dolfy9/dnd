@@ -56,6 +56,26 @@
       "jmeno": "Stylová reference, loď na jezeře Amir a Wortmir",
       "reference_img": "komiks/reference/ref_styl_lokace.png",
       "popis_en": "Dark Marvel graphic novel environment style guide: heavy black ink shadows, dramatic stormy skies, large wooden merchant sailing ship on dark Lake Amir, ruined mossy stone coastal watchtower, and Wortmir — a monumental dwarven fortress-city of robust dark carved stone in Art Deco-Gothic architecture with soaring geometric arches, glowing amber forge chimneys, and warm tavern windows."
+    },
+    "wren": {
+      "jmeno": "Wren",
+      "titul": "Černá Dragonborn Druidka",
+      "reference_img": "komiks/reference/ref_wren.png",
+      "vyska_cm": 184,
+      "vyska_pomer": "184 cm (tall regal Black Dragonborn druid — slightly taller than 175 cm Quenthel, towering 74 cm above 110 cm Aspen!)",
+      "popis_en": "Wren, a TALL (184 cm) female Black Dragonborn Druid (descendant of acid black dragons — lore background), sleek matte charcoal-black scales, swept-back dark draconic horns, golden-amber eyes, LONG FLOWING BLACK HAIR, wearing a long BLACK CLOAK WITH INTRICATE GOLD EMBROIDERY AND GOLD TRIM over dark leather-and-scale armor, carrying a gnarled wooden DRUIDIC STAFF crowned with glowing emerald-gold vine runes and amber crystal."
+    },
+    "lineup_ep2": {
+      "jmeno": "Výškový lineup 2. dílu (184 / 175 / 110 / 105 cm)",
+      "titul": "Závazné měřítko proporcí 2. dílu",
+      "reference_img": "komiks/reference/ref_lineup_ep2.png",
+      "popis_en": "Strict height comparison chart: Wren 184cm > Quenthel 175cm (normal rounded human ears) > Brother Aspen 110cm > Goblin Archdruid 105cm."
+    },
+    "ep2_npc": {
+      "jmeno": "NPC 2. dílu (Arkanik, Kultista s krvavým bičem, Arcidruid)",
+      "titul": "Postavy Woromirského lesa a Wortmiru",
+      "reference_img": "komiks/reference/ref_ep2_npc.png",
+      "popis_en": "Human Arcanist in navy-and-gold robes with spectacles; gaunt pale Blood-Whip Cultist in tattered crimson-and-black robes with dark under-eye circles, glowing blood whip, and telekinetic violet-smoking daggers; elderly Goblin Archdruid in ancient simple robes with sparse grey hair and huge protruding mutton-chop sideburns with NO full beard."
     }
   }
 }

@@ -317,6 +317,7 @@
   <header>
     <h1>ZLOMENÁ PEČEŤ — EDITOR SCÉNÁŘE &amp; STORYBOARDU</h1>
     <div class="top-actions">
+      <select id="epSelect" style="width:auto;min-width:210px;background:#161b26;color:var(--gold);border:1px solid var(--gold);border-radius:6px;padding:6px 10px;font-weight:700;cursor:pointer;"></select>
       <span class="stat-pill" id="statsPill">Načítám…</span>
       <button id="langCs" class="active">NÁHLED CZ</button>
       <button id="langEn">NÁHLED EN</button>
@@ -345,7 +346,7 @@
   <div class="toast" id="toast">Uloženo do scenar.json</div>
 
 <script>
-const EP = '01_boure_na_jezeru_amir';
+let EP = new URLSearchParams(location.search).get('ep') || '01_boure_na_jezeru_amir';
 const LAYOUTS = [
   ['cover', 'Obálka (cover)'],
   ['top_wide_bottom_3panel', 'Horní široký + levý vysoký + 2 detaily vpravo (4 panely)'],
@@ -790,7 +791,11 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-(async () => {
+async function loadEpisode(epId) {
+  EP = epId;
+  currentPageIdx = 0;
+  dirtyPages.clear();
+  apiAvailable = true;
   let res = await fetch(`/api/scenar?ep=${EP}`);
   if (!res.ok) {
     apiAvailable = false;
@@ -799,6 +804,24 @@ window.addEventListener('keydown', (e) => {
   }
   scenar = await res.json();
   renderAll();
+}
+
+(async () => {
+  try {
+    const idxRes = await fetch('../dily/index.json?v=' + Date.now());
+    const idx = await idxRes.json();
+    const sel = document.getElementById('epSelect');
+    sel.innerHTML = '';
+    for (const d of idx.dily) {
+      const opt = document.createElement('option');
+      opt.value = d.id;
+      opt.textContent = `#${d.cislo} — ${d.nazev}`;
+      if (d.id === EP) opt.selected = true;
+      sel.appendChild(opt);
+    }
+    sel.onchange = () => loadEpisode(sel.value);
+  } catch (e) {}
+  await loadEpisode(EP);
 })();
 </script>
 </body>

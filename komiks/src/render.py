@@ -218,7 +218,7 @@ def render_page_html(page: dict, scenar: dict, episode_dir: Path, lang: str = "c
           <div class="cover-top">
             <div class="cover-issue-box">
               <div class="cover-issue-brand">MONTELIEN</div>
-              <div class="cover-issue-num">{html.escape(meta.get('cislo', '#1'))}</div>
+              <div class="cover-issue-num">{html.escape(meta.get('cislo', f"#{scenar['cislo_dilu']}"))}</div>
               <div class="cover-issue-sub">{issue_label}</div>
             </div>
             <div class="cover-masthead">
@@ -345,7 +345,8 @@ def render_episode(episode: str = "01_boure_na_jezeru_amir", lang: str = "cs", o
         )
     else:
         suffix = "" if lang == "cs" else "_EN"
-        pdf_name = f"Zlomena_pecet_{scenar['cislo_dilu']:02d}_Boure_na_jezeru_Amir{suffix}.pdf"
+        slug = scenar.get("pdf_slug") or ("Boure_na_jezeru_Amir" if scenar["cislo_dilu"] == 1 else episode)
+        pdf_name = f"Zlomena_pecet_{scenar['cislo_dilu']:02d}_{slug}{suffix}.pdf"
         out_pdf = export_dir / pdf_name
         build_pdf(rendered_pngs, out_pdf)
         pdf_built = True
