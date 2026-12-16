@@ -1,0 +1,1928 @@
+{
+  "serie": "Zlomená pečeť",
+  "serie_en": "The Broken Seal",
+  "dil": "Kult Měsíce a Hlubiny pod horou",
+  "dil_en": "Order of the Moon & Depths Beneath the Mountain",
+  "nazev_dilu": "Kult Měsíce a Hlubiny pod horou",
+  "nazev_dilu_en": "Order of the Moon & Depths Beneath the Mountain",
+  "pdf_slug": "Kult_Mesice_a_Hlubiny_pod_horou",
+  "cislo_dilu": 3,
+  "pocet_stran": 20,
+  "stranky": [
+    {
+      "cislo": 1,
+      "layout": "cover",
+      "denni_doba": "noc",
+      "obalka_meta": {
+        "serie": "Zlomená pečeť",
+        "serie_en": "The Broken Seal",
+        "podtitul": "Kult Měsíce a Hlubiny pod horou",
+        "podtitul_en": "Order of the Moon & Depths Beneath the Mountain",
+        "cislo": "#3",
+        "paticka": "MONTELIEN • DARK FANTASY KOMIKS",
+        "paticka_en": "MONTELIEN • DARK FANTASY COMIC"
+      },
+      "panely": [
+        {
+          "id": "p01_1",
+          "obrazek": "panely/p01_1.png",
+          "velikost": "1024x1536",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen",
+            "ep3_npc"
+          ],
+          "prompt": "EPIC COLLECTOR ISSUE #3 DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). KEEP TOP 22% PURE DARK INDIGO MOUNTAIN NIGHT SKY & CAVERN CEILING WITH ZERO FACES (for cover masthead!). UPPER-MIDDLE (25%-48%): inside a torchlit subterranean dwarven mine cavern, the imposing NORTHERN MONTELIEN PIRATE CAPTAIN (fur-trimmed naval greatcoat, scarred jaw) aims his glowing-muzzle 4-shot revolving drum rifle while brandishing his curved steel scimitar, with a monstrous giant cave spider descending on silk threads behind him! LOWER FOREGROUND (heroic triangle, strict heights): tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) channeling glowing emerald-gold runes; tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor) lunging dynamically with ONE compact 45cm short sword; and TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) gripping curved daggers with violet sparks! NO text, NO logos, NO dwarf bartender, NO old woman.",
+          "bubliny": []
+        }
+      ],
+      "typ": "obalka"
+    },
+    {
+      "cislo": 2,
+      "layout": "angled_3row",
+      "denni_doba": "noc",
+      "panely": [
+        {
+          "id": "p02_1",
+          "obrazek": "panely/p02_1.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "aspen"
+          ],
+          "prompt": "CRISP DARK MARVEL COMIC BOOK ART matching Issue #1-#2 style (clean bold black ink lineart, vivid graphic cel shading, sharp dramatic lighting — NOT murky sepia crosshatching, NO text, NO borders). Tense moonlit campfire night panel: TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) cautiously tosses thick strips of salted travel meat toward ONE TRULY COLOSSAL GIGANTIC MASTIFF (WARHORSE-TOWERING — over 2.2 meters tall at the shoulder, head as big as Aspen's entire torso, massive blocky skull, heavy drooping jowls, brindle-black coat!) flanked by TWO ENORMOUS BEAR-SIZED DIRE WOLVES emerging from the dark pines!",
+          "bubliny": [
+            {
+              "typ": "vypravec",
+              "mluvci": "",
+              "x": 4,
+              "y": 5,
+              "max_w": 42,
+              "ocas": "none",
+              "text_en": "NIGHT WATCH — ON THE MOUNTAIN ROAD...",
+              "text_cs": "NOČNÍ HLÍDKA — NA HORSKÉ CESTĚ..."
+            },
+            {
+              "typ": "sepot",
+              "mluvci": "Aspen",
+              "x": 52,
+              "y": 70,
+              "max_w": 42,
+              "ocas": "tl",
+              "text_en": "Easy, big boys... dried venison beats scrawny raven every time.",
+              "text_cs": "Klid, chlapci... sušená zvěřina je určitě lepší než vyhublá vrána."
+            }
+          ]
+        },
+        {
+          "id": "p02_2",
+          "obrazek": "panely/p02_2.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "CRISP DARK MARVEL COMIC BOOK ART matching Issue #1-#2 style (clean bold black ink lineart, vivid graphic cel shading, sharp dramatic lighting — NOT murky sepia crosshatching, NO text, NO borders). Tense comedic night-camp panel: in background left, the COLOSSAL WARHORSE-SIZED GIGANTIC MASTIFF (towering taller than a horse!) and two enormous bear-sized dire wolves crunch meat at the edge of firelight while tiny TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) tiptoes backward waking tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR, normal rounded human ears, dark green cloak, leather armor) and tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff).",
+          "bubliny": [
+            {
+              "typ": "sepot",
+              "mluvci": "Aspen",
+              "x": 6,
+              "y": 8,
+              "max_w": 44,
+              "ocas": "br",
+              "text_en": "Wren. Quenthel. Wake up slowly. We have three gigantic dinner guests.",
+              "text_cs": "Wren. Quenthel. Vstávejte pomalu. Máme tu tři gigantické hosty na večeři."
+            },
+            {
+              "typ": "sepot",
+              "mluvci": "Quenthel",
+              "x": 54,
+              "y": 70,
+              "max_w": 40,
+              "ocas": "tl",
+              "text_en": "Tell me you did NOT feed them my jerky.",
+              "text_cs": "Řekni mi, že jsi jim nedal MOJE sušené maso."
+            }
+          ]
+        },
+        {
+          "id": "p02_3",
+          "obrazek": "panely/p02_3.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren"
+          ],
+          "prompt": "CRISP DARK MARVEL COMIC BOOK ART matching Issue #1-#2 style (clean bold black ink lineart, vivid graphic cel shading, sharp dramatic lighting — NOT murky sepia crosshatching, NO text, NO borders). Magical atmospheric night panel: tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) (184 cm tall) stands facing the TRULY COLOSSAL GIGANTIC MASTIFF — even standing upright, Wren only reaches the towering 2.3-meter Mastiff's massive chest/neck as its colossal blocky head lowers down to meet her emerald-gold druidic whispers while two enormous bear-sized dire wolves sit beside it!",
+          "bubliny": [
+            {
+              "typ": "kouzlo",
+              "mluvci": "Wren",
+              "x": 6,
+              "y": 8,
+              "max_w": 44,
+              "ocas": "br",
+              "text_en": "Easy, noble hound. Is there a camp or settlement near here?",
+              "text_cs": "Klid, vznešený pse. Je tu někde poblíž tábor nebo osada?"
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Obří mastif",
+              "x": 54,
+              "y": 68,
+              "max_w": 40,
+              "ocas": "tl",
+              "text_en": "...More meat first. Then we talk.",
+              "text_cs": "...Nejdřív víc masa. Pak si promluvíme."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 3,
+      "layout": "top_wide_bottom_2col_angled",
+      "denni_doba": "mlhave_rano",
+      "panely": [
+        {
+          "id": "p03_1",
+          "obrazek": "panely/p03_1.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen",
+            "ep4_npc"
+          ],
+          "prompt": "CRISP DARK MARVEL COMIC BOOK ART matching Issue #1-#2 style (clean bold black ink lineart, vivid graphic cel shading, sharp dramatic lighting — NOT murky sepia crosshatching, NO text, NO borders). Atmospheric misty-dawn travel wide panel: leading the way through ancient pines and misty marshland swamps are the COLOSSAL GIGANTIC MASTIFF (visibly MUCH LARGER than the two riding horses behind it!) and two enormous bear-sized dire wolves; behind them walk tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff), tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR, normal rounded human ears, dark green cloak, leather armor), and TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) leading their two saddled riding horses toward the small mountain village under steep cliffs! NO spider, NO bird.",
+          "bubliny": [
+            {
+              "typ": "vypravec",
+              "mluvci": "",
+              "x": 4,
+              "y": 5,
+              "max_w": 48,
+              "ocas": "none",
+              "text_en": "ONE EXTRA SACK OF MEAT LATER — THROUGH FOREST AND MARSH...",
+              "text_cs": "O PYTEL MASA POZDĚJI — SKRZ LES A MOČÁLY..."
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 54,
+              "y": 70,
+              "max_w": 42,
+              "ocas": "tl",
+              "text_en": "A village right under the cliffs. Our map actually worked.",
+              "text_cs": "Vesnice přímo pod skalami. Ta mapa vážně seděla."
+            }
+          ]
+        },
+        {
+          "id": "p03_2",
+          "obrazek": "panely/p03_2.png",
+          "velikost": "1024x1536",
+          "stav": "ponechat",
+          "reference": [
+            "wren"
+          ],
+          "prompt": "CRISP DARK MARVEL COMIC BOOK ART matching Issue #1-#2 style (clean bold black ink lineart, vivid graphic cel shading, sharp dramatic lighting — NOT murky sepia crosshatching, NO text, NO borders). Heartwarming comedic vertical close-up panel: tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) (184 cm) has to REACH UP to scratch behind the huge floppy ear of the COLOSSAL WARHORSE-SIZED GIGANTIC MASTIFF (its massive blocky head alone is larger than Wren's torso!) — the giant hound grins blissfully with tongue lolling out, drenching Wren's black-and-gold sleeve in a huge comedic string of drool!",
+          "bubliny": [
+            {
+              "typ": "rec",
+              "mluvci": "Wren",
+              "x": 8,
+              "y": 8,
+              "max_w": 80,
+              "ocas": "br",
+              "text_en": "Good boy. Thank you for guiding us.",
+              "text_cs": "Hodný kluk. Díky, žes nás dovedl."
+            },
+            {
+              "typ": "sfx",
+              "mluvci": "",
+              "x": 52,
+              "y": 74,
+              "max_w": 38,
+              "ocas": "none",
+              "text_en": "SLUUURP-DROOL!",
+              "text_cs": "SLINT-MLASK!"
+            }
+          ]
+        },
+        {
+          "id": "p03_3",
+          "obrazek": "panely/p03_3.png",
+          "velikost": "1024x1536",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "CRISP DARK MARVEL COMIC BOOK ART matching Issue #1-#2 style (clean bold black ink lineart, vivid graphic cel shading, sharp dramatic lighting — NOT murky sepia crosshatching, NO text, NO borders). Atmospheric vertical farewell panel: the colossal warhorse-sized gigantic mastiff and two huge dire wolves trot happily back into the misty pines while tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) wipes massive slobber off her draconic sleeve, tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR, normal rounded human ears, dark green cloak, leather armor) smirks, and TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) shakes his head.",
+          "bubliny": [
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 8,
+              "y": 8,
+              "max_w": 82,
+              "ocas": "br",
+              "text_en": "We just bribed apex predators with dinner and got free navigation.",
+              "text_cs": "Právě jsme uplatili vrcholové predátory večeří a dostali navigaci zdarma."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 4,
+      "layout": "top_wide_bottom_2col_angled",
+      "denni_doba": "zatazeny_den",
+      "panely": [
+        {
+          "id": "p04_1",
+          "obrazek": "panely/p04_1.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "ep4_npc"
+          ],
+          "prompt": "AUTHENTIC HAND-INKED DARK MARVEL GRAPHIC NOVEL ART (Alex Maleev / Mike Mignola / Jim Lee style): bold expressive black brush-ink shadows, heavy chiaroscuro, dramatic comic-book camera framing, distinct unique weathered hand-drawn faces (NEVER generic cloned smooth AI faces, NEVER cartoonish exaggerated expressions!), muted earthy palette with crisp rim-lighting, NO text, NO speech bubbles, NO borders. Cinematic realistic graphic-novel panel on a windswept golden-grass rocky plain under wide dramatic clouds: TWO REALISTIC SADDLED RIDING HORSES (one chestnut bay, one dapple-grey — 100% NATURAL ANATOMICAL REAL HORSES, NOT cartoonish, NO human eyebrows!) stand tied by leather reins to ONE DISTINCTIVE LONE GNARLED TWISTED STUNTED TREE WITH A SCRAGGLY SCRUB BUSH AT ITS BASE — both horses visibly bored and miserable with natural realistic body language (ears pinned back, heads hanging low, weary sideways glances at the sad little bush).",
+          "bubliny": [
+            {
+              "typ": "myslenka",
+              "mluvci": "Kůň",
+              "x": 8,
+              "y": 6,
+              "max_w": 42,
+              "ocas": "br",
+              "text_en": "Oh yes. Totally invisible behind this one twig. Brilliant plan.",
+              "text_cs": "Ale jistě. Za touhle jednou větvičkou jsme úplně neviditelní. Geniální plán."
+            },
+            {
+              "typ": "myslenka",
+              "mluvci": "Druhý kůň",
+              "x": 54,
+              "y": 68,
+              "max_w": 40,
+              "ocas": "tl",
+              "text_en": "I miss the bandits. At least they had oats.",
+              "text_cs": "Chybí mi ti banditi. Ti měli aspoň oves."
+            }
+          ]
+        },
+        {
+          "id": "p04_2",
+          "obrazek": "panely/p04_2.png",
+          "velikost": "1024x1536",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Vertical scouting panel from a rocky ridge overlooking a small cozy stone-and-timber DWARVEN MOUNTAIN VILLAGE nestled right below a steep dramatic wall of towering grey alpine mountains: tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor), tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff), and TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) crouch observing the peaceful village chimneys and stout dwarves chopping wood — ZERO sign of bandits.",
+          "bubliny": [
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 8,
+              "y": 8,
+              "max_w": 82,
+              "ocas": "br",
+              "text_en": "Just a quiet dwarven village under the peaks. Not a single bandit in sight.",
+              "text_cs": "Jen klidná trpasličí vesnice pod horami. Po banditech ani stopy."
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Wren",
+              "x": 10,
+              "y": 74,
+              "max_w": 80,
+              "ocas": "tr",
+              "text_en": "Then we ask inside. Someone here knows where that wagon went.",
+              "text_cs": "Tak se zeptáme uvnitř. Někdo tady musí vědět, kam zmizel ten vůz."
+            }
+          ]
+        },
+        {
+          "id": "p04_3",
+          "obrazek": "panely/p04_3.png",
+          "velikost": "1024x1536",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "AUTHENTIC HAND-INKED DARK MARVEL GRAPHIC NOVEL ART (Alex Maleev / Mike Mignola / Jim Lee style): bold expressive black brush-ink shadows, heavy chiaroscuro, dramatic comic-book camera framing, distinct unique weathered hand-drawn faces (NEVER generic cloned smooth AI faces, NEVER cartoonish exaggerated expressions!), muted earthy palette with crisp rim-lighting, NO text, NO speech bubbles, NO borders. Artistic over-the-shoulder wide comic panel entering the small stone-and-timber dwarven mountain village beneath towering cliffs: framed from behind tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair, black cloak with gold embroidery, gnarled druid staff), tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR, normal rounded human ears, dark green cloak, leather armor), and TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) walking down the muddy lane — along the stone porches, 3 DISTINCT, UNIQUE, WEATHERED HAND-DRAWN DWARVEN VILLAGERS (an old scarred one-eyed stonecutter, a gaunt soot-smudged dwarven blacksmith woman, a silent hooded elder — EVERY face completely different, gritty & unsmiling, ZERO cloned AI faces) eye the strange outsiders suspiciously from deep porch shadows.",
+          "bubliny": [
+            {
+              "typ": "sepot",
+              "mluvci": "Aspen",
+              "x": 8,
+              "y": 8,
+              "max_w": 82,
+              "ocas": "br",
+              "text_en": "Smile and wave. I do not think they get many black dragons and talking ravens here.",
+              "text_cs": "Úsměv a mávat. Myslím, že černé draky a mluvící vrány tu moc často nevídají."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 5,
+      "layout": "angled_3row",
+      "denni_doba": "zatazeny_den",
+      "panely": [
+        {
+          "id": "p05_1",
+          "obrazek": "panely/p05_1.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen",
+            "ep3_npc"
+          ],
+          "prompt": "AUTHENTIC HAND-INKED DARK MARVEL GRAPHIC NOVEL ART (Alex Maleev / Mike Mignola / Jim Lee style): bold expressive black brush-ink shadows, heavy chiaroscuro, dramatic comic-book camera framing, distinct unique weathered hand-drawn faces (NEVER generic cloned smooth AI faces, NEVER cartoonish exaggerated expressions!), muted earthy palette with crisp rim-lighting, NO text, NO speech bubbles, NO borders. Moody low-angle chiaroscuro interior of the quiet early-morning dwarven tavern, shafts of dusty morning light cutting through leaded windows: tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair, black cloak with gold embroidery, gnarled druid staff), tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR, normal rounded human ears, dark green cloak, leather armor), and TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) step inside toward the scarred oak bar where the balding red-braided-mustache DWARF TAVERNKEEPER (NO full beard, cheek scar, leather apron) polishes a pewter tankard in deep shadow; only TWO completely distinct weathered dwarves sit scattered in the dim room (one slumped asleep at a sunlit window table, one grim scarred old miner nursing his mug in silhouette).",
+          "bubliny": [
+            {
+              "typ": "rec",
+              "mluvci": "Hostinský",
+              "x": 54,
+              "y": 8,
+              "max_w": 42,
+              "ocas": "bl",
+              "text_en": "Early for outsiders. What brings a dragon, a ranger, and a... crow to my taproom?",
+              "text_cs": "Brzo na cizince. Co přivádí draka, hraničářku a... vránu do mé nálevny?"
+            }
+          ]
+        },
+        {
+          "id": "p05_2",
+          "obrazek": "panely/p05_2.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "aspen"
+          ],
+          "prompt": "AUTHENTIC HAND-INKED DARK MARVEL GRAPHIC NOVEL ART (Alex Maleev / Mike Mignola / Jim Lee style): bold expressive black brush-ink shadows, heavy chiaroscuro, dramatic comic-book camera framing, distinct unique weathered hand-drawn faces (NEVER generic cloned smooth AI faces, NEVER cartoonish exaggerated expressions!), muted earthy palette with crisp rim-lighting, NO text, NO speech bubbles, NO borders. Artistic intimate side-profile comic panel bathed in a golden shaft of morning window light: tiny TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) sits perched on a tall wooden bench earnestly gesturing to a DISTINCT, WEATHERED, RED-NOSED DRUNK OLD DWARF (heavy-lidded asymmetrical face, tousled grey hair, clutching a pewter mug — gritty hand-inked character art, NOT generic AI!) who squints blearily at the talking raven in bemused disbelief.",
+          "bubliny": [
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 6,
+              "y": 6,
+              "max_w": 46,
+              "ocas": "br",
+              "text_en": "Good morning, brother! Have you heard the luminous truth of the Order of the Moon?",
+              "text_cs": "Dobré ráno, bratře! Už jsi slyšel o zářivé pravdě Řádu Měsíce?"
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Opilý trpaslík",
+              "x": 52,
+              "y": 66,
+              "max_w": 44,
+              "ocas": "tl",
+              "text_en": "BWAHAHA! A preaching crow! By Moradin's anvil, I drank WAY too much last night!",
+              "text_cs": "BWAHAHA! Kázající vrána! Při Moradinově kovadlině, včera jsem to fakt přehnal!"
+            }
+          ]
+        },
+        {
+          "id": "p05_3",
+          "obrazek": "panely/p05_3.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "ep3_npc"
+          ],
+          "prompt": "AUTHENTIC HAND-INKED DARK MARVEL GRAPHIC NOVEL ART (Alex Maleev / Mike Mignola / Jim Lee style): bold expressive black brush-ink shadows, heavy chiaroscuro, dramatic comic-book camera framing, distinct unique weathered hand-drawn faces (NEVER generic cloned smooth AI faces, NEVER cartoonish exaggerated expressions!), muted earthy palette with crisp rim-lighting, NO text, NO speech bubbles, NO borders. Dramatic over-the-shoulder noir-comic bar counter shot (foreground pewter mug & candle silhouette): tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR, normal rounded human ears, dark green cloak, leather armor) and tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair, black cloak with gold embroidery, gnarled druid staff) lean across the dark scarred oak counter questioning the balding scarred DWARF TAVERNKEEPER (fiery red twin-braided mustache, NO full beard), who lowers his voice with a wry weathered grimace in warm lantern chiaroscuro. NO pirate captain, NO old woman.",
+          "bubliny": [
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 6,
+              "y": 6,
+              "max_w": 44,
+              "ocas": "br",
+              "text_en": "Seen any bandits or a supply wagon coming through the hills?",
+              "text_cs": "Neviděl jste v okolí nějaké bandity nebo vůz se zásobami?"
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Hostinský",
+              "x": 52,
+              "y": 66,
+              "max_w": 44,
+              "ocas": "tl",
+              "text_en": "No bandits. Only the crazy old hag at the edge of town swears the old mines are haunted. Nobody listens to her.",
+              "text_cs": "Žádní banditi. Jen bláznivá bába na konci vsi tvrdí, že straší v dolech. Nikdo jí ale nevěří."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 6,
+      "layout": "finale_4panel_angled",
+      "denni_doba": "zatazeny_den",
+      "panely": [
+        {
+          "id": "p06_1",
+          "obrazek": "panely/p06_1.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen",
+            "ep3_npc"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Comedic dramatic cottage-yard panel at the edge of the dwarven village: the wild-haired CRAZY OLD DWARF WOMAN from ref_ep3_npc.png (tangled white-grey hair, wide haunted eyes, ragged layered shawls) drops her broom in sheer terror and bolts frantically back toward her crooked wooden cottage door the instant she sees tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff), tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor), and TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) approaching! NO pirate captain, NO bartender.",
+          "bubliny": [
+            {
+              "typ": "krik",
+              "mluvci": "Stará bába",
+              "x": 52,
+              "y": 8,
+              "max_w": 44,
+              "ocas": "bl",
+              "text_en": "DEMONS! A BLACK DRAGON AND A TALKING CROW! STAY BACK!",
+              "text_cs": "DÉMONI! ČERNÝ DRAK A MLUVÍCÍ VRÁNA! PRYČ ODE MĚ!"
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Wren",
+              "x": 6,
+              "y": 70,
+              "max_w": 42,
+              "ocas": "tr",
+              "text_en": "Wait — we are not here to hurt you! We believe what you saw in the mines!",
+              "text_cs": "Počkejte — nechceme vám ublížit! Věříme, že jste v dolech něco viděla!"
+            }
+          ]
+        },
+        {
+          "id": "p06_2",
+          "obrazek": "panely/p06_2.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "ep3_npc"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Atmospheric cottage-doorway panel: peeking suspiciously through a narrow crack of her heavy wooden door on the right, the wild-haired CRAZY OLD DWARF WOMAN suddenly lights up with pleased surprise as tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor) and tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) speak earnestly to her from the doorstep. NO pirate captain, NO bartender.",
+          "bubliny": [
+            {
+              "typ": "sepot",
+              "mluvci": "Stará bába",
+              "x": 54,
+              "y": 8,
+              "max_w": 42,
+              "ocas": "bl",
+              "text_en": "...You actually believe me? Nobody in this stubborn village ever believes old Greta! Come in, come in!",
+              "text_cs": "...Vy mi vážně věříte? Nikdo v téhle paličaté vsi staré Grétě nevěří! Pojďte dál!"
+            }
+          ]
+        },
+        {
+          "id": "p06_3",
+          "obrazek": "panely/p06_3.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen",
+            "ep3_npc"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Detailed comedic-eerie interior of the crazy old woman's disgustingly cluttered cottage (piles of dusty jars, cobwebs, dried herbs, crooked stacked pots, grime everywhere): the wild-haired CRAZY OLD DWARF WOMAN pours steaming dark tea into chipped cups while tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) subtly waves her clawed hand with a faint emerald-gold druidic shimmer over her cup to check for poison, tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor) eyes the filth grimacing, and TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) inspects a dusty jar. NO pirate captain, NO bartender.",
+          "bubliny": [
+            {
+              "typ": "sepot",
+              "mluvci": "Wren",
+              "x": 6,
+              "y": 6,
+              "max_w": 40,
+              "ocas": "br",
+              "text_en": "(Not poisoned. Just... enthusiastically dusty.)",
+              "text_cs": "(Není otrávený. Jen... nadšeně zaprášený.)"
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Stará bába",
+              "x": 50,
+              "y": 66,
+              "max_w": 46,
+              "ocas": "tl",
+              "text_en": "I see the dead in the water... and every single night, lights flicker and voices echo from the twin mine gates!",
+              "text_cs": "Vidím mrtvé ve vodě... a každou noc vidím světla a slyším hlasy z těch dvou kamenných bran do dolů!"
+            }
+          ]
+        },
+        {
+          "id": "p06_4",
+          "obrazek": "panely/p06_4.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "ep3_npc"
+          ],
+          "prompt": "CRISP DARK MARVEL COMIC BOOK ART matching Issue #1-#2 style (clean bold black ink lineart, vivid graphic cel shading, sharp dramatic lighting — NOT murky sepia crosshatching, NO text, NO borders). Comedic-warm interior close-up inside the crazy old woman's cluttered cottage: while drinking the checked tea, tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) pulls a battered melodramatic book off a dusty shelf (lurid woodcut cover showing cartoonish robed figures) raising her scaled brow ridge in dry disbelief while the wild-haired CRAZY OLD DWARF WOMAN from ref_ep3_npc.png leans in nervously and tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR, normal rounded human ears, dark green cloak, leather armor) suppresses a smirk! NO pirate captain, NO bartender.",
+          "bubliny": [
+            {
+              "typ": "rec",
+              "mluvci": "Wren",
+              "x": 6,
+              "y": 6,
+              "max_w": 48,
+              "ocas": "br",
+              "text_en": "Wait — this book on your shelf claims druids perform bloody sacrifices?! We do NOT do blood rituals!",
+              "text_cs": "Počkat — tahle knížka na polici tvrdí, že druidi dělají krvavé rituály?! Nic takového v životě neděláme!"
+            },
+            {
+              "typ": "sepot",
+              "mluvci": "Stará bába",
+              "x": 54,
+              "y": 68,
+              "max_w": 42,
+              "ocas": "tl",
+              "text_en": "Well... that explains why you haven't sacrificed my teacup yet.",
+              "text_cs": "No... to vysvětluje, proč jste ještě neobětovala můj hrnek na čaj."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 7,
+      "layout": "top_wide_bottom_2col_angled",
+      "denni_doba": "zatazeny_den",
+      "panely": [
+        {
+          "id": "p07_1",
+          "obrazek": "panely/p07_1.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Grand cinematic wide establishing panel at the sheer cliff base within sight of the dwarven village: TWO MASSIVE ANCIENT CARVED DWARVEN STONE MINE PORTALS tower side by side into the mountainside, their archways bricked up and sealed with rusted iron rune-plates — tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff), tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor), and TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) stand before the towering weathered gates gazing up at the silent monument.",
+          "bubliny": [
+            {
+              "typ": "vypravec",
+              "mluvci": "",
+              "x": 4,
+              "y": 5,
+              "max_w": 46,
+              "ocas": "none",
+              "text_en": "THE ABANDONED DWARVEN MINES — SEALED FOR DECADES...",
+              "text_cs": "OPUŠTĚNÉ TRPASLIČÍ DOLY — ZAPEČETĚNÉ PO DESETILETÍ..."
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 54,
+              "y": 70,
+              "max_w": 42,
+              "ocas": "tl",
+              "text_en": "Bricked shut and sealed tight. Wait — look down at the base.",
+              "text_cs": "Zazděné a zapečetěné. Počkat — podívejte se dolů k zemi."
+            }
+          ]
+        },
+        {
+          "id": "p07_2",
+          "obrazek": "panely/p07_2.png",
+          "velikost": "1024x1536",
+          "stav": "ponechat",
+          "reference": [
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Moody low-angle vertical close-up panel at the base of the sealed stone mine gate: freshly chipped rubble surrounds a JAGGED BROKEN HOLE smashed straight through the bottom brickwork leading into pitch-black mine darkness — tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor) kneels examining fresh boot-scuffs in the dust while TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) peers eagerly into the dark tunnel.",
+          "bubliny": [
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 8,
+              "y": 8,
+              "max_w": 82,
+              "ocas": "br",
+              "text_en": "Smashed open from the outside. Fresh boot prints going in.",
+              "text_cs": "Vybourané zvenku. Čerstvé stopy bot dovnitř."
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 10,
+              "y": 76,
+              "max_w": 80,
+              "ocas": "tr",
+              "text_en": "Ghosts do not usually wear hobnailed boots. After you!",
+              "text_cs": "Duchové většinou nenosí okované boty. Až po tobě!"
+            }
+          ]
+        },
+        {
+          "id": "p07_3",
+          "obrazek": "panely/p07_3.png",
+          "velikost": "1024x1536",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Atmospheric vertical entry panel from INSIDE the dark stone mine looking back toward the daylight hole: tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) (her gnarled druid staff glowing with warm amber-emerald light), tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor) (compact 45cm short sword ready), and TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) crawl through the broken breach into the vast echoing subterranean gloom.",
+          "bubliny": [
+            {
+              "typ": "sepot",
+              "mluvci": "Wren",
+              "x": 8,
+              "y": 8,
+              "max_w": 80,
+              "ocas": "br",
+              "text_en": "Stay close. The stone down here remembers old blood.",
+              "text_cs": "Držte se u sebe. Kámen tady dole si pamatuje starou krev."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 8,
+      "layout": "angled_3row",
+      "denni_doba": "noc",
+      "panely": [
+        {
+          "id": "p08_1",
+          "obrazek": "panely/p08_1.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "CRISP DARK MARVEL COMIC BOOK ART matching Issue #1-#2 style (clean bold black ink lineart, vivid graphic cel shading, sharp dramatic lighting — NOT murky sepia crosshatching, NO text, NO borders). Breathtaking eerie subterranean Dark Marvel panel: tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff), tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR, normal rounded human ears, dark green cloak, leather armor), and TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) cross a carved stone bridge overlooking a VAST ABANDONED UNDERGROUND DWARVEN MINE-TOWN built into cavern ledges — CRITICAL LIGHTING: THE ENTIRE UNDERGROUND TOWN MUST BE 100% PITCH-DARK, DEAD, COLD, AND COMPLETELY UNLIT (ZERO glowing windows, ZERO lanterns, ZERO torches anywhere in the distant stone houses — ONLY Wren's single glowing staff in the foreground casts a small warm pool of light into the oppressive blue-black void!).",
+          "bubliny": [
+            {
+              "typ": "vypravec",
+              "mluvci": "",
+              "x": 4,
+              "y": 5,
+              "max_w": 48,
+              "ocas": "none",
+              "text_en": "DEEP BENEATH THE MOUNTAIN — A FORGOTTEN LABYRINTH...",
+              "text_cs": "HLUBOKO POD HOROU — ZAPOMENUTÝ LABYRINT..."
+            },
+            {
+              "typ": "sepot",
+              "mluvci": "Wren",
+              "x": 54,
+              "y": 70,
+              "max_w": 42,
+              "ocas": "tl",
+              "text_en": "Entire underground neighborhoods... left to the dark.",
+              "text_cs": "Celé podzemní čtvrti... ponechané tmě."
+            }
+          ]
+        },
+        {
+          "id": "p08_2",
+          "obrazek": "panely/p08_2.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "CRISP DARK MARVEL COMIC BOOK ART matching Issue #1-#2 style (clean bold black ink lineart, vivid graphic cel shading, sharp dramatic lighting — NOT murky sepia crosshatching, NO text, NO speech bubbles, NO borders). Atmospheric pitch-dark mine corridor panel: crouched beside a cold carved stone wall in COMPLETE PITCH-DARKNESS (ZERO lit background arches, ZERO torches, ZERO wall lanterns anywhere in the abandoned mine! ONLY Wren's single warm glowing druidic staff illuminates the trio!), tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR, normal rounded human ears, dark green cloak, leather armor) carefully sketches a charcoal labyrinth map on parchment while tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) holds her glowing staff steady and tiny TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) peers over Quenthel's arm.",
+          "bubliny": [
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 6,
+              "y": 8,
+              "max_w": 44,
+              "ocas": "br",
+              "text_en": "If I do not map every fork, we will never see daylight again.",
+              "text_cs": "Jestli si nezakreslím každou odbočku, už nikdy neuvidíme denní světlo."
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 54,
+              "y": 70,
+              "max_w": 42,
+              "ocas": "tl",
+              "text_en": "Draw a little skull where I starve to death. Very atmospheric.",
+              "text_cs": "Nakresli tam malou lebku, kde umřu hlady. Bude to mít atmosféru."
+            }
+          ]
+        },
+        {
+          "id": "p08_3",
+          "obrazek": "panely/p08_3.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Chilling suspense panel as the trio enters a massive stalactite-hung cavern draped in thick dusty cobwebs: Wren's glowing staff beam angles upward — and HIGH ON THE DARK CAVERN CEILING ABOVE THEM, eight glistening eyes and hairy monstrous legs of a GIANT CAVE SPIDER silently uncoil ready to drop!",
+          "bubliny": [
+            {
+              "typ": "sepot",
+              "mluvci": "Quenthel",
+              "x": 6,
+              "y": 72,
+              "max_w": 42,
+              "ocas": "tr",
+              "text_en": "Quiet. Something just moved above us...",
+              "text_cs": "Tiše. Něco se pohnulo nad námi..."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 9,
+      "layout": "angled_3row",
+      "denni_doba": "noc",
+      "panely": [
+        {
+          "id": "p09_1",
+          "obrazek": "panely/p09_1.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "aspen",
+            "quenthel",
+            "wren"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Explosive Dark Marvel ambush panel inside the cavern: a HUGE HAIRY DARK GIANT CAVE SPIDER drops straight from the stalactite ceiling firing a thick blast of sticky white silk webbing that cocoons and pins TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) solid against a cavern boulder so he cannot move his arms, while tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) and tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor) whip around in shock!",
+          "bubliny": [
+            {
+              "typ": "sfx",
+              "mluvci": "",
+              "x": 40,
+              "y": 15,
+              "max_w": 32,
+              "ocas": "none",
+              "text_en": "SHWOOOP-THWACK!",
+              "text_cs": "ŠVIH-PLÁSK!"
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Aspen",
+              "x": 6,
+              "y": 70,
+              "max_w": 44,
+              "ocas": "tr",
+              "text_en": "STUCK! I AM COMPLETELY STUCK IN SPIDER SNOT!",
+              "text_cs": "ZASEKNUTÝ! JSEM ÚPLNĚ PŘILEPENÝ V PAVOUČÍM SLIZU!"
+            }
+          ]
+        },
+        {
+          "id": "p09_2",
+          "obrazek": "panely/p09_2.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Fierce dynamic cavern combat panel: tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) hurls a blazing arc of orange-gold druid flame across the giant cave spider's chittering mandibles while tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor) vaults off a stalagmite slashing one of the spider's monstrous legs with ONE compact 45cm short sword!",
+          "bubliny": [
+            {
+              "typ": "krik",
+              "mluvci": "Wren",
+              "x": 6,
+              "y": 8,
+              "max_w": 44,
+              "ocas": "br",
+              "text_en": "Hold on, Aspen! Burn, you eight-legged horror!",
+              "text_cs": "Vydrž, Aspene! Hoř, ty osminohá zrůdo!"
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Quenthel",
+              "x": 54,
+              "y": 70,
+              "max_w": 40,
+              "ocas": "tl",
+              "text_en": "Keep its fangs off him!",
+              "text_cs": "Drž jeho kusadla dál od něj!"
+            }
+          ]
+        },
+        {
+          "id": "p09_3",
+          "obrazek": "panely/p09_3.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Triumphant Dark Marvel finishing-blow panel: ripping free from the torn sticky webs with a jagged curved dagger, TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) blasts a crackling violet eldritch bolt straight into the giant cave spider's eyes right as tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor) drives her compact 45cm short sword down and tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) finishes it in golden fire — the monstrous spider collapses dead!",
+          "bubliny": [
+            {
+              "typ": "krik",
+              "mluvci": "Aspen",
+              "x": 6,
+              "y": 8,
+              "max_w": 46,
+              "ocas": "br",
+              "text_en": "NOBODY WRAPS BROTHER ASPEN FOR LATER!",
+              "text_cs": "NIKDO SI NEBUDE BALIT BRATRA ASPENA NA POZDĚJI!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 10,
+      "layout": "angled_3row",
+      "denni_doba": "noc",
+      "panely": [
+        {
+          "id": "p10_1",
+          "obrazek": "panely/p10_1.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "CRISP DARK MARVEL COMIC BOOK ART matching Issue #1-#2 style (clean bold black ink lineart, vivid graphic cel shading, sharp dramatic lighting — NOT murky sepia crosshatching, NO text, NO speech bubbles, NO borders). Eerie pitch-dark subterranean tracking panel: tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR, normal rounded human ears, dark green cloak, leather armor) crouches examining fresh muddy bootprints leading down stone steps into a PITCH-DARK ABANDONED UNDERGROUND STREET (ZERO lit street lanterns, ZERO glowing windows on the empty houses — ONLY Wren's single glowing staff behind Quenthel lights the wet flagstones, plus ONE tiny faint sliver of warm firelight leaking under a single boarded tavern door far down the dark alley!).",
+          "bubliny": [
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 6,
+              "y": 8,
+              "max_w": 46,
+              "ocas": "br",
+              "text_en": "Boot tracks — lots of them. Leading straight toward that street of stone houses.",
+              "text_cs": "Stopy bot — a spousta. Vedou přímo k té ulici podzemních domů."
+            },
+            {
+              "typ": "sepot",
+              "mluvci": "Wren",
+              "x": 54,
+              "y": 70,
+              "max_w": 40,
+              "ocas": "tl",
+              "text_en": "And that is lantern light ahead. Stay quiet.",
+              "text_cs": "A vpředu svítí lucerna. Buďte zticha."
+            }
+          ]
+        },
+        {
+          "id": "p10_2",
+          "obrazek": "panely/p10_2.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Hilarious Dark Marvel comedy-suspense panel on an eerie subterranean stone street of abandoned dwarven houses: outside a crooked heavy door with a faded carved tankard tavern sign and warm light leaking from the cracks, while tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor) and tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) try to signal stealth from behind a stone pillar, TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) casually marches right up and KNOCKS POLITELY ON THE DOOR!",
+          "bubliny": [
+            {
+              "typ": "sfx",
+              "mluvci": "",
+              "x": 54,
+              "y": 15,
+              "max_w": 28,
+              "ocas": "none",
+              "text_en": "KNOCK! KNOCK!",
+              "text_cs": "ŤUK! ŤUK!"
+            },
+            {
+              "typ": "sepot",
+              "mluvci": "Quenthel",
+              "x": 6,
+              "y": 70,
+              "max_w": 44,
+              "ocas": "tr",
+              "text_en": "Aspen — WHAT are you doing?!",
+              "text_cs": "Aspene — CO to vyvádíš?!"
+            }
+          ]
+        },
+        {
+          "id": "p10_3",
+          "obrazek": "panely/p10_3.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Comedic doorway panel inside the dimly lit former underground tavern: TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) pushes the door open and steps cheerfully inside raising his feathered hand in missionary greeting — straight in front of TWO ARMED SCOWLING HUMAN BANDITS seated at a crate-strewn table who instantly leap up drawing steel blades!",
+          "bubliny": [
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 6,
+              "y": 8,
+              "max_w": 48,
+              "ocas": "br",
+              "text_en": "Good evening, gentlemen! Have you heard the good word of the Cult of the Moon?",
+              "text_cs": "Dobrý večer, pánové! Už jste slyšeli o Kultu Měsíce?"
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Bandita",
+              "x": 56,
+              "y": 68,
+              "max_w": 40,
+              "ocas": "tl",
+              "text_en": "WHAT THE—?! KILL THE BIRD!",
+              "text_cs": "CO TO SAKRA—?! ZABIJTE TOHO PTÁKA!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 11,
+      "layout": "angled_3row",
+      "denni_doba": "noc",
+      "panely": [
+        {
+          "id": "p11_1",
+          "obrazek": "panely/p11_1.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Explosive Dark Marvel breach panel inside the dusty underground stone tavern: as the two human bandits lunge with axes at tiny TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) (who ducks flipping a wooden stool at them), tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor) (ONE compact 45cm short sword flashing!) and tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) (druidic staff blazing with orange fire) burst violently through the tavern doorway to back him up!",
+          "bubliny": [
+            {
+              "typ": "krik",
+              "mluvci": "Quenthel",
+              "x": 6,
+              "y": 8,
+              "max_w": 44,
+              "ocas": "br",
+              "text_en": "Every single time with the knocking, Aspen!",
+              "text_cs": "Pokaždé to tvoje klepání, Aspene!"
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Wren",
+              "x": 54,
+              "y": 70,
+              "max_w": 40,
+              "ocas": "tl",
+              "text_en": "Get behind me!",
+              "text_cs": "Schovej se za mě!"
+            }
+          ]
+        },
+        {
+          "id": "p11_2",
+          "obrazek": "panely/p11_2.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). High-impact chaotic tavern brawl panel: overturned crates and lantern sparks fly as tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) knocks the first bandit crashing through a wooden table with a blast of golden druid flame, tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor) cleanly drops the second bandit with a swift slash of her compact 45cm short sword, and TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) cheers brandishing his curved dagger!",
+          "bubliny": [
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 6,
+              "y": 70,
+              "max_w": 44,
+              "ocas": "tr",
+              "text_en": "See? No manners at all. Clearly not Moon-worshippers.",
+              "text_cs": "Vidíte? Žádné vychování. Rozhodně ne vyznavači Měsíce."
+            }
+          ]
+        },
+        {
+          "id": "p11_3",
+          "obrazek": "panely/p11_3.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "ep3_npc"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Dramatic villain-entrance low-angle panel from the tavern backroom stairs: kicking open the back door strides the imposing NORTHERN MONTELIEN PIRATE CAPTAIN from ref_ep3_npc.png (fur-trimmed weatherbeaten naval greatcoat, braided dark-blonde Nordic hair, scarred jaw, gleaming curved scimitar at belt) raising his heavy brass-and-steel FOUR-SHOT REVOLVING DRUM RIFLE, with a second armed human bandit right behind him! NO bartender, NO old woman.",
+          "bubliny": [
+            {
+              "typ": "krik",
+              "mluvci": "Bandita",
+              "x": 6,
+              "y": 8,
+              "max_w": 40,
+              "ocas": "br",
+              "text_en": "CAPTAIN! Intruders in the taproom!",
+              "text_cs": "KAPITÁNE! Vetřelci v šenku!"
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Kapitán",
+              "x": 52,
+              "y": 68,
+              "max_w": 44,
+              "ocas": "tl",
+              "text_en": "Load nothing — I've got four rounds with their names on 'em!",
+              "text_cs": "Nic nenabíjej — mám tu čtyři rány s jejich jmény!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 12,
+      "layout": "angled_3row",
+      "denni_doba": "noc",
+      "panely": [
+        {
+          "id": "p12_1",
+          "obrazek": "panely/p12_1.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "ep3_npc"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Blistering close-up muzzle-flash Dark Marvel action panel: the NORTHERN MONTELIEN PIRATE CAPTAIN from ref_ep3_npc.png fires his FOUR-SHOT REVOLVING DRUM RIFLE across the smoky underground tavern — blinding orange-white gunpowder blast erupts from the barrel as the brass 4-chamber drum rotates! NO bartender, NO old woman.",
+          "bubliny": [
+            {
+              "typ": "sfx",
+              "mluvci": "",
+              "x": 54,
+              "y": 15,
+              "max_w": 36,
+              "ocas": "none",
+              "text_en": "BOOM! BOOM!",
+              "text_cs": "BUM! PRÁSK!"
+            }
+          ]
+        },
+        {
+          "id": "p12_2",
+          "obrazek": "panely/p12_2.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Explosive cover-dive panel inside the underground tavern: splintering oak beams and lead musket-balls tear through the air inches past tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff), tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor), and TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) as they dive behind overturned supply crates and stone pillars — Quenthel eyes the reloading/closing distance intently gripping her compact 45cm short sword!",
+          "bubliny": [
+            {
+              "typ": "krik",
+              "mluvci": "Aspen",
+              "x": 6,
+              "y": 8,
+              "max_w": 42,
+              "ocas": "br",
+              "text_en": "FOUR-BARREL THUNDERSTICK?! That feels unfair!",
+              "text_cs": "ČTYŘRANOVÁ HROMOVÁ HŮL?! To mi přijde nefér!"
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Quenthel",
+              "x": 54,
+              "y": 70,
+              "max_w": 42,
+              "ocas": "tl",
+              "text_en": "Close the distance! He can't shoot if I'm inside his reach!",
+              "text_cs": "Zkrátit vzdálenost! Nemůže střílet, když mu vlezu na tělo!"
+            }
+          ]
+        },
+        {
+          "id": "p12_3",
+          "obrazek": "panely/p12_3.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "quenthel",
+            "ep3_npc"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Intense high-speed duel panel: tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor) vaults over a shattered table charging headfirst at the NORTHERN MONTELIEN PIRATE CAPTAIN — the Captain calmly slings his 4-shot rifle and whips out his gleaming curved STEEL SCIMITAR with a wicked grin! NO bartender, NO old woman.",
+          "bubliny": [
+            {
+              "typ": "krik",
+              "mluvci": "Kapitán",
+              "x": 52,
+              "y": 8,
+              "max_w": 44,
+              "ocas": "bl",
+              "text_en": "Brave little ranger. Let's see how you dance with steel!",
+              "text_cs": "Odvážná hraničářko. Ukaž, jak tančíš s ocelí!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 13,
+      "layout": "angled_3row",
+      "denni_doba": "noc",
+      "panely": [
+        {
+          "id": "p13_1",
+          "obrazek": "panely/p13_1.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "quenthel",
+            "ep3_npc"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). SHOCKING DRAMATIC DARK MARVEL CLIMAX PANEL: before Wren or Aspen can reach her, the veteran NORTHERN MONTELIEN PIRATE CAPTAIN parries Quenthel's compact short sword aside and DRIVES HIS CURVED SCIMITAR CLEAN THROUGH tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor)'s side/abdomen — blood sprays in dramatic high-contrast ink as Quenthel gasps in shock! NO bartender, NO old woman.",
+          "bubliny": [
+            {
+              "typ": "sfx",
+              "mluvci": "",
+              "x": 42,
+              "y": 15,
+              "max_w": 28,
+              "ocas": "none",
+              "text_en": "SHLKKK!",
+              "text_cs": "ZABOD!"
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Quenthel",
+              "x": 6,
+              "y": 72,
+              "max_w": 34,
+              "ocas": "tr",
+              "text_en": "Ghh—!",
+              "text_cs": "Chh—!"
+            }
+          ]
+        },
+        {
+          "id": "p13_2",
+          "obrazek": "panely/p13_2.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Heart-stopping dramatic panel: tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor) collapses unconscious onto the dusty stone tavern floor bleeding heavily from her side; in the foreground TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) screams in fury firing a blinding violet eldritch bolt to keep the Captain back while tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) sprints desperately toward fallen Quenthel pulling a glowing ruby-red HEALING POTION vial from her belt!",
+          "bubliny": [
+            {
+              "typ": "krik",
+              "mluvci": "Wren",
+              "x": 6,
+              "y": 8,
+              "max_w": 42,
+              "ocas": "br",
+              "text_en": "QUENTHEL!! Hold him off, Aspen!",
+              "text_cs": "QUENTHEL!! Zadrž ho, Aspene!"
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Aspen",
+              "x": 54,
+              "y": 70,
+              "max_w": 42,
+              "ocas": "tl",
+              "text_en": "TOUCH HER AGAIN AND I'LL FRY YOUR BEARD OFF!",
+              "text_cs": "DOTKNI SE JÍ JEŠTĚ JEDNOU A SPÁLÍM TI TEN TVŮJ VOUS!"
+            }
+          ]
+        },
+        {
+          "id": "p13_3",
+          "obrazek": "panely/p13_3.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Emotional close-up rescue panel amidst flying sparks: kneeling beside unconscious tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor), tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) cradles Quenthel's white-blonde head gently in one clawed black-scaled hand and POURS THE GLOWING RUBY-RED HEALING POTION carefully past Quenthel's lips — warm crimson-gold healing light pulses across the wound as Quenthel's eyes snap back open gasping!",
+          "bubliny": [
+            {
+              "typ": "krik",
+              "mluvci": "Wren",
+              "x": 6,
+              "y": 8,
+              "max_w": 44,
+              "ocas": "br",
+              "text_en": "Drink! Stay with us, Quenthel!",
+              "text_cs": "Pij! Zůstaň s námi, Quenthel!"
+            },
+            {
+              "typ": "sepot",
+              "mluvci": "Quenthel",
+              "x": 56,
+              "y": 72,
+              "max_w": 38,
+              "ocas": "tl",
+              "text_en": "...I owe you one, Wren.",
+              "text_cs": "...Tohle máš u mě, Wren."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 14,
+      "layout": "angled_3row",
+      "denni_doba": "noc",
+      "panely": [
+        {
+          "id": "p14_1",
+          "obrazek": "panely/p14_1.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "aspen",
+            "ep3_npc"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Fierce counter-attack panel in the smoky underground tavern: TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) leaps onto the bar counter hurling curved daggers and a crackling violet beam into the Captain's lieutenant bandit, dropping him hard, while tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) sweeps her gnarled staff unleashing a roaring wave of golden druid fire straight at the NORTHERN MONTELIEN PIRATE CAPTAIN! NO bartender, NO old woman.",
+          "bubliny": [
+            {
+              "typ": "krik",
+              "mluvci": "Wren",
+              "x": 6,
+              "y": 8,
+              "max_w": 46,
+              "ocas": "br",
+              "text_en": "You picked the wrong crew to shoot at, Captain!",
+              "text_cs": "Vybral sis špatnou partu, na kterou střílet, kapitáne!"
+            }
+          ]
+        },
+        {
+          "id": "p14_2",
+          "obrazek": "panely/p14_2.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "quenthel",
+            "ep3_npc"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). High-impact revenge panel: back on her feet with fire in her heterochromia eyes, tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor) ducks under the NORTHERN MONTELIEN PIRATE CAPTAIN's scimitar swing, kicks the Captain's knee out, and slams the pommel of her compact 45cm short sword cleanly across his jaw — sending his curved scimitar spinning through the air! NO bartender, NO old woman.",
+          "bubliny": [
+            {
+              "typ": "sfx",
+              "mluvci": "",
+              "x": 48,
+              "y": 15,
+              "max_w": 28,
+              "ocas": "none",
+              "text_en": "CRACK!",
+              "text_cs": "PRÁSK!"
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Quenthel",
+              "x": 6,
+              "y": 70,
+              "max_w": 44,
+              "ocas": "tr",
+              "text_en": "That one's for my ribs!",
+              "text_cs": "Tahle je za moje žebra!"
+            }
+          ]
+        },
+        {
+          "id": "p14_3",
+          "obrazek": "panely/p14_3.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Atmospheric aftermath panel in the wrecked lantern-lit underground tavern: the Captain and all bandits lie defeated on the floor; catching their breath, tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor) picks up the Captain's gleaming curved STEEL SCIMITAR testing its balance beside her compact dagger-like short sword, TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) claims the heavy brass 4-shot revolving rifle/pistol with gleeful awe, and tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) spots a strange leather pouch and glowing crates in the backroom!",
+          "bubliny": [
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 6,
+              "y": 8,
+              "max_w": 44,
+              "ocas": "br",
+              "text_en": "Nice scimitar. Pairs well with my short blade.",
+              "text_cs": "Pěkná šavle. K mému krátkému meči sedne skvěle."
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 54,
+              "y": 70,
+              "max_w": 42,
+              "ocas": "tl",
+              "text_en": "And THIS four-shot beauty is coming home with me!",
+              "text_cs": "A TAHLE čtyřranná kráska jde domů se mnou!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 15,
+      "layout": "angled_3row",
+      "denni_doba": "noc",
+      "panely": [
+        {
+          "id": "p15_1",
+          "obrazek": "panely/p15_1.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Detailed discovery panel in the bandit backroom storeroom: open wooden crates stamped with the Wortmir Arcanist's seal hold remaining glowing potion-ingredient vials, dried herbs, and pouches of gold coins, plus a folded sealed letter on a barrel — tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff), tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor), and TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) inspect the haul by lantern light.",
+          "bubliny": [
+            {
+              "typ": "rec",
+              "mluvci": "Wren",
+              "x": 6,
+              "y": 8,
+              "max_w": 46,
+              "ocas": "br",
+              "text_en": "Leftover potion ingredients from the Wortmir Arcanist's wagon — and another letter.",
+              "text_cs": "Zbytky přísad z vozu wortmirského arkanika — a další dopis."
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 54,
+              "y": 70,
+              "max_w": 42,
+              "ocas": "tl",
+              "text_en": "Most of the shipment is already gone to some mountain workshop in Orden.",
+              "text_cs": "Většina zásilky už je pryč v nějaké arkanické dílně v Ordenu."
+            }
+          ]
+        },
+        {
+          "id": "p15_2",
+          "obrazek": "panely/p15_2.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Comedic curiosity panel: around a lantern-lit crate, tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor) holds open a strange worn GREY LEATHER POUCH trying to push a gold coin inside — but the coin bounces right back out as if an invisible wall blocks anything going IN, even though the pouch looks completely empty! tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) and TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) lean in puzzled.",
+          "bubliny": [
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 6,
+              "y": 8,
+              "max_w": 46,
+              "ocas": "br",
+              "text_en": "Weird pouch. Looks empty, yet I literally cannot put anything inside it.",
+              "text_cs": "Divná brašna. Vypadá prázdná, ale nejde do ní vůbec nic strčit."
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 54,
+              "y": 70,
+              "max_w": 42,
+              "ocas": "tl",
+              "text_en": "If you can't put things IN... what happens if you reach IN?",
+              "text_cs": "Když do ní nejde nic dát... co se stane, když sáhneš DOVNITŘ?"
+            }
+          ]
+        },
+        {
+          "id": "p15_3",
+          "obrazek": "panely/p15_3.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Close-up comedic reveal panel: TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak), tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor), and tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) each pull out ONE FUZZY FURRY GREY BALL from the mysterious pouch, staring at the three soft fuzzy spheres in their palms with baffled amusement — while in the background corner of the storeroom a HUGE IRON CAULDRON bubbles with an eerie GLOWING PURPLE POTION!",
+          "bubliny": [
+            {
+              "typ": "rec",
+              "mluvci": "Wren",
+              "x": 6,
+              "y": 8,
+              "max_w": 42,
+              "ocas": "br",
+              "text_en": "...Fuzzy fur balls. Magical bandits are deeply confusing.",
+              "text_cs": "...Chlupaté koule. Magičtí banditi jsou hluboce matoucí."
+            },
+            {
+              "typ": "myslenka",
+              "mluvci": "Aspen",
+              "x": 54,
+              "y": 70,
+              "max_w": 42,
+              "ocas": "tl",
+              "text_en": "Ooh! And look at that giant bubbling purple pot over there...",
+              "text_cs": "Óóó! A podívejte na ten obří bublající fialový hrnec tamhle..."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 16,
+      "layout": "top_wide_bottom_2col_angled",
+      "denni_doba": "noc",
+      "panely": [
+        {
+          "id": "p16_1",
+          "obrazek": "panely/p16_1.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "aspen",
+            "ep4_npc"
+          ],
+          "prompt": "CRISP DARK MARVEL COMIC BOOK ART matching Issue #1-#2 style (clean bold black ink lineart, vivid graphic cel shading, sharp dramatic lighting — NOT murky sepia crosshatching, NO text, NO speech bubbles, NO borders). Hilarious warm comedy panel inside the COMPLETELY EMPTY ABANDONED UNDERGROUND BANDIT-HIDEOUT TAVERN (ZERO patrons, ZERO villagers, ZERO bystanders — only overturned wooden chairs and the dim hearth!): tiny TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) tosses his fuzzy ball and a stout bristly WILD BOAR (from ref_ep4_npc.png) bursts out of a puff of golden magic smoke, happily rubbing its snout against Aspen's hip like an oversized puppy! NO spider, NO horses, NO bird.",
+          "bubliny": [
+            {
+              "typ": "sfx",
+              "mluvci": "",
+              "x": 34,
+              "y": 15,
+              "max_w": 26,
+              "ocas": "none",
+              "text_en": "POOF!",
+              "text_cs": "PUF!"
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Aspen",
+              "x": 52,
+              "y": 68,
+              "max_w": 44,
+              "ocas": "tl",
+              "text_en": "AWWW! He loves me! I'm keeping him forever!",
+              "text_cs": "ÁÁÁ! Má mě rád! Toho si nechávám napořád!"
+            }
+          ]
+        },
+        {
+          "id": "p16_2",
+          "obrazek": "panely/p16_2.png",
+          "velikost": "1024x1536",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "ep4_npc"
+          ],
+          "prompt": "CRISP DARK MARVEL COMIC BOOK ART matching Issue #1-#2 style (clean bold black ink lineart, vivid graphic cel shading, sharp dramatic lighting — NOT murky sepia crosshatching, NO text, NO borders). Comedic vertical panel inside the underground tavern: tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR, normal rounded human ears, dark green cloak, leather armor) and tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) toss their fuzzy balls and TWO TRULY ENORMOUS BEAR-SIZED GIANT BADGERS (massive D&D Giant Badgers — each as huge and heavy as a grizzly bear or pony, nearly waist-high to 184cm Wren, thick black-and-white striped fur, huge digging claws!) materialize in puffs of magic smoke sitting obediently like gigantic furry bodyguards! NO spider, NO horses, NO bird.",
+          "bubliny": [
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 8,
+              "y": 8,
+              "max_w": 82,
+              "ocas": "br",
+              "text_en": "Giant badgers. And they actually listen to us!",
+              "text_cs": "Obří jezevci. A dokonce nás poslouchají!"
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Wren",
+              "x": 10,
+              "y": 76,
+              "max_w": 80,
+              "ocas": "tr",
+              "text_en": "Best loot we have found all week.",
+              "text_cs": "Nejlepší kořist za celý týden."
+            }
+          ]
+        },
+        {
+          "id": "p16_3",
+          "obrazek": "panely/p16_3.png",
+          "velikost": "1024x1536",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Hilarious vertical slapstick panel by the HUGE IRON CAULDRON brimming with glowing neon-purple swirling potion: despite tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) and tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor) both pointing and yelling NO at him, TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) gleefully dips a ladle and GULPS DOWN A BIG MOUTHFUL OF THE GLOWING PURPLE POTION!",
+          "bubliny": [
+            {
+              "typ": "krik",
+              "mluvci": "Wren & Quenthel",
+              "x": 8,
+              "y": 6,
+              "max_w": 84,
+              "ocas": "br",
+              "text_en": "ASPEN — DO NOT DRINK THAT!!",
+              "text_cs": "ASPENE — NEPIJ TO!!"
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 12,
+              "y": 76,
+              "max_w": 78,
+              "ocas": "tr",
+              "text_en": "Too late! Tastes like blackberries and sparkles!",
+              "text_cs": "Pozdě! Chutná to jako ostružiny a jiskřičky!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 17,
+      "layout": "angled_3row",
+      "denni_doba": "noc",
+      "panely": [
+        {
+          "id": "p17_1",
+          "obrazek": "panely/p17_1.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). HILARIOUS Dark Marvel physical-comedy panel in the underground stone street: surrounded by faint glowing purple sparkle-trails, TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) tries to walk forward normally — and on EVERY SINGLE STEP is magically forced into a graceful, involuntary BALLET PIROUETTE SPIN on one clawed foot with arms raised overhead while his wild boar watches bewildered! Behind him, tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor) facepalms and tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) tries not to laugh.",
+          "bubliny": [
+            {
+              "typ": "sfx",
+              "mluvci": "",
+              "x": 36,
+              "y": 15,
+              "max_w": 30,
+              "ocas": "none",
+              "text_en": "TWIRL! SPIN!",
+              "text_cs": "TOČKA! PIRUETA!"
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Aspen",
+              "x": 6,
+              "y": 70,
+              "max_w": 44,
+              "ocas": "tr",
+              "text_en": "I CAN'T STOP! MY LEGS HAVE A MIND OF THEIR OWN!",
+              "text_cs": "NEMŮŽU PŘESTAT! MOJE NOHY MAJÍ VLASTNÍ HLAVU!"
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 54,
+              "y": 70,
+              "max_w": 42,
+              "ocas": "tl",
+              "text_en": "We told you not to drink from a bandit cauldron.",
+              "text_cs": "Říkaly jsme ti, ať nepiješ z kotle banditů."
+            }
+          ]
+        },
+        {
+          "id": "p17_2",
+          "obrazek": "panely/p17_2.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "CRISP DARK MARVEL COMIC BOOK ART matching Issue #1-#2 style (clean bold black ink lineart, vivid graphic cel shading, sharp dramatic lighting — NOT murky sepia crosshatching, NO text, NO borders). Atmospheric quiet-rest panel inside the abandoned stone mine-town house with planked windows: tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) and tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR, normal rounded human ears, dark green cloak, leather armor) rest beside a small hooded lantern with Aspen's wild boar AND the TWO ENORMOUS BEAR-SIZED GIANT BADGERS (visibly gigantic, filling half the stone room!) curled protectively beside them while TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) peeks through the boarded window slats.",
+          "bubliny": [
+            {
+              "typ": "vypravec",
+              "mluvci": "",
+              "x": 4,
+              "y": 5,
+              "max_w": 48,
+              "ocas": "none",
+              "text_en": "A QUIET HOUSE DOWN THE TUNNEL — LONG REST...",
+              "text_cs": "TICHÝ DŮM O ULICI DÁL — DLOUHÝ ODPOČINEK..."
+            },
+            {
+              "typ": "sepot",
+              "mluvci": "Aspen",
+              "x": 54,
+              "y": 70,
+              "max_w": 42,
+              "ocas": "tl",
+              "text_en": "All quiet out there. Hopefully the twirling wears off by morning.",
+              "text_cs": "Venku je klid. Snad ty piruety do rána přejdou."
+            }
+          ]
+        },
+        {
+          "id": "p17_3",
+          "obrazek": "panely/p17_3.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Energetic morning-after tunnel panel: the purple curse has finally worn off — TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) takes two normal straight steps pumping his fists in celebration as tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor) (now wearing the gleaming curved SCIMITAR on her left hip and her compact 45cm dagger-like short sword on her right!) and tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) follow fresh bandit tracks deeper into the mine.",
+          "bubliny": [
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 6,
+              "y": 8,
+              "max_w": 44,
+              "ocas": "br",
+              "text_en": "Two steps! Zero pirouettes! I am cured!",
+              "text_cs": "Dva kroky! Nula piruet! Jsem vyléčený!"
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 54,
+              "y": 70,
+              "max_w": 42,
+              "ocas": "tl",
+              "text_en": "Good — because those tracks lead straight to something massive ahead.",
+              "text_cs": "Dobře — protože ty stopy vedou k něčemu obrovskému před námi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 18,
+      "layout": "angled_3row",
+      "denni_doba": "noc",
+      "panely": [
+        {
+          "id": "p18_1",
+          "obrazek": "panely/p18_1.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Atmospheric subterranean discovery panel: the bandit footprints end at a MASSIVE IRON-BOUND ANCIENT DWARVEN STONE-AND-OAK DOOR covered in fresh bandit prybar scratches and pickaxe dents — tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor) inspects the jammed lock while tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff) and TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) stand ready.",
+          "bubliny": [
+            {
+              "typ": "rec",
+              "mluvci": "Quenthel",
+              "x": 6,
+              "y": 8,
+              "max_w": 46,
+              "ocas": "br",
+              "text_en": "The bandits tried to pry this open for days. Solid dwarven ironwork.",
+              "text_cs": "Banditi se sem snažili dostat celé dny. Poctivé trpasličí železo."
+            },
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 54,
+              "y": 70,
+              "max_w": 42,
+              "ocas": "tl",
+              "text_en": "Stand back. Let's try the Order of the Moon's master key.",
+              "text_cs": "Ustupte. Zkusíme paklíč Řádu Měsíce."
+            }
+          ]
+        },
+        {
+          "id": "p18_2",
+          "obrazek": "panely/p18_2.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Explosive Dark Marvel magic-blast panel: TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) braces his tiny hooded frame and unleashes a sustained blinding VIOLET-SILVER ELDRITCH BEAM straight into the heavy door's iron lock and planks — blasting a jagged smoking hole clean through the center of the massive door!",
+          "bubliny": [
+            {
+              "typ": "sfx",
+              "mluvci": "",
+              "x": 48,
+              "y": 15,
+              "max_w": 34,
+              "ocas": "none",
+              "text_en": "KRA-BOOOOM!",
+              "text_cs": "PRÁSK-BUM!"
+            }
+          ]
+        },
+        {
+          "id": "p18_3",
+          "obrazek": "panely/p18_3.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Dramatic silhouette threshold panel: stepping through the smoking hole in the blasted door, tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff), tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor), and TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) freeze in sheer awe as a cool silvery-blue celestial glow pours over their faces from the colossal cavern beyond!",
+          "bubliny": [
+            {
+              "typ": "sepot",
+              "mluvci": "Wren",
+              "x": 6,
+              "y": 70,
+              "max_w": 44,
+              "ocas": "tr",
+              "text_en": "By the roots of the world... what IS that?",
+              "text_cs": "Při kořenech světa... co TO je?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 19,
+      "layout": "splash_angled_bottom",
+      "denni_doba": "noc",
+      "panely": [
+        {
+          "id": "p19_1",
+          "obrazek": "panely/p19_1.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). BREATHTAKING EPIC WIDE SPLASH PANEL: a COLOSSAL CATHEDRAL-SIZED MULTI-LEVEL DWARVEN CAVERN HALL ringed by three tiers of carved stone galleries, bridges, and dark corridors — and embedded right in the center of the cavernous floor towers a GIGANTIC HALF-MINED PLATINUM METEORITE gleaming with pure silvery-white metallic veins and faint eerie blue crystalline cracks! Tiny figures of tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff), tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor), and TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) stand on the foreground walkway in awe.",
+          "bubliny": [
+            {
+              "typ": "vypravec",
+              "mluvci": "",
+              "x": 4,
+              "y": 4,
+              "max_w": 52,
+              "ocas": "none",
+              "text_en": "THE HEART OF THE MOUNTAIN — A FALLEN STAR OF PURE PLATINUM.",
+              "text_cs": "SRDCE HORY — PADLÁ HVĚZDA Z ČISTÉ PLATINY."
+            },
+            {
+              "typ": "sepot",
+              "mluvci": "Quenthel",
+              "x": 54,
+              "y": 76,
+              "max_w": 42,
+              "ocas": "tl",
+              "text_en": "That's why the dwarves dug this deep... a whole meteorite of solid platinum.",
+              "text_cs": "Proto trpaslíci kopali tak hluboko... celý meteorit z čisté platiny."
+            }
+          ]
+        },
+        {
+          "id": "p19_2",
+          "obrazek": "panely/p19_2.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Dramatic close-up action panel right beside the gleaming metallic meteorite: TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) wedged a rusted dwarven chisel/beam at a fissure and successfully BREAKS OFF A HEAVY SHINING CHUNK OF SOLID PLATINUM — tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor) catches the gleaming platinum boulder tucking it into her leather pack while RIGHT BEHIND THEM THE ENTIRE METEORITE SUDDENLY FLARES WITH BLINDING ELECTRIC-BLUE LIGHT!",
+          "bubliny": [
+            {
+              "typ": "rec",
+              "mluvci": "Aspen",
+              "x": 6,
+              "y": 8,
+              "max_w": 42,
+              "ocas": "br",
+              "text_en": "Got a piece! We are officially rich—",
+              "text_cs": "Mám kus! Jsme oficiálně bohatí—"
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Wren",
+              "x": 54,
+              "y": 70,
+              "max_w": 42,
+              "ocas": "tl",
+              "text_en": "WAIT! IT'S GLOWING! THE FLOOR IS SHAKING!",
+              "text_cs": "POČKAT! SVÍTÍ TO! TŘESE SE ZEMĚ!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 20,
+      "layout": "splash_angled_bottom",
+      "denni_doba": "noc",
+      "panely": [
+        {
+          "id": "p20_1",
+          "obrazek": "panely/p20_1.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "ep4_npc"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). BONE-CHILLING EPIC SPLASH CLIFFHANGER PANEL inside the shaking platinum cavern hall: the colossal half-mined platinum meteorite CRACKS WIDE OPEN in a blinding surge of cobalt-blue energy — and POURING OUT ONE AFTER ANOTHER from the glowing fissure are DOZENS OF GIANT GLOWING COBALT-BLUE TELEPORTING SPIDERS (exact match to ref_ep4_npc.png!), some blinking in shimmering blue arcane mist across the stone ledges while spinning luminous blue webs! NO horses, NO boar, NO hoopoe.",
+          "bubliny": [
+            {
+              "typ": "sfx",
+              "mluvci": "",
+              "x": 36,
+              "y": 15,
+              "max_w": 34,
+              "ocas": "none",
+              "text_en": "KRRRAKK-ZZZAP!",
+              "text_cs": "PRÁSK-BZIK!"
+            }
+          ]
+        },
+        {
+          "id": "p20_2",
+          "obrazek": "panely/p20_2.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "wren",
+            "quenthel",
+            "aspen"
+          ],
+          "prompt": "DARK MARVEL COMIC BOOK ART (Jim Lee / Mike Mignola bold black ink linework, vivid graphic cel shading, dramatic cinematic composition — ZERO soft airbrushed AI, NO text, NO speech bubbles, NO borders). Dramatic wide-angle flight panel: tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair behind her draconic skull, black cloak with gold embroidery, gnarled wooden druid staff), tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR — NEVER brunette! Normal rounded human ears — NO elf ears! Pale-blue right / dark-green left eye, dark green cloak, leather armor) (clutching her heavy platinum-filled backpack), and TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) sprint desperately back toward the stone hall portal as falling rocks rain from the shaking ceiling and dozens of glowing blue spider eyes watch them silently from the luminous blue webs behind them!",
+          "bubliny": [
+            {
+              "typ": "krik",
+              "mluvci": "Quenthel",
+              "x": 6,
+              "y": 8,
+              "max_w": 46,
+              "ocas": "br",
+              "text_en": "RUN!! THEY'RE TELEPORTING!!",
+              "text_cs": "UTÍKEJTE!! ONI SE TELEPORTUJÍ!!"
+            },
+            {
+              "typ": "titulek",
+              "mluvci": "",
+              "x": 52,
+              "y": 74,
+              "max_w": 44,
+              "ocas": "none",
+              "text_en": "TO BE CONTINUED IN ISSUE #4...",
+              "text_cs": "POKRAČOVÁNÍ VE 4. DÍLE..."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "serie": "Zlomená pečeť",
+  "svet": "Montelien (D&D 5e)",
+  "art_direction": {
+    "styl": "Dark Marvel graphic novel / modern dark superhero-fantasy comic book illustration (inspired by Moon Knight, Daredevil, Blade, and Mike Mignola / Alex Maleev / Greg Capullo dark ink aesthetics).",
+    "master_prompt_prefix": "Dark Marvel comic book illustration, gritty modern graphic novel art style, bold dynamic black ink linework, heavy dramatic chiaroscuro shadows, expressive crosshatching, moody atmospheric color grading with deep indigo-slate shadows, cold moonlit highlights, warm amber torchlight, and stark crimson accents. Realistic heroic comic book anatomy and consistent character proportions. Cinematic camera framing. ABSOLUTELY NO text, NO speech bubbles, NO captions, NO watermarks, NO borders, NO panel frames inside the artwork.",
+    "barevna_paleta": {
+      "stiny": "#090a0e",
+      "bourkova_modra": "#162233",
+      "mesicni_stribro": "#c8d8e8",
+      "krev_karma": "#a61c24",
+      "ohen_jantar": "#e38b29",
+      "lesni_zelena": "#2b4d36",
+      "wortmir_zlato": "#d4a24c"
+    },
+    "strankovy_format": {
+      "sirka_px": 1600,
+      "vyska_px": 2400,
+      "pomer": "2:3 (standard US comic book)",
+      "pozadi_stranky": "#090a0e",
+      "okraj_px": 44,
+      "mezera_px": 18
+    },
+    "typografie": {
+      "titulky_sfx": "Bangers",
+      "bubliny": "Barlow Condensed",
+      "vypravec": "Barlow Condensed",
+      "jazyk": "cs-CZ (plná česká diakritika)"
+    }
+  },
+  "konzistence_pravidla": [
+    "VÝŠKOVÉ PROPORCE A VĚK: Quenthel = 18 let, 175 cm (mladá štíhlá Aasimar s kulatýma LIDSKÝMA ušima — NIKDY špičaté elfí uši!); Bratr Aspen = 19 let, 110 cm (mladý malý Kenku, sahá Quenthel zhruba po pas/spodní hrudník a je menší než 135 cm trpasličí kapitán!); Holčička dhampírka = 8 let, 122 cm; Faun obchodník = ZRZAVÝ (zrzavé vlasy i bradka).",
+    "GEOGRAFIE JEZERA AMIR: Kolem jezera NEJSOU žádné vysoké zasněžené hory — pouze hluboké temné lesy, občasné zvlněné kopce a nízké vzdálené vrchy na obzoru.",
+    "DIALOGY A KOUZLA: V bublinách NIKDY nepsat herní názvy kouzel (Comprehend Languages, Hunter's Mark, Thunderclap). Magii ukázat vizuálně (runy, záře, rázová vlna) a přirozeným kontextem.",
+    "DVOJJAZYČNÝ SCÉNÁŘ: Každá bublina má text_en (autentická marvelovská angličtina) a text_cs (přirozený, temný, hluboký i vtipný český překlad).",
+    "ZÁKAZ DUPLIKACE POSTAV: Každý panel po vygenerování vizuálně zkontrolovat, že žádná postava není naklonovaná dvakrát a že odpovídá denní doba (plavba = zatažený den/bouře, tábor = noc, boj u pevnosti = mlhavé ráno, Wortmir = soumrak).",
+    "Každý panel s postavou MUSÍ v input_image_paths obsahovat příslušný kanonický referenční list z komiks/reference/.",
+    "Všechny bubliny se vykreslují jako autentické organické ručně tušované SVG komiksové bubliny, které nikdy nezakrývají obličeje."
+  ]
+}
