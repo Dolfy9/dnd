@@ -49,6 +49,12 @@
       "titul": "Podzemí, zvířata a steampunk konstrukt",
       "reference_img": "komiks/reference/ref_ep4_npc.png",
       "popis_en": "Giant glowing cobalt-blue teleporting spider spinning luminous blue webs; chestnut bay and dapple-grey riding horses; dark-bristled wild boar and striped giant badger; steampunk brass-and-copper mechanical hoopoe bird construct with fanned articulated crest and glowing amber lens eyes."
+    },
+    "construct_old": {
+      "jmeno": "Prastarý zrezivělý mechanický konstrukt (300 let starý)",
+      "titul": "Polorozpadlý okřídlený konstrukt na věži",
+      "reference_img": "komiks/reference/ref_construct_old.png",
+      "popis_en": "Ancient 300-year-old half-crumbled, heavily rusted, corroded mechanical bird construct with oxidized verdigris plating, broken bent crest, dangling copper springs, one cracked dead lens and one dim flickering amber eye."
     }
   },
   "prostredi": {
