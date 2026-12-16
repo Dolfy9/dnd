@@ -520,7 +520,7 @@
     },
     {
       "cislo": 7,
-      "layout": "angled_3row",
+      "layout": "finale_4panel_angled",
       "denni_doba": "zatazeny_den",
       "panely": [
         {
@@ -591,33 +591,44 @@
           ]
         },
         {
-          "id": "p05_1",
-          "obrazek": "panely/p05_1.png",
+          "id": "p05_1b",
+          "obrazek": "panely/p05_1b.png",
           "velikost": "1536x1024",
           "stav": "ponechat",
           "reference": [
-            "quenthel",
             "ep3_npc"
           ],
-          "prompt": "AUTHENTIC HAND-INKED DARK MARVEL GRAPHIC NOVEL ART (Alex Maleev / Mike Mignola / Jim Lee style): bold expressive black brush-ink shadows, heavy chiaroscuro, dramatic comic-book camera framing, distinct unique weathered hand-drawn faces (NEVER generic cloned smooth AI faces, NEVER cartoonish exaggerated expressions!), muted earthy palette with crisp rim-lighting, NO text, NO speech bubbles, NO borders. Dramatic crisp side-angle street standoff outside the shattered tavern doorway: on the left, the furious balding scarred DWARF TAVERNKEEPER (red twin-braided mustache, NO full beard, leather apron) storms out pointing angrily at the broken door planks; on the right, cold-eyed tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR, normal rounded human ears, dark green cloak, leather armor) (hands empty except tossing coins, swords sheathed!) flicks EXACTLY FIVE (5) CLEARLY COUNTABLE GLEAMING GOLD COINS — STRICTLY FIVE COINS ONLY, SPACED NEATLY IN A CLEAN ARC AGAINST THE DARK BACKGROUND SO EVERY SINGLE ONE OF THE 5 COINS CAN BE COUNTED (1, 2, 3, 4, 5 — NOT 6, NOT 10!). NO pirate captain, NO old woman.",
+          "prompt": "Dark Marvel close-up of furious scarred balding red-braided-mustache dwarf tavernkeeper yelling at Quenthel outside shattered door.",
           "bubliny": [
             {
               "typ": "krik",
               "mluvci": "Hostinský",
               "x": 6,
               "y": 6,
-              "max_w": 48,
+              "max_w": 86,
               "ocas": "br",
               "text_en": "THIS IS TOO MUCH! First you break into sealed mines, now you smash my door! Five gold right now or I call the guards on YOU!",
               "text_cs": "TOHLE UŽ JE MOC! Nejdřív se vloupáte do dolů a teď rozbijete dveře! Pět zlatých, nebo volám stráže na VÁS!"
-            },
+            }
+          ]
+        },
+        {
+          "id": "p05_1c",
+          "obrazek": "panely/p05_1c.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "quenthel"
+          ],
+          "prompt": "Dark Marvel cool three-quarter shot of Quenthel glancing back over her shoulder casually tossing five plain gold coins in the dwarven mountain village.",
+          "bubliny": [
             {
               "typ": "krik",
               "mluvci": "Quenthel",
-              "x": 56,
-              "y": 68,
-              "max_w": 40,
-              "ocas": "tl",
+              "x": 8,
+              "y": 70,
+              "max_w": 82,
+              "ocas": "tr",
               "text_en": "Here's your five gold! Buy better hinges!",
               "text_cs": "Tady máš pět zlatých! Kup si lepší panty!"
             }
