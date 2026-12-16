@@ -603,10 +603,10 @@
             {
               "typ": "krik",
               "mluvci": "Hostinský",
-              "x": 6,
-              "y": 6,
-              "max_w": 86,
-              "ocas": "br",
+              "x": 38,
+              "y": 60,
+              "max_w": 58,
+              "ocas": "tl",
               "text_en": "THIS IS TOO MUCH! First you break into sealed mines, now you smash my door! Five gold right now or I call the guards on YOU!",
               "text_cs": "TOHLE UŽ JE MOC! Nejdřív se vloupáte do dolů a teď rozbijete dveře! Pět zlatých, nebo volám stráže na VÁS!"
             }
