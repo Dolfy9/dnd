@@ -538,13 +538,15 @@ function renderEditor() {
   bar.querySelector('#pageTime').onchange = (e) => { page.denni_doba = e.target.value; };
   bar.querySelector('#addPanelBtn').onclick = () => {
     const prefix = `p${String(page.cislo).padStart(2, '0')}_`;
-    const existingIds = new Set(page.panely.map((p) => p.id));
+    const allPanels = (scenar.stranky || []).flatMap((pg) => pg.panely || []);
+    const existingIds = new Set(allPanels.map((p) => p.id));
+    const existingImgs = new Set(allPanels.map((p) => p.obrazek));
     let n = 1;
     for (const p of page.panely) {
       const m = String(p.id || '').match(/_(\d+)$/);
       if (m) n = Math.max(n, Number(m[1]) + 1);
     }
-    while (existingIds.has(`${prefix}${n}`)) n++;
+    while (existingIds.has(`${prefix}${n}`) || existingImgs.has(`panely/${prefix}${n}.png`)) n++;
     const pid = `${prefix}${n}`;
     page.panely.push({
       id: pid,
