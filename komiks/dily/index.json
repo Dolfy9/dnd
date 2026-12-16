@@ -33,7 +33,7 @@
       "id": "04_platinovy_meteorit_a_mechanicky_dudek",
       "cislo": 4,
       "nazev": "Platinový meteorit a Antemiova pečeť",
-      "stran": 20,
+      "stran": 21,
       "scenar": "dily/04_platinovy_meteorit_a_mechanicky_dudek/scenar.json",
       "obalka": "dily/04_platinovy_meteorit_a_mechanicky_dudek/stranky/strana_01.png",
       "pdf": "dily/04_platinovy_meteorit_a_mechanicky_dudek/export/Zlomena_pecet_04_Platinovy_meteorit_a_Antemiova_pecet.pdf"

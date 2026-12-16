@@ -7,7 +7,7 @@
   "nazev_dilu_en": "The Platinum Meteorite & The Antemio Seal",
   "pdf_slug": "Platinovy_meteorit_a_Antemiova_pecet",
   "cislo_dilu": 4,
-  "pocet_stran": 20,
+  "pocet_stran": 21,
   "stranky": [
     {
       "cislo": 1,
@@ -431,24 +431,98 @@
               "typ": "rec",
               "mluvci": "Trpaslíci",
               "x": 6,
-              "y": 8,
-              "max_w": 44,
+              "y": 6,
+              "max_w": 46,
               "ocas": "br",
               "text_en": "Hahaha! Teleporting blue spiders from a falling star! Somebody cut her off!",
               "text_cs": "Hahaha! Teleportující se modří pavouci z meteoritu! Někdo už jí nenalévejte!"
             },
             {
+              "typ": "sepot",
+              "mluvci": "Starý trpaslík",
+              "x": 54,
+              "y": 70,
+              "max_w": 42,
+              "ocas": "tl",
+              "text_en": "...Outsiders always bring tall tales. Just ignore her.",
+              "text_cs": "...Cizinci vždycky nosí pohádky. Nevšímejte si jí."
+            }
+          ]
+        },
+        {
+          "id": "p04_2b",
+          "obrazek": "panely/p04_2b.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "quenthel",
+            "ep3_npc"
+          ],
+          "prompt": "AUTHENTIC HAND-INKED DARK MARVEL GRAPHIC NOVEL ART (Alex Maleev / Mike Mignola / Jim Lee style): bold expressive black brush-ink shadows, heavy chiaroscuro, dramatic comic-book camera framing, distinct unique weathered hand-drawn faces (NEVER generic cloned AI faces!), muted earthy palette with crisp rim-lighting, NO text, NO speech bubbles, NO borders. Intense dramatic Dutch-angle close-up split composition inside the smoky dim tavern: in the sharp foreground, tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR, normal rounded human ears, dark green cloak, leather armor, swords SHEATHED at her belt) standing atop the oak table clenches her fists, eyes blazing with furious disbelief as she pleads downward; in the lower shadowed background behind the bar, the balding scarred DWARF TAVERNKEEPER (fiery red twin-braided mustache, NO full beard) dismissively waves one hand without even looking up! NO pirate captain, NO old woman.",
+          "bubliny": [
+            {
+              "typ": "krik",
+              "mluvci": "Quenthel",
+              "x": 6,
+              "y": 6,
+              "max_w": 48,
+              "ocas": "br",
+              "text_en": "You think I'm JOKING?! We nearly died down there and came straight back to warn you!",
+              "text_cs": "Myslíte, že si dělám LEGRACI?! Málem jsme tam umřeli a běželi jsme vás varovat!"
+            },
+            {
               "typ": "rec",
               "mluvci": "Hostinský",
-              "x": 54,
-              "y": 68,
-              "max_w": 42,
+              "x": 52,
+              "y": 70,
+              "max_w": 44,
               "ocas": "tl",
               "text_en": "Get off my table, ranger. Like I said — we'll notify the guards.",
               "text_cs": "Slez z toho stolu, hraničářko. Jak jsem řekl — dáme vědět strážím."
             }
           ]
         },
+        {
+          "id": "p04_2c",
+          "obrazek": "panely/p04_2c.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "quenthel",
+            "wren",
+            "aspen"
+          ],
+          "prompt": "AUTHENTIC HAND-INKED DARK MARVEL GRAPHIC NOVEL ART (Alex Maleev / Mike Mignola / Jim Lee style): bold expressive black brush-ink shadows, heavy chiaroscuro, dramatic comic-book camera framing, distinct unique weathered hand-drawn faces (NEVER generic cloned AI faces!), muted earthy palette with crisp rim-lighting, NO text, NO speech bubbles, NO borders. Cinematic low-angle tracking shot down the tavern aisle: tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR, normal rounded human ears, dark green cloak, leather armor, swords SHEATHED at her belt) leaps down from the table and marches furiously straight toward the heavy wooden exit door (cloak billowing, fists clenched, swords SHEATHED at her belt!) past the dark blurred silhouettes of stubborn silent dwarves, while tall draconic tall 184cm TRUE D&D 5e BLACK DRAGONBORN DRUID WREN (FULL REPTILIAN BLACK DRAGON HEAD WITH ELONGATED SNOUT, swept-back black-dragon horns, golden-amber slit-pupil eyes, long flowing black hair, black cloak with gold embroidery, gnarled druid staff) reaches out a cautionary hand and tiny TINY (110 cm — waist-high!) black-feathered raven-headed Kenku BROTHER ASPEN (unmistakable black crow/raven bird head with sharp beak, hooded dark moon-embroidered cloak) hurries behind her!",
+          "bubliny": [
+            {
+              "typ": "krik",
+              "mluvci": "Quenthel",
+              "x": 6,
+              "y": 6,
+              "max_w": 48,
+              "ocas": "br",
+              "text_en": "Fine! Stay in your cozy tavern when those glowing webs reach your roofs!",
+              "text_cs": "Tak fajn! Zůstaňte si v teplé hospodě, až vám ty svítící pavučiny obalí střechy!"
+            },
+            {
+              "typ": "sepot",
+              "mluvci": "Wren",
+              "x": 56,
+              "y": 70,
+              "max_w": 40,
+              "ocas": "tl",
+              "text_en": "Quenthel, wait — take a breath...",
+              "text_cs": "Quenthel, počkej — nadechni se..."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cislo": 7,
+      "layout": "angled_3row",
+      "denni_doba": "zatazeny_den",
+      "panely": [
         {
           "id": "p04_3",
           "obrazek": "panely/p04_3.png",
@@ -480,6 +554,39 @@
               "ocas": "tl",
               "text_en": "Uh-oh. That sounded expensive.",
               "text_cs": "Ajaj. To znělo draze."
+            }
+          ]
+        },
+        {
+          "id": "p05_1a",
+          "obrazek": "panely/p05_1a.png",
+          "velikost": "1536x1024",
+          "stav": "ponechat",
+          "reference": [
+            "quenthel",
+            "ep3_npc"
+          ],
+          "prompt": "AUTHENTIC HAND-INKED DARK MARVEL GRAPHIC NOVEL ART (Alex Maleev / Mike Mignola / Jim Lee style): bold expressive black brush-ink shadows, heavy chiaroscuro, dramatic comic-book camera framing, distinct unique weathered hand-drawn faces (NEVER generic cloned AI faces!), muted earthy palette with crisp rim-lighting, NO text, NO speech bubbles, NO borders. Tense dead-silent freeze-frame shot from the cobblestone street outside looking back at the ruined tavern doorway: splinters and broken oak planks lie smoking with dust in the doorway; inside the shadowed frame, the stunned patrons freeze dead silent as the furious balding scarred DWARF TAVERNKEEPER (fiery red twin-braided mustache, NO full beard, leather apron) steps heavily over the shattered door glaring straight at tall 175cm WHITE-BLONDE AASIMAR QUENTHEL (LONG WAVY WHITE-BLONDE HAIR, normal rounded human ears, dark green cloak, leather armor, swords SHEATHED at her belt)'s retreating back! NO pirate captain, NO old woman.",
+          "bubliny": [
+            {
+              "typ": "vypravec",
+              "mluvci": "",
+              "x": 4,
+              "y": 5,
+              "max_w": 42,
+              "ocas": "none",
+              "text_en": "DEAD SILENCE FALLS OVER THE ENTIRE TAPROOM...",
+              "text_cs": "CELOU HOSPODOU SE ROZHOSTÍ HROBOVÉ TICHO..."
+            },
+            {
+              "typ": "krik",
+              "mluvci": "Hostinský",
+              "x": 50,
+              "y": 70,
+              "max_w": 46,
+              "ocas": "tl",
+              "text_en": "HOLD IT RIGHT THERE! DID YOU JUST SHATTER MY FRONT DOOR?!",
+              "text_cs": "STŮJTE! VY JSTE MI PRÁVĚ ROZMLÁTILA VCHODOVÉ DVEŘE?!"
             }
           ]
         },
@@ -519,7 +626,7 @@
       ]
     },
     {
-      "cislo": 7,
+      "cislo": 8,
       "layout": "angled_3row",
       "denni_doba": "zatazeny_den",
       "panely": [
@@ -619,7 +726,7 @@
       ]
     },
     {
-      "cislo": 8,
+      "cislo": 9,
       "layout": "angled_3row",
       "denni_doba": "zatazeny_den",
       "panely": [
@@ -719,7 +826,7 @@
       ]
     },
     {
-      "cislo": 9,
+      "cislo": 10,
       "layout": "top_wide_bottom_2col_angled",
       "denni_doba": "zatazeny_den",
       "panely": [
@@ -820,7 +927,7 @@
       ]
     },
     {
-      "cislo": 10,
+      "cislo": 11,
       "layout": "splash_angled_bottom",
       "denni_doba": "soumrak",
       "panely": [
@@ -896,7 +1003,7 @@
       ]
     },
     {
-      "cislo": 11,
+      "cislo": 12,
       "layout": "angled_3row",
       "denni_doba": "noc",
       "panely": [
@@ -994,7 +1101,7 @@
       ]
     },
     {
-      "cislo": 12,
+      "cislo": 13,
       "layout": "angled_3row",
       "denni_doba": "zatazeny_den",
       "panely": [
@@ -1093,7 +1200,7 @@
       ]
     },
     {
-      "cislo": 13,
+      "cislo": 14,
       "layout": "angled_3row",
       "denni_doba": "zatazeny_den",
       "panely": [
@@ -1193,7 +1300,7 @@
       ]
     },
     {
-      "cislo": 14,
+      "cislo": 15,
       "layout": "angled_3row",
       "denni_doba": "zatazeny_den",
       "panely": [
@@ -1278,7 +1385,7 @@
       ]
     },
     {
-      "cislo": 15,
+      "cislo": 16,
       "layout": "angled_3row",
       "denni_doba": "zatazeny_den",
       "panely": [
@@ -1379,7 +1486,7 @@
       ]
     },
     {
-      "cislo": 16,
+      "cislo": 17,
       "layout": "angled_3row",
       "denni_doba": "zatazeny_den",
       "panely": [
@@ -1480,7 +1587,7 @@
       ]
     },
     {
-      "cislo": 17,
+      "cislo": 18,
       "layout": "angled_3row",
       "denni_doba": "soumrak",
       "panely": [
@@ -1580,7 +1687,7 @@
       ]
     },
     {
-      "cislo": 18,
+      "cislo": 19,
       "layout": "angled_3row",
       "denni_doba": "soumrak",
       "panely": [
@@ -1668,7 +1775,7 @@
       ]
     },
     {
-      "cislo": 19,
+      "cislo": 20,
       "layout": "angled_3row",
       "denni_doba": "soumrak",
       "panely": [
@@ -1745,7 +1852,7 @@
       ]
     },
     {
-      "cislo": 20,
+      "cislo": 21,
       "layout": "splash_angled_bottom",
       "denni_doba": "soumrak",
       "panely": [
