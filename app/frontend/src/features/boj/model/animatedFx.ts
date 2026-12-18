@@ -20,9 +20,9 @@ export function fxVisible(f:FxSprite,v:{x:number;y:number;k:number},px:number,wi
 }
 export function fxPose(f:FxSprite,seconds:number){
   if(f.kind==="water")return {scale:1,rotation:0,opacity:1,dx:0};
-  const t=seconds+f.phase,wave=Math.sin(t*2.3),flame=f.kind==="ohen",portal=f.kind==="portal";
-  return {scale:flame?1+wave*.035:1+Math.sin(t*.8)*.015,rotation:f.rot+(portal?t*Math.PI/16:f.kind==="vitr"?wave*.025:0),
-    opacity:f.kind==="light"?.7+wave*.25:f.replace?.92+wave*.08:.16+(wave+1)*.1,
+  const t=seconds+f.phase,wave=Math.sin(t*2.3),flame=f.kind==="ohen",portal=f.kind==="portal",steady=flame||f.kind==="zare";
+  return {scale:steady?1:1+Math.sin(t*.8)*.015,rotation:f.rot+(portal?t*Math.PI/16:f.kind==="vitr"?wave*.025:0),
+    opacity:steady?(f.replace?1:.3):f.kind==="light"?.7+wave*.25:f.replace?.92+wave*.08:.16+(wave+1)*.1,
     dx:["mlha","duse","prach"].includes(f.kind)?Math.sin(t*.3)*f.w*.035:0};
 }
 export function fxCanvasSize(width:number,height:number,dpr:number){

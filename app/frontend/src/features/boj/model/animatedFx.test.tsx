@@ -20,7 +20,8 @@ describe("canvas emitter preparation",()=>{
     expect(f.rot).toBeCloseTo(37*Math.PI/180);
     expect(objectFx([{...object,zap:false}],{portal:asset})[0].on).toBe(false);
     expect(fxPose(f,0)).not.toEqual(fxPose(f,1));
-    expect(fxPose({...f,kind:"ohen"},0).scale).not.toBe(fxPose({...f,kind:"ohen"},1).scale);
+    expect(fxPose({...f,kind:"ohen"},0)).toEqual(fxPose({...f,kind:"ohen"},1));
+    expect(fxPose({...f,kind:"zare"},0)).toEqual(fxPose({...f,kind:"zare"},1));
     expect(fxPose({...f,kind:"water"},1)).toEqual({scale:1,rotation:0,opacity:1,dx:0});
   });
   it("handles empty, hidden, static, unknown and invalid objects without manufacturing artwork",()=>{
