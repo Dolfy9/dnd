@@ -46,7 +46,7 @@ export const MapAnimatedScene = memo(function MapAnimatedScene({ map, view, px =
   const effects=useMemo(()=>{
     const result:FxSprite[]=[...objectFx(objects?map.objekty || []:[],assets,dm),...objectFx(terrainObjects,assets,dm)];
     const reflections=lights?waterReflections(map,assets,doors):[];
-    for(const b of waterPatches(map))result.push({id:`water-${b.left},${b.top}`,kind:"water",src:FX+"vlny-tiche.webp",mask:waterMask(map,b).slice(5,-2),x:b.left+b.width/2,y:b.top+b.height/2,w:b.width,h:b.height,rot:0,flip:false,opacity:1,phase:0,on:true,replace:false,reflections});
+    if(!illustration)for(const b of waterPatches(map))result.push({id:`water-${b.left},${b.top}`,kind:"water",src:FX+"vlny-tiche.webp",mask:waterMask(map,b).slice(5,-2),x:b.left+b.width/2,y:b.top+b.height/2,w:b.width,h:b.height,rot:0,flip:false,opacity:1,phase:0,on:true,replace:false,reflections});
     if(lights){const walls=lightBlockers(mapWalls(map),doors),sources=[...(map.objekty || []),...(map.svetla || [])];
       const onMap={...map,objekty:map.objekty?.map(o=>({...o,zap:true})),svetla:map.svetla?.map(l=>({...l,zap:true}))};
       for(const l of visualLights(onMap,assets))if(l.efekt!=="zadny"&&l.radius>0&&l.intenzita>0){
@@ -55,7 +55,7 @@ export const MapAnimatedScene = memo(function MapAnimatedScene({ map, view, px =
       }
     }
     return result;
-  },[map,assets,objects,terrainObjects,dm,lights,doors]);
+  },[map,assets,objects,terrainObjects,dm,lights,doors,illustration]);
   const W = (map.mrizka[0]?.length || 1)*24, H = map.mrizka.length*24;
   const staticRevision=useMemo(()=>JSON.stringify([map,overrides,doors,illustration,dm,assets,textures]),[map,overrides,doors,illustration,dm,assets,textures]);
   const animatedBases=useMemo(()=>bases.filter((_,i)=>!!resolveAnimation({...map.objekty![i],zap:true},assets[map.objekty![i].asset])),[bases,map.objekty,assets]);
