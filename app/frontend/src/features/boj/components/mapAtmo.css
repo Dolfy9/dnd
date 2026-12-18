@@ -23,8 +23,6 @@
 @keyframes light-magic{0%,100%{opacity:.75;transform:scale(.97)}50%{opacity:1;transform:scale(1.06)}}
 .map-anim-vitr { transform-box: fill-box; transform-origin: center; animation: map-sway 6s ease-in-out infinite; }
 .map-anim-portal { transform-box: fill-box; transform-origin: center; animation: map-portal 32s linear infinite; }
-.map-anim-ohen { transform-box: fill-box; transform-origin: center; animation: map-fire 2.7s ease-in-out infinite; }
-.map-anim-zare { animation: map-glow 5s ease-in-out infinite; }
 .map-anim-mlha { animation: crypt-mist 37s ease-in-out infinite alternate; }
 .map-anim-duse { animation: crypt-wisps 23s ease-in-out infinite alternate; }
 .map-anim-prach { animation: crypt-dust 31s ease-in-out infinite alternate; }
@@ -34,8 +32,6 @@
 .map-anim-voda, .map-water-drift { animation: map-water 18s linear infinite alternate; }
 @keyframes map-sway { 0%,100% { transform: rotate(-1.4deg) scale(1); } 50% { transform: rotate(1.4deg) scale(1.015); } }
 @keyframes map-portal { from { transform: rotate(0deg); opacity: .82; } 50% { opacity: 1; } to { transform: rotate(360deg); opacity: .82; } }
-@keyframes map-fire { 0%,100% { transform: scale(.97); opacity: .88; } 34% { transform: scale(1.04); opacity: 1; } 72% { transform: scale(1); opacity: .92; } }
-@keyframes map-glow { 0%,100% { opacity: .74; } 50% { opacity: 1; } }
 @keyframes map-water { from { transform: translate(0,0); } to { transform: translate(96px,96px); } }
 .map-weather { width: 100%; height: 100%; position: relative; overflow: hidden; pointer-events: none; }
 .map-weather-overlay { position: absolute; inset: 0; overflow: hidden; pointer-events: none; contain: strict; }
