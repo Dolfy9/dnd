@@ -74853,6 +74853,6470 @@
     "....................",
     "...................."
    ]
+  },
+  {
+   "id": "arkanicka-dilna",
+   "nazev": "Arkanická dílna",
+   "podklad": "hory",
+   "osvetleni": "Vizuální atmosféra; dosah světel ve stopách.",
+   "start": {
+    "druzina": [
+     [
+      2,
+      16
+     ],
+     [
+      3,
+      16
+     ],
+     [
+      4,
+      16
+     ],
+     [
+      2,
+      17
+     ],
+     [
+      3,
+      17
+     ],
+     [
+      4,
+      17
+     ],
+     [
+      5,
+      16
+     ]
+    ],
+    "nepratele": [
+     [
+      12,
+      18
+     ],
+     [
+      15,
+      17
+     ],
+     [
+      20,
+      18
+     ],
+     [
+      27,
+      19
+     ],
+     [
+      31,
+      18
+     ]
+    ]
+   },
+   "mrizka": [
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "........................................__",
+    "................................__________",
+    "........................__________________",
+    "......____________________________________",
+    "......____________________________________",
+    "......____________________________________"
+   ],
+   "misto": "",
+   "popis": "Trpasličí kamenný dílenský dvorec těsně pod vrcholem hory. Ohraničené nádvoří s rozžhavenou kovárnou, dvěma kamennými domy a osmiúhelnou patkou secesní arkánní věže stojí na hraně srázu; ze západní brány vede horská cesta. Soumrak je studeně modrý, výheň a lucerny hoří teple jantarově.",
+   "objekty": [
+    {
+     "id": "objekty0",
+     "asset": "skala",
+     "x": 2.0,
+     "y": 2.0,
+     "w": 3.2,
+     "h": 2.4,
+     "rot": -18,
+     "v": 0,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty1",
+     "asset": "skala",
+     "x": 8.0,
+     "y": 1.5,
+     "w": 3.8,
+     "h": 2.6,
+     "rot": 12,
+     "v": 1,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty2",
+     "asset": "skala",
+     "x": 14.5,
+     "y": 1.4,
+     "w": 4.2,
+     "h": 2.7,
+     "rot": 7,
+     "v": 3,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty3",
+     "asset": "skala",
+     "x": 22.5,
+     "y": 1.3,
+     "w": 3.6,
+     "h": 2.4,
+     "rot": -9,
+     "v": 3,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty4",
+     "asset": "skala",
+     "x": 31.0,
+     "y": 1.5,
+     "w": 4.1,
+     "h": 2.7,
+     "rot": 16,
+     "v": 0,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty5",
+     "asset": "skala",
+     "x": 38.8,
+     "y": 2.3,
+     "w": 3.4,
+     "h": 2.5,
+     "rot": -12,
+     "v": 1,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty6",
+     "asset": "gen2-balvan2",
+     "x": 4.9,
+     "y": 3.2,
+     "w": 1.4,
+     "h": 1.2,
+     "rot": 28,
+     "v": 0,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty7",
+     "asset": "gen2-balvan2",
+     "x": 18.6,
+     "y": 2.7,
+     "w": 1.5,
+     "h": 1.3,
+     "rot": -22,
+     "v": 1,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty8",
+     "asset": "gen2-balvan2",
+     "x": 27.2,
+     "y": 2.8,
+     "w": 1.3,
+     "h": 1.1,
+     "rot": 8,
+     "v": 2,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty9",
+     "asset": "gen2-balvan",
+     "x": 34.4,
+     "y": 3.2,
+     "w": 1.2,
+     "h": 1.0,
+     "rot": 31,
+     "v": 1,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty10",
+     "asset": "kamen",
+     "x": 6.8,
+     "y": 1.8,
+     "w": 1.8,
+     "h": 1.3,
+     "rot": 0,
+     "v": 0,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty11",
+     "asset": "kamen",
+     "x": 25.8,
+     "y": 1.8,
+     "w": 1.7,
+     "h": 1.2,
+     "rot": 15,
+     "v": 3,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty12",
+     "asset": "skala",
+     "x": 1.3,
+     "y": 8.0,
+     "w": 2.5,
+     "h": 3.5,
+     "rot": 82,
+     "v": 1,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty13",
+     "asset": "gen2-balvan2",
+     "x": 2.1,
+     "y": 11.5,
+     "w": 1.5,
+     "h": 1.3,
+     "rot": -15,
+     "v": 1,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty14",
+     "asset": "skala",
+     "x": 1.0,
+     "y": 22.5,
+     "w": 2.7,
+     "h": 3.4,
+     "rot": 98,
+     "v": 3,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty15",
+     "asset": "gen2-balvan2",
+     "x": 3.0,
+     "y": 25.2,
+     "w": 1.4,
+     "h": 1.2,
+     "rot": 20,
+     "v": 0,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty16",
+     "asset": "smrk",
+     "x": 3.2,
+     "y": 5.2,
+     "w": 2.0,
+     "h": 2.0,
+     "rot": 0,
+     "v": 2,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty17",
+     "asset": "gen2-strom2",
+     "x": 1.8,
+     "y": 12.9,
+     "w": 2.1,
+     "h": 2.1,
+     "rot": -15,
+     "v": 2,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty18",
+     "asset": "smrk",
+     "x": 4.3,
+     "y": 21.0,
+     "w": 1.8,
+     "h": 1.8,
+     "rot": 14,
+     "v": 1,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty19",
+     "asset": "gen2-strom2",
+     "x": 36.8,
+     "y": 4.0,
+     "w": 2.0,
+     "h": 2.0,
+     "rot": 20,
+     "v": 2,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty20",
+     "asset": "smrk",
+     "x": 40.1,
+     "y": 7.2,
+     "w": 1.8,
+     "h": 1.8,
+     "rot": -8,
+     "v": 3,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty21",
+     "asset": "gen2-strom2",
+     "x": 2.7,
+     "y": 25.7,
+     "w": 1.8,
+     "h": 1.8,
+     "rot": 11,
+     "v": 1,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty22",
+     "asset": "gen2-ker",
+     "x": 4.7,
+     "y": 13.7,
+     "w": 0.9,
+     "h": 0.8,
+     "rot": 30,
+     "v": 0,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty23",
+     "asset": "gen2-ker2",
+     "x": 2.1,
+     "y": 18.9,
+     "w": 1.0,
+     "h": 0.9,
+     "rot": -20,
+     "v": 3,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty24",
+     "asset": "gen2-ker",
+     "x": 5.0,
+     "y": 23.2,
+     "w": 0.9,
+     "h": 0.8,
+     "rot": 8,
+     "v": 3,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty25",
+     "asset": "gen2-ker2",
+     "x": 31.2,
+     "y": 23.1,
+     "w": 0.9,
+     "h": 0.8,
+     "rot": 20,
+     "v": 1,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty26",
+     "asset": "gen2-ker",
+     "x": 37.4,
+     "y": 21.4,
+     "w": 1.0,
+     "h": 0.9,
+     "rot": -35,
+     "v": 0,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty27",
+     "asset": "gen2-ker2",
+     "x": 39.5,
+     "y": 19.7,
+     "w": 0.9,
+     "h": 0.8,
+     "rot": 12,
+     "v": 2,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty28",
+     "asset": "kamen",
+     "x": 3.4,
+     "y": 15.2,
+     "w": 0.8,
+     "h": 0.6,
+     "rot": 11,
+     "v": 1,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty29",
+     "asset": "kamen",
+     "x": 4.9,
+     "y": 18.7,
+     "w": 0.7,
+     "h": 0.55,
+     "rot": 40,
+     "v": 2,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty30",
+     "asset": "kamen",
+     "x": 30.2,
+     "y": 23.4,
+     "w": 0.9,
+     "h": 0.7,
+     "rot": -5,
+     "v": 1,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty31",
+     "asset": "kamen",
+     "x": 35.2,
+     "y": 22.8,
+     "w": 0.8,
+     "h": 0.6,
+     "rot": 25,
+     "v": 0,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty32",
+     "asset": "gen2-balvan",
+     "x": 38.4,
+     "y": 21.9,
+     "w": 0.9,
+     "h": 0.8,
+     "rot": -18,
+     "v": 2,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty33",
+     "asset": "gen2-balvan",
+     "x": 33.0,
+     "y": 23.0,
+     "w": 0.85,
+     "h": 0.75,
+     "rot": 17,
+     "v": 3,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty34",
+     "asset": "d-sut",
+     "x": 2.8,
+     "y": 16.7,
+     "w": 2.0,
+     "h": 1.4,
+     "rot": 25,
+     "v": 2,
+     "z": -3,
+     "stin": false
+    },
+    {
+     "id": "objekty35",
+     "asset": "d-prasklina",
+     "x": 5.2,
+     "y": 15.1,
+     "w": 2.2,
+     "h": 1.2,
+     "rot": -10,
+     "v": 1,
+     "z": -3,
+     "stin": false
+    },
+    {
+     "id": "objekty36",
+     "asset": "d-sut",
+     "x": 30.2,
+     "y": 22.9,
+     "w": 2.4,
+     "h": 1.6,
+     "rot": 12,
+     "v": 1,
+     "z": -3,
+     "stin": false
+    },
+    {
+     "id": "objekty37",
+     "asset": "d-prasklina",
+     "x": 34.7,
+     "y": 22.4,
+     "w": 2.6,
+     "h": 1.5,
+     "rot": 40,
+     "v": 3,
+     "z": -3,
+     "stin": false
+    },
+    {
+     "id": "objekty38",
+     "asset": "d-sut",
+     "x": 39.0,
+     "y": 21.3,
+     "w": 2.3,
+     "h": 1.6,
+     "rot": -15,
+     "v": 0,
+     "z": -3,
+     "stin": false
+    },
+    {
+     "id": "objekty39",
+     "asset": "d-prasklina",
+     "x": 27.5,
+     "y": 23.5,
+     "w": 2.2,
+     "h": 1.3,
+     "rot": 6,
+     "v": 1,
+     "z": -3,
+     "stin": false
+    },
+    {
+     "id": "objekty40",
+     "asset": "d-sut",
+     "x": 8.1,
+     "y": 3.5,
+     "w": 2.1,
+     "h": 1.5,
+     "rot": -30,
+     "v": 0,
+     "z": -3,
+     "stin": false
+    },
+    {
+     "id": "objekty41",
+     "asset": "d-prasklina",
+     "x": 20.5,
+     "y": 2.8,
+     "w": 2.5,
+     "h": 1.4,
+     "rot": 18,
+     "v": 1,
+     "z": -3,
+     "stin": false
+    },
+    {
+     "id": "objekty42",
+     "asset": "d-snih-zavej",
+     "x": 12.0,
+     "y": 2.5,
+     "w": 2.7,
+     "h": 1.8,
+     "rot": 10,
+     "v": 2,
+     "z": -3,
+     "stin": false
+    },
+    {
+     "id": "objekty43",
+     "asset": "d-snih-zavej",
+     "x": 29.0,
+     "y": 2.2,
+     "w": 3.0,
+     "h": 1.9,
+     "rot": -8,
+     "v": 3,
+     "z": -3,
+     "stin": false
+    },
+    {
+     "id": "objekty44",
+     "asset": "d-snih-zavej",
+     "x": 1.8,
+     "y": 6.0,
+     "w": 2.5,
+     "h": 1.8,
+     "rot": 25,
+     "v": 3,
+     "z": -3,
+     "stin": false
+    },
+    {
+     "id": "objekty45",
+     "asset": "d-snih-zavej",
+     "x": 38.7,
+     "y": 5.3,
+     "w": 2.7,
+     "h": 1.8,
+     "rot": -18,
+     "v": 2,
+     "z": -3,
+     "stin": false
+    },
+    {
+     "id": "objekty46",
+     "asset": "d-snih-zavej",
+     "x": 3.8,
+     "y": 24.5,
+     "w": 2.4,
+     "h": 1.6,
+     "rot": 15,
+     "v": 3,
+     "z": -3,
+     "stin": false
+    },
+    {
+     "id": "objekty47",
+     "asset": "d-snih-zavej",
+     "x": 35.55,
+     "y": 21.75,
+     "w": 2.3,
+     "h": 1.6,
+     "rot": 5,
+     "v": 3,
+     "z": -3,
+     "stin": false
+    },
+    {
+     "id": "objekty48",
+     "asset": "i-krb",
+     "x": 11.45,
+     "y": 16.35,
+     "w": 3.25,
+     "h": 2.25,
+     "rot": 18,
+     "v": 1,
+     "blocks": true,
+     "cover": 3,
+     "light": {
+      "bright": 15,
+      "dim": 25,
+      "color": "#ff8f32",
+      "intenzita": 0.95,
+      "efekt": "plamen",
+      "stiny": true
+     }
+    },
+    {
+     "id": "objekty49",
+     "asset": "brasier",
+     "x": 14.05,
+     "y": 16.15,
+     "w": 1.25,
+     "h": 1.25,
+     "rot": 0,
+     "v": 2,
+     "blocks": true,
+     "cover": 2,
+     "light": {
+      "bright": 8,
+      "dim": 16,
+      "color": "#ff9e3d",
+      "intenzita": 0.8,
+      "efekt": "plamen",
+      "stiny": true
+     }
+    },
+    {
+     "id": "objekty50",
+     "asset": "d-spaleniste",
+     "x": 12.2,
+     "y": 16.9,
+     "w": 2.8,
+     "h": 2.3,
+     "rot": 8,
+     "v": 1,
+     "opacity": 0.62,
+     "z": -3,
+     "stin": false
+    },
+    {
+     "id": "objekty51",
+     "asset": "d-popel",
+     "x": 13.75,
+     "y": 17.55,
+     "w": 2.1,
+     "h": 1.75,
+     "rot": -18,
+     "v": 2,
+     "opacity": 0.48,
+     "z": -3,
+     "stin": false
+    },
+    {
+     "id": "objekty52",
+     "asset": "oltar",
+     "x": 13.05,
+     "y": 18.15,
+     "w": 1.05,
+     "h": 1.05,
+     "rot": 7,
+     "v": 0,
+     "tint": "#697482",
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty53",
+     "asset": "zbroj-stojan",
+     "x": 11.9,
+     "y": 18.35,
+     "w": 1.2,
+     "h": 1.2,
+     "rot": 88,
+     "v": 1,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty54",
+     "asset": "stul-obdelnik",
+     "x": 15.85,
+     "y": 18.15,
+     "w": 2.65,
+     "h": 2.65,
+     "rot": 85,
+     "v": 1,
+     "blocks": true,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty55",
+     "asset": "p3-nadobi",
+     "x": 15.0,
+     "y": 17.9,
+     "w": 0.82,
+     "h": 0.82,
+     "rot": -5,
+     "v": 0,
+     "z": 12
+    },
+    {
+     "id": "objekty56",
+     "asset": "kolo-voza",
+     "x": 16.55,
+     "y": 18.15,
+     "w": 1.05,
+     "h": 1.05,
+     "rot": 18,
+     "v": 0,
+     "z": 13
+    },
+    {
+     "id": "objekty57",
+     "asset": "vrv-kotel",
+     "x": 16.95,
+     "y": 17.75,
+     "w": 0.68,
+     "h": 0.68,
+     "rot": -30,
+     "v": 0,
+     "z": 14
+    },
+    {
+     "id": "objekty58",
+     "asset": "stul-obdelnik",
+     "x": 11.75,
+     "y": 20.55,
+     "w": 2.55,
+     "h": 2.55,
+     "rot": 0,
+     "v": 2,
+     "blocks": true,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty59",
+     "asset": "p3-nadobi",
+     "x": 11.65,
+     "y": 20.15,
+     "w": 0.78,
+     "h": 0.78,
+     "rot": 88,
+     "v": 1,
+     "z": 12
+    },
+    {
+     "id": "objekty60",
+     "asset": "kolo-voza",
+     "x": 11.85,
+     "y": 21.15,
+     "w": 0.85,
+     "h": 0.85,
+     "rot": -30,
+     "v": 1,
+     "z": 12
+    },
+    {
+     "id": "objekty61",
+     "asset": "magicky-oltar",
+     "x": 16.7,
+     "y": 15.0,
+     "w": 1.55,
+     "h": 1.55,
+     "rot": 0,
+     "v": 0,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty62",
+     "asset": "gen2-krystal",
+     "x": 17.65,
+     "y": 15.35,
+     "w": 0.72,
+     "h": 0.72,
+     "rot": 0,
+     "v": 1,
+     "tint": "#9fd8ff"
+    },
+    {
+     "id": "objekty63",
+     "asset": "rune-kamen",
+     "x": 15.65,
+     "y": 14.25,
+     "w": 1.0,
+     "h": 1.05,
+     "rot": -14,
+     "v": 2,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty64",
+     "asset": "krystal",
+     "x": 15.15,
+     "y": 15.15,
+     "w": 0.62,
+     "h": 0.62,
+     "rot": 0,
+     "v": 0,
+     "tint": "#92cfff"
+    },
+    {
+     "id": "objekty65",
+     "asset": "svitici-runa",
+     "x": 17.5,
+     "y": 14.35,
+     "w": 0.65,
+     "h": 0.65,
+     "rot": 0,
+     "v": 1,
+     "opacity": 0.85,
+     "light": {
+      "bright": 4,
+      "dim": 10,
+      "color": "#80c8ff",
+      "intenzita": 0.45,
+      "efekt": "magie",
+      "stiny": false
+     }
+    },
+    {
+     "id": "objekty66",
+     "asset": "zavazi",
+     "x": 9.75,
+     "y": 17.6,
+     "w": 1.25,
+     "h": 1.25,
+     "rot": 15,
+     "v": 0,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty67",
+     "asset": "pydel",
+     "x": 9.3,
+     "y": 18.45,
+     "w": 0.9,
+     "h": 0.9,
+     "rot": -20,
+     "v": 1
+    },
+    {
+     "id": "objekty68",
+     "asset": "zavazi",
+     "x": 10.2,
+     "y": 19.15,
+     "w": 1.15,
+     "h": 1.15,
+     "rot": 35,
+     "v": 2,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty69",
+     "asset": "truhel",
+     "x": 14.75,
+     "y": 19.35,
+     "w": 1.2,
+     "h": 1.2,
+     "rot": -7,
+     "v": 0,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty70",
+     "asset": "bedna",
+     "x": 15.85,
+     "y": 19.55,
+     "w": 1.0,
+     "h": 1.0,
+     "rot": 8,
+     "v": 1,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty71",
+     "asset": "gen2-kmen",
+     "x": 9.55,
+     "y": 21.35,
+     "w": 1.25,
+     "h": 1.25,
+     "rot": 8,
+     "v": 0,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty72",
+     "asset": "gen2-kmen",
+     "x": 10.05,
+     "y": 21.85,
+     "w": 1.15,
+     "h": 1.15,
+     "rot": -13,
+     "v": 1,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty73",
+     "asset": "gen2-kmen",
+     "x": 9.25,
+     "y": 22.0,
+     "w": 1.05,
+     "h": 1.05,
+     "rot": 28,
+     "v": 2
+    },
+    {
+     "id": "objekty74",
+     "asset": "pydel",
+     "x": 8.7,
+     "y": 21.5,
+     "w": 0.8,
+     "h": 0.8,
+     "rot": -15,
+     "v": 2
+    },
+    {
+     "id": "objekty75",
+     "asset": "stodola-vuz",
+     "x": 18.75,
+     "y": 20.4,
+     "w": 2.55,
+     "h": 2.55,
+     "rot": -24,
+     "v": 0,
+     "blocks": true,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty76",
+     "asset": "kamen",
+     "x": 18.85,
+     "y": 20.3,
+     "w": 0.8,
+     "h": 0.8,
+     "rot": -8,
+     "v": 1,
+     "z": 12
+    },
+    {
+     "id": "objekty77",
+     "asset": "gen2-krystal",
+     "x": 18.35,
+     "y": 20.15,
+     "w": 0.45,
+     "h": 0.45,
+     "rot": 0,
+     "v": 2,
+     "tint": "#77706a",
+     "z": 13
+    },
+    {
+     "id": "objekty78",
+     "asset": "d-sut",
+     "x": 19.7,
+     "y": 20.85,
+     "w": 1.6,
+     "h": 1.1,
+     "rot": -30,
+     "v": 3,
+     "z": -3,
+     "stin": false
+    },
+    {
+     "id": "objekty79",
+     "asset": "vrv-kotel",
+     "x": 19.35,
+     "y": 16.25,
+     "w": 0.78,
+     "h": 0.65,
+     "rot": 12,
+     "v": 0,
+     "z": 18
+    },
+    {
+     "id": "objekty80",
+     "asset": "p-lana-svitek",
+     "x": 19.55,
+     "y": 17.25,
+     "w": 0.9,
+     "h": 0.85,
+     "rot": -20,
+     "v": 1
+    },
+    {
+     "id": "objekty81",
+     "asset": "bedna",
+     "x": 20.45,
+     "y": 18.15,
+     "w": 1.1,
+     "h": 1.05,
+     "rot": 7,
+     "v": 2,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty82",
+     "asset": "p3-lana",
+     "x": 18.4,
+     "y": 17.55,
+     "w": 0.82,
+     "h": 0.78,
+     "rot": 18,
+     "v": 0
+    },
+    {
+     "id": "objekty83",
+     "asset": "bedna",
+     "x": 7.45,
+     "y": 13.15,
+     "w": 1.0,
+     "h": 1.0,
+     "rot": 3,
+     "v": 0,
+     "blocks": true,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty84",
+     "asset": "gen2-bedny",
+     "x": 8.35,
+     "y": 13.55,
+     "w": 1.0,
+     "h": 1.0,
+     "rot": -8,
+     "v": 1,
+     "blocks": true,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty85",
+     "asset": "bedna",
+     "x": 7.65,
+     "y": 14.25,
+     "w": 0.95,
+     "h": 0.95,
+     "rot": 12,
+     "v": 1,
+     "blocks": true,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty86",
+     "asset": "sud",
+     "x": 8.55,
+     "y": 14.35,
+     "w": 0.95,
+     "h": 0.95,
+     "rot": 0,
+     "v": 2,
+     "blocks": true,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty87",
+     "asset": "gen2-sudy",
+     "x": 7.3,
+     "y": 20.2,
+     "w": 1.05,
+     "h": 1.0,
+     "rot": 8,
+     "v": 3,
+     "blocks": true,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty88",
+     "asset": "sud",
+     "x": 8.25,
+     "y": 20.7,
+     "w": 0.9,
+     "h": 0.9,
+     "rot": -15,
+     "v": 0,
+     "blocks": true,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty89",
+     "asset": "bedny-sesup",
+     "x": 7.75,
+     "y": 21.55,
+     "w": 1.45,
+     "h": 1.15,
+     "rot": 5,
+     "v": 1,
+     "blocks": true,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty90",
+     "asset": "m-lucerna-sloup",
+     "x": 7.15,
+     "y": 14.8,
+     "w": 0.85,
+     "h": 0.85,
+     "rot": 0,
+     "v": 3,
+     "light": {
+      "bright": 5,
+      "dim": 15,
+      "color": "#ffad55",
+      "intenzita": 0.72,
+      "efekt": "mihot",
+      "stiny": true
+     }
+    },
+    {
+     "id": "objekty91",
+     "asset": "m-lucerna-sloup",
+     "x": 7.15,
+     "y": 18.2,
+     "w": 0.85,
+     "h": 0.85,
+     "rot": 180,
+     "v": 3,
+     "light": {
+      "bright": 5,
+      "dim": 15,
+      "color": "#ffad55",
+      "intenzita": 0.72,
+      "efekt": "mihot",
+      "stiny": true
+     }
+    },
+    {
+     "id": "objekty92",
+     "asset": "m-lucerna-sloup",
+     "x": 14.6,
+     "y": 14.25,
+     "w": 0.85,
+     "h": 0.85,
+     "rot": -20,
+     "v": 2,
+     "light": {
+      "bright": 5,
+      "dim": 15,
+      "color": "#ffad55",
+      "intenzita": 0.72,
+      "efekt": "mihot",
+      "stiny": true
+     }
+    },
+    {
+     "id": "objekty93",
+     "asset": "m-lucerna-sloup",
+     "x": 27.35,
+     "y": 19.65,
+     "w": 0.85,
+     "h": 0.85,
+     "rot": 35,
+     "v": 3,
+     "light": {
+      "bright": 5,
+      "dim": 15,
+      "color": "#ffad55",
+      "intenzita": 0.72,
+      "efekt": "mihot",
+      "stiny": true
+     }
+    },
+    {
+     "id": "objekty94",
+     "asset": "latarnik",
+     "x": 23.8,
+     "y": 21.6,
+     "w": 0.9,
+     "h": 0.9,
+     "rot": -10,
+     "v": 1,
+     "light": {
+      "bright": 4,
+      "dim": 12,
+      "color": "#ffad55",
+      "intenzita": 0.65,
+      "efekt": "mihot",
+      "stiny": true
+     }
+    },
+    {
+     "id": "objekty95",
+     "asset": "bedna",
+     "x": 22.0,
+     "y": 22.3,
+     "w": 1.0,
+     "h": 1.0,
+     "rot": 15,
+     "v": 0,
+     "blocks": true,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty96",
+     "asset": "sud",
+     "x": 23.0,
+     "y": 22.5,
+     "w": 0.9,
+     "h": 0.9,
+     "rot": 0,
+     "v": 3,
+     "blocks": true,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty97",
+     "asset": "gen2-bedny",
+     "x": 24.0,
+     "y": 22.15,
+     "w": 1.0,
+     "h": 1.0,
+     "rot": -12,
+     "v": 2,
+     "blocks": true,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty98",
+     "asset": "pydel",
+     "x": 25.0,
+     "y": 22.55,
+     "w": 0.85,
+     "h": 0.8,
+     "rot": 25,
+     "v": 1,
+     "blocks": true,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty99",
+     "asset": "truhel",
+     "x": 26.15,
+     "y": 22.35,
+     "w": 1.2,
+     "h": 1.2,
+     "rot": -6,
+     "v": 1,
+     "blocks": true,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty100",
+     "asset": "i-lavice",
+     "x": 20.8,
+     "y": 21.7,
+     "w": 1.9,
+     "h": 0.75,
+     "rot": 4,
+     "v": 3,
+     "blocks": true,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty101",
+     "asset": "kotel",
+     "x": 21.6,
+     "y": 20.85,
+     "w": 1.05,
+     "h": 1.05,
+     "rot": 0,
+     "v": 0,
+     "blocks": true,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty102",
+     "asset": "stul-obdelnik",
+     "x": 10.1,
+     "y": 7.15,
+     "w": 2.45,
+     "h": 2.45,
+     "rot": 0,
+     "v": 0,
+     "blocks": true,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty103",
+     "asset": "stul-obdelnik",
+     "x": 10.15,
+     "y": 9.95,
+     "w": 2.35,
+     "h": 2.35,
+     "rot": 0,
+     "v": 1,
+     "blocks": true,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty104",
+     "asset": "stul-obdelnik",
+     "x": 13.15,
+     "y": 8.65,
+     "w": 2.6,
+     "h": 2.6,
+     "rot": 90,
+     "v": 2,
+     "blocks": true,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty105",
+     "asset": "p3-nadobi",
+     "x": 10.1,
+     "y": 6.55,
+     "w": 0.75,
+     "h": 0.75,
+     "rot": 90,
+     "v": 0,
+     "z": 12
+    },
+    {
+     "id": "objekty106",
+     "asset": "vrv-kotel",
+     "x": 10.1,
+     "y": 7.55,
+     "w": 0.62,
+     "h": 0.62,
+     "rot": 20,
+     "v": 1,
+     "z": 12
+    },
+    {
+     "id": "objekty107",
+     "asset": "kolo-voza",
+     "x": 10.15,
+     "y": 9.55,
+     "w": 0.78,
+     "h": 0.78,
+     "rot": -18,
+     "v": 0,
+     "z": 12
+    },
+    {
+     "id": "objekty108",
+     "asset": "p3-nadobi",
+     "x": 10.2,
+     "y": 10.35,
+     "w": 0.72,
+     "h": 0.72,
+     "rot": 90,
+     "v": 0,
+     "z": 12
+    },
+    {
+     "id": "objekty109",
+     "asset": "p3-nadobi",
+     "x": 12.55,
+     "y": 8.55,
+     "w": 0.82,
+     "h": 0.82,
+     "rot": 2,
+     "v": 2,
+     "z": 12
+    },
+    {
+     "id": "objekty110",
+     "asset": "kolo-voza",
+     "x": 13.7,
+     "y": 8.7,
+     "w": 0.92,
+     "h": 0.92,
+     "rot": 20,
+     "v": 1,
+     "z": 12
+    },
+    {
+     "id": "objekty111",
+     "asset": "vrv-kotel",
+     "x": 14.25,
+     "y": 8.35,
+     "w": 0.65,
+     "h": 0.65,
+     "rot": -25,
+     "v": 3,
+     "z": 12
+    },
+    {
+     "id": "objekty112",
+     "asset": "gen2-regal",
+     "x": 11.85,
+     "y": 5.82,
+     "w": 1.45,
+     "h": 1.45,
+     "rot": 0,
+     "v": 1,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty113",
+     "asset": "gen2-regal",
+     "x": 13.45,
+     "y": 5.82,
+     "w": 1.45,
+     "h": 1.45,
+     "rot": 0,
+     "v": 2,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty114",
+     "asset": "svitek-police",
+     "x": 15.45,
+     "y": 5.82,
+     "w": 1.55,
+     "h": 1.55,
+     "rot": 0,
+     "v": 0,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty115",
+     "asset": "i-regal-lahve",
+     "x": 16.35,
+     "y": 7.15,
+     "w": 2.25,
+     "h": 0.78,
+     "rot": 90,
+     "v": 1,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty116",
+     "asset": "kotel",
+     "x": 15.3,
+     "y": 8.25,
+     "w": 1.25,
+     "h": 1.25,
+     "rot": 0,
+     "v": 0,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty117",
+     "asset": "magicky-oltar",
+     "x": 15.05,
+     "y": 10.15,
+     "w": 1.45,
+     "h": 1.45,
+     "rot": 0,
+     "v": 1,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty118",
+     "asset": "gen2-krystal",
+     "x": 15.85,
+     "y": 10.85,
+     "w": 0.62,
+     "h": 0.62,
+     "rot": 0,
+     "v": 2,
+     "tint": "#9fd8ff"
+    },
+    {
+     "id": "objekty119",
+     "asset": "stolni-deska",
+     "x": 12.45,
+     "y": 10.8,
+     "w": 1.45,
+     "h": 1.45,
+     "rot": 180,
+     "v": 1,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty120",
+     "asset": "zidle",
+     "x": 12.45,
+     "y": 9.95,
+     "w": 0.9,
+     "h": 0.9,
+     "rot": 5,
+     "v": 2
+    },
+    {
+     "id": "objekty121",
+     "asset": "zidle",
+     "x": 14.1,
+     "y": 7.75,
+     "w": 0.85,
+     "h": 0.85,
+     "rot": 175,
+     "v": 0
+    },
+    {
+     "id": "objekty122",
+     "asset": "truhel",
+     "x": 9.8,
+     "y": 11.25,
+     "w": 1.1,
+     "h": 1.1,
+     "rot": 0,
+     "v": 2,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty123",
+     "asset": "bedna",
+     "x": 16.25,
+     "y": 11.25,
+     "w": 0.9,
+     "h": 0.9,
+     "rot": -8,
+     "v": 1,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty124",
+     "asset": "svicka",
+     "x": 13.1,
+     "y": 8.25,
+     "w": 0.42,
+     "h": 0.42,
+     "rot": 0,
+     "v": 0,
+     "z": 14
+    },
+    {
+     "id": "objekty125",
+     "asset": "lucerna",
+     "x": 12.15,
+     "y": 10.55,
+     "w": 0.48,
+     "h": 0.48,
+     "rot": 0,
+     "v": 1,
+     "z": 14
+    },
+    {
+     "id": "objekty126",
+     "asset": "kandelabr",
+     "x": 15.3,
+     "y": 6.2,
+     "w": 0.65,
+     "h": 0.65,
+     "rot": 0,
+     "v": 0,
+     "z": 12
+    },
+    {
+     "id": "objekty127",
+     "asset": "i-kuchyn",
+     "x": 21.65,
+     "y": 6.45,
+     "w": 3.45,
+     "h": 2.3,
+     "rot": 0,
+     "v": 0,
+     "blocks": true,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty128",
+     "asset": "i-krb",
+     "x": 26.55,
+     "y": 6.05,
+     "w": 2.25,
+     "h": 2.15,
+     "rot": 0,
+     "v": 2,
+     "blocks": true,
+     "cover": 3,
+     "light": {
+      "bright": 8,
+      "dim": 16,
+      "color": "#ff9e45",
+      "intenzita": 0.82,
+      "efekt": "plamen",
+      "stiny": true
+     }
+    },
+    {
+     "id": "objekty129",
+     "asset": "gen2-koberec",
+     "x": 24.75,
+     "y": 9.55,
+     "w": 3.1,
+     "h": 3.1,
+     "rot": 4,
+     "v": 0,
+     "z": -2
+    },
+    {
+     "id": "objekty130",
+     "asset": "stul-ctverec",
+     "x": 22.75,
+     "y": 8.85,
+     "w": 2.15,
+     "h": 2.15,
+     "rot": 5,
+     "v": 1,
+     "blocks": true,
+     "cover": 2,
+     "difficult": true
+    },
+    {
+     "id": "objekty131",
+     "asset": "p3-nadobi",
+     "x": 22.55,
+     "y": 8.7,
+     "w": 0.82,
+     "h": 0.82,
+     "rot": 5,
+     "v": 2,
+     "z": 12
+    },
+    {
+     "id": "objekty132",
+     "asset": "svicka",
+     "x": 23.2,
+     "y": 9.05,
+     "w": 0.38,
+     "h": 0.38,
+     "rot": 0,
+     "v": 1,
+     "z": 13
+    },
+    {
+     "id": "objekty133",
+     "asset": "zidle",
+     "x": 21.55,
+     "y": 8.8,
+     "w": 0.9,
+     "h": 0.9,
+     "rot": 86,
+     "v": 0
+    },
+    {
+     "id": "objekty134",
+     "asset": "zidle",
+     "x": 23.95,
+     "y": 8.75,
+     "w": 0.9,
+     "h": 0.9,
+     "rot": -86,
+     "v": 1
+    },
+    {
+     "id": "objekty135",
+     "asset": "zidle",
+     "x": 22.7,
+     "y": 10.0,
+     "w": 0.9,
+     "h": 0.9,
+     "rot": 178,
+     "v": 2
+    },
+    {
+     "id": "objekty136",
+     "asset": "postel",
+     "x": 21.55,
+     "y": 11.0,
+     "w": 2.45,
+     "h": 2.45,
+     "rot": 0,
+     "v": 1,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty137",
+     "asset": "postel-dvou",
+     "x": 26.0,
+     "y": 10.65,
+     "w": 2.75,
+     "h": 2.75,
+     "rot": 0,
+     "v": 2,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty138",
+     "asset": "skrin",
+     "x": 27.25,
+     "y": 7.95,
+     "w": 1.65,
+     "h": 1.65,
+     "rot": 90,
+     "v": 0,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty139",
+     "asset": "truhel",
+     "x": 20.85,
+     "y": 11.1,
+     "w": 1.1,
+     "h": 1.1,
+     "rot": 0,
+     "v": 1,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty140",
+     "asset": "knihovna",
+     "x": 20.72,
+     "y": 8.55,
+     "w": 1.65,
+     "h": 1.65,
+     "rot": 90,
+     "v": 1,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty141",
+     "asset": "krzeslo",
+     "x": 25.55,
+     "y": 7.35,
+     "w": 1.15,
+     "h": 1.15,
+     "rot": -35,
+     "v": 0,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty142",
+     "asset": "kandelabr",
+     "x": 25.1,
+     "y": 9.85,
+     "w": 0.65,
+     "h": 0.65,
+     "rot": 0,
+     "v": 2,
+     "z": 10
+    },
+    {
+     "id": "objekty143",
+     "asset": "lucerna",
+     "x": 21.8,
+     "y": 6.4,
+     "w": 0.45,
+     "h": 0.45,
+     "rot": 0,
+     "v": 2,
+     "z": 13
+    },
+    {
+     "id": "objekty144",
+     "asset": "oltar",
+     "x": 31.75,
+     "y": 18.15,
+     "w": 2.35,
+     "h": 2.35,
+     "rot": -12,
+     "v": 1,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty145",
+     "asset": "gen2-krystal",
+     "x": 32.35,
+     "y": 17.55,
+     "w": 0.48,
+     "h": 0.48,
+     "rot": 0,
+     "v": 1,
+     "tint": "#a9dcff",
+     "z": 13
+    },
+    {
+     "id": "objekty146",
+     "asset": "p3-nadobi",
+     "x": 31.25,
+     "y": 18.15,
+     "w": 0.72,
+     "h": 0.72,
+     "rot": -12,
+     "v": 0,
+     "z": 13
+    },
+    {
+     "id": "objekty147",
+     "asset": "vrv-kotel",
+     "x": 32.0,
+     "y": 18.65,
+     "w": 0.62,
+     "h": 0.62,
+     "rot": 15,
+     "v": 2,
+     "z": 13
+    },
+    {
+     "id": "objekty148",
+     "asset": "magicky-oltar",
+     "x": 30.25,
+     "y": 16.35,
+     "w": 1.18,
+     "h": 1.18,
+     "rot": 0,
+     "v": 2,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty149",
+     "asset": "krystal",
+     "x": 30.9,
+     "y": 15.95,
+     "w": 0.5,
+     "h": 0.5,
+     "rot": 0,
+     "v": 1,
+     "tint": "#a9dcff"
+    },
+    {
+     "id": "objekty150",
+     "asset": "rune-kamen",
+     "x": 30.05,
+     "y": 19.9,
+     "w": 0.95,
+     "h": 0.95,
+     "rot": 24,
+     "v": 0,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty151",
+     "asset": "svitek-police",
+     "x": 29.75,
+     "y": 19.15,
+     "w": 1.35,
+     "h": 1.35,
+     "rot": 68,
+     "v": 2,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty152",
+     "asset": "knihovna",
+     "x": 29.9,
+     "y": 16.75,
+     "w": 1.35,
+     "h": 1.35,
+     "rot": 135,
+     "v": 0,
+     "blocks": true,
+     "cover": 3
+    },
+    {
+     "id": "objekty153",
+     "asset": "stolni-deska",
+     "x": 33.3,
+     "y": 19.35,
+     "w": 1.4,
+     "h": 1.4,
+     "rot": -35,
+     "v": 2,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty154",
+     "asset": "zidle",
+     "x": 33.85,
+     "y": 18.75,
+     "w": 0.85,
+     "h": 0.85,
+     "rot": -120,
+     "v": 1
+    },
+    {
+     "id": "objekty155",
+     "asset": "kandelabr",
+     "x": 33.55,
+     "y": 20.0,
+     "w": 0.62,
+     "h": 0.62,
+     "rot": 0,
+     "v": 1,
+     "z": 12
+    },
+    {
+     "id": "objekty156",
+     "asset": "svicka",
+     "x": 31.6,
+     "y": 17.55,
+     "w": 0.38,
+     "h": 0.38,
+     "rot": 0,
+     "v": 2,
+     "z": 14
+    },
+    {
+     "id": "objekty157",
+     "asset": "lucerna",
+     "x": 29.35,
+     "y": 18.35,
+     "w": 0.45,
+     "h": 0.45,
+     "rot": 0,
+     "v": 0,
+     "z": 12
+    },
+    {
+     "id": "objekty158",
+     "asset": "socha",
+     "x": 31.0,
+     "y": 20.35,
+     "w": 1.05,
+     "h": 1.05,
+     "rot": 18,
+     "v": 1,
+     "blocks": true,
+     "cover": 2
+    },
+    {
+     "id": "objekty159",
+     "asset": "sloup-velky",
+     "x": 32.0,
+     "y": 18.0,
+     "w": 3.9,
+     "h": 3.9,
+     "rot": 0,
+     "v": 0,
+     "z": -3,
+     "opacity": 0.22,
+     "tint": "#c49a52",
+     "stin": false
+    },
+    {
+     "id": "objekty160",
+     "asset": "schod-dolu",
+     "x": 34.45,
+     "y": 16.0,
+     "w": 1.65,
+     "h": 1.65,
+     "rot": 52,
+     "v": 0,
+     "z": 2
+    },
+    {
+     "id": "objekty161",
+     "asset": "sloup",
+     "x": 34.15,
+     "y": 16.35,
+     "w": 0.72,
+     "h": 0.72,
+     "rot": 0,
+     "v": 1,
+     "z": 4
+    },
+    {
+     "id": "objekty162",
+     "asset": "d-kaluz",
+     "x": 18.2,
+     "y": 13.6,
+     "w": 2.2,
+     "h": 1.7,
+     "rot": -20,
+     "v": 0,
+     "opacity": 0.65,
+     "z": -3,
+     "stin": false
+    },
+    {
+     "id": "objekty163",
+     "asset": "d-prasklina",
+     "x": 20.5,
+     "y": 16.9,
+     "w": 2.4,
+     "h": 1.35,
+     "rot": 18,
+     "v": 1,
+     "z": -3,
+     "stin": false
+    },
+    {
+     "id": "objekty164",
+     "asset": "d-sut",
+     "x": 24.2,
+     "y": 14.0,
+     "w": 1.8,
+     "h": 1.2,
+     "rot": 8,
+     "v": 2,
+     "z": -3,
+     "stin": false
+    },
+    {
+     "id": "objekty165",
+     "asset": "d-popel",
+     "x": 10.2,
+     "y": 15.0,
+     "w": 2.4,
+     "h": 1.8,
+     "rot": -8,
+     "v": 3,
+     "z": -3,
+     "stin": false
+    }
+   ],
+   "steny": [
+    {
+     "id": "steny0",
+     "a": [
+      6.0,
+      4
+     ],
+     "b": [
+      7.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny1",
+     "a": [
+      7.0,
+      4
+     ],
+     "b": [
+      8.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny2",
+     "a": [
+      8.0,
+      4
+     ],
+     "b": [
+      9.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny3",
+     "a": [
+      9.0,
+      4
+     ],
+     "b": [
+      10.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny4",
+     "a": [
+      10.0,
+      4
+     ],
+     "b": [
+      11.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny5",
+     "a": [
+      11.0,
+      4
+     ],
+     "b": [
+      12.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny6",
+     "a": [
+      12.0,
+      4
+     ],
+     "b": [
+      13.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny7",
+     "a": [
+      13.0,
+      4
+     ],
+     "b": [
+      14.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny8",
+     "a": [
+      14.0,
+      4
+     ],
+     "b": [
+      15.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny9",
+     "a": [
+      15.0,
+      4
+     ],
+     "b": [
+      16.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny10",
+     "a": [
+      16.0,
+      4
+     ],
+     "b": [
+      17.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny11",
+     "a": [
+      17.0,
+      4
+     ],
+     "b": [
+      18.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny12",
+     "a": [
+      18.0,
+      4
+     ],
+     "b": [
+      19.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny13",
+     "a": [
+      19.0,
+      4
+     ],
+     "b": [
+      20.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny14",
+     "a": [
+      20.0,
+      4
+     ],
+     "b": [
+      21.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny15",
+     "a": [
+      21.0,
+      4
+     ],
+     "b": [
+      22.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny16",
+     "a": [
+      22.0,
+      4
+     ],
+     "b": [
+      23.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny17",
+     "a": [
+      23.0,
+      4
+     ],
+     "b": [
+      24.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny18",
+     "a": [
+      24.0,
+      4
+     ],
+     "b": [
+      25.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny19",
+     "a": [
+      25.0,
+      4
+     ],
+     "b": [
+      26.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny20",
+     "a": [
+      26.0,
+      4
+     ],
+     "b": [
+      27.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny21",
+     "a": [
+      27.0,
+      4
+     ],
+     "b": [
+      28.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny22",
+     "a": [
+      28.0,
+      4
+     ],
+     "b": [
+      29.0,
+      4
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny23",
+     "a": [
+      6,
+      4.0
+     ],
+     "b": [
+      6,
+      5.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny24",
+     "a": [
+      6,
+      5.0
+     ],
+     "b": [
+      6,
+      6.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny25",
+     "a": [
+      6,
+      6.0
+     ],
+     "b": [
+      6,
+      7.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny26",
+     "a": [
+      6,
+      7.0
+     ],
+     "b": [
+      6,
+      8.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny27",
+     "a": [
+      6,
+      8.0
+     ],
+     "b": [
+      6,
+      9.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny28",
+     "a": [
+      6,
+      9.0
+     ],
+     "b": [
+      6,
+      10.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny29",
+     "a": [
+      6,
+      10.0
+     ],
+     "b": [
+      6,
+      11.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny30",
+     "a": [
+      6,
+      11.0
+     ],
+     "b": [
+      6,
+      12.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny31",
+     "a": [
+      6,
+      12.0
+     ],
+     "b": [
+      6,
+      13.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny32",
+     "a": [
+      6,
+      13.0
+     ],
+     "b": [
+      6,
+      14.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny33",
+     "a": [
+      6,
+      14.0
+     ],
+     "b": [
+      6,
+      15.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny34",
+     "a": [
+      6,
+      15
+     ],
+     "b": [
+      6,
+      17
+     ],
+     "typ": "door",
+     "locked": false
+    },
+    {
+     "id": "steny35",
+     "a": [
+      6,
+      17.0
+     ],
+     "b": [
+      6,
+      18.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny36",
+     "a": [
+      6,
+      18.0
+     ],
+     "b": [
+      6,
+      19.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny37",
+     "a": [
+      6,
+      19.0
+     ],
+     "b": [
+      6,
+      20.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny38",
+     "a": [
+      6,
+      20.0
+     ],
+     "b": [
+      6,
+      21.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny39",
+     "a": [
+      6,
+      21.0
+     ],
+     "b": [
+      6,
+      22.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny40",
+     "a": [
+      6,
+      22.0
+     ],
+     "b": [
+      6,
+      23.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny41",
+     "a": [
+      6,
+      23.0
+     ],
+     "b": [
+      6,
+      24.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny42",
+     "a": [
+      29,
+      4.0
+     ],
+     "b": [
+      29,
+      5.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny43",
+     "a": [
+      29,
+      5.0
+     ],
+     "b": [
+      29,
+      6.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny44",
+     "a": [
+      29,
+      6.0
+     ],
+     "b": [
+      29,
+      7.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny45",
+     "a": [
+      29,
+      7.0
+     ],
+     "b": [
+      29,
+      8.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny46",
+     "a": [
+      29,
+      8.0
+     ],
+     "b": [
+      29,
+      9.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny47",
+     "a": [
+      29,
+      9.0
+     ],
+     "b": [
+      29,
+      10.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny48",
+     "a": [
+      29,
+      10.0
+     ],
+     "b": [
+      29,
+      11.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny49",
+     "a": [
+      29,
+      11.0
+     ],
+     "b": [
+      29,
+      12.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny50",
+     "a": [
+      29,
+      12.0
+     ],
+     "b": [
+      29,
+      13.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny51",
+     "a": [
+      29,
+      13.0
+     ],
+     "b": [
+      29,
+      14.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny52",
+     "a": [
+      6.0,
+      24
+     ],
+     "b": [
+      7.0,
+      24
+     ],
+     "typ": "half"
+    },
+    {
+     "id": "steny53",
+     "a": [
+      7.0,
+      24
+     ],
+     "b": [
+      8.0,
+      24
+     ],
+     "typ": "half"
+    },
+    {
+     "id": "steny54",
+     "a": [
+      8.0,
+      24
+     ],
+     "b": [
+      9.0,
+      24
+     ],
+     "typ": "half"
+    },
+    {
+     "id": "steny55",
+     "a": [
+      9.0,
+      24
+     ],
+     "b": [
+      10.0,
+      24
+     ],
+     "typ": "half"
+    },
+    {
+     "id": "steny56",
+     "a": [
+      10.0,
+      24
+     ],
+     "b": [
+      11.0,
+      24
+     ],
+     "typ": "half"
+    },
+    {
+     "id": "steny57",
+     "a": [
+      11.0,
+      24
+     ],
+     "b": [
+      12.0,
+      24
+     ],
+     "typ": "half"
+    },
+    {
+     "id": "steny58",
+     "a": [
+      12.0,
+      24
+     ],
+     "b": [
+      13.0,
+      24
+     ],
+     "typ": "half"
+    },
+    {
+     "id": "steny59",
+     "a": [
+      13.0,
+      24
+     ],
+     "b": [
+      14.0,
+      24
+     ],
+     "typ": "half"
+    },
+    {
+     "id": "steny60",
+     "a": [
+      14.0,
+      24
+     ],
+     "b": [
+      15.0,
+      24
+     ],
+     "typ": "half"
+    },
+    {
+     "id": "steny61",
+     "a": [
+      15.0,
+      24
+     ],
+     "b": [
+      16.0,
+      24
+     ],
+     "typ": "half"
+    },
+    {
+     "id": "steny62",
+     "a": [
+      16.0,
+      24
+     ],
+     "b": [
+      17.0,
+      24
+     ],
+     "typ": "half"
+    },
+    {
+     "id": "steny63",
+     "a": [
+      17.0,
+      24
+     ],
+     "b": [
+      18.0,
+      24
+     ],
+     "typ": "half"
+    },
+    {
+     "id": "steny64",
+     "a": [
+      18.0,
+      24
+     ],
+     "b": [
+      19.0,
+      24
+     ],
+     "typ": "half"
+    },
+    {
+     "id": "steny65",
+     "a": [
+      19.0,
+      24
+     ],
+     "b": [
+      20.0,
+      24
+     ],
+     "typ": "half"
+    },
+    {
+     "id": "steny66",
+     "a": [
+      20.0,
+      24
+     ],
+     "b": [
+      21.0,
+      24
+     ],
+     "typ": "half"
+    },
+    {
+     "id": "steny67",
+     "a": [
+      21.0,
+      24
+     ],
+     "b": [
+      22.0,
+      24
+     ],
+     "typ": "half"
+    },
+    {
+     "id": "steny68",
+     "a": [
+      22.0,
+      24
+     ],
+     "b": [
+      23.0,
+      24
+     ],
+     "typ": "half"
+    },
+    {
+     "id": "steny69",
+     "a": [
+      23.0,
+      24
+     ],
+     "b": [
+      24.0,
+      24
+     ],
+     "typ": "half"
+    },
+    {
+     "id": "steny70",
+     "a": [
+      24.0,
+      24
+     ],
+     "b": [
+      25.0,
+      24
+     ],
+     "typ": "half"
+    },
+    {
+     "id": "steny71",
+     "a": [
+      25.0,
+      24
+     ],
+     "b": [
+      26.0,
+      24
+     ],
+     "typ": "half"
+    },
+    {
+     "id": "steny72",
+     "a": [
+      26.0,
+      24
+     ],
+     "b": [
+      27.0,
+      24
+     ],
+     "typ": "half"
+    },
+    {
+     "id": "steny73",
+     "a": [
+      27.0,
+      24
+     ],
+     "b": [
+      28.0,
+      24
+     ],
+     "typ": "half"
+    },
+    {
+     "id": "steny74",
+     "a": [
+      9,
+      5
+     ],
+     "b": [
+      10.7,
+      5
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny75",
+     "a": [
+      10.7,
+      5
+     ],
+     "b": [
+      11.7,
+      5
+     ],
+     "typ": "window"
+    },
+    {
+     "id": "steny76",
+     "a": [
+      11.7,
+      5
+     ],
+     "b": [
+      15,
+      5
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny77",
+     "a": [
+      15.0,
+      5
+     ],
+     "b": [
+      16.0,
+      5
+     ],
+     "typ": "window"
+    },
+    {
+     "id": "steny78",
+     "a": [
+      16.0,
+      5
+     ],
+     "b": [
+      17.0,
+      5
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny79",
+     "a": [
+      9,
+      12
+     ],
+     "b": [
+      10.5,
+      12
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny80",
+     "a": [
+      10.5,
+      12
+     ],
+     "b": [
+      11.5,
+      12
+     ],
+     "typ": "window"
+    },
+    {
+     "id": "steny81",
+     "a": [
+      11.5,
+      12
+     ],
+     "b": [
+      13,
+      12
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny82",
+     "a": [
+      13,
+      12
+     ],
+     "b": [
+      14,
+      12
+     ],
+     "typ": "door",
+     "locked": false
+    },
+    {
+     "id": "steny83",
+     "a": [
+      14,
+      12
+     ],
+     "b": [
+      15.4,
+      12
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny84",
+     "a": [
+      15.4,
+      12
+     ],
+     "b": [
+      16.4,
+      12
+     ],
+     "typ": "window"
+    },
+    {
+     "id": "steny85",
+     "a": [
+      16.4,
+      12
+     ],
+     "b": [
+      17,
+      12
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny86",
+     "a": [
+      9,
+      5.0
+     ],
+     "b": [
+      9,
+      6.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny87",
+     "a": [
+      9,
+      6.0
+     ],
+     "b": [
+      9,
+      7.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny88",
+     "a": [
+      9,
+      7.0
+     ],
+     "b": [
+      9,
+      8.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny89",
+     "a": [
+      9,
+      8.0
+     ],
+     "b": [
+      9,
+      9.0
+     ],
+     "typ": "window"
+    },
+    {
+     "id": "steny90",
+     "a": [
+      9,
+      9.0
+     ],
+     "b": [
+      9,
+      10.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny91",
+     "a": [
+      9,
+      10.0
+     ],
+     "b": [
+      9,
+      11.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny92",
+     "a": [
+      9,
+      11.0
+     ],
+     "b": [
+      9,
+      12.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny93",
+     "a": [
+      17,
+      5.0
+     ],
+     "b": [
+      17,
+      6.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny94",
+     "a": [
+      17,
+      6.0
+     ],
+     "b": [
+      17,
+      7.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny95",
+     "a": [
+      17,
+      7.0
+     ],
+     "b": [
+      17,
+      8.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny96",
+     "a": [
+      17,
+      8.0
+     ],
+     "b": [
+      17,
+      9.0
+     ],
+     "typ": "window"
+    },
+    {
+     "id": "steny97",
+     "a": [
+      17,
+      9.0
+     ],
+     "b": [
+      17,
+      10.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny98",
+     "a": [
+      17,
+      10.0
+     ],
+     "b": [
+      17,
+      11.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny99",
+     "a": [
+      17,
+      11.0
+     ],
+     "b": [
+      17,
+      12.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny100",
+     "a": [
+      20,
+      5
+     ],
+     "b": [
+      21.5,
+      5
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny101",
+     "a": [
+      21.5,
+      5
+     ],
+     "b": [
+      22.5,
+      5
+     ],
+     "typ": "window"
+    },
+    {
+     "id": "steny102",
+     "a": [
+      22.5,
+      5
+     ],
+     "b": [
+      24.2,
+      5
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny103",
+     "a": [
+      24.2,
+      5
+     ],
+     "b": [
+      25.2,
+      5
+     ],
+     "typ": "window"
+    },
+    {
+     "id": "steny104",
+     "a": [
+      25.2,
+      5
+     ],
+     "b": [
+      28,
+      5
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny105",
+     "a": [
+      20.0,
+      12
+     ],
+     "b": [
+      21.0,
+      12
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny106",
+     "a": [
+      21.0,
+      12
+     ],
+     "b": [
+      22.0,
+      12
+     ],
+     "typ": "window"
+    },
+    {
+     "id": "steny107",
+     "a": [
+      22.0,
+      12
+     ],
+     "b": [
+      23.0,
+      12
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny108",
+     "a": [
+      23.0,
+      12
+     ],
+     "b": [
+      24.0,
+      12
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny109",
+     "a": [
+      24,
+      12
+     ],
+     "b": [
+      25,
+      12
+     ],
+     "typ": "door",
+     "locked": false
+    },
+    {
+     "id": "steny110",
+     "a": [
+      25,
+      12
+     ],
+     "b": [
+      26.5,
+      12
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny111",
+     "a": [
+      26.5,
+      12
+     ],
+     "b": [
+      27.5,
+      12
+     ],
+     "typ": "window"
+    },
+    {
+     "id": "steny112",
+     "a": [
+      27.5,
+      12
+     ],
+     "b": [
+      28,
+      12
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny113",
+     "a": [
+      20,
+      5.0
+     ],
+     "b": [
+      20,
+      6.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny114",
+     "a": [
+      20,
+      6.0
+     ],
+     "b": [
+      20,
+      7.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny115",
+     "a": [
+      20,
+      7.0
+     ],
+     "b": [
+      20,
+      8.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny116",
+     "a": [
+      20,
+      8.0
+     ],
+     "b": [
+      20,
+      9.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny117",
+     "a": [
+      20,
+      9.0
+     ],
+     "b": [
+      20,
+      10.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny118",
+     "a": [
+      20,
+      10.0
+     ],
+     "b": [
+      20,
+      11.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny119",
+     "a": [
+      20,
+      11.0
+     ],
+     "b": [
+      20,
+      12.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny120",
+     "a": [
+      28,
+      5.0
+     ],
+     "b": [
+      28,
+      6.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny121",
+     "a": [
+      28,
+      6.0
+     ],
+     "b": [
+      28,
+      7.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny122",
+     "a": [
+      28,
+      7.0
+     ],
+     "b": [
+      28,
+      8.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny123",
+     "a": [
+      28,
+      8.0
+     ],
+     "b": [
+      28,
+      9.0
+     ],
+     "typ": "window"
+    },
+    {
+     "id": "steny124",
+     "a": [
+      28,
+      9.0
+     ],
+     "b": [
+      28,
+      10.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny125",
+     "a": [
+      28,
+      10.0
+     ],
+     "b": [
+      28,
+      11.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny126",
+     "a": [
+      28,
+      11.0
+     ],
+     "b": [
+      28,
+      12.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny127",
+     "a": [
+      32.0,
+      14.0
+     ],
+     "b": [
+      34.828,
+      15.172
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny128",
+     "a": [
+      34.828,
+      15.172
+     ],
+     "b": [
+      35.175,
+      16.008
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny129",
+     "a": [
+      35.175,
+      16.008
+     ],
+     "b": [
+      35.653,
+      17.163
+     ],
+     "typ": "window"
+    },
+    {
+     "id": "steny130",
+     "a": [
+      35.653,
+      17.163
+     ],
+     "b": [
+      36.0,
+      18.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny131",
+     "a": [
+      36.0,
+      18.0
+     ],
+     "b": [
+      35.653,
+      18.837
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny132",
+     "a": [
+      35.653,
+      18.837
+     ],
+     "b": [
+      35.175,
+      19.992
+     ],
+     "typ": "window"
+    },
+    {
+     "id": "steny133",
+     "a": [
+      35.175,
+      19.992
+     ],
+     "b": [
+      34.828,
+      20.828
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny134",
+     "a": [
+      34.828,
+      20.828
+     ],
+     "b": [
+      32.0,
+      22.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny135",
+     "a": [
+      32.0,
+      22.0
+     ],
+     "b": [
+      29.172,
+      20.828
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny136",
+     "a": [
+      29.172,
+      20.828
+     ],
+     "b": [
+      28.825,
+      19.992
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny137",
+     "a": [
+      28.825,
+      19.992
+     ],
+     "b": [
+      28.347,
+      18.837
+     ],
+     "typ": "door",
+     "locked": false
+    },
+    {
+     "id": "steny138",
+     "a": [
+      28.347,
+      18.837
+     ],
+     "b": [
+      28.0,
+      18.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny139",
+     "a": [
+      28.0,
+      18.0
+     ],
+     "b": [
+      29.172,
+      15.172
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny140",
+     "a": [
+      29.172,
+      15.172
+     ],
+     "b": [
+      32.0,
+      14.0
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny141",
+     "a": [
+      29,
+      14
+     ],
+     "b": [
+      29.172,
+      15.172
+     ],
+     "typ": "wall"
+    },
+    {
+     "id": "steny142",
+     "a": [
+      28,
+      24
+     ],
+     "b": [
+      29.172,
+      20.828
+     ],
+     "typ": "wall"
+    }
+   ],
+   "malba": [
+    {
+     "id": "malba0",
+     "t": "teren-hory",
+     "b": 1,
+     "o": 1,
+     "h": 1,
+     "r": 0,
+     "poly": true,
+     "p": [
+      [
+       0,
+       0
+      ],
+      [
+       42,
+       0
+      ],
+      [
+       42,
+       28
+      ],
+      [
+       0,
+       28
+      ]
+     ]
+    },
+    {
+     "id": "malba1",
+     "t": "teren-bedrock",
+     "b": 1.2,
+     "o": 0.88,
+     "h": 0.72,
+     "r": 0,
+     "poly": true,
+     "p": [
+      [
+       5.5,
+       28
+      ],
+      [
+       42,
+       28
+      ],
+      [
+       42,
+       20.6
+      ],
+      [
+       39,
+       21.4
+      ],
+      [
+       36,
+       22.0
+      ],
+      [
+       33,
+       22.6
+      ],
+      [
+       30,
+       23.2
+      ],
+      [
+       26,
+       23.9
+      ],
+      [
+       20,
+       24.1
+      ],
+      [
+       13,
+       24.7
+      ],
+      [
+       6,
+       25.2
+      ]
+     ]
+    },
+    {
+     "id": "malba2",
+     "t": "teren-bedrock",
+     "b": 1.4,
+     "o": 0.68,
+     "h": 0.55,
+     "r": 12,
+     "poly": true,
+     "p": [
+      [
+       0,
+       0
+      ],
+      [
+       42,
+       0
+      ],
+      [
+       42,
+       4.3
+      ],
+      [
+       34,
+       3.5
+      ],
+      [
+       25,
+       4.0
+      ],
+      [
+       16,
+       3.4
+      ],
+      [
+       7,
+       4.1
+      ],
+      [
+       0,
+       3.5
+      ]
+     ]
+    },
+    {
+     "id": "malba3",
+     "t": "teren-bedrock",
+     "b": 1.4,
+     "o": 0.62,
+     "h": 0.55,
+     "r": -18,
+     "poly": true,
+     "p": [
+      [
+       0,
+       3.2
+      ],
+      [
+       4.8,
+       4.2
+      ],
+      [
+       5.4,
+       12
+      ],
+      [
+       4.4,
+       21
+      ],
+      [
+       5.2,
+       28
+      ],
+      [
+       0,
+       28
+      ]
+     ]
+    },
+    {
+     "id": "malba4",
+     "t": "kat-flagstone-worn",
+     "b": 1,
+     "o": 1,
+     "h": 1,
+     "r": 0,
+     "poly": true,
+     "p": [
+      [
+       6.15,
+       4.15
+      ],
+      [
+       28.85,
+       4.15
+      ],
+      [
+       28.85,
+       13.6
+      ],
+      [
+       28.35,
+       14.1
+      ],
+      [
+       28.2,
+       23.85
+      ],
+      [
+       6.15,
+       23.85
+      ]
+     ]
+    },
+    {
+     "id": "malba5",
+     "t": "teren-r",
+     "b": 2.35,
+     "o": 0.62,
+     "h": 0.38,
+     "r": 90,
+     "p": [
+      [
+       -0.5,
+       17.3
+      ],
+      [
+       2.2,
+       17.1
+      ],
+      [
+       5.8,
+       16.45
+      ],
+      [
+       8.8,
+       16.7
+      ],
+      [
+       12.6,
+       17.6
+      ],
+      [
+       17.0,
+       18.0
+      ],
+      [
+       22.5,
+       18.6
+      ],
+      [
+       27.4,
+       19.2
+      ]
+     ]
+    },
+    {
+     "id": "malba6",
+     "t": "dlazba",
+     "b": 1,
+     "o": 0.82,
+     "h": 0.9,
+     "r": 0,
+     "poly": true,
+     "p": [
+      [
+       9.0,
+       14.2
+      ],
+      [
+       17.8,
+       14.0
+      ],
+      [
+       19.3,
+       17.2
+      ],
+      [
+       18.3,
+       22.1
+      ],
+      [
+       10.0,
+       22.6
+      ],
+      [
+       8.7,
+       18.3
+      ]
+     ]
+    },
+    {
+     "id": "malba7",
+     "t": "drevo",
+     "b": 1,
+     "o": 1,
+     "h": 1,
+     "r": 90,
+     "poly": true,
+     "p": [
+      [
+       9.08,
+       5.08
+      ],
+      [
+       16.92,
+       5.08
+      ],
+      [
+       16.92,
+       11.92
+      ],
+      [
+       9.08,
+       11.92
+      ]
+     ]
+    },
+    {
+     "id": "malba8",
+     "t": "drevo",
+     "b": 1,
+     "o": 1,
+     "h": 1,
+     "r": 90,
+     "poly": true,
+     "p": [
+      [
+       20.08,
+       5.08
+      ],
+      [
+       27.92,
+       5.08
+      ],
+      [
+       27.92,
+       11.92
+      ],
+      [
+       20.08,
+       11.92
+      ]
+     ]
+    },
+    {
+     "id": "malba9",
+     "t": "kat-flagstone-worn",
+     "b": 1,
+     "o": 0.96,
+     "h": 1,
+     "r": 15,
+     "poly": true,
+     "p": [
+      [
+       32,
+       14.25
+      ],
+      [
+       34.65,
+       15.35
+      ],
+      [
+       35.75,
+       18
+      ],
+      [
+       34.65,
+       20.65
+      ],
+      [
+       32,
+       21.75
+      ],
+      [
+       29.35,
+       20.65
+      ],
+      [
+       28.25,
+       18
+      ],
+      [
+       29.35,
+       15.35
+      ]
+     ]
+    },
+    {
+     "id": "malba10",
+     "t": "kat-rock-ledge",
+     "b": 1.15,
+     "o": 0.68,
+     "h": 0.35,
+     "r": 24,
+     "p": [
+      [
+       27.6,
+       23.9
+      ],
+      [
+       31,
+       23.0
+      ],
+      [
+       34.5,
+       22.2
+      ],
+      [
+       39.5,
+       21.3
+      ],
+      [
+       41.8,
+       20.7
+      ]
+     ]
+    },
+    {
+     "id": "malba11",
+     "t": "snih",
+     "b": 1.9,
+     "o": 0.42,
+     "h": 0.2,
+     "r": -12,
+     "p": [
+      [
+       3.0,
+       3.0
+      ],
+      [
+       11.0,
+       2.5
+      ],
+      [
+       20.0,
+       3.0
+      ],
+      [
+       30.0,
+       2.4
+      ],
+      [
+       39.0,
+       3.1
+      ]
+     ]
+    },
+    {
+     "id": "malba12",
+     "t": "snih",
+     "b": 1.4,
+     "o": 0.3,
+     "h": 0.25,
+     "r": 28,
+     "p": [
+      [
+       29.5,
+       22.7
+      ],
+      [
+       33.5,
+       22.0
+      ],
+      [
+       38.8,
+       21.0
+      ],
+      [
+       41.6,
+       20.5
+      ]
+     ]
+    },
+    {
+     "id": "malba13",
+     "t": "teren-mlha",
+     "b": 1,
+     "o": 0.42,
+     "h": 0.85,
+     "r": 0,
+     "poly": true,
+     "p": [
+      [
+       5.5,
+       28
+      ],
+      [
+       42,
+       28
+      ],
+      [
+       42,
+       20.6
+      ],
+      [
+       39,
+       21.4
+      ],
+      [
+       36,
+       22.0
+      ],
+      [
+       33,
+       22.6
+      ],
+      [
+       30,
+       23.2
+      ],
+      [
+       26,
+       23.9
+      ],
+      [
+       20,
+       24.1
+      ],
+      [
+       13,
+       24.7
+      ],
+      [
+       6,
+       25.2
+      ]
+     ]
+    },
+    {
+     "id": "malba14",
+     "t": "mramor",
+     "b": 1,
+     "o": 0.24,
+     "h": 0.9,
+     "r": 15,
+     "poly": true,
+     "p": [
+      [
+       32,
+       14.25
+      ],
+      [
+       34.65,
+       15.35
+      ],
+      [
+       35.75,
+       18
+      ],
+      [
+       34.65,
+       20.65
+      ],
+      [
+       32,
+       21.75
+      ],
+      [
+       29.35,
+       20.65
+      ],
+      [
+       28.25,
+       18
+      ],
+      [
+       29.35,
+       15.35
+      ]
+     ]
+    },
+    {
+     "id": "malba15",
+     "t": "teren-panel",
+     "b": 0.2,
+     "o": 0.92,
+     "h": 0.9,
+     "r": 0,
+     "poly": false,
+     "p": [
+      [
+       18.55,
+       18.65
+      ],
+      [
+       19.18,
+       15.25
+      ]
+     ]
+    },
+    {
+     "id": "malba16",
+     "t": "teren-panel",
+     "b": 0.2,
+     "o": 0.92,
+     "h": 0.9,
+     "r": 0,
+     "poly": false,
+     "p": [
+      [
+       20.05,
+       18.65
+      ],
+      [
+       19.18,
+       15.25
+      ]
+     ]
+    },
+    {
+     "id": "malba17",
+     "t": "teren-panel",
+     "b": 0.12,
+     "o": 0.9,
+     "h": 0.9,
+     "r": 0,
+     "poly": false,
+     "p": [
+      [
+       18.7,
+       17.25
+      ],
+      [
+       19.88,
+       17.25
+      ]
+     ]
+    },
+    {
+     "id": "malba18",
+     "t": "teren-panel",
+     "b": 0.21,
+     "o": 0.92,
+     "h": 0.9,
+     "r": 0,
+     "poly": false,
+     "p": [
+      [
+       19.18,
+       15.25
+      ],
+      [
+       20.75,
+       15.75
+      ]
+     ]
+    },
+    {
+     "id": "malba19",
+     "t": "hlina",
+     "b": 0.055,
+     "o": 0.85,
+     "h": 0.95,
+     "r": 0,
+     "poly": false,
+     "p": [
+      [
+       20.58,
+       15.8
+      ],
+      [
+       20.58,
+       17.7
+      ]
+     ]
+    },
+    {
+     "id": "malba20",
+     "t": "teren-parchment",
+     "b": 0.045,
+     "o": 0.3,
+     "h": 0.92,
+     "r": 0,
+     "poly": false,
+     "p": [
+      [
+       34.35,
+       18.0
+      ],
+      [
+       34.341,
+       18.205
+      ],
+      [
+       34.314,
+       18.408
+      ],
+      [
+       34.27,
+       18.608
+      ],
+      [
+       34.208,
+       18.804
+      ],
+      [
+       34.13,
+       18.993
+      ],
+      [
+       34.035,
+       19.175
+      ],
+      [
+       33.925,
+       19.348
+      ],
+      [
+       33.8,
+       19.511
+      ],
+      [
+       33.662,
+       19.662
+      ],
+      [
+       33.511,
+       19.8
+      ],
+      [
+       33.348,
+       19.925
+      ],
+      [
+       33.175,
+       20.035
+      ],
+      [
+       32.993,
+       20.13
+      ],
+      [
+       32.804,
+       20.208
+      ],
+      [
+       32.608,
+       20.27
+      ],
+      [
+       32.408,
+       20.314
+      ],
+      [
+       32.205,
+       20.341
+      ],
+      [
+       32.0,
+       20.35
+      ],
+      [
+       31.795,
+       20.341
+      ],
+      [
+       31.592,
+       20.314
+      ],
+      [
+       31.392,
+       20.27
+      ],
+      [
+       31.196,
+       20.208
+      ],
+      [
+       31.007,
+       20.13
+      ],
+      [
+       30.825,
+       20.035
+      ],
+      [
+       30.652,
+       19.925
+      ],
+      [
+       30.489,
+       19.8
+      ],
+      [
+       30.338,
+       19.662
+      ],
+      [
+       30.2,
+       19.511
+      ],
+      [
+       30.075,
+       19.348
+      ],
+      [
+       29.965,
+       19.175
+      ],
+      [
+       29.87,
+       18.993
+      ],
+      [
+       29.792,
+       18.804
+      ],
+      [
+       29.73,
+       18.608
+      ],
+      [
+       29.686,
+       18.408
+      ],
+      [
+       29.659,
+       18.205
+      ],
+      [
+       29.65,
+       18.0
+      ],
+      [
+       29.659,
+       17.795
+      ],
+      [
+       29.686,
+       17.592
+      ],
+      [
+       29.73,
+       17.392
+      ],
+      [
+       29.792,
+       17.196
+      ],
+      [
+       29.87,
+       17.007
+      ],
+      [
+       29.965,
+       16.825
+      ],
+      [
+       30.075,
+       16.652
+      ],
+      [
+       30.2,
+       16.489
+      ],
+      [
+       30.338,
+       16.338
+      ],
+      [
+       30.489,
+       16.2
+      ],
+      [
+       30.652,
+       16.075
+      ],
+      [
+       30.825,
+       15.965
+      ],
+      [
+       31.007,
+       15.87
+      ],
+      [
+       31.196,
+       15.792
+      ],
+      [
+       31.392,
+       15.73
+      ],
+      [
+       31.592,
+       15.686
+      ],
+      [
+       31.795,
+       15.659
+      ],
+      [
+       32.0,
+       15.65
+      ],
+      [
+       32.205,
+       15.659
+      ],
+      [
+       32.408,
+       15.686
+      ],
+      [
+       32.608,
+       15.73
+      ],
+      [
+       32.804,
+       15.792
+      ],
+      [
+       32.993,
+       15.87
+      ],
+      [
+       33.175,
+       15.965
+      ],
+      [
+       33.348,
+       16.075
+      ],
+      [
+       33.511,
+       16.2
+      ],
+      [
+       33.662,
+       16.338
+      ],
+      [
+       33.8,
+       16.489
+      ],
+      [
+       33.925,
+       16.652
+      ],
+      [
+       34.035,
+       16.825
+      ],
+      [
+       34.13,
+       17.007
+      ],
+      [
+       34.208,
+       17.196
+      ],
+      [
+       34.27,
+       17.392
+      ],
+      [
+       34.314,
+       17.592
+      ],
+      [
+       34.341,
+       17.795
+      ],
+      [
+       34.35,
+       18.0
+      ]
+     ]
+    },
+    {
+     "id": "malba21",
+     "t": "teren-parchment",
+     "b": 0.038,
+     "o": 0.27,
+     "h": 0.92,
+     "r": 0,
+     "poly": false,
+     "p": [
+      [
+       33.55,
+       18.0
+      ],
+      [
+       33.544,
+       18.135
+      ],
+      [
+       33.526,
+       18.269
+      ],
+      [
+       33.497,
+       18.401
+      ],
+      [
+       33.457,
+       18.53
+      ],
+      [
+       33.405,
+       18.655
+      ],
+      [
+       33.342,
+       18.775
+      ],
+      [
+       33.27,
+       18.889
+      ],
+      [
+       33.187,
+       18.996
+      ],
+      [
+       33.096,
+       19.096
+      ],
+      [
+       32.996,
+       19.187
+      ],
+      [
+       32.889,
+       19.27
+      ],
+      [
+       32.775,
+       19.342
+      ],
+      [
+       32.655,
+       19.405
+      ],
+      [
+       32.53,
+       19.457
+      ],
+      [
+       32.401,
+       19.497
+      ],
+      [
+       32.269,
+       19.526
+      ],
+      [
+       32.135,
+       19.544
+      ],
+      [
+       32.0,
+       19.55
+      ],
+      [
+       31.865,
+       19.544
+      ],
+      [
+       31.731,
+       19.526
+      ],
+      [
+       31.599,
+       19.497
+      ],
+      [
+       31.47,
+       19.457
+      ],
+      [
+       31.345,
+       19.405
+      ],
+      [
+       31.225,
+       19.342
+      ],
+      [
+       31.111,
+       19.27
+      ],
+      [
+       31.004,
+       19.187
+      ],
+      [
+       30.904,
+       19.096
+      ],
+      [
+       30.813,
+       18.996
+      ],
+      [
+       30.73,
+       18.889
+      ],
+      [
+       30.658,
+       18.775
+      ],
+      [
+       30.595,
+       18.655
+      ],
+      [
+       30.543,
+       18.53
+      ],
+      [
+       30.503,
+       18.401
+      ],
+      [
+       30.474,
+       18.269
+      ],
+      [
+       30.456,
+       18.135
+      ],
+      [
+       30.45,
+       18.0
+      ],
+      [
+       30.456,
+       17.865
+      ],
+      [
+       30.474,
+       17.731
+      ],
+      [
+       30.503,
+       17.599
+      ],
+      [
+       30.543,
+       17.47
+      ],
+      [
+       30.595,
+       17.345
+      ],
+      [
+       30.658,
+       17.225
+      ],
+      [
+       30.73,
+       17.111
+      ],
+      [
+       30.813,
+       17.004
+      ],
+      [
+       30.904,
+       16.904
+      ],
+      [
+       31.004,
+       16.813
+      ],
+      [
+       31.111,
+       16.73
+      ],
+      [
+       31.225,
+       16.658
+      ],
+      [
+       31.345,
+       16.595
+      ],
+      [
+       31.47,
+       16.543
+      ],
+      [
+       31.599,
+       16.503
+      ],
+      [
+       31.731,
+       16.474
+      ],
+      [
+       31.865,
+       16.456
+      ],
+      [
+       32.0,
+       16.45
+      ],
+      [
+       32.135,
+       16.456
+      ],
+      [
+       32.269,
+       16.474
+      ],
+      [
+       32.401,
+       16.503
+      ],
+      [
+       32.53,
+       16.543
+      ],
+      [
+       32.655,
+       16.595
+      ],
+      [
+       32.775,
+       16.658
+      ],
+      [
+       32.889,
+       16.73
+      ],
+      [
+       32.996,
+       16.813
+      ],
+      [
+       33.096,
+       16.904
+      ],
+      [
+       33.187,
+       17.004
+      ],
+      [
+       33.27,
+       17.111
+      ],
+      [
+       33.342,
+       17.225
+      ],
+      [
+       33.405,
+       17.345
+      ],
+      [
+       33.457,
+       17.47
+      ],
+      [
+       33.497,
+       17.599
+      ],
+      [
+       33.526,
+       17.731
+      ],
+      [
+       33.544,
+       17.865
+      ],
+      [
+       33.55,
+       18.0
+      ]
+     ]
+    },
+    {
+     "id": "malba22",
+     "t": "teren-parchment",
+     "b": 0.028,
+     "o": 0.25,
+     "h": 0.95,
+     "r": 0,
+     "poly": false,
+     "p": [
+      [
+       32.78,
+       18.0
+      ],
+      [
+       34.12,
+       18.0
+      ]
+     ]
+    },
+    {
+     "id": "malba23",
+     "t": "teren-parchment",
+     "b": 0.028,
+     "o": 0.25,
+     "h": 0.95,
+     "r": 0,
+     "poly": false,
+     "p": [
+      [
+       32.552,
+       18.552
+      ],
+      [
+       33.499,
+       19.499
+      ]
+     ]
+    },
+    {
+     "id": "malba24",
+     "t": "teren-parchment",
+     "b": 0.028,
+     "o": 0.25,
+     "h": 0.95,
+     "r": 0,
+     "poly": false,
+     "p": [
+      [
+       32.0,
+       18.78
+      ],
+      [
+       32.0,
+       20.12
+      ]
+     ]
+    },
+    {
+     "id": "malba25",
+     "t": "teren-parchment",
+     "b": 0.028,
+     "o": 0.25,
+     "h": 0.95,
+     "r": 0,
+     "poly": false,
+     "p": [
+      [
+       31.448,
+       18.552
+      ],
+      [
+       30.501,
+       19.499
+      ]
+     ]
+    },
+    {
+     "id": "malba26",
+     "t": "teren-parchment",
+     "b": 0.028,
+     "o": 0.25,
+     "h": 0.95,
+     "r": 0,
+     "poly": false,
+     "p": [
+      [
+       31.22,
+       18.0
+      ],
+      [
+       29.88,
+       18.0
+      ]
+     ]
+    },
+    {
+     "id": "malba27",
+     "t": "teren-parchment",
+     "b": 0.028,
+     "o": 0.25,
+     "h": 0.95,
+     "r": 0,
+     "poly": false,
+     "p": [
+      [
+       31.448,
+       17.448
+      ],
+      [
+       30.501,
+       16.501
+      ]
+     ]
+    },
+    {
+     "id": "malba28",
+     "t": "teren-parchment",
+     "b": 0.028,
+     "o": 0.25,
+     "h": 0.95,
+     "r": 0,
+     "poly": false,
+     "p": [
+      [
+       32.0,
+       17.22
+      ],
+      [
+       32.0,
+       15.88
+      ]
+     ]
+    },
+    {
+     "id": "malba29",
+     "t": "teren-parchment",
+     "b": 0.028,
+     "o": 0.25,
+     "h": 0.95,
+     "r": 0,
+     "poly": false,
+     "p": [
+      [
+       32.552,
+       17.448
+      ],
+      [
+       33.499,
+       16.501
+      ]
+     ]
+    },
+    {
+     "id": "malba30",
+     "t": "teren-schody",
+     "b": 0.11,
+     "o": 0.42,
+     "h": 0.82,
+     "r": 0,
+     "poly": false,
+     "p": [
+      [
+       34.255,
+       15.833
+      ],
+      [
+       34.278,
+       15.796
+      ],
+      [
+       34.31,
+       15.761
+      ],
+      [
+       34.35,
+       15.731
+      ],
+      [
+       34.397,
+       15.706
+      ],
+      [
+       34.45,
+       15.689
+      ],
+      [
+       34.509,
+       15.68
+      ],
+      [
+       34.571,
+       15.681
+      ],
+      [
+       34.636,
+       15.693
+      ],
+      [
+       34.7,
+       15.716
+      ],
+      [
+       34.763,
+       15.751
+      ],
+      [
+       34.823,
+       15.797
+      ],
+      [
+       34.876,
+       15.854
+      ],
+      [
+       34.922,
+       15.921
+      ],
+      [
+       34.959,
+       15.997
+      ],
+      [
+       34.984,
+       16.082
+      ],
+      [
+       34.996,
+       16.172
+      ],
+      [
+       34.995,
+       16.267
+      ],
+      [
+       34.979,
+       16.363
+      ],
+      [
+       34.947,
+       16.459
+      ],
+      [
+       34.9,
+       16.552
+      ],
+      [
+       34.837,
+       16.64
+      ],
+      [
+       34.76,
+       16.72
+      ],
+      [
+       34.67,
+       16.789
+      ],
+      [
+       34.567,
+       16.846
+      ],
+      [
+       34.453,
+       16.888
+      ],
+      [
+       34.332,
+       16.913
+      ],
+      [
+       34.204,
+       16.921
+      ],
+      [
+       34.074,
+       16.909
+      ],
+      [
+       33.944,
+       16.877
+      ],
+      [
+       33.816,
+       16.826
+      ],
+      [
+       33.695,
+       16.755
+      ],
+      [
+       33.583,
+       16.664
+      ],
+      [
+       33.483,
+       16.556
+      ]
+     ]
+    }
+   ],
+   "svetla": [
+    {
+     "id": "svetla0",
+     "x": 11.5,
+     "y": 16.4,
+     "bright": 15,
+     "dim": 25,
+     "color": "#ff8f32",
+     "intenzita": 0.9,
+     "blikani": true,
+     "nazev": "Jádro kovářské výhně",
+     "tvar": "bod",
+     "smer": 0,
+     "sirka": 60,
+     "delka": 3,
+     "efekt": "plamen",
+     "rychlost": 1,
+     "stiny": true
+    },
+    {
+     "id": "svetla1",
+     "x": 14.1,
+     "y": 16.1,
+     "bright": 8,
+     "dim": 16,
+     "color": "#ff9e3d",
+     "intenzita": 0.75,
+     "blikani": true,
+     "nazev": "Žhavina u kovadliny",
+     "tvar": "bod",
+     "smer": 0,
+     "sirka": 60,
+     "delka": 3,
+     "efekt": "plamen",
+     "rychlost": 1,
+     "stiny": true
+    },
+    {
+     "id": "svetla2",
+     "x": 7.2,
+     "y": 14.8,
+     "bright": 5,
+     "dim": 15,
+     "color": "#ffad55",
+     "intenzita": 0.7,
+     "blikani": true,
+     "nazev": "Lucerna u brány – sever",
+     "tvar": "bod",
+     "smer": 0,
+     "sirka": 60,
+     "delka": 3,
+     "efekt": "mihot",
+     "rychlost": 1,
+     "stiny": true
+    },
+    {
+     "id": "svetla3",
+     "x": 7.2,
+     "y": 18.2,
+     "bright": 5,
+     "dim": 15,
+     "color": "#ffad55",
+     "intenzita": 0.7,
+     "blikani": true,
+     "nazev": "Lucerna u brány – jih",
+     "tvar": "bod",
+     "smer": 0,
+     "sirka": 60,
+     "delka": 3,
+     "efekt": "mihot",
+     "rychlost": 1,
+     "stiny": true
+    },
+    {
+     "id": "svetla4",
+     "x": 14.6,
+     "y": 14.25,
+     "bright": 5,
+     "dim": 15,
+     "color": "#ffad55",
+     "intenzita": 0.68,
+     "blikani": true,
+     "nazev": "Lucerna nad pracovním dílem",
+     "tvar": "bod",
+     "smer": 0,
+     "sirka": 60,
+     "delka": 3,
+     "efekt": "mihot",
+     "rychlost": 1,
+     "stiny": true
+    },
+    {
+     "id": "svetla5",
+     "x": 13.0,
+     "y": 8.7,
+     "bright": 5,
+     "dim": 12,
+     "color": "#ffc07a",
+     "intenzita": 0.55,
+     "blikani": true,
+     "nazev": "Pracovní světlo laboratoře",
+     "tvar": "bod",
+     "smer": 0,
+     "sirka": 60,
+     "delka": 3,
+     "efekt": "mihot",
+     "rychlost": 1,
+     "stiny": true
+    },
+    {
+     "id": "svetla6",
+     "x": 15.2,
+     "y": 9.9,
+     "bright": 4,
+     "dim": 10,
+     "color": "#83cfff",
+     "intenzita": 0.45,
+     "blikani": false,
+     "nazev": "Chladný pulz arkánního aparátu",
+     "tvar": "bod",
+     "smer": 0,
+     "sirka": 60,
+     "delka": 3,
+     "efekt": "magie",
+     "rychlost": 1,
+     "stiny": false
+    },
+    {
+     "id": "svetla7",
+     "x": 26.55,
+     "y": 6.1,
+     "bright": 8,
+     "dim": 16,
+     "color": "#ff9e45",
+     "intenzita": 0.8,
+     "blikani": true,
+     "nazev": "Krb obytného domu",
+     "tvar": "bod",
+     "smer": 0,
+     "sirka": 60,
+     "delka": 3,
+     "efekt": "plamen",
+     "rychlost": 1,
+     "stiny": true
+    },
+    {
+     "id": "svetla8",
+     "x": 22.5,
+     "y": 8.95,
+     "bright": 3,
+     "dim": 8,
+     "color": "#ffc07a",
+     "intenzita": 0.5,
+     "blikani": true,
+     "nazev": "Svíčka nad kuchyňským stolem",
+     "tvar": "bod",
+     "smer": 0,
+     "sirka": 60,
+     "delka": 3,
+     "efekt": "mihot",
+     "rychlost": 1,
+     "stiny": true
+    },
+    {
+     "id": "svetla9",
+     "x": 31.8,
+     "y": 18.0,
+     "bright": 8,
+     "dim": 18,
+     "color": "#80c8ff",
+     "intenzita": 0.62,
+     "blikani": false,
+     "nazev": "Měřící arkánní přístroj věže",
+     "tvar": "bod",
+     "smer": 0,
+     "sirka": 60,
+     "delka": 3,
+     "efekt": "magie",
+     "rychlost": 1,
+     "stiny": false
+    },
+    {
+     "id": "svetla10",
+     "x": 33.4,
+     "y": 19.7,
+     "bright": 4,
+     "dim": 9,
+     "color": "#ffbf79",
+     "intenzita": 0.55,
+     "blikani": true,
+     "nazev": "Svíce observatoře",
+     "tvar": "bod",
+     "smer": 0,
+     "sirka": 60,
+     "delka": 3,
+     "efekt": "mihot",
+     "rychlost": 1,
+     "stiny": true
+    },
+    {
+     "id": "svetla11",
+     "x": 28.5,
+     "y": 19.45,
+     "bright": 4,
+     "dim": 10,
+     "color": "#ffad55",
+     "intenzita": 0.55,
+     "blikani": true,
+     "nazev": "Lucerna u vchodu do věže",
+     "tvar": "bod",
+     "smer": 0,
+     "sirka": 60,
+     "delka": 3,
+     "efekt": "mihot",
+     "rychlost": 1,
+     "stiny": true
+    },
+    {
+     "id": "svetla12",
+     "x": 10,
+     "y": 8,
+     "bright": 20,
+     "dim": 75,
+     "color": "#8db7d9",
+     "intenzita": 0.18,
+     "blikani": false,
+     "nazev": "Soumrak nad hřebenem",
+     "tvar": "bod",
+     "smer": 0,
+     "sirka": 60,
+     "delka": 3,
+     "efekt": "zadny",
+     "rychlost": 1,
+     "stiny": false
+    },
+    {
+     "id": "svetla13",
+     "x": 33,
+     "y": 7,
+     "bright": 20,
+     "dim": 75,
+     "color": "#8db7d9",
+     "intenzita": 0.16,
+     "blikani": false,
+     "nazev": "Soumrak nad srázem",
+     "tvar": "bod",
+     "smer": 0,
+     "sirka": 60,
+     "delka": 3,
+     "efekt": "zadny",
+     "rychlost": 1,
+     "stiny": false
+    }
+   ],
+   "poznamky": [
+    {
+     "id": "poznamky0",
+     "x": 11.7,
+     "y": 16.5,
+     "text": "Výheň je srdcem scény: jasné teplé světlo, žhavina a popel. Prostřední blok u ní představuje kovadlinu (knihovna assetů nemá samostatnou kovadlinu). Pulty poskytují half cover a jsou těžký terén."
+    },
+    {
+     "id": "poznamky1",
+     "x": 19.5,
+     "y": 16.4,
+     "text": "Dřevěný výložníkový jeřáb s kladkou zvedá bedny a rudu nad vozík. Lano lze přeříznout; bedna padá do oblasti 5 ft a vytvoří těžký terén."
+    },
+    {
+     "id": "poznamky2",
+     "x": 13.3,
+     "y": 8.6,
+     "text": "Dílna/laboratoř: na pracovních pultech leží nástroje, sklo, kola a nedokončené mechanismy. Arkánní aparát pulzuje slabým modrým světlem."
+    },
+    {
+     "id": "poznamky3",
+     "x": 24.7,
+     "y": 8.9,
+     "text": "Obytný dům: kuchyň, společenský stůl, krb a lůžka. Truhla u postele obsahuje osobní věci trpaslíčího mistra."
+    },
+    {
+     "id": "poznamky4",
+     "x": 32.0,
+     "y": 18.0,
+     "text": "Přízemí věže: secesní mosazná geometrie podlahy, měřící stůl a spirálové schodiště nahoru. Vyšší podlaží a observatoř řeš jako samostatné mapy."
+    },
+    {
+     "id": "poznamky5",
+     "x": 31.0,
+     "y": 22.5,
+     "text": "Za jižní římsou se terén prudce láme do srázu. Výškové značení: −20/−40/−60 ft podle pásem; bez jištění hrozí pád do mlžné rokle."
+    },
+    {
+     "id": "poznamky6",
+     "x": 6.4,
+     "y": 16.0,
+     "text": "Hlavní brána na horskou cestu. Cesta je ušlapaná hlína s ledovými místy; vjezd vozíkem je možný jen při otevřené bráně."
+    }
+   ],
+   "kresby": [
+    {
+     "id": "kresby0",
+     "kind": "line",
+     "pts": [
+      [
+       18.55,
+       18.65
+      ],
+      [
+       19.18,
+       15.25
+      ]
+     ],
+     "stroke": "#3a281b",
+     "width": 0.16
+    },
+    {
+     "id": "kresby1",
+     "kind": "line",
+     "pts": [
+      [
+       20.05,
+       18.65
+      ],
+      [
+       19.18,
+       15.25
+      ]
+     ],
+     "stroke": "#3a281b",
+     "width": 0.16
+    },
+    {
+     "id": "kresby2",
+     "kind": "line",
+     "pts": [
+      [
+       18.7,
+       17.25
+      ],
+      [
+       19.88,
+       17.25
+      ]
+     ],
+     "stroke": "#3a281b",
+     "width": 0.09
+    },
+    {
+     "id": "kresby3",
+     "kind": "line",
+     "pts": [
+      [
+       19.18,
+       15.25
+      ],
+      [
+       20.75,
+       15.75
+      ]
+     ],
+     "stroke": "#3a281b",
+     "width": 0.17
+    },
+    {
+     "id": "kresby4",
+     "kind": "line",
+     "pts": [
+      [
+       20.58,
+       15.8
+      ],
+      [
+       20.58,
+       17.7
+      ]
+     ],
+     "stroke": "#2b2118",
+     "width": 0.055
+    },
+    {
+     "id": "kresby5",
+     "kind": "ellipse",
+     "pts": [
+      [
+       29.6,
+       15.6
+      ],
+      [
+       34.4,
+       20.4
+      ]
+     ],
+     "stroke": "#8b7042",
+     "width": 0.045
+    },
+    {
+     "id": "kresby6",
+     "kind": "ellipse",
+     "pts": [
+      [
+       30.35,
+       16.35
+      ],
+      [
+       33.65,
+       19.65
+      ]
+     ],
+     "stroke": "#8b7042",
+     "width": 0.035
+    },
+    {
+     "id": "kresby7",
+     "kind": "line",
+     "pts": [
+      [
+       32.8,
+       18.0
+      ],
+      [
+       34.15,
+       18.0
+      ]
+     ],
+     "stroke": "#8b7042",
+     "width": 0.028
+    },
+    {
+     "id": "kresby8",
+     "kind": "line",
+     "pts": [
+      [
+       32.566,
+       18.566
+      ],
+      [
+       33.52,
+       19.52
+      ]
+     ],
+     "stroke": "#8b7042",
+     "width": 0.028
+    },
+    {
+     "id": "kresby9",
+     "kind": "line",
+     "pts": [
+      [
+       32.0,
+       18.8
+      ],
+      [
+       32.0,
+       20.15
+      ]
+     ],
+     "stroke": "#8b7042",
+     "width": 0.028
+    },
+    {
+     "id": "kresby10",
+     "kind": "line",
+     "pts": [
+      [
+       31.434,
+       18.566
+      ],
+      [
+       30.48,
+       19.52
+      ]
+     ],
+     "stroke": "#8b7042",
+     "width": 0.028
+    },
+    {
+     "id": "kresby11",
+     "kind": "line",
+     "pts": [
+      [
+       31.2,
+       18.0
+      ],
+      [
+       29.85,
+       18.0
+      ]
+     ],
+     "stroke": "#8b7042",
+     "width": 0.028
+    },
+    {
+     "id": "kresby12",
+     "kind": "line",
+     "pts": [
+      [
+       31.434,
+       17.434
+      ],
+      [
+       30.48,
+       16.48
+      ]
+     ],
+     "stroke": "#8b7042",
+     "width": 0.028
+    },
+    {
+     "id": "kresby13",
+     "kind": "line",
+     "pts": [
+      [
+       32.0,
+       17.2
+      ],
+      [
+       32.0,
+       15.85
+      ]
+     ],
+     "stroke": "#8b7042",
+     "width": 0.028
+    },
+    {
+     "id": "kresby14",
+     "kind": "line",
+     "pts": [
+      [
+       32.566,
+       17.434
+      ],
+      [
+       33.52,
+       16.48
+      ]
+     ],
+     "stroke": "#8b7042",
+     "width": 0.028
+    },
+    {
+     "id": "kresby15",
+     "kind": "free",
+     "pts": [
+      [
+       34.255,
+       15.833
+      ],
+      [
+       34.278,
+       15.796
+      ],
+      [
+       34.31,
+       15.761
+      ],
+      [
+       34.35,
+       15.731
+      ],
+      [
+       34.397,
+       15.706
+      ],
+      [
+       34.45,
+       15.689
+      ],
+      [
+       34.509,
+       15.68
+      ],
+      [
+       34.571,
+       15.681
+      ],
+      [
+       34.636,
+       15.693
+      ],
+      [
+       34.7,
+       15.716
+      ],
+      [
+       34.763,
+       15.751
+      ],
+      [
+       34.823,
+       15.797
+      ],
+      [
+       34.876,
+       15.854
+      ],
+      [
+       34.922,
+       15.921
+      ],
+      [
+       34.959,
+       15.997
+      ],
+      [
+       34.984,
+       16.082
+      ],
+      [
+       34.996,
+       16.172
+      ],
+      [
+       34.995,
+       16.267
+      ],
+      [
+       34.979,
+       16.363
+      ],
+      [
+       34.947,
+       16.459
+      ],
+      [
+       34.9,
+       16.552
+      ],
+      [
+       34.837,
+       16.64
+      ],
+      [
+       34.76,
+       16.72
+      ],
+      [
+       34.67,
+       16.789
+      ],
+      [
+       34.567,
+       16.846
+      ],
+      [
+       34.453,
+       16.888
+      ],
+      [
+       34.332,
+       16.913
+      ],
+      [
+       34.204,
+       16.921
+      ],
+      [
+       34.074,
+       16.909
+      ],
+      [
+       33.944,
+       16.877
+      ],
+      [
+       33.816,
+       16.826
+      ],
+      [
+       33.695,
+       16.755
+      ],
+      [
+       33.583,
+       16.664
+      ],
+      [
+       33.483,
+       16.556
+      ]
+     ],
+     "stroke": "#6b5138",
+     "width": 0.055
+    },
+    {
+     "id": "kresby16",
+     "kind": "line",
+     "pts": [
+      [
+       34.422,
+       15.834
+      ],
+      [
+       34.58,
+       15.019
+      ]
+     ],
+     "stroke": "#5a412b",
+     "width": 0.025
+    },
+    {
+     "id": "kresby17",
+     "kind": "line",
+     "pts": [
+      [
+       34.532,
+       15.891
+      ],
+      [
+       35.107,
+       15.292
+      ]
+     ],
+     "stroke": "#5a412b",
+     "width": 0.025
+    },
+    {
+     "id": "kresby18",
+     "kind": "line",
+     "pts": [
+      [
+       34.594,
+       15.999
+      ],
+      [
+       35.401,
+       15.807
+      ]
+     ],
+     "stroke": "#5a412b",
+     "width": 0.025
+    },
+    {
+     "id": "kresby19",
+     "kind": "line",
+     "pts": [
+      [
+       34.588,
+       16.123
+      ],
+      [
+       35.37,
+       16.399
+      ]
+     ],
+     "stroke": "#5a412b",
+     "width": 0.025
+    },
+    {
+     "id": "kresby20",
+     "kind": "line",
+     "pts": [
+      [
+       34.515,
+       16.224
+      ],
+      [
+       35.024,
+       16.88
+      ]
+     ],
+     "stroke": "#5a412b",
+     "width": 0.025
+    },
+    {
+     "id": "kresby21",
+     "kind": "line",
+     "pts": [
+      [
+       34.399,
+       16.269
+      ],
+      [
+       34.472,
+       17.096
+      ]
+     ],
+     "stroke": "#5a412b",
+     "width": 0.025
+    },
+    {
+     "id": "kresby22",
+     "kind": "line",
+     "pts": [
+      [
+       34.277,
+       16.245
+      ],
+      [
+       33.89,
+       16.979
+      ]
+     ],
+     "stroke": "#5a412b",
+     "width": 0.025
+    },
+    {
+     "id": "kresby23",
+     "kind": "free",
+     "pts": [
+      [
+       27.8,
+       23.9
+      ],
+      [
+       30,
+       23.35
+      ],
+      [
+       32.6,
+       22.75
+      ],
+      [
+       35.2,
+       22.15
+      ],
+      [
+       38.2,
+       21.4
+      ],
+      [
+       41.8,
+       20.65
+      ]
+     ],
+     "stroke": "#211d1b",
+     "width": 0.09
+    }
+   ],
+   "vyska": {
+    "40,22": -20,
+    "41,22": -20,
+    "32,23": -20,
+    "33,23": -20,
+    "34,23": -20,
+    "35,23": -20,
+    "36,23": -20,
+    "37,23": -20,
+    "38,23": -20,
+    "39,23": -20,
+    "40,23": -20,
+    "41,23": -20,
+    "24,24": -20,
+    "25,24": -20,
+    "26,24": -20,
+    "27,24": -20,
+    "28,24": -20,
+    "29,24": -20,
+    "30,24": -20,
+    "31,24": -20,
+    "32,24": -20,
+    "33,24": -20,
+    "34,24": -20,
+    "35,24": -20,
+    "36,24": -20,
+    "37,24": -20,
+    "38,24": -20,
+    "39,24": -20,
+    "40,24": -40,
+    "41,24": -40,
+    "6,25": -20,
+    "7,25": -20,
+    "8,25": -20,
+    "9,25": -20,
+    "10,25": -20,
+    "11,25": -20,
+    "12,25": -20,
+    "13,25": -20,
+    "14,25": -20,
+    "15,25": -20,
+    "16,25": -20,
+    "17,25": -20,
+    "18,25": -20,
+    "19,25": -20,
+    "20,25": -20,
+    "21,25": -20,
+    "22,25": -20,
+    "23,25": -20,
+    "24,25": -20,
+    "25,25": -20,
+    "26,25": -20,
+    "27,25": -20,
+    "28,25": -20,
+    "29,25": -20,
+    "30,25": -20,
+    "31,25": -20,
+    "32,25": -40,
+    "33,25": -40,
+    "34,25": -40,
+    "35,25": -40,
+    "36,25": -40,
+    "37,25": -40,
+    "38,25": -40,
+    "39,25": -40,
+    "40,25": -40,
+    "41,25": -40,
+    "6,26": -20,
+    "7,26": -20,
+    "8,26": -20,
+    "9,26": -20,
+    "10,26": -20,
+    "11,26": -20,
+    "12,26": -20,
+    "13,26": -20,
+    "14,26": -20,
+    "15,26": -20,
+    "16,26": -20,
+    "17,26": -20,
+    "18,26": -20,
+    "19,26": -20,
+    "20,26": -20,
+    "21,26": -20,
+    "22,26": -20,
+    "23,26": -20,
+    "24,26": -40,
+    "25,26": -40,
+    "26,26": -40,
+    "27,26": -40,
+    "28,26": -40,
+    "29,26": -40,
+    "30,26": -40,
+    "31,26": -40,
+    "32,26": -40,
+    "33,26": -40,
+    "34,26": -40,
+    "35,26": -40,
+    "36,26": -40,
+    "37,26": -40,
+    "38,26": -40,
+    "39,26": -40,
+    "40,26": -60,
+    "41,26": -60,
+    "6,27": -40,
+    "7,27": -40,
+    "8,27": -40,
+    "9,27": -40,
+    "10,27": -40,
+    "11,27": -40,
+    "12,27": -40,
+    "13,27": -40,
+    "14,27": -40,
+    "15,27": -40,
+    "16,27": -40,
+    "17,27": -40,
+    "18,27": -40,
+    "19,27": -40,
+    "20,27": -40,
+    "21,27": -40,
+    "22,27": -40,
+    "23,27": -40,
+    "24,27": -40,
+    "25,27": -40,
+    "26,27": -40,
+    "27,27": -40,
+    "28,27": -40,
+    "29,27": -40,
+    "30,27": -40,
+    "31,27": -40,
+    "32,27": -60,
+    "33,27": -60,
+    "34,27": -60,
+    "35,27": -60,
+    "36,27": -60,
+    "37,27": -60,
+    "38,27": -60,
+    "39,27": -60,
+    "40,27": -60,
+    "41,27": -60
+   },
+   "textury": {},
+   "interiery": [
+    {
+     "id": "interier-dilna",
+     "poly": [
+      [
+       9.05,
+       5.05
+      ],
+      [
+       16.95,
+       5.05
+      ],
+      [
+       16.95,
+       11.95
+      ],
+      [
+       9.05,
+       11.95
+      ]
+     ]
+    },
+    {
+     "id": "interier obytný dům",
+     "poly": [
+      [
+       20.05,
+       5.05
+      ],
+      [
+       27.95,
+       5.05
+      ],
+      [
+       27.95,
+       11.95
+      ],
+      [
+       20.05,
+       11.95
+      ]
+     ]
+    },
+    {
+     "id": "interier věž",
+     "poly": [
+      [
+       32,
+       14.05
+      ],
+      [
+       34.8,
+       15.2
+      ],
+      [
+       35.95,
+       18
+      ],
+      [
+       34.8,
+       20.8
+      ],
+      [
+       32,
+       21.95
+      ],
+      [
+       29.2,
+       20.8
+      ],
+      [
+       28.05,
+       18
+      ],
+      [
+       29.2,
+       15.2
+      ]
+     ]
+    }
+   ],
+   "atmosfera": {
+    "amb": 0.58,
+    "barva": "#15253d",
+    "vineta": 0.42
+   },
+   "pocasi": {
+    "typ": "vanice",
+    "sila": 0.18,
+    "vitr": 112
+   },
+   "mrizkaStyl": {
+    "typ": "dots",
+    "barva": "#c8d3df",
+    "opacita": 0.11
+   },
+   "ts": 1797625427285,
+   "trasy": []
   }
  ]
 }
