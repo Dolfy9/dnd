@@ -102,6 +102,7 @@ PORTRAIT_GROUPS = {
     "Druhy": ("13_Druhy/obrazky", "Druh_"),
     "Povolání": ("14_Povolani/obrazky", "Povolani_"),
     "Bestiář": ("web/assets/srd/obrazky/bestiar", "Netvor_"),
+    "Žetony": ("11_Mapy/bojove/zetony", "Zeton_"),
 }
 
 

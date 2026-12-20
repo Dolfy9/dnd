@@ -17,6 +17,8 @@ import { loadCombatant } from "../rules/reimport";
 type Cmd = (fn: (S: StavBoje) => void) => void;
 import * as C from "../state/commands";
 import { byId, ecoOf, moveLeft } from "../rules/turn";
+import { isTokenArt, TOKEN_FOCUS } from "../rules/tokenArt";
+import { BasicPortraitPicker } from "../../mapeditor/components/BasicPortraitPicker";
 
 function TokenOwner({ t, cmd }: { t: Token; cmd: Cmd }) {
   const players = useQuery({ queryKey: ["battle-players"], queryFn: () => get<{ players: { id: number; login: string; name: string }[] }>("/api/battles/players") });
@@ -50,6 +52,11 @@ export default function TokenInspector({ S, t, cmd, dm, onClose }: {
   const [portPath, setPortPath] = useState(t.portret || "");
   const [fok, setFok] = useState(() => ({ ...fokusOf(t) }));
   const commitFok = (f = fok) => cmd((S) => C.patchToken(S, t.id, { portretFokus: { ...f } }));
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const pickToken = (v?: string) => {
+    setPort(v ?? "");
+    if (isTokenArt(v)) { setFok({ ...TOKEN_FOCUS }); commitFok({ ...TOKEN_FOCUS }); }
+  };
   const setPort = (v: string) => {
     setPortPath(v);
     cmd((S) => C.patchToken(S, t.id, { portret: v.trim() || undefined }));
@@ -142,6 +149,9 @@ export default function TokenInspector({ S, t, cmd, dm, onClose }: {
             <EntityPicker target="postava" value={pickPath} onChange={usePicked} placeholder="Postava / NPC…" />
             <input type="text" value={portPath} onChange={(e) => setPort(e.target.value)}
                    placeholder="repo cesta nebo URL obrázku" />
+            <details className="boj-insp-sec" onToggle={(e) => setPickerOpen(e.currentTarget.open)}><summary>Žetony a portréty (druhy, tvorové)</summary>
+              {pickerOpen && <BasicPortraitPicker value={portPath} onChange={pickToken} />}
+            </details>
             {portPath && (
               <>
                 <div style={{ display: "flex", gap: 8, alignItems: "center" }}>

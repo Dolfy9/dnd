@@ -5,6 +5,7 @@ import { monsterAttacks } from "./parse";
 import { importMonsterSpells, linkedSpell, type SpellCatalog } from "./importSpells";
 import { CONDITION_NAMES } from "./conditions";
 import { DMG_TYPES } from "../types";
+import { isTokenArt, TOKEN_FOCUS, tokenArtFor } from "./tokenArt";
 
 const sizeCells = (v?: string) => SIZE_CELLS[v as keyof typeof SIZE_CELLS]
   ?? SIZE_CELLS[{ drobny: "Tiny", maly: "Small", stredni: "Medium", velky: "Large", obrovsky: "Huge", giganticky: "Gargantuan" }[(v || "").toLowerCase()] as keyof typeof SIZE_CELLS]
@@ -131,6 +132,8 @@ export function fromMonster(m: MonsterEntry, side: Side = "nepratele", spells: S
   t.cr = m.cr; t.xp = m.xp || 0;
   t.src = { srd: m.nazev, id: `bestiar:${m.nazev}`, edition: "2024", source: m.zdroj };
   t.rysy = m.rysy;
+  const art = tokenArtFor(m.nazev);
+  if (art) { t.portret = art; t.portretFokus = { ...TOKEN_FOCUS }; }
   const multi = m.akce?.find(a => /^multiattack/i.test(a.nazev));
   if (multi) {
     const counts: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
@@ -158,7 +161,7 @@ export function custom(nazev: string, side: Side, hp: number, ac: number, speed 
   t.hp = t.max = hp; t.ac = ac; t.speed = speed;
   if (opt?.s) t.s = opt.s;
   if (opt?.color) (t as any).color = opt.color;
-  if (opt?.obrazek) t.portret = opt.obrazek;
+  if (opt?.obrazek) { t.portret = opt.obrazek; if (isTokenArt(opt.obrazek)) t.portretFokus = { ...TOKEN_FOCUS }; }
   t.atk.push({ nazev: "Útok", kind: "weapon", melee: true, reach: 5, bonus: 3, dmg: "1d6+1", typ: "Bludgeoning", n: 1 });
   return t;
 }

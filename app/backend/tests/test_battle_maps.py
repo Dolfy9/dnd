@@ -194,7 +194,7 @@ def test_basic_token_portraits_use_the_existing_catalog(editor, player, tmp_map,
     file.write_bytes(b"portrait")
     file.with_name("Druh_Elf.thumb.webp").write_bytes(b"thumbnail")
     catalog = player.get("/api/map/bojove/zakladni/portrety").json()
-    assert catalog == {"Druhy": [{"path": portrait, "name": "Elf"}], "Povolání": [], "Bestiář": []}
+    assert catalog == {"Druhy": [{"path": portrait, "name": "Elf"}], "Povolání": [], "Bestiář": [], "Žetony": []}
     url = f"/api/map/bojove/{tmp_map}/zakladni"
     operation = {"op": "add", "name": "Stráž", "x": 0, "y": 0}
     assert editor.post(url, json={**operation, "portrait": "https://example.com/a.webp"}).status_code == 422
