@@ -99,10 +99,10 @@ BasicName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1
 BasicColor = Annotated[str, StringConstraints(pattern=r"^#[0-9a-fA-F]{6}$")]
 BasicPortrait = Annotated[str, StringConstraints(max_length=240)]
 PORTRAIT_GROUPS = {
+    "Žetony": ("11_Mapy/bojove/zetony", "Zeton_"),
     "Druhy": ("13_Druhy/obrazky", "Druh_"),
     "Povolání": ("14_Povolani/obrazky", "Povolani_"),
     "Bestiář": ("web/assets/srd/obrazky/bestiar", "Netvor_"),
-    "Žetony": ("11_Mapy/bojove/zetony", "Zeton_"),
 }
 
 

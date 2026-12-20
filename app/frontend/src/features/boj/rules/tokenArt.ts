@@ -10,6 +10,15 @@ const RULES: [RegExp, string][] = [
   [/^goblin( warrior| minion| boss)?$/, "Goblin"], [/^skeleton$/, "Skeleton"], [/^zombie$/, "Zombie"], [/^ghoul$/, "Ghoul"],
   [/^hobgoblin( warrior| captain)?$/, "Hobgoblin"], [/^ogre$/, "Ogre"], [/^mind flayer$/, "Mind_Flayer"],
   [/^beholder$/, "Beholder"], [/^kobold( warrior| inventor| scale sorcerer)?$/, "Kobold"], [/^young red dragon$/, "Red_Dragon"],
+  [/^(giant )?boar$/, "Boar"], [/^(giant )?elk$/, "Elk"], [/^(cat|lynx)$/, "Cat"], [/^mastiff$/, "Mastiff"],
+  [/^(poisonous snake|giant poisonous snake|viper)$/, "Viper"], [/^giant frog$/, "Frog"], [/^(giant )?bat$/, "Bat"],
+  [/^(giant )?shark$/, "Shark"], [/^(giant )?octopus$/, "Octopus"], [/^(giant )?hawk$/, "Hawk"],
+  [/^troll$/, "Troll"], [/^vampire( spawn| familiar| umbral lord)?$/, "Vampire"], [/^werewolf$/, "Werewolf"],
+  [/^lich$/, "Lich"], [/^gelatinous cube$/, "Gelatinous_Cube"], [/^owlbear$/, "Owlbear"], [/^displacer beast$/, "Displacer_Beast"],
+  [/^gnoll( warrior| fang of yeenoghu)?$/, "Gnoll"], [/^bugbear( warrior| stalker)?$/, "Bugbear"], [/^wraith$/, "Wraith"],
+  [/^minotaur( of baphomet)?$/, "Minotaur"], [/^harpy$/, "Harpy"], [/^medusa$/, "Medusa"], [/^basilisk$/, "Basilisk"],
+  [/^wyvern$/, "Wyvern"], [/^(green|sea|night) hag$/, "Green_Hag"], [/^imp$/, "Imp"], [/^mimic$/, "Mimic"],
+  [/^gargoyle$/, "Gargoyle"], [/^ettin$/, "Ettin"],
 ];
 
 /** Cesta k žetonu pro tvora podle anglického jména ze SRD, jinak undefined. */
