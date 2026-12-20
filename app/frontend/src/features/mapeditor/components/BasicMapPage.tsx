@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, Maximize, Minimize, MonitorUp, Plus, Ruler } from "lucide-react";
+import { ArrowLeft, Grid3x3, Maximize, Minimize, MonitorUp, Plus, Ruler } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { ApiError } from "../../../api";
+import { ApiError, post } from "../../../api";
 import { canEditInView, useApp } from "../../../store";
 import { PX, setManifests } from "../../boj/components/MapV2Layers";
 import { BasicTokenCoin } from "../../boj/components/TokenCoin";
@@ -10,10 +10,11 @@ import { WEATHER, type MapWeather } from "../../boj/model/mapV2";
 import { sourceMap, sourceOn, toggleable } from "../../boj/model/sourceState";
 import { useAssetManifest, useTextureManifest } from "../assets/manifest";
 import { basicRectFromCamera, distance, FIT, midpoint, moveCamera, type Point } from "../state/basicCamera";
-import { basicEnvironmentMap, DAYTIMES, mapCell, placeBasicToken, rulerDistance, useBasicScene, type BasicToken, type Cell, type Daytime, type FixtureOperation } from "../state/basicMap";
+import { basicEnvironmentMap, DAYTIMES, mapCell, placeBasicToken, useBasicScene, type BasicToken, type Cell, type Daytime, type FixtureOperation } from "../state/basicMap";
 import { EditorDialog } from "./EditorChrome";
 import { BasicPortraitPicker, portraitUrl } from "./BasicPortraitPicker";
 import { MapPreview } from "./MapPreview";
+import { BasicGridLines, BasicRulerLine } from "./BasicOverlay";
 import { ProjectionChip } from "../../boj/components/ProjectionChip";
 import { useCameraRelay } from "../../boj/state/useCameraRelay";
 import { projectToScreen } from "../../obrazovka/api";
@@ -46,6 +47,7 @@ export default function BasicMapPage() {
   const [drag, setDrag] = useState<{ id: string; at: Cell }>();
   const [measure, setMeasure] = useState(false);
   const [line, setLine] = useState<RulerLine>();
+  const [shareRuler, setShareRuler] = useState(true);
   const [dialog, setDialog] = useState<"add" | BasicToken>();
   const [confirmReset, setConfirmReset] = useState(false);
   const [showEnvironment, setShowEnvironment] = useState(false);
@@ -235,7 +237,17 @@ export default function BasicMapPage() {
       setLine(at && !same(active.from, at) ? { from: active.from, to: at } : undefined);
     }
   };
-  const ruler = line && rulerDistance(line.from, line.to);
+  const sharedRuler = environment?.ruler;
+  useEffect(() => {
+    if (!dm || !shareRuler) return;
+    const timer = setTimeout(() => {
+      const same = (a?: RulerLine) => a?.from.x === line?.from.x && a?.from.y === line?.from.y && a?.to.x === line?.to.x && a?.to.y === line?.to.y;
+      if (line ? same(sharedRuler) : !sharedRuler) return;
+      void post(`/api/map/bojove/${encodeURIComponent(id)}/zakladni`, { op: "set-ruler", ruler: line ?? null }).catch(() => undefined);
+    }, 120);
+    return () => clearTimeout(timer);
+  }, [dm, shareRuler, line, id, sharedRuler]);
+  const shownRuler = line ?? sharedRuler;
   const addAt = mapCell((grid[0]?.length ?? 1) * PX / 2, grid.length * PX / 2, PX, grid);
   const saveError = mutation.isError ? "Změnu se nepodařilo uložit." : "";
   const environmentButton = dm && <button className={`me-btn${fullscreen ? " basic-map-environment-button" : ""}`}
@@ -252,6 +264,9 @@ export default function BasicMapPage() {
         setConfirmReset(true);
       }}>Resetovat</button>
       <button className="me-btn" aria-pressed={measure} onClick={() => { setMeasure(!measure); setLine(undefined); }}><Ruler size={16} /> Měřit</button>
+      {dm && <button className="me-btn" aria-pressed={shareRuler} title="Hráči vidí tvoje měření" onClick={() => setShareRuler(!shareRuler)}>Měření vidí hráči</button>}
+      {dm && <button className="me-btn" aria-pressed={!!environment?.grid} disabled={!query.data || !canUseMap || mutation.isPending}
+        onClick={() => mutation.mutate({ op: "set-grid", grid: !environment?.grid })}><Grid3x3 size={16} /> Mřížka</button>}
       {!fullscreen && environmentButton}
       {dm && <button className="me-btn" disabled={!canUseMap}
         onClick={() => void projectToScreen(qc, "hlavni", { mode: "mapa", map_id: id })
@@ -272,6 +287,7 @@ export default function BasicMapPage() {
         onPointerDown: start, onPointerMove: move, onPointerUp: e => end(e),
         onPointerCancel: e => end(e, true), onLostPointerCapture: e => end(e, true),
       }}>
+        {environment?.grid && <BasicGridLines columns={grid[0]?.length || 1} rows={grid.length} />}
         {doors.map(wall => {
           const open = doorOpen(wall);
           const label = open ? "Zavřít dveře" : wall.locked ? "Zamčené dveře" : "Otevřít dveře";
@@ -321,13 +337,7 @@ export default function BasicMapPage() {
             </g>}
           </g>;
         })}
-        {line && ruler && <g className="basic-map-ruler" pointerEvents="none">
-          <line x1={center(line.from.x)} y1={center(line.from.y)} x2={center(line.to.x)} y2={center(line.to.y)} />
-          <circle cx={center(line.from.x)} cy={center(line.from.y)} r="2" />
-          <circle cx={center(line.to.x)} cy={center(line.to.y)} r="2" />
-          <text x={center((line.from.x + line.to.x) / 2)} y={center((line.from.y + line.to.y) / 2) - 5}
-            textAnchor="middle">{ruler.feet} ft · {ruler.squares} pol.</text>
-        </g>}
+        {shownRuler && <BasicRulerLine line={shownRuler} />}
       </MapPreview>}
       {map && canUseMap && ready && <div className="basic-map-zoom" role="group" aria-label="Přiblížení mapy">
         <button className="me-btn" aria-label="Oddálit" onClick={() => zoomBy(1 / 1.3)} disabled={camera.zoom === 1}>−</button>

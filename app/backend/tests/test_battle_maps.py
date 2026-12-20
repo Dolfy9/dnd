@@ -245,6 +245,20 @@ def test_basic_environment_is_dm_only_persisted_and_shared(editor, player, tmp_m
     assert "environment" not in editor.post(url, json={**daytime, "daytime": None}).json()
 
 
+def test_basic_grid_and_ruler_are_dm_only_and_shared(editor, player, tmp_map):
+    url = f"/api/map/bojove/{tmp_map}/zakladni"
+    grid = {"op": "set-grid", "grid": True}
+    ruler = {"op": "set-ruler", "ruler": {"from": {"x": 0, "y": 0}, "to": {"x": 2, "y": 1}}}
+    assert player.post(url, json=grid).status_code == 403
+    assert player.post(url, json=ruler).status_code == 403
+    assert editor.post(url, json={"op": "set-ruler", "ruler": {"from": {"x": -1, "y": 0}, "to": {"x": 2, "y": 1}}}).status_code == 422
+    assert editor.post(url, json=grid).json()["environment"] == {"grid": True}
+    assert editor.post(url, json=ruler).json()["environment"] == {"grid": True, "ruler": {"from": {"x": 0, "y": 0}, "to": {"x": 2, "y": 1}}}
+    assert player.get(url).json()["environment"]["ruler"]["to"] == {"x": 2, "y": 1}
+    assert editor.post(url, json={"op": "set-ruler", "ruler": None}).json()["environment"] == {"grid": True}
+    assert "environment" not in editor.post(url, json={"op": "set-grid", "grid": False}).json()
+
+
 def test_basic_locked_door_requires_explicit_dm_unlock(editor, player, tmp_map):
     url = f"/api/map/bojove/{tmp_map}"
     door = {"id": "lock", "typ": "door", "a": [1, 0], "b": [1, 1], "locked": True}

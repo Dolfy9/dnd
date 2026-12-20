@@ -49,3 +49,4 @@ body:has(.basic-map) :is(.mus-fab,.mus-panel) { display:none; }
 .basic-map .basic-map-exit { position:absolute; z-index:2; right:12px; top:12px; opacity:0; transition:none; }
 .basic-map .basic-map-exit:is(:hover,:focus-visible) { opacity:1; }
 @media (pointer:coarse) { .basic-map .basic-map-exit { opacity:1; } }
+.basic-map-grid { fill:none; stroke:#fff; stroke-opacity:.3; stroke-width:1; vector-effect:non-scaling-stroke; }

@@ -8,6 +8,7 @@ import { basicEnvironmentMap, placeBasicToken, useBasicScene } from "../../maped
 import { viewBoxForRect } from "../../mapeditor/state/basicCamera";
 import { portraitUrl } from "../../mapeditor/components/BasicPortraitPicker";
 import { MapPreview } from "../../mapeditor/components/MapPreview";
+import { BasicGridLines, BasicRulerLine } from "../../mapeditor/components/BasicOverlay";
 import type { DisplayOptions } from "../types";
 
 type Vb = { x: number; y: number; w: number; h: number };
@@ -80,6 +81,7 @@ export function BasicMapScreen({ mapId, options, camera }: {
       <MapPreview map={visibleMap} staticLighting showWeather doors={fixtures?.doors}
         surface={{ className: "me-map-preview obr-basicmap-surface",
                   viewBox: vb ? `${vb.x} ${vb.y} ${vb.w} ${vb.h}` : `0 0 ${W} ${H}` }}>
+        {scene.environment?.grid && <BasicGridLines columns={map!.mrizka[0]?.length || 1} rows={map!.mrizka.length} />}
         {placed.map(({ token, at, clamped }) => (
           <g key={token.id} data-basic-token={token.id} aria-label={token.name}>
             <BasicTokenCoin {...token}
@@ -89,6 +91,7 @@ export function BasicMapScreen({ mapId, options, camera }: {
               fill="none" stroke="#ffdd73" strokeWidth={2} strokeDasharray="3 2" pointerEvents="none" />}
           </g>
         ))}
+        {scene.environment?.ruler && <BasicRulerLine line={scene.environment.ruler} />}
       </MapPreview>
     </div>
   );

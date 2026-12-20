@@ -12,7 +12,8 @@ export const DAYTIMES = {
   night: { label: "Noc", amb: .18, barva: "#0b1230" },
 };
 export type Daytime = keyof typeof DAYTIMES;
-type Environment = { weather?: MapWeather["typ"]; daytime?: Daytime };
+export type SharedRuler = { from: Cell; to: Cell };
+type Environment = { weather?: MapWeather["typ"]; daytime?: Daytime; grid?: boolean; ruler?: SharedRuler };
 type Scene = { tokens: BasicToken[]; version: number; fixtures?: { doors?: Record<string, boolean>; sources?: Record<string, boolean> }; environment?: Environment };
 type Operation =
   | ({ op: "add"; name: string; color: string; portrait?: string } & Cell)
@@ -23,6 +24,8 @@ type Operation =
   | { op: "unlock-door"; id: string }
   | { op: "set-weather"; weather: MapWeather["typ"] | null }
   | { op: "set-daytime"; daytime: Daytime | null }
+  | { op: "set-grid"; grid: boolean }
+  | { op: "set-ruler"; ruler: SharedRuler | null }
   | FixtureOperation;
 
 export function basicEnvironmentMap(map: MapV2, environment?: Environment): MapV2 {

@@ -166,8 +166,29 @@ class BasicDaytime(BaseModel):
     daytime: Literal["day", "dusk", "night"] | None
 
 
+class BasicGrid(BaseModel):
+    op: Literal["set-grid"]
+    grid: bool
+
+
+class BasicRulerCell(BaseModel):
+    x: int = Field(ge=0, le=999)
+    y: int = Field(ge=0, le=999)
+
+
+class BasicRulerLine(BaseModel):
+    from_: BasicRulerCell = Field(alias="from")
+    to: BasicRulerCell
+
+
+class BasicRuler(BaseModel):
+    op: Literal["set-ruler"]
+    ruler: BasicRulerLine | None
+
+
 BasicOperation = Annotated[
-    BasicAdd | BasicMove | BasicRename | BasicRemove | BasicReset | BasicToggle | BasicWeather | BasicDaytime,
+    BasicAdd | BasicMove | BasicRename | BasicRemove | BasicReset | BasicToggle | BasicWeather | BasicDaytime
+    | BasicGrid | BasicRuler,
     Field(discriminator="op"),
 ]
 
@@ -308,6 +329,19 @@ async def update_basic_scene(mid: str, operation: BasicOperation, u: dict = Depe
                 scene["environment"].pop(key, None)
             else:
                 scene["environment"][key] = value
+        elif isinstance(operation, (BasicGrid, BasicRuler)):
+            if not security.can_edit(u):
+                raise HTTPException(403, "Mřížku a měření může zobrazit jen PJ")
+            env = scene.setdefault("environment", {})
+            if isinstance(operation, BasicGrid):
+                if operation.grid:
+                    env["grid"] = True
+                else:
+                    env.pop("grid", None)
+            elif operation.ruler is None:
+                env.pop("ruler", None)
+            else:
+                env["ruler"] = {"from": operation.ruler.from_.model_dump(), "to": operation.ruler.to.model_dump()}
         else:
             token = next((t for t in tokens if t["id"] == operation.id), None)
             if token is None:
