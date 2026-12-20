@@ -37,8 +37,8 @@
       "titul": "Satyr — Obchodník z lodi na jezeře Amir",
       "reference_img": "komiks/reference/ref_kerithan.png",
       "vyska_cm": 172,
-      "vyska_pomer": "172 cm (slender aristocratic male Satyr — roughly Quenthel's height, towering above 110 cm Aspen)",
-      "popis_en": "Kerithan Treplion von Gerimauldenmir, a flamboyant, aristocratic, slender male Satyr merchant (172 cm tall) from ref_kerithan.png. Sharp handsome smugly charming fey features, light freckles, tousled wavy shoulder-length COPPER-GINGER / RED hair, neat trimmed ginger chin goatee (NO mustache, NO full beard), long pointed satyr ears sticking out sideways, and medium swept-back curved dark-brown ridged goat horns. Wears a luxurious draping TEAL BLUE-GREEN SILK TOGA with intricate gold-embroidered trim clasped at his RIGHT shoulder with a round ornate gold sun-medallion brooch, ornate dark-leather-and-gold medallion belt with dangling gold coins and braided gold tassels, and stacked ornate gold bangles on BOTH wrists. Slender shaggy chestnut-brown furred goat legs with dark black cloven hooves. Carries a large iridescent pearlescent pink-and-ivory sea conch shell (arcane communicator that can slice open a self-sealing spatial rift portal)."
+      "vyska_pomer": "172 cm (broad-shouldered, rugged masculine male Satyr — roughly Quenthel's height, towering above 110 cm Aspen)",
+      "popis_en": "Kerithan Treplion von Gerimauldenmir, a rugged, mature, unmistakably masculine male Satyr merchant (172 cm tall) from ref_kerithan.png. Chiseled square-jawed masculine face, strong brow and nose, weathered charismatic smirk, rich DARK CHESTNUT-BROWN tousled wavy shoulder-length hair (STRICTLY brown — NOT ginger/red), neat fuller dark-brown short beard and mustache, golden-amber eyes with subtle goat-like pupils, longer tufted furry pointed satyr ears, and thick deeply ridged curved dark-brown goat/ram horns sweeping boldly back. Broad muscular masculine shoulders and chest, powerful shaggy dark-brown furred digitigrade goat legs with heavy black cloven hooves. Wears a luxurious draping TEAL BLUE-GREEN SILK TOGA with intricate gold-embroidered trim clasped at his RIGHT shoulder with a round ornate gold sun-medallion brooch, ornate dark-leather-and-gold double sun-medallion belt with dangling gold coins and braided gold tassels, and stacked ornate gold bangles on BOTH wrists. Carries a large iridescent pearlescent pink-and-ivory sea conch shell (arcane communicator that can slice open a self-sealing spatial rift portal)."
     },
     "targ": {
       "jmeno": "Targ Severek",
@@ -46,7 +46,23 @@
       "reference_img": "komiks/reference/ref_targ.png",
       "vyska_cm": 107,
       "vyska_pomer": "107 cm (3.5 ft — VERY SHORT lean wiry adult goblin, slightly shorter than 110 cm Aspen; large head and ears, wiry adult proportions — NOT a child)",
-      "popis_en": "Targ Severek, a male Goblin Artificer from ref_targ.png — VERY SHORT (107 cm / 3.5 ft tall), lean wiry adult proportions (large head and ears relative to his small compact body, NOT a child). Darker olive-forest green goblin skin with subtle warty texture on forearms and ears, messy shoulder-length reddish-brown hair in unruly tufts sticking out in all directions, large expressive yellow eyes with small dark pupils, wide mouth full of small sharp pointed teeth visible even at rest, long pointed drooping ears sticking out sideways with a small brass ring earring ONLY in his LEFT ear. KEY FEATURE: his RIGHT ARM IS MECHANICAL — a brass-and-steel artificer prosthetic from the shoulder down with exposed gear joints at elbow and wrist, hydraulic pistons, engraved plates, and ONLY FOUR FINGERS on the mechanical hand (either bare or concealed under a long heavy scarred brown leather blacksmith's glove reaching past the elbow). Wears simple heavy vertical-strip blackened-steel splint armor over leather, a scorched brown leather smithing apron with burn marks at the hem tied over it, a round steel-banded wooden shield slung across his back, a leather tool belt with loops and pouches holding smithing hammer, tongs, calipers, engraving picks, and a small wrench roll, and sturdy slightly oversized worn leather boots."
+      "popis_en": "Targ Severek, a male Goblin Artificer from ref_targ.png — VERY SHORT (107 cm / 3.5 ft tall), lean wiry adult proportions (large head and ears relative to his small compact body, NOT a child). Darker olive-forest green goblin skin with subtle warty texture on forearms and ears, messy shoulder-length reddish-brown hair in unruly tufts, calm deadpan hyper-focused yellow eyes with small dark pupils (quiet, intensely concentrated, socially detached expression — NEVER manic or unhinged), neutral resting mouth with small sharp pointed teeth subtly visible at rest, long pointed drooping ears sticking out sideways with a small brass ring earring ONLY in his LEFT ear. KEY FEATURE: his RIGHT ARM IS MECHANICAL — a brass-and-steel artificer prosthetic from the shoulder down with exposed gear joints at elbow and wrist, hydraulic pistons, engraved plates, and ONLY FOUR FINGERS on the mechanical hand (either bare or concealed under a long heavy scarred brown leather blacksmith's glove reaching past the elbow). Wears practical vertical-strip blackened-steel splint armor (pásková zbroj) over dark leather, a scorched brown leather smithing apron with burn marks at the hem tied over it, a round steel-banded wooden shield slung across his back, a leather tool belt with loops and pouches holding smithing hammer, tongs, calipers, engraving picks, and a small wrench roll, and sturdy slightly oversized worn leather boots."
+    },
+    "targ_zbroj": {
+      "jmeno": "Targ Severek — Plná pásková zbroj",
+      "titul": "Goblin Artificer (varianta bez zástěry v plné páskové zbroji)",
+      "reference_img": "komiks/reference/ref_targ_zbroj.png",
+      "vyska_cm": 107,
+      "vyska_pomer": "107 cm (3.5 ft — stejný Targ Severek jako v ref_targ.png, v plné nezakryté páskové zbroji)",
+      "popis_en": "Targ Severek from ref_targ_zbroj.png wearing his complete unobstructed heavy vertical-strip blackened-steel SPLINT ARMOR (pásková zbroj) without the smithing apron: vertical riveted blackened-steel strips over dark stitched leather across cuirass, layered pauldrons, thigh tassets, and shin greaves, with his bare 4-fingered mechanical right arm or long heavy brown blacksmith's glove, round steel-banded wooden shield slung on his back, and artisan tool belt."
+    },
+    "bulven": {
+      "jmeno": "Bulven",
+      "titul": "Goliath — Mnich v otrhaném hábitu",
+      "reference_img": "komiks/reference/ref_bulven.png",
+      "vyska_cm": 250,
+      "vyska_pomer": "250 cm (8 ft 2 in — towering monolithic Goliath, dwarfs 184 cm Wren and 175 cm Quenthel, more than twice as tall as 110 cm Aspen and 107 cm Targ)",
+      "popis_en": "Bulven, a towering monolithic male GOLIATH monk-scholar (250 cm / 8 ft 2 in tall) from ref_bulven.png. Massive broad-shouldered powerful build, bald cranium, chiseled stoic angular face, pale stone-grey skin with a subtle cool light-blue / icy slate-blue undertone (lehce namodralá kůže) and dark slate-blue geometric goliath lithoderm markings across his head, neck, and forearms. Wears a heavy, worn, tattered dark charcoal-brown monastic robe (otrhaný mnišský hábit) with frayed hems, coarse rope belt, oversized hood (kápě, worn either up shadowing his brow or pulled back), heavy wrapped leather boots, and a prominent weathered WHITE vertical cloth strip/stole (bílý pruh) running down the front bearing a crisp GOLD-EMBROIDERED EMBLEM of a CROSSED PARCHMENT SCROLL AND WRITING QUILL PEN."
     },
     "vedlejsi": {
       "jmeno": "Vedlejší postavy 1. dílu",
@@ -58,7 +74,7 @@
       "jmeno": "NPC 3. dílu (Trpasličí hostinský, Bláznivá bába, Severský pirátský kapitán)",
       "titul": "Postavy trpasličí vesnice a dolů",
       "reference_img": "komiks/reference/ref_ep3_npc.png",
-      "popis_en": "Stocky balding Dwarf Tavernkeeper with ONLY a thick red mustache braided into twin braids (NO full beard) and facial scar; wild-haired Crazy Old Dwarf Woman hermit with tattered shawls and steaming teacup; rugged Northern Montelien Pirate Captain in fur-trimmed naval coat wielding a 4-shot revolving drum rifle and curved steel scimitar."
+      "popis_en": "Stocky balding Dwarf Tavernkeeper with ONLY a thick red mustache braided into twin braids (NO full beard) and facial scar; wild-haired Crazy Old Dwarf Woman hermit with tattered shawls and steaming teacup; rugged Northern Montelien Pirate Captain in fur-trimmed naval coat wielding the canonical pirate-steampunk 4-shot pepperbox flintlock pistol (ref_ctyrranak.png) and curved steel scimitar."
     },
     "ep4_npc": {
       "jmeno": "Tvorové a konstrukty 3.–4. dílu (Modří pavouci, Koně, Divočák, Jezevec, Mechanický dudek)",
@@ -110,6 +126,18 @@
       "titul": "Postavy Woromirského lesa a Wortmiru",
       "reference_img": "komiks/reference/ref_ep2_npc.png",
       "popis_en": "Human Arcanist in navy-and-gold robes with spectacles; gaunt pale Blood-Whip Cultist in tattered crimson-and-black robes with dark under-eye circles, glowing blood whip, and telekinetic violet-smoking daggers; elderly Goblin Archdruid in ancient simple robes with sparse grey hair and huge protruding mutton-chop sideburns with NO full beard."
+    },
+    "paskova_zbroj": {
+      "jmeno": "Pásková zbroj (Splint Armor — Targ Severek)",
+      "titul": "Kanonický referenční list těžké páskové zbroje",
+      "reference_img": "komiks/reference/ref_paskova_zbroj.png",
+      "popis_en": "Standalone equipment reference sheet of Targ Severek's practical unadorned heavy SPLINT ARMOR (pásková zbroj): narrow vertical riveted blackened-steel strips mounted tightly side-by-side over thick dark stitched leather backing, iron buckles, layered splint shoulder pauldrons with custom right-shoulder prosthetic cutout, vertical-strip thigh tassets, shin greaves, left forearm bracer, and diagonal back shield sling."
+    },
+    "ctyrranak": {
+      "jmeno": "Pirátský čtyřraňák (4-Shot Pepperbox Flintlock)",
+      "titul": "Kanonický referenční list pirátsko-steampunkové čtyřranné pistole",
+      "reference_img": "komiks/reference/ref_ctyrranak.png",
+      "popis_en": "Canonical pirate-steampunk four-shot pepperbox flintlock pistol (čtyřraňák) from ref_ctyrranak.png — wielded first by the Northern Montelien Pirate Captain in Issue #3 and later claimed by Brother Aspen: curved carved dark-walnut pirate flintlock grip with compass-rose tarnished-brass pommel cap, ornate scrolled brass guard, tarnished-brass sideplate with subtle inlaid clockwork gear, classic antique flintlock hammer, engraved brass collar, and a compact 2×2 rotating cluster of FOUR blackened-steel barrels bound by an engraved compass-rose tarnished-brass band."
     }
   }
 }
