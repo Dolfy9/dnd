@@ -1,0 +1,143 @@
+{
+  "postavy": {
+    "aspen": {
+      "jmeno": "Bratr Aspen",
+      "titul": "Kenku Warlock — Kult měsíce",
+      "reference_img": "komiks/reference/ref_aspen.png",
+      "vek": 19,
+      "vyska_cm": 110,
+      "vyska_pomer": "110 cm (SMALL compact 19-year-old Kenku — reaches only to Quenthel's waist/lower chest; shorter than the 135cm Dwarf Captain!)",
+      "popis_en": "Brother Aspen, a YOUNG (19 years old), SMALL male Kenku warlock (ONLY 110 cm tall — reaches only to Quenthel's waist/lower chest, shorter than the 135 cm Dwarf Captain!). Crow/raven-headed humanoid, sleek glossy jet-black feathers on head, sharp dark-grey curved beak, intense dark glistening bird eyes, black feathered hands with dark claws. Hood is ALWAYS PULLED DOWN behind his neck so his raven head is 100% uncovered. Wears a tattered dark midnight-blue and charcoal Cult of the Moon robe adorned with a prominent silver crescent moon and delicate silver stars embroidered on the chest and hem, rope sash, leather belt with curved throwing daggers and a small ritual pouch."
+    },
+    "quenthel": {
+      "jmeno": "Quenthel Canraeh",
+      "titul": "Aasimar Ranger",
+      "reference_img": "komiks/reference/ref_quenthel.png",
+      "vek": 18,
+      "vyska_cm": 175,
+      "vyska_pomer": "175 cm (tall, athletic, graceful 18-year-old Aasimar build — towers 65 cm above 110 cm Aspen!)",
+      "popis_en": "Quenthel, a YOUNG (18 years old), TALL (175 cm) athletic female Aasimar ranger (towers 65 cm taller than 110 cm Aspen!). Youthful sharp noble features, NORMAL ROUNDED HUMAN EARS (NEVER pointed elf ears — she is an Aasimar, NOT an elf!), long flowing pale-golden blonde hair (partially braided back for combat), and DISTINCTIVE HETEROCHROMIA: her right eye is bright icy light-blue and her left eye is deep forest dark-green. Wears fitted dark leather light armor with subtle silver trim, a weathered deep forest-green hooded ranger cloak clasped at the shoulders, two matching steel shortswords sheathed at her hips, and a recurve hunting bow with a quiver of arrows slung across her back."
+    },
+    "dhampirka": {
+      "jmeno": "Holčička (Dhampírka)",
+      "titul": "Dhampír — Dítě z hlubin",
+      "reference_img": "komiks/reference/ref_dhampirka.png",
+      "vyska_pomer": "122 cm (small 8-year-old child, eerie slender proportions)",
+      "popis_en": "A small, hauntingly pale 8-year-old human-looking dhampir girl with porcelain-white skin, wispy straight pale-blonde hair falling around her face, huge dark-ringed unnatural eyes (which glow predatory crimson-violet when using mind control), barefoot with pale feet. Wears a simple vintage white/off-white cotton dress with long sleeves (initially eerie and clean, later torn and splattered with dark blood). When attacking, her mouth opens unnaturally wide revealing long, needle-sharp vampiric fangs."
+    },
+    "kapitan": {
+      "jmeno": "Kapitán",
+      "titul": "Trpasličí kapitán obchodní plachetnice",
+      "reference_img": "komiks/reference/ref_kapitan.png",
+      "vyska_pomer": "135 cm (broad, stocky, barrel-chested dwarf)",
+      "popis_en": "A stout, weathered dwarven ship captain with a thick reddish-brown full beard tied into two heavy braids with brass beads, bushy eyebrows, stern scarred face. Wears a horizontal blue-and-white striped sailor shirt under an open dark navy sea coat, a battered dark tricorn captain's hat, wide leather belt, and carries a curved steel scimitar at his hip."
+    },
+    "kerithan": {
+      "jmeno": "Kerithan Treplion von Gerimauldenmir",
+      "titul": "Satyr — Obchodník z lodi na jezeře Amir",
+      "reference_img": "komiks/reference/ref_kerithan.png",
+      "vyska_cm": 172,
+      "vyska_pomer": "172 cm (broad-shouldered, rugged masculine male Satyr — roughly Quenthel's height, towering above 110 cm Aspen)",
+      "popis_en": "Kerithan Treplion von Gerimauldenmir, a rugged, mature, unmistakably masculine male Satyr merchant (172 cm tall) from ref_kerithan.png. Chiseled square-jawed masculine face, strong brow and nose, weathered charismatic smirk, rich DARK CHESTNUT-BROWN tousled wavy shoulder-length hair (STRICTLY brown — NOT ginger/red), neat fuller dark-brown short beard and mustache, golden-amber eyes with subtle goat-like pupils, longer tufted furry pointed satyr ears, and thick deeply ridged curved dark-brown goat/ram horns sweeping boldly back. Broad muscular masculine shoulders and chest, powerful shaggy dark-brown furred digitigrade goat legs with heavy black cloven hooves. Wears a luxurious draping TEAL BLUE-GREEN SILK TOGA with intricate gold-embroidered trim clasped at his RIGHT shoulder with a round ornate gold sun-medallion brooch, ornate dark-leather-and-gold double sun-medallion belt with dangling gold coins and braided gold tassels, and stacked ornate gold bangles on BOTH wrists. Carries a large iridescent pearlescent pink-and-ivory sea conch shell (arcane communicator that can slice open a self-sealing spatial rift portal)."
+    },
+    "targ": {
+      "jmeno": "Targ Severek",
+      "titul": "Goblin Artificer",
+      "reference_img": "komiks/reference/ref_targ.png",
+      "vyska_cm": 107,
+      "vyska_pomer": "107 cm (3.5 ft — VERY SHORT lean wiry adult goblin, slightly shorter than 110 cm Aspen; large head and ears, wiry adult proportions — NOT a child)",
+      "popis_en": "Targ Severek, a male Goblin Artificer from ref_targ.png — VERY SHORT (107 cm / 3.5 ft tall), lean wiry adult proportions (large head and ears relative to his small compact body, NOT a child). Darker olive-forest green goblin skin with subtle warty texture on forearms and ears, messy shoulder-length reddish-brown hair in unruly tufts, calm deadpan hyper-focused yellow eyes with small dark pupils (quiet, intensely concentrated, socially detached expression — NEVER manic or unhinged), neutral resting mouth with small sharp pointed teeth subtly visible at rest, long pointed drooping ears sticking out sideways with a small brass ring earring ONLY in his LEFT ear. KEY FEATURE: his RIGHT ARM IS MECHANICAL — a brass-and-steel artificer prosthetic from the shoulder down with exposed gear joints at elbow and wrist, hydraulic pistons, engraved plates, and ONLY FOUR FINGERS on the mechanical hand (either bare or concealed under a long heavy scarred brown leather blacksmith's glove reaching past the elbow). Wears practical vertical-strip blackened-steel splint armor (pásková zbroj) over dark leather, a scorched brown leather smithing apron with burn marks at the hem tied over it, a round steel-banded wooden shield slung across his back, a leather tool belt with loops and pouches holding smithing hammer, tongs, calipers, engraving picks, and a small wrench roll, and sturdy slightly oversized worn leather boots."
+    },
+    "targ_zbroj": {
+      "jmeno": "Targ Severek — Plná pásková zbroj",
+      "titul": "Goblin Artificer (varianta bez zástěry v plné páskové zbroji)",
+      "reference_img": "komiks/reference/ref_targ_zbroj.png",
+      "vyska_cm": 107,
+      "vyska_pomer": "107 cm (3.5 ft — stejný Targ Severek jako v ref_targ.png, v plné nezakryté páskové zbroji)",
+      "popis_en": "Targ Severek from ref_targ_zbroj.png wearing his complete unobstructed heavy vertical-strip blackened-steel SPLINT ARMOR (pásková zbroj) without the smithing apron: vertical riveted blackened-steel strips over dark stitched leather across cuirass, layered pauldrons, thigh tassets, and shin greaves, with his bare 4-fingered mechanical right arm or long heavy brown blacksmith's glove, round steel-banded wooden shield slung on his back, and artisan tool belt."
+    },
+    "bulven": {
+      "jmeno": "Bulven",
+      "titul": "Goliath — Mnich v otrhaném hábitu",
+      "reference_img": "komiks/reference/ref_bulven.png",
+      "vyska_cm": 250,
+      "vyska_pomer": "250 cm (8 ft 2 in — towering monolithic Goliath, dwarfs 184 cm Wren and 175 cm Quenthel, more than twice as tall as 110 cm Aspen and 107 cm Targ)",
+      "popis_en": "Bulven, a towering monolithic male GOLIATH monk-scholar (250 cm / 8 ft 2 in tall) from ref_bulven.png. Massive broad-shouldered powerful build, bald cranium, chiseled stoic angular face, pale stone-grey skin with a subtle cool light-blue / icy slate-blue undertone (lehce namodralá kůže) and dark slate-blue geometric goliath lithoderm markings across his head, neck, and forearms. Wears a heavy, worn, tattered dark charcoal-brown monastic robe (otrhaný mnišský hábit) with frayed hems, coarse rope belt, oversized hood (kápě, worn either up shadowing his brow or pulled back), heavy wrapped leather boots, and a prominent weathered WHITE vertical cloth strip/stole (bílý pruh) running down the front bearing a crisp GOLD-EMBROIDERED EMBLEM of a CROSSED PARCHMENT SCROLL AND WRITING QUILL PEN."
+    },
+    "vedlejsi": {
+      "jmeno": "Vedlejší postavy 1. dílu",
+      "titul": "Minotaur, Stráže Wortmiru, Veverka",
+      "reference_img": "komiks/reference/ref_vedlejsi.png",
+      "popis_en": "Supporting cast in matching Dark Marvel comic style: (1) A massive muscular brown-furred Minotaur passenger with curved horns, simple travel vest, gently hunched trying to fix a small wooden harp with snapped strings; (2) Two stocky Dwarven Royal Guards of Wortmir in heavy dark steel splint armor and iron helms, wearing black tabards emblazoned with Wortmir's golden mountain gate, two crossed copper-orange pickaxes, and a small red flame inside the gate; (3) A small expressive reddish-brown woodland squirrel. (Note: the Satyr merchant Kerithan Treplion von Gerimauldenmir has his own canonical reference sheet in kerithan / ref_kerithan.png.)"
+    },
+    "ep3_npc": {
+      "jmeno": "NPC 3. dílu (Trpasličí hostinský, Bláznivá bába, Severský pirátský kapitán)",
+      "titul": "Postavy trpasličí vesnice a dolů",
+      "reference_img": "komiks/reference/ref_ep3_npc.png",
+      "popis_en": "Stocky balding Dwarf Tavernkeeper with ONLY a thick red mustache braided into twin braids (NO full beard) and facial scar; wild-haired Crazy Old Dwarf Woman hermit with tattered shawls and steaming teacup; rugged Northern Montelien Pirate Captain in fur-trimmed naval coat wielding the canonical pirate-steampunk 4-shot pepperbox flintlock pistol (ref_ctyrranak.png) and curved steel scimitar."
+    },
+    "ep4_npc": {
+      "jmeno": "Tvorové a konstrukty 3.–4. dílu (Modří pavouci, Koně, Divočák, Jezevec, Mechanický dudek)",
+      "titul": "Podzemí, zvířata a steampunk konstrukt",
+      "reference_img": "komiks/reference/ref_ep4_npc.png",
+      "popis_en": "Giant glowing cobalt-blue teleporting spider spinning luminous blue webs; chestnut bay and dapple-grey riding horses; dark-bristled wild boar and striped giant badger; steampunk brass-and-copper mechanical hoopoe bird construct with fanned articulated crest and glowing amber lens eyes."
+    },
+    "construct_old": {
+      "jmeno": "Prastarý zrezivělý mechanický konstrukt (300 let starý)",
+      "titul": "Polorozpadlý okřídlený konstrukt na věži",
+      "reference_img": "komiks/reference/ref_construct_old.png",
+      "popis_en": "SMALL, DELICATE, SUBTLE, UNDERSTATED 300-YEAR-OLD ANCIENT MECHANICAL HOOPOE-LIKE BIRD CONSTRUCT from ref_construct_old.png — COMPACT REAL-BIRD SIZE (~45-50 cm tall, HALF the height of tiny 110cm Aspen! NEVER a huge eagle!), refined antique dull tarnished bronze & weathered iron plating with muted verdigris patina, worn fan-shaped hoopoe crest, long thin curved beak, tiny subtle tarnished gears at the shoulder joint, ONE cracked clouded dead glass eye and ONE very faint dim amber pinpoint glow"
+    }
+  },
+  "prostredi": {
+    "lineup": {
+      "jmeno": "Kanonický výškový lineup (175 / 135 / 122 / 110 cm)",
+      "titul": "Závazné měřítko proporcí postav",
+      "reference_img": "komiks/reference/ref_lineup.png",
+      "popis_en": "Strict height comparison chart: Quenthel 175cm > Captain 135cm > Dhampir girl 122cm > Brother Aspen 110cm. Pass into EVERY multi-character panel."
+    },
+    "olihen": {
+      "jmeno": "Obří jezerní oliheň (Kanonický model)",
+      "titul": "Netvor z jezera Amir",
+      "reference_img": "komiks/reference/ref_olihen.png",
+      "popis_en": "Colossal abyssal Lake Amir squid with mottled dark slate-indigo and charcoal-violet skin (NOT red!), bruised-lavender undersides with pale serrated suction cups, amber-yellow slit eye, and dark chitinous parrot-like beak."
+    },
+    "styl_a_lokace": {
+      "jmeno": "Stylová reference, loď na jezeře Amir a Wortmir",
+      "reference_img": "komiks/reference/ref_styl_lokace.png",
+      "popis_en": "Dark Marvel graphic novel environment style guide: heavy black ink shadows, dramatic stormy skies, large wooden merchant sailing ship on dark Lake Amir, ruined mossy stone coastal watchtower, and Wortmir — a monumental dwarven fortress-city of robust dark carved stone in Art Deco-Gothic architecture with soaring geometric arches, glowing amber forge chimneys, and warm tavern windows."
+    },
+    "wren": {
+      "jmeno": "Wren",
+      "titul": "Černá Dragonborn Druidka",
+      "reference_img": "komiks/reference/ref_wren.png",
+      "vyska_cm": 184,
+      "vyska_pomer": "184 cm (tall regal Black Dragonborn druid — slightly taller than 175 cm Quenthel, towering 74 cm above 110 cm Aspen!)",
+      "popis_en": "Wren, a TALL (184 cm) female TRUE D&D 5e BLACK DRAGONBORN DRUID (descendant of acid black dragons — lore background), with a FULL REPTILIAN DRAGON HEAD — elongated black-dragon snout, strong reptilian jaw and brow ridge, NO human nose or human lips, sleek matte charcoal-black scales, swept-back curved black-dragon horns, piercing golden-amber slit-pupil eyes, LONG FLOWING BLACK HAIR streaming from behind her draconic skull and horns, wearing a long BLACK CLOAK WITH INTRICATE GOLD EMBROIDERY AND GOLD TRIM over dark leather-and-scale armor, carrying a gnarled wooden DRUIDIC STAFF crowned with glowing emerald-gold vine runes and amber crystal."
+    },
+    "lineup_ep2": {
+      "jmeno": "Výškový lineup 2. dílu (184 / 175 / 110 / 105 cm)",
+      "titul": "Závazné měřítko proporcí 2. dílu",
+      "reference_img": "komiks/reference/ref_lineup_ep2.png",
+      "popis_en": "Strict height comparison chart: Wren 184cm > Quenthel 175cm (normal rounded human ears) > Brother Aspen 110cm > Goblin Archdruid 105cm."
+    },
+    "ep2_npc": {
+      "jmeno": "NPC 2. dílu (Arkanik, Kultista s krvavým bičem, Arcidruid)",
+      "titul": "Postavy Woromirského lesa a Wortmiru",
+      "reference_img": "komiks/reference/ref_ep2_npc.png",
+      "popis_en": "Human Arcanist in navy-and-gold robes with spectacles; gaunt pale Blood-Whip Cultist in tattered crimson-and-black robes with dark under-eye circles, glowing blood whip, and telekinetic violet-smoking daggers; elderly Goblin Archdruid in ancient simple robes with sparse grey hair and huge protruding mutton-chop sideburns with NO full beard."
+    },
+    "paskova_zbroj": {
+      "jmeno": "Pásková zbroj (Splint Armor — Targ Severek)",
+      "titul": "Kanonický referenční list těžké páskové zbroje",
+      "reference_img": "komiks/reference/ref_paskova_zbroj.png",
+      "popis_en": "Standalone equipment reference sheet of Targ Severek's practical unadorned heavy SPLINT ARMOR (pásková zbroj): narrow vertical riveted blackened-steel strips mounted tightly side-by-side over thick dark stitched leather backing, iron buckles, layered splint shoulder pauldrons with custom right-shoulder prosthetic cutout, vertical-strip thigh tassets, shin greaves, left forearm bracer, and diagonal back shield sling."
+    },
+    "ctyrranak": {
+      "jmeno": "Pirátský čtyřraňák (4-Shot Pepperbox Flintlock)",
+      "titul": "Kanonický referenční list pirátsko-steampunkové čtyřranné pistole",
+      "reference_img": "komiks/reference/ref_ctyrranak.png",
+      "popis_en": "Canonical pirate-steampunk four-shot pepperbox flintlock pistol (čtyřraňák) from ref_ctyrranak.png — wielded first by the Northern Montelien Pirate Captain in Issue #3 and later claimed by Brother Aspen: curved carved dark-walnut pirate flintlock grip with compass-rose tarnished-brass pommel cap, ornate scrolled brass guard, tarnished-brass sideplate with subtle inlaid clockwork gear, classic antique flintlock hammer, engraved brass collar, and a compact 2×2 rotating cluster of FOUR blackened-steel barrels bound by an engraved compass-rose tarnished-brass band."
+    }
+  }
+}
