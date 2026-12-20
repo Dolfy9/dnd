@@ -239,7 +239,11 @@ export default function BasicMapPage() {
   };
   const sharedRuler = environment?.ruler;
   useEffect(() => {
-    if (!dm || !shareRuler) return;
+    if (!dm) return;
+    if (!shareRuler) {
+      if (sharedRuler) void post(`/api/map/bojove/${encodeURIComponent(id)}/zakladni`, { op: "set-ruler", ruler: null }).catch(() => undefined);
+      return;
+    }
     const timer = setTimeout(() => {
       const same = (a?: RulerLine) => a?.from.x === line?.from.x && a?.from.y === line?.from.y && a?.to.x === line?.to.x && a?.to.y === line?.to.y;
       if (line ? same(sharedRuler) : !sharedRuler) return;
