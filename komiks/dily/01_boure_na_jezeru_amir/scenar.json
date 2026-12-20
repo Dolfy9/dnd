@@ -312,13 +312,14 @@
           "stav": "ponechat",
           "duvod": "",
           "reference": [
-            "vedlejsi"
+            "kerithan",
+            "styl_a_lokace"
           ],
-          "prompt": "Full-length Dark Marvel comic character shot on the merchant ship's cargo deck under overcast daylight: a flamboyant slender GINGER / RED-HAIRED Faun merchant with tousled copper-red hair, matching ginger goatee, small curved goat horns, and goat-hoofed legs, wearing a luxurious draping teal blue-green silk toga with gold trim. He paces briskly around stacked wooden crates of expensive silks and fabrics, holding a large iridescent sea conch shell to his ear like a telephone. Clear breathing room at the bottom for a speech bubble, head fully visible near upper third. NO text, NO borders.",
+          "prompt": "Full-length vertical Dark Marvel comic panel on the wooden merchant sailing ship's cargo deck under overcast grey daylight: KERITHAN TREPLION VON GERIMAULDENMIR (100% matching ref_kerithan.png — slender aristocratic copper-ginger-haired male Satyr merchant, neat ginger chin goatee, pointed ears, curved dark-brown ridged goat horns, draping teal blue-green silk toga with gold trim clasped at his right shoulder by a round gold sun-medallion brooch, gold-medallion coin-and-tassel belt, stacked gold wrist bangles, shaggy chestnut goat legs with cloven hooves) paces briskly past stacked wooden crates of eastern silks and brocade, holding his iridescent pink-and-ivory sea conch shell to his ear like a telephone. Clean breathing room at the bottom for a speech bubble. NO text, NO borders.",
           "bubliny": [
             {
               "typ": "rec",
-              "mluvci": "Faun",
+              "mluvci": "Kerithan",
               "x": 8,
               "y": 68,
               "sirka": 82,
@@ -699,17 +700,18 @@
           "stav": "ponechat",
           "duvod": "",
           "reference": [
-            "vedlejsi",
-            "olihen"
+            "kerithan",
+            "olihen",
+            "styl_a_lokace"
           ],
-          "prompt": "Dynamic Dark Marvel comic action panel on the storm-lashed wooden ship cargo deck (massive dark slate-indigo squid tentacles rising in the rainy background): the flamboyant slender GINGER / RED-HAIRED Faun merchant (copper-red wavy hair, ginger goatee, small goat horns, luxurious teal blue-green silk toga) calmly yet urgently speaks a command into his brightly glowing iridescent sea conch shell — and right beside his stacked luxury cargo crates, a razor-sharp vertical glowing teal-white tear slices open through empty space like a blade cutting reality! Clean room at top for speech bubble. Heavy black inks. NO text, NO borders.",
+          "prompt": "Dynamic Dark Marvel comic action panel on the storm-lashed wooden ship cargo deck (massive dark slate-indigo squid tentacles from ref_olihen.png rising in the rainy background): KERITHAN TREPLION VON GERIMAULDENMIR (100% matching ref_kerithan.png — copper-ginger wavy hair, neat ginger chin goatee, curved goat horns, teal silk toga with gold sun brooch on right shoulder, gold coin-and-tassel belt, gold wrist bangles, chestnut goat legs) urgently shouts a command into his brightly glowing iridescent sea conch shell — and right beside his stacked luxury cargo crates, a razor-sharp vertical glowing teal-white spatial rift slices open through empty air like a blade cutting reality! Clean room at top-left for speech bubble. Heavy black inks. NO text, NO borders.",
           "bubliny": [
             {
               "typ": "krik",
-              "mluvci": "Faun",
-              "x": 11,
-              "y": 0,
-              "sirka": 64,
+              "mluvci": "Kerithan",
+              "x": 47,
+              "y": 2,
+              "sirka": 50,
               "ocas": "bl",
               "text_en": "My cargo isn't insured for krakens! Emergency exit—NOW!",
               "text_cs": "Na tohle nemám pojištění! Nouzový východ — TEĎ!"
@@ -731,9 +733,10 @@
           "stav": "ponechat",
           "duvod": "",
           "reference": [
-            "vedlejsi"
+            "kerithan",
+            "olihen"
           ],
-          "prompt": "Dramatic Dark Marvel comic action panel on the storm-lashed wooden ship deck as massive squid tentacles loom in the background rain: the flamboyant GINGER / RED-HAIRED Faun merchant (copper-red hair, ginger goatee, small goat horns, luxurious teal blue-green toga) holds his glowing iridescent sea conch shell up — and a razor-sharp, jagged, luminous spatial rift tears open right through empty air like a knife slicing reality itself! A violent arcane vacuum sucks the Faun AND all his wooden cargo crates of luxury fabrics straight into the glowing slit in space, while the edges of the spatial tear are ALREADY stitching and sealing themselves completely shut behind him in crackling teal-silver sparks. Dynamic motion blur, cinematic Dutch angle. NO text, NO borders.",
+          "prompt": "Dramatic Dark Marvel comic action panel on the storm-lashed wooden ship deck at a dynamic Dutch angle as massive dark slate-indigo squid tentacles loom in the background rain: KERITHAN TREPLION VON GERIMAULDENMIR (100% matching ref_kerithan.png — copper-ginger hair, neat ginger chin goatee, curved goat horns, teal silk toga with gold sun brooch on right shoulder, gold coin-and-tassel belt, gold wrist bangles, chestnut goat legs) holds his glowing iridescent sea conch shell aloft as a violent arcane vortex from a razor-sharp luminous teal-white spatial tear sucks Kerithan AND all his wooden cargo crates and rolled bolts of eastern brocade straight into the glowing slit in reality, while the edges of the spatial tear are ALREADY stitching and sealing themselves shut in crackling teal-silver sparks. NO text, NO borders.",
           "bubliny": [
             {
               "typ": "sfx",
