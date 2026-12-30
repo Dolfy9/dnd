@@ -1015,7 +1015,7 @@
     },
     {
       "cislo": 12,
-      "layout": "angled_3row",
+      "layout": "battle_finale_3row",
       "denni_doba": "noc",
       "panely": [
         {
@@ -1090,24 +1090,26 @@
             {
               "typ": "rec",
               "mluvci": "Wren",
-              "x": 6,
-              "y": 8,
+              "x": 66,
+              "y": 10,
               "max_w": 46,
-              "ocas": "br",
+              "ocas": "tl",
               "text_en": "A real night's sleep. Ready to face the Arcanist?",
-              "text_cs": "Konečně pořádný spánek. Připravení na arkanika?"
+              "text_cs": "Konečně pořádný spánek. Připravení na arkanika?",
+              "sirka": 31
             },
             {
               "typ": "rec",
               "mluvci": "Quenthel",
-              "x": 54,
-              "y": 70,
+              "x": 45,
+              "y": 68,
               "max_w": 42,
               "ocas": "tl",
               "text_en": "More than ready. Let's get answers.",
               "text_cs": "Víc než připravení. Jdeme pro odpovědi."
             }
-          ]
+          ],
+          "focal_y": 48
         }
       ]
     },
