@@ -65370,6 +65370,104 @@
     "TTTT~~~~~~~~~~~~~~~~~~~~~~~~~~"
    ],
    "obrazek": "bojove/bazina-ohorela-chalupa.jpg"
+  },
+  {
+   "id": "podzemni-kanalizace",
+   "nazev": "Podzemní kanalizace – Křižovatka stok",
+   "podklad": "podzemi",
+   "osvetleni": "Dim Light (pochodně na stěnách a mříž světlíku uprostřed)",
+   "popis": "Klenutá křižovatka středověké kanalizace s kruhovou centrální plošinou a můstky přes kalnou proudící vodu (difficult terrain, proud táhne 10 ft). V severozápadním výklenku pašerácká skrýš s bednami, rezavé stavidlové mříže u odtoků a na jihovýchodě vlhké kamenné schody k uličnímu průlezu.",
+   "start": {
+    "druzina": [
+     [
+      25,
+      16
+     ],
+     [
+      26,
+      16
+     ],
+     [
+      27,
+      16
+     ],
+     [
+      25,
+      17
+     ],
+     [
+      26,
+      17
+     ],
+     [
+      27,
+      17
+     ]
+    ],
+    "nepratele": [
+     [
+      14,
+      9
+     ],
+     [
+      15,
+      9
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      8,
+      15
+     ],
+     [
+      21,
+      5
+     ],
+     [
+      14,
+      5
+     ]
+    ]
+   },
+   "stretnuti": [
+    {
+     "nazev": "Giant Rat",
+     "pocet": 4
+    },
+    {
+     "nazev": "Wererat",
+     "pocet": 1
+    },
+    {
+     "nazev": "Ochre Jelly",
+     "pocet": 1
+    }
+   ],
+   "mrizka": [
+    "#########.#..~~~~..#.#########",
+    "#.%..%%.#.#..~~~~..#.x.....###",
+    "#.%..%%.#....~~~~....^^%...###",
+    "#....%..#....~~~~....^^%....x#",
+    "###+#####....~~~~..........###",
+    "..........o..====..o..........",
+    "..........o~~~~~~~~o..........",
+    "~~~#~~~~~..~~....~~..~~~~~#~~~",
+    "~~~#~~~~~~~========~~~~~~~#~~~",
+    "~~~#~~~~~~~==....==~~~~~~~#~~~",
+    "~~~#~~~~~~~========~~~~~~~#~~~",
+    "~~~#~~~~~..~~....~~..~~~~~#~~~",
+    "..........o~~====~~o..........",
+    "........%.o..====..o.%..#...##",
+    "#########....~~~~....%..##.###",
+    "#.......#....~~~~.......#SSSS#",
+    "#.......#.%..~~~~....%.xSSSSS#",
+    "#.......#.x..~~~~...%%.SSSSSS#",
+    "#########.#..~~~~..#..SSSSSSS#",
+    "##########...~~~~...##########"
+   ],
+   "obrazek": "bojove/podzemni-kanalizace.jpg"
   }
  ]
 }
