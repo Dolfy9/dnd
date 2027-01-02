@@ -1,0 +1,42 @@
+{
+  "serie": "Zlomená pečeť",
+  "podtitul": "Temný komiks ze světa Montelien",
+  "dily": [
+    {
+      "id": "01_boure_na_jezeru_amir",
+      "cislo": 1,
+      "nazev": "Bouře na jezeru Amir",
+      "stran": 18,
+      "scenar": "dily/01_boure_na_jezeru_amir/scenar.json",
+      "obalka": "dily/01_boure_na_jezeru_amir/stranky/strana_01.png",
+      "pdf": "dily/01_boure_na_jezeru_amir/export/Zlomena_pecet_01_Boure_na_jezeru_Amir.pdf"
+    },
+    {
+      "id": "02_krvavy_bic_a_woromirsky_les",
+      "cislo": 2,
+      "nazev": "Krvavý bič a Woromirský les",
+      "stran": 22,
+      "scenar": "dily/02_krvavy_bic_a_woromirsky_les/scenar.json",
+      "obalka": "dily/02_krvavy_bic_a_woromirsky_les/stranky/strana_01.png",
+      "pdf": "dily/02_krvavy_bic_a_woromirsky_les/export/Zlomena_pecet_02_Krvavy_bic_a_Woromirsky_les.pdf"
+    },
+    {
+      "id": "03_kult_mesice_a_hlubiny_pod_horou",
+      "cislo": 3,
+      "nazev": "Kult Měsíce a Hlubiny pod horou",
+      "stran": 20,
+      "scenar": "dily/03_kult_mesice_a_hlubiny_pod_horou/scenar.json",
+      "obalka": "dily/03_kult_mesice_a_hlubiny_pod_horou/stranky/strana_01.png",
+      "pdf": "dily/03_kult_mesice_a_hlubiny_pod_horou/export/Zlomena_pecet_03_Kult_Mesice_a_Hlubiny_pod_horou.pdf"
+    },
+    {
+      "id": "04_platinovy_meteorit_a_mechanicky_dudek",
+      "cislo": 4,
+      "nazev": "Platinový meteorit a Antemiova pečeť",
+      "stran": 21,
+      "scenar": "dily/04_platinovy_meteorit_a_mechanicky_dudek/scenar.json",
+      "obalka": "dily/04_platinovy_meteorit_a_mechanicky_dudek/stranky/strana_01.png",
+      "pdf": "dily/04_platinovy_meteorit_a_mechanicky_dudek/export/Zlomena_pecet_04_Platinovy_meteorit_a_Antemiova_pecet.pdf"
+    }
+  ]
+}

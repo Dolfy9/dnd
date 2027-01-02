@@ -1,0 +1,583 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Cinzel:wght@700;900&family=Comic+Neue:ital,wght@0,700;1,700&display=swap');
+
+:root {
+  --page-bg: #050609;
+  --gutter: #06070a;
+  --ink: #07080c;
+  --frame: #f2ecdf;
+  --gold: #d4a24c;
+  --crimson: #b81d27;
+  --arcane: #a88bff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.comic-page {
+  width: 1600px;
+  height: 2400px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(28, 36, 56, 0.25), transparent 55%),
+    var(--page-bg);
+  position: relative;
+  overflow: hidden;
+  padding: 36px 36px 54px 36px;
+  font-family: 'Barlow Condensed', 'Comic Neue', sans-serif;
+  color: #f4f1ea;
+}
+
+.comic-page.page-cover {
+  padding: 0;
+  background: #020305;
+}
+
+/* ---------- COMIC PANEL FRAME (crisp hand-inked double border) ---------- */
+.panel-slot {
+  position: relative;
+  background: var(--frame);
+  padding: 4px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.85);
+  min-height: 0;
+  min-width: 0;
+}
+
+.page-cover .panel-slot {
+  background: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+.panel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0d14;
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+
+.panel > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform-origin: center center;
+  filter: contrast(1.08) saturate(1.06);
+}
+
+.panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.42);
+  pointer-events: none;
+}
+
+/* ---------- AUTHENTIC COMIC LAYOUTS (gentle slopes, zero head-chopping) ---------- */
+.page-grid {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: grid;
+  gap: 15px;
+}
+
+.layout-cover {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+
+/* Page 2: Wide top + tall left + 2 stacked close-ups right */
+.layout-top_wide_bottom_3panel {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.layout-top_wide_bottom_3panel .row-top { flex: 43; min-height: 0; display: grid; }
+.layout-top_wide_bottom_3panel .row-bot { flex: 57; min-height: 0; display: grid; grid-template-columns: 50fr 50fr; gap: 15px; }
+.layout-top_wide_bottom_3panel .col-right { display: grid; grid-template-rows: 1fr 1fr; gap: 15px; min-height: 0; }
+
+/* Page 5: 5-panel cinematic dialogue page (top wide, 3 reaction/dialogue beats mid, bottom wide horror) */
+.layout-dialogue_5panel {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.layout-dialogue_5panel .row-top { flex: 32; min-height: 0; display: grid; }
+.layout-dialogue_5panel .row-mid { flex: 34; min-height: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.layout-dialogue_5panel .row-bot { flex: 34; min-height: 0; display: grid; }
+
+/* Dynamic angled 3-row action layout (subtle 3.5% comic slant, zero cropped heads) */
+.layout-angled_3row {
+  display: block;
+  position: relative;
+}
+.layout-angled_3row .panel-slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.layout-angled_3row .slot-0 {
+  top: 0;
+  height: 33.4%;
+  clip-path: polygon(0 0, 100% 0, 100% 96%, 0 100%);
+}
+.layout-angled_3row .slot-0 .panel {
+  clip-path: polygon(0 0, 100% 0, 100% 95.6%, 0 99.6%);
+}
+.layout-angled_3row .slot-1 {
+  top: 32.8%;
+  height: 34.8%;
+  clip-path: polygon(0 3.6%, 100% 0, 100% 96.4%, 0 100%);
+}
+.layout-angled_3row .slot-1 .panel {
+  clip-path: polygon(0 4%, 100% 0.4%, 100% 96%, 0 99.6%);
+}
+.layout-angled_3row .slot-2 {
+  top: 67%;
+  bottom: 0;
+  clip-path: polygon(0 3.6%, 100% 0, 100% 100%, 0 100%);
+}
+.layout-angled_3row .slot-2 .panel {
+  clip-path: polygon(0 4%, 100% 0.4%, 100% 100%, 0 100%);
+}
+
+/* Page 17 battle finale: slightly taller bottom slot (39%) so full-height climactic panel shows head AND floor casket */
+.layout-battle_finale_3row {
+  display: block;
+  position: relative;
+}
+.layout-battle_finale_3row .panel-slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.layout-battle_finale_3row .slot-0 {
+  top: 0; height: 30.2%;
+  clip-path: polygon(0 0, 100% 0, 100% 96%, 0 100%);
+}
+.layout-battle_finale_3row .slot-0 .panel {
+  clip-path: polygon(0 0, 100% 0, 100% 95.6%, 0 99.6%);
+}
+.layout-battle_finale_3row .slot-1 {
+  top: 29.8%; height: 31.2%;
+  clip-path: polygon(0 3.6%, 100% 0, 100% 96.4%, 0 100%);
+}
+.layout-battle_finale_3row .slot-1 .panel {
+  clip-path: polygon(0 4%, 100% 0.4%, 100% 96%, 0 99.6%);
+}
+.layout-battle_finale_3row .slot-2 {
+  top: 60.6%; bottom: 0;
+  clip-path: polygon(0 3.2%, 100% 0, 100% 100%, 0 100%);
+}
+.layout-battle_finale_3row .slot-2 .panel {
+  clip-path: polygon(0 3.6%, 100% 0.4%, 100% 100%, 0 100%);
+}
+
+/* 5-panel boss-fight climax: 2 top action + 2 mid square damage blows + 1 huge bottom knockout finale */
+.layout-battle_boss_5panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 27fr 33fr 40fr;
+  gap: 14px;
+}
+.layout-battle_boss_5panel .slot-0 { grid-column: 1; grid-row: 1; }
+.layout-battle_boss_5panel .slot-1 { grid-column: 2; grid-row: 1; }
+.layout-battle_boss_5panel .slot-2 { grid-column: 1; grid-row: 2; }
+.layout-battle_boss_5panel .slot-3 { grid-column: 2; grid-row: 2; }
+.layout-battle_boss_5panel .slot-4 { grid-column: 1 / -1; grid-row: 3; }
+
+/* Top wide with gentle slant + 2 asymmetrical angled columns */
+.layout-top_wide_bottom_2col_angled {
+  display: block;
+  position: relative;
+}
+.layout-top_wide_bottom_2col_angled .panel-slot { position: absolute; }
+.layout-top_wide_bottom_2col_angled .slot-0 {
+  top: 0; left: 0; right: 0; height: 43.5%;
+  clip-path: polygon(0 0, 100% 0, 100% 96.5%, 0 100%);
+}
+.layout-top_wide_bottom_2col_angled .slot-0 .panel {
+  clip-path: polygon(0 0, 100% 0, 100% 96%, 0 99.5%);
+}
+.layout-top_wide_bottom_2col_angled .slot-1 {
+  top: 43%; bottom: 0; left: 0; width: 50.8%;
+  clip-path: polygon(0 2.5%, 100% 1.2%, 96% 100%, 0 100%);
+}
+.layout-top_wide_bottom_2col_angled .slot-1 .panel {
+  clip-path: polygon(0 2.9%, 99.4% 1.6%, 95.4% 100%, 0 100%);
+}
+.layout-top_wide_bottom_2col_angled .slot-2 {
+  top: 43%; bottom: 0; right: 0; width: 50.8%;
+  clip-path: polygon(4% 1.2%, 100% 0, 100% 100%, 0 100%);
+}
+.layout-top_wide_bottom_2col_angled .slot-2 .panel {
+  clip-path: polygon(4.6% 1.6%, 100% 0.4%, 100% 100%, 0.6% 100%);
+}
+
+/* Splash with gentle diagonal slice into bottom panel */
+.layout-splash_angled_bottom {
+  display: block;
+  position: relative;
+}
+.layout-splash_angled_bottom .panel-slot { position: absolute; left: 0; right: 0; }
+.layout-splash_angled_bottom .slot-0 {
+  top: 0; height: 65.5%;
+  clip-path: polygon(0 0, 100% 0, 100% 96%, 0 100%);
+}
+.layout-splash_angled_bottom .slot-0 .panel {
+  clip-path: polygon(0 0, 100% 0, 100% 95.6%, 0 99.6%);
+}
+.layout-splash_angled_bottom .slot-1 {
+  top: 63.8%; bottom: 0;
+  clip-path: polygon(0 7%, 100% 0, 100% 100%, 0 100%);
+}
+.layout-splash_angled_bottom .slot-1 .panel {
+  clip-path: polygon(0 7.6%, 100% 0.6%, 100% 100%, 0 100%);
+}
+
+/* 4-panel angled drama (top wide, slanted mid 2-col, bottom wide) */
+.layout-finale_4panel_angled {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.layout-finale_4panel_angled .row-top { flex: 34; min-height: 0; display: grid; }
+.layout-finale_4panel_angled .row-mid { flex: 32; min-height: 0; position: relative; }
+.layout-finale_4panel_angled .row-mid .slot-mid-0 {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 51%;
+  clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
+}
+.layout-finale_4panel_angled .row-mid .slot-mid-0 .panel {
+  clip-path: polygon(0 0, 99.4% 0, 94.4% 100%, 0 100%);
+}
+.layout-finale_4panel_angled .row-mid .slot-mid-1 {
+  position: absolute; top: 0; bottom: 0; right: 0; width: 51%;
+  clip-path: polygon(5% 0, 100% 0, 100% 100%, 0 100%);
+}
+.layout-finale_4panel_angled .row-mid .slot-mid-1 .panel {
+  clip-path: polygon(5.6% 0, 100% 0, 100% 100%, 0.6% 100%);
+}
+.layout-finale_4panel_angled .row-bot { flex: 34; min-height: 0; display: grid; }
+
+/* Classic clean 4-panel */
+.layout-finale_4panel {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.layout-finale_4panel .row-top { flex: 34; min-height: 0; display: grid; }
+.layout-finale_4panel .row-mid { flex: 32; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.layout-finale_4panel .row-bot { flex: 34; min-height: 0; display: grid; }
+
+/* Top 2-col + wide bottom */
+.layout-top_2col_bottom_wide {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 56fr 44fr;
+}
+.layout-top_2col_bottom_wide .slot-2 { grid-column: 1 / -1; }
+
+.layout-3row_cinematic {
+  grid-template-columns: 1fr;
+  grid-template-rows: 32fr 34fr 34fr;
+}
+.layout-auto_grid {
+  grid-template-columns: 1fr;
+  grid-auto-rows: minmax(0, 1fr);
+}
+
+/* ---------- AUTHENTIC DARK MARVEL COVER TRADE DRESS (vibrant art, zero muddy darkening) ---------- */
+.page-cover .panel > img {
+  filter: contrast(1.1) saturate(1.12);
+}
+.cover-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 38px 42px 38px 42px;
+  border: 10px solid #06070a;
+  background:
+    linear-gradient(to bottom, rgba(4, 5, 10, 0.78) 0%, rgba(4, 5, 10, 0.25) 16%, transparent 28%),
+    linear-gradient(to top, rgba(4, 5, 10, 0.82) 0%, rgba(4, 5, 10, 0.22) 13%, transparent 24%);
+}
+.cover-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 26px;
+}
+.cover-issue-box {
+  width: 170px;
+  border: 4px solid #f4efe3;
+  background: #08090f;
+  box-shadow: 7px 7px 0 #000, 0 0 24px rgba(184, 29, 39, 0.45);
+  text-align: center;
+  flex-shrink: 0;
+  transform: rotate(-1.5deg);
+}
+.cover-issue-brand {
+  background: var(--crimson);
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 3px;
+  padding: 6px 4px;
+  border-bottom: 3px solid #f4efe3;
+}
+.cover-issue-num {
+  font-family: 'Bangers', sans-serif;
+  font-size: 86px;
+  line-height: 0.96;
+  color: #f6f0e1;
+  padding: 6px 0 0;
+  letter-spacing: 2px;
+  text-shadow: 4px 4px 0 #7b1018;
+}
+.cover-issue-sub {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--gold);
+  padding: 2px 0 8px;
+  border-top: 2px solid #242938;
+}
+.cover-masthead {
+  flex: 1;
+  text-align: center;
+  padding-top: 4px;
+}
+.cover-kicker {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 8px;
+  color: #c9333e;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  text-shadow: 0 2px 10px #000;
+}
+.cover-series {
+  font-family: 'Cinzel', serif;
+  font-weight: 900;
+  font-size: 116px;
+  line-height: 0.92;
+  letter-spacing: 6px;
+  color: #f4ece0;
+  -webkit-text-stroke: 3px #140507;
+  text-shadow:
+    0 6px 0 #5c0a12,
+    0 12px 26px rgba(0, 0, 0, 0.98),
+    0 0 42px rgba(184, 29, 39, 0.65);
+  border-bottom: 5px solid var(--crimson);
+  padding-bottom: 10px;
+  display: inline-block;
+}
+.cover-bottom-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.cover-stamp {
+  border: 3px solid rgba(244, 236, 224, 0.78);
+  background: rgba(6, 8, 12, 0.92);
+  padding: 8px 14px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #dcd4c4;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.cover-bottom {
+  flex: 1;
+  text-align: right;
+}
+.cover-episode-title {
+  display: inline-block;
+  font-family: 'Bangers', sans-serif;
+  font-size: 76px;
+  letter-spacing: 4px;
+  color: #f8f1e1;
+  background: linear-gradient(100deg, #0b0c12 0%, #8f141e 55%, #0b0c12 100%);
+  border: 4px solid #f4efe3;
+  border-left: 12px solid var(--gold);
+  padding: 8px 40px;
+  transform: skewX(-6deg);
+  text-shadow: 4px 4px 0 #07080c;
+  box-shadow: 8px 8px 0 #000;
+}
+.cover-footer {
+  margin-top: 12px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 6px;
+  color: var(--gold);
+  text-shadow: 0 2px 10px #000;
+}
+
+/* ---------- UNIFIED HAND-INKED SVG COMIC BALLOONS (v3) ---------- */
+.bubble {
+  position: absolute;
+  z-index: 12;
+  width: fit-content;
+  min-width: 110px;
+  line-height: 1.12;
+  text-align: center;
+  word-wrap: break-word;
+}
+
+/* Unified SVG balloon container — text sits cleanly over seamless hand-inked SVG path */
+.bubble-svg-wrap {
+  position: relative;
+  padding: 18px 26px;
+  font-family: 'Barlow Condensed', 'Comic Neue', sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #0b0d12;
+}
+.bubble-svg-bg {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  overflow: visible;
+  pointer-events: none;
+  z-index: -1;
+  filter: drop-shadow(4px 5px 0 rgba(0, 0, 0, 0.84));
+}
+.bubble-text {
+  position: relative;
+  z-index: 2;
+  display: block;
+}
+
+/* Variant text styling over unified SVG shapes */
+.bubble-krik .bubble-svg-wrap {
+  padding: 22px 30px;
+  font-size: 27px;
+  color: #160709;
+  letter-spacing: 0.7px;
+}
+.bubble-sepot .bubble-svg-wrap {
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 700;
+  text-transform: none;
+  color: #1c2738;
+}
+.bubble-myslenka .bubble-svg-wrap {
+  font-size: 23px;
+  font-style: italic;
+  font-weight: 700;
+  text-transform: none;
+  color: #151c2c;
+}
+.bubble-zpev .bubble-svg-wrap {
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 700;
+  text-transform: none;
+  color: #0c1728;
+}
+.bubble-dhampir .bubble-svg-wrap {
+  padding: 20px 28px;
+  font-size: 24px;
+  color: #ffe0e6;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(215, 28, 48, 0.9);
+}
+.bubble-kouzlo .bubble-svg-wrap {
+  padding: 19px 26px;
+  font-size: 24px;
+  color: #f3ecff;
+  letter-spacing: 0.7px;
+  text-shadow: 0 0 10px rgba(168, 139, 255, 0.9);
+}
+
+/* Dark Marvel double-bordered slanted narration caption box */
+.bubble-vypravec {
+  background: linear-gradient(180deg, rgba(16, 19, 28, 0.97), rgba(8, 10, 15, 0.98));
+  color: #f5ebd5;
+  border: 3px solid var(--gold);
+  border-left: 9px solid var(--gold);
+  padding: 10px 16px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: left;
+  letter-spacing: 1.1px;
+  transform: skewX(-4deg);
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.9), inset 0 0 0 2px #07080c;
+}
+.bubble-vypravec > span {
+  display: inline-block;
+  transform: skewX(4deg);
+}
+
+/* Closing banner */
+.bubble-titulek {
+  background: linear-gradient(90deg, #120608, #8c141e, #120608);
+  color: #f8efd8;
+  border: 3.5px solid var(--gold);
+  padding: 12px 26px;
+  font-family: 'Bangers', sans-serif;
+  font-size: 36px;
+  letter-spacing: 3px;
+  text-align: center;
+  transform: skewX(-5deg);
+  box-shadow: 6px 6px 0 #000;
+}
+
+/* Multi-layer Comic SFX */
+.bubble-sfx {
+  font-family: 'Bangers', sans-serif;
+  font-size: 62px;
+  line-height: 0.92;
+  letter-spacing: 3px;
+  color: #ffd352;
+  -webkit-text-stroke: 4px #07080c;
+  text-shadow: 5px 5px 0 #a31522, 9px 9px 16px rgba(0, 0, 0, 0.94);
+  transform: rotate(-8deg);
+  text-align: center;
+  pointer-events: none;
+}
+
+/* ---------- PAGE FOOTER ---------- */
+.page-footer {
+  position: absolute;
+  bottom: 12px;
+  left: 36px;
+  right: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: rgba(212, 162, 76, 0.78);
+  text-transform: uppercase;
+}
+.page-num-badge {
+  background: #11141f;
+  border: 2px solid rgba(212, 162, 76, 0.7);
+  color: #f3ead6;
+  padding: 2px 14px;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
