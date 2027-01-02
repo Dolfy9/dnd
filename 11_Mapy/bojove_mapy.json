@@ -64986,6 +64986,296 @@
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
    ],
    "obrazek": "bojove/pristavni-doky-boj.jpg"
+  },
+  {
+   "id": "vezeni-den",
+   "nazev": "Vězení – Denní žalář se světlíky a nádvořím",
+   "podklad": "podzemi",
+   "osvetleni": "Bright Light (denní světlo ze světlíků a brány)",
+   "popis": "Opevněné vězení s centrálním prosluněným dvorem a podlahovou mříží uprostřed. Po západní i východní straně stojí po třech zamřížovaných celách, na severu vyvýšená strážní galerie s hlavní branou, na jihozápadě zbrojnice a na jihovýchodě široké schodiště.",
+   "start": {
+    "druzina": [
+     [
+      24,
+      17
+     ],
+     [
+      25,
+      17
+     ],
+     [
+      26,
+      17
+     ],
+     [
+      24,
+      18
+     ],
+     [
+      25,
+      18
+     ],
+     [
+      26,
+      18
+     ]
+    ],
+    "nepratele": [
+     [
+      14,
+      2
+     ],
+     [
+      15,
+      2
+     ],
+     [
+      9,
+      6
+     ],
+     [
+      20,
+      6
+     ],
+     [
+      14,
+      12
+     ],
+     [
+      7,
+      16
+     ]
+    ]
+   },
+   "stretnuti": [
+    {
+     "nazev": "Guard",
+     "pocet": 4
+    },
+    {
+     "nazev": "Guard Captain",
+     "pocet": 1
+    },
+    {
+     "nazev": "Tough",
+     "pocet": 1
+    }
+   ],
+   "mrizka": [
+    "############++++##############",
+    "#....%%%.....SS....%%%....%..#",
+    "#............SS..............#",
+    "##########..SSSS..############",
+    "#######.%..........%.#########",
+    "#.....+..............+.......#",
+    "#.....#..............#.......#",
+    "#######..............#########",
+    "#.....+.....,,,,.....+.......#",
+    "#.....#.....,,,,.....#.......#",
+    "#.....#.....,,,,.....#.......#",
+    "#######..............#########",
+    "#.....+..............+.......#",
+    "#.....#..............#.......#",
+    "#######..%%%....%%..##########",
+    "###############+####...SSSSSSS",
+    "#..%%...%%%...%#.......SSSSSSS",
+    "#..............#.......SSSSSSS",
+    "#.%........%%..#.......SSSSSSS",
+    "##############################"
+   ],
+   "obrazek": "bojove/vezeni-den.jpg"
+  },
+  {
+   "id": "mestska-ulice-den",
+   "nazev": "Městská ulice – Slunečné tržiště a náměstí",
+   "podklad": "mesto",
+   "osvetleni": "Bright Light (slunečný den)",
+   "popis": "Živá slunečná ulice ústící na dlážděné tržiště s velkou kamennou kašnou uprostřed, barevnými tržními stánky a vozy (half cover). Na severu otevřená pekárna a cechovní dům, na jihovýchodě rohový hostinec.",
+   "start": {
+    "druzina": [
+     [
+      2,
+      10
+     ],
+     [
+      3,
+      10
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      2,
+      11
+     ],
+     [
+      5,
+      12
+     ],
+     [
+      3,
+      12
+     ]
+    ],
+    "nepratele": [
+     [
+      22,
+      4
+     ],
+     [
+      24,
+      5
+     ],
+     [
+      26,
+      9
+     ],
+     [
+      18,
+      12
+     ],
+     [
+      23,
+      15
+     ]
+    ]
+   },
+   "stretnuti": [
+    {
+     "nazev": "Bandit",
+     "pocet": 3
+    },
+    {
+     "nazev": "Bandit Captain",
+     "pocet": 1
+    },
+    {
+     "nazev": "Scout",
+     "pocet": 2
+    }
+   ],
+   "mrizka": [
+    "##########.##########rrrrrrrr#",
+    "#........#.#........#rrrrrrrr#",
+    "#...%%...#.#...%%...#rrrrrrrr#",
+    "#........#.#........#%rrrrrrr#",
+    "#........#.#........#%%r%%%%r#",
+    "####+#####.####+####%%rr%%%%r#",
+    "rrrrrrrrrrrrrrrr%%%%rrrrrrrrrr",
+    "rrrrrrrrrrrrrrrr%%%%r~~~~rrrrr",
+    "rrrrrrrrrrrrr%%rrrrr~~~~~~r%%r",
+    "rrrrrrrrrrrr%%%rrrrr~~~~~~r%%r",
+    "rrrrrrrrrr%%%%%rrrrr~~~~~~r%%r",
+    "rrrrrrrrrr%%%%%rrrrrr~~~~rr%%r",
+    "rrrrrrrrrrr%%%%rr%%%%rrrrrrrrr",
+    "rrrrrrr.rrrrrrrrr%%%%rr###+###",
+    "###rrrrrr.rrrrrrr%%%%rr#.....#",
+    "####rrrrrrrrrrrrrrrrr##+..%..#",
+    "#####rrrrrrrrrrrrrrrr#....%..#",
+    "######rrrrrrrrrrrrrrr#..%....#",
+    "######rrrrrrrrrrrrrrr#.....%.#",
+    "######rrrrrrrrrrrrrrr#########"
+   ],
+   "obrazek": "bojove/mestska-ulice-den.jpg"
+  },
+  {
+   "id": "pristavni-doky-den",
+   "nazev": "Přístavní doky – Denní rybí trh a kotviště",
+   "podklad": "pristav",
+   "osvetleni": "Bright Light (slunečný den)",
+   "popis": "Slunečné kamenné nábřeží ve tvaru L s otevřeným celním skladištěm, nákladním jeřábem a čtyřmi stánky rybího trhu. Do tyrkysového přístavu vybíhá široké dřevěné molo, u kterého dvěma lávkami kotví plnohodnotná obchodní plachetnice.",
+   "start": {
+    "druzina": [
+     [
+      1,
+      6
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      7
+     ]
+    ],
+    "nepratele": [
+     [
+      12,
+      10
+     ],
+     [
+      16,
+      10
+     ],
+     [
+      20,
+      10
+     ],
+     [
+      14,
+      15
+     ],
+     [
+      18,
+      15
+     ],
+     [
+      22,
+      15
+     ]
+    ]
+   },
+   "stretnuti": [
+    {
+     "nazev": "Pirate",
+     "pocet": 4
+    },
+    {
+     "nazev": "Pirate Captain",
+     "pocet": 1
+    },
+    {
+     "nazev": "Scout",
+     "pocet": 1
+    }
+   ],
+   "mrizka": [
+    "r########rrr%%%%r%%%%r%%%%r%%r",
+    "r#..%%..#rrr%%%%r%%%%r%%%%r%%r",
+    "r#..%%..#rrr%%%%r%%%%r%%%%r%%r",
+    "r#......#rrrrrrrrrrrrrrrrrrrrr",
+    "r###+####rrr###~~~##~~~#######",
+    "r%rrrrrr%r%%#~~~~~~~~~~~~~~~~~",
+    "rrrrrrrr%%###~~~~~~~~~~~~~~~~~",
+    "rrrrrrrrrrrr~~~~~~~~~~~~~~~~~~",
+    "rrrrrr~~~~~~~~~~~~~~~~~~~~~~~~",
+    "r%rrr=========================",
+    "r%rrr=========================",
+    "r%rrr=========================",
+    "rrrrr~~~~~~~~=~~~~~~~=~~~~~~~~",
+    "rrrrr~~~~~###=#######=####~~~~",
+    "rrrrr~~~##...............##~~~",
+    "rrr%r~~#...................#~~",
+    "rrrrr~~~##...............##~~~",
+    "rr%rr~~~~~################~~~~",
+    "rrrrr~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "rrrrr~~~~~~~~~~~~~~~~~~~~~~~~~"
+   ],
+   "obrazek": "bojove/pristavni-doky-den.jpg"
   }
  ]
 }
