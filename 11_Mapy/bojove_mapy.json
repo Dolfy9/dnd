@@ -64700,6 +64700,292 @@
     "################################################################################",
     "################################################################################"
    ]
+  },
+  {
+   "id": "podzemni-vezeni",
+   "nazev": "Podzemní vězení – Žalář pod pevností",
+   "podklad": "podzemi",
+   "osvetleni": "Dim Light (koše s ohněm a pochodně)",
+   "popis": "Vlhký podzemní žalář se třemi zamřížovanými celami na severu, strážní chodbou se sloupy, dvěma hořícími koši (x) a strážním stolem uprostřed. Na jihu výslechová místnost, dvě samotky a kamenné schodiště vzhůru.",
+   "start": {
+    "druzina": [
+     [
+      26,
+      16
+     ],
+     [
+      27,
+      16
+     ],
+     [
+      26,
+      17
+     ],
+     [
+      27,
+      17
+     ],
+     [
+      26,
+      15
+     ],
+     [
+      27,
+      15
+     ]
+    ],
+    "nepratele": [
+     [
+      12,
+      8
+     ],
+     [
+      16,
+      8
+     ],
+     [
+      7,
+      14
+     ],
+     [
+      10,
+      14
+     ],
+     [
+      21,
+      9
+     ]
+    ]
+   },
+   "stretnuti": [
+    {
+     "nazev": "Guard",
+     "pocet": 3
+    },
+    {
+     "nazev": "Guard Captain",
+     "pocet": 1
+    },
+    {
+     "nazev": "Tough",
+     "pocet": 1
+    }
+   ],
+   "mrizka": [
+    "##############################",
+    "#........##........##........#",
+    "#........##........##........#",
+    "#........##........##........#",
+    "####+#########+#########+#####",
+    "..............................",
+    ".........o..........o.........",
+    ".....x......%%%..%......x.....",
+    "..............................",
+    ".........o..........o.........",
+    "..............................",
+    "##############+##########.SSSS",
+    "#............##....##....#SSSS",
+    "#.%..........##....##....#SSSS",
+    "#.....%%%....##....##....#SSSS",
+    "#............##....##....#SSSS",
+    "#.%........%.##....##....#SSSS",
+    "#.%........%.##.+..##.+..#SSSS",
+    "##########################SSSS",
+    "##############################"
+   ],
+   "obrazek": "bojove/podzemni-vezeni.jpg"
+  },
+  {
+   "id": "mestska-ulice-boj",
+   "nazev": "Městská ulice – Křižovatka u hostince",
+   "podklad": "mesto",
+   "osvetleni": "Dim Light (noc, pouliční lucerny)",
+   "popis": "Noční křižovatka dlážděné ulice s hostincem (severozápad), kovárnou (severovýchod), měšťanskými domy a tržním stánkem na jihu. Na ulici stojí obchodní vůz, studna a sudy jako taktický kryt (half cover).",
+   "start": {
+    "druzina": [
+     [
+      1,
+      9
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      9
+     ],
+     [
+      2,
+      10
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      3,
+      10
+     ]
+    ],
+    "nepratele": [
+     [
+      26,
+      9
+     ],
+     [
+      26,
+      10
+     ],
+     [
+      14,
+      2
+     ],
+     [
+      15,
+      2
+     ],
+     [
+      18,
+      10
+     ]
+    ]
+   },
+   "stretnuti": [
+    {
+     "nazev": "Bandit",
+     "pocet": 3
+    },
+    {
+     "nazev": "Bandit Captain",
+     "pocet": 1
+    },
+    {
+     "nazev": "Scout",
+     "pocet": 1
+    }
+   ],
+   "mrizka": [
+    "############rrrrrr############",
+    "#..........#rrrrrr#........x.#",
+    "#..%%..%%..#rrrrrr#.....%....#",
+    "#..........#rrrrrr#..........#",
+    "#..%%..%%..#rrrrrr#...%....%.#",
+    "#####+######rrrrrr#####+######",
+    "..x...rrrrrrrrrrrrrrrrrr...x..",
+    "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+    "rrrrrrrrr%%%rrrrroor%rrrrrrrrr",
+    "rrrrrrrrr%%%rrrrroor%rrrrrrrrr",
+    "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+    "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+    "#####+####rrrrrrrrrr####+#####",
+    "#........#..%%%%%%..#........#",
+    "#........#..%%%%%%..#........#",
+    "#...%%...#..%%%%%%..#...%%...#",
+    "#........#..rrrrrr..#........#",
+    "#........#..rrrrrr..#........#",
+    "##########..rrrrrr..##########",
+    "############rrrrrr############"
+   ],
+   "obrazek": "bojove/mestska-ulice-boj.jpg"
+  },
+  {
+   "id": "pristavni-doky-boj",
+   "nazev": "Přístavní doky – Skladiště a kotviště",
+   "podklad": "pristav",
+   "osvetleni": "Dim Light (přístavní lucerny), jinak Darkness",
+   "popis": "Kamenné přístavní nábřeží se dvěma skladišti, dřevěným jeřábem a bednami (half cover). Tři dřevěná mola vedou nad hlubokou vodu; u prostředního kotví obchodní plachetnice spojená lávkou s molem, u levého kotví veslice.",
+   "start": {
+    "druzina": [
+     [
+      12,
+      2
+     ],
+     [
+      14,
+      2
+     ],
+     [
+      16,
+      2
+     ],
+     [
+      12,
+      4
+     ],
+     [
+      14,
+      4
+     ],
+     [
+      16,
+      4
+     ]
+    ],
+    "nepratele": [
+     [
+      14,
+      12
+     ],
+     [
+      18,
+      12
+     ],
+     [
+      18,
+      14
+     ],
+     [
+      18,
+      16
+     ],
+     [
+      4,
+      13
+     ],
+     [
+      24,
+      13
+     ]
+    ]
+   },
+   "stretnuti": [
+    {
+     "nazev": "Pirate",
+     "pocet": 3
+    },
+    {
+     "nazev": "Pirate Captain",
+     "pocet": 1
+    },
+    {
+     "nazev": "Spy",
+     "pocet": 1
+    }
+   ],
+   "mrizka": [
+    "r#########rrrrrrrrr##########r",
+    "r#......%#rrrrrrrrr#.....%%%#r",
+    "r#.%....%#rrrrrrrrr#.....%%%#r",
+    "r#.....%%#rrrrrrrrr#.......%#r",
+    "r####+####rrrrrrrrr####+#####r",
+    "rr%rrrr%rrrrrrrrrr%%rr%%rrrrrr",
+    "rrrr%rrrrrrrr%r%r%rrrr%%r%%rrr",
+    "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+    "rr%rrrrrrr%rrrrrrrrrrrrrr%rrrr",
+    "###===#######===#######===####",
+    "~~~===~~~~~~~===~~###~~===~~~~",
+    "~~#===~~~~~~~===~#...#~===~~~~",
+    "~~#===~~~~~~~===#.....#===~~~~",
+    "~~#===~~~~~~~=====....#===~~~~",
+    "~~#===~~~~~~~===#.....#===~~~~",
+    "~~~===~~~~~~~===#.....#===~~~~",
+    "~~~===~~~~~~~===~#...#~===~~~~",
+    "~~~===~~~~~~~===~~###~~===~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+   ],
+   "obrazek": "bojove/pristavni-doky-boj.jpg"
   }
  ]
 }
