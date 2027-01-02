@@ -65276,6 +65276,100 @@
     "rrrrr~~~~~~~~~~~~~~~~~~~~~~~~~"
    ],
    "obrazek": "bojove/pristavni-doky-den.jpg"
+  },
+  {
+   "id": "bazina-ohorela-chalupa",
+   "nazev": "Bažina – Napůl ohořelá chalupa",
+   "podklad": "bazina",
+   "osvetleni": "Bright Light (zataženo, mlžný den v bažině)",
+   "popis": "Bažinatý ostrůvek s dřevěnou chalupou, jejíž pravá polovina je napůl ohořelá se doutnajícími uhlíky (x) a zřícenými trámy (difficult terrain). Ze západu vede rozviklaná dřevěná lávka kolem polopotopené loďky a kamenné studny, přes vodu leží padlé kmeny jako boční přechody.",
+   "start": {
+    "druzina": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      10
+     ],
+     [
+      3,
+      10
+     ],
+     [
+      1,
+      11
+     ],
+     [
+      2,
+      11
+     ],
+     [
+      3,
+      11
+     ]
+    ],
+    "nepratele": [
+     [
+      16,
+      7
+     ],
+     [
+      20,
+      8
+     ],
+     [
+      17,
+      13
+     ],
+     [
+      22,
+      12
+     ],
+     [
+      14,
+      3
+     ]
+    ]
+   },
+   "stretnuti": [
+    {
+     "nazev": "Bullywug Warrior",
+     "pocet": 3
+    },
+    {
+     "nazev": "Green Hag",
+     "pocet": 1
+    },
+    {
+     "nazev": "Giant Frog",
+     "pocet": 2
+    }
+   ],
+   "mrizka": [
+    "TTTg~~~~~~~,,,%%,,,~~,,~~~~TTT",
+    "TTgg~~~~==,,ggggg,,~~~~~~,,TTT",
+    "Tggg~~==~~~~ggggg,,,~~~~~~~~TT",
+    "TTg~==~~~~,,gggggg,,,,~~~~~~TT",
+    "TTg~~~~~~~gggg##############~T",
+    "TT~~~~~~,,ggo.#....###..^x.#~g",
+    "~~~~~~#~~~ggo.#.%%.#..^^.^.#~g",
+    "~~~~~~#~~~ggg.#....#..^.^x.#~~",
+    "~~~~~~~#~~ggg.#....#..^^.^.#~~",
+    "~~~~~~~~~~ggg.###+####..^^.#~~",
+    "==============#===####+#####~~",
+    "==============#===#,,,%...%g~~",
+    "~~~~~~~,,~~~~~ggggg,,%%..gg~~~",
+    "~~g~~~,,,,~~~~ggggggggg==gg~~~",
+    "~TTT~~,,,~~~~~~ggggggg===g~~~~",
+    "~TTT~~~~~~~~~,,~ggggg===gg~~~~",
+    "TTTT~~~~~~~~,,,,~~ggg~===g~~~~",
+    "TTTT~~~~~~~~~,,~~~~~~~~===~~~~",
+    "TTTT~~~~~~~~~~~~~~~~~~~~==~~~~",
+    "TTTT~~~~~~~~~~~~~~~~~~~~~~~~~~"
+   ],
+   "obrazek": "bojove/bazina-ohorela-chalupa.jpg"
   }
  ]
 }
