@@ -65468,6 +65468,100 @@
     "##########...~~~~...##########"
    ],
    "obrazek": "bojove/podzemni-kanalizace.jpg"
+  },
+  {
+   "id": "namorni-bitva-den",
+   "nazev": "Námořní bitva – Abordáž na otevřeném moři (den)",
+   "podklad": "voda",
+   "osvetleni": "Bright Light (přímé polední slunce na otevřeném moři)",
+   "popis": "Denní abordáž dvou plachetnic zaháknutých bok po boku na širém moři: severní kupecká karavela se dvěma balistami a vyvýšenou zádí proti jižní pirátské brigantině s děly a taranem. Mezi trupy vedou tři úzké abordážní můstky přes zpěněné vlny (pád do vody = plavání v proudu), na palubách poskytují kryt bedny, sudy, děla a stěžně.",
+   "start": {
+    "druzina": [
+     [
+      5,
+      4
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      11,
+      4
+     ],
+     [
+      14,
+      4
+     ],
+     [
+      18,
+      4
+     ]
+    ],
+    "nepratele": [
+     [
+      10,
+      12
+     ],
+     [
+      14,
+      12
+     ],
+     [
+      18,
+      12
+     ],
+     [
+      12,
+      14
+     ],
+     [
+      16,
+      14
+     ],
+     [
+      25,
+      13
+     ]
+    ]
+   },
+   "stretnuti": [
+    {
+     "nazev": "Pirate",
+     "pocet": 4
+    },
+    {
+     "nazev": "Pirate Captain",
+     "pocet": 1
+    }
+   ],
+   "mrizka": [
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~####..o..%..%%..%..o..###~~~",
+    "~#....S.....%..%%..........##~",
+    "~#....S.o...........o.....S..#",
+    "~#....S.....%..%%..........##~",
+    "~#%...%...%.%%....%%..%...###~",
+    "~~########=###=###=#######~~~~",
+    "~~~~~~~~~~=~~~=~~~=~~~~~~~~~~~",
+    "~~~~~~~~~~=~~~=~~~=~~~~~~~~~~~",
+    "~~~~######=###=###=########~~~",
+    "~~##....%..%..%..%..o....S..#~",
+    "~#......o...............S...#~",
+    "#.......o...........o...S....#",
+    "~#......o...............S...#~",
+    "~~##....%..%..%..%..o....S..#~",
+    "~~~~######################~~~~",
+    "~===~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+   ],
+   "obrazek": "bojove/namorni-bitva-den.jpg"
   }
  ]
 }
